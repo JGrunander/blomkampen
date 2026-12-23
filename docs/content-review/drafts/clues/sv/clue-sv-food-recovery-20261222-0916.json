@@ -53,7 +53,10 @@
   "eligibleDraftContentIds": [
     "legacy.sv.0091:direct",
     "legacy.sv.0091:vague",
-    "legacy.sv.0097:direct"
+    "legacy.sv.0097:direct",
+    "legacy.sv.0103:direct",
+    "legacy.sv.0104:direct",
+    "legacy.sv.0104:vague"
   ],
   "heldContentIds": [
     "legacy.sv.0100:direct",
@@ -66,7 +69,11 @@
     "legacy.sv.0092:direct",
     "legacy.sv.0093:direct",
     "legacy.sv.0094:direct",
-    "legacy.sv.0095:direct"
+    "legacy.sv.0095:direct",
+    "legacy.sv.0098:direct",
+    "legacy.sv.0098:vague",
+    "legacy.sv.0099:direct",
+    "legacy.sv.0101:direct"
   ],
   "previousOwnCheckpoints": [
     "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7939713146",
@@ -3625,7 +3632,7 @@
     "totalPublishedEntries": null,
     "history": "Inactive working JSON only, do not claim new runtime rows; materialization requires true history checkpoint and both validators."
   },
-  "next": "Next first unreviewed .0098 SOPPA and .0099 RIS, exact old manifest; no new content.",
+  "next": "legacy.sv.0108 HONUNG / .0109 KEX / .0112 SKINKA; skip prior holds .0100/.0105/.0107.",
   "changes": [
     {
       "contentId": "legacy.sv.0087:vague",
@@ -3975,7 +3982,7 @@
       "next": "En maträtt med mycket vätska som man ofta äter med sked.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "hold-not-approved",
       "activationApproved": false,
       "reviewNote": "Byter ”flytande” och ”serveras” mot enklare ord och kortar den vaga berättelsen.",
       "sourceCluePair": {
@@ -4011,7 +4018,7 @@
       "next": "I skålen flyter brödbiten upp. Barnet fångar den med skeden.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "hold-not-approved",
       "activationApproved": false,
       "reviewNote": "Byter ”flytande” och ”serveras” mot enklare ord och kortar den vaga berättelsen.",
       "sourceCluePair": {
@@ -4047,7 +4054,7 @@
       "next": "Små korn från en växt. De kokas och äts ofta till en gryta.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "hold-not-approved",
       "activationApproved": false,
       "reviewNote": "Byter ”sädessort” mot ett enkelt ursprung och visar hur maten används.",
       "sourceCluePair": {
@@ -4155,7 +4162,7 @@
       "next": "Ett pålägg av grädde som kan bredas på bröd eller smältas i en stekpanna.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "hold-not-approved",
       "activationApproved": false,
       "reviewNote": "Ersätter ”mjölkfett som framställs genom att grädde kärnas” med en råvara och vardagliga användningar.",
       "sourceCluePair": {
@@ -4191,7 +4198,7 @@
       "next": "Delar av ett djur, till exempel musklerna, som människor äter.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Gör den direkta meningen kortare och behåller den tydliga sakuppgiften.",
       "sourceCluePair": {
@@ -4227,7 +4234,7 @@
       "next": "Mat som spaghetti och makaroner. Den kokas ofta i vatten.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Ger välbekanta exempel direkt och tar bort den långa inledningen i den vaga scenen.",
       "sourceCluePair": {
@@ -4263,7 +4270,7 @@
       "next": "Vid bordet snurrar någon långa trådar runt gaffeln och doppar dem i såsen.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Ger välbekanta exempel direkt och tar bort den långa inledningen i den vaga scenen.",
       "sourceCluePair": {
@@ -5729,5 +5736,957 @@
       "legacy.sv.0107:direct",
       "legacy.sv.0125:vague"
     ]
+  },
+  "recoveryCheckpoint20261223T2116": {
+    "scheduledLocal": "2026-12-23T21:16:00+01:00",
+    "role": ":16",
+    "type": "clues",
+    "language": "sv",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/sv/clue-sv-food-recovery-20261222-0916",
+      "head": "8f07278b476643d64b509c0e7603d767690749b1",
+      "blob": "b76fc92d5bba988041bf0a7cc11d298f41844094"
+    },
+    "checkedMain": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+    "journalReadThrough": 8007268239,
+    "priorPackageStatus": "conditional-subset-prepared-hold-release-gates",
+    "checkedFields": [
+      {
+        "contentId": "legacy.sv.0098:direct",
+        "entryId": "legacy.sv.0098",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.",
+        "next": "En maträtt med mycket vätska som man ofta äter med sked.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/332/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 98,
+          "language": "sv",
+          "answer": "SOPPA"
+        },
+        "gameplayLevel": "easy",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "recovered-draft-not-approved",
+        "status": "hold-not-approved",
+        "rationale": "HOLD: sv support also changes for core.soup.en/sr; adapter preservation scope unresolved.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.sv.0098:vague",
+        "entryId": "legacy.sv.0098",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked.",
+        "next": "I skålen flyter brödbiten upp. Barnet fångar den med skeden.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/332/vagueHint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 98,
+          "language": "sv",
+          "answer": "SOPPA"
+        },
+        "gameplayLevel": "easy",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "recovered-draft-not-approved",
+        "status": "hold-not-approved",
+        "rationale": "HOLD: sv support also changes for core.soup.en/sr; adapter preservation scope unresolved.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.sv.0099:direct",
+        "entryId": "legacy.sv.0099",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Små korn från en sädessort som ofta kokas och äts till mat.",
+        "next": "Små korn från en växt. De kokas och äts ofta till en gryta.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/333/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 99,
+          "language": "sv",
+          "answer": "RIS"
+        },
+        "gameplayLevel": "easy",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "recovered-draft-not-approved",
+        "status": "hold-not-approved",
+        "rationale": "HOLD: sv support also changes for core.rice.en/sr; adapter preservation scope unresolved.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.sv.0101:direct",
+        "entryId": "legacy.sv.0101",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+        "next": "Ett pålägg av grädde som kan bredas på bröd eller smältas i en stekpanna.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/348/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 101,
+          "language": "sv",
+          "answer": "SMÖR"
+        },
+        "gameplayLevel": "easy",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "recovered-draft-not-approved",
+        "status": "hold-not-approved",
+        "rationale": "HOLD: direct and vague both use bread and melting; insufficient separation.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.sv.0103:direct",
+        "entryId": "legacy.sv.0103",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+        "next": "Delar av ett djur, till exempel musklerna, som människor äter.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/350/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 103,
+          "language": "sv",
+          "answer": "KÖTT"
+        },
+        "gameplayLevel": "easy",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "recovered-draft-not-approved",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Shorter accurate definition; vague remains preparation scenario, distinct.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.sv.0104:direct",
+        "entryId": "legacy.sv.0104",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+        "next": "Mat som spaghetti och makaroner. Den kokas ofta i vatten.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/351/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 104,
+          "language": "sv",
+          "answer": "PASTA"
+        },
+        "gameplayLevel": "easy",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "recovered-draft-not-approved",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Familiar examples and separate fork/sauce scenario, distinct.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.sv.0104:vague",
+        "entryId": "legacy.sv.0104",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås.",
+        "next": "Vid bordet snurrar någon långa trådar runt gaffeln och doppar dem i såsen.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/351/vagueHint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 104,
+          "language": "sv",
+          "answer": "PASTA"
+        },
+        "gameplayLevel": "easy",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "recovered-draft-not-approved",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Familiar examples and separate fork/sauce scenario, distinct.",
+        "exactPrevious": true
+      }
+    ],
+    "conditionalContentIds": [
+      "legacy.sv.0103:direct",
+      "legacy.sv.0104:direct",
+      "legacy.sv.0104:vague"
+    ],
+    "holdContentIds": [
+      "legacy.sv.0098:direct",
+      "legacy.sv.0098:vague",
+      "legacy.sv.0099:direct",
+      "legacy.sv.0101:direct"
+    ],
+    "notRecheckedContentIds": [
+      "legacy.sv.0087:vague",
+      "legacy.sv.0088:vague",
+      "legacy.sv.0091:direct",
+      "legacy.sv.0091:vague",
+      "legacy.sv.0092:direct",
+      "legacy.sv.0093:direct",
+      "legacy.sv.0094:direct",
+      "legacy.sv.0095:direct",
+      "legacy.sv.0097:direct",
+      "legacy.sv.0100:direct",
+      "legacy.sv.0100:vague",
+      "legacy.sv.0105:vague",
+      "legacy.sv.0107:direct",
+      "legacy.sv.0108:direct",
+      "legacy.sv.0109:direct",
+      "legacy.sv.0112:vague",
+      "legacy.sv.0114:direct",
+      "legacy.sv.0116:direct",
+      "legacy.sv.0117:vague",
+      "legacy.sv.0118:direct",
+      "legacy.sv.0119:direct",
+      "legacy.sv.0121:direct",
+      "legacy.sv.0121:vague",
+      "legacy.sv.0122:direct",
+      "legacy.sv.0122:vague",
+      "legacy.sv.0125:vague",
+      "legacy.sv.0127:direct",
+      "shared.extra.blueberry.sv:vague"
+    ],
+    "dedup": {
+      "clueRefsRead": 50,
+      "vocabularyRefsRead": 18,
+      "openPRsRead": 401,
+      "nonDependabotPRFileListings": 374,
+      "filesListed": 3611,
+      "relatedPRJsonBlobsRead": 469,
+      "targetEntryIdOverlapOtherDrafts": 0,
+      "exactTargetNextOverlapCheckedPRs": 0,
+      "overlappingPRSourceRowComparisons": [
+        {
+          "pr": 761,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "607446371f7b023125ee811de910e0c1f5b5f796",
+          "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+          "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+          "headBlob": "7e2f2514d64defd1106506adab6c3682d2f87437",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 761,
+          "path": "content/source/sync-review-successors.json",
+          "base": "607446371f7b023125ee811de910e0c1f5b5f796",
+          "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+          "baseBlob": null,
+          "headBlob": "0ad9a2c3b5af7b3df49a45562145cfb49230be0d",
+          "status": "UNKNOWN",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 733,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "headBlob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 733,
+          "path": "content/source/sync-review-successors.json",
+          "base": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "headBlob": "206333ddb9fbd94b3a555349a928fa18e6fc30c2",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 730,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "baseBlob": null,
+          "headBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 730,
+          "path": "content/source/sync-review-successors.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "baseBlob": "5c8197b88adeab7de20d1df4d61eb3d2df2a6aa2",
+          "headBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 729,
+          "path": "src/content/word-levels.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "a13595e60bd32dc2112642752012d6d0f18900ab",
+          "baseBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "headBlob": "ad93dfa8847d0f768b042e5ccc99c657a45f7f1c",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016",
+            "legacy.en.0226",
+            "legacy.en.0569",
+            "legacy.en.0580",
+            "legacy.sv.0098",
+            "legacy.sv.0099",
+            "legacy.sv.0101",
+            "legacy.sv.0103",
+            "legacy.sv.0104"
+          ],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 679,
+          "path": "src/content/word-levels.json",
+          "base": "c87f8b89e42c85ad1ecc8ef7881ef1ca2fccf251",
+          "head": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6",
+          "baseBlob": "1624be419c4a2f4b67d3baf91a0dca1ea6ae6a2e",
+          "headBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016",
+            "legacy.en.0226",
+            "legacy.en.0569",
+            "legacy.en.0580",
+            "legacy.sv.0098",
+            "legacy.sv.0099",
+            "legacy.sv.0101",
+            "legacy.sv.0103",
+            "legacy.sv.0104"
+          ],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 412,
+          "path": "content/source/icelandic-11.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "365b197739997c11b8da3ae4afaa5f222091cfae",
+          "baseBlob": "17b0db253dd775be5174623e2720885d42d3a92e",
+          "headBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "6"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.11.07",
+              "afterId": "is.ordinary.11.07"
+            }
+          ]
+        },
+        {
+          "pr": 412,
+          "path": "content/source/icelandic-19.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "365b197739997c11b8da3ae4afaa5f222091cfae",
+          "baseBlob": "d6adbd841f0cb7205b124ad3aa0f8a675483b428",
+          "headBlob": "96f375253bceb44eff31e99f9636cebf628d306e",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0580"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "22"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.19.23",
+              "afterId": "is.ordinary.19.23"
+            }
+          ]
+        },
+        {
+          "pr": 412,
+          "path": "content/source/sync-review-successors.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "365b197739997c11b8da3ae4afaa5f222091cfae",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 411,
+          "path": "content/source/icelandic-11.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "c4ed360b1b90646e584dabd2f034d740b5e59244",
+          "baseBlob": "17b0db253dd775be5174623e2720885d42d3a92e",
+          "headBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "6"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.11.07",
+              "afterId": "is.ordinary.11.07"
+            }
+          ]
+        },
+        {
+          "pr": 411,
+          "path": "content/source/icelandic-19.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "c4ed360b1b90646e584dabd2f034d740b5e59244",
+          "baseBlob": "d6adbd841f0cb7205b124ad3aa0f8a675483b428",
+          "headBlob": "96f375253bceb44eff31e99f9636cebf628d306e",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0580"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "22"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.19.23",
+              "afterId": "is.ordinary.19.23"
+            }
+          ]
+        },
+        {
+          "pr": 411,
+          "path": "content/source/sync-review-successors.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "c4ed360b1b90646e584dabd2f034d740b5e59244",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 410,
+          "path": "content/source/icelandic-11.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+          "baseBlob": "17b0db253dd775be5174623e2720885d42d3a92e",
+          "headBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "6"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.11.07",
+              "afterId": "is.ordinary.11.07"
+            }
+          ]
+        },
+        {
+          "pr": 410,
+          "path": "content/source/icelandic-19.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+          "baseBlob": "d6adbd841f0cb7205b124ad3aa0f8a675483b428",
+          "headBlob": "96f375253bceb44eff31e99f9636cebf628d306e",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0580"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "22"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.19.23",
+              "afterId": "is.ordinary.19.23"
+            }
+          ]
+        },
+        {
+          "pr": 410,
+          "path": "content/source/sync-review-successors.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 404,
+          "path": "content/source/sync-review-successors.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "e77058efaf66108d878ef8d9bbbf7ebdd18b4ab4",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 396,
+          "path": "content/source/sync-review-successors.json",
+          "base": "c677132b040bd18187c05be51280b25e15facd1e",
+          "head": "7ed7dbad925c82a2555605ecd86eb107fa555952",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 389,
+          "path": "content/source/sync-review-successors.json",
+          "base": "c677132b040bd18187c05be51280b25e15facd1e",
+          "head": "c038a4367598ef40316d3e6724d2b5ba55bf9ca8",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review-decisions.json",
+          "base": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "b94acf6c8a6f83be69680a3262aa114287e1e09d",
+          "headBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016",
+            "legacy.en.0226",
+            "legacy.en.0569",
+            "legacy.en.0580",
+            "legacy.sv.0098",
+            "legacy.sv.0099",
+            "legacy.sv.0101",
+            "legacy.sv.0103",
+            "legacy.sv.0104"
+          ],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/en.json",
+          "base": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "d4b085d2edd1ccac021008d3b4e871c0c17ae7ed",
+          "headBlob": "01e11421b797f54e0263889199772f11da17913a",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0226",
+            "legacy.en.0569",
+            "legacy.en.0580"
+          ],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/sv.json",
+          "base": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "5d00b0fd3c3573cf9fafb8581bb3f2bd2eabcee0",
+          "headBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.sv.0098",
+            "legacy.sv.0099",
+            "legacy.sv.0101",
+            "legacy.sv.0103",
+            "legacy.sv.0104"
+          ],
+          "rowsAtPaths": []
+        }
+      ],
+      "limitation": "Some old PR bases are NOT_FOUND or UNKNOWN (#761 successors); relevant current/head target IDs absent. Recheck on receiver base."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 11,
+      "rawEntries": 104,
+      "correctionRows": 81,
+      "lookups": 1040,
+      "unchangedNonClueProperties": true,
+      "sourceHashesVerified": true,
+      "exactOriginalHistory": true,
+      "fullQA": false,
+      "levelIdentityVerified": true,
+      "proof": [
+        {
+          "entryId": "legacy.sv.0098",
+          "beforeSha256": "5e0e759b154f2367a524dea76200a3816d97a075925c34567e0a5e124e273e41",
+          "afterSha256": "8e64dfbd47cf3d29955c2fb14e5e7b4678df0bcd534f3ad96ca26bdfe5e9ee50",
+          "level": "easy"
+        },
+        {
+          "entryId": "legacy.sv.0099",
+          "beforeSha256": "2d724bbdf028c638e72d8b7cea7ddd4eca16b31da8690b1092e5f978b25de545",
+          "afterSha256": "0e1f7aeb786fb2eba9376ffb05ad60f32df66ae81bd113986bebdca8c0d285a8",
+          "level": "easy"
+        },
+        {
+          "entryId": "legacy.sv.0101",
+          "beforeSha256": "be198df7763a227d9986de2c3d8c6258ccbbe084b23ba327fe3a08aa6887611a",
+          "afterSha256": "e88f9855212bc2896abbfe7fdcc2a27bddd5d2de01560881f094b3c62b055394",
+          "level": "easy"
+        },
+        {
+          "entryId": "legacy.sv.0103",
+          "beforeSha256": "900c4f97ebcbcbd79cd2e896d8791e28369981b464f46c486a26f1a6d43f9b5c",
+          "afterSha256": "fff995491cd82569cb9cf0819c3a20f016611da889c09ab0469722ea7fd397ba",
+          "level": "easy"
+        },
+        {
+          "entryId": "legacy.sv.0104",
+          "beforeSha256": "110327a0fd840c51a38e8caf4422bd871f29760d702b1c4b67a087d3a9e1ac9c",
+          "afterSha256": "e706de0daa785434a4203baa9c3ae8a86892fb85b2668b4a9e83caee6af9a255",
+          "level": "easy"
+        }
+      ],
+      "lookupDiff": [
+        {
+          "id": "legacy.sv.0098",
+          "exactNativeOnly": false,
+          "diff": [
+            {
+              "id": "legacy.sv.0098",
+              "lang": "sv",
+              "previous": {
+                "hint": "En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.",
+                "vagueHint": "I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked."
+              },
+              "next": {
+                "hint": "En maträtt med mycket vätska som man ofta äter med sked.",
+                "vagueHint": "I skålen flyter brödbiten upp. Barnet fångar den med skeden."
+              },
+              "equivalent": "legacy.sv.0098"
+            },
+            {
+              "id": "core.soup.en",
+              "lang": "sv",
+              "previous": {
+                "hint": "En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.",
+                "vagueHint": "I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked."
+              },
+              "next": {
+                "hint": "En maträtt med mycket vätska som man ofta äter med sked.",
+                "vagueHint": "I skålen flyter brödbiten upp. Barnet fångar den med skeden."
+              },
+              "equivalent": "legacy.sv.0098"
+            },
+            {
+              "id": "core.soup.sr",
+              "lang": "sv",
+              "previous": {
+                "hint": "En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.",
+                "vagueHint": "I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked."
+              },
+              "next": {
+                "hint": "En maträtt med mycket vätska som man ofta äter med sked.",
+                "vagueHint": "I skålen flyter brödbiten upp. Barnet fångar den med skeden."
+              },
+              "equivalent": "legacy.sv.0098"
+            }
+          ]
+        },
+        {
+          "id": "legacy.sv.0099",
+          "exactNativeOnly": false,
+          "diff": [
+            {
+              "id": "legacy.sv.0099",
+              "lang": "sv",
+              "previous": {
+                "hint": "Små korn från en sädessort som ofta kokas och äts till mat.",
+                "vagueHint": "Före tillagningen mäter kocken upp kornen och sköljer dem innan de hamnar i kastrullen."
+              },
+              "next": {
+                "hint": "Små korn från en växt. De kokas och äts ofta till en gryta.",
+                "vagueHint": "Före tillagningen mäter kocken upp kornen och sköljer dem innan de hamnar i kastrullen."
+              },
+              "equivalent": "legacy.sv.0099"
+            },
+            {
+              "id": "core.rice.en",
+              "lang": "sv",
+              "previous": {
+                "hint": "Små korn från en sädessort som ofta kokas och äts till mat.",
+                "vagueHint": "Före tillagningen mäter kocken upp kornen och sköljer dem innan de hamnar i kastrullen."
+              },
+              "next": {
+                "hint": "Små korn från en växt. De kokas och äts ofta till en gryta.",
+                "vagueHint": "Före tillagningen mäter kocken upp kornen och sköljer dem innan de hamnar i kastrullen."
+              },
+              "equivalent": "legacy.sv.0099"
+            },
+            {
+              "id": "core.rice.sr",
+              "lang": "sv",
+              "previous": {
+                "hint": "Små korn från en sädessort som ofta kokas och äts till mat.",
+                "vagueHint": "Före tillagningen mäter kocken upp kornen och sköljer dem innan de hamnar i kastrullen."
+              },
+              "next": {
+                "hint": "Små korn från en växt. De kokas och äts ofta till en gryta.",
+                "vagueHint": "Före tillagningen mäter kocken upp kornen och sköljer dem innan de hamnar i kastrullen."
+              },
+              "equivalent": "legacy.sv.0099"
+            }
+          ]
+        },
+        {
+          "id": "legacy.sv.0101",
+          "exactNativeOnly": true,
+          "diff": [
+            {
+              "id": "legacy.sv.0101",
+              "lang": "sv",
+              "previous": {
+                "hint": "Ett bredbart mjölkfett som framställs genom att grädde kärnas.",
+                "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+              },
+              "next": {
+                "hint": "Ett pålägg av grädde som kan bredas på bröd eller smältas i en stekpanna.",
+                "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+              },
+              "equivalent": "legacy.sv.0101"
+            }
+          ]
+        },
+        {
+          "id": "legacy.sv.0103",
+          "exactNativeOnly": true,
+          "diff": [
+            {
+              "id": "legacy.sv.0103",
+              "lang": "sv",
+              "previous": {
+                "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+                "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+              },
+              "next": {
+                "hint": "Delar av ett djur, till exempel musklerna, som människor äter.",
+                "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+              },
+              "equivalent": "legacy.sv.0103"
+            }
+          ]
+        },
+        {
+          "id": "legacy.sv.0104",
+          "exactNativeOnly": true,
+          "diff": [
+            {
+              "id": "legacy.sv.0104",
+              "lang": "sv",
+              "previous": {
+                "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+                "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+              },
+              "next": {
+                "hint": "Mat som spaghetti och makaroner. Den kokas ofta i vatten.",
+                "vagueHint": "Vid bordet snurrar någon långa trådar runt gaffeln och doppar dem i såsen."
+              },
+              "equivalent": "legacy.sv.0104"
+            }
+          ]
+        }
+      ],
+      "scope": "Existing exact review adapter and exercises.ts on targeted subset; not full canonical build, GitHub QA or live. Selected EN 3 fields; SV each pair tested independently."
+    },
+    "handoff": "Prepared only; existing release owner :00, current #731/#794 B1 and #798/#799 reservations; no new PR, source write, activation approval or release. Receiver must validate exact current main, full build and QA, owner approval and live. Combine with prior eligible SV pairs only after revalidating all previous values and scope.",
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "entryId": "legacy.sv.0103",
+            "conceptId": "legacy.sv.0103",
+            "displayWord": "KÖTT",
+            "previous": {
+              "hint": "Ätliga delar av djur, framför allt muskler, som används till mat.",
+              "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+            },
+            "reviewed": {
+              "hint": "Delar av ett djur, till exempel musklerna, som människor äter.",
+              "vagueHint": "Kan skäras till biffar, malas till färs eller få koka länge i en gryta."
+            }
+          },
+          {
+            "entryId": "legacy.sv.0104",
+            "conceptId": "legacy.sv.0104",
+            "displayWord": "PASTA",
+            "previous": {
+              "hint": "Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.",
+              "vagueHint": "På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås."
+            },
+            "reviewed": {
+              "hint": "Mat som spaghetti och makaroner. Den kokas ofta i vatten.",
+              "vagueHint": "Vid bordet snurrar någon långa trådar runt gaffeln och doppar dem i såsen."
+            }
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "24bee8eec2d10d86cdfbb6516e6df48afc76d5fe"
+      }
+    ],
+    "historicalSourceEvidence": {
+      "journal": [
+        7668871294,
+        7671183575
+      ],
+      "pairDigests": [
+        {
+          "entryId": "legacy.sv.0098",
+          "beforeSha256": "5e0e759b154f2367a524dea76200a3816d97a075925c34567e0a5e124e273e41",
+          "afterSha256": "8e64dfbd47cf3d29955c2fb14e5e7b4678df0bcd534f3ad96ca26bdfe5e9ee50",
+          "level": "easy"
+        },
+        {
+          "entryId": "legacy.sv.0099",
+          "beforeSha256": "2d724bbdf028c638e72d8b7cea7ddd4eca16b31da8690b1092e5f978b25de545",
+          "afterSha256": "0e1f7aeb786fb2eba9376ffb05ad60f32df66ae81bd113986bebdca8c0d285a8",
+          "level": "easy"
+        },
+        {
+          "entryId": "legacy.sv.0101",
+          "beforeSha256": "be198df7763a227d9986de2c3d8c6258ccbbe084b23ba327fe3a08aa6887611a",
+          "afterSha256": "e88f9855212bc2896abbfe7fdcc2a27bddd5d2de01560881f094b3c62b055394",
+          "level": "easy"
+        },
+        {
+          "entryId": "legacy.sv.0103",
+          "beforeSha256": "900c4f97ebcbcbd79cd2e896d8791e28369981b464f46c486a26f1a6d43f9b5c",
+          "afterSha256": "fff995491cd82569cb9cf0819c3a20f016611da889c09ab0469722ea7fd397ba",
+          "level": "easy"
+        },
+        {
+          "entryId": "legacy.sv.0104",
+          "beforeSha256": "110327a0fd840c51a38e8caf4422bd871f29760d702b1c4b67a087d3a9e1ac9c",
+          "afterSha256": "e706de0daa785434a4203baa9c3ae8a86892fb85b2668b4a9e83caee6af9a255",
+          "level": "easy"
+        }
+      ]
+    },
+    "next": "legacy.sv.0108 HONUNG / .0109 KEX / .0112 SKINKA; skip prior holds .0100/.0105/.0107."
   }
 }
