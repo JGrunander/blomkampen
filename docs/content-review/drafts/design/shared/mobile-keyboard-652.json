@@ -196,5 +196,151 @@
       "executedBrowser": false
     },
     "next": "Copilot after #794 gates: normal code PR, measure 320x568,390x844,430x932 normal/fullscreen, short upper container 190/245px, sv/en main/Dela; preserve bottom keyboard, fully visible flower and hint, header and manual zoom. If not needed retain hold; no additional PR now."
+  },
+  "revalidation20261223_0630": {
+    "status": "HOLD; concrete code delta verified, not active QA, main or live",
+    "observedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "exactHistoricalBase": "00dfe234889e108ae045ac6ae6a487a8874a63d4",
+    "exactCandidateHead": "c60f9c6d727396b58065e487e198ab9d28639d79",
+    "mainBlob": "fc37a7b5fb3868edcc85e3ef9c26526d37551084",
+    "candidateBlob": "06ca0da874118ec4256844b9e22b6f7a8893a1b3",
+    "corrected759Blob": "053fc815199cde81233de7ee7e817930a9c8cb0f",
+    "actual759Blob": "0b52b032115ade7b4bf9b68b2b34371a4b093d56",
+    "keyboardSourceBlob": "7e2eebcdc83042c4b71706a5a4e566b87cf52fcb",
+    "compare": {
+      "ahead": 1,
+      "behind": 19,
+      "files": [
+        {
+          "filename": "src/index.css",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 4,
+          "changes": 13,
+          "previous_filename": null
+        }
+      ]
+    },
+    "sourceDelta": [
+      {
+        "entryId": "A10/#652",
+        "field": "portrait-auto-default-keys-and-placeholder",
+        "operation": "replace",
+        "previous": "    width: 100%;\n    max-width: none;\n  }\n  .word-game-shell[data-size-mode=\"auto\"] [data-game-keyboard][data-letter-size=\"1\"] [data-testid=\"letter-row\"] > div > button:first-child {\n    min-height: 51px;\n    font-size: 1.25rem;\n  }\n}\n",
+        "next": "    width: 100%;\n    max-width: none;\n  }\n  .word-game-shell[data-size-mode=\"auto\"] [data-game-keyboard][data-letter-size=\"1\"] [data-testid=\"letter-row\"] > div > :first-child {\n    min-height: clamp(51px, 7.5dvh, 58px);\n    font-size: 1.35rem;\n  }\n  .word-game-shell[data-fullscreen][data-size-mode=\"auto\"]\n    [data-game-keyboard][data-letter-size=\"1\"] [data-testid=\"letter-row\"] > div > :first-child {\n    min-height: clamp(54px, 8dvh, 62px);\n    font-size: 1.4rem;\n  }\n}\n"
+      },
+      {
+        "entryId": "A10/#652",
+        "field": "portrait-auto-control-padding",
+        "operation": "replace",
+        "previous": "    margin-block-start: 0;\n  }\n  .word-game-shell[data-size-mode=\"auto\"] .main-keyboard-controls {\n    padding-block: clamp(18px, 3dvh, 26px);\n  }\n}\n",
+        "next": "    margin-block-start: 0;\n  }\n  .word-game-shell[data-size-mode=\"auto\"] .main-keyboard-controls {\n    padding-block: 6px;\n  }\n}\n"
+      }
+    ],
+    "checks": [
+      {
+        "name": "main CSS matches original before blob",
+        "ok": true
+      },
+      {
+        "name": "candidate CSS matches original after blob",
+        "ok": true
+      },
+      {
+        "name": "two hunks only",
+        "ok": true
+      },
+      {
+        "name": "unique prior hunk 0",
+        "ok": true
+      },
+      {
+        "name": "candidate next hunk 0",
+        "ok": true
+      },
+      {
+        "name": "corrected #759 next hunk 0",
+        "ok": true
+      },
+      {
+        "name": "actual #759 next hunk 0",
+        "ok": true
+      },
+      {
+        "name": "unique prior hunk 1",
+        "ok": true
+      },
+      {
+        "name": "candidate next hunk 1",
+        "ok": true
+      },
+      {
+        "name": "corrected #759 next hunk 1",
+        "ok": true
+      },
+      {
+        "name": "actual #759 next hunk 1",
+        "ok": true
+      },
+      {
+        "name": "whole candidate reconstructed byte-for-byte",
+        "ok": true
+      },
+      {
+        "name": "comparison exact main",
+        "ok": true
+      },
+      {
+        "name": "one changed source file",
+        "ok": true
+      },
+      {
+        "name": "placeholder span exists",
+        "ok": true
+      },
+      {
+        "name": "Asian scripts use CharacterInput",
+        "ok": true
+      },
+      {
+        "name": "alternate-letter control separate sibling",
+        "ok": true
+      },
+      {
+        "name": "CSS scoped <=480 portrait",
+        "ok": true
+      }
+    ],
+    "dedup": "Same two keyboard hunks in #639/#649/#652 and actual as well as corrected #759; choose only one normal code PR in the authorized stage. #339 modifies separate KeyboardLayoutToggle.css; #704/#734/#641 did not change index.css; #772 index.css patch did not contain these keyboard hunks. Historical review not exhaustive; recheck all relevant refs before actual PR. Preserve A25/#649 conditional flower delta separately; not required for A10.",
+    "newFinding": "Selector intentionally includes first-child span for masked letters as well as main buttons; variant-letter toggle is a separate sibling, not to be resized. zh-Hans/ja/ko go through separate CharacterInput, so these changes do not demonstrate Asian keyboard sizing. A17 remains separate. No claim that all scripts have larger keys.",
+    "browserAcceptance": {
+      "executed": false,
+      "selector": "[data-game-keyboard][data-letter-size=\"1\"] [data-testid=\"letter-row\"] > div > :first-child",
+      "scope": "Use existing Playwright harness, / and /dela full game plus sv/en editions; actual app routes from latest route registry. Verify actual CSS viewport after fullscreen transition.",
+      "viewportCases": [
+        {
+          "width": 320,
+          "height": 568,
+          "normalMinPx": 51,
+          "fullscreenMinPx": 54
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "normalMinPx": 58,
+          "fullscreenMinPx": 62
+        },
+        {
+          "width": 430,
+          "height": 932,
+          "normalMinPx": 58,
+          "fullscreenMinPx": 62
+        }
+      ],
+      "expected": "computed min-height clamp(51px,7.5dvh,58px) normal and clamp(54px,8dvh,62px) fullscreen, font 1.35rem / 1.4rem; values conditional on actual viewport and root font. Controls padding 6px. Test alphabetical/QWERTY, 3/4/5/6 rows, sv/en, hidden letter spans and alternate-letter menu; assert visible keys and placeholder heights equal for equivalent row, variant sibling remains usable, guessing and undo correct, no clipped controls, flower/hint/image accessible within intended scrolling upper area. Compare desktop, landscape, 481px portrait, manual zoom and non-default letter size to baseline; don't assert changed values outside scope. Asian CharacterInput smoke test only, preserve A17. No new media.",
+      "gates": "Full exact base/head QA, no P1/P2, owner approval, central exclusive release and live proof when B1 stage permits."
+    },
+    "next": "Copilot: re-use exact existing two-hunk delta only once, after #794 and reservation permit. Do not copy entire CSS or old PR. No new tests executed in this pass.",
+    "activationApproved": false
   }
 }
