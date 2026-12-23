@@ -2010,5 +2010,29 @@
     ],
     "executed": "13/13 fixture cases; 12/12 real Playwright clicks on synthetic Hear button",
     "remaining": "Actual DOM integration: detect complete ancestor matrix/preview transform rather than fixture-supplied scale, safe row selection and cleanup on real resize/round/feedback/hint/zoom changes, preserve focus and scroll, verify actual count/picture layouts, Beginner ordering separately, actual sv/en shared routes and exact required QA. No runtime source, media, activation or live change."
+  },
+  "neutralAnswerCardColor20261223": {
+    "status": "Existing isolated historical code candidate found; exact hunk contexts checked against fetched main; not applied, approved, runtime-tested or published",
+    "userOrder": "Match neutral Språklekar answer cards to Spela upp/Play control edge exactly; keep white background, green correct, red incorrect, focus and existing geometry. Common component all affected routes and languages.",
+    "visualReference": "#EFE3F5 (reference only; actual implementation uses existing shared color token)",
+    "before": "border-teal-800",
+    "after": "border-purple-100",
+    "sourceCommit": "32e21b892c332425760b08494e1b13796ee5b81a",
+    "sourceUrl": "https://github.com/JGrunander/blomkampen/commit/32e21b892c332425760b08494e1b13796ee5b81a",
+    "files": [
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "observedMainBlob": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+        "candidateBlob": "5250620022754cae5506f71241071f98667b4fe2",
+        "allOldHunkContextsMatch": true
+      },
+      {
+        "path": "e2e/objectSoundVariation.spec.ts",
+        "observedMainBlob": "c8bc5dde4474d5bfacc554e8cd22c411bf592478",
+        "candidateBlob": "89a0bf1e05014b35637ce0302f4def46de89ffac",
+        "allOldHunkContextsMatch": true
+      }
+    ],
+    "integration": "Reuse exact patch through Copilot/authorized existing manual PR route; do not overwrite intervening changes. Keep separate subdelta from geometry for diagnosis. Test neutral/replay computed color equality, keyboard focus, green correct/red wrong, mobile/iPad/desktop and shared routes; exact current head/base full QA, owner approval, Cloudflare live receipts. No duplicate package, no change to activationApproved."
   }
 }
