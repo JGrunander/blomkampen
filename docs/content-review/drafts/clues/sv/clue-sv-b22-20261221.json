@@ -149,7 +149,7 @@
       "entryId": "legacy.sv.0470",
       "conceptId": "legacy.sv.0470",
       "displayWord": "KARATE",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -160,12 +160,51 @@
       "next": "En kampsport där man tränar kontrollerade slag, sparkar och försvar.",
       "reviewNote": "Fullständig, naturlig mening och tydligare barnvänlig innebörd.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "draft-not-approved",
+      "status": "conditional-source-prepared-hold-release-order-history-exact-approval",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "KARATE"
+      ],
+      "originalStatus": "draft-not-approved",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0470",
+        "legacy.sr.0470",
+        "extension.fr.sv.0470",
+        "shared.next.0470.de",
+        "shared.next.0470.es",
+        "shared.next.0470.zh-Hans",
+        "shared.next.0470.ja",
+        "shared.next.0470.ko",
+        "legacy.sv.0470.fi"
+      ]
     },
     {
       "contentId": "legacy.sv.0471:direct",
@@ -183,9 +222,9 @@
       "next": "En lagsport där spelarna passar med händerna och försöker kasta bollen i mål.",
       "reviewNote": "Förklarar både lagspel och mål utan telegramstil.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "held-reconcile-existing-candidates",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [
         {
           "ref": "draft/launch-sv-ordinary-clues-20261212",
@@ -203,14 +242,74 @@
         }
       ],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "HANDBOLL"
+      ],
+      "originalStatus": "held-reconcile-existing-candidates",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0471",
+        "legacy.sr.0471",
+        "extension.fr.sv.0471",
+        "shared.next.0471.de",
+        "shared.next.0471.es",
+        "shared.next.0471.zh-Hans",
+        "shared.next.0471.ja",
+        "shared.next.0471.ko",
+        "legacy.sv.0471.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "Lagsport där spelarna passar med händerna och försöker kasta bollen i motståndarnas mål.",
+            "kind": "different",
+            "field": "hint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "Lagsport där spelarna passar med händerna och försöker kasta bollen i motståndarnas mål.",
+            "kind": "different",
+            "field": "hint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0473:direct",
       "entryId": "legacy.sv.0473",
       "conceptId": "legacy.sv.0473",
       "displayWord": "RIDNING",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -221,19 +320,58 @@
       "next": "Att sitta på en häst och styra den med tyglar, kropp och ben.",
       "reviewNote": "Naturligare språk och konkret men korrekt styrning.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "draft-not-approved",
+      "status": "conditional-source-prepared-hold-release-order-history-exact-approval",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "RIDNING"
+      ],
+      "originalStatus": "draft-not-approved",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0473",
+        "legacy.sr.0473",
+        "extension.fr.sv.0473",
+        "shared.next.0473.de",
+        "shared.next.0473.es",
+        "shared.next.0473.zh-Hans",
+        "shared.next.0473.ja",
+        "shared.next.0473.ko",
+        "legacy.sv.0473.fi"
+      ]
     },
     {
       "contentId": "legacy.sv.0474:vague",
       "entryId": "legacy.sv.0474",
       "conceptId": "legacy.sv.0474",
       "displayWord": "INNEBANDY",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -244,9 +382,9 @@
       "next": "Den håliga plastbollen far snabbt mellan klubborna längs golvet i en idrottshall.",
       "reviewNote": "Mer scenbaserad och mindre kopia av den direkta ledtråden.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "held-reconcile-existing-candidates",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [
         {
           "ref": "draft/launch-sv-ordinary-clues-20261212",
@@ -264,14 +402,74 @@
         }
       ],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "INNEBANDY"
+      ],
+      "originalStatus": "held-reconcile-existing-candidates",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "extension.fr.sv.0474",
+        "shared.next.0474.en",
+        "shared.next.0474.sr",
+        "shared.next.0474.de",
+        "shared.next.0474.es",
+        "shared.next.0474.zh-Hans",
+        "shared.next.0474.ja",
+        "shared.next.0474.ko",
+        "legacy.sv.0474.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "På planen kan bollen rulla fort. Tittar du nära ser du flera små hål genom plasten.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "På planen kan bollen rulla fort. Tittar du nära ser du flera små hål genom plasten.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0476:vague",
       "entryId": "legacy.sv.0476",
       "conceptId": "legacy.sv.0476",
       "displayWord": "BADMINTON",
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -282,9 +480,9 @@
       "next": "Den fjäderklädda bollen bromsar i luften och kan flyga högt över nätet.",
       "reviewNote": "Beskriver ett kännetecknande förlopp utan att upprepa direktdefinitionen.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "held-reconcile-existing-candidates",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [
         {
           "ref": "draft/launch-sv-ordinary-clues-20261212",
@@ -302,7 +500,67 @@
         }
       ],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "hard",
+      "legacyDifficulty": "hard",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "BADMINTON"
+      ],
+      "originalStatus": "held-reconcile-existing-candidates",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0476",
+        "legacy.sr.0476",
+        "extension.fr.sv.0476",
+        "shared.next.0476.de",
+        "shared.next.0476.es",
+        "shared.next.0476.zh-Hans",
+        "shared.next.0476.ja",
+        "shared.next.0476.ko",
+        "legacy.sv.0476.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "Det du slår iväg kan se ut som en liten vit kjol som snabbt bromsar i luften.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "Det du slår iväg kan se ut som en liten vit kjol som snabbt bromsar i luften.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0477:direct",
@@ -320,19 +578,58 @@
       "next": "En idrott där två personer försöker träffa varandra med särskilda, smala svärd.",
       "reviewNote": "Fullständig mening och tydligare spelmål.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "draft-not-approved",
+      "status": "conditional-source-prepared-hold-release-order-history-exact-approval",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "hard",
+      "legacyDifficulty": "hard",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "FÄKTNING"
+      ],
+      "originalStatus": "draft-not-approved",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0477",
+        "legacy.sr.0477",
+        "extension.fr.sv.0477",
+        "shared.next.0477.de",
+        "shared.next.0477.es",
+        "shared.next.0477.zh-Hans",
+        "shared.next.0477.ja",
+        "shared.next.0477.ko",
+        "legacy.sv.0477.fi"
+      ]
     },
     {
       "contentId": "legacy.sv.0479:direct",
       "entryId": "legacy.sv.0479",
       "conceptId": "legacy.sv.0479",
       "displayWord": "BROTTNING",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -343,19 +640,79 @@
       "next": "En kampsport där man använder grepp och balans för att få kontroll över en motståndare på en matta.",
       "reviewNote": "Förklarar sporten utan att antyda slag.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "draft-not-approved",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "BROTTNING"
+      ],
+      "originalStatus": "draft-not-approved",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0479",
+        "legacy.sr.0479",
+        "extension.fr.sv.0479",
+        "shared.next.0479.de",
+        "shared.next.0479.es",
+        "shared.next.0479.zh-Hans",
+        "shared.next.0479.ja",
+        "shared.next.0479.ko",
+        "legacy.sv.0479.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "På mattan försöker den ena komma runt den andra och hålla balansen.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "På mattan försöker den ena komma runt den andra och hålla balansen.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0479:vague",
       "entryId": "legacy.sv.0479",
       "conceptId": "legacy.sv.0479",
       "displayWord": "BROTTNING",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -366,9 +723,9 @@
       "next": "På mattan försöker en deltagare få den andres båda skuldror mot underlaget.",
       "reviewNote": "Konkret scen som skiljer sig från direktdefinitionen.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "held-reconcile-existing-candidates",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [
         {
           "ref": "draft/launch-sv-ordinary-clues-20261212",
@@ -386,14 +743,74 @@
         }
       ],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "BROTTNING"
+      ],
+      "originalStatus": "held-reconcile-existing-candidates",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0479",
+        "legacy.sr.0479",
+        "extension.fr.sv.0479",
+        "shared.next.0479.de",
+        "shared.next.0479.es",
+        "shared.next.0479.zh-Hans",
+        "shared.next.0479.ja",
+        "shared.next.0479.ko",
+        "legacy.sv.0479.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "På mattan försöker den ena komma runt den andra och hålla balansen.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "På mattan försöker den ena komma runt den andra och hålla balansen.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0480:direct",
       "entryId": "legacy.sv.0480",
       "conceptId": "legacy.sv.0480",
       "displayWord": "SEGLING",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -404,19 +821,58 @@
       "next": "Att styra en båt som drivs framåt av vinden i seglen.",
       "reviewNote": "Förklarar orsak och handling i naturligt språk.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "draft-not-approved",
+      "status": "conditional-source-prepared-hold-release-order-history-exact-approval",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "SEGLING"
+      ],
+      "originalStatus": "draft-not-approved",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0480",
+        "legacy.sr.0480",
+        "extension.fr.sv.0480",
+        "shared.next.0480.de",
+        "shared.next.0480.es",
+        "shared.next.0480.zh-Hans",
+        "shared.next.0480.ja",
+        "shared.next.0480.ko",
+        "legacy.sv.0480.fi"
+      ]
     },
     {
       "contentId": "legacy.sv.0481:vague",
       "entryId": "legacy.sv.0481",
       "conceptId": "legacy.sv.0481",
       "displayWord": "BORDTENNIS",
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -427,9 +883,9 @@
       "next": "Den lilla bollen studsar snabbt på bordet på varsin sida om det låga nätet.",
       "reviewNote": "Mer indirekt rörelsescen; mindre upprepning av direktledtråden.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "held-reconcile-existing-candidates",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [
         {
           "ref": "draft/launch-sv-ordinary-clues-20261212",
@@ -447,7 +903,67 @@
         }
       ],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "hard",
+      "legacyDifficulty": "hard",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "BORDTENNIS"
+      ],
+      "originalStatus": "held-reconcile-existing-candidates",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0481",
+        "legacy.sr.0481",
+        "extension.fr.sv.0481",
+        "shared.next.0481.de",
+        "shared.next.0481.es",
+        "shared.next.0481.zh-Hans",
+        "shared.next.0481.ja",
+        "shared.next.0481.ko",
+        "legacy.sv.0481.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "Bollen är så liten att den ryms i handen. Spelarna står på var sin sida av ett bord.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "Bollen är så liten att den ryms i handen. Spelarna står på var sin sida av ett bord.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0482:direct",
@@ -465,12 +981,72 @@
       "next": "En grupp idrotter med grenar som löpning, hopp och kast.",
       "reviewNote": "Tydliggör att ordet omfattar flera grenar.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "draft-not-approved",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "hard",
+      "legacyDifficulty": "hard",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "FRIIDROTT"
+      ],
+      "originalStatus": "draft-not-approved",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0482",
+        "legacy.sr.0482",
+        "extension.fr.sv.0482",
+        "shared.next.0482.de",
+        "shared.next.0482.es",
+        "shared.next.0482.zh-Hans",
+        "shared.next.0482.ja",
+        "shared.next.0482.ko",
+        "legacy.sv.0482.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "På samma tävling kan någon springa fort, hoppa långt eller försöka kasta långt.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "På samma tävling kan någon springa fort, hoppa långt eller försöka kasta långt.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0482:vague",
@@ -488,9 +1064,9 @@
       "next": "På samma tävling kan någon sprinta hundra meter medan en annan hoppar över en ribba eller kastar en kula.",
       "reviewNote": "Barnvänlig tävlingsscen i stället för en andra definition.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "held-reconcile-existing-candidates",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [
         {
           "ref": "draft/launch-sv-ordinary-clues-20261212",
@@ -508,14 +1084,74 @@
         }
       ],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "hard",
+      "legacyDifficulty": "hard",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "FRIIDROTT"
+      ],
+      "originalStatus": "held-reconcile-existing-candidates",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0482",
+        "legacy.sr.0482",
+        "extension.fr.sv.0482",
+        "shared.next.0482.de",
+        "shared.next.0482.es",
+        "shared.next.0482.zh-Hans",
+        "shared.next.0482.ja",
+        "shared.next.0482.ko",
+        "legacy.sv.0482.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "På samma tävling kan någon springa fort, hoppa långt eller försöka kasta långt.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "På samma tävling kan någon springa fort, hoppa långt eller försöka kasta långt.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0483:direct",
       "entryId": "legacy.sv.0483",
       "conceptId": "legacy.sv.0483",
       "displayWord": "BOXNING",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -526,19 +1162,58 @@
       "next": "En kampsport där två personer använder vadderade handskar och tävlar i en ring.",
       "reviewNote": "Fullständig mening och tydligare, neutral beskrivning.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "draft-not-approved",
+      "status": "conditional-source-prepared-hold-release-order-history-exact-approval",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "BOXNING"
+      ],
+      "originalStatus": "draft-not-approved",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0483",
+        "legacy.sr.0483",
+        "extension.fr.sv.0483",
+        "shared.next.0483.de",
+        "shared.next.0483.es",
+        "shared.next.0483.zh-Hans",
+        "shared.next.0483.ja",
+        "shared.next.0483.ko",
+        "legacy.sv.0483.fi"
+      ]
     },
     {
       "contentId": "legacy.sv.0483:vague",
       "entryId": "legacy.sv.0483",
       "conceptId": "legacy.sv.0483",
       "displayWord": "BOXNING",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -549,19 +1224,58 @@
       "next": "En rond börjar när klockan ringer och mellan ronderna vilar deltagarna i varsitt hörn.",
       "reviewNote": "Meningsfull indirekt scen utan facitläckage.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "draft-not-approved",
+      "status": "conditional-source-prepared-hold-release-order-history-exact-approval",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "BOXNING"
+      ],
+      "originalStatus": "draft-not-approved",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0483",
+        "legacy.sr.0483",
+        "extension.fr.sv.0483",
+        "shared.next.0483.de",
+        "shared.next.0483.es",
+        "shared.next.0483.zh-Hans",
+        "shared.next.0483.ja",
+        "shared.next.0483.ko",
+        "legacy.sv.0483.fi"
+      ]
     },
     {
       "contentId": "legacy.sv.0484:direct",
       "entryId": "legacy.sv.0484",
       "conceptId": "legacy.sv.0484",
       "displayWord": "SURFING",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -572,19 +1286,79 @@
       "next": "Att stå på en bräda och hålla balansen medan man glider på en våg.",
       "reviewNote": "Ersätter bildligt uttryck med tydligt barnspråk.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "draft-not-approved",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "SURFING"
+      ],
+      "originalStatus": "draft-not-approved",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0484",
+        "legacy.sr.0484",
+        "extension.fr.sv.0484",
+        "shared.next.0484.de",
+        "shared.next.0484.es",
+        "shared.next.0484.zh-Hans",
+        "shared.next.0484.ja",
+        "shared.next.0484.ko",
+        "legacy.sv.0484.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "Du försöker resa dig och hålla balansen när vågen för dig mot stranden.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "Du försöker resa dig och hålla balansen när vågen för dig mot stranden.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0484:vague",
       "entryId": "legacy.sv.0484",
       "conceptId": "legacy.sv.0484",
       "displayWord": "SURFING",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-53706f7274"
       ],
@@ -595,9 +1369,9 @@
       "next": "En våg lyfter brädan medan personen försöker hålla sig upprätt hela vägen mot stranden.",
       "reviewNote": "Mer scenbaserad och tydligt skild från direktledtråden.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "held-reconcile-existing-candidates",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [
         {
           "ref": "draft/launch-sv-ordinary-clues-20261212",
@@ -615,7 +1389,67 @@
         }
       ],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "easy",
+      "legacyDifficulty": "easy",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "SURFING"
+      ],
+      "originalStatus": "held-reconcile-existing-candidates",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0484",
+        "legacy.sr.0484",
+        "extension.fr.sv.0484",
+        "shared.next.0484.de",
+        "shared.next.0484.es",
+        "shared.next.0484.zh-Hans",
+        "shared.next.0484.ja",
+        "shared.next.0484.ko",
+        "legacy.sv.0484.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "Du försöker resa dig och hålla balansen när vågen för dig mot stranden.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "Du försöker resa dig och hålla balansen när vågen för dig mot stranden.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0485:direct",
@@ -633,12 +1467,72 @@
       "next": "En tävling där deltagarna först simmar, sedan cyklar och till sist springer.",
       "reviewNote": "Fullständig mening och korrekt ordningsföljd.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "draft-not-approved",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "hard",
+      "legacyDifficulty": "hard",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "TRIATLON"
+      ],
+      "originalStatus": "draft-not-approved",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0485",
+        "legacy.sr.0485",
+        "extension.fr.sv.0485",
+        "shared.next.0485.de",
+        "shared.next.0485.es",
+        "shared.next.0485.zh-Hans",
+        "shared.next.0485.ja",
+        "shared.next.0485.ko",
+        "legacy.sv.0485.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "I början är deltagarna i vattnet. Sedan byter de utrustning och tar sig den sista biten till fots.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "I början är deltagarna i vattnet. Sedan byter de utrustning och tar sig den sista biten till fots.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0485:vague",
@@ -656,9 +1550,9 @@
       "next": "Efter målgången har deltagaren hunnit bli både blöt, cykla långt och springa.",
       "reviewNote": "Bevarar en lösbar indirekt ledtråd utan att återge samma sekvens som direkttexten.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
-      "status": "held-reconcile-existing-candidates",
+      "status": "held-reconcile-existing-candidates-complete-pair",
       "activationApproved": false,
-      "baselineVerification": "Exact previous value, answer, concept and level match source and catalog at base; no existing launch adapter entry",
+      "baselineVerification": "Exact previous in current editorial source and built catalog; exact stable identity, accepted answer and independent current word level; original before/after in 7899502910 and duplicate sports archival ref.",
       "candidateAlternatives": [
         {
           "ref": "draft/launch-sv-ordinary-clues-20261212",
@@ -676,7 +1570,67 @@
         }
       ],
       "historicalAlternatives": [],
-      "otherJournalReferences": []
+      "otherJournalReferences": [],
+      "originalRecordedLevel": "hard",
+      "legacyDifficulty": "hard",
+      "language": "sv",
+      "exerciseType": "vocabulary",
+      "acceptedAnswers": [
+        "TRIATLON"
+      ],
+      "originalStatus": "held-reconcile-existing-candidates",
+      "currentSource": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "semantics": "Existing native SV adapter accepts complete clue pair; no other field changed."
+      },
+      "dependencies": [
+        "legacy.en.0485",
+        "legacy.sr.0485",
+        "extension.fr.sv.0485",
+        "shared.next.0485.de",
+        "shared.next.0485.es",
+        "shared.next.0485.zh-Hans",
+        "shared.next.0485.ja",
+        "shared.next.0485.ko",
+        "legacy.sv.0485.fi"
+      ],
+      "recoveryHold": {
+        "reason": "Competing different reviewed clue for same pair in #730/#733; retain complete pair until exact reconciliation, even when other field has no alternative.",
+        "alternatives": [
+          {
+            "n": 733,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+            "v": "I början är deltagarna i vattnet. Sedan byter de utrustning och tar sig den sista biten till fots.",
+            "kind": "different",
+            "field": "vagueHint"
+          },
+          {
+            "n": 730,
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+            "v": "I början är deltagarna i vattnet. Sedan byter de utrustning och tar sig den sista biten till fots.",
+            "kind": "different",
+            "field": "vagueHint"
+          }
+        ]
+      }
     },
     {
       "contentId": "legacy.sv.0486:direct",
@@ -1795,5 +2749,754 @@
       "liveVerified": 0
     },
     "next": "Check reservation of legacy.sv.0491–0515 (historical #733); do not change if still reserved. Next independent recovery candidate to inventory is legacy.sv.0516, LÄKARE, with existing historical alternative; if reserved or ambiguous, retain hold."
+  },
+  "recoveryCheckpoint20261223T1416": {
+    "scheduledLocal": "2026-12-23T14:16:00+01:00",
+    "role": ":16",
+    "rotation": "Jämn timme – endast återhämtning redan producerade sv/en-ledtrådar",
+    "currentBase": {
+      "ref": "main",
+      "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+    },
+    "sourceEvidence": {
+      "editorialSV": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "editorialEN": {
+        "path": "content/source/existing-review/en.json",
+        "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "targetSV": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "exerciseLookup": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "levelDecisions": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "build": {
+        "path": "scripts/build-content.cjs",
+        "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "meta": {
+        "path": "src/content/catalog/meta.json",
+        "blob": "f11b6c3feb18faac8e1392b3d5c3089d3d8d87ed",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "correctionManifest": {
+        "path": "content/source/existing-hint-corrections.json",
+        "blob": "dae2c8271e4763bce70d7844f2910a5dc2db7fb8",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "catalogFiles": [
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-02.json",
+          "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-03.json",
+          "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-04.json",
+          "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-05.json",
+          "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-07.json",
+          "blob": "a86a32455e15df46b6ddd1e86f93ec7ca6b8fcd4",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-08.json",
+          "blob": "6eb51809d87362306b584d2cd2d90900297c9340",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-09.json",
+          "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-10.json",
+          "blob": "eebe68d04fd94dbf109545846b6c536a8d66cf7f",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-11.json",
+          "blob": "b1787e4cf91c98dfc4791727bee9271216e7f608",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-12.json",
+          "blob": "0624e61f7b42e4d272ffc6f5e20c85c5f8cd51c7",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-13.json",
+          "blob": "73db9aeae2c18e6eaca41c6e1ff56f43b3605410",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-14.json",
+          "blob": "208c45d046da3de39c2f71d26b4f5b4ed15255d5",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-15.json",
+          "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-16.json",
+          "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "src/content/catalog/entries-17.json",
+          "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        }
+      ],
+      "corrections": [
+        {
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/sr.json",
+          "blob": "7b0a71ec4df9f4c8d6dcc2f55e01101b33b1097e",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/de.json",
+          "blob": "c9e6375bce66f7909bb2c39e78a6987384d040dc",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/es.json",
+          "blob": "2a776ee2f0351b44a96e71e1d850a8857a2ac5d2",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/zh-Hans.json",
+          "blob": "470293794a11ae17f6407290a2b01170d13ba9de",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/ja.json",
+          "blob": "860aa2a06499987fa89d6f221c5ac4e2220edf2a",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/ko.json",
+          "blob": "f8f898b4f402a3deaceab781ac7c2123f5d3395f",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/fr.json",
+          "blob": "408d442846de89150d128cda5469db5860e5e328",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        },
+        {
+          "path": "content/source/existing-review/grammar.json",
+          "blob": "03c13a03ee9021b7cd998c65c02696b9afe60722",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+        }
+      ]
+    },
+    "inventory": {
+      "clueRefs": 50,
+      "vocabularyRefs": 18,
+      "openPRs": 402,
+      "nonDependabotFileLists": 375,
+      "verifiedRelevantBlobs": 247,
+      "scope": "All named manifests and all non-Dependabot file lists; JSON blobs relevant to main clue sources, levels and review (no normal media/soundplay integration). Exact entryId+field+next comparison; 18 duplicate sports rows, 0 EN B09 duplicates."
+    },
+    "reservation": "#800 priority; #799 isolated original Copilot; #797 dormant; only central release owner after current gates. #798 A–Ö narrow :30 exception only. No new PR or QA.",
+    "journalCheckedThrough": 7994276867,
+    "localTest": {
+      "result": "PASS",
+      "counts": {
+        "svVocabulary": 18,
+        "svSign": 0,
+        "en": 4,
+        "dailyJournal": 22,
+        "relatedJournal": 0
+      },
+      "rawEntries": 170,
+      "correctionRows": 153,
+      "correctionFields": 0,
+      "lookups": 1700,
+      "svHypotheticalChanged": [
+        [
+          "legacy.sv.0470",
+          "sv"
+        ],
+        [
+          "legacy.sv.0473",
+          "sv"
+        ],
+        [
+          "legacy.sv.0477",
+          "sv"
+        ],
+        [
+          "legacy.sv.0480",
+          "sv"
+        ],
+        [
+          "legacy.sv.0483",
+          "sv"
+        ]
+      ],
+      "enHypotheticalChanged": [
+        [
+          "legacy.sv.0009",
+          "en"
+        ],
+        [
+          "legacy.sv.0043",
+          "en"
+        ],
+        [
+          "legacy.sv.0045",
+          "en"
+        ],
+        [
+          "legacy.en.0009",
+          "en"
+        ],
+        [
+          "legacy.en.0043",
+          "en"
+        ],
+        [
+          "legacy.en.0045",
+          "en"
+        ],
+        [
+          "legacy.sr.0009",
+          "en"
+        ],
+        [
+          "legacy.sr.0043",
+          "en"
+        ],
+        [
+          "legacy.sr.0045",
+          "en"
+        ],
+        [
+          "subject.animal.rooster.de",
+          "en"
+        ],
+        [
+          "subject.animal.rooster.es",
+          "en"
+        ],
+        [
+          "subject.animal.rooster.zh-Hans",
+          "en"
+        ],
+        [
+          "subject.animal.rooster.ja",
+          "en"
+        ],
+        [
+          "subject.animal.rooster.ko",
+          "en"
+        ],
+        [
+          "subject.animal.shark.de",
+          "en"
+        ],
+        [
+          "subject.animal.shark.es",
+          "en"
+        ],
+        [
+          "subject.animal.shark.zh-Hans",
+          "en"
+        ],
+        [
+          "subject.animal.shark.ja",
+          "en"
+        ],
+        [
+          "subject.animal.shark.ko",
+          "en"
+        ],
+        [
+          "subject.animal.dolphin.de",
+          "en"
+        ],
+        [
+          "subject.animal.dolphin.es",
+          "en"
+        ],
+        [
+          "subject.animal.dolphin.zh-Hans",
+          "en"
+        ],
+        [
+          "subject.animal.dolphin.ja",
+          "en"
+        ],
+        [
+          "subject.animal.dolphin.ko",
+          "en"
+        ],
+        [
+          "subject.animal.rooster.fr",
+          "en"
+        ],
+        [
+          "subject.animal.shark.fr",
+          "en"
+        ],
+        [
+          "subject.animal.dolphin.fr",
+          "en"
+        ],
+        [
+          "starter.fi.subject.animal.rooster",
+          "en"
+        ],
+        [
+          "subject.animal.shark.fi",
+          "en"
+        ],
+        [
+          "subject.animal.dolphin.fi",
+          "en"
+        ]
+      ],
+      "svStaleRejected": true,
+      "svIdempotent": true,
+      "enIdempotent": true,
+      "unchangedNonClueProperties": true,
+      "sourceHashesVerified": true,
+      "levelIdentityVerified": true,
+      "scope": "22 exact original fields, 170 built entries, 153 correction rows, 1700 function lookups. 6 SV fields hypothetically use published SV adapter; only 5 native SV lookups changed. 3 EN native editorial fields hypothetically applied; 27 EN-only support/native lookups changed. Turtle and 12 SV held fields not applied.",
+      "notProven": "No new full build, exact new history signatures, PR, QA or Cloudflare/device/browser/audio retrieval; tests in memory from pinned main."
+    },
+    "parts": {
+      "text": "Existing reviewed clue fields only; no new text",
+      "facit": "Preserved existing published answer/accepted answers",
+      "workImage": "Not required for text-only delta; no change/order",
+      "azureSpeech": "No new generation or integration; production playback of updated clues not assessed",
+      "elevenLabsEffect": "Not required for text-only delta",
+      "design": "Not required; #800 unaffected"
+    },
+    "noNewProduction": true,
+    "activeIntakeReady": 0,
+    "liveVerified": 0,
+    "language": "sv",
+    "type": "clues",
+    "priorDraft": {
+      "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+      "head": "72ab57902df16a8cd8f396bbd66cc991c609f7d3",
+      "blob": "61f664e03cbcdc4fa39d08795ddf0c8107e54247",
+      "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json"
+    },
+    "duplicateArchive": {
+      "ref": "drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+      "head": "bf04b41d1b4359229189fe90b8b7d3859bd75050",
+      "blob": "2d76181f20c0e2002389de33fc165073c3e95a9f",
+      "path": "docs/content-review/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916.json"
+    },
+    "reviewedJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7899502910",
+    "revalidatedExistingFields": 18,
+    "retypedFromEntries": 0,
+    "exactDuplicateRows": 18,
+    "conditionallyPrepared": 6,
+    "heldReconciliation": 12,
+    "preparedCanonicalDelta": {
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "operation": "Append exact native clue pairs only if full current base still matches, existing applyPublishedClueRevisions; future receiver verifies source and history first. No canonical source edited.",
+      "pairs": [
+        {
+          "entryId": "legacy.sv.0470",
+          "conceptId": "legacy.sv.0470",
+          "displayWord": "KARATE",
+          "previous": {
+            "hint": "Kampsport med sparkar och slag",
+            "vagueHint": "Tomma händer, kontrollerade sparkar och inövade rörelsemönster hör till träningen."
+          },
+          "reviewed": {
+            "hint": "En kampsport där man tränar kontrollerade slag, sparkar och försvar.",
+            "vagueHint": "Tomma händer, kontrollerade sparkar och inövade rörelsemönster hör till träningen."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0473",
+          "conceptId": "legacy.sv.0473",
+          "displayWord": "RIDNING",
+          "previous": {
+            "hint": "Sitta på en häst och styra",
+            "vagueHint": "En sadel och tyglar kan hjälpa samarbetet mellan människa och häst."
+          },
+          "reviewed": {
+            "hint": "Att sitta på en häst och styra den med tyglar, kropp och ben.",
+            "vagueHint": "En sadel och tyglar kan hjälpa samarbetet mellan människa och häst."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0477",
+          "conceptId": "legacy.sv.0477",
+          "displayWord": "FÄKTNING",
+          "previous": {
+            "hint": "Kamp med tunna svärd",
+            "vagueHint": "En skyddsmask och ett smalt vapen används när två motståndare försöker få träff."
+          },
+          "reviewed": {
+            "hint": "En idrott där två personer försöker träffa varandra med särskilda, smala svärd.",
+            "vagueHint": "En skyddsmask och ett smalt vapen används när två motståndare försöker få träff."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0480",
+          "conceptId": "legacy.sv.0480",
+          "displayWord": "SEGLING",
+          "previous": {
+            "hint": "Sport på vatten med segel",
+            "vagueHint": "Vinden fyller stora tygstycken och hjälper båten framåt."
+          },
+          "reviewed": {
+            "hint": "Att styra en båt som drivs framåt av vinden i seglen.",
+            "vagueHint": "Vinden fyller stora tygstycken och hjälper båten framåt."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0483",
+          "conceptId": "legacy.sv.0483",
+          "displayWord": "BOXNING",
+          "previous": {
+            "hint": "Kamp med handskar i en ring",
+            "vagueHint": "Vadderade handskar och en ring med rep kännetecknar sporten."
+          },
+          "reviewed": {
+            "hint": "En kampsport där två personer använder vadderade handskar och tävlar i en ring.",
+            "vagueHint": "En rond börjar när klockan ringer och mellan ronderna vilar deltagarna i varsitt hörn."
+          }
+        }
+      ],
+      "hold": [
+        {
+          "entryId": "legacy.sv.0471",
+          "field": "hint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "Lagsport där spelarna passar med händerna och försöker kasta bollen i motståndarnas mål.",
+              "kind": "different",
+              "field": "hint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "Lagsport där spelarna passar med händerna och försöker kasta bollen i motståndarnas mål.",
+              "kind": "different",
+              "field": "hint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0474",
+          "field": "vagueHint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "På planen kan bollen rulla fort. Tittar du nära ser du flera små hål genom plasten.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "På planen kan bollen rulla fort. Tittar du nära ser du flera små hål genom plasten.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0476",
+          "field": "vagueHint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "Det du slår iväg kan se ut som en liten vit kjol som snabbt bromsar i luften.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "Det du slår iväg kan se ut som en liten vit kjol som snabbt bromsar i luften.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0479",
+          "field": "hint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "På mattan försöker den ena komma runt den andra och hålla balansen.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "På mattan försöker den ena komma runt den andra och hålla balansen.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0479",
+          "field": "vagueHint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "På mattan försöker den ena komma runt den andra och hålla balansen.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "På mattan försöker den ena komma runt den andra och hålla balansen.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0481",
+          "field": "vagueHint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "Bollen är så liten att den ryms i handen. Spelarna står på var sin sida av ett bord.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "Bollen är så liten att den ryms i handen. Spelarna står på var sin sida av ett bord.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0482",
+          "field": "hint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "På samma tävling kan någon springa fort, hoppa långt eller försöka kasta långt.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "På samma tävling kan någon springa fort, hoppa långt eller försöka kasta långt.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0482",
+          "field": "vagueHint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "På samma tävling kan någon springa fort, hoppa långt eller försöka kasta långt.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "På samma tävling kan någon springa fort, hoppa långt eller försöka kasta långt.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0484",
+          "field": "hint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "Du försöker resa dig och hålla balansen när vågen för dig mot stranden.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "Du försöker resa dig och hålla balansen när vågen för dig mot stranden.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0484",
+          "field": "vagueHint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "Du försöker resa dig och hålla balansen när vågen för dig mot stranden.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "Du försöker resa dig och hålla balansen när vågen för dig mot stranden.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0485",
+          "field": "hint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "I början är deltagarna i vattnet. Sedan byter de utrustning och tar sig den sista biten till fots.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "I början är deltagarna i vattnet. Sedan byter de utrustning och tar sig den sista biten till fots.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        },
+        {
+          "entryId": "legacy.sv.0485",
+          "field": "vagueHint",
+          "alternatives": [
+            {
+              "n": 733,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+              "v": "I början är deltagarna i vattnet. Sedan byter de utrustning och tar sig den sista biten till fots.",
+              "kind": "different",
+              "field": "vagueHint"
+            },
+            {
+              "n": 730,
+              "path": "content/source/launch-sv-clue-revisions.json",
+              "sha": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+              "v": "I början är deltagarna i vattnet. Sedan byter de utrustning och tar sig den sista biten till fots.",
+              "kind": "different",
+              "field": "vagueHint"
+            }
+          ]
+        }
+      ]
+    },
+    "next": "Do not reopen duplicate sports package; after #800 and exact owner reservation, six compatible fields may be materialized by sole release owner using existing SV adapter and ordinary policy. Reconcile held #730/#733 alternatives as whole pairs; next independent Swedish candidate as earlier checkpoint 0516 LÄKARE, verify reservations first."
   }
 }
