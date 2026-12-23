@@ -56,7 +56,9 @@
     "legacy.sv.0097:direct",
     "legacy.sv.0103:direct",
     "legacy.sv.0104:direct",
-    "legacy.sv.0104:vague"
+    "legacy.sv.0104:vague",
+    "legacy.sv.0108:direct",
+    "legacy.sv.0109:direct"
   ],
   "heldContentIds": [
     "legacy.sv.0100:direct",
@@ -73,7 +75,8 @@
     "legacy.sv.0098:direct",
     "legacy.sv.0098:vague",
     "legacy.sv.0099:direct",
-    "legacy.sv.0101:direct"
+    "legacy.sv.0101:direct",
+    "legacy.sv.0112:vague"
   ],
   "previousOwnCheckpoints": [
     "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7939713146",
@@ -3632,7 +3635,7 @@
     "totalPublishedEntries": null,
     "history": "Inactive working JSON only, do not claim new runtime rows; materialization requires true history checkpoint and both validators."
   },
-  "next": "legacy.sv.0108 HONUNG / .0109 KEX / .0112 SKINKA; skip prior holds .0100/.0105/.0107.",
+  "next": "legacy.sv.0114 YOGHURT / .0116 MANDEL / .0117 MOROT.",
   "changes": [
     {
       "contentId": "legacy.sv.0087:vague",
@@ -4378,7 +4381,7 @@
       "next": "Något sött som bin gör och förvarar i små fack av vax.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Förklarar vad vaxkakor är utan att kräva att barnet känner till ordet.",
       "sourceCluePair": {
@@ -4414,7 +4417,7 @@
       "next": "Ett tunt, torrt bakverk som knastrar när man biter i det.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Gör fragmentet till en naturlig mening med ett hörbart kännetecken.",
       "sourceCluePair": {
@@ -4450,7 +4453,7 @@
       "next": "Under osten på smörgåsen ligger en tunn, rosa skiva.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "hold-not-approved",
       "activationApproved": false,
       "reviewNote": "Tar bort berättarramen och behåller ett konkret spår på smörgåsen.",
       "sourceCluePair": {
@@ -6688,5 +6691,1577 @@
       ]
     },
     "next": "legacy.sv.0108 HONUNG / .0109 KEX / .0112 SKINKA; skip prior holds .0100/.0105/.0107."
+  },
+  "recoveryCheckpoint20261223T2216": {
+    "scheduledLocal": "2026-12-23T22:16:00+01:00",
+    "role": ":16",
+    "type": "clues",
+    "language": "sv",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/sv/clue-sv-food-recovery-20261222-0916",
+      "head": "81347889828853c6ee7e74f6a6464d0a34b453f3",
+      "blob": "f98fed974c068c3cebbeadcec17f409397a019b4"
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8009066337,
+    "priorPackageStatus": "conditional-subset-prepared-hold-release-gates",
+    "checkedFields": [
+      {
+        "contentId": "legacy.sv.0108:direct",
+        "entryId": "legacy.sv.0108",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+        "next": "Något sött som bin gör och förvarar i små fack av vax.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/343/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 108,
+          "language": "sv",
+          "answer": "HONUNG"
+        },
+        "gameplayLevel": "easy",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "recovered-draft-not-approved",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Bevarar bin/vax men förklarar vaxkakor som små fack; vag användningssituation skiljer sig. Native-only prov.",
+        "exactPrevious": true,
+        "oldPR46": {
+          "entryId": "legacy.sv.0108",
+          "field": "hint",
+          "mainPrevious": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+          "desired": "Något sött som bin gör och förvarar i små fack av vax.",
+          "oldPrHasField": true,
+          "oldPrField": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+          "oldPrOtherField": "Kan ringlas över yoghurt eller användas för att söta te.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+        }
+      },
+      {
+        "contentId": "legacy.sv.0109:direct",
+        "entryId": "legacy.sv.0109",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Knaprigt och torrt bakverk",
+        "next": "Ett tunt, torrt bakverk som knastrar när man biter i det.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/353/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 109,
+          "language": "sv",
+          "answer": "KEX"
+        },
+        "gameplayLevel": "medium",
+        "oldLevel": "medium",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "recovered-draft-not-approved",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Direkt definition med torrt och knastrande kännetecken; vag separat smulor/varm dryck. Faktisk ordnivå medium. Native-only prov.",
+        "exactPrevious": true,
+        "oldPR46": {
+          "entryId": "legacy.sv.0109",
+          "field": "hint",
+          "mainPrevious": "Knaprigt och torrt bakverk",
+          "desired": "Ett tunt, torrt bakverk som knastrar när man biter i det.",
+          "oldPrHasField": true,
+          "oldPrField": "Knaprigt och torrt bakverk",
+          "oldPrOtherField": "Smular lätt när man biter i det och kan serveras till en varm dryck.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+        }
+      },
+      {
+        "contentId": "legacy.sv.0112:vague",
+        "entryId": "legacy.sv.0112",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under.",
+        "next": "Under osten på smörgåsen ligger en tunn, rosa skiva.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/356/vagueHint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 112,
+          "language": "sv",
+          "answer": "SKINKA"
+        },
+        "gameplayLevel": "medium",
+        "oldLevel": "medium",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "recovered-draft-not-approved",
+        "status": "hold-not-approved",
+        "rationale": "HOLD: #46 har ett annat explicit vagueHint för detta ID (äldre, öppet draft); exakt huvudkällas previous och historiskt nytt värde verifierade. Inget konkurrerande next antas giltigt; samordnaren måste reda ut den individuella gamla kandidaten.",
+        "exactPrevious": true,
+        "oldPR46": {
+          "entryId": "legacy.sv.0112",
+          "field": "vagueHint",
+          "mainPrevious": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under.",
+          "desired": "Under osten på smörgåsen ligger en tunn, rosa skiva.",
+          "oldPrHasField": true,
+          "oldPrField": "Kan saltas, rökas eller kokas och skärs ofta tunt till smörgåspålägg.",
+          "oldPrOtherField": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+        }
+      }
+    ],
+    "conditionalContentIds": [
+      "legacy.sv.0108:direct",
+      "legacy.sv.0109:direct"
+    ],
+    "holdContentIds": [
+      "legacy.sv.0112:vague"
+    ],
+    "notRecheckedContentIds": [
+      "legacy.sv.0087:vague",
+      "legacy.sv.0088:vague",
+      "legacy.sv.0091:direct",
+      "legacy.sv.0091:vague",
+      "legacy.sv.0092:direct",
+      "legacy.sv.0093:direct",
+      "legacy.sv.0094:direct",
+      "legacy.sv.0095:direct",
+      "legacy.sv.0097:direct",
+      "legacy.sv.0098:direct",
+      "legacy.sv.0098:vague",
+      "legacy.sv.0099:direct",
+      "legacy.sv.0100:direct",
+      "legacy.sv.0100:vague",
+      "legacy.sv.0101:direct",
+      "legacy.sv.0103:direct",
+      "legacy.sv.0104:direct",
+      "legacy.sv.0104:vague",
+      "legacy.sv.0105:vague",
+      "legacy.sv.0107:direct",
+      "legacy.sv.0114:direct",
+      "legacy.sv.0116:direct",
+      "legacy.sv.0117:vague",
+      "legacy.sv.0118:direct",
+      "legacy.sv.0119:direct",
+      "legacy.sv.0121:direct",
+      "legacy.sv.0121:vague",
+      "legacy.sv.0122:direct",
+      "legacy.sv.0122:vague",
+      "legacy.sv.0125:vague",
+      "legacy.sv.0127:direct",
+      "shared.extra.blueberry.sv:vague"
+    ],
+    "dedup": {
+      "clueRefsRead": 50,
+      "vocabularyRefsRead": 18,
+      "openPRsRead": 400,
+      "nonDependabotPRFileListings": 373,
+      "filesListed": 3607,
+      "relatedPRJsonBlobsRead": 469,
+      "targetEntryIdOverlapOtherDrafts": 0,
+      "exactTargetNextOverlapCheckedPRs": 0,
+      "overlappingPRSourceRowComparisons": [
+        {
+          "pr": 761,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "607446371f7b023125ee811de910e0c1f5b5f796",
+          "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+          "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+          "headBlob": "7e2f2514d64defd1106506adab6c3682d2f87437",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 761,
+          "path": "content/source/sync-review-successors.json",
+          "base": "607446371f7b023125ee811de910e0c1f5b5f796",
+          "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "headBlob": "0ad9a2c3b5af7b3df49a45562145cfb49230be0d",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 733,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "headBlob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 733,
+          "path": "content/source/sync-review-successors.json",
+          "base": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "headBlob": "206333ddb9fbd94b3a555349a928fa18e6fc30c2",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 730,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "headBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 730,
+          "path": "content/source/sync-review-successors.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "baseBlob": "5c8197b88adeab7de20d1df4d61eb3d2df2a6aa2",
+          "headBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 729,
+          "path": "src/content/word-levels.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "a13595e60bd32dc2112642752012d6d0f18900ab",
+          "baseBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "headBlob": "ad93dfa8847d0f768b042e5ccc99c657a45f7f1c",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ],
+          "headTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ]
+        },
+        {
+          "pr": 679,
+          "path": "src/content/word-levels.json",
+          "base": "c87f8b89e42c85ad1ecc8ef7881ef1ca2fccf251",
+          "head": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6",
+          "baseBlob": "1624be419c4a2f4b67d3baf91a0dca1ea6ae6a2e",
+          "headBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "status": "ok",
+          "targetChanges": [],
+          "baseTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ],
+          "headTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ]
+        },
+        {
+          "pr": 412,
+          "path": "content/source/sync-review-successors.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "365b197739997c11b8da3ae4afaa5f222091cfae",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 411,
+          "path": "content/source/sync-review-successors.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "c4ed360b1b90646e584dabd2f034d740b5e59244",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 410,
+          "path": "content/source/sync-review-successors.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 404,
+          "path": "content/source/sync-review-successors.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "e77058efaf66108d878ef8d9bbbf7ebdd18b4ab4",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 396,
+          "path": "content/source/sync-review-successors.json",
+          "base": "0cd3d99158ec3fbef209a60485ef21adb18d140a",
+          "head": "7ed7dbad925c82a2555605ecd86eb107fa555952",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 389,
+          "path": "content/source/sync-review-successors.json",
+          "base": "c677132b040bd18187c05be51280b25e15facd1e",
+          "head": "c038a4367598ef40316d3e6724d2b5ba55bf9ca8",
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "older-source-unavailable",
+          "targetChanges": [],
+          "baseTargetIds": [],
+          "headTargetIds": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review-decisions.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+          "headBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "status": "ok",
+          "targetChanges": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ],
+          "baseTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ],
+          "headTargetIds": [
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112",
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539"
+          ],
+          "currentMainBlob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+          "headVsCurrentDifferences": [
+            {
+              "id": "legacy.sv.0108",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.sv.0109",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.sv.0112",
+              "fields": [
+                "reviewedEntrySignatures",
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.en.0528",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.en.0536",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.en.0538",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            },
+            {
+              "id": "legacy.en.0539",
+              "fields": [
+                "secondReviewSignatures"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/de.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "c9e6375bce66f7909bb2c39e78a6987384d040dc",
+          "headBlob": "266293fcdeb2c80485908c7aa79b0df90577f742",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.de",
+            "subject.job.electrician.de",
+            "subject.job.photographer.de",
+            "subject.job.mechanic.de",
+            "shared.food.legacy.sv.0108.de",
+            "shared.next.0109.de",
+            "shared.food.legacy.sv.0112.de"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.de",
+            "subject.job.electrician.de",
+            "subject.job.photographer.de",
+            "subject.job.mechanic.de",
+            "shared.food.legacy.sv.0108.de",
+            "shared.next.0109.de",
+            "shared.food.legacy.sv.0112.de"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.de",
+            "subject.job.electrician.de",
+            "subject.job.photographer.de",
+            "subject.job.mechanic.de",
+            "shared.food.legacy.sv.0108.de",
+            "shared.next.0109.de",
+            "shared.food.legacy.sv.0112.de"
+          ],
+          "currentMainBlob": "c9e6375bce66f7909bb2c39e78a6987384d040dc",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.de",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.de",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.de",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.de",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0108.de",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.next.0109.de",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0112.de",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/en.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "headBlob": "01e11421b797f54e0263889199772f11da17913a",
+          "status": "ok",
+          "targetChanges": [
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539",
+            "legacy.en.0108",
+            "legacy.en.0109",
+            "legacy.en.0112"
+          ],
+          "baseTargetIds": [
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539",
+            "legacy.en.0108",
+            "legacy.en.0109",
+            "legacy.en.0112"
+          ],
+          "headTargetIds": [
+            "legacy.en.0528",
+            "legacy.en.0536",
+            "legacy.en.0538",
+            "legacy.en.0539",
+            "legacy.en.0108",
+            "legacy.en.0109",
+            "legacy.en.0112"
+          ],
+          "currentMainBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "headVsCurrentDifferences": [
+            {
+              "id": "legacy.en.0528",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0536",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0538",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0539",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0108",
+              "keys": [
+                "hint",
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0109",
+              "keys": [
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.en.0112",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/es.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "2a776ee2f0351b44a96e71e1d850a8857a2ac5d2",
+          "headBlob": "bcaa46c64f5bc62404d3764230c7f458feaa9d82",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.es",
+            "subject.job.electrician.es",
+            "subject.job.photographer.es",
+            "subject.job.mechanic.es",
+            "shared.food.legacy.sv.0108.es",
+            "shared.next.0109.es",
+            "shared.food.legacy.sv.0112.es"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.es",
+            "subject.job.electrician.es",
+            "subject.job.photographer.es",
+            "subject.job.mechanic.es",
+            "shared.food.legacy.sv.0108.es",
+            "shared.next.0109.es",
+            "shared.food.legacy.sv.0112.es"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.es",
+            "subject.job.electrician.es",
+            "subject.job.photographer.es",
+            "subject.job.mechanic.es",
+            "shared.food.legacy.sv.0108.es",
+            "shared.next.0109.es",
+            "shared.food.legacy.sv.0112.es"
+          ],
+          "currentMainBlob": "2a776ee2f0351b44a96e71e1d850a8857a2ac5d2",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.es",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.es",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.es",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.es",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0108.es",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.next.0109.es",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0112.es",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/fr.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "408d442846de89150d128cda5469db5860e5e328",
+          "headBlob": "ab31e66ce9d0c985e7232235b9f4f9f56ba029f2",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.fr",
+            "subject.job.electrician.fr",
+            "subject.job.photographer.fr",
+            "subject.job.mechanic.fr",
+            "extension.fr.sv.0108",
+            "extension.fr.sv.0109",
+            "extension.fr.sv.0112"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.fr",
+            "subject.job.electrician.fr",
+            "subject.job.photographer.fr",
+            "subject.job.mechanic.fr",
+            "extension.fr.sv.0108",
+            "extension.fr.sv.0109",
+            "extension.fr.sv.0112"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.fr",
+            "subject.job.electrician.fr",
+            "subject.job.photographer.fr",
+            "subject.job.mechanic.fr",
+            "extension.fr.sv.0108",
+            "extension.fr.sv.0109",
+            "extension.fr.sv.0112"
+          ],
+          "currentMainBlob": "408d442846de89150d128cda5469db5860e5e328",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.fr",
+              "keys": [
+                "hint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.fr",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.fr",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.fr",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "extension.fr.sv.0108",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "extension.fr.sv.0109",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "extension.fr.sv.0112",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/ja.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "860aa2a06499987fa89d6f221c5ac4e2220edf2a",
+          "headBlob": "f8858caa2b777d431ecfdcfa755efde3b8b1c5ca",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.ja",
+            "subject.job.electrician.ja",
+            "subject.job.photographer.ja",
+            "subject.job.mechanic.ja",
+            "shared.food.legacy.sv.0108.ja",
+            "shared.next.0109.ja",
+            "shared.food.legacy.sv.0112.ja"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.ja",
+            "subject.job.electrician.ja",
+            "subject.job.photographer.ja",
+            "subject.job.mechanic.ja",
+            "shared.food.legacy.sv.0108.ja",
+            "shared.next.0109.ja",
+            "shared.food.legacy.sv.0112.ja"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.ja",
+            "subject.job.electrician.ja",
+            "subject.job.photographer.ja",
+            "subject.job.mechanic.ja",
+            "shared.food.legacy.sv.0108.ja",
+            "shared.next.0109.ja",
+            "shared.food.legacy.sv.0112.ja"
+          ],
+          "currentMainBlob": "860aa2a06499987fa89d6f221c5ac4e2220edf2a",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.ja",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.ja",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.ja",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.ja",
+              "keys": [
+                "hint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0108.ja",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.next.0109.ja",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0112.ja",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/ko.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "f8f898b4f402a3deaceab781ac7c2123f5d3395f",
+          "headBlob": "df94f5f816e861cba69a389e09ee5b6d51ffa5fa",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.ko",
+            "subject.job.electrician.ko",
+            "subject.job.photographer.ko",
+            "subject.job.mechanic.ko",
+            "shared.food.legacy.sv.0108.ko",
+            "shared.next.0109.ko",
+            "shared.food.legacy.sv.0112.ko"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.ko",
+            "subject.job.electrician.ko",
+            "subject.job.photographer.ko",
+            "subject.job.mechanic.ko",
+            "shared.food.legacy.sv.0108.ko",
+            "shared.next.0109.ko",
+            "shared.food.legacy.sv.0112.ko"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.ko",
+            "subject.job.electrician.ko",
+            "subject.job.photographer.ko",
+            "subject.job.mechanic.ko",
+            "shared.food.legacy.sv.0108.ko",
+            "shared.next.0109.ko",
+            "shared.food.legacy.sv.0112.ko"
+          ],
+          "currentMainBlob": "f8f898b4f402a3deaceab781ac7c2123f5d3395f",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.ko",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.ko",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.ko",
+              "keys": [
+                "hint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.ko",
+              "keys": [
+                "hint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0108.ko",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.next.0109.ko",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0112.ko",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/sr.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "7b0a71ec4df9f4c8d6dcc2f55e01101b33b1097e",
+          "headBlob": "53d4a9f356e5b66cf2c7c33895e82fea25a5f9e1",
+          "status": "ok",
+          "targetChanges": [
+            "legacy.sr.0528",
+            "legacy.sr.0536",
+            "legacy.sr.0538",
+            "legacy.sr.0539",
+            "legacy.sr.0108",
+            "legacy.sr.0109",
+            "legacy.sr.0112"
+          ],
+          "baseTargetIds": [
+            "legacy.sr.0528",
+            "legacy.sr.0536",
+            "legacy.sr.0538",
+            "legacy.sr.0539",
+            "legacy.sr.0108",
+            "legacy.sr.0109",
+            "legacy.sr.0112"
+          ],
+          "headTargetIds": [
+            "legacy.sr.0528",
+            "legacy.sr.0536",
+            "legacy.sr.0538",
+            "legacy.sr.0539",
+            "legacy.sr.0108",
+            "legacy.sr.0109",
+            "legacy.sr.0112"
+          ],
+          "currentMainBlob": "7b0a71ec4df9f4c8d6dcc2f55e01101b33b1097e",
+          "headVsCurrentDifferences": [
+            {
+              "id": "legacy.sr.0528",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0536",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0538",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0539",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0108",
+              "keys": [
+                "hint",
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0109",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sr.0112",
+              "keys": [
+                "hint",
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/sv.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "headBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "status": "ok",
+          "targetChanges": [
+            "legacy.sv.0528",
+            "legacy.sv.0536",
+            "legacy.sv.0538",
+            "legacy.sv.0539",
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112"
+          ],
+          "baseTargetIds": [
+            "legacy.sv.0528",
+            "legacy.sv.0536",
+            "legacy.sv.0538",
+            "legacy.sv.0539",
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112"
+          ],
+          "headTargetIds": [
+            "legacy.sv.0528",
+            "legacy.sv.0536",
+            "legacy.sv.0538",
+            "legacy.sv.0539",
+            "legacy.sv.0108",
+            "legacy.sv.0109",
+            "legacy.sv.0112"
+          ],
+          "currentMainBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "headVsCurrentDifferences": [
+            {
+              "id": "legacy.sv.0528",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0536",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0538",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0539",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0108",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0109",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "legacy.sv.0112",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/zh-Hans.json",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "470293794a11ae17f6407290a2b01170d13ba9de",
+          "headBlob": "83493c04d31e1701ed5545f95452e436ce0c5f9f",
+          "status": "ok",
+          "targetChanges": [
+            "subject.job.carpenter.zh-Hans",
+            "subject.job.electrician.zh-Hans",
+            "subject.job.photographer.zh-Hans",
+            "subject.job.mechanic.zh-Hans",
+            "shared.food.legacy.sv.0108.zh-Hans",
+            "shared.next.0109.zh-Hans",
+            "shared.food.legacy.sv.0112.zh-Hans"
+          ],
+          "baseTargetIds": [
+            "subject.job.carpenter.zh-Hans",
+            "subject.job.electrician.zh-Hans",
+            "subject.job.photographer.zh-Hans",
+            "subject.job.mechanic.zh-Hans",
+            "shared.food.legacy.sv.0108.zh-Hans",
+            "shared.next.0109.zh-Hans",
+            "shared.food.legacy.sv.0112.zh-Hans"
+          ],
+          "headTargetIds": [
+            "subject.job.carpenter.zh-Hans",
+            "subject.job.electrician.zh-Hans",
+            "subject.job.photographer.zh-Hans",
+            "subject.job.mechanic.zh-Hans",
+            "shared.food.legacy.sv.0108.zh-Hans",
+            "shared.next.0109.zh-Hans",
+            "shared.food.legacy.sv.0112.zh-Hans"
+          ],
+          "currentMainBlob": "470293794a11ae17f6407290a2b01170d13ba9de",
+          "headVsCurrentDifferences": [
+            {
+              "id": "subject.job.carpenter.zh-Hans",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.electrician.zh-Hans",
+              "keys": [
+                "hint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.photographer.zh-Hans",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "subject.job.mechanic.zh-Hans",
+              "keys": [
+                "hint",
+                "difficulty",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0108.zh-Hans",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.next.0109.zh-Hans",
+              "keys": [
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            },
+            {
+              "id": "shared.food.legacy.sv.0112.zh-Hans",
+              "keys": [
+                "vagueHint",
+                "reviewedFields",
+                "reviewNotes"
+              ]
+            }
+          ]
+        }
+      ],
+      "oldPR46FieldComparison": [
+        {
+          "entryId": "legacy.sv.0108",
+          "field": "hint",
+          "mainPrevious": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+          "desired": "Något sött som bin gör och förvarar i små fack av vax.",
+          "oldPrHasField": true,
+          "oldPrField": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+          "oldPrOtherField": "Kan ringlas över yoghurt eller användas för att söta te.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+        },
+        {
+          "entryId": "legacy.sv.0109",
+          "field": "hint",
+          "mainPrevious": "Knaprigt och torrt bakverk",
+          "desired": "Ett tunt, torrt bakverk som knastrar när man biter i det.",
+          "oldPrHasField": true,
+          "oldPrField": "Knaprigt och torrt bakverk",
+          "oldPrOtherField": "Smular lätt när man biter i det och kan serveras till en varm dryck.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+        },
+        {
+          "entryId": "legacy.sv.0112",
+          "field": "vagueHint",
+          "mainPrevious": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under.",
+          "desired": "Under osten på smörgåsen ligger en tunn, rosa skiva.",
+          "oldPrHasField": true,
+          "oldPrField": "Kan saltas, rökas eller kokas och skärs ofta tunt till smörgåspålägg.",
+          "oldPrOtherField": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+          "oldPrHead": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "oldPrBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+        }
+      ],
+      "limitation": "Some old PR bases are unavailable; overlapping candidate head lacks target IDs on those paths. #46 older open draft has absent EN direct fields, identical retained vague fields and older review signatures; its old variant of SKINKA vague differs from both main and this draft (HOLD). No direct next duplicate; receiver must recheck exact main, active reservations and any competing old source/metadata before materialization. No whole-row adoption."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 7,
+      "rawEntries": 70,
+      "correctionRows": 63,
+      "lookups": 700,
+      "unchangedNonClueProperties": true,
+      "sourceHashesVerified": true,
+      "exactOriginalHistory": true,
+      "fullQA": false,
+      "levelIdentityVerified": true,
+      "proof": [
+        {
+          "entryId": "legacy.sv.0108",
+          "beforeSha256": "556f0f3c798330f257b5cb39a90fdc0be15b3cefd0b350da72d81f94bb83ec0c",
+          "afterSha256": "34ec3f12dbacd478f85a7226192eeec595edfaf8d06ee90f6be30abba6ccfe45",
+          "level": "easy"
+        },
+        {
+          "entryId": "legacy.sv.0109",
+          "beforeSha256": "6f03dacd41694703a7e457938da946ec8c80958e9dc08864f8ecb8b3b4aa55a6",
+          "afterSha256": "db1f474fea061506cd196bde93ee7f2bec01baa51e8108b717dcac419c25780f",
+          "level": "medium"
+        },
+        {
+          "entryId": "legacy.sv.0112",
+          "beforeSha256": "39c3f9ee8b4ad5653de4de41f44a705dd39dd5c90b09fa471e52c232629d26a0",
+          "afterSha256": "88b5753ba56bc7b7d412871a986e2da4441262c85ba3dc09b374ddc704b73269",
+          "level": "medium"
+        }
+      ],
+      "lookupDiff": [
+        {
+          "id": "legacy.sv.0108",
+          "exactNativeOnly": true,
+          "diff": [
+            {
+              "id": "legacy.sv.0108",
+              "lang": "sv",
+              "previous": {
+                "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+                "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+              },
+              "next": {
+                "hint": "Något sött som bin gör och förvarar i små fack av vax.",
+                "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+              },
+              "equivalent": "legacy.sv.0108"
+            }
+          ]
+        },
+        {
+          "id": "legacy.sv.0109",
+          "exactNativeOnly": true,
+          "diff": [
+            {
+              "id": "legacy.sv.0109",
+              "lang": "sv",
+              "previous": {
+                "hint": "Knaprigt och torrt bakverk",
+                "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+              },
+              "next": {
+                "hint": "Ett tunt, torrt bakverk som knastrar när man biter i det.",
+                "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+              },
+              "equivalent": "legacy.sv.0109"
+            }
+          ]
+        },
+        {
+          "id": "legacy.sv.0112",
+          "exactNativeOnly": true,
+          "diff": [
+            {
+              "id": "legacy.sv.0112",
+              "lang": "sv",
+              "previous": {
+                "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+                "vagueHint": "I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under."
+              },
+              "next": {
+                "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+                "vagueHint": "Under osten på smörgåsen ligger en tunn, rosa skiva."
+              },
+              "equivalent": "legacy.sv.0112"
+            }
+          ]
+        }
+      ],
+      "combinedSvDiff": [
+        {
+          "id": "legacy.sv.0108",
+          "lang": "sv",
+          "previous": {
+            "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "next": {
+            "hint": "Något sött som bin gör och förvarar i små fack av vax.",
+            "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+          },
+          "equivalent": "legacy.sv.0108"
+        },
+        {
+          "id": "legacy.sv.0109",
+          "lang": "sv",
+          "previous": {
+            "hint": "Knaprigt och torrt bakverk",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "next": {
+            "hint": "Ett tunt, torrt bakverk som knastrar när man biter i det.",
+            "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+          },
+          "equivalent": "legacy.sv.0109"
+        }
+      ],
+      "scope": "Exact existing review adapter and exercises.ts on 70 related raw catalogue rows and 63 current review rows (all 10 raw catalogue language variants). SV pairs tested individually, selected 2 together, stale/duplicate guards and idempotence; EN selected 3, 30 EN lookups only, idempotence. Not full canonical build, GitHub QA or live."
+    },
+    "handoff": "Prepared only; existing release owner :00, current #731/#794 B1 sequential A/B/C and design priority per 8008484551/8008548091/8009066337. No new PR, source write, activation approval or release. Receiver validates exact current base, full build and QA, owner approval and live. Combine with prior eligible SV pairs only after revalidating all previous values and scope; SKINKA held until #46 alternate resolved.",
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "originalCanonical": true,
+        "delta": [
+          {
+            "entryId": "legacy.sv.0108",
+            "conceptId": "legacy.sv.0108",
+            "displayWord": "HONUNG",
+            "previous": {
+              "hint": "Ett sött livsmedel som bin framställer och lagrar i vaxkakor.",
+              "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+            },
+            "reviewed": {
+              "hint": "Något sött som bin gör och förvarar i små fack av vax.",
+              "vagueHint": "Kan ringlas över yoghurt eller användas för att söta te."
+            }
+          },
+          {
+            "entryId": "legacy.sv.0109",
+            "conceptId": "legacy.sv.0109",
+            "displayWord": "KEX",
+            "previous": {
+              "hint": "Knaprigt och torrt bakverk",
+              "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+            },
+            "reviewed": {
+              "hint": "Ett tunt, torrt bakverk som knastrar när man biter i det.",
+              "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+            }
+          }
+        ],
+        "baseBytesVerified": true,
+        "preparedBlob": "83ef35091436230f194bc4009850b1cec2f860a6"
+      }
+    ],
+    "historicalSourceEvidence": {
+      "journal": [
+        7668871294,
+        7671183575
+      ],
+      "originalCatalogBlob": "35187aa6350705f4424e4453e0ce0a576117ca3b",
+      "pairDigests": [
+        {
+          "entryId": "legacy.sv.0108",
+          "beforeSha256": "556f0f3c798330f257b5cb39a90fdc0be15b3cefd0b350da72d81f94bb83ec0c",
+          "afterSha256": "34ec3f12dbacd478f85a7226192eeec595edfaf8d06ee90f6be30abba6ccfe45",
+          "level": "easy"
+        },
+        {
+          "entryId": "legacy.sv.0109",
+          "beforeSha256": "6f03dacd41694703a7e457938da946ec8c80958e9dc08864f8ecb8b3b4aa55a6",
+          "afterSha256": "db1f474fea061506cd196bde93ee7f2bec01baa51e8108b717dcac419c25780f",
+          "level": "medium"
+        },
+        {
+          "entryId": "legacy.sv.0112",
+          "beforeSha256": "39c3f9ee8b4ad5653de4de41f44a705dd39dd5c90b09fa471e52c232629d26a0",
+          "afterSha256": "88b5753ba56bc7b7d412871a986e2da4441262c85ba3dc09b374ddc704b73269",
+          "level": "medium"
+        }
+      ]
+    },
+    "next": "legacy.sv.0114 YOGHURT / .0116 MANDEL / .0117 MOROT."
   }
 }
