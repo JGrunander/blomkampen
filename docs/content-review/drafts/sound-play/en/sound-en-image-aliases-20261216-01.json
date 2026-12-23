@@ -1,0 +1,478 @@
+{
+  "schemaVersion": 1,
+  "packageId": "SOUND-EN-IMAGE-ALIASES-20261216-01",
+  "inventoryId": "C09",
+  "type": "sound-play",
+  "rotation": "Svenska/Engelska",
+  "language": "en",
+  "role": ":46",
+  "status": "hold",
+  "activationApproved": false,
+  "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+  "original": {
+    "base": "44738c180e62a7595881d984edba8fe956ac7511",
+    "head": "6ddbfbfeaf483060cef1ab0ca68e068cefa87f03",
+    "tree": "5f99a054c6f46240e668d1d9ff3e3e7ca016596b",
+    "sourcePath": "src/content/soundPlayWordPictureIds.ts",
+    "journal": [
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7802169232"
+    ],
+    "separateHeldCandidate": "4fa12e53a2612335326deceadfe3f9d73e9d74e9"
+  },
+  "sourceBlobs": {
+    "src/content/soundPlayWordPictureIds.ts": "3537d6659a907b0a22914dbbea17b1065e6803dc",
+    "docs/content-review/sv-en-sound-picture-register.json": "b9806f0f2ba3bfb1b941f8a73b9953582735d236",
+    "src/content/englishSoundPlayPictures.json": "658193b306c0b690234961d9b123e5994ac80183"
+  },
+  "target": {
+    "mode": "shared-word-picture",
+    "routes": [
+      "/",
+      "/dela/spraklekar"
+    ],
+    "candidatePath": "src/content/soundPlayWordPictureIds.ts",
+    "runtimeMapping": "HOLD: exact source label/asset ID and source delta recovered, but no verified F receiver / allowed canonical entryId+field+add operation for picture alias maps; no changes entries asserted. Archive ref must not be merged as-is."
+  },
+  "changes": [],
+  "proposedChanges": [],
+  "sourceVerification": {
+    "scope": "23 previously reviewed English aliases only. Current main TS and existing register compared to historical base/candidate; 19 English category manifests read, 399 open PRs listed, 1116 named refs listed, 17 targeted PR file lists inspected (some limited to first 100); no exact C09 reference or overlapping file diff found in inspected scope. Full semantic historical dedup not complete.",
+    "currentSourceBlobs": {
+      "src/content/soundPlayWordPictureIds.ts": "70f14de28773fb8acfcc7e81ec4761bb08e91e2f",
+      "docs/content-review/sv-en-sound-picture-register.json": "0f9b8e4b513c15e088323b6a51b5b9d74e8736e9",
+      "src/content/englishSoundPlayPictures.json": "658193b306c0b690234961d9b123e5994ac80183"
+    },
+    "historicalCandidateValues": [
+      {
+        "sourceId": "en:red apple",
+        "sourceLabel": "red apple",
+        "sourceValue": "🍎",
+        "previousMapping": null,
+        "nextMapping": "apple",
+        "previousAliases": [],
+        "nextAliases": [
+          "red apple"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-apple.webp",
+        "expectedAssetBlob": "9fdf2f3815957ad2a98f189d6e8af9e667c0820c",
+        "currentAssetBlob": "9fdf2f3815957ad2a98f189d6e8af9e667c0820c",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:cheese wedge",
+        "sourceLabel": "cheese wedge",
+        "sourceValue": "🧀",
+        "previousMapping": null,
+        "nextMapping": "cheese",
+        "previousAliases": [],
+        "nextAliases": [
+          "cheese wedge"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-cheese.webp",
+        "expectedAssetBlob": "e41ce88dda104fd91ec6d823ab7433a9b0692ea8",
+        "currentAssetBlob": "e41ce88dda104fd91ec6d823ab7433a9b0692ea8",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:pancake",
+        "sourceLabel": "pancake",
+        "sourceValue": "🥞",
+        "previousMapping": null,
+        "nextMapping": "pancakes",
+        "previousAliases": [],
+        "nextAliases": [
+          "pancake"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-pancakes.webp",
+        "expectedAssetBlob": "c30eb81ed738d8aa2c4690fe8c92e05d20992911",
+        "currentAssetBlob": "c30eb81ed738d8aa2c4690fe8c92e05d20992911",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:ladybug",
+        "sourceLabel": "ladybug",
+        "sourceValue": "🐞",
+        "previousMapping": null,
+        "nextMapping": "ladybird",
+        "previousAliases": [],
+        "nextAliases": [
+          "ladybug"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-ladybird.webp",
+        "expectedAssetBlob": "c91fa110aaa2684b3af6481daf17b02ca5e6a568",
+        "currentAssetBlob": "c91fa110aaa2684b3af6481daf17b02ca5e6a568",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:motorcycle",
+        "sourceLabel": "motorcycle",
+        "sourceValue": "🏍️",
+        "previousMapping": null,
+        "nextMapping": "engine",
+        "previousAliases": [],
+        "nextAliases": [
+          "motorcycle"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-engine.webp",
+        "expectedAssetBlob": "2de32d1e95d89568f4ed6baf92952a76584ae271",
+        "currentAssetBlob": "2de32d1e95d89568f4ed6baf92952a76584ae271",
+        "sourceModes": [
+          "listen",
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:shell",
+        "sourceLabel": "shell",
+        "sourceValue": "🐚",
+        "previousMapping": null,
+        "nextMapping": "seashell",
+        "previousAliases": [],
+        "nextAliases": [
+          "shell"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-seashell.webp",
+        "expectedAssetBlob": "1a6ff09720e467420c35223d3cae1100b9fdd3d7",
+        "currentAssetBlob": "1a6ff09720e467420c35223d3cae1100b9fdd3d7",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:ear of corn",
+        "sourceLabel": "ear of corn",
+        "sourceValue": "🌽",
+        "previousMapping": null,
+        "nextMapping": "corn",
+        "previousAliases": [],
+        "nextAliases": [
+          "ear of corn"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-corn.webp",
+        "expectedAssetBlob": "faeda9a7f799e6bf0e74c32c85f7ff827301c8fa",
+        "currentAssetBlob": "faeda9a7f799e6bf0e74c32c85f7ff827301c8fa",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:green salad",
+        "sourceLabel": "green salad",
+        "sourceValue": "🥗",
+        "previousMapping": null,
+        "nextMapping": "salad",
+        "previousAliases": [],
+        "nextAliases": [
+          "green salad"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-salad.webp",
+        "expectedAssetBlob": "77dc9ec359ffcad1383f5658766aaaf3e88f3684",
+        "currentAssetBlob": "77dc9ec359ffcad1383f5658766aaaf3e88f3684",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:glass of milk",
+        "sourceLabel": "glass of milk",
+        "sourceValue": "🥛",
+        "previousMapping": null,
+        "nextMapping": "milk",
+        "previousAliases": [],
+        "nextAliases": [
+          "glass of milk"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-milk.webp",
+        "expectedAssetBlob": "b24c035316841750491e5026bd9d7e99d8233417",
+        "currentAssetBlob": "b24c035316841750491e5026bd9d7e99d8233417",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:fly",
+        "sourceLabel": "fly",
+        "sourceValue": "🪰",
+        "previousMapping": null,
+        "nextMapping": "housefly",
+        "previousAliases": [],
+        "nextAliases": [
+          "fly"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-housefly.webp",
+        "expectedAssetBlob": "377678ea2c8e8cee061c49845269eaa80c8c0206",
+        "currentAssetBlob": "377678ea2c8e8cee061c49845269eaa80c8c0206",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:telephone",
+        "sourceLabel": "telephone",
+        "sourceValue": "☎",
+        "previousMapping": null,
+        "nextMapping": "phone",
+        "previousAliases": [],
+        "nextAliases": [
+          "telephone"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-phone.webp",
+        "expectedAssetBlob": "7b41c85d936089f8d822ff4cbf56d8498555bc1d",
+        "currentAssetBlob": "7b41c85d936089f8d822ff4cbf56d8498555bc1d",
+        "sourceModes": [
+          "listen",
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:melon",
+        "sourceLabel": "melon",
+        "sourceValue": "🍈",
+        "previousMapping": null,
+        "nextMapping": "cantaloupe",
+        "previousAliases": [],
+        "nextAliases": [
+          "melon"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-cantaloupe.webp",
+        "expectedAssetBlob": "bda26f2c2f4acfa3c5649c9330c5ca1e5aca7d6b",
+        "currentAssetBlob": "bda26f2c2f4acfa3c5649c9330c5ca1e5aca7d6b",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:camel",
+        "sourceLabel": "camel",
+        "sourceValue": "🐪",
+        "previousMapping": null,
+        "nextMapping": "dromedary",
+        "previousAliases": [],
+        "nextAliases": [
+          "camel"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-dromedary.webp",
+        "expectedAssetBlob": "c20f88fedfc49f07e268c4d241d545391b2472e5",
+        "currentAssetBlob": "c20f88fedfc49f07e268c4d241d545391b2472e5",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:worm",
+        "sourceLabel": "worm",
+        "sourceValue": "🪱",
+        "previousMapping": null,
+        "nextMapping": "earthworm",
+        "previousAliases": [],
+        "nextAliases": [
+          "worm"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-earthworm.webp",
+        "expectedAssetBlob": "4fc24bce79ac9c34b1b23348b24b6ae62474f333",
+        "currentAssetBlob": "4fc24bce79ac9c34b1b23348b24b6ae62474f333",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:mouse",
+        "sourceLabel": "mouse",
+        "sourceValue": "🐁",
+        "previousMapping": null,
+        "nextMapping": "mouse-animal",
+        "previousAliases": [],
+        "nextAliases": [
+          "mouse"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-mouse-animal.webp",
+        "expectedAssetBlob": "28e2d7577e9f9d4d974b7f6af66db8dd872cfdcc",
+        "currentAssetBlob": "28e2d7577e9f9d4d974b7f6af66db8dd872cfdcc",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:deer",
+        "sourceLabel": "deer",
+        "sourceValue": "🦌",
+        "previousMapping": null,
+        "nextMapping": "red-deer",
+        "previousAliases": [],
+        "nextAliases": [
+          "deer"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-red-deer.webp",
+        "expectedAssetBlob": "a2c0f16943fbe9282291666c00c85847116a564a",
+        "currentAssetBlob": "a2c0f16943fbe9282291666c00c85847116a564a",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:kiwi fruit",
+        "sourceLabel": "kiwi fruit",
+        "sourceValue": "🥝",
+        "previousMapping": null,
+        "nextMapping": "kiwifruit",
+        "previousAliases": [],
+        "nextAliases": [
+          "kiwi fruit"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-kiwifruit.webp",
+        "expectedAssetBlob": "0bddf85a508825ae0884a181e82418e3510914fb",
+        "currentAssetBlob": "0bddf85a508825ae0884a181e82418e3510914fb",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:hot pepper",
+        "sourceLabel": "hot pepper",
+        "sourceValue": "🌶",
+        "previousMapping": null,
+        "nextMapping": "chili-pepper",
+        "previousAliases": [],
+        "nextAliases": [
+          "hot pepper"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-chili-pepper.webp",
+        "expectedAssetBlob": "685fbea1efced8775477faeab158fe83ca5acd85",
+        "currentAssetBlob": "685fbea1efced8775477faeab158fe83ca5acd85",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:automobile",
+        "sourceLabel": "automobile",
+        "sourceValue": "🚗",
+        "previousMapping": null,
+        "nextMapping": "car",
+        "previousAliases": [],
+        "nextAliases": [
+          "automobile"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-car.webp",
+        "expectedAssetBlob": "fc3329540b659c71db4130f7ccd09473861bae77",
+        "currentAssetBlob": "fc3329540b659c71db4130f7ccd09473861bae77",
+        "sourceModes": [
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:ambulance",
+        "sourceLabel": "ambulance",
+        "sourceValue": "🚑",
+        "previousMapping": null,
+        "nextMapping": "siren",
+        "previousAliases": [],
+        "nextAliases": [
+          "ambulance"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-siren.webp",
+        "expectedAssetBlob": "65987c2ce29771821a476b21df4fd7173f29db54",
+        "currentAssetBlob": "65987c2ce29771821a476b21df4fd7173f29db54",
+        "sourceModes": [
+          "listen",
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:alarm clock",
+        "sourceLabel": "alarm clock",
+        "sourceValue": "⏰",
+        "previousMapping": null,
+        "nextMapping": "clock",
+        "previousAliases": [],
+        "nextAliases": [
+          "alarm clock"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-clock.webp",
+        "expectedAssetBlob": "dc2b55624300fa0e4a84f6ec05156b2e56c65b8c",
+        "currentAssetBlob": "dc2b55624300fa0e4a84f6ec05156b2e56c65b8c",
+        "sourceModes": [
+          "listen",
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:clapping hands",
+        "sourceLabel": "clapping hands",
+        "sourceValue": "👏",
+        "previousMapping": null,
+        "nextMapping": "clap",
+        "previousAliases": [],
+        "nextAliases": [
+          "clapping hands"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-clap.webp",
+        "expectedAssetBlob": "71aa489cc42aff4ad6abd5f38247995577fb78da",
+        "currentAssetBlob": "71aa489cc42aff4ad6abd5f38247995577fb78da",
+        "sourceModes": [
+          "listen",
+          "shared-word-picture"
+        ]
+      },
+      {
+        "sourceId": "en:water wave",
+        "sourceLabel": "water wave",
+        "sourceValue": "🌊",
+        "previousMapping": null,
+        "nextMapping": "waves",
+        "previousAliases": [],
+        "nextAliases": [
+          "water wave"
+        ],
+        "assetPath": "src/assets/bornholmslek/bildbank/spraklekar-waves.webp",
+        "expectedAssetBlob": "ae1149f03ff37c2bdd011b5752126601c2cf15d7",
+        "currentAssetBlob": "ae1149f03ff37c2bdd011b5752126601c2cf15d7",
+        "sourceModes": [
+          "listen",
+          "shared-word-picture"
+        ]
+      }
+    ],
+    "currentChecks": {
+      "exactBaseMapBlob": true,
+      "only23Added": true,
+      "uniqueSourceIds": true,
+      "allCurrentLabels": true,
+      "allExistingAssets": true,
+      "allRegisterChanges": true
+    },
+    "actualRuntime": false,
+    "actualAudio": false,
+    "physicalDevice": false,
+    "fullHistoryDedup": false
+  },
+  "dependencies": [
+    "#794 B1 then verified applicable F policy and owner approval",
+    "Confirm canonical alias receiver/add mapping and affected routes; ordinary exact-base QA",
+    "Work: 23/23 existing image blob identities match main, no new media; actual image meaning/browser/device acceptance pending",
+    "Naturally sounding wave image alias is not permission to re-enable excluded nature-sound tasks; preserve current sound policy"
+  ],
+  "report": {
+    "workstream": "sound-play",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "recoveredHistoricalAliases": 23,
+    "recoveredFiles": 2,
+    "verifiedExistingAssetBlobs": 23,
+    "newContent": 0,
+    "intakeReady": 0,
+    "liveVerified": 0,
+    "externalCostSEK": 0
+  },
+  "next": "Hold until applicable type supported and approved. Preserve exact candidate; do not activate or bulk import. Check separate C09 13 dependent aliases only under own role and current reservations, no new images or source changes."
+}
