@@ -99,3 +99,48 @@ test('German verb filter selects a playable verb and supports Swedish clues',asy
  await expect(page.getByText('(Verb)',{exact:true})).toBeVisible();
  await expect(page.getByText('Översättning saknas',{exact:false})).toHaveCount(0);
 });
+
+for (const route of ['/', '/dela/alla-ord'])
+  for (const language of ['sv', 'en'])
+    for (const viewport of [{width:320,height:568},{width:390,height:844},{width:768,height:1024},{width:1024,height:768},{width:1920,height:1080}])
+      test('A15 gold glow '+route+' '+language+' '+viewport.width, async ({page}) => {
+        await page.setViewportSize(viewport);
+        await page.emulateMedia({reducedMotion:'no-preference'});
+        await page.goto(route+'?lang='+language);
+        const settings=page.getByRole('button',{name:language==='sv'?'Spelinställningar':'Game settings',exact:true});
+        await expect(settings).toHaveCount(1);
+        await expect(settings).toBeVisible();
+        await expect(settings).toHaveAttribute('aria-expanded','false');
+        await expect(settings).toHaveClass(/game-settings-gold-glow/);
+        const motion=()=>settings.evaluate(el=>{
+          const css=getComputedStyle(el);
+          return {name:css.animationName,duration:css.animationDuration,iterations:css.animationIterationCount,shadow:css.boxShadow};
+        });
+        await expect.poll(async()=>{const css=await motion();return [css.name,css.duration,css.iterations];}).toEqual(['game-settings-soft-gold','6s','infinite']);
+        await settings.click();
+        await expect(settings).toHaveAttribute('aria-expanded','true');
+        await expect(page.locator('[data-game-settings-overlay]')).toBeVisible();
+        await expect.poll(async()=>(await motion()).name).not.toContain('game-settings-soft-gold');
+        await settings.click();
+        await expect(settings).toHaveAttribute('aria-expanded','false');
+        await expect(page.locator('[data-game-settings-overlay]')).toBeHidden();
+        await expect.poll(async()=>(await motion()).name).toBe('game-settings-soft-gold');
+        // Compare geometry of the same closed button before/after changing only motion preference.
+        await expect(settings).toBeVisible();
+        const animated=await settings.boundingBox();
+        expect(animated).not.toBeNull();
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await expect.poll(async()=>(await motion()).name).toBe('none');
+        await expect.poll(async()=>(await motion()).shadow).toContain('rgb');
+        const staticBox=await settings.boundingBox();
+        expect(staticBox).not.toBeNull();
+        for(const key of ['x','y','width','height'] as const)
+          expect(Math.abs(animated![key]-staticBox![key])).toBeLessThanOrEqual(1);
+        await settings.click();
+        await expect(settings).toHaveAttribute('aria-expanded','true');
+        await expect(page.locator('[data-game-settings-overlay]')).toBeVisible();
+        await expect.poll(async()=>(await motion()).name).not.toContain('game-settings-soft-gold');
+        await settings.click();
+        await expect(settings).toHaveAttribute('aria-expanded','false');
+        await expect.poll(async()=>(await motion()).name).toBe('none');
+      });
