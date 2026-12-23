@@ -2334,7 +2334,8 @@
       ],
       "otherJournalReferences": [
         "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971"
-      ]
+      ],
+      "recoveryNote": "Different same-field reviewed historical alternative, 7673928971; no exact final selection. Do not select by chronology alone."
     },
     {
       "contentId": "legacy.sv.0520:direct",
@@ -2365,7 +2366,8 @@
       "otherJournalReferences": [
         "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
         "https://github.com/JGrunander/blomkampen/issues/118#issuecomment-7379091296"
-      ]
+      ],
+      "recoveryNote": "Alternative direct and vague in 7673928971; separately durable vague in jobs-expression-recovery, and open #46 alternative vague. Whole pair held."
     },
     {
       "contentId": "legacy.sv.0521:direct",
@@ -2390,7 +2392,8 @@
       "historicalAlternatives": [],
       "otherJournalReferences": [
         "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971"
-      ]
+      ],
+      "recoveryNote": "Earlier different vague proposal in 7673928971 and existing jobs-expression-recovery ref; reconcile direct+vague as a whole; no rewriting."
     },
     {
       "contentId": "legacy.sv.0522:direct",
@@ -2420,7 +2423,8 @@
       ],
       "otherJournalReferences": [
         "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971"
-      ]
+      ],
+      "recoveryNote": "Different same-field historic alternative, 7673928971. No exact reconciled decision."
     },
     {
       "contentId": "legacy.sv.0525:direct",
@@ -2450,7 +2454,8 @@
       ],
       "otherJournalReferences": [
         "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971"
-      ]
+      ],
+      "recoveryNote": "Different same-field historic alternative, 7673928971. Distinguish treatment vs care role; no exact reconciled decision."
     }
   ],
   "type": "clues",
@@ -3498,5 +3503,322 @@
       ]
     },
     "next": "Do not reopen duplicate sports package; after #800 and exact owner reservation, six compatible fields may be materialized by sole release owner using existing SV adapter and ordinary policy. Reconcile held #730/#733 alternatives as whole pairs; next independent Swedish candidate as earlier checkpoint 0516 LÄKARE, verify reservations first."
+  },
+  "recoveryCheckpoint20261223T1516": {
+    "scheduledLocal": "2026-12-23T15:16:00+01:00",
+    "role": ":16",
+    "rotation": "Svenska/Engelska – endast redan framtaget underlag enligt senaste överordnade order",
+    "currentBase": {
+      "ref": "main",
+      "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+    },
+    "sourceEvidence": {
+      "editorialSV": {
+        "path": "content/source/existing-review/sv.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+      },
+      "editorialEN": {
+        "path": "content/source/existing-review/en.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+      },
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      "targetSV": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+      },
+      "individualLevels": {
+        "path": "src/content/word-levels.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      },
+      "lookup": {
+        "path": "src/content/exercises.ts",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      "successor": {
+        "path": "content/source/sync-review-successors.json",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "blob": "8cd9426c141ac8ed02cad88791456fd302851b06"
+      },
+      "catalog": [
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+        },
+        {
+          "path": "src/content/catalog/entries-01.json",
+          "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+        }
+      ]
+    },
+    "inventory": {
+      "clueRefs": 50,
+      "vocabularyRefs": 18,
+      "openPRs": 402,
+      "nonDependabotPRFileLists": 375,
+      "paths": 3617,
+      "relevantNonMediaJSONBlobsRead": 183,
+      "errors": 0,
+      "scope": "Scoped stable-ID + field + next dedup across all named manifest files, relevant open PR snapshots. Obvious media-only manifests excluded; archived journals checked for scoped IDs; not exhaustive all historical refs."
+    },
+    "test": {
+      "result": "PASS",
+      "checkedFields": 10,
+      "rawEntries": 80,
+      "correctionRows": 72,
+      "lookupCount": 800,
+      "changedLookupCount": 10,
+      "changedLanguageOnly": "en",
+      "nonCluePropertiesUnchanged": true,
+      "idempotent": true,
+      "sourceHashesVerified": true,
+      "fullQA": false,
+      "productionReceipt": false,
+      "method": "In-memory actual main applyCorrections/exerciseHint on concept peers, exact source/current/historical field comparison, no runtime write."
+    },
+    "releaseGuard": "Conditional prepared data only. #800 design priority, #799 isolated, WIP3/actual release owner, B1/F and owner/QA/live gates; no new PR or queue. Reverify main, exact source previous and current history before materialization.",
+    "noNewText": true,
+    "priorDraft": {
+      "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+      "head": "e2dadb848015d6b8fdc26f8508e2974c6ff25272",
+      "blob": "e01d05494e8983fcaa2ed67af04578417b52bc6c"
+    },
+    "scope": {
+      "checkedFields": 5,
+      "preparedContentIds": [],
+      "heldContentIds": [
+        "legacy.sv.0516:hint",
+        "legacy.sv.0520:hint",
+        "legacy.sv.0521:hint",
+        "legacy.sv.0522:hint",
+        "legacy.sv.0525:hint"
+      ]
+    },
+    "rows": [
+      {
+        "entryId": "legacy.sv.0516",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Hjälper sjuka människor att bli friska",
+        "next": "Undersöker och behandlar människor som är sjuka eller skadade.",
+        "language": "sv",
+        "conceptId": "subject.job.doctor",
+        "displayWord": "LÄKARE",
+        "acceptedAnswers": [
+          "LÄKARE"
+        ],
+        "level": "easy",
+        "legacyDifficulty": "easy",
+        "role": ":16",
+        "type": "clues",
+        "beforePair": {
+          "hint": "Hjälper sjuka människor att bli friska",
+          "vagueHint": "Kan använda ett stetoskop när någon behöver bli undersökt."
+        },
+        "targetPath": "content/source/launch-sv-clue-revisions.json",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "sourceBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+        "sourceVerified": true,
+        "status": "hold",
+        "reason": "Different same-field reviewed historical alternative, 7673928971; no exact final selection. Do not select by chronology alone."
+      },
+      {
+        "entryId": "legacy.sv.0520",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Odlar grödor på åkrar som yrke.",
+        "next": "Arbetar på en gård och kan odla mat eller ta hand om djur.",
+        "language": "sv",
+        "conceptId": "subject.job.farmer",
+        "displayWord": "BONDE",
+        "acceptedAnswers": [
+          "BONDE"
+        ],
+        "level": "easy",
+        "legacyDifficulty": "easy",
+        "role": ":16",
+        "type": "clues",
+        "beforePair": {
+          "hint": "Odlar grödor på åkrar som yrke.",
+          "vagueHint": "Inför arbetet på fälten kan den här personen följa väderprognosen extra noga och planera när fröna ska i jorden."
+        },
+        "targetPath": "content/source/launch-sv-clue-revisions.json",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "sourceBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+        "sourceVerified": true,
+        "status": "hold",
+        "reason": "Alternative direct and vague in 7673928971; separately durable vague in jobs-expression-recovery, and open #46 alternative vague. Whole pair held."
+      },
+      {
+        "entryId": "legacy.sv.0521",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Flyger flygplan",
+        "next": "Styr ett flygplan och ser till att det kommer fram säkert.",
+        "language": "sv",
+        "conceptId": "subject.job.pilot",
+        "displayWord": "PILOT",
+        "acceptedAnswers": [
+          "PILOT"
+        ],
+        "level": "easy",
+        "legacyDifficulty": "easy",
+        "role": ":16",
+        "type": "clues",
+        "beforePair": {
+          "hint": "Flyger flygplan",
+          "vagueHint": "I en cockpit används instrument för att lyfta, navigera och landa säkert."
+        },
+        "targetPath": "content/source/launch-sv-clue-revisions.json",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "sourceBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+        "sourceVerified": true,
+        "status": "hold",
+        "reason": "Earlier different vague proposal in 7673928971 and existing jobs-expression-recovery ref; reconcile direct+vague as a whole; no rewriting."
+      },
+      {
+        "entryId": "legacy.sv.0522",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Lagar mat i restaurang",
+        "next": "Lagar mat, ofta i köket på en restaurang.",
+        "language": "sv",
+        "conceptId": "subject.job.chef",
+        "displayWord": "KOCK",
+        "acceptedAnswers": [
+          "KOCK"
+        ],
+        "level": "easy",
+        "legacyDifficulty": "easy",
+        "role": ":16",
+        "type": "clues",
+        "beforePair": {
+          "hint": "Lagar mat i restaurang",
+          "vagueHint": "Smakar av såsen innan rätten läggs upp och skickas ut till gästen."
+        },
+        "targetPath": "content/source/launch-sv-clue-revisions.json",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "sourceBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+        "sourceVerified": true,
+        "status": "hold",
+        "reason": "Different same-field historic alternative, 7673928971. No exact reconciled decision."
+      },
+      {
+        "entryId": "legacy.sv.0525",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "En person som ger omvårdnad och följer hur patienter mår.",
+        "next": "Tar hand om patienter, ger behandling och kontrollerar hur de mår.",
+        "language": "sv",
+        "conceptId": "subject.job.nurse",
+        "displayWord": "SJUKSKÖTERSKA",
+        "acceptedAnswers": [
+          "SJUKSKÖTERSKA"
+        ],
+        "level": "hard",
+        "legacyDifficulty": "hard",
+        "role": ":16",
+        "type": "clues",
+        "beforePair": {
+          "hint": "En person som ger omvårdnad och följer hur patienter mår.",
+          "vagueHint": "Kan lägga förband och följa patientens temperatur under vårdtiden."
+        },
+        "targetPath": "content/source/launch-sv-clue-revisions.json",
+        "sourcePath": "content/source/existing-review/sv.json",
+        "sourceBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+        "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7903637152",
+        "sourceVerified": true,
+        "status": "hold",
+        "reason": "Different same-field historic alternative, 7673928971. Distinguish treatment vs care role; no exact reconciled decision."
+      }
+    ],
+    "historicalAlternatives": [
+      {
+        "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+        "value": "Undersöker människor som är sjuka och hjälper dem att få rätt behandling."
+      },
+      {
+        "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+        "value": "Odlar till exempel potatis eller spannmål på en gård."
+      },
+      {
+        "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+        "value": "Lagar mat åt gästerna på en restaurang."
+      },
+      {
+        "url": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+        "value": "Tar hand om patienter, ger medicin och följer hur de mår."
+      }
+    ],
+    "relatedDraft": {
+      "ref": "drafts/clues/sv/clue-sv-jobs-expression-recovery-20261222-0116",
+      "head": "9251d382d48e2ec24e8eb944b9e2002a5a05579a",
+      "blob": "709b7dc2d189d2dda1c1c86f638a2c796a0fac94"
+    },
+    "prEvidence": [
+      {
+        "pr": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "sha": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "path": "content/source/existing-review/sv.json",
+        "rows": [
+          {
+            "entryId": "legacy.sv.0525",
+            "conceptId": "subject.job.nurse",
+            "displayWord": "SJUKSKÖTERSKA",
+            "difficulty": "hard",
+            "reasons": [
+              "Editorial level: unusual spelling, long compound or specialist cultural term."
+            ],
+            "vagueHint": "Kan lägga förband och följa patientens temperatur under vårdtiden.",
+            "hint": "En person som ger omvårdnad och följer hur patienter mår."
+          },
+          {
+            "entryId": "legacy.sv.0516",
+            "conceptId": "subject.job.doctor",
+            "displayWord": "LÄKARE",
+            "vagueHint": "Kan använda ett stetoskop när någon behöver bli undersökt."
+          },
+          {
+            "entryId": "legacy.sv.0520",
+            "conceptId": "subject.job.farmer",
+            "displayWord": "BONDE",
+            "vagueHint": "Sådd och skörd på åkrarna hör till arbetsåret."
+          },
+          {
+            "entryId": "legacy.sv.0521",
+            "conceptId": "subject.job.pilot",
+            "displayWord": "PILOT",
+            "vagueHint": "I en cockpit används instrument för att lyfta, navigera och landa säkert."
+          },
+          {
+            "entryId": "legacy.sv.0522",
+            "conceptId": "subject.job.chef",
+            "displayWord": "KOCK",
+            "vagueHint": "Smakar av såsen innan rätten läggs upp och skickas ut till gästen."
+          }
+        ]
+      }
+    ],
+    "nextTask": "Existing next unprocessed SV jobs clues recovery, starting legacy.sv.0526; reconcile previously authored whole pairs, not new content."
   }
 }
