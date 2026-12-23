@@ -123,5 +123,33 @@
     },
     "candidateOverlap": "32 selected PR file inventories; 14 HangmanGame patches read. #759 contains glow. #788 adds data-game-settings-trigger to same button; F only; retain both independent deltas if applicable later. Other 12 inspected patches had no added gold selector. 399 open PR metadata, 16 design manifests; not exhaustive semantic inspection of older PRs.",
     "next": "Reuse isolated delta OR #759; no duplicate. After B1 and applicable design gate, Copilot materializes the exact code/test delta on current main, runs full QA, then Joakim approves exact normal PR and central owner verifies production."
+  },
+  "manualDelivery20261223": {
+    "date": "2026-12-23",
+    "requestedBy": "Joakim",
+    "request": "Manuell publicering av de redan beställda designändringarna, rätt märkning och placering, så snart ordinarie säkerhetsgrindar tillåter.",
+    "priority": "high",
+    "type": "design",
+    "language": "shared",
+    "owner": ":30",
+    "centralJournal": 731,
+    "introductionGate": 794,
+    "activeB1FixPR": 799,
+    "publication": "existing central release chain only; no direct main or duplicate release",
+    "status": "requested; not approved for activation; no new runtime QA",
+    "activationApproved": false,
+    "entryId": "A15/#723",
+    "verifiedMain": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+    "exactCodeBeforeBlob": "ffef2b4faec5bd4107bb5c04bf0e6502ef9018c3",
+    "exactCodeAfterBlob": "6354b8d9d34a8627f576f396c90ded82ec142e96",
+    "exactCandidate": "f0f51834aeabbddaa9197c2cffda73e2cc08810d",
+    "sourceHunkMatches": [
+      1,
+      1
+    ],
+    "actualExistingPrHead": "2ea71ab182f41bc5f6941f70bbe5f76eaf143432",
+    "duplicateInPr759": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+    "acceptance": "Existing three-white-line icon and size/placement unchanged; subtle 6 s gold pulse only closed; static glow reduced motion; no movement when menu open; real open/close in relevant common game views.",
+    "releaseScope": "Reuse unique exact A15 hunk and targeted test delta in existing #723 or #759 stream; not both. Current B1 fix #799 in progress, no competing code author/merge/QA dispatch."
   }
 }
