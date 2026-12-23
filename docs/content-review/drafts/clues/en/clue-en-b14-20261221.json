@@ -8,9 +8,9 @@
   "role": ":16",
   "owner": ":16",
   "recoveredBy": ":00",
-  "status": "held-for-typed-source-handoff",
+  "status": "conditional-prepared-not-active-intake",
   "activationApproved": false,
-  "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+  "base": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
   "source": {
     "path": "content/source/existing-review/en.json",
     "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
@@ -127,12 +127,12 @@
     "sv-en shared runtime"
   ],
   "dependencies": [
-    "typed source handoff #793",
+    "#794 and current manual release decision; no #793 handoff",
     "exact owner approval",
     "coordinate #761 and sequential B08–B13 (original explicit dependency on block 08/B13)",
     "semantic and reservation dedup against all older candidates",
-    "verify 13 companion source files and successor signatures",
-    "full QA and central Actions"
+    "full QA and central Actions",
+    "13 historical companion files exact readback; recipient verifies all required source copies/successors on new exact base"
   ],
   "verification": {
     "historicalJournalReports": "19/19 history, content build, workstream, 7/7 catalog tests; historical evidence only, not current full QA",
@@ -172,9 +172,9 @@
         "previousBlob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7793967954"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "conditional-prepared-source-delta",
       "activationApproved": false,
-      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+      "baselineVerification": "Current main 9fe4bc31e77840a3d1848e178eb606f7aef0aeaa: full previous primary correction row, raw catalogue clue pair, stable identity, accepted answer and gameplay level verified. Historical reviewed formulation reused verbatim; semantic check distinguishes direct description from separate feature/use situation. No live verification."
     },
     {
       "contentId": "legacy.en.0256:direct",
@@ -205,9 +205,9 @@
         "previousBlob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7793967954"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold-semantic-review",
       "activationApproved": false,
-      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+      "baselineVerification": "Current main 9fe4bc31e77840a3d1848e178eb606f7aef0aeaa: full previous primary correction row, raw catalogue clue pair, stable identity, accepted answer and gameplay level verified. HOLD because both direct and retained vague clue give memory and movement/body control; distinct route requires independent review. No live verification."
     },
     {
       "contentId": "legacy.en.0521:direct",
@@ -238,9 +238,9 @@
         "previousBlob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7793967954"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "conditional-prepared-source-delta",
       "activationApproved": false,
-      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+      "baselineVerification": "Current main 9fe4bc31e77840a3d1848e178eb606f7aef0aeaa: full previous primary correction row, raw catalogue clue pair, stable identity, accepted answer and gameplay level verified. Historical reviewed formulation reused verbatim; semantic check distinguishes direct description from separate feature/use situation. No live verification."
     },
     {
       "contentId": "legacy.en.0581:direct",
@@ -271,9 +271,833 @@
         "previousBlob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7793967954"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "conditional-prepared-source-delta",
       "activationApproved": false,
-      "baselineVerification": "Exact historical source diff; current source and catalog identity, answer, difficulty and previous clue pair verified. No live verification."
+      "baselineVerification": "Current main 9fe4bc31e77840a3d1848e178eb606f7aef0aeaa: full previous primary correction row, raw catalogue clue pair, stable identity, accepted answer and gameplay level verified. Historical reviewed formulation reused verbatim; semantic check distinguishes direct description from separate feature/use situation. No live verification."
     }
-  ]
+  ],
+  "recoveryCheckpoint20261223T1816": {
+    "scheduled": "2026-12-23T18:16:00+01:00",
+    "scope": "Huvudspel :16 existing EN clues after SV, no new generation",
+    "mainVerified": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+    "priorDraftHead": "63800752a7235bde7f9dde225ec8c1c3b6932a41",
+    "priorDraftBlob": "559415aa35d5f1478f616beb9fb20f86e84851b8",
+    "originalMainBaseline": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "previousStatus": "held-for-typed-source-handoff",
+    "priorDependencies": [
+      "typed source handoff #793",
+      "exact owner approval",
+      "coordinate #761 and sequential B08–B13 (original explicit dependency on block 08/B13)",
+      "semantic and reservation dedup against all older candidates",
+      "verify 13 companion source files and successor signatures",
+      "full QA and central Actions"
+    ],
+    "canonicalSource": {
+      "path": "content/source/existing-review/en.json",
+      "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "preparedSubsetBlob": "8e652d7611db194efcbdf411625ddcdd9b875892",
+      "currentSha256": "727df636d4af12263becf98f26b3f809030f0ca233683866a86701b97856218c",
+      "preparedSubsetSha256": "e5b5b6f9f53ea77db7969ae7690490a7296e75aca573e24e6ab1228835bd48a4",
+      "conditionalEntryIds": [
+        "legacy.en.0581",
+        "legacy.en.0521",
+        "legacy.en.0212"
+      ],
+      "heldEntryIds": [
+        "legacy.en.0256"
+      ],
+      "sourceEvidence": [
+        {
+          "pointer": "/36/hint",
+          "entryId": "legacy.en.0256",
+          "previousBlob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+          "historicalHeadBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
+          "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "old": {
+            "entryId": "legacy.en.0256",
+            "conceptId": "subject.body.brain",
+            "displayWord": "BRAIN",
+            "difficulty": "easy",
+            "reasons": [
+              "Editorial level: familiar concrete everyday vocabulary; assessed in this language, not by inherited Swedish level."
+            ],
+            "vagueHint": "It processes memories and controls movement.",
+            "hint": "Organ in the head we think with.",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second editorial calibration: native everyday or specialist meaning, local word form, script, direct definition and separate inferential route checked. Familiar Spanish frente/ceja/talón and French talon are easy; longer specialist French radiographie is hard. Other independently assessed local levels retained. Existing script, reading, accepted answers and input units preserved.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "current": {
+            "entryId": "legacy.en.0256",
+            "conceptId": "subject.body.brain",
+            "displayWord": "BRAIN",
+            "difficulty": "easy",
+            "reasons": [
+              "Editorial level: familiar concrete everyday vocabulary; assessed in this language, not by inherited Swedish level."
+            ],
+            "vagueHint": "It processes memories and controls movement.",
+            "hint": "Organ in the head we think with.",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second editorial calibration: native everyday or specialist meaning, local word form, script, direct definition and separate inferential route checked. Familiar Spanish frente/ceja/talón and French talon are easy; longer specialist French radiographie is hard. Other independently assessed local levels retained. Existing script, reading, accepted answers and input units preserved.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "next": {
+            "entryId": "legacy.en.0256",
+            "conceptId": "subject.body.brain",
+            "displayWord": "BRAIN",
+            "difficulty": "easy",
+            "reasons": [
+              "Editorial level: familiar concrete everyday vocabulary; assessed in this language, not by inherited Swedish level."
+            ],
+            "vagueHint": "It processes memories and controls movement.",
+            "hint": "The organ inside the skull that helps you think, remember and control your body.",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second editorial calibration: native everyday or specialist meaning, local word form, script, direct definition and separate inferential route checked. Familiar Spanish frente/ceja/talón and French talon are easy; longer specialist French radiographie is hard. Other independently assessed local levels retained. Existing script, reading, accepted answers and input units preserved.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "catalog": {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+            "index": 907
+          },
+          "status": "hold"
+        },
+        {
+          "pointer": "/115/hint",
+          "entryId": "legacy.en.0581",
+          "previousBlob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+          "historicalHeadBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
+          "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "old": {
+            "entryId": "legacy.en.0581",
+            "conceptId": "subject.home.mailbox",
+            "displayWord": "MAILBOX",
+            "vagueHint": "The postal worker may put addressed, stamped envelopes here.",
+            "reasons": [
+              "Home category: concept-specific indirect clue, reviewed in all nine languages."
+            ],
+            "hint": "Where the mail lands.",
+            "difficulty": "hard",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second home review: all 29 concepts examined in all nine languages. Preserve specific distinctions among wooden deck, paved patio, yard, balcony and roofed veranda. Situations or consequences replace definitions in indirect clues; retain useful existing pairs. Serbian masculine/plural references corrected where necessary.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "current": {
+            "entryId": "legacy.en.0581",
+            "conceptId": "subject.home.mailbox",
+            "displayWord": "MAILBOX",
+            "vagueHint": "The postal worker may put addressed, stamped envelopes here.",
+            "reasons": [
+              "Home category: concept-specific indirect clue, reviewed in all nine languages."
+            ],
+            "hint": "Where the mail lands.",
+            "difficulty": "hard",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second home review: all 29 concepts examined in all nine languages. Preserve specific distinctions among wooden deck, paved patio, yard, balcony and roofed veranda. Situations or consequences replace definitions in indirect clues; retain useful existing pairs. Serbian masculine/plural references corrected where necessary.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "next": {
+            "entryId": "legacy.en.0581",
+            "conceptId": "subject.home.mailbox",
+            "displayWord": "MAILBOX",
+            "vagueHint": "The postal worker may put addressed, stamped envelopes here.",
+            "reasons": [
+              "Home category: concept-specific indirect clue, reviewed in all nine languages."
+            ],
+            "hint": "A box where letters are delivered or placed for collection.",
+            "difficulty": "hard",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second home review: all 29 concepts examined in all nine languages. Preserve specific distinctions among wooden deck, paved patio, yard, balcony and roofed veranda. Situations or consequences replace definitions in indirect clues; retain useful existing pairs. Serbian masculine/plural references corrected where necessary.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "catalog": {
+            "path": "src/content/catalog/entries-01.json",
+            "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+            "index": 232
+          },
+          "status": "conditional"
+        },
+        {
+          "pointer": "/281/hint",
+          "entryId": "legacy.en.0521",
+          "previousBlob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+          "historicalHeadBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
+          "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "old": {
+            "entryId": "legacy.en.0521",
+            "conceptId": "subject.job.pilot",
+            "displayWord": "PILOT",
+            "vagueHint": "In a cockpit, instruments help with take-off, navigation and safe landing.",
+            "hint": "Flies airplanes.",
+            "difficulty": "easy",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second jobs review: all 26 concepts examined in all nine languages. Preserve crop-farmer scope, house-painter versus artist, local professional word forms and part of speech. Existing concrete tools/tasks retained where useful; selected indirect clues now depict situations rather than repeating occupational definitions.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "current": {
+            "entryId": "legacy.en.0521",
+            "conceptId": "subject.job.pilot",
+            "displayWord": "PILOT",
+            "vagueHint": "In a cockpit, instruments help with take-off, navigation and safe landing.",
+            "hint": "Flies airplanes.",
+            "difficulty": "easy",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second jobs review: all 26 concepts examined in all nine languages. Preserve crop-farmer scope, house-painter versus artist, local professional word forms and part of speech. Existing concrete tools/tasks retained where useful; selected indirect clues now depict situations rather than repeating occupational definitions.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "next": {
+            "entryId": "legacy.en.0521",
+            "conceptId": "subject.job.pilot",
+            "displayWord": "PILOT",
+            "vagueHint": "In a cockpit, instruments help with take-off, navigation and safe landing.",
+            "hint": "A person trained to fly and control an aircraft.",
+            "difficulty": "easy",
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second jobs review: all 26 concepts examined in all nine languages. Preserve crop-farmer scope, house-painter versus artist, local professional word forms and part of speech. Existing concrete tools/tasks retained where useful; selected indirect clues now depict situations rather than repeating occupational definitions.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold.",
+              "English beginner review 2026-11-04: child-readable direct clue, meaningful separate indirect clue; answer, meaning and other word-language levels retained."
+            ]
+          },
+          "catalog": {
+            "path": "src/content/catalog/entries-01.json",
+            "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+            "index": 172
+          },
+          "status": "conditional"
+        },
+        {
+          "pointer": "/496/hint",
+          "entryId": "legacy.en.0212",
+          "previousBlob": "fd5cc3c5cd7db371a1f160a7dea566fd074923b7",
+          "historicalHeadBlob": "e3bfcc72a0e07c0bd318ff4c44cc9083992100c8",
+          "currentBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "old": {
+            "entryId": "legacy.en.0212",
+            "conceptId": "shared-game.umbrella",
+            "displayWord": "UMBRELLA",
+            "hint": "Protects against rain",
+            "vagueHint": "Fabric stretches over ribs and is held above your head.",
+            "difficulty": "hard",
+            "reasons": [
+              "Things review 2026-10-28: meaning, category, word form, spelling/reading/input, native word level and both clues assessed across all nine languages. Concrete object features replace generic prompts and universal claims. Existing explicit variant links preserved."
+            ],
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second things review: all 555 published entries read in all nine languages, including six explicit legacy variants. Preserve answers, variants, meanings and instrument distinctions. Existing concrete functional clues retained where useful; chair, bus, piano, sunscreen and coffee cup receive situational indirect clues. Native levels assessed by familiarity and spelling.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+            ]
+          },
+          "current": {
+            "entryId": "legacy.en.0212",
+            "conceptId": "shared-game.umbrella",
+            "displayWord": "UMBRELLA",
+            "hint": "Protects against rain",
+            "vagueHint": "Fabric stretches over ribs and is held above your head.",
+            "difficulty": "hard",
+            "reasons": [
+              "Things review 2026-10-28: meaning, category, word form, spelling/reading/input, native word level and both clues assessed across all nine languages. Concrete object features replace generic prompts and universal claims. Existing explicit variant links preserved."
+            ],
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second things review: all 555 published entries read in all nine languages, including six explicit legacy variants. Preserve answers, variants, meanings and instrument distinctions. Existing concrete functional clues retained where useful; chair, bus, piano, sunscreen and coffee cup receive situational indirect clues. Native levels assessed by familiarity and spelling.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+            ]
+          },
+          "next": {
+            "entryId": "legacy.en.0212",
+            "conceptId": "shared-game.umbrella",
+            "displayWord": "UMBRELLA",
+            "hint": "A folding cover on a handle that you hold above your head to keep off rain.",
+            "vagueHint": "Fabric stretches over ribs and is held above your head.",
+            "difficulty": "hard",
+            "reasons": [
+              "Things review 2026-10-28: meaning, category, word form, spelling/reading/input, native word level and both clues assessed across all nine languages. Concrete object features replace generic prompts and universal claims. Existing explicit variant links preserved."
+            ],
+            "reviewedFields": [
+              "meaning",
+              "spelling",
+              "category",
+              "difficulty",
+              "hint",
+              "vagueHint"
+            ],
+            "reviewNotes": [
+              "Second things review: all 555 published entries read in all nine languages, including six explicit legacy variants. Preserve answers, variants, meanings and instrument distinctions. Existing concrete functional clues retained where useful; chair, bus, piano, sunscreen and coffee cup receive situational indirect clues. Native levels assessed by familiarity and spelling.",
+              "Native level retained after considering familiarity, spelling and actual input; no uniform cross-language length threshold."
+            ]
+          },
+          "catalog": {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+            "index": 863
+          },
+          "status": "conditional"
+        }
+      ]
+    },
+    "companionEvidence": [
+      {
+        "path": "content/source/danish-11.json",
+        "pointer": "/entries/29/pairs/en/hint",
+        "previousBlob": "4755467846c99f6e1d4f40667556d3b10c9b0aba",
+        "originalHeadBlob": "278ee825dec06bf37e21bb6acca16df84e5b8c7b",
+        "currentBlob": "9442b2784a6c96a4b15521025c5bb6f09f30217b",
+        "previous": "Organ in the head we think with.",
+        "next": "The organ inside the skull that helps you think, remember and control your body.",
+        "sourceEntryId": "legacy.en.0256",
+        "originalRowId": "danish.body.subject.body.brain",
+        "currentWholeRowExact": true,
+        "status": "hold-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/danish-13.json",
+        "pointer": "/entries/20/pairs/en/hint",
+        "previousBlob": "442e856f53cb4c9f8b983e50f2566e9d5c0cc1e7",
+        "originalHeadBlob": "33dea7d61a0b68e9d734d0764300f86e17118b51",
+        "currentBlob": "442e856f53cb4c9f8b983e50f2566e9d5c0cc1e7",
+        "previous": "Where the mail lands.",
+        "next": "A box where letters are delivered or placed for collection.",
+        "sourceEntryId": "legacy.en.0581",
+        "originalRowId": "danish.home.subject.home.mailbox",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/danish-19.json",
+        "pointer": "/entries/5/pairs/en/hint",
+        "previousBlob": "b4fcc4149ac9c3bcc053b4304ca9d2d08d9b7618",
+        "originalHeadBlob": "79ecbbccfee12d85259b1cf6383127e740c1a24c",
+        "currentBlob": "b4fcc4149ac9c3bcc053b4304ca9d2d08d9b7618",
+        "previous": "Flies airplanes.",
+        "next": "A person trained to fly and control an aircraft.",
+        "sourceEntryId": "legacy.en.0521",
+        "originalRowId": "danish.job.pilot",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/danish-29.json",
+        "pointer": "/entries/2/pairs/en/hint",
+        "previousBlob": "d01d3c9c5af9fb72b04a29360ba3c0da49aa095a",
+        "originalHeadBlob": "4ee273afc98e3021379b5dc15f07f51b3b2e81bd",
+        "currentBlob": "d01d3c9c5af9fb72b04a29360ba3c0da49aa095a",
+        "previous": "Protects against rain.",
+        "next": "A folding cover on a handle that you hold above your head to keep off rain.",
+        "sourceEntryId": "legacy.en.0212",
+        "originalRowId": "danish.things.002",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/danish-75.json",
+        "pointer": "/rows/37/sourceHint",
+        "previousBlob": "64d80db46067ae257c65ce1ba95a3a2257578e64",
+        "originalHeadBlob": "dc1acab0d8181062f14bbf88456f854c4a1f78f8",
+        "currentBlob": "dae594e17ad3325369edeec5c2672298f5270133",
+        "previous": "Organ in the head we think with.",
+        "next": "The organ inside the skull that helps you think, remember and control your body.",
+        "sourceEntryId": "legacy.en.0256",
+        "originalRowId": "legacy.en.0256",
+        "currentWholeRowExact": true,
+        "status": "hold-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/danish-76.json",
+        "pointer": "/rows/51/sourceHint",
+        "previousBlob": "abc7f9fbf9d68a2faca5e144084a6c91915070e6",
+        "originalHeadBlob": "6e03efd8b793c21c316ed894c815bca3713af391",
+        "currentBlob": "f9b4924bf71c1add6404ac564fc76e3782eee035",
+        "previous": "Where the mail lands.",
+        "next": "A box where letters are delivered or placed for collection.",
+        "sourceEntryId": "legacy.en.0581",
+        "originalRowId": "legacy.en.0581",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/danish-76.json",
+        "pointer": "/rows/94/sourceHint",
+        "previousBlob": "abc7f9fbf9d68a2faca5e144084a6c91915070e6",
+        "originalHeadBlob": "6e03efd8b793c21c316ed894c815bca3713af391",
+        "currentBlob": "f9b4924bf71c1add6404ac564fc76e3782eee035",
+        "previous": "Flies airplanes.",
+        "next": "A person trained to fly and control an aircraft.",
+        "sourceEntryId": "legacy.en.0521",
+        "originalRowId": "legacy.en.0521",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "pointer": "/existingEnglishClueEdits/146/hint",
+        "previousBlob": "ebd9e0fc7a0f3cd53cb9462000ba4fe52d6d1be3",
+        "originalHeadBlob": "4814366886bed41d073f0df98a093db4977508d6",
+        "currentBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "previous": "Organ in the head we think with.",
+        "next": "The organ inside the skull that helps you think, remember and control your body.",
+        "sourceEntryId": "legacy.en.0256",
+        "originalRowId": "legacy.en.0256",
+        "currentWholeRowExact": true,
+        "status": "hold-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "pointer": "/existingEnglishClueEdits/192/hint",
+        "previousBlob": "ebd9e0fc7a0f3cd53cb9462000ba4fe52d6d1be3",
+        "originalHeadBlob": "4814366886bed41d073f0df98a093db4977508d6",
+        "currentBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "previous": "Flies airplanes.",
+        "next": "A person trained to fly and control an aircraft.",
+        "sourceEntryId": "legacy.en.0521",
+        "originalRowId": "legacy.en.0521",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "pointer": "/existingEnglishClueEdits/215/hint",
+        "previousBlob": "ebd9e0fc7a0f3cd53cb9462000ba4fe52d6d1be3",
+        "originalHeadBlob": "4814366886bed41d073f0df98a093db4977508d6",
+        "currentBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "previous": "Where the mail lands.",
+        "next": "A box where letters are delivered or placed for collection.",
+        "sourceEntryId": "legacy.en.0581",
+        "originalRowId": "legacy.en.0581",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/icelandic-02.json",
+        "pointer": "/rows/23/hintTranslations/en/hint",
+        "previousBlob": "fcc514cf359ef07dec7c53491a3f478c1eb299a5",
+        "originalHeadBlob": "52f7b777d8a1375a11e0f5ca5a274ac7b5f291dc",
+        "currentBlob": "df4584071d36376b2a8c90fd4cb221b5f2f44f77",
+        "previous": "Protects against rain",
+        "next": "A folding cover on a handle that you hold above your head to keep off rain.",
+        "sourceEntryId": "legacy.en.0212",
+        "originalRowId": "is.ordinary.02.24",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/icelandic-06.json",
+        "pointer": "/rows/16/hintTranslations/en/hint",
+        "previousBlob": "2f6753685087e74a07b49dca508ddb7f58d42eb9",
+        "originalHeadBlob": "7b8fd36c6c63c0da238b8efc2e4d3667c6632217",
+        "currentBlob": "2a7009e050f967b49c4a15d4650bbc50c53ab8a0",
+        "previous": "Organ in the head we think with.",
+        "next": "The organ inside the skull that helps you think, remember and control your body.",
+        "sourceEntryId": "legacy.en.0256",
+        "originalRowId": "is.ordinary.06.17",
+        "currentWholeRowExact": true,
+        "status": "hold-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "pointer": "/rows/21/hintTranslations/en/hint",
+        "previousBlob": "dd5cca69dfab1c0ab3e7c62729725cefd2933c97",
+        "originalHeadBlob": "403ec6ff9828d3d3334ac418e7560b8b80e6f5cd",
+        "currentBlob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+        "previous": "Flies airplanes.",
+        "next": "A person trained to fly and control an aircraft.",
+        "sourceEntryId": "legacy.en.0521",
+        "originalRowId": "is.ordinary.15.22",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "content/source/icelandic-19.json",
+        "pointer": "/rows/23/hintTranslations/en/hint",
+        "previousBlob": "a87f3adfd7a9a362cef282c6a5a97f17448d26f3",
+        "originalHeadBlob": "ba0d6d81ca916d7d9b9a3cff52fed7ea5f7627ea",
+        "currentBlob": "a87f3adfd7a9a362cef282c6a5a97f17448d26f3",
+        "previous": "Where the mail lands.",
+        "next": "A box where letters are delivered or placed for collection.",
+        "sourceEntryId": "legacy.en.0581",
+        "originalRowId": "is.ordinary.19.24",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      },
+      {
+        "path": "src/content/reviews/finnish-continuation-04-2026-11-06.json",
+        "pointer": "/patches/extension.fr.en.0640/changes/hintTranslations/en/hint",
+        "previousBlob": "f5722b8c5cd375b90722b295d45b3d3424b183ef",
+        "originalHeadBlob": "bc0a10338456a2bf0ce1c0fcfebdf77c117de222",
+        "currentBlob": "144f006d02b909d9e2f67a14036d5c43d2e3f931",
+        "previous": "Where the mail lands.",
+        "next": "A box where letters are delivered or placed for collection.",
+        "sourceEntryId": "legacy.en.0581",
+        "originalRowId": "extension.fr.en.0640",
+        "currentWholeRowExact": true,
+        "status": "conditional-with-primary",
+        "note": "Existing exact EN copy only; do not replace whole file or foreign-language native fields."
+      }
+    ],
+    "successorEvidence": {
+      "path": "content/source/sync-review-successors.json",
+      "currentBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+      "decisionRegisterBlob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+      "originalBaseBlob": "dca6678d1d358f3f560870b62d1d3f1383e14f6e",
+      "originalHeadBlob": "a478a3822d640e1aaff9f4ab98413f9f10742901",
+      "rows": [
+        {
+          "row": {
+            "entryId": "legacy.en.0212",
+            "previous": {
+              "reviewedEntrySignatures": "67acbf2b13360cd34967fe60b269c9cfc81260e8323b456251236081a63c4f43",
+              "secondReviewSignatures": "67acbf2b13360cd34967fe60b269c9cfc81260e8323b456251236081a63c4f43"
+            },
+            "current": "8270750e8138a9e5292132ff0557dbd8574c1bfab6e42ddbf86b90bf45ae9dc5",
+            "historicalComparisonSignature": "67acbf2b13360cd34967fe60b269c9cfc81260e8323b456251236081a63c4f43",
+            "decision": "Ersätter funktionsfragmentet med en fullständig direktledtråd om ett hopfällbart regnskydd på ett handtag; den konkreta beskrivningen av tyg över spröt behålls som vag ledtråd."
+          },
+          "expectedPriorMatchesCurrentDecisions": true,
+          "alreadyInCurrentRegister": false,
+          "status": "conditional-with-primary"
+        },
+        {
+          "row": {
+            "entryId": "legacy.en.0256",
+            "previous": {
+              "reviewedEntrySignatures": "9e0d857921434a13fb8fc8e4a9cdde70e6717b594fed667497125671edf32398",
+              "secondReviewSignatures": "9e0d857921434a13fb8fc8e4a9cdde70e6717b594fed667497125671edf32398"
+            },
+            "current": "5dcfdff5f9fda2f9bf9c20ceab394f6152789fcee28d9f56210231211b3a9b57",
+            "historicalComparisonSignature": "9e0d857921434a13fb8fc8e4a9cdde70e6717b594fed667497125671edf32398",
+            "decision": "Gör direktledtråden anatomiskt tydligare genom att ange organet innanför skallen och dess funktioner för tanke, minne och kroppskontroll; den separata processbeskrivningen behålls som vag ledtråd."
+          },
+          "expectedPriorMatchesCurrentDecisions": true,
+          "alreadyInCurrentRegister": false,
+          "status": "hold-with-primary"
+        },
+        {
+          "row": {
+            "entryId": "legacy.en.0521",
+            "previous": {
+              "reviewedEntrySignatures": "bc50849a0c37032adcf55d967e3b0a79c7ef19e6648cc7cb0aa7d0fcb2a78478",
+              "secondReviewSignatures": "bc50849a0c37032adcf55d967e3b0a79c7ef19e6648cc7cb0aa7d0fcb2a78478"
+            },
+            "current": "2bb6b8453e6e3598a0d4e8e9dd89f1fc67142422b4840d258fdf146c611a98ac",
+            "historicalComparisonSignature": "bc50849a0c37032adcf55d967e3b0a79c7ef19e6648cc7cb0aa7d0fcb2a78478",
+            "decision": "Ersätter det korta verbfragmentet med en fullständig yrkesdefinition om en person som är utbildad att flyga och styra luftfartyg; cockpit-situationen behålls som vag ledtråd."
+          },
+          "expectedPriorMatchesCurrentDecisions": true,
+          "alreadyInCurrentRegister": false,
+          "status": "conditional-with-primary"
+        },
+        {
+          "row": {
+            "entryId": "legacy.en.0581",
+            "previous": {
+              "reviewedEntrySignatures": "4f9d2182e891b3a83ec8ae9622fddaf20bfaf60a6dbce73fe479cfbd4c5cc10c",
+              "secondReviewSignatures": "4f9d2182e891b3a83ec8ae9622fddaf20bfaf60a6dbce73fe479cfbd4c5cc10c"
+            },
+            "current": "cb860790fbd415f5b85ad3890db9f4ebe9a8808b25ce725080879ccfabe8fe4c",
+            "historicalComparisonSignature": "4f9d2182e891b3a83ec8ae9622fddaf20bfaf60a6dbce73fe479cfbd4c5cc10c",
+            "decision": "Ersätter det bildliga fragmentet med en tydlig direktdefinition av en låda där brev levereras eller läggs för hämtning; postutdelningssituationen behålls som vag ledtråd."
+          },
+          "expectedPriorMatchesCurrentDecisions": true,
+          "alreadyInCurrentRegister": false,
+          "status": "conditional-with-primary"
+        }
+      ],
+      "receiverMustValidateFullHistory": true
+    },
+    "dedup": {
+      "namedClueRefs": 50,
+      "namedVocabularyRefs": 18,
+      "openPRs": 401,
+      "nonDependabotPRFileListings": 374,
+      "listedChangedFiles": 3610,
+      "uniqueRelevantJSONBlobs": 185,
+      "errors": 0,
+      "exactDuplicateFields": 0,
+      "pr46": "Actual per-target editorial rows and decision signatures unchanged between merge-base 294546f5 and head b09f9856 (older snapshot, not active target conflict).",
+      "pr410": "Actual target Icelandic rows is.ordinary.06.17 and is.ordinary.19.24 unchanged between merge-base 173dce405 and head cd3e3f2c.",
+      "otherPRs": "#730/#733 coverage/report and existing #761 launch adapter, #729/#679 level/workstream only for targets; no exact next text in 185 relevant blobs.",
+      "reservations": "#800 merge 9fe4bc31, release awaiting_live; latest journal 8001821453 DNS block on iPad live checks, only central release owner may continue. #798 reserved thereafter, #799 isolated draft and old exact-base proof stale; #797 dormant. No new PR/QA."
+    },
+    "validation": {
+      "result": "PASS",
+      "checkedFields": 9,
+      "rawEntries": 235,
+      "correctionRows": 213,
+      "correctionFields": 0,
+      "lookups": 2350,
+      "svSelectedFields": 4,
+      "svDiff": [
+        [
+          "shared.expression.childbook.sv",
+          "sv"
+        ],
+        [
+          "shared.expression.schoolbag.sv",
+          "sv"
+        ],
+        [
+          "shared.expression.tshirt.sv",
+          "sv"
+        ]
+      ],
+      "enDiff": [
+        [
+          "shared-game.umbrella.de",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.es",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.zh-Hans",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.ja",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.ko",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.de",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.es",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.zh-Hans",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.ja",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.ko",
+          "en"
+        ],
+        [
+          "subject.job.pilot.de",
+          "en"
+        ],
+        [
+          "subject.job.pilot.es",
+          "en"
+        ],
+        [
+          "subject.job.pilot.zh-Hans",
+          "en"
+        ],
+        [
+          "subject.job.pilot.ja",
+          "en"
+        ],
+        [
+          "subject.job.pilot.ko",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.fr",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.fr",
+          "en"
+        ],
+        [
+          "subject.job.pilot.fr",
+          "en"
+        ],
+        [
+          "legacy.en.0521",
+          "en"
+        ],
+        [
+          "legacy.en.0581",
+          "en"
+        ],
+        [
+          "legacy.sr.0212",
+          "en"
+        ],
+        [
+          "legacy.sr.0521",
+          "en"
+        ],
+        [
+          "legacy.sr.0581",
+          "en"
+        ],
+        [
+          "legacy.sv.0212",
+          "en"
+        ],
+        [
+          "legacy.sv.0521",
+          "en"
+        ],
+        [
+          "legacy.sv.0581",
+          "en"
+        ],
+        [
+          "legacy.en.0212",
+          "en"
+        ],
+        [
+          "extension.fr.en.0640",
+          "en"
+        ],
+        [
+          "shared-game.umbrella.fi",
+          "en"
+        ],
+        [
+          "subject.home.mailbox.fi",
+          "en"
+        ],
+        [
+          "subject.job.pilot.fi",
+          "en"
+        ]
+      ],
+      "unchangedNonClueProperties": true,
+      "sourceHashesVerified": true,
+      "levelIdentityVerified": true,
+      "exactOriginalHistory": true,
+      "fullQA": false,
+      "scope": "Scoped actual main raw concept/linked peers, actual editorial projection and existing narrow SV adapter, actual exerciseHint; 235 raw rows, 213 correction rows, 2350 lookups, 31 hypothetical changed EN clue lookups. All other-language and non-clue properties preserved, idempotent. Exact 14 historical original before/after blobs and current readback, 15 companion field deltas and 4 successor rows verified. No complete generated build, browser/device/live QA."
+    },
+    "counts": {
+      "historicalPrimaryFieldsChecked": 4,
+      "conditionalFields": 3,
+      "holdFields": 1,
+      "companionFieldsChecked": 15,
+      "conditionalCompanionFields": 11,
+      "newlyRecoveredUnsaved": 0,
+      "newText": 0,
+      "activeIntake": 0,
+      "main": 0,
+      "live": 0
+    },
+    "handoff": "Conditional source preparation only; recipient :30/:00 sole release owner through #731/#794, only after current release, B1 and appropriate stage/reservation allow. Re-read current main/exact prior rows, materialize precise approved source delta in ordinary PR and run required QA/owner approval/live verification. No activation approval, #793 handoff, direct generated catalog edit, runtime change or new queue.",
+    "next": "Next existing B15 per journal, sv first if eligible."
+  }
 }
