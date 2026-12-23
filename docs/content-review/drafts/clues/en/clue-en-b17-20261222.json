@@ -8,7 +8,7 @@
   "role": ":16",
   "owner": ":16",
   "recoveredBy": ":00",
-  "status": "held-for-typed-source-handoff",
+  "status": "conditional-subset-prepared-hold-release-gates",
   "activationApproved": false,
   "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
   "source": {
@@ -142,7 +142,7 @@
       "acceptedAnswers": [
         "ELEPHANT"
       ],
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "animals"
       ],
@@ -163,9 +163,10 @@
         "previousBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7797189899"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
-      "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
+      "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification.",
+      "legacyCatalogDifficulty": "easy"
     },
     {
       "contentId": "legacy.en.0226:direct",
@@ -196,7 +197,7 @@
         "previousBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7797189899"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "hold-not-approved",
       "activationApproved": false,
       "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
     },
@@ -229,7 +230,7 @@
         "previousBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7797189899"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
     },
@@ -241,7 +242,7 @@
       "acceptedAnswers": [
         "CHIMNEY"
       ],
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-48656d6d61"
       ],
@@ -262,9 +263,1291 @@
         "previousBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7797189899"
       },
-      "status": "held-for-typed-source-handoff",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
-      "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification."
+      "baselineVerification": "Exact historical source diff and current source/catalogue identity, answer, difficulty and previous clue pair verified. No live verification.",
+      "legacyCatalogDifficulty": "hard"
     }
-  ]
+  ],
+  "recoveryCheckpoint20261223T2116": {
+    "scheduledLocal": "2026-12-23T21:16:00+01:00",
+    "role": ":16",
+    "type": "clues",
+    "language": "en",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/en/clue-en-b17-20261222",
+      "head": "cf8c612daf24ce1127fc45beee2951e35430f972",
+      "blob": "58d95b0b42661c26f801feea6cbb46c4f265c2e0"
+    },
+    "checkedMain": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+    "journalReadThrough": 8007268239,
+    "priorPackageStatus": "held-for-typed-source-handoff",
+    "checkedFields": [
+      {
+        "contentId": "legacy.en.0016:direct",
+        "entryId": "legacy.en.0016",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Big animal with a trunk",
+        "next": "A very large land animal with a long trunk and big ears.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/719/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 667,
+          "language": "en",
+          "answer": "ELEPHANT"
+        },
+        "gameplayLevel": "medium",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Direct definition specifies animal/trunk/ears; prior vague water spray scenario remains distinct.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.en.0226:direct",
+        "entryId": "legacy.en.0226",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Makes small things look big",
+        "next": "An instrument with lenses that magnifies objects too small to see clearly.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/505/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "index": 877,
+          "language": "en",
+          "answer": "MICROSCOPE"
+        },
+        "gameplayLevel": "hard",
+        "oldLevel": "hard",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "hold-not-approved",
+        "rationale": "HOLD: direct and vague both refer to lenses and too-small objects; insufficient separation.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.en.0569:direct",
+        "entryId": "legacy.en.0569",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Soft furniture to sit on.",
+        "next": "A padded seat with a back, made for two or more people.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/103/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 220,
+          "language": "en",
+          "answer": "SOFA"
+        },
+        "gameplayLevel": "easy",
+        "oldLevel": "easy",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Direct definition specifies padded multiple-person seating; vague separate film-night scenario.",
+        "exactPrevious": true
+      },
+      {
+        "contentId": "legacy.en.0580:direct",
+        "entryId": "legacy.en.0580",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Smoke goes out through it",
+        "next": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+        "source": {
+          "ref": "9fe4bc31e77840a3d1848e178eb606f7aef0aeaa",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/114/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 231,
+          "language": "en",
+          "answer": "CHIMNEY"
+        },
+        "gameplayLevel": "medium",
+        "oldLevel": "hard",
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        "oldStatus": "held-for-typed-source-handoff",
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Direct smoke-passage definition; vague separate sweep scenario.",
+        "exactPrevious": true
+      }
+    ],
+    "conditionalContentIds": [
+      "legacy.en.0016:direct",
+      "legacy.en.0569:direct",
+      "legacy.en.0580:direct"
+    ],
+    "holdContentIds": [
+      "legacy.en.0226:direct"
+    ],
+    "notRecheckedContentIds": [],
+    "dedup": {
+      "clueRefsRead": 50,
+      "vocabularyRefsRead": 18,
+      "openPRsRead": 401,
+      "nonDependabotPRFileListings": 374,
+      "filesListed": 3611,
+      "relatedPRJsonBlobsRead": 469,
+      "targetEntryIdOverlapOtherDrafts": 0,
+      "exactTargetNextOverlapCheckedPRs": 0,
+      "overlappingPRSourceRowComparisons": [
+        {
+          "pr": 761,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "607446371f7b023125ee811de910e0c1f5b5f796",
+          "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+          "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+          "headBlob": "7e2f2514d64defd1106506adab6c3682d2f87437",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 761,
+          "path": "content/source/sync-review-successors.json",
+          "base": "607446371f7b023125ee811de910e0c1f5b5f796",
+          "head": "8b1fde3c72b8aea9297a6411d0e14a2f46df3222",
+          "baseBlob": null,
+          "headBlob": "0ad9a2c3b5af7b3df49a45562145cfb49230be0d",
+          "status": "UNKNOWN",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 733,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "headBlob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 733,
+          "path": "content/source/sync-review-successors.json",
+          "base": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "headBlob": "206333ddb9fbd94b3a555349a928fa18e6fc30c2",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 730,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "baseBlob": null,
+          "headBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 730,
+          "path": "content/source/sync-review-successors.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "baseBlob": "5c8197b88adeab7de20d1df4d61eb3d2df2a6aa2",
+          "headBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 729,
+          "path": "src/content/word-levels.json",
+          "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "a13595e60bd32dc2112642752012d6d0f18900ab",
+          "baseBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "headBlob": "ad93dfa8847d0f768b042e5ccc99c657a45f7f1c",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016",
+            "legacy.en.0226",
+            "legacy.en.0569",
+            "legacy.en.0580",
+            "legacy.sv.0098",
+            "legacy.sv.0099",
+            "legacy.sv.0101",
+            "legacy.sv.0103",
+            "legacy.sv.0104"
+          ],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 679,
+          "path": "src/content/word-levels.json",
+          "base": "c87f8b89e42c85ad1ecc8ef7881ef1ca2fccf251",
+          "head": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6",
+          "baseBlob": "1624be419c4a2f4b67d3baf91a0dca1ea6ae6a2e",
+          "headBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016",
+            "legacy.en.0226",
+            "legacy.en.0569",
+            "legacy.en.0580",
+            "legacy.sv.0098",
+            "legacy.sv.0099",
+            "legacy.sv.0101",
+            "legacy.sv.0103",
+            "legacy.sv.0104"
+          ],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 412,
+          "path": "content/source/icelandic-11.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "365b197739997c11b8da3ae4afaa5f222091cfae",
+          "baseBlob": "17b0db253dd775be5174623e2720885d42d3a92e",
+          "headBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "6"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.11.07",
+              "afterId": "is.ordinary.11.07"
+            }
+          ]
+        },
+        {
+          "pr": 412,
+          "path": "content/source/icelandic-19.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "365b197739997c11b8da3ae4afaa5f222091cfae",
+          "baseBlob": "d6adbd841f0cb7205b124ad3aa0f8a675483b428",
+          "headBlob": "96f375253bceb44eff31e99f9636cebf628d306e",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0580"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "22"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.19.23",
+              "afterId": "is.ordinary.19.23"
+            }
+          ]
+        },
+        {
+          "pr": 412,
+          "path": "content/source/sync-review-successors.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "365b197739997c11b8da3ae4afaa5f222091cfae",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 411,
+          "path": "content/source/icelandic-11.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "c4ed360b1b90646e584dabd2f034d740b5e59244",
+          "baseBlob": "17b0db253dd775be5174623e2720885d42d3a92e",
+          "headBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "6"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.11.07",
+              "afterId": "is.ordinary.11.07"
+            }
+          ]
+        },
+        {
+          "pr": 411,
+          "path": "content/source/icelandic-19.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "c4ed360b1b90646e584dabd2f034d740b5e59244",
+          "baseBlob": "d6adbd841f0cb7205b124ad3aa0f8a675483b428",
+          "headBlob": "96f375253bceb44eff31e99f9636cebf628d306e",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0580"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "22"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.19.23",
+              "afterId": "is.ordinary.19.23"
+            }
+          ]
+        },
+        {
+          "pr": 411,
+          "path": "content/source/sync-review-successors.json",
+          "base": "d7f2a2ce3703b608311368a235a622dcc59dd7a4",
+          "head": "c4ed360b1b90646e584dabd2f034d740b5e59244",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 410,
+          "path": "content/source/icelandic-11.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+          "baseBlob": "17b0db253dd775be5174623e2720885d42d3a92e",
+          "headBlob": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "6"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.11.07",
+              "afterId": "is.ordinary.11.07"
+            }
+          ]
+        },
+        {
+          "pr": 410,
+          "path": "content/source/icelandic-19.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+          "baseBlob": "d6adbd841f0cb7205b124ad3aa0f8a675483b428",
+          "headBlob": "96f375253bceb44eff31e99f9636cebf628d306e",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0580"
+          ],
+          "rowsAtPaths": [
+            {
+              "p": [
+                "rows",
+                "22"
+              ],
+              "wholeRowSame": true,
+              "beforeId": "is.ordinary.19.23",
+              "afterId": "is.ordinary.19.23"
+            }
+          ]
+        },
+        {
+          "pr": 410,
+          "path": "content/source/sync-review-successors.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "cd3e3f2ca964886b214c36c22f3cb451261f106d",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 404,
+          "path": "content/source/sync-review-successors.json",
+          "base": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+          "head": "e77058efaf66108d878ef8d9bbbf7ebdd18b4ab4",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 396,
+          "path": "content/source/sync-review-successors.json",
+          "base": "c677132b040bd18187c05be51280b25e15facd1e",
+          "head": "7ed7dbad925c82a2555605ecd86eb107fa555952",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 389,
+          "path": "content/source/sync-review-successors.json",
+          "base": "c677132b040bd18187c05be51280b25e15facd1e",
+          "head": "c038a4367598ef40316d3e6724d2b5ba55bf9ca8",
+          "baseBlob": null,
+          "headBlob": "c875c04604214dc6a81c05d0c411ee7430259b25",
+          "status": "NOT_FOUND",
+          "targetChanges": [],
+          "targetRows": [],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review-decisions.json",
+          "base": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "b94acf6c8a6f83be69680a3262aa114287e1e09d",
+          "headBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0016",
+            "legacy.en.0226",
+            "legacy.en.0569",
+            "legacy.en.0580",
+            "legacy.sv.0098",
+            "legacy.sv.0099",
+            "legacy.sv.0101",
+            "legacy.sv.0103",
+            "legacy.sv.0104"
+          ],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/en.json",
+          "base": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "d4b085d2edd1ccac021008d3b4e871c0c17ae7ed",
+          "headBlob": "01e11421b797f54e0263889199772f11da17913a",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.en.0226",
+            "legacy.en.0569",
+            "legacy.en.0580"
+          ],
+          "rowsAtPaths": []
+        },
+        {
+          "pr": 46,
+          "path": "content/source/existing-review/sv.json",
+          "base": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "5d00b0fd3c3573cf9fafb8581bb3f2bd2eabcee0",
+          "headBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "status": "ok",
+          "targetChanges": [],
+          "targetRows": [
+            "legacy.sv.0098",
+            "legacy.sv.0099",
+            "legacy.sv.0101",
+            "legacy.sv.0103",
+            "legacy.sv.0104"
+          ],
+          "rowsAtPaths": []
+        }
+      ],
+      "limitation": "Some old PR bases are NOT_FOUND or UNKNOWN (#761 successors); relevant current/head target IDs absent. Recheck on receiver base."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 11,
+      "rawEntries": 104,
+      "correctionRows": 81,
+      "lookups": 1040,
+      "unchangedNonClueProperties": true,
+      "sourceHashesVerified": true,
+      "exactOriginalHistory": true,
+      "fullQA": false,
+      "levelIdentityVerified": true,
+      "lookupDiff": [
+        {
+          "id": "legacy.sv.0016",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "legacy.sv.0569",
+          "lang": "en",
+          "previous": {
+            "hint": "Soft furniture to sit on.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "next": {
+            "hint": "A padded seat with a back, made for two or more people.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "equivalent": "legacy.en.0569"
+        },
+        {
+          "id": "legacy.sv.0580",
+          "lang": "en",
+          "previous": {
+            "hint": "Smoke goes out through it",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "next": {
+            "hint": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "equivalent": "legacy.en.0580"
+        },
+        {
+          "id": "legacy.en.0016",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "legacy.en.0569",
+          "lang": "en",
+          "previous": {
+            "hint": "Soft furniture to sit on.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "next": {
+            "hint": "A padded seat with a back, made for two or more people.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "equivalent": "legacy.en.0569"
+        },
+        {
+          "id": "legacy.en.0580",
+          "lang": "en",
+          "previous": {
+            "hint": "Smoke goes out through it",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "next": {
+            "hint": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "equivalent": "legacy.en.0580"
+        },
+        {
+          "id": "legacy.sr.0016",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "legacy.sr.0569",
+          "lang": "en",
+          "previous": {
+            "hint": "Soft furniture to sit on.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "next": {
+            "hint": "A padded seat with a back, made for two or more people.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "equivalent": "legacy.en.0569"
+        },
+        {
+          "id": "legacy.sr.0580",
+          "lang": "en",
+          "previous": {
+            "hint": "Smoke goes out through it",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "next": {
+            "hint": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "equivalent": "legacy.en.0580"
+        },
+        {
+          "id": "core.elephant.sv",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "core.elephant.sr",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "core.elephant.de",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "core.elephant.es",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "core.elephant.zh-Hans",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "core.elephant.ja",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "core.elephant.ko",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "shared-game.elephant.de",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "shared-game.elephant.es",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "shared-game.elephant.zh-Hans",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "shared-game.elephant.ja",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "shared-game.elephant.ko",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "subject.home.sofa.de",
+          "lang": "en",
+          "previous": {
+            "hint": "Soft furniture to sit on.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "next": {
+            "hint": "A padded seat with a back, made for two or more people.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "equivalent": "legacy.en.0569"
+        },
+        {
+          "id": "subject.home.sofa.es",
+          "lang": "en",
+          "previous": {
+            "hint": "Soft furniture to sit on.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "next": {
+            "hint": "A padded seat with a back, made for two or more people.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "equivalent": "legacy.en.0569"
+        },
+        {
+          "id": "subject.home.sofa.zh-Hans",
+          "lang": "en",
+          "previous": {
+            "hint": "Soft furniture to sit on.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "next": {
+            "hint": "A padded seat with a back, made for two or more people.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "equivalent": "legacy.en.0569"
+        },
+        {
+          "id": "subject.home.sofa.ja",
+          "lang": "en",
+          "previous": {
+            "hint": "Soft furniture to sit on.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "next": {
+            "hint": "A padded seat with a back, made for two or more people.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "equivalent": "legacy.en.0569"
+        },
+        {
+          "id": "subject.home.sofa.ko",
+          "lang": "en",
+          "previous": {
+            "hint": "Soft furniture to sit on.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "next": {
+            "hint": "A padded seat with a back, made for two or more people.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "equivalent": "legacy.en.0569"
+        },
+        {
+          "id": "subject.home.chimney.de",
+          "lang": "en",
+          "previous": {
+            "hint": "Smoke goes out through it",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "next": {
+            "hint": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "equivalent": "legacy.en.0580"
+        },
+        {
+          "id": "subject.home.chimney.es",
+          "lang": "en",
+          "previous": {
+            "hint": "Smoke goes out through it",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "next": {
+            "hint": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "equivalent": "legacy.en.0580"
+        },
+        {
+          "id": "subject.home.chimney.zh-Hans",
+          "lang": "en",
+          "previous": {
+            "hint": "Smoke goes out through it",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "next": {
+            "hint": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "equivalent": "legacy.en.0580"
+        },
+        {
+          "id": "subject.home.chimney.ja",
+          "lang": "en",
+          "previous": {
+            "hint": "Smoke goes out through it",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "next": {
+            "hint": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "equivalent": "legacy.en.0580"
+        },
+        {
+          "id": "subject.home.chimney.ko",
+          "lang": "en",
+          "previous": {
+            "hint": "Smoke goes out through it",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "next": {
+            "hint": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "equivalent": "legacy.en.0580"
+        },
+        {
+          "id": "core.elephant.fr",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "subject.home.sofa.fr",
+          "lang": "en",
+          "previous": {
+            "hint": "Soft furniture to sit on.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "next": {
+            "hint": "A padded seat with a back, made for two or more people.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "equivalent": "legacy.en.0569"
+        },
+        {
+          "id": "subject.home.chimney.fr",
+          "lang": "en",
+          "previous": {
+            "hint": "Smoke goes out through it",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "next": {
+            "hint": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "equivalent": "legacy.en.0580"
+        },
+        {
+          "id": "starter.fi.core.elephant",
+          "lang": "en",
+          "previous": {
+            "hint": "Big animal with a trunk",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "next": {
+            "hint": "A very large land animal with a long trunk and big ears.",
+            "vagueHint": "Water can be sprayed over its back using a tool in the middle of its face."
+          },
+          "equivalent": "legacy.en.0016"
+        },
+        {
+          "id": "starter.fi.subject.home.sofa",
+          "lang": "en",
+          "previous": {
+            "hint": "Soft furniture to sit on.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "next": {
+            "hint": "A padded seat with a back, made for two or more people.",
+            "vagueHint": "You might sink into this beside someone during a film night."
+          },
+          "equivalent": "legacy.en.0569"
+        },
+        {
+          "id": "subject.home.chimney.fi",
+          "lang": "en",
+          "previous": {
+            "hint": "Smoke goes out through it",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "next": {
+            "hint": "A vertical passage that carries smoke from a fireplace or stove out of a building.",
+            "vagueHint": "A sweep cleans the inside of this above the fireplace."
+          },
+          "equivalent": "legacy.en.0580"
+        }
+      ],
+      "scope": "Existing exact review adapter and exercises.ts on targeted subset; not full canonical build, GitHub QA or live. Selected EN 3 fields; SV each pair tested independently."
+    },
+    "handoff": "Prepared only; existing release owner :00, current #731/#794 B1 and #798/#799 reservations; no new PR, source write, activation approval or release. Receiver must validate exact current main, full build and QA, owner approval and live. B16 sequence must precede B17; include exact EN mirrors, review successor signatures, recheck after B16.",
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/danish-02.json",
+        "baseBlob": "301e7c240fc1da0dc2e96bb31b7f6633b3ba972b",
+        "delta": [
+          {
+            "pointer": "/entries/9/pairs/en/hint",
+            "previous": "Big animal with a trunk",
+            "next": "A very large land animal with a long trunk and big ears."
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "fd9a25b559a71b954df2421d4b13f11086573b93",
+        "historicalPreviousBlob": "301e7c240fc1da0dc2e96bb31b7f6633b3ba972b",
+        "historicalNextBlob": "fd9a25b559a71b954df2421d4b13f11086573b93"
+      },
+      {
+        "path": "content/source/danish-13.json",
+        "baseBlob": "442e856f53cb4c9f8b983e50f2566e9d5c0cc1e7",
+        "delta": [
+          {
+            "pointer": "/entries/8/pairs/en/hint",
+            "previous": "Soft furniture to sit on.",
+            "next": "A padded seat with a back, made for two or more people."
+          },
+          {
+            "pointer": "/entries/19/pairs/en/hint",
+            "previous": "Smoke goes out through it.",
+            "next": "A vertical passage that carries smoke from a fireplace or stove out of a building."
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "82c2a5d44805152549ea87fd3bf04c724aa7306c",
+        "historicalPreviousBlob": "83f3871ac848771acacd40aa99bad1b2413c4355",
+        "historicalNextBlob": "b27acd3fdf27a176c2409fbe4871bedd7edbff9c"
+      },
+      {
+        "path": "content/source/danish-77.json",
+        "baseBlob": "3b30190c32af4f105caa0a98baae01eb1a13f549",
+        "delta": [
+          {
+            "pointer": "/rows/2/sourceHint",
+            "previous": "Soft furniture to sit on.",
+            "next": "A padded seat with a back, made for two or more people."
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "5d26568fe9e0517f98eca34367857d84ca03de47",
+        "historicalPreviousBlob": "29ee8cbe9cd58e9df3e1581e8679e08b07bd500d",
+        "historicalNextBlob": "d3aeb1803bebe80cc30de919769f666b63c6cfbb"
+      },
+      {
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "baseBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "delta": [
+          {
+            "pointer": "/existingEnglishClueEdits/50/hint",
+            "previous": "Soft furniture to sit on.",
+            "next": "A padded seat with a back, made for two or more people."
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "bea0603572e51e5b92878ab8623cf1e34563b747",
+        "historicalPreviousBlob": "1d48d919fcb24ba132e7426addb68120bab8c2f2",
+        "historicalNextBlob": "a83740a096ea142dd87278c62d8d7b0b588a39ea"
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "delta": [
+          {
+            "pointer": "/103/hint",
+            "previous": "Soft furniture to sit on.",
+            "next": "A padded seat with a back, made for two or more people."
+          },
+          {
+            "pointer": "/114/hint",
+            "previous": "Smoke goes out through it",
+            "next": "A vertical passage that carries smoke from a fireplace or stove out of a building."
+          },
+          {
+            "pointer": "/719/hint",
+            "previous": "Big animal with a trunk",
+            "next": "A very large land animal with a long trunk and big ears."
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "ce4f84869376af586cfecf45bdd05e20b6bae9a1",
+        "historicalPreviousBlob": "f34bdc1c8c1d31bd600127ae5efcab4bac7f440a",
+        "historicalNextBlob": "acd1cd32f5d676f1290b996a2b1935325ec6075c"
+      },
+      {
+        "path": "content/source/icelandic-09.json",
+        "baseBlob": "2874b6963d4ea0eb863da710f39539621d361dfc",
+        "delta": [
+          {
+            "pointer": "/rows/19/hintTranslations/en/hint",
+            "previous": "Soft furniture to sit on.",
+            "next": "A padded seat with a back, made for two or more people."
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "33d97a1af0d9625f3c7073d650781930e5b982ef",
+        "historicalPreviousBlob": "2d88a24ce50175c0d17ba300df023a378a57d9b0",
+        "historicalNextBlob": "e87a0dbba0a87cf6a21c6858f4ff224a1f78a04d"
+      },
+      {
+        "path": "content/source/icelandic-11.json",
+        "baseBlob": "92ceb67bb3368d4b32fef34a9393b0aed7fec677",
+        "delta": [
+          {
+            "pointer": "/rows/6/hintTranslations/en/hint",
+            "previous": "Big animal with a trunk",
+            "next": "A very large land animal with a long trunk and big ears."
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "b2a6a9901abd7610508c7011c3ed9198bff8737c",
+        "historicalPreviousBlob": "fed78b23c9b224c1214bdf2bc7885a4780949d70",
+        "historicalNextBlob": "d6eee573ec1f14a3052d5378342f363eff39fbbf"
+      },
+      {
+        "path": "content/source/icelandic-19.json",
+        "baseBlob": "a87f3adfd7a9a362cef282c6a5a97f17448d26f3",
+        "delta": [
+          {
+            "pointer": "/rows/22/hintTranslations/en/hint",
+            "previous": "Smoke goes out through it",
+            "next": "A vertical passage that carries smoke from a fireplace or stove out of a building."
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "b2c9ebd492ce03c92dcceb3eda0f4d007279dd33",
+        "historicalPreviousBlob": "57e1cf424ec20a6df550884fe013d9661728e125",
+        "historicalNextBlob": "5e7dba05537ea4115b62abe06e658fa0e4b129c9"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "delta": [
+          {
+            "operation": "append-exact-historical-successor",
+            "entryId": "legacy.en.0016",
+            "previous": null,
+            "next": {
+              "entryId": "legacy.en.0016",
+              "previous": {
+                "reviewedEntrySignatures": "b14571df6c0994ea803b80784d76281daa009ae0c9ad9697c9185480ce3e0c25",
+                "secondReviewSignatures": "b14571df6c0994ea803b80784d76281daa009ae0c9ad9697c9185480ce3e0c25"
+              },
+              "current": "61f5b03864f74fcf581045b9d4b0cc0db0d8d49631a94364d840996b8006880c",
+              "historicalComparisonSignature": "b14571df6c0994ea803b80784d76281daa009ae0c9ad9697c9185480ce3e0c25",
+              "decision": "Ersätter det korta storleksfragmentet med en fullständig direktledtråd om ett mycket stort landdjur med lång snabel och stora öron; den separata vattensprutningssituationen behålls som vag ledtråd."
+            },
+            "historicalPointer": "/entries/93",
+            "verifiedPreviousSignatures": {
+              "path": "content/source/existing-review-decisions.json",
+              "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+              "reviewedEntrySignatures": "b14571df6c0994ea803b80784d76281daa009ae0c9ad9697c9185480ce3e0c25",
+              "secondReviewSignatures": "b14571df6c0994ea803b80784d76281daa009ae0c9ad9697c9185480ce3e0c25"
+            }
+          },
+          {
+            "operation": "append-exact-historical-successor",
+            "entryId": "legacy.en.0569",
+            "previous": null,
+            "next": {
+              "entryId": "legacy.en.0569",
+              "previous": {
+                "reviewedEntrySignatures": "6d1c12cf55d2fda4e140f4f4c626c43ec8ab277e4f0abaef9b892ce99978abb8",
+                "secondReviewSignatures": "6d1c12cf55d2fda4e140f4f4c626c43ec8ab277e4f0abaef9b892ce99978abb8"
+              },
+              "current": "3ca765b262c0b96321c6f7d0aa12758e91b77adc8b171bfa6002d7f8a914c64b",
+              "historicalComparisonSignature": "6d1c12cf55d2fda4e140f4f4c626c43ec8ab277e4f0abaef9b892ce99978abb8",
+              "decision": "Ersätter den generella mjukhetsbeskrivningen med en fullständig direktdefinition av en stoppad sittmöbel med rygg för minst två personer; filmkvällssituationen behålls som vag ledtråd."
+            },
+            "historicalPointer": "/entries/95",
+            "verifiedPreviousSignatures": {
+              "path": "content/source/existing-review-decisions.json",
+              "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+              "reviewedEntrySignatures": "6d1c12cf55d2fda4e140f4f4c626c43ec8ab277e4f0abaef9b892ce99978abb8",
+              "secondReviewSignatures": "6d1c12cf55d2fda4e140f4f4c626c43ec8ab277e4f0abaef9b892ce99978abb8"
+            }
+          },
+          {
+            "operation": "append-exact-historical-successor",
+            "entryId": "legacy.en.0580",
+            "previous": null,
+            "next": {
+              "entryId": "legacy.en.0580",
+              "previous": {
+                "reviewedEntrySignatures": "dab27980e8bdd655433e4b3497187e750679358dfe61d35a7238e90137d97e44",
+                "secondReviewSignatures": "dab27980e8bdd655433e4b3497187e750679358dfe61d35a7238e90137d97e44"
+              },
+              "current": "fa67a85a06f75694bcbfb1a63c3ead526df9c0e76bde139a6763b38faa2ab9bd",
+              "historicalComparisonSignature": "dab27980e8bdd655433e4b3497187e750679358dfe61d35a7238e90137d97e44",
+              "decision": "Ersätter det korta rökfragmentet med en fullständig direktdefinition av en lodrät kanal som leder rök från eldstad eller kamin ut ur byggnaden; sotarsituationen behålls som vag ledtråd."
+            },
+            "historicalPointer": "/entries/96",
+            "verifiedPreviousSignatures": {
+              "path": "content/source/existing-review-decisions.json",
+              "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+              "reviewedEntrySignatures": "dab27980e8bdd655433e4b3497187e750679358dfe61d35a7238e90137d97e44",
+              "secondReviewSignatures": "dab27980e8bdd655433e4b3497187e750679358dfe61d35a7238e90137d97e44"
+            }
+          }
+        ],
+        "originalCanonical": true,
+        "baseBytesVerified": true,
+        "preparedBlob": "1cde9f08908600cde32dd43121e76bfb6691c493",
+        "historicalPreviousBlob": "11c156640a64d7342475cbe61a816485d85af225",
+        "historicalNextBlob": "16d9be2aed77752998c58f123da5a6da638e0750"
+      }
+    ],
+    "historicalSourceEvidence": {
+      "originalBase": "da3fde675350a6fae41a00acc1163607d7808767",
+      "originalHead": "32d04a59d816e1c94d1d4a666a16acff56d9df5a",
+      "journal": 7797189899
+    },
+    "next": "B18 next; B16 must precede B17, read exact source/receiver gates again."
+  }
 }
