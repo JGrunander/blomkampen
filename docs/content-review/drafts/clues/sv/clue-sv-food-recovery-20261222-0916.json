@@ -58,7 +58,10 @@
     "legacy.sv.0104:direct",
     "legacy.sv.0104:vague",
     "legacy.sv.0108:direct",
-    "legacy.sv.0109:direct"
+    "legacy.sv.0109:direct",
+    "legacy.sv.0114:direct",
+    "legacy.sv.0116:direct",
+    "legacy.sv.0117:vague"
   ],
   "heldContentIds": [
     "legacy.sv.0100:direct",
@@ -3635,7 +3638,7 @@
     "totalPublishedEntries": null,
     "history": "Inactive working JSON only, do not claim new runtime rows; materialization requires true history checkpoint and both validators."
   },
-  "next": "legacy.sv.0114 YOGHURT / .0116 MANDEL / .0117 MOROT.",
+  "next": "legacy.sv.0118 POTATIS / .0119 GURKA / .0121 BROCCOLI; exact prior fields, #46 and dedup.",
   "changes": [
     {
       "contentId": "legacy.sv.0087:vague",
@@ -4489,7 +4492,7 @@
       "next": "En mjölkprodukt som blir tjockare och syrlig när bakterier får verka i mjölken.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Förklarar vad jäsningen gör utan att använda ordet ”jäsning”.",
       "sourceCluePair": {
@@ -4525,7 +4528,7 @@
       "next": "En avlång kärna som går att äta. Den har brunt skal och ljus insida.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Byter ”ätlig” mot en vardaglig mening.",
       "sourceCluePair": {
@@ -4561,7 +4564,7 @@
       "next": "I rivjärnet blir den till tunna orange strimlor. I grytan kan den bli runda slantar.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Tar bort ”råkost” och ger ett synligt spår både kallt och varmt.",
       "sourceCluePair": {
@@ -8263,5 +8266,398 @@
       ]
     },
     "next": "legacy.sv.0114 YOGHURT / .0116 MANDEL / .0117 MOROT."
+  },
+  "recoveryCheckpoint20261223T2316": {
+    "scheduledLocal": "2026-12-23T23:16:00+01:00",
+    "role": ":16",
+    "type": "clues",
+    "language": "sv",
+    "rotation": "Svenska/Engelska",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/sv/clue-sv-food-recovery-20261222-0916",
+      "head": "41dfe49e17279a7b8801841687b8eee84c95d5b6",
+      "blob": "e7f6b1ee8950c8fd15aed61d26c4f359d143b31a"
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8011178581,
+    "priorPackageStatus": "conditional-subset-prepared-hold-release-gates",
+    "checkedFields": [
+      {
+        "contentId": "legacy.sv.0114:direct",
+        "entryId": "legacy.sv.0114",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": ":16",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+        "next": "En mjölkprodukt som blir tjockare och syrlig när bakterier får verka i mjölken.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/358/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "entryId": "legacy.sv.0114",
+          "language": "sv",
+          "answer": "YOGHURT",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": "hard",
+          "answer": "YOGHURT"
+        },
+        "counterpartBefore": {
+          "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+          "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+        },
+        "counterpartAfter": {
+          "hint": "En mjölkprodukt som blir tjockare och syrlig när bakterier får verka i mjölken.",
+          "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical reviewed exact previous/next, current source and existing adapter verified. No new authorship. Conditional only, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/358",
+          "targetFieldPresent": true,
+          "targetField": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+          "companion": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "00d48081c33954460afc98625103a951ae958b7eaa563c698dd1ee8d238dec49",
+          "secondSignature": null,
+          "currentReviewedSignature": "00d48081c33954460afc98625103a951ae958b7eaa563c698dd1ee8d238dec49",
+          "currentSecondSignature": "00d48081c33954460afc98625103a951ae958b7eaa563c698dd1ee8d238dec49"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0114|sv",
+            "before": {
+              "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+              "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+            },
+            "after": {
+              "hint": "En mjölkprodukt som blir tjockare och syrlig när bakterier får verka i mjölken.",
+              "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.sv.0116:direct",
+        "entryId": "legacy.sv.0116",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": ":16",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Avlång ätlig kärna med brunt skal och ljus insida.",
+        "next": "En avlång kärna som går att äta. Den har brunt skal och ljus insida.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/360/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "entryId": "legacy.sv.0116",
+          "language": "sv",
+          "answer": "MANDEL",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": "medium",
+          "answer": "MANDEL"
+        },
+        "counterpartBefore": {
+          "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+          "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+        },
+        "counterpartAfter": {
+          "hint": "En avlång kärna som går att äta. Den har brunt skal och ljus insida.",
+          "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical reviewed exact previous/next, current source and existing adapter verified. No new authorship. Conditional only, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/360",
+          "targetFieldPresent": true,
+          "targetField": "Avlång ätlig kärna med brunt skal och ljus insida.",
+          "companion": "Kan malas med socker till marsipan eller skivas tunt över bakverk.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "6a47dbc8e6970592ad5e5166efe90b88887076674173ab6a30f4299f96c8d557",
+          "secondSignature": null,
+          "currentReviewedSignature": "6a47dbc8e6970592ad5e5166efe90b88887076674173ab6a30f4299f96c8d557",
+          "currentSecondSignature": "6a47dbc8e6970592ad5e5166efe90b88887076674173ab6a30f4299f96c8d557"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0116|sv",
+            "before": {
+              "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+              "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+            },
+            "after": {
+              "hint": "En avlång kärna som går att äta. Den har brunt skal och ljus insida.",
+              "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.sv.0117:vague",
+        "entryId": "legacy.sv.0117",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": ":16",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "Kan rivas till råkost eller skäras i slantar till en gryta.",
+        "next": "I rivjärnet blir den till tunna orange strimlor. I grytan kan den bli runda slantar.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/16/vagueHint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "entryId": "legacy.sv.0117",
+          "language": "sv",
+          "answer": "MOROT",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": "easy",
+          "answer": "MOROT"
+        },
+        "counterpartBefore": {
+          "hint": "En rotfrukt som ofta är orange och växer under jorden.",
+          "vagueHint": "Kan rivas till råkost eller skäras i slantar till en gryta."
+        },
+        "counterpartAfter": {
+          "hint": "En rotfrukt som ofta är orange och växer under jorden.",
+          "vagueHint": "I rivjärnet blir den till tunna orange strimlor. I grytan kan den bli runda slantar."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical reviewed exact previous/next, current source and existing adapter verified. No new authorship. Conditional only, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/16",
+          "targetFieldPresent": true,
+          "targetField": "Kan rivas till råkost eller skäras i slantar till en gryta.",
+          "companion": "En rotfrukt som ofta är orange och växer under jorden.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "0ae837f90dcc63221958ce245df4e7ba7b2631b22dcd2f425b6d96819da53479",
+          "secondSignature": null,
+          "currentReviewedSignature": "0ae837f90dcc63221958ce245df4e7ba7b2631b22dcd2f425b6d96819da53479",
+          "currentSecondSignature": "0ae837f90dcc63221958ce245df4e7ba7b2631b22dcd2f425b6d96819da53479"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0117|sv",
+            "before": {
+              "hint": "En rotfrukt som ofta är orange och växer under jorden.",
+              "vagueHint": "Kan rivas till råkost eller skäras i slantar till en gryta."
+            },
+            "after": {
+              "hint": "En rotfrukt som ofta är orange och växer under jorden.",
+              "vagueHint": "I rivjärnet blir den till tunna orange strimlor. I grytan kan den bli runda slantar."
+            }
+          }
+        ]
+      }
+    ],
+    "selectedIds": [
+      "legacy.sv.0114:direct",
+      "legacy.sv.0116:direct",
+      "legacy.sv.0117:vague"
+    ],
+    "heldIds": [],
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRsRead": 400,
+      "nonDependabotPRFilesRead": 3607,
+      "jsonOccurrencesRead": 728,
+      "uniqueRelevantJsonBlobsRead": 478,
+      "exactTargetNextDuplicates": 0,
+      "oldPR46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "scope": "Exact stable entryId + field + desired value; #46 old signatures/rows not to be adopted wholesale; reconcile older signature/metadata and recheck all reservations before materializing. No new branch or queue."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 7,
+      "rawEntries": 75,
+      "correctionRows": 63,
+      "lookupCount": 720,
+      "selectedTogether": {
+        "result": "PASS",
+        "changedLookups": 35,
+        "sv": 3,
+        "en": 32,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "selected": [
+          "legacy.en.0519",
+          "legacy.en.0524",
+          "legacy.en.0534",
+          "legacy.sv.0114",
+          "legacy.sv.0116",
+          "legacy.sv.0117"
+        ]
+      },
+      "individualLookupChanges": [
+        {
+          "id": "legacy.sv.0114",
+          "count": 1,
+          "language": "sv"
+        },
+        {
+          "id": "legacy.sv.0116",
+          "count": 1,
+          "language": "sv"
+        },
+        {
+          "id": "legacy.sv.0117",
+          "count": 1,
+          "language": "sv"
+        }
+      ],
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      "exerciseHint": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      "exactBaseBytesVerified": true,
+      "fullQA": false,
+      "liveVerified": false,
+      "limitations": "Scoped local adapter/lookup only. No full build or QA; EN historical companions are prepared exact byte deltas, full receiver build must prove source/metadata signature compatibility and runtime mappings."
+    },
+    "handoff": "Only existing release owner :00, current #731/#794 sequence B1 A/B/C, design/#798 reservation/priority per 8011178581. #793 archive, not receiver. No activation or new PR/QA. Exact base, predecessor packages, #761 and #46 dedup, full build/history, proper GitHub QA, explicit owner approval and actual Cloudflare receipt required. No competing release.",
+    "media": {
+      "text": "Existing clue reviewed",
+      "image": "No new image requirement; existing mappings unchanged, actual live not tested",
+      "azure": "No synthesis/ordinary integration, existing voice mapping must be verified by recipient",
+      "elevenLabs": "Not required for clue-only change",
+      "design": "Not required; shared routes unchanged"
+    },
+    "next": "legacy.sv.0118 POTATIS / .0119 GURKA / .0121 BROCCOLI; exact prior fields, #46 and dedup.",
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "preparedBlob": "c602a143feca9343d85783ff586aa9960d333765",
+        "baseBytesVerified": true,
+        "operation": "append three exact rows only",
+        "delta": [
+          {
+            "entryId": "legacy.sv.0114",
+            "conceptId": "legacy.sv.0114",
+            "displayWord": "YOGHURT",
+            "previous": {
+              "hint": "Mjölkprodukt som får en syrlig smak genom jäsning.",
+              "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+            },
+            "reviewed": {
+              "hint": "En mjölkprodukt som blir tjockare och syrlig när bakterier får verka i mjölken.",
+              "vagueHint": "Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är."
+            }
+          },
+          {
+            "entryId": "legacy.sv.0116",
+            "conceptId": "legacy.sv.0116",
+            "displayWord": "MANDEL",
+            "previous": {
+              "hint": "Avlång ätlig kärna med brunt skal och ljus insida.",
+              "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+            },
+            "reviewed": {
+              "hint": "En avlång kärna som går att äta. Den har brunt skal och ljus insida.",
+              "vagueHint": "Kan malas med socker till marsipan eller skivas tunt över bakverk."
+            }
+          },
+          {
+            "entryId": "legacy.sv.0117",
+            "conceptId": "core.carrot",
+            "displayWord": "MOROT",
+            "previous": {
+              "hint": "En rotfrukt som ofta är orange och växer under jorden.",
+              "vagueHint": "Kan rivas till råkost eller skäras i slantar till en gryta."
+            },
+            "reviewed": {
+              "hint": "En rotfrukt som ofta är orange och växer under jorden.",
+              "vagueHint": "I rivjärnet blir den till tunna orange strimlor. I grytan kan den bli runda slantar."
+            }
+          }
+        ]
+      }
+    ],
+    "historicalSourceEvidence": {
+      "journal": [
+        7668871294,
+        7671183575
+      ],
+      "originalCatalogBlob": "35187aa6350705f4424e4453e0ce0a576117ca3b",
+      "originalManifestRows": 70,
+      "originalManifestRawSha256": "0c3e112e321aa08b91a40a0bfc2a4a3696eefd99143b905300f139fa58a76b6c",
+      "pairDigests": [
+        {
+          "entryId": "legacy.sv.0114",
+          "sourcePairSha256": "bcb05208c9be5086b36bd930090a6943cd339891c42764c19466c620ab5a3fe0",
+          "nextPairSha256": "4958be44bdc393710699c42cdbf8a2cafadd5422b55134a70bf63af3f11e54e5"
+        },
+        {
+          "entryId": "legacy.sv.0116",
+          "sourcePairSha256": "fb07a2949c5ad3366f4c5ecbbba0c3c5f78a4fe9c07a7150d546be0fa64d2377",
+          "nextPairSha256": "4a153be5a5c30069b6381faf1bdf61a30a1e27067a4a9c6a6ec1c2fa788fcc76"
+        },
+        {
+          "entryId": "legacy.sv.0117",
+          "sourcePairSha256": "5bc5c56ee6b8305d6f8e60dfc5146e0d0664fd9b62eb1274fe7314096585d878",
+          "nextPairSha256": "dd7dfdafa116d88a55fbf7dc467e55967b7fc121251387fd53b013ebc031f206"
+        }
+      ]
+    },
+    "counts": {
+      "checked": 3,
+      "conditional": 3,
+      "hold": 0,
+      "allPackageConditional": 11,
+      "allPackageHeld": 16,
+      "allPackageUnchecked": 8,
+      "addedNewContent": 0,
+      "intake": 0,
+      "live": 0
+    }
   }
 }
