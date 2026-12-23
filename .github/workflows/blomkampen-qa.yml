@@ -208,6 +208,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -226,6 +228,9 @@ jobs:
 
       - name: Test Git commit activity and provenance
         run: node --test scripts/commit-activity.test.cjs
+
+      - name: Test UI text policy contracts
+        run: node --test scripts/ui-text-policy.test.cjs
 
       - name: Test central publication contracts (read-only fixtures)
         run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs
