@@ -198,7 +198,7 @@
       "Central Actions only; no direct main and no new intake route",
       "Verifiera berörda svenska/engelska lanseringsytor via befintlig gemensam bank; identifiera exakt route vid integration."
     ],
-    "intake": "HOLD. #793 archived; current #794 B1 sequential gate. Only a verified F clues receiver may materialize scoped authoring through normal PR with exact Joakim approval and trusted required QA. No automatic intake from this manifest; 14 legacy entries preserved, not in changes."
+    "intake": "HOLD. #793 archived; current #794 B1 sequential gate. Only a verified F clues receiver may materialize scoped authoring through normal PR with exact Joakim approval and trusted required QA. No automatic intake from this manifest; 8 unselected legacy entries preserved, not in changes. All 30 original field rows have been individually reviewed across 08:16, 09:16 and 10:16, 22 explicit next values typed, 4 conditional direct-only pairs; remaining rows held."
   },
   "validation": {
     "sourceCatalog": "20/20 unique ID, concept, answer, difficulty, hint and vagueHint match exactly at base.",
@@ -327,39 +327,32 @@
           "historicalStatus": "redaktionell kontrollpunkt"
         }
       ],
-      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen."
-    },
-    {
-      "contentId": "legacy.sv.0537:vague",
-      "entryId": "legacy.sv.0537",
-      "conceptId": "subject.job.diplomat",
-      "displayWord": "DIPLOMAT",
-      "level": "hard",
-      "categoryIds": [
-        "legacy-59726b656e"
+      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen.",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "acceptedAnswers": [
+        "DIPLOMAT"
       ],
-      "clueType": "vague",
-      "field": "vagueHint",
-      "operation": "replace",
-      "previous": "Kan delta i förhandlingar mellan stater eller arbeta på en ambassad.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "På en ambassad kan den här personen hjälpa två länder att komma överens.",
-          "reviewNote": "Ersätter företräder, stater och förhandlingar med ord som är lättare att läsa och höra.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "På en ambassad kan den här personen hjälpa två länder att komma överens."
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "reconciliationNote": "Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made."
     },
     {
       "contentId": "legacy.sv.0538:direct",
       "entryId": "legacy.sv.0538",
       "conceptId": "subject.job.photographer",
       "displayWord": "FOTOGRAF",
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-59726b656e"
       ],
@@ -383,82 +376,25 @@
           "historicalStatus": "redaktionell kontrollpunkt"
         }
       ],
-      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen."
-    },
-    {
-      "contentId": "legacy.sv.0538:vague",
-      "entryId": "legacy.sv.0538",
-      "conceptId": "subject.job.photographer",
-      "displayWord": "FOTOGRAF",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-59726b656e"
+      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "FOTOGRAF"
       ],
-      "clueType": "vague",
-      "field": "vagueHint",
-      "operation": "replace",
-      "previous": "Väljer utsnitt, ljus och ögonblick innan kamerans slutare utlöses.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "Inför en gruppbild kan den här personen be alla att stå närmare varandra och titta åt samma håll.",
-          "reviewNote": "Byter professionella, utsnitt och slutare mot en konkret situation utan yrkesnamnet.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "Inför en gruppbild kan den här personen be alla att stå närmare varandra och titta åt samma håll."
-    },
-    {
-      "contentId": "legacy.sv.0541:direct",
-      "entryId": "legacy.sv.0541",
-      "conceptId": "shared.feeling.happy",
-      "displayWord": "GLAD",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-4bc3a46e736c6f72"
-      ],
-      "clueType": "direct",
-      "field": "hint",
-      "operation": "replace",
-      "previous": "Känner glädje eller lycka.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "Känner sig lycklig eller på gott humör.",
-          "reviewNote": "Undviker den närbesläktade formen glädje och ersätter mungipornas rörelse med ett välbekant ord.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "Känner sig lycklig eller på gott humör."
-    },
-    {
-      "contentId": "legacy.sv.0541:vague",
-      "entryId": "legacy.sv.0541",
-      "conceptId": "shared.feeling.happy",
-      "displayWord": "GLAD",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-4bc3a46e736c6f72"
-      ],
-      "clueType": "vague",
-      "field": "vagueHint",
-      "operation": "replace",
-      "previous": "Ett roligt besked kan få mungiporna att dra sig uppåt.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "När du får ett riktigt roligt besked kan ett leende komma av sig självt.",
-          "reviewNote": "Undviker den närbesläktade formen glädje och ersätter mungipornas rörelse med ett välbekant ord.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "När du får ett riktigt roligt besked kan ett leende komma av sig självt."
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "reconciliationNote": "Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made."
     },
     {
       "contentId": "legacy.sv.0542:direct",
@@ -489,32 +425,25 @@
           "historicalStatus": "redaktionell kontrollpunkt"
         }
       ],
-      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen."
-    },
-    {
-      "contentId": "legacy.sv.0542:vague",
-      "entryId": "legacy.sv.0542",
-      "conceptId": "shared.feeling.sad",
-      "displayWord": "LEDSEN",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-4bc3a46e736c6f72"
+      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "LEDSEN"
       ],
-      "clueType": "vague",
-      "field": "vagueHint",
-      "operation": "replace",
-      "previous": "Saknaden efter någon kan ibland kännas så här.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "En vän har flyttat. När du tänker på stunderna ni hade ihop kan tårarna komma.",
-          "reviewNote": "Byter nedstämdhet mot ett tydligt exempel och gör den vaga känslan möjlig att känna igen.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "En vän har flyttat. När du tänker på stunderna ni hade ihop kan tårarna komma."
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "reconciliationNote": "Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made."
     },
     {
       "contentId": "legacy.sv.0543:direct",
@@ -545,32 +474,25 @@
           "historicalStatus": "redaktionell kontrollpunkt"
         }
       ],
-      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen."
-    },
-    {
-      "contentId": "legacy.sv.0543:vague",
-      "entryId": "legacy.sv.0543",
-      "conceptId": "shared.feeling.angry",
-      "displayWord": "ARG",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-4bc3a46e736c6f72"
+      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "ARG"
       ],
-      "clueType": "vague",
-      "field": "vagueHint",
-      "operation": "replace",
-      "previous": "När något känns orättvist kan det ibland koka inombords.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "Någon fuskar i spelet. Du spänner händerna och får lust att säga ifrån.",
-          "reviewNote": "Tar bort det bildliga koka inombords och visar en igenkännbar situation.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "Någon fuskar i spelet. Du spänner händerna och får lust att säga ifrån."
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "reconciliationNote": "Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made."
     },
     {
       "contentId": "legacy.sv.0544:direct",
@@ -601,7 +523,25 @@
           "historicalStatus": "redaktionell kontrollpunkt"
         }
       ],
-      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen."
+      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "RÄDD"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "reconciliationNote": "Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made. PRE37 alternative uses the closely related answer stem rädsla for RÄDD; retain both for review, do not select automatically."
     },
     {
       "contentId": "legacy.sv.0545:direct",
@@ -632,7 +572,25 @@
           "historicalStatus": "redaktionell kontrollpunkt"
         }
       ],
-      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen."
+      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "TRÖTT"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "reconciliationNote": "Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made."
     }
   ],
   "provenance": {
@@ -1329,6 +1287,264 @@
       },
       "dependencies": [],
       "holdReason": "PRE37 retained both current clues; earlier replacement not selected."
+    },
+    {
+      "contentId": "legacy.sv.0537:vague",
+      "entryId": "legacy.sv.0537",
+      "conceptId": "subject.job.diplomat",
+      "displayWord": "DIPLOMAT",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Kan delta i förhandlingar mellan stater eller arbeta på en ambassad.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "På en ambassad kan den här personen hjälpa två länder att komma överens.",
+          "reviewNote": "Ersätter företräder, stater och förhandlingar med ord som är lättare att läsa och höra.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "På en ambassad kan den här personen hjälpa två länder att komma överens.",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "acceptedAnswers": [
+        "DIPLOMAT"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 retained this vague clue while proposing a different direct variant; two unresolved direct alternatives. Preserve prior source, reconcile paired fields; do not select older replacement."
+    },
+    {
+      "contentId": "legacy.sv.0538:vague",
+      "entryId": "legacy.sv.0538",
+      "conceptId": "subject.job.photographer",
+      "displayWord": "FOTOGRAF",
+      "level": "medium",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Väljer utsnitt, ljus och ögonblick innan kamerans slutare utlöses.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Inför en gruppbild kan den här personen be alla att stå närmare varandra och titta åt samma håll.",
+          "reviewNote": "Byter professionella, utsnitt och slutare mot en konkret situation utan yrkesnamnet.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "Inför en gruppbild kan den här personen be alla att stå närmare varandra och titta åt samma håll.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "FOTOGRAF"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 retained this vague clue while proposing a different direct variant; two unresolved direct alternatives. Preserve prior source, reconcile paired fields; do not select older replacement."
+    },
+    {
+      "contentId": "legacy.sv.0541:direct",
+      "entryId": "legacy.sv.0541",
+      "conceptId": "shared.feeling.happy",
+      "displayWord": "GLAD",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Känner glädje eller lycka.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Känner sig lycklig eller på gott humör.",
+          "reviewNote": "Undviker den närbesläktade formen glädje och ersätter mungipornas rörelse med ett välbekant ord.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "Känner sig lycklig eller på gott humör.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "GLAD"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 explicitly retained both current clues; earlier replacement not selected. Related Icelandic target link in #729/#679 remains unchanged."
+    },
+    {
+      "contentId": "legacy.sv.0541:vague",
+      "entryId": "legacy.sv.0541",
+      "conceptId": "shared.feeling.happy",
+      "displayWord": "GLAD",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Ett roligt besked kan få mungiporna att dra sig uppåt.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "När du får ett riktigt roligt besked kan ett leende komma av sig självt.",
+          "reviewNote": "Undviker den närbesläktade formen glädje och ersätter mungipornas rörelse med ett välbekant ord.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "När du får ett riktigt roligt besked kan ett leende komma av sig självt.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "GLAD"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 explicitly retained both current clues; earlier replacement not selected. Related Icelandic target link in #729/#679 remains unchanged."
+    },
+    {
+      "contentId": "legacy.sv.0542:vague",
+      "entryId": "legacy.sv.0542",
+      "conceptId": "shared.feeling.sad",
+      "displayWord": "LEDSEN",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Saknaden efter någon kan ibland kännas så här.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "En vän har flyttat. När du tänker på stunderna ni hade ihop kan tårarna komma.",
+          "reviewNote": "Byter nedstämdhet mot ett tydligt exempel och gör den vaga känslan möjlig att känna igen.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "En vän har flyttat. När du tänker på stunderna ni hade ihop kan tårarna komma.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "LEDSEN"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 retained this vague clue while proposing a different direct variant; two unresolved direct alternatives. Preserve prior source, reconcile paired fields; do not select older replacement. Independent Icelandic link #729/#679 preserved."
+    },
+    {
+      "contentId": "legacy.sv.0543:vague",
+      "entryId": "legacy.sv.0543",
+      "conceptId": "shared.feeling.angry",
+      "displayWord": "ARG",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4bc3a46e736c6f72"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "När något känns orättvist kan det ibland koka inombords.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Någon fuskar i spelet. Du spänner händerna och får lust att säga ifrån.",
+          "reviewNote": "Tar bort det bildliga koka inombords och visar en igenkännbar situation.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "Någon fuskar i spelet. Du spänner händerna och får lust att säga ifrån.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "ARG"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 retained this vague clue while proposing a different direct variant; two unresolved direct alternatives. Preserve prior source, reconcile paired fields; do not select older replacement."
     }
   ],
   "recoveryCheckpoint20261223T0816": {
@@ -1925,5 +2141,325 @@
       "scopedReconciliationHolds": 7
     },
     "next": "Continue at legacy.sv.0537:direct DIPLOMAT in same existing draft (field hint; two conflicting historical alternatives); inspect paired vague and sequential rows; retain already held 0529 and 0535 for individual reconciliation. Respect scheduled odd/even role."
+  },
+  "recoveryCheckpoint20261223T1016": {
+    "scheduledLocal": "2026-12-23T10:16:00+01:00",
+    "rotation": "Återhämtning – sv först (jämn schemalagd lokal timme, ingen nyproduktion)",
+    "role": ":16",
+    "type": "clues",
+    "language": "sv",
+    "status": "hold",
+    "activationApproved": false,
+    "currentBase": {
+      "ref": "main",
+      "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+    },
+    "priorDraft": {
+      "ref": "drafts/clues/sv/clue-sv-jobs-feelings-0526-0545-20261221-2116",
+      "head": "4b4a75ed065f6cbd8631b78c82b27e00aa3292d9",
+      "blob": "18b4f58e502389d87bc16dd68cea404444d4d1b3",
+      "base": {
+        "ref": "main",
+        "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "intendedIntegration": {
+        "source": "For four conditionally prepared native Swedish clue pairs across the 08:16 and 09:16 checkpoints: existing content/source/launch-sv-clue-revisions.json adapter. Old alternate fields remain held; no raw catalog or runtime changes.",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "conditions": [
+          "Exact approved field-level delta only",
+          "Reconcile held alternatives individually",
+          "Fresh base/head, source/build checks, historical checkpoint in overview-runs and current-workstream at materialization",
+          "Obligatory validate-and-test and word-bank-qa; relevant playback and actual Cloudflare version",
+          "Central Actions only; no direct main and no new intake route",
+          "Verifiera berörda svenska/engelska lanseringsytor via befintlig gemensam bank; identifiera exakt route vid integration."
+        ],
+        "intake": "HOLD. #793 archived; current #794 B1 sequential gate. Only a verified F clues receiver may materialize scoped authoring through normal PR with exact Joakim approval and trusted required QA. No automatic intake from this manifest; 14 legacy entries preserved, not in changes."
+      },
+      "priorCheckpoint": "recoveryCheckpoint20261223T0916",
+      "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7985398344"
+    },
+    "scope": {
+      "entries": [
+        "legacy.sv.0537:direct",
+        "legacy.sv.0537:vague",
+        "legacy.sv.0538:direct",
+        "legacy.sv.0538:vague",
+        "legacy.sv.0541:direct",
+        "legacy.sv.0541:vague",
+        "legacy.sv.0542:direct",
+        "legacy.sv.0542:vague",
+        "legacy.sv.0543:direct",
+        "legacy.sv.0543:vague",
+        "legacy.sv.0544:direct",
+        "legacy.sv.0545:direct"
+      ],
+      "operation": "Individually revalidate final 12 previously produced field rows from stable IDs 0537–0545, excluding unchanged 0539/0540. Move six verified single next values into existing changes, all held for reconciliation; keep six unselected direct alternatives in existing entries. Two prior legacy holds and all 16 prior changes unchanged. No bulk rewrite or new text."
+    },
+    "exactSources": {
+      "editorial": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "rawCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "origin": {
+        "path": "content/source/shared-jobs.psv",
+        "blob": "2b59ca0c53d1eee4efeb65922b5f103d6aa60157",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "adapterTarget": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+      },
+      "adapterImplementation": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      "build": {
+        "path": "scripts/build-content.cjs",
+        "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d"
+      },
+      "exerciseLookup": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      "levelDecisions": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      },
+      "levelMapping": {
+        "path": "src/utils/wordLevels.ts",
+        "blob": "f5fab793f54800a8074f7651db3370b844c7a9ed"
+      }
+    },
+    "baselineVerification": [
+      {
+        "entryId": "legacy.sv.0537",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "hard",
+        "gameplayLevel": "hard"
+      },
+      {
+        "entryId": "legacy.sv.0537",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "hard",
+        "gameplayLevel": "hard"
+      },
+      {
+        "entryId": "legacy.sv.0538",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0538",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0541",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0541",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0542",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0542",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0543",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0543",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0544",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0545",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      }
+    ],
+    "historicalEvidence": {
+      "original": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+      "laterPRE37": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7906097129",
+      "exactHistoricalAlternativeTableRows": 18,
+      "exactMatches": 18,
+      "scope": "Six direct rows two different historical alternatives, six single values not selected by later PRE37. No approved selection. Earlier source remains."
+    },
+    "dedup": {
+      "openPrMetadata": 399,
+      "nonDependabotPrFullFileLists": 372,
+      "paths": 3576,
+      "relevantJsonFileRecords": 359,
+      "uniqueRelevantBlobs": 249,
+      "clueDraftRefs": 50,
+      "vocabularyDraftRefs": 18,
+      "svEnSharedVocabularyRefs": 0,
+      "oldRefsRead": 43,
+      "journalReview": "303 #731 comments since 21/12 plus 2 fresh before write: :30 handalphabet preparation 7987044657 and Joakim clarification 7987070967; both outside :16, preserve. Original and PRE37 verified, owner 7971323509 and B1 #794; no overlapping reservation.",
+      "outsideExactDuplicateChangeRows": 0,
+      "relatedPR46": {
+        "number": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "note": "All present scoped fields equal current source; no new chosen alternative. Review decisions untouched."
+      },
+      "relatedReservations": "PR #729/#679 level decisions and Icelandic links to 0541/0542 independent, do not edit; B23 0491–0515 untouched. Existing English B23 ref drafts/clues/en/clue-en-clothing-23-20261222 head 0379e8bbd6fd26ff66853b85c8ba10a5ed74d9c9."
+    },
+    "heldAlternatives": [
+      {
+        "contentId": "legacy.sv.0537:direct",
+        "reason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen. Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made."
+      },
+      {
+        "contentId": "legacy.sv.0537:vague",
+        "reason": "PRE37 retained this vague clue while proposing a different direct variant; two unresolved direct alternatives. Preserve prior source, reconcile paired fields; do not select older replacement."
+      },
+      {
+        "contentId": "legacy.sv.0538:direct",
+        "reason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen. Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made."
+      },
+      {
+        "contentId": "legacy.sv.0538:vague",
+        "reason": "PRE37 retained this vague clue while proposing a different direct variant; two unresolved direct alternatives. Preserve prior source, reconcile paired fields; do not select older replacement."
+      },
+      {
+        "contentId": "legacy.sv.0541:direct",
+        "reason": "PRE37 explicitly retained both current clues; earlier replacement not selected. Related Icelandic target link in #729/#679 remains unchanged."
+      },
+      {
+        "contentId": "legacy.sv.0541:vague",
+        "reason": "PRE37 explicitly retained both current clues; earlier replacement not selected. Related Icelandic target link in #729/#679 remains unchanged."
+      },
+      {
+        "contentId": "legacy.sv.0542:direct",
+        "reason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen. Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made."
+      },
+      {
+        "contentId": "legacy.sv.0542:vague",
+        "reason": "PRE37 retained this vague clue while proposing a different direct variant; two unresolved direct alternatives. Preserve prior source, reconcile paired fields; do not select older replacement. Independent Icelandic link #729/#679 preserved."
+      },
+      {
+        "contentId": "legacy.sv.0543:direct",
+        "reason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen. Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made."
+      },
+      {
+        "contentId": "legacy.sv.0543:vague",
+        "reason": "PRE37 retained this vague clue while proposing a different direct variant; two unresolved direct alternatives. Preserve prior source, reconcile paired fields; do not select older replacement."
+      },
+      {
+        "contentId": "legacy.sv.0544:direct",
+        "reason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen. Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made. PRE37 alternative uses the closely related answer stem rädsla for RÄDD; retain both for review, do not select automatically."
+      },
+      {
+        "contentId": "legacy.sv.0545:direct",
+        "reason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen. Original 13/12 and PRE37 explicitly different historical direct alternatives, both preserved verbatim. Later review not approval or a uniquely chosen replacement; no next supplied. Keep paired current vague unchanged; reconcile if a new exact authorized selection is made."
+      }
+    ],
+    "preparedCanonicalDelta": {
+      "target": "content/source/launch-sv-clue-revisions.json",
+      "operation": "No additional adapter records selected or prepared in this scope. Six typed held rows and six unselected direct rows. Four conditional direct-only pairs from the earlier two checkpoints unchanged; no new proposal or approval.",
+      "adapterRecords": [],
+      "prerequisites": [
+        "Recheck full current post-overlay build, receiver policy and reservations.",
+        "Exact ordinary PR, trusted QA and Joakim approval, then central release.",
+        "Shared routes / and /dela/alla-ord; verify actual Hör, live and relevant devices."
+      ]
+    },
+    "testEvidence": {
+      "kind": "Isolated actual pinned applyCorrections/applyPublishedClueRevisions + exerciseHint; code hashes matched pinned main. No selected changes applied.",
+      "result": "PASS",
+      "rawEntries": 70,
+      "correctionRows": 63,
+      "exactPreviousFields": 12,
+      "hintComparisons": 700,
+      "changedComparisons": 0,
+      "unchangedComparisons": 700,
+      "sourceAlternativeTableRowsVerified": 18,
+      "gameplayLevelIdentityVerified": true,
+      "correctionIdempotent": true,
+      "unchangedHeldBank": true,
+      "limitations": "Not a full build, runtime, browser, physical iPad, playback, GitHub QA or live. Committed raw catalog not post-overlay built bank. 70 scoped concept peers across 10 raw bank language variants. Earlier conditional pairs not rerun."
+    },
+    "parts": {
+      "textAndClue": "12 historic field rows revalidated, six next values correctly typed but held, six unselected alternatives held without next; no new source delta",
+      "answer": "unchanged",
+      "workImage": "not required",
+      "azureSpeech": "all production paused; verify retrieval only after allowed integration",
+      "effect": "not required",
+      "design": "not required"
+    },
+    "approval": "None; activationApproved=false. B1 #797 A startup_failure per #794; no F receiver verified.",
+    "counts": {
+      "newWords": 0,
+      "newTexts": 0,
+      "newlyRecoveredTexts": 0,
+      "revalidatedExistingFieldRows": 12,
+      "existingRowsCorrectlyRemappedToChanges": 6,
+      "gameplayLevelMetadataCorrections": 2,
+      "gameplayLevelMetadataCorrectionsInChanges": 1,
+      "gameplayLevelMetadataCorrectionsInHeldLegacyRow": 1,
+      "conditionallySourcePrepared": 0,
+      "unselectedHeldWithoutNext": 6,
+      "unreviewedLegacyRowsInThisPass": 2,
+      "scopedReconciliationHolds": 12,
+      "activeIntakeReady": 0,
+      "liveVerified": 0,
+      "packageCumulative": {
+        "reviewedOriginalFieldRows": 30,
+        "typedRows": 22,
+        "typedHeldForReconciliation": 18,
+        "conditionalDirectPairs": 4,
+        "unselectedLegacyRows": 8
+      }
+    },
+    "next": "Continue at legacy.sv.0548:vague MODIG in existing drafts/clues/sv/clue-sv-feelings-0546-0560-20261221-2316, head 2f6e7a3ba8b571e0c50cb6983b1cc344cdaeeb20, blob cef85ad249a98511c52d66c3dc870f3393f4c715; reuse prior historical material, verify 0546–0560 individually. Do not select any of the eight unselected or superseded held rows in this package without exact reconciliation/approval."
   }
 }
