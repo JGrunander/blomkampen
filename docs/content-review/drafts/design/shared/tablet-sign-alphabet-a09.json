@@ -322,5 +322,70 @@
       "full": "not run; Copilot verify isolated proposal when #799/B1 reservation permits"
     },
     "release": "No new PR/branch, no production changes; Copilot to review proposed exact delta, coordinate #723/#759, required QA, Claude review, normal approval and Cloudflare verification."
+  },
+  "desktopFollowup20261223": {
+    "status": "prepared requirements and source checkpoints only; no runtime change or new QA",
+    "activationApproved": false,
+    "sourceOrders": [
+      8010968917,
+      8011010097
+    ],
+    "verifiedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "previousPublishedPR": 800,
+    "sourceAnchors": [
+      {
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "3c8bf998bf5f30dd4d99bec67434215ef1e8ccfa",
+        "exactBefore": "const tabletQuery = '(pointer: coarse) and (min-width: 700px) and (min-height: 650px) and (max-width: 1440px)';",
+        "line": 575
+      },
+      {
+        "path": "src/index.css",
+        "blob": "4247528f084d288882c760665d13164a51a683e5",
+        "anchor": "[data-sign-tablet-layout]",
+        "note": "Existing selector controls BOTH answer geometry and tablet keyboard dimensions. Keep approved tablet-specific keyboard overrides separate from desktop target geometry; avoid changing unrelated categories."
+      }
+    ],
+    "scope": "Desktop/large screens: center single live target in alphabet only, same both modes, preserve 25% reduction and valid pointer hit/letter transition. Keep published iPad layout on both orientations. Small mobile layout EXACTLY unchanged. No new images or bundled layout with #798.",
+    "proposedAcceptanceMatrix": [
+      {
+        "width": 390,
+        "height": 844,
+        "pointer": "coarse",
+        "expected": "legacy small mobile layout unchanged"
+      },
+      {
+        "width": 430,
+        "height": 932,
+        "pointer": "coarse",
+        "expected": "legacy small mobile layout unchanged"
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "pointer": "coarse",
+        "expected": "published centered iPad layout unchanged"
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "pointer": "coarse",
+        "expected": "published centered iPad layout unchanged"
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "pointer": "fine",
+        "expected": "centered desktop target"
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "pointer": "fine",
+        "expected": "centered desktop target"
+      }
+    ],
+    "acceptance": "Test both keyboard and actual drag with real click/drop refs; one target, ? before answer and same filled position, equal edge gaps, stable after wrong/correct/next, 75% of approved prior target dimensions; preserve 29 keys, normal/zoom/fullscreen and common sign layout; main, Dela and sv-en; actual breakpoint selected by fit, desktop threshold not yet approved/validated. No change to small mobile screenshots.",
+    "handoff": "Do not reopen #800; coordinate unique delta against existing #652/#801 and #759. Copilot sole authorized author, exact new head/base QA and Claude/owner approval, exclusive release, live proof."
   }
 }
