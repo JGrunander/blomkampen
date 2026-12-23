@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "packageId": "C06",
+  "inventoryId": "C06",
+  "type": "sound-play",
+  "rotation": "Återhämtning – Svenska/Engelska",
+  "language": "shared",
+  "locale": [
+    "sv-SE",
+    "en-GB"
+  ],
+  "role": ":46",
+  "status": "hold",
+  "activationApproved": false,
+  "base": "da86fb47a1c6c490580b528ff2522c2e229febfd",
+  "original": {
+    "base": "ceb08bbfd04638593bc1c68cdc63c83a4aae4840",
+    "head": "330f1accff4246ac7edc0a28ddd0dd813b809b00",
+    "tree": "33c913a3c130def68854e35efa55400735c2149c",
+    "sourceIssue": 752,
+    "sourcePath": "src/content/commonExpressionPilotCandidate.ts",
+    "journal": [
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7876965922",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7760748578"
+    ],
+    "supersedes": [
+      "291e3bd2289d4be762119f31e8305c466e4b1f51",
+      "26a208fd97e505c30637fbb1b9ea317ec21da960"
+    ]
+  },
+  "sourceBlobs": {
+    "src/content/commonExpressionPilotCandidate.ts": "d5a8f9c8988296f0701da92f9f299cbdacb51b7b",
+    "src/test/commonExpressionPilotCandidate.test.ts": "c354334186d6bbd487251f0cbdd887c464f8eba5",
+    "src/utils/commonExpressionPlayback.ts": "239eff27da4dda5a9e9259d275a1fbbb4e79690a",
+    "src/test/commonExpressionPlayback.test.ts": "14f0eb724f37cbf89cd2f94b4bfb7b60d079a82d"
+  },
+  "target": {
+    "entryId": "common-expression.hello",
+    "mode": "Vanliga uttryck",
+    "routes": [
+      "/",
+      "/dela/spraklekar"
+    ],
+    "languageDirections": [
+      "sv→en",
+      "en→sv"
+    ],
+    "candidatePath": "src/content/commonExpressionPilotCandidate.ts",
+    "runtimeMapping": "HOLD: no canonical common-expression source or verified add/route contract on current main; exact historical candidate only. Do not merge this archival ref."
+  },
+  "changes": [],
+  "proposedChanges": [],
+  "sourceVerification": {
+    "scope": "Archived four exact files fetched by immutable head, 4/4 Git blob identities match historical checkpoint. Current complete main tree contains no corresponding candidate paths; #759 and #772 file patches contained no exact pilot-ID/path match. Metadata inventory 399 open PRs, 1114 refs; not full semantic history dedup.",
+    "sourceRows": 1,
+    "recoveredHistoricalExpressions": 1,
+    "historicalCandidateValues": {
+      "sv": "Hej!",
+      "en": "Hello!",
+      "normalRate": 1,
+      "slowRate": 0.75,
+      "preservePitch": true,
+      "interruptPrevious": true,
+      "playable": false
+    },
+    "previousOnCurrentMain": "No canonical pilot paths found; no permitted add-form established; no changes entries asserted.",
+    "historicalTests": {
+      "sourceAssertions": 14,
+      "passed": 14,
+      "vitestCasesAuthored": 10,
+      "vitestExecuted": false,
+      "reference": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7876965922"
+    },
+    "currentChecks": {
+      "matchingBlobs": 4,
+      "checkedBlobs": 4,
+      "actualRuntime": false,
+      "actualAudio": false,
+      "physicalDevice": false,
+      "fullHistoryDedup": false
+    }
+  },
+  "dependencies": [
+    "#794 B1 then verified applicable F policy",
+    "#752 common UI and exact route mapping",
+    "#759 sharing/QR and central release coordination",
+    "Work: historical image candidate SHA256 34a800b789d3e0ad296ce837c6bf2c1c3ed55b4152bdc335a91c720576cef360; original private delivery/approval not verified, see #731/7971053362",
+    "Azure: sv-SE Sofie -10% and en-GB Sonia -35% variant C proposals from original; actual voice and private build mapping not approved; no synthesis",
+    "No ElevenLabs required"
+  ],
+  "report": {
+    "workstream": "sound-play",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": null,
+    "variants": null,
+    "recoveredHistoricalExpressions": 1,
+    "recoveredFiles": 4,
+    "newContent": 0,
+    "intakeReady": 0,
+    "liveVerified": 0,
+    "externalCostSEK": 0
+  },
+  "next": "Retain original exact code and test blobs; no runtime source edit. Confirm existing private original and exact approved helfras assets with producer roles when permitted; require canonical schema/add mapping and relevant F policy, normal PR, actual QA and owner approval. Do not duplicate or use as release PR."
+}
