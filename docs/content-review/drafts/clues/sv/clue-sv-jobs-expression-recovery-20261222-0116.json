@@ -7,7 +7,7 @@
   "mode": "alla-ord",
   "role": ":16",
   "rotation": "Svenska/Engelska",
-  "status": "draft-not-approved",
+  "status": "hold-F-receiver",
   "activationApproved": false,
   "base": {
     "ref": "main",
@@ -358,7 +358,7 @@
       "Obligatory validate-and-test and word-bank-qa; relevant playback and actual Cloudflare version.",
       "Central Actions only; no direct main and no new intake route; verify both launch surfaces via existing shared bank."
     ],
-    "intake": "#793 does not promote source JSON/history yet; source adapter after field-level approval and coordinated WIP slot."
+    "intake": "Only verified receiving policy for clues per #794/F. #793 is archive only; no source mutation, queue write, PR/QA or activation by producer."
   },
   "validation": {
     "sourceCatalog": "13/13 stable unique IDs, word, concept, difficulty and both clues exact at base; all vocabulary entries; only seven exact previously unsaved fields selected.",
@@ -367,7 +367,13 @@
     "history": "No runtime progress checkpoint incremented; draft preserves actual earlier editorial checkpoints. Existing history files untouched.",
     "limitations": "Checked committed source and catalog (not freshly rebuilt), known reservation refs and #731/#118 comments returned; no new live probe or approval inference."
   },
-  "entries": [
+  "provenance": {
+    "createdFor": "2026-12-22 01:16 CET",
+    "journal": "#731",
+    "scope": "storage only"
+  },
+  "type": "clues",
+  "changes": [
     {
       "contentId": "legacy.sv.0518:vague",
       "entryId": "legacy.sv.0518",
@@ -401,7 +407,8 @@
       "sourceCatalog": {
         "path": "src/content/catalog/entries-00.json",
         "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
-      }
+      },
+      "legacyDifficulty": "easy"
     },
     {
       "contentId": "legacy.sv.0520:vague",
@@ -438,7 +445,8 @@
       "sourceCatalog": {
         "path": "src/content/catalog/entries-00.json",
         "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
-      }
+      },
+      "legacyDifficulty": "easy"
     },
     {
       "contentId": "legacy.sv.0521:vague",
@@ -475,7 +483,8 @@
       "sourceCatalog": {
         "path": "src/content/catalog/entries-00.json",
         "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
-      }
+      },
+      "legacyDifficulty": "easy"
     },
     {
       "contentId": "legacy.sv.0524:direct",
@@ -485,7 +494,7 @@
       "acceptedAnswers": [
         "TANDLÄKARE"
       ],
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-59726b656e"
       ],
@@ -510,7 +519,8 @@
       "sourceCatalog": {
         "path": "src/content/catalog/entries-00.json",
         "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
-      }
+      },
+      "legacyDifficulty": "easy"
     },
     {
       "contentId": "shared.expression.self-esteem.sv:direct",
@@ -548,7 +558,8 @@
       "sourceCatalog": {
         "path": "src/content/catalog/entries-06.json",
         "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
-      }
+      },
+      "legacyDifficulty": "hard"
     },
     {
       "contentId": "shared.expression.heartbreak.sv:direct",
@@ -584,7 +595,8 @@
       "sourceCatalog": {
         "path": "src/content/catalog/entries-06.json",
         "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
-      }
+      },
+      "legacyDifficulty": "hard"
     },
     {
       "contentId": "shared.expression.gardener.sv:vague",
@@ -622,12 +634,327 @@
       "sourceCatalog": {
         "path": "src/content/catalog/entries-06.json",
         "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
-      }
+      },
+      "legacyDifficulty": "hard"
     }
   ],
-  "provenance": {
-    "createdFor": "2026-12-22 01:16 CET",
-    "journal": "#731",
-    "scope": "storage only"
+  "recoveryCheckpoint20261223T0716": {
+    "scheduledLocal": "2026-12-23T07:16:00+01:00",
+    "rotation": "Svenska/Engelska – sv, återanvändning av tidigare producerade ledtrådar före nyproduktion",
+    "role": ":16",
+    "type": "clues",
+    "language": "sv",
+    "status": "hold",
+    "activationApproved": false,
+    "currentBase": {
+      "ref": "main",
+      "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+    },
+    "priorDraft": {
+      "ref": "drafts/clues/sv/clue-sv-jobs-expression-recovery-20261222-0116",
+      "head": "da9ea477b3672bb2fd0d4d5d13d14f4b0b8a7b1f",
+      "blob": "9853b2f6fdcc48a6796fe6be664d8f2c02342c32",
+      "status": "draft-not-approved",
+      "base": {
+        "ref": "main",
+        "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+      }
+    },
+    "priorMetadata": {
+      "levels": [
+        {
+          "id": "legacy.sv.0518",
+          "level": "easy",
+          "status": "held-for-reconciliation"
+        },
+        {
+          "id": "legacy.sv.0520",
+          "level": "easy",
+          "status": "held-for-reconciliation"
+        },
+        {
+          "id": "legacy.sv.0521",
+          "level": "easy",
+          "status": "held-for-reconciliation"
+        },
+        {
+          "id": "legacy.sv.0524",
+          "level": "easy",
+          "status": "held-for-reconciliation"
+        },
+        {
+          "id": "shared.expression.self-esteem.sv",
+          "level": "hard",
+          "status": "held-for-reconciliation"
+        },
+        {
+          "id": "shared.expression.heartbreak.sv",
+          "level": "hard",
+          "status": "draft-not-approved"
+        },
+        {
+          "id": "shared.expression.gardener.sv",
+          "level": "hard",
+          "status": "held-for-reconciliation"
+        }
+      ],
+      "intendedIntegrationIntake": "#793 does not promote source JSON/history yet; source adapter after field-level approval and coordinated WIP slot."
+    },
+    "scope": {
+      "entries": [
+        "legacy.sv.0518:vague",
+        "legacy.sv.0520:vague",
+        "legacy.sv.0521:vague",
+        "legacy.sv.0524:direct",
+        "shared.expression.self-esteem.sv:direct",
+        "shared.expression.heartbreak.sv:direct",
+        "shared.expression.gardener.sv:vague"
+      ],
+      "operation": "Convert only seven individually inventoried existing field records from historical entries key to existing changes array; no new content, no duplicated copy, old bytes retained on parent head."
+    },
+    "exactSources": {
+      "editorial": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+      },
+      "rawCatalog": [
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+        },
+        {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+        }
+      ],
+      "origin": {
+        "path": "content/source/shared-next-topics.psv",
+        "blob": "82295d7c7621320ec42f0d9683c2aa41761e94bb"
+      },
+      "adapterTarget": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+      },
+      "adapterImplementation": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      "build": {
+        "path": "scripts/build-content.cjs",
+        "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d"
+      },
+      "exerciseLookup": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      "levelDecisions": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      },
+      "levelMapping": {
+        "path": "src/utils/wordLevels.ts",
+        "blob": "f5fab793f54800a8074f7651db3370b844c7a9ed"
+      }
+    },
+    "baselineVerification": [
+      {
+        "entryId": "legacy.sv.0518",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSource": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0520",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSource": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0521",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSource": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0524",
+        "field": "hint",
+        "previousMatchesExactCurrentSource": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "medium"
+      },
+      {
+        "entryId": "shared.expression.self-esteem.sv",
+        "field": "hint",
+        "previousMatchesExactCurrentSource": true,
+        "legacyDifficulty": "hard",
+        "gameplayLevel": "hard"
+      },
+      {
+        "entryId": "shared.expression.heartbreak.sv",
+        "field": "hint",
+        "previousMatchesExactCurrentSource": true,
+        "legacyDifficulty": "hard",
+        "gameplayLevel": "hard"
+      },
+      {
+        "entryId": "shared.expression.gardener.sv",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSource": true,
+        "legacyDifficulty": "hard",
+        "gameplayLevel": "hard"
+      }
+    ],
+    "dedup": {
+      "openPrMetadata": 399,
+      "nonDependabotPrFullFileLists": 372,
+      "paths": 3576,
+      "relevantJsonFileRecords": 394,
+      "uniqueRelevantBlobs": 255,
+      "clueDraftRefs": 50,
+      "vocabularyDraftRefs": 18,
+      "svEnSharedVocabularyRefs": 0,
+      "oldRefsRead": 36,
+      "journalReview": "282 comments since 21/12 plus targeted original #731 comments and latest reservation; previous package retains older broader journal proof.",
+      "exactDuplicateChangeRowsOutsideThisManifest": 0,
+      "relatedReference": {
+        "ref": "drafts/clues/en/clue-en-mixed-32-20261223",
+        "head": "468f4f71aa4c2ba69213fed0b48111dd6d1417ce",
+        "blob": "aa06344412d0af8da33f45fee450506fc78ae272",
+        "relation": "English B32 includes this exact Swedish self-esteem text as held dependency/reference, not a row in changes. Never duplicate the Swedish field in English intake."
+      },
+      "historicalReservation": "Legacy sv 0491–0515 untouched (previous journal #733 reservation). #730/#733 launch adapter/records do not propose any of these seven fields; historic PR #46 contains different earlier alternatives and remains held."
+    },
+    "heldAlternatives": {
+      "b22": {
+        "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+        "head": "72ab57902df16a8cd8f396bbd66cc991c609f7d3",
+        "blob": "61f664e03cbcdc4fa39d08795ddf0c8107e54247",
+        "reason": "Direct 0516/0520/0521/0522/0525 are separately listed in B22. Four older same-field alternatives are intentionally preserved there; no new B22 write. 0520 and 0521 vague require single-entry pair coordination."
+      },
+      "pr46": {
+        "number": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "fields": [
+          {
+            "entryId": "legacy.sv.0520",
+            "field": "vagueHint",
+            "value": "Sådd och skörd på åkrarna hör till arbetsåret.",
+            "reason": "Different historical alternative; current main previous differs from this old candidate; leave both candidates held."
+          },
+          {
+            "entryId": "shared.expression.self-esteem.sv",
+            "field": "vagueHint",
+            "value": "Att känna att man duger även när man gör ett misstag handlar om detta.",
+            "reason": "Different paired field, not a duplicate direct proposal; preserve and coordinate."
+          }
+        ]
+      },
+      "entries": [
+        {
+          "contentId": "legacy.sv.0518:vague",
+          "reason": "PRE36 (21/12) retained both current clues; no activation without explicit reconciliation.",
+          "dependencies": []
+        },
+        {
+          "contentId": "legacy.sv.0520:vague",
+          "reason": "PRE36 retained vague and proposed broader direct wording already in B22. Current source refers to crop farming; reconcile together, preserve exact semantics.",
+          "dependencies": [
+            "legacy.sv.0520:direct (existing B22 draft)"
+          ]
+        },
+        {
+          "contentId": "legacy.sv.0521:vague",
+          "reason": "PRE36 retained vague and proposed direct wording already in B22. Historical vague text says 'kabinen'; distinguish cockpit from passenger cabin before approval.",
+          "dependencies": [
+            "legacy.sv.0521:direct (existing B22 draft)"
+          ]
+        },
+        {
+          "contentId": "legacy.sv.0524:direct",
+          "reason": "PRE36 retained both current clues; no activation without explicit reconciliation.",
+          "dependencies": []
+        },
+        {
+          "contentId": "shared.expression.self-esteem.sv:direct",
+          "reason": "Original marked Samordnas; dependent on legacy.en.0633. No new approval inferred.",
+          "dependencies": [
+            "legacy.en.0633"
+          ]
+        },
+        {
+          "contentId": "shared.expression.gardener.sv:vague",
+          "reason": "Original marked Samordnas; dependent on legacy.sv.0609. Main-game vocabulary only, shared expression practice membership untouched.",
+          "dependencies": [
+            "legacy.sv.0609"
+          ]
+        }
+      ]
+    },
+    "preparedCanonicalDelta": {
+      "target": "content/source/launch-sv-clue-revisions.json",
+      "operation": "Append one exact existing adapter record only after fresh base, reservation, receiver, normal PR and exact owner approval. Do not copy raw catalog or change others.",
+      "adapterRecords": [
+        {
+          "entryId": "shared.expression.heartbreak.sv",
+          "conceptId": "shared.expression.heartbreak",
+          "displayWord": "HJÄRTESORG",
+          "previous": {
+            "hint": "Djup sorg som kan följa när kärlek tar slut eller inte besvaras.",
+            "vagueHint": "När någon man är kär i inte känner likadant kan det göra ont inombords."
+          },
+          "reviewed": {
+            "hint": "Stark sorg efter att en kärlek tagit slut eller när den andra personen inte känner likadant.",
+            "vagueHint": "När någon man är kär i inte känner likadant kan det göra ont inombords."
+          }
+        }
+      ],
+      "scope": "Native Swedish Alla ord vocabulary only; retained vague clue and all non-Swedish support clues unchanged in local test. Six other records remain held, not materialized.",
+      "prerequisites": [
+        "Recheck actual post-overlay build and full current source before materialization",
+        "Verified clues receiving path per #794 F; exact normal PR and Joakim approval; trusted targeted and mandatory checks",
+        "Verify shared routes / and /dela/alla-ord, actual Hör, device review, history and Cloudflare after central release"
+      ]
+    },
+    "testEvidence": {
+      "kind": "Isolated actual pinned applyCorrections/applyPublishedClueRevisions + equivalentEntry/exerciseHint",
+      "result": "PASS",
+      "rawEntries": 71,
+      "correctionRows": 66,
+      "exactPreviousFields": 7,
+      "preparedNativePair": 1,
+      "hintComparisons": 710,
+      "changedComparisons": 1,
+      "unchangedComparisons": 709,
+      "stalePreviousRejected": true,
+      "idempotent": true,
+      "identityAnswerDifficultyCategoriesUnchanged": true,
+      "limitations": "Not a full build, runtime, browser, physical iPad, playback, GitHub QA or live. Committed raw catalog not post-overlay built bank. Existing localized support remains unchanged on scoped source peers."
+    },
+    "parts": {
+      "textAndClue": "7 historical rows typed in changes; one conditional source delta, 6 hold",
+      "answer": "unchanged",
+      "workImage": "not required",
+      "azureSpeech": "all production paused; verify actual existing retrieval only after integration",
+      "effect": "not required",
+      "design": "not required"
+    },
+    "approval": "None; activationApproved=false on all rows, F not verified. B1 A #797 startup_failure zero jobs. No self-approval.",
+    "counts": {
+      "newWords": 0,
+      "newTexts": 0,
+      "newlyRecoveredTexts": 0,
+      "existingRowsCorrectlyRemapped": 7,
+      "gameplayLevelMetadataCorrections": 1,
+      "conditionallySourcePrepared": 1,
+      "heldFieldCount": 6,
+      "activeIntakeReady": 0,
+      "liveVerified": 0
+    },
+    "next": "Next even scheduled pass recover/revalidate prior existing sv/en before other languages. Inspect older jobs-feelings draft legacy.sv.0526:vague BUSSCHAUFFÖR and its same-field reservations; if already correct, advance to next documented earlier nonduplicate. No new content on even pass. Do not duplicate B23 or independently alter B22 held proposals; B1 remains central."
   }
 }
