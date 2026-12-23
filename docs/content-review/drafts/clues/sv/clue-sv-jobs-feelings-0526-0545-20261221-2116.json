@@ -7,11 +7,11 @@
   "mode": "alla-ord",
   "role": ":16",
   "rotation": "Svenska/Engelska",
-  "status": "draft-not-approved",
+  "status": "hold",
   "activationApproved": false,
   "base": {
     "ref": "main",
-    "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+    "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
   },
   "checkpointRange": {
     "first": "legacy.sv.0526",
@@ -185,7 +185,7 @@
     "design": "Not required."
   },
   "intendedIntegration": {
-    "source": "Existing typed launch-sv-clue-revisions path or validated existing source mapping; no direct catalog edit.",
+    "source": "For conditionally prepared two native Swedish clue pairs: existing content/source/launch-sv-clue-revisions.json adapter. Old alternate fields remain held; no raw catalog or runtime changes.",
     "routes": [
       "/",
       "/dela/alla-ord"
@@ -198,7 +198,7 @@
       "Central Actions only; no direct main and no new intake route",
       "Verifiera berörda svenska/engelska lanseringsytor via befintlig gemensam bank; identifiera exakt route vid integration."
     ],
-    "intake": "#793 does not promote source JSON/history yet; use existing verified clue path after exact approval and coordinated WIP slot."
+    "intake": "HOLD. #793 archived; current #794 B1 sequential gate. Only a verified F clues receiver may materialize scoped authoring through normal PR with exact Joakim approval and trusted required QA. No automatic intake from this manifest; 22 legacy entries preserved, not in changes."
   },
   "validation": {
     "sourceCatalog": "20/20 unique ID, concept, answer, difficulty, hint and vagueHint match exactly at base.",
@@ -208,161 +208,11 @@
   },
   "entries": [
     {
-      "contentId": "legacy.sv.0526:vague",
-      "entryId": "legacy.sv.0526",
-      "conceptId": "subject.job.bus-driver",
-      "displayWord": "BUSSCHAUFFÖR",
-      "level": "hard",
-      "categoryIds": [
-        "legacy-59726b656e"
-      ],
-      "clueType": "vague",
-      "field": "vagueHint",
-      "operation": "replace",
-      "previous": "Resenärerna kliver på, dörrarna stängs och den här personen kör vidare till nästa hållplats.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "En förare öppnar dörrarna vid en skylt längs vägen. Flera personer kliver på och väljer varsin plats.",
-          "reviewNote": "Låter spelaren känna igen situationen utan att upprepa den direkta ledtrådens hållplatser.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "En förare öppnar dörrarna vid en skylt längs vägen. Flera personer kliver på och väljer varsin plats."
-    },
-    {
-      "contentId": "legacy.sv.0527:direct",
-      "entryId": "legacy.sv.0527",
-      "conceptId": "subject.job.house-painter",
-      "displayWord": "MÅLARE",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-59726b656e"
-      ],
-      "clueType": "direct",
-      "field": "hint",
-      "operation": "replace",
-      "previous": "Målar väggar och andra ytor i byggnader som yrke.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "Stryker ny färg på till exempel väggar och tak som yrke.",
-          "reviewNote": "Undviker en böjning av svaret i den direkta texten och ersätter roller och kulör med vanliga ord.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "Stryker ny färg på till exempel väggar och tak som yrke."
-    },
-    {
-      "contentId": "legacy.sv.0527:vague",
-      "entryId": "legacy.sv.0527",
-      "conceptId": "subject.job.house-painter",
-      "displayWord": "MÅLARE",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-59726b656e"
-      ],
-      "clueType": "vague",
-      "field": "vagueHint",
-      "operation": "replace",
-      "previous": "Täcker ofta golvet innan rollern ger väggen en ny kulör.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "Den här personen skyddar golvet först. Sedan får en stor rulle färgen att täcka väggen jämnt.",
-          "reviewNote": "Undviker en böjning av svaret i den direkta texten och ersätter roller och kulör med vanliga ord.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "Den här personen skyddar golvet först. Sedan får en stor rulle färgen att täcka väggen jämnt."
-    },
-    {
-      "contentId": "legacy.sv.0528:direct",
-      "entryId": "legacy.sv.0528",
-      "conceptId": "subject.job.carpenter",
-      "displayWord": "SNICKARE",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-59726b656e"
-      ],
-      "clueType": "direct",
-      "field": "hint",
-      "operation": "replace",
-      "previous": "Bygger saker av trä",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "Bygger och reparerar saker av trä.",
-          "reviewNote": "Fullständig mening och ett tydligare yrkesinnehåll utan facitläckage.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7906097129",
-          "historicalStatus": "redaktionell kontrollpunkt"
-        }
-      ],
-      "next": "Bygger och reparerar saker av trä."
-    },
-    {
-      "contentId": "legacy.sv.0528:vague",
-      "entryId": "legacy.sv.0528",
-      "conceptId": "subject.job.carpenter",
-      "displayWord": "SNICKARE",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-59726b656e"
-      ],
-      "clueType": "vague",
-      "field": "vagueHint",
-      "operation": "replace",
-      "previous": "Mäter och sågar brädor innan delarna fogas ihop.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "Brädorna mäts och sågas. Sedan sätts de ihop till exempelvis en dörrkarm.",
-          "reviewNote": "Byter fogas ihop mot ett vardagligt uttryck och ger ett synligt exempel.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "Brädorna mäts och sågas. Sedan sätts de ihop till exempelvis en dörrkarm."
-    },
-    {
-      "contentId": "legacy.sv.0529:direct",
-      "entryId": "legacy.sv.0529",
-      "conceptId": "subject.job.mail-carrier",
-      "displayWord": "BREVBÄRARE",
-      "level": "hard",
-      "categoryIds": [
-        "legacy-59726b656e"
-      ],
-      "clueType": "direct",
-      "field": "hint",
-      "operation": "replace",
-      "previous": "Delar ut brev och andra försändelser till rätt mottagare.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "Delar ut brev och annan post till dem som ska få den.",
-          "reviewNote": "Ersätter försändelser och mottagare och beskriver utdelningen utan att påstå att den sker varje dag.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "Delar ut brev och annan post till dem som ska få den."
-    },
-    {
       "contentId": "legacy.sv.0529:vague",
       "entryId": "legacy.sv.0529",
       "conceptId": "subject.job.mail-carrier",
       "displayWord": "BREVBÄRARE",
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-59726b656e"
       ],
@@ -386,57 +236,24 @@
           "historicalStatus": "redaktionell kontrollpunkt"
         }
       ],
-      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen."
-    },
-    {
-      "contentId": "legacy.sv.0530:direct",
-      "entryId": "legacy.sv.0530",
-      "conceptId": "subject.job.vet",
-      "displayWord": "VETERINÄR",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-59726b656e"
+      "holdReason": "Två tidigare, olika oaktiverade formuleringar för exakt samma fält; inget uttryckligt val/godkännande belagt. Bevara båda, materialisera ingen.",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "acceptedAnswers": [
+        "BREVBÄRARE"
       ],
-      "clueType": "direct",
-      "field": "hint",
-      "operation": "replace",
-      "previous": "Läkare för djur",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "Undersöker och behandlar djur som är sjuka eller skadade.",
-          "reviewNote": "Ger barn en konkret arbetsbeskrivning i stället för en kort etikett.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7906097129",
-          "historicalStatus": "redaktionell kontrollpunkt"
-        }
-      ],
-      "next": "Undersöker och behandlar djur som är sjuka eller skadade."
-    },
-    {
-      "contentId": "legacy.sv.0530:vague",
-      "entryId": "legacy.sv.0530",
-      "conceptId": "subject.job.vet",
-      "displayWord": "VETERINÄR",
-      "level": "easy",
-      "categoryIds": [
-        "legacy-59726b656e"
-      ],
-      "clueType": "vague",
-      "field": "vagueHint",
-      "operation": "replace",
-      "previous": "Patienterna kan ha päls, fjädrar eller fjäll i stället för vanliga kläder.",
-      "status": "draft-not-approved",
-      "activationApproved": false,
-      "alternatives": [
-        {
-          "next": "På arbetsplatsen kan en hund med ont i tassen vara nästa patient.",
-          "reviewNote": "Byter en krånglig uppräkning mot en kort och igenkännbar scen.",
-          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
-          "historicalStatus": "Lokalt förprov"
-        }
-      ],
-      "next": "På arbetsplatsen kan en hund med ont i tassen vara nästa patient."
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "laterReview": "Two unselected historical alternatives already in this row, plus different old PR #46 text. No established next value; hold, do not create a changes row."
     },
     {
       "contentId": "legacy.sv.0531:vague",
@@ -1004,5 +821,652 @@
     "createdFor": "2026-12-21 21:16 CET",
     "journal": "#731",
     "scope": "storage only"
+  },
+  "type": "clues",
+  "changes": [
+    {
+      "contentId": "legacy.sv.0526:vague",
+      "entryId": "legacy.sv.0526",
+      "conceptId": "subject.job.bus-driver",
+      "displayWord": "BUSSCHAUFFÖR",
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Resenärerna kliver på, dörrarna stängs och den här personen kör vidare till nästa hållplats.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "En förare öppnar dörrarna vid en skylt längs vägen. Flera personer kliver på och väljer varsin plats.",
+          "reviewNote": "Låter spelaren känna igen situationen utan att upprepa den direkta ledtrådens hållplatser.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "En förare öppnar dörrarna vid en skylt längs vägen. Flera personer kliver på och väljer varsin plats.",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "acceptedAnswers": [
+        "BUSSCHAUFFÖR"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 retained both current clues; ancient PR #46 contains different vague alternative. Reconcile, do not choose."
+    },
+    {
+      "contentId": "legacy.sv.0527:direct",
+      "entryId": "legacy.sv.0527",
+      "conceptId": "subject.job.house-painter",
+      "displayWord": "MÅLARE",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Målar väggar och andra ytor i byggnader som yrke.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Stryker ny färg på till exempel väggar och tak som yrke.",
+          "reviewNote": "Undviker en böjning av svaret i den direkta texten och ersätter roller och kulör med vanliga ord.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "Stryker ny färg på till exempel väggar och tak som yrke.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "MÅLARE"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 retained both current clues; original change is unapproved. Reconcile with explicit later retention."
+    },
+    {
+      "contentId": "legacy.sv.0527:vague",
+      "entryId": "legacy.sv.0527",
+      "conceptId": "subject.job.house-painter",
+      "displayWord": "MÅLARE",
+      "level": "easy",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Täcker ofta golvet innan rollern ger väggen en ny kulör.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Den här personen skyddar golvet först. Sedan får en stor rulle färgen att täcka väggen jämnt.",
+          "reviewNote": "Undviker en böjning av svaret i den direkta texten och ersätter roller och kulör med vanliga ord.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "Den här personen skyddar golvet först. Sedan får en stor rulle färgen att täcka väggen jämnt.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "MÅLARE"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 retained both current clues; original change is unapproved. Reconcile with explicit later retention."
+    },
+    {
+      "contentId": "legacy.sv.0528:direct",
+      "entryId": "legacy.sv.0528",
+      "conceptId": "subject.job.carpenter",
+      "displayWord": "SNICKARE",
+      "level": "medium",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Bygger saker av trä",
+      "status": "held-for-F-content-policy",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Bygger och reparerar saker av trä.",
+          "reviewNote": "Fullständig mening och ett tydligare yrkesinnehåll utan facitläckage.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7906097129",
+          "historicalStatus": "redaktionell kontrollpunkt"
+        }
+      ],
+      "next": "Bygger och reparerar saker av trä.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "SNICKARE"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "laterReview": "PRE37 exact originally produced direct replacement. No alternative direct replacement in inventoried candidates; retained original vague field. Conditional prepared pair only; no approval."
+    },
+    {
+      "contentId": "legacy.sv.0528:vague",
+      "entryId": "legacy.sv.0528",
+      "conceptId": "subject.job.carpenter",
+      "displayWord": "SNICKARE",
+      "level": "medium",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Mäter och sågar brädor innan delarna fogas ihop.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Brädorna mäts och sågas. Sedan sätts de ihop till exempelvis en dörrkarm.",
+          "reviewNote": "Byter fogas ihop mot ett vardagligt uttryck och ger ett synligt exempel.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "Brädorna mäts och sågas. Sedan sätts de ihop till exempelvis en dörrkarm.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "SNICKARE"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 explicitly retained this vague clue while changing direct. Do not select older replacement."
+    },
+    {
+      "contentId": "legacy.sv.0529:direct",
+      "entryId": "legacy.sv.0529",
+      "conceptId": "subject.job.mail-carrier",
+      "displayWord": "BREVBÄRARE",
+      "level": "medium",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Delar ut brev och andra försändelser till rätt mottagare.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Delar ut brev och annan post till dem som ska få den.",
+          "reviewNote": "Ersätter försändelser och mottagare och beskriver utdelningen utan att påstå att den sker varje dag.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "Delar ut brev och annan post till dem som ska få den.",
+      "language": "sv",
+      "legacyDifficulty": "hard",
+      "acceptedAnswers": [
+        "BREVBÄRARE"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 retained direct and proposed a different vague wording; the vague field also has a third historical PR #46 alternative. Reconcile the pair before any older change."
+    },
+    {
+      "contentId": "legacy.sv.0530:direct",
+      "entryId": "legacy.sv.0530",
+      "conceptId": "subject.job.vet",
+      "displayWord": "VETERINÄR",
+      "level": "medium",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Läkare för djur",
+      "status": "held-for-F-content-policy",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "Undersöker och behandlar djur som är sjuka eller skadade.",
+          "reviewNote": "Ger barn en konkret arbetsbeskrivning i stället för en kort etikett.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7906097129",
+          "historicalStatus": "redaktionell kontrollpunkt"
+        }
+      ],
+      "next": "Undersöker och behandlar djur som är sjuka eller skadade.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "VETERINÄR"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "laterReview": "PRE37 exact originally produced direct replacement. No alternative direct replacement in inventoried candidates; retained original vague field. Conditional prepared pair only; no approval."
+    },
+    {
+      "contentId": "legacy.sv.0530:vague",
+      "entryId": "legacy.sv.0530",
+      "conceptId": "subject.job.vet",
+      "displayWord": "VETERINÄR",
+      "level": "medium",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Patienterna kan ha päls, fjädrar eller fjäll i stället för vanliga kläder.",
+      "status": "held-for-reconciliation",
+      "activationApproved": false,
+      "alternatives": [
+        {
+          "next": "På arbetsplatsen kan en hund med ont i tassen vara nästa patient.",
+          "reviewNote": "Byter en krånglig uppräkning mot en kort och igenkännbar scen.",
+          "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7673928971",
+          "historicalStatus": "Lokalt förprov"
+        }
+      ],
+      "next": "På arbetsplatsen kan en hund med ont i tassen vara nästa patient.",
+      "language": "sv",
+      "legacyDifficulty": "easy",
+      "acceptedAnswers": [
+        "VETERINÄR"
+      ],
+      "exerciseType": "vocabulary",
+      "source": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "dependencies": [],
+      "holdReason": "PRE37 explicitly retained this vague clue while changing direct. Older vague replacement not selected."
+    }
+  ],
+  "recoveryCheckpoint20261223T0816": {
+    "scheduledLocal": "2026-12-23T08:16:00+01:00",
+    "rotation": "Återhämtning – sv först (jämn schemalagd lokal timme, ingen nyproduktion)",
+    "role": ":16",
+    "type": "clues",
+    "language": "sv",
+    "status": "hold",
+    "activationApproved": false,
+    "currentBase": {
+      "ref": "main",
+      "commit": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+    },
+    "priorDraft": {
+      "ref": "drafts/clues/sv/clue-sv-jobs-feelings-0526-0545-20261221-2116",
+      "head": "f4658cb52bdd21b4641d160918e7faa78773d8b4",
+      "blob": "729a782316c640eaa2ea710b80060552c14b81e3",
+      "base": {
+        "ref": "main",
+        "commit": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23"
+      },
+      "status": "draft-not-approved",
+      "originalCounts": {
+        "verifiedSourceCatalogPairs": 20,
+        "changedPairs": 18,
+        "uniqueChangedFields": 30,
+        "recoveredHistoricalAlternatives": 37,
+        "heldConflictingFields": 7,
+        "heldAnswerStemFields": 1,
+        "retainedPairs": 2,
+        "newAuthoredFields": 0,
+        "newEntries": 0,
+        "activationApprovedFields": 0,
+        "nonConflictingFields": 23,
+        "unheldDraftFields": 22
+      },
+      "intendedIntegrationIntake": "#793 does not promote source JSON/history yet; use existing verified clue path after exact approval and coordinated WIP slot."
+    },
+    "scope": {
+      "entries": [
+        "legacy.sv.0526:vague",
+        "legacy.sv.0527:direct",
+        "legacy.sv.0527:vague",
+        "legacy.sv.0528:direct",
+        "legacy.sv.0528:vague",
+        "legacy.sv.0529:direct",
+        "legacy.sv.0529:vague",
+        "legacy.sv.0530:direct",
+        "legacy.sv.0530:vague"
+      ],
+      "operation": "Individually revalidate nine existing field rows; only eight with exact established next moved from legacy entries into existing changes array; unselected 0529:vague has no next, remains held in entries. Other 21 legacy entries unchanged (not eligible for receiver intake). Do not bulk convert or count as new."
+    },
+    "exactSources": {
+      "editorial": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "rawCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "origin": {
+        "path": "content/source/shared-jobs.psv",
+        "blob": "2b59ca0c53d1eee4efeb65922b5f103d6aa60157",
+        "ref": "da86fb47a1c6c490580b528ff2522c2e229febfd"
+      },
+      "adapterTarget": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+      },
+      "adapterImplementation": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+      },
+      "build": {
+        "path": "scripts/build-content.cjs",
+        "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d"
+      },
+      "exerciseLookup": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8"
+      },
+      "levelDecisions": {
+        "path": "src/content/word-levels.json",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+      },
+      "levelMapping": {
+        "path": "src/utils/wordLevels.ts",
+        "blob": "f5fab793f54800a8074f7651db3370b844c7a9ed"
+      }
+    },
+    "baselineVerification": [
+      {
+        "entryId": "legacy.sv.0526",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "hard",
+        "gameplayLevel": "hard"
+      },
+      {
+        "entryId": "legacy.sv.0527",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0527",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0528",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0528",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0529",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "hard",
+        "gameplayLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0529",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "hard",
+        "gameplayLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0530",
+        "field": "hint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0530",
+        "field": "vagueHint",
+        "previousMatchesExactCurrentSourceAndRawCatalog": true,
+        "legacyDifficulty": "easy",
+        "gameplayLevel": "medium"
+      }
+    ],
+    "dedup": {
+      "openPrMetadata": 399,
+      "nonDependabotPrFullFileLists": 372,
+      "paths": 3576,
+      "relevantJsonFileRecords": 394,
+      "uniqueRelevantBlobs": 255,
+      "clueDraftRefs": 50,
+      "vocabularyDraftRefs": 18,
+      "svEnSharedVocabularyRefs": 0,
+      "oldRefsRead": 36,
+      "journalReview": "289 #731 comments since 21/12, original 7673928971 and later PRE37 7906097129, plus 7971323509 and B1 7972553206.",
+      "outsideExactDuplicateChangeRows": 0,
+      "relatedPR46": {
+        "number": 46,
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+        "alternatives": [
+          {
+            "entryId": "legacy.sv.0526",
+            "field": "vagueHint",
+            "value": "Följer en linje och låter resenärer stiga på vid hållplatser längs vägen."
+          },
+          {
+            "entryId": "legacy.sv.0529",
+            "field": "vagueHint",
+            "value": "Sorterar försändelser och lämnar dem i rätt brevlåda längs sin runda."
+          }
+        ],
+        "note": "Open historical draft, not current main. No proposed 0528 or 0530 direct value. Reconcile only exact affected field/paired dependencies. No changes to PR46."
+      },
+      "historicalReservation": "0491–0515 untouched. B23 remains existing reference drafts/clues/en/clue-en-clothing-23-20261222 head 0379e8bbd6fd26ff66853b85c8ba10a5ed74d9c9."
+    },
+    "heldAlternatives": [
+      {
+        "contentId": "legacy.sv.0526:vague",
+        "reason": "PRE37 retained both current clues; ancient PR #46 contains different vague alternative. Reconcile, do not choose."
+      },
+      {
+        "contentId": "legacy.sv.0527:direct",
+        "reason": "PRE37 retained both current clues; original change is unapproved. Reconcile with explicit later retention."
+      },
+      {
+        "contentId": "legacy.sv.0527:vague",
+        "reason": "PRE37 retained both current clues; original change is unapproved. Reconcile with explicit later retention."
+      },
+      {
+        "contentId": "legacy.sv.0528:vague",
+        "reason": "PRE37 explicitly retained this vague clue while changing direct. Do not select older replacement."
+      },
+      {
+        "contentId": "legacy.sv.0529:direct",
+        "reason": "PRE37 retained direct and proposed a different vague wording; the vague field also has a third historical PR #46 alternative. Reconcile the pair before any older change."
+      },
+      {
+        "contentId": "legacy.sv.0530:vague",
+        "reason": "PRE37 explicitly retained this vague clue while changing direct. Older vague replacement not selected."
+      },
+      {
+        "contentId": "legacy.sv.0529:vague",
+        "reason": "Two unselected historical alternatives already in this row, plus different old PR #46 text. No established next value; hold, do not create a changes row."
+      }
+    ],
+    "preparedCanonicalDelta": {
+      "target": "content/source/launch-sv-clue-revisions.json",
+      "operation": "Two exact adapter pairs may be appended only by verified F receiver after fresh base, recheck, normal PR, exact approval. No runtime edits.",
+      "adapterRecords": [
+        {
+          "entryId": "legacy.sv.0528",
+          "conceptId": "subject.job.carpenter",
+          "displayWord": "SNICKARE",
+          "previous": {
+            "hint": "Bygger saker av trä",
+            "vagueHint": "Mäter och sågar brädor innan delarna fogas ihop."
+          },
+          "reviewed": {
+            "hint": "Bygger och reparerar saker av trä.",
+            "vagueHint": "Mäter och sågar brädor innan delarna fogas ihop."
+          }
+        },
+        {
+          "entryId": "legacy.sv.0530",
+          "conceptId": "subject.job.vet",
+          "displayWord": "VETERINÄR",
+          "previous": {
+            "hint": "Läkare för djur",
+            "vagueHint": "Patienterna kan ha päls, fjädrar eller fjäll i stället för vanliga kläder."
+          },
+          "reviewed": {
+            "hint": "Undersöker och behandlar djur som är sjuka eller skadade.",
+            "vagueHint": "Patienterna kan ha päls, fjädrar eller fjäll i stället för vanliga kläder."
+          }
+        }
+      ],
+      "scope": "Alla ord native sv. Other paired field and non-Swedish clues preserved. No other old entries eligible.",
+      "prerequisites": [
+        "Recheck full current post-overlay build, receiver policy and reservations.",
+        "Exact ordinary PR, trusted QA and Joakim approval, then central release.",
+        "Shared routes / and /dela/alla-ord; verify actual Hör, live and relevant devices."
+      ]
+    },
+    "testEvidence": {
+      "kind": "Isolated actual pinned applyCorrections/applyPublishedClueRevisions + equivalentEntry/exerciseHint, source code blob hashes verified against main",
+      "result": "PASS",
+      "rawEntries": 50,
+      "correctionRows": 45,
+      "exactPreviousFields": 9,
+      "preparedNativePairs": 2,
+      "hintComparisons": 500,
+      "changedComparisons": 2,
+      "unchangedComparisons": 498,
+      "stalePreviousRejected": 2,
+      "idempotent": true,
+      "identityAnswerDifficultyCategoriesUnchanged": true,
+      "limitations": "Not a full build, runtime, browser, physical iPad, playback, GitHub QA or live. Committed raw catalog not post-overlay built bank. 50 concept peers across 10 raw bank language variants."
+    },
+    "parts": {
+      "textAndClue": "8 historic explicit changes correctly mapped, 2 conditional pairs; 1 scoped row held unselected; 21 legacy rows untouched",
+      "answer": "unchanged",
+      "workImage": "not required",
+      "azureSpeech": "all production paused; verify retrieval only after integration",
+      "effect": "not required",
+      "design": "not required"
+    },
+    "approval": "None; activationApproved=false. B1 #797 A not started successfully. No F receiver verified.",
+    "counts": {
+      "newWords": 0,
+      "newTexts": 0,
+      "newlyRecoveredTexts": 0,
+      "revalidatedExistingFieldRows": 9,
+      "existingRowsCorrectlyRemappedToChanges": 8,
+      "gameplayLevelMetadataCorrections": 6,
+      "conditionallySourcePrepared": 2,
+      "unselectedHeldWithoutNext": 1,
+      "unreviewedLegacyRowsInThisPass": 21,
+      "activeIntakeReady": 0,
+      "liveVerified": 0,
+      "scopedReconciliationHolds": 7,
+      "gameplayLevelMetadataCorrectionsInChanges": 5,
+      "gameplayLevelMetadataCorrectionsInHeldLegacyRow": 1
+    },
+    "next": "Continue at legacy.sv.0531:vague ASTRONAUT in this same existing draft; compare PRE37 retention and exact older candidate; then next unresolved prior ID, respecting scheduled odd/even role."
   }
 }
