@@ -1730,5 +1730,712 @@
       "blob": "69c51b10e9f713641aa5f30abf55d629aa66e1ce"
     },
     "remainingByCategoryLanguage": "ej mätt"
+  },
+  "recoveryCheckpoint20261224T1016": {
+    "scheduledLocal": "2026-12-24T10:16:00+01:00",
+    "role": ":16 Huvudspel",
+    "rotation": "Jämn timme, återhämtning enbart sv/en först",
+    "main": "a59f30e925a764962940788e00b29546ee0b81d2",
+    "previousDraftHead": "705296cb8c049b5cf0cd0894db5bf972f695b6c6",
+    "previousManifestBlob": "5b50de46d39024e2123216028c075538f96569b0",
+    "journalReadThrough": 8027810524,
+    "previousOwnCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8026568828",
+    "status": "conditional-partial-source-handoff-hold-one",
+    "recoveredExistingDirectFields": 2,
+    "retainedReviewedDirect": 18,
+    "retainedReviewedVague": 20,
+    "newAuthoredText": 0,
+    "newWords": 0,
+    "conditionalFieldIds": [
+      "legacy.sv.0462"
+    ],
+    "holdFields": [
+      {
+        "entryId": "legacy.sv.0464",
+        "field": "hint",
+        "reason": "Open #730 and stacked #733 contain prior exact same canonical pair and a different vagueHint candidate; their successor current signature 3cfd98e8cb99ec1e9509a965da294e9dafd7aaefedb1b1aa1209ba0bc8428357 conflicts with B35's independently derived 56b8b12f258702731be5dea7e8e10dc37f068962f0a9bb392c303cb86abc164e. These are different fields but same signature chain. Do not select or combine without owner/release coordinator's explicit order, exact new pair/signature and revalidation. Both originals retained.",
+        "reference": [
+          "https://github.com/JGrunander/blomkampen/pull/730",
+          "https://github.com/JGrunander/blomkampen/pull/733"
+        ],
+        "candidateBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+        "candidateHead": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+        "candidateVague": "Bollen är täckt av mjukt ludd. Den studsar på banan innan den spelas tillbaka över nätet."
+      }
+    ],
+    "sourceProof": [
+      {
+        "path": "content/source/danish-22.json",
+        "baseBlob": "87d130e7d371f4b3ac6fbd25deb501ee17e0efd2",
+        "originalBaseBlob": "87d130e7d371f4b3ac6fbd25deb501ee17e0efd2",
+        "originalHeadBlob": "7057776500bfb93fd05584d4ee2b4bd98631e96f",
+        "preparedBlob": "d7652cb461d4008d976a9fb0f2dd19f410c0d030",
+        "preparedSha256": "81d206339bdef25a8b82ab58bfbbb68cc7af2d1c3b1131448c5f04a043248bae",
+        "changes": [
+          {
+            "pointer": "/entries/1/pairs/sv/hint",
+            "previous": "Sport på is med klubba och puck.",
+            "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+            "currentPointer": "/entries/1/pairs/sv/hint",
+            "target": "legacy.sv.0462",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/existing-review/sv.json",
+        "baseBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "originalBaseBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "originalHeadBlob": "6fab21fb536d424a2866c3e6b91aad517633731b",
+        "preparedBlob": "0464816dcf8cfc50025deeb10bdc7c914f0c1b62",
+        "preparedSha256": "847b174f50168aa10aa108256e94f9a86288f0ef13685992d91a3317d3108c25",
+        "changes": [
+          {
+            "pointer": "/440/hint",
+            "previous": "Sport på is med klubba och puck",
+            "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+            "currentPointer": "/440/hint",
+            "target": "legacy.sv.0462",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "baseBlob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+        "originalBaseBlob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+        "originalHeadBlob": "125489176e3b8ae2e3a4dce2d8d0aad86489ee32",
+        "preparedBlob": "7d43689aa1e42fe85369ad6414e652f1b5739580",
+        "preparedSha256": "ecf3b59896ca6200f03c47c1f2c3c564dc53f4a00be553890a8c9c95ddc5baf4",
+        "changes": [
+          {
+            "pointer": "/rows/1/hintTranslations/sv/hint",
+            "previous": "Sport på is med klubba och puck",
+            "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+            "currentPointer": "/rows/1/hintTranslations/sv/hint",
+            "target": "legacy.sv.0462",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalBaseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalHeadBlob": "025346dcf13dd18db78fbc42e11c7ad526442f13",
+        "preparedBlob": "db0b77d081d02d942b4d9d0905458592b658e93c",
+        "preparedSha256": "672ae499088282ea9f60360ffc21c091facf6529c5490649232c260808423e4e",
+        "changes": [
+          {
+            "pointer": "/entries/49",
+            "next": {
+              "entryId": "legacy.sv.0462",
+              "previous": {
+                "reviewedEntrySignatures": "12f09fe19ef2eec3f27597298a2544a346e1522c04edc8fee32c1517df564d58",
+                "secondReviewSignatures": "12f09fe19ef2eec3f27597298a2544a346e1522c04edc8fee32c1517df564d58"
+              },
+              "current": "174f1b11004d2f6fd02af89caf8afd2a1c701824ccb21f850badad2048c17811",
+              "historicalComparisonSignature": "12f09fe19ef2eec3f27597298a2544a346e1522c04edc8fee32c1517df564d58",
+              "decision": "MAIN-CLUES-SV-20261219-35: direktledtråden för ISHOCKEY gjordes till en fullständig, barnvänlig mening; ordform, nivå och vag ledtråd behölls."
+            },
+            "currentPointer": "/entries/49",
+            "target": "legacy.sv.0462",
+            "operation": "add"
+          }
+        ]
+      }
+    ],
+    "fullHistoricalSourceProof": [
+      {
+        "path": "content/source/danish-22.json",
+        "baseBlob": "87d130e7d371f4b3ac6fbd25deb501ee17e0efd2",
+        "originalBaseBlob": "87d130e7d371f4b3ac6fbd25deb501ee17e0efd2",
+        "originalHeadBlob": "7057776500bfb93fd05584d4ee2b4bd98631e96f",
+        "preparedBlob": "7057776500bfb93fd05584d4ee2b4bd98631e96f",
+        "preparedSha256": "ec188c91e6829932f44282eb3cf23cb16bd8358cfc1caf0fd71625b5d86c6da6",
+        "changes": [
+          {
+            "pointer": "/entries/1/pairs/sv/hint",
+            "previous": "Sport på is med klubba och puck.",
+            "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+            "currentPointer": "/entries/1/pairs/sv/hint",
+            "target": "legacy.sv.0462",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/entries/3/pairs/sv/hint",
+            "previous": "Sport med racket och boll över nät.",
+            "next": "En sport där spelarna slår en boll med racket över ett nät.",
+            "currentPointer": "/entries/3/pairs/sv/hint",
+            "target": "legacy.sv.0464",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/existing-review/sv.json",
+        "baseBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "originalBaseBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "originalHeadBlob": "6fab21fb536d424a2866c3e6b91aad517633731b",
+        "preparedBlob": "6fab21fb536d424a2866c3e6b91aad517633731b",
+        "preparedSha256": "7c38e8239d8b4588a9039217a723548a865b9cb996544551426e5af052a84721",
+        "changes": [
+          {
+            "pointer": "/440/hint",
+            "previous": "Sport på is med klubba och puck",
+            "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+            "currentPointer": "/440/hint",
+            "target": "legacy.sv.0462",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/442/hint",
+            "previous": "Sport med racket och boll över nät",
+            "next": "En sport där spelarna slår en boll med racket över ett nät.",
+            "currentPointer": "/442/hint",
+            "target": "legacy.sv.0464",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "baseBlob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+        "originalBaseBlob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+        "originalHeadBlob": "125489176e3b8ae2e3a4dce2d8d0aad86489ee32",
+        "preparedBlob": "125489176e3b8ae2e3a4dce2d8d0aad86489ee32",
+        "preparedSha256": "bf1876cfca2738ee42432927cb72b0b44f84b05815d1fe029fb3bf7e34721456",
+        "changes": [
+          {
+            "pointer": "/rows/1/hintTranslations/sv/hint",
+            "previous": "Sport på is med klubba och puck",
+            "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+            "currentPointer": "/rows/1/hintTranslations/sv/hint",
+            "target": "legacy.sv.0462",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/rows/3/hintTranslations/sv/hint",
+            "previous": "Sport med racket och boll över nät",
+            "next": "En sport där spelarna slår en boll med racket över ett nät.",
+            "currentPointer": "/rows/3/hintTranslations/sv/hint",
+            "target": "legacy.sv.0464",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalBaseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalHeadBlob": "025346dcf13dd18db78fbc42e11c7ad526442f13",
+        "preparedBlob": "025346dcf13dd18db78fbc42e11c7ad526442f13",
+        "preparedSha256": "b06a91ecddd8e03ea66c3ec87a61e3cf8ea649f6ea78d4b5b968d56ea84adb06",
+        "changes": [
+          {
+            "pointer": "/entries/49",
+            "next": {
+              "entryId": "legacy.sv.0462",
+              "previous": {
+                "reviewedEntrySignatures": "12f09fe19ef2eec3f27597298a2544a346e1522c04edc8fee32c1517df564d58",
+                "secondReviewSignatures": "12f09fe19ef2eec3f27597298a2544a346e1522c04edc8fee32c1517df564d58"
+              },
+              "current": "174f1b11004d2f6fd02af89caf8afd2a1c701824ccb21f850badad2048c17811",
+              "historicalComparisonSignature": "12f09fe19ef2eec3f27597298a2544a346e1522c04edc8fee32c1517df564d58",
+              "decision": "MAIN-CLUES-SV-20261219-35: direktledtråden för ISHOCKEY gjordes till en fullständig, barnvänlig mening; ordform, nivå och vag ledtråd behölls."
+            },
+            "currentPointer": "/entries/49",
+            "target": "legacy.sv.0462",
+            "operation": "add"
+          },
+          {
+            "pointer": "/entries/50",
+            "next": {
+              "entryId": "legacy.sv.0464",
+              "previous": {
+                "reviewedEntrySignatures": "01780cf962340a2a90341c90a010ed8253fa8bb93b2cccc5a8809b48dc32bcd3",
+                "secondReviewSignatures": "01780cf962340a2a90341c90a010ed8253fa8bb93b2cccc5a8809b48dc32bcd3"
+              },
+              "current": "56b8b12f258702731be5dea7e8e10dc37f068962f0a9bb392c303cb86abc164e",
+              "historicalComparisonSignature": "01780cf962340a2a90341c90a010ed8253fa8bb93b2cccc5a8809b48dc32bcd3",
+              "decision": "MAIN-CLUES-SV-20261219-35: direktledtråden för TENNIS gjordes till en fullständig, barnvänlig mening; ordform, nivå och vag ledtråd behölls."
+            },
+            "currentPointer": "/entries/50",
+            "target": "legacy.sv.0464",
+            "operation": "add"
+          }
+        ]
+      }
+    ],
+    "signatureAndLevelProof": [
+      {
+        "entryId": "legacy.sv.0446",
+        "before": "2a272f22481f51dfdf0590bb519b6c4ffb0d7656c3404bce55b55b06cc9f614b",
+        "after": "2a272f22481f51dfdf0590bb519b6c4ffb0d7656c3404bce55b55b06cc9f614b",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0447",
+        "before": "b881d378eede00c998b646ef6ddf6ed52c060175315e79151eb1eac59d4f1d02",
+        "after": "b881d378eede00c998b646ef6ddf6ed52c060175315e79151eb1eac59d4f1d02",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0448",
+        "before": "4de9cd535a7f75284e01703a0e495ed69d04b4efb40403805aefe32547f95e0c",
+        "after": "4de9cd535a7f75284e01703a0e495ed69d04b4efb40403805aefe32547f95e0c",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.sv.0449",
+        "before": "70872826726a40de752ebc9e8350f745523531444d81e14b820ab0abbedc2275",
+        "after": "70872826726a40de752ebc9e8350f745523531444d81e14b820ab0abbedc2275",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0450",
+        "before": "766fee4bffe6b74b5cb844f92d7bc940a17847b80c4afd9e28ed9291bddb206f",
+        "after": "766fee4bffe6b74b5cb844f92d7bc940a17847b80c4afd9e28ed9291bddb206f",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0451",
+        "before": "8678fb32edfd7b360337ce09c04f97f16d506653246a2083ad595fedad49c5a0",
+        "after": "8678fb32edfd7b360337ce09c04f97f16d506653246a2083ad595fedad49c5a0",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0452",
+        "before": "fc294f0da39719ff7920c6a783b7975477727d744dc61ac15061d83685732397",
+        "after": "fc294f0da39719ff7920c6a783b7975477727d744dc61ac15061d83685732397",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0453",
+        "before": "02be4b4a2583f0a65392fb56474a26fc940aa9d443edf0eda62e39a73817373b",
+        "after": "02be4b4a2583f0a65392fb56474a26fc940aa9d443edf0eda62e39a73817373b",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0454",
+        "before": "04c33d63fe61eacd9bbfc840312fb2763c990e9ed6d2a8fdde83443346e6a9b6",
+        "after": "04c33d63fe61eacd9bbfc840312fb2763c990e9ed6d2a8fdde83443346e6a9b6",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0455",
+        "before": "6d6765979e5374f9ff57e19e0688be41ef9c31029195946899a62aea363da528",
+        "after": "6d6765979e5374f9ff57e19e0688be41ef9c31029195946899a62aea363da528",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0456",
+        "before": "9503b5a36f51c3a4adeeaa801a022b055ad329d1fea09d80cb2cf1c2d7d79827",
+        "after": "9503b5a36f51c3a4adeeaa801a022b055ad329d1fea09d80cb2cf1c2d7d79827",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0457",
+        "before": "89a191c228bb43a3c0aef70603599749832a4eb951286fa4f0a5dbf40f98c0ac",
+        "after": "89a191c228bb43a3c0aef70603599749832a4eb951286fa4f0a5dbf40f98c0ac",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.sv.0458",
+        "before": "c670a37f77bf08aa4ab3f5d706529a755eff317528cef5efa472d009ed60e86e",
+        "after": "c670a37f77bf08aa4ab3f5d706529a755eff317528cef5efa472d009ed60e86e",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0459",
+        "before": "32d3f06976666b7857cc57b32a93ab0878e6c33698c80d7d7265f0580e8a8a27",
+        "after": "32d3f06976666b7857cc57b32a93ab0878e6c33698c80d7d7265f0580e8a8a27",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0460",
+        "before": "3fb1c8e472632470590f6873f08fa4e92c8bddcb8d65a98db38a42416c362afa",
+        "after": "3fb1c8e472632470590f6873f08fa4e92c8bddcb8d65a98db38a42416c362afa",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0461",
+        "before": "7dbbb942ee7119c179a1def14dd4fedc53d22fa021db79325c08fa77e0219bf2",
+        "after": "7dbbb942ee7119c179a1def14dd4fedc53d22fa021db79325c08fa77e0219bf2",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0462",
+        "before": "12f09fe19ef2eec3f27597298a2544a346e1522c04edc8fee32c1517df564d58",
+        "after": "174f1b11004d2f6fd02af89caf8afd2a1c701824ccb21f850badad2048c17811",
+        "retained": false,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0463",
+        "before": "7d813ab03c60f1c35d69c928a7a65525921716856b7664b108460c2648df8675",
+        "after": "7d813ab03c60f1c35d69c928a7a65525921716856b7664b108460c2648df8675",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.sv.0464",
+        "before": "01780cf962340a2a90341c90a010ed8253fa8bb93b2cccc5a8809b48dc32bcd3",
+        "after": "56b8b12f258702731be5dea7e8e10dc37f068962f0a9bb392c303cb86abc164e",
+        "retained": false,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.sv.0465",
+        "before": "277ed0e818c64a49c7eac0f50a4380281bcf5a2d54e9325a933aef9b4696e469",
+        "after": "277ed0e818c64a49c7eac0f50a4380281bcf5a2d54e9325a933aef9b4696e469",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      }
+    ],
+    "rawPeerProjection": [
+      {
+        "entryId": "legacy.sv.0462",
+        "pointer": "/hint",
+        "previous": "Sport på is med klubba och puck",
+        "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål."
+      },
+      {
+        "entryId": "legacy.sv.0464",
+        "pointer": "/hint",
+        "previous": "Sport med racket och boll över nät",
+        "next": "En sport där spelarna slår en boll med racket över ett nät."
+      },
+      {
+        "entryId": "legacy.en.0462",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport på is med klubba och puck",
+        "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål."
+      },
+      {
+        "entryId": "legacy.en.0464",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport med racket och boll över nät",
+        "next": "En sport där spelarna slår en boll med racket över ett nät."
+      },
+      {
+        "entryId": "legacy.sr.0462",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport på is med klubba och puck",
+        "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål."
+      },
+      {
+        "entryId": "legacy.sr.0464",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport med racket och boll över nät",
+        "next": "En sport där spelarna slår en boll med racket över ett nät."
+      },
+      {
+        "entryId": "extension.fr.sv.0462",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport på is med klubba och puck",
+        "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål."
+      },
+      {
+        "entryId": "extension.fr.sv.0464",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport med racket och boll över nät",
+        "next": "En sport där spelarna slår en boll med racket över ett nät."
+      },
+      {
+        "entryId": "shared.next.0462.de",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport på is med klubba och puck",
+        "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål."
+      },
+      {
+        "entryId": "shared.next.0462.es",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport på is med klubba och puck",
+        "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål."
+      },
+      {
+        "entryId": "shared.next.0462.zh-Hans",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport på is med klubba och puck",
+        "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål."
+      },
+      {
+        "entryId": "shared.next.0462.ja",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport på is med klubba och puck",
+        "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål."
+      },
+      {
+        "entryId": "shared.next.0462.ko",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport på is med klubba och puck",
+        "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål."
+      },
+      {
+        "entryId": "shared.next.0464.de",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport med racket och boll över nät",
+        "next": "En sport där spelarna slår en boll med racket över ett nät."
+      },
+      {
+        "entryId": "shared.next.0464.es",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport med racket och boll över nät",
+        "next": "En sport där spelarna slår en boll med racket över ett nät."
+      },
+      {
+        "entryId": "shared.next.0464.zh-Hans",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport med racket och boll över nät",
+        "next": "En sport där spelarna slår en boll med racket över ett nät."
+      },
+      {
+        "entryId": "shared.next.0464.ja",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport med racket och boll över nät",
+        "next": "En sport där spelarna slår en boll med racket över ett nät."
+      },
+      {
+        "entryId": "shared.next.0464.ko",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport med racket och boll över nät",
+        "next": "En sport där spelarna slår en boll med racket över ett nät."
+      },
+      {
+        "entryId": "legacy.sv.0462.fi",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport på is med klubba och puck",
+        "next": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål."
+      },
+      {
+        "entryId": "legacy.sv.0464.fi",
+        "pointer": "/hintTranslations/sv/hint",
+        "previous": "Sport med racket och boll över nät",
+        "next": "En sport där spelarna slår en boll med racket över ett nät."
+      }
+    ],
+    "partialLookupProof": [
+      {
+        "key": "legacy.sv.0462|sv",
+        "previous": {
+          "hint": "Sport på is med klubba och puck",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        },
+        "next": {
+          "hint": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        }
+      },
+      {
+        "key": "legacy.en.0462|sv",
+        "previous": {
+          "hint": "Sport på is med klubba och puck",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        },
+        "next": {
+          "hint": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        }
+      },
+      {
+        "key": "legacy.sr.0462|sv",
+        "previous": {
+          "hint": "Sport på is med klubba och puck",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        },
+        "next": {
+          "hint": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        }
+      },
+      {
+        "key": "extension.fr.sv.0462|sv",
+        "previous": {
+          "hint": "Sport på is med klubba och puck",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        },
+        "next": {
+          "hint": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        }
+      },
+      {
+        "key": "shared.next.0462.de|sv",
+        "previous": {
+          "hint": "Sport på is med klubba och puck",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        },
+        "next": {
+          "hint": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        }
+      },
+      {
+        "key": "shared.next.0462.es|sv",
+        "previous": {
+          "hint": "Sport på is med klubba och puck",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        },
+        "next": {
+          "hint": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        }
+      },
+      {
+        "key": "shared.next.0462.zh-Hans|sv",
+        "previous": {
+          "hint": "Sport på is med klubba och puck",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        },
+        "next": {
+          "hint": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        }
+      },
+      {
+        "key": "shared.next.0462.ja|sv",
+        "previous": {
+          "hint": "Sport på is med klubba och puck",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        },
+        "next": {
+          "hint": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        }
+      },
+      {
+        "key": "shared.next.0462.ko|sv",
+        "previous": {
+          "hint": "Sport på is med klubba och puck",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        },
+        "next": {
+          "hint": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        }
+      },
+      {
+        "key": "legacy.sv.0462.fi|sv",
+        "previous": {
+          "hint": "Sport på is med klubba och puck",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        },
+        "next": {
+          "hint": "En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.",
+          "vagueHint": "Skridskor, klubbor och en svart skiva hör till utrustningen."
+        }
+      }
+    ],
+    "localTests": {
+      "rawConceptSupportClosure": 189,
+      "editorialCorrections": 184,
+      "allSignaturesVerified": 20,
+      "exactHistoricalSourceProjectionBlobs": 4,
+      "scope": "Actual current applyCorrections, applyPublishedClueRevisions and exerciseHint over raw concept/support peers. Exact source field and SHA1/SHA256 projections, not full generated catalog, adapter build, GitHub QA or browser/live. Full generated Danish/Icelandic mirror and Norwegian guard checks still required by receiving PR.",
+      "currentAdapterBlobs": {
+        "scripts/review-existing-content.cjs": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "scripts/audit-existing-content.cjs": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+        "src/content/exercises.ts": "894660877a41fcd71137856a7978cd75be774eb8"
+      }
+    },
+    "reviewNotes": "ISHOCKEY existing direct revision describes ice, sticks, puck and goal; vague clue remains exactly unchanged; Danish source's existing Swedish mirror has a trailing period, Icelandic mirror matches native previous; exact source and current Swedish link identities (is.ordinary.15.02 -> legacy.sv.0462, no reviewedClues override) confirmed. Icelandic native text TTS/licence/acceptance not reevaluated. TENNIS direct revision is independently valid but held for competing signature.",
+    "dedup": {
+      "clueRefs": 50,
+      "vocabularyRefs": 18,
+      "openPrMetadata": 399,
+      "nonDependabotPrFileLists": 372,
+      "totalPrFileEntries": 3606,
+      "relevantUniqueBlobs": 428,
+      "exactChangeMatches": 1,
+      "competingDirectDelta": 0,
+      "competingSameSignature": 1,
+      "pr46ExactMergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+      "pr46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "pr46SelectedTargetAndProjectedPeerCorrectionOrReviewSignatureChanges": 0,
+      "other": "PR #729/#679 added unrelated Icelandic hall entries/level deltas; #761 SNÖ successor only. Retained rows are not new changes."
+    },
+    "sharedFiles": {
+      "jointEN30SV35Selected": {
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "preparedBlob": "863296166203f0c92365ba618d07f7b732b34e92",
+        "preparedSha256": "15e6785f041852c0dff64c4dd2ec4631eccd3584fad0328a50e4715254d95610",
+        "entries": [
+          "legacy.en.0598",
+          "legacy.en.0599",
+          "legacy.sv.0462"
+        ]
+      },
+      "includingPriorB29": [
+        {
+          "path": "content/source/existing-review/en.json",
+          "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "ids": [
+            "/109/hint",
+            "/111/hint",
+            "/432/hint",
+            "/433/hint"
+          ],
+          "blob": "2651be6296944f17fb98c870074016b563e92163",
+          "sha256": "e6858e111001a2aaa72cd8f529033f176e15b094612c27eb2fbb93f75616a43c"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "ids": [
+            "legacy.en.0575",
+            "legacy.en.0577",
+            "legacy.en.0598",
+            "legacy.en.0599",
+            "legacy.sv.0462"
+          ],
+          "blob": "e644e74a1345786701649a6140addbcf568c93b5",
+          "sha256": "e90902f3daa268ab95c055e1daa9dfcee628304ac77b82cb53ed10b59fcd1b73"
+        }
+      ],
+      "priorB29Ref": "6b0d9fc50474daea79523280b4f8696f86d762fc",
+      "note": "Exact demonstrations of ordered non-overlapping source edits only. Rebase expected pointers and successor append on actual main per package; never blindly replace shared blobs or cherry-pick whole manifests. No release authorization."
+    },
+    "media": "Not needed for these existing clue-only changes: no alteration of answer, media, routes, or native other-language clues. Existing ordinary media and live verification remain release-stage obligations.",
+    "mainQa": "51545293436 in_progress observed; central owns #803 verification. #798 explicitly next per 8026707166; no competing PR or QA",
+    "handoff": "Existing #731 central owner and #794/4a receiver only, after #798 priority and correct stage. Fresh exact main / reservation / dedup, materialize precise typed source delta, full deterministic build, targeted supported-language lookup incl generated peers, mandatory QA and Joakim approval on exact normal PR. Not materialized, not activation approved, not live.",
+    "next": "Existing SV B34, legacy.sv.0426–0445 (16 prior direct deltas), check exact current PR/review before preparation.",
+    "scope": "Metadata-only append to the existing non-publishing draft, original payload preserved; no runtime source or history rewrites."
   }
 }
