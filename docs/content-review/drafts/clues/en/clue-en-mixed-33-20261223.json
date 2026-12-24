@@ -1144,5 +1144,417 @@
       "note": "Recovery only, no new production; no categorized matching 0426–0445 draft found, reconcile exact values first."
     },
     "remainingByCategoryLanguage": "ej mätt"
+  },
+  "recoveryCheckpoint20261224T1216": {
+    "scheduledLocal": "2026-12-24T12:16:00+01:00",
+    "role": ":16 Huvudspel",
+    "rotation": "Jämn timme, redan producerat – Svenska/Engelska först",
+    "main": "a59f30e925a764962940788e00b29546ee0b81d2",
+    "previousDraftHead": "9754c05b9871d5f60f694b6d0875f788a7d28211",
+    "previousManifestBlob": "6a1da8a5037d91efb57044d937b3175fead0bb9d",
+    "journalReadThrough": 8031035752,
+    "previousOwnCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8029721311",
+    "status": "hold-competing-pr-46-and-await-receiver",
+    "recoveredExistingDirectFields": 0,
+    "recoveredExistingVagueFields": 1,
+    "retainedReviewedDirect": 3,
+    "retainedReviewedVague": 2,
+    "newAuthoredText": 0,
+    "newWords": 0,
+    "conditionalFieldIds": [],
+    "holdFields": [
+      {
+        "entryId": "legacy.en.0645",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+        "next": "Rain falls in the morning, afternoon and evening without stopping.",
+        "current": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+        "currentPair": {
+          "hint": "In every part of a place or during the whole of a period.",
+          "vagueHint": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day."
+        },
+        "historicalProposedPair": {
+          "hint": "In every part of a place or during the whole of a period.",
+          "vagueHint": "Rain falls in the morning, afternoon and evening without stopping."
+        },
+        "currentSignature": "4d4ef64be9e19327d32a5811cb93416aab9d04ffeeb6eecc5c48d194ec0b409b",
+        "historicalProposedSignature": "70d773f024a74f6d813bf3056f69b418ca318709854fcf40aba90bf38c59e226",
+        "gameplayLevel": "hard",
+        "legacyDifficulty": "hard",
+        "status": "hold-competing-pr-46-content-and-review-signature",
+        "competingPr": {
+          "number": 46,
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "base": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "sourcePath": "content/source/existing-review/en.json",
+          "sourceBaseBlob": "d4b085d2edd1ccac021008d3b4e871c0c17ae7ed",
+          "sourceHeadBlob": "01e11421b797f54e0263889199772f11da17913a",
+          "sourcePrevious": null,
+          "sourceNext": {
+            "entryId": "legacy.en.0645",
+            "conceptId": "legacy.variant.legacy.en.0645",
+            "displayWord": "THROUGHOUT",
+            "difficulty": "hard",
+            "hint": "In every part of a place, or during the whole of a period.",
+            "vagueHint": "Use it when something continues from beginning to end with no part left out.",
+            "reasons": [
+              "Songs/compounds first-pass review 2026-10-28: correct lexical meaning, assess local word level, then direct and inferential clues. Replace literal pseudo-lyrics and category-only clues; retain exact compound spelling and separators. Existing reviewed same-word levels preserved; broad linked support concepts remain in their own review queue."
+            ]
+          },
+          "reviewDecisionPath": "content/source/existing-review-decisions.json",
+          "reviewDecisionBaseBlob": "b94acf6c8a6f83be69680a3262aa114287e1e09d",
+          "reviewDecisionHeadBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "signatureField": "reviewedEntrySignatures",
+          "signaturePrevious": null,
+          "signatureNext": "237124b5a41b73bf3723cbcf33ef5786ebbf3572ba30c399bdb6a3e18b7cc7d4"
+        }
+      }
+    ],
+    "sourceProof": [],
+    "fullHistoricalSourceProof": [
+      {
+        "path": "content/source/danish-103.json",
+        "baseBlob": "0b1f7913c48c2ee17e89a71a143642552f14ff9f",
+        "originalBaseBlob": "0b1f7913c48c2ee17e89a71a143642552f14ff9f",
+        "originalHeadBlob": "95a7128231a2105650436636ca2dc7193f8dc1d2",
+        "preparedBlob": "95a7128231a2105650436636ca2dc7193f8dc1d2",
+        "preparedSha256": "2e3007364b365021222ecb9b14526924496c93b1824ed40295b5f90d4a7e3078",
+        "changes": [
+          {
+            "pointer": "/reviewed/49/pair/vagueHint",
+            "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+            "next": "Rain falls in the morning, afternoon and evening without stopping.",
+            "currentPointer": "/reviewed/49/pair/vagueHint",
+            "target": "legacy.en.0645",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/originalEntries/4/vagueHint",
+            "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+            "next": "Rain falls in the morning, afternoon and evening without stopping.",
+            "currentPointer": "/originalEntries/4/vagueHint",
+            "target": "legacy.en.0645",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/danish-132.json",
+        "baseBlob": "8563598dbbff45646b2444ed9cc5193a1b09524b",
+        "originalBaseBlob": "b470256a203bda26bfb4b3134dbcdb1b3b4bdee2",
+        "originalHeadBlob": "79385c337b8b70f2b422a2ecc5f1756d3fc8167f",
+        "preparedBlob": "e5f8568888cb29dc210bedc7ec72fbc40e522564",
+        "preparedSha256": "f53eff216d60b0c5ad1bac994ad3e845a06b19da245834ddac2cd89d6872640b",
+        "changes": [
+          {
+            "pointer": "/rows/1/original/vagueHint",
+            "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+            "next": "Rain falls in the morning, afternoon and evening without stopping.",
+            "currentPointer": "/rows/1/original/vagueHint",
+            "target": "legacy.en.0645",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/danish-70.json",
+        "baseBlob": "35d89be898d94da8fb8844c40b58e1ccb5e0e914",
+        "originalBaseBlob": "e72ede0b554e3e7f55c07ca109957d0219ad8b70",
+        "originalHeadBlob": "e9c79026865fa3e8065a286bc54edfabe8141353",
+        "preparedBlob": "af758114cedf6c0a2f2ce4cd3411c19ed9d8e402",
+        "preparedSha256": "ea891bd025d768f9ba7bf40d9f8afff3bcf12f4369499704df5f39d9fa5b60ec",
+        "changes": [
+          {
+            "pointer": "/incomingClues/185/expected/vagueHint",
+            "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+            "next": "Rain falls in the morning, afternoon and evening without stopping.",
+            "currentPointer": "/incomingClues/185/expected/vagueHint",
+            "target": "legacy.en.0645",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "originalBaseBlob": "73ece51fe0dc226d6cf39d4d55ffee5f1c02ae35",
+        "originalHeadBlob": "b2b8e9ce3d6f4072fa6ac1db387dbd7692fb9a0e",
+        "preparedBlob": "ec5ec15c004a692af593e636b03bbc1859499abd",
+        "preparedSha256": "f3a61ecd8d44074177aece67fd32f2b0b035db52ee676c2e8691fcb36b3a84ee",
+        "changes": [
+          {
+            "pointer": "/600/vagueHint",
+            "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+            "next": "Rain falls in the morning, afternoon and evening without stopping.",
+            "currentPointer": "/600/vagueHint",
+            "target": "legacy.en.0645",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/norwegian-bokmal-57.json",
+        "baseBlob": "86faf3dc5aa681bf13a03f8382a78a774b9afea5",
+        "originalBaseBlob": "86faf3dc5aa681bf13a03f8382a78a774b9afea5",
+        "originalHeadBlob": "f267e0d12e6805030270d3fea62006b4b30b6c69",
+        "preparedBlob": "f267e0d12e6805030270d3fea62006b4b30b6c69",
+        "preparedSha256": "43abdf04f488c46cad074de5814e72f6b0c8311178c726a7a27ae532003aec20",
+        "changes": [
+          {
+            "pointer": "/entries/1/expectedVagueHint",
+            "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+            "next": "Rain falls in the morning, afternoon and evening without stopping.",
+            "currentPointer": "/entries/1/expectedVagueHint",
+            "target": "legacy.en.0645",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/norwegian-bokmal-59.json",
+        "baseBlob": "76681de13996d59510603c045a9e1a5075db8078",
+        "originalBaseBlob": "76681de13996d59510603c045a9e1a5075db8078",
+        "originalHeadBlob": "abbc410902836266f7d55666671b00d2ebf225d8",
+        "preparedBlob": "abbc410902836266f7d55666671b00d2ebf225d8",
+        "preparedSha256": "0ba79ba6a9d366cdbbf78dfb931c9d4dd539a8c0381dcc9ba0fcc19ea22197c2",
+        "changes": [
+          {
+            "pointer": "/remainingLiveMeaningReview/1/expectedNativeVagueHint",
+            "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+            "next": "Rain falls in the morning, afternoon and evening without stopping.",
+            "currentPointer": "/remainingLiveMeaningReview/1/expectedNativeVagueHint",
+            "target": "legacy.en.0645",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/norwegian-bokmal-63.json",
+        "baseBlob": "d0796ea1159620a6f1d84a2b7430977592c9a63f",
+        "originalBaseBlob": "d0796ea1159620a6f1d84a2b7430977592c9a63f",
+        "originalHeadBlob": "1988465ee337efc579200eb96d3189cc52944563",
+        "preparedBlob": "1988465ee337efc579200eb96d3189cc52944563",
+        "preparedSha256": "9589d66e4a75d65ba3b1e0cf21a04b0a07710d2d4c2d96c7b5db6f4dc124133f",
+        "changes": [
+          {
+            "pointer": "/entries/1/expectedNativeVagueHint",
+            "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+            "next": "Rain falls in the morning, afternoon and evening without stopping.",
+            "currentPointer": "/entries/1/expectedNativeVagueHint",
+            "target": "legacy.en.0645",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/norwegian-bokmal-65.json",
+        "baseBlob": "7f7875956fd539c2fe76d3603e7939b5ad7145ce",
+        "originalBaseBlob": "7f7875956fd539c2fe76d3603e7939b5ad7145ce",
+        "originalHeadBlob": "7dff198787a7f5c112497f18af815cdcf6509690",
+        "preparedBlob": "7dff198787a7f5c112497f18af815cdcf6509690",
+        "preparedSha256": "20bdacab068345717163b1bf331ccea4cc7da05f8d062fd05eb49b2e0d3616f2",
+        "changes": [
+          {
+            "pointer": "/links/1/expectedVagueHint",
+            "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+            "next": "Rain falls in the morning, afternoon and evening without stopping.",
+            "currentPointer": "/links/1/expectedVagueHint",
+            "target": "legacy.en.0645",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalBaseBlob": "f3bfadabce67a12e80bdc0b4f8040b6ec19a1016",
+        "originalHeadBlob": "8fd1906d12c09b198839945c92224c9b3170223b",
+        "preparedBlob": "f72533dece3e41c80664e327cb0e080e549a6b52",
+        "preparedSha256": "6a6c3a2b3f6af67db7f294238eb61c13b4703a8d843b24072a23b48b85324818",
+        "changes": [
+          {
+            "pointer": "/entries/170",
+            "next": {
+              "entryId": "legacy.en.0645",
+              "previous": {
+                "reviewedEntrySignatures": "4d4ef64be9e19327d32a5811cb93416aab9d04ffeeb6eecc5c48d194ec0b409b",
+                "secondReviewSignatures": "4d4ef64be9e19327d32a5811cb93416aab9d04ffeeb6eecc5c48d194ec0b409b"
+              },
+              "current": "70d773f024a74f6d813bf3056f69b418ca318709854fcf40aba90bf38c59e226",
+              "historicalComparisonSignature": "4d4ef64be9e19327d32a5811cb93416aab9d04ffeeb6eecc5c48d194ec0b409b",
+              "decision": "Ersätter den metalingvistiska och långa vaga ledtråden med en kort barnvänlig regnscen som täcker morgon, eftermiddag och kväll utan att avslöja svaret; den tydliga direkta definitionen behålls."
+            },
+            "currentPointer": "/entries/49",
+            "target": "legacy.en.0645",
+            "operation": "add"
+          }
+        ]
+      }
+    ],
+    "signatureAndLevelProof": [
+      {
+        "entryId": "legacy.en.0643",
+        "before": "4df52a320db9ba70019ccc20d97e6df21998c41a17d605346ea9261bf168d420",
+        "after": "4df52a320db9ba70019ccc20d97e6df21998c41a17d605346ea9261bf168d420",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0644",
+        "before": "4668a8b758c7c0dd88414bc19b7440949835d3479f3054e8c694a1c03f7d37b3",
+        "after": "4668a8b758c7c0dd88414bc19b7440949835d3479f3054e8c694a1c03f7d37b3",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0645",
+        "before": "4d4ef64be9e19327d32a5811cb93416aab9d04ffeeb6eecc5c48d194ec0b409b",
+        "after": "70d773f024a74f6d813bf3056f69b418ca318709854fcf40aba90bf38c59e226",
+        "retained": false,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      }
+    ],
+    "rawPeerProjection": [
+      {
+        "entryId": "legacy.en.0645",
+        "pointer": "/vagueHint",
+        "previous": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.",
+        "next": "Rain falls in the morning, afternoon and evening without stopping."
+      }
+    ],
+    "partialLookupProof": [
+      {
+        "key": "legacy.en.0645|en",
+        "previous": {
+          "hint": "In every part of a place or during the whole of a period.",
+          "vagueHint": "The rain began before breakfast and never stopped during the entire day; this word can connect it to that day."
+        },
+        "next": {
+          "hint": "In every part of a place or during the whole of a period.",
+          "vagueHint": "Rain falls in the morning, afternoon and evening without stopping."
+        }
+      }
+    ],
+    "localTests": {
+      "rawConceptSupportClosure": 30,
+      "editorialCorrections": 30,
+      "allSignaturesVerified": 3,
+      "exactHistoricalSourceProjectionBlobs": 9,
+      "scope": "PASS actual main applyCorrections, applyPublishedClueRevisions, signature calculation and exerciseHint over selected raw peers, exact historical/source field and SHA1/SHA256 projections, levels and identity. Not full generated bank, Danish/Norwegian support adapter build, GitHub QA or browser/live.",
+      "currentAdapterBlobs": {
+        "content/source/existing-review-decisions.json": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+        "scripts/review-existing-content.cjs": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "scripts/audit-existing-content.cjs": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+        "scripts/build-content.cjs": "9a44bea6ea80b385f8ced0e31c2810fa179c474d",
+        "src/content/exercises.ts": "894660877a41fcd71137856a7978cd75be774eb8",
+        "src/content/word-levels.json": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+        "src/utils/wordLevels.ts": "f5fab793f54800a8074f7651db3370b844c7a9ed",
+        "scripts/danish-70.cjs": "3ab650d50521556258f98473126f7273ca0d55cd",
+        "scripts/danish-103.cjs": "07776241060d1670ed076579f46680bc070ca398",
+        "scripts/danish-132.cjs": "afabd1d4a8dfb7123df858b9238b4b574a046c15",
+        "scripts/norwegian-bokmal-57.cjs": "40f026364d52414f298b1cde06b30ab4f2045c37",
+        "scripts/norwegian-bokmal-59.cjs": "18383399cc0b55b38cf3bc300d1bbeedbf6387ac",
+        "scripts/norwegian-bokmal-63.cjs": "509eca7f097139f396a7988b85c12c986b599df2",
+        "scripts/norwegian-bokmal-65.cjs": "ebfc1f41f4d16cc99b0ab14365803a4a01338473"
+      },
+      "selectedMirrorRows": [
+        {
+          "path": "content/source/danish-103.json",
+          "pointer": "/reviewed/49/pair/vagueHint",
+          "target": "legacy.en.0645",
+          "answer": null,
+          "sourceRowType": "reviewed",
+          "field": "pair.vagueHint"
+        },
+        {
+          "path": "content/source/danish-103.json",
+          "pointer": "/originalEntries/4/vagueHint",
+          "target": "legacy.en.0645",
+          "answer": "THROUGHOUT",
+          "sourceRowType": "originalEntries",
+          "field": "vagueHint"
+        },
+        {
+          "path": "content/source/danish-132.json",
+          "pointer": "/rows/1/original/vagueHint",
+          "target": "legacy.en.0645",
+          "answer": "THROUGHOUT",
+          "sourceRowType": "rows",
+          "field": "original.vagueHint"
+        },
+        {
+          "path": "content/source/danish-70.json",
+          "pointer": "/incomingClues/185/expected/vagueHint",
+          "target": "legacy.en.0645",
+          "answer": "THROUGHOUT",
+          "sourceRowType": "incomingClues",
+          "field": "expected.vagueHint"
+        },
+        {
+          "path": "content/source/norwegian-bokmal-57.json",
+          "pointer": "/entries/1/expectedVagueHint",
+          "target": "legacy.en.0645",
+          "answer": "THROUGHOUT",
+          "sourceRowType": "entries",
+          "field": "expectedVagueHint"
+        },
+        {
+          "path": "content/source/norwegian-bokmal-59.json",
+          "pointer": "/remainingLiveMeaningReview/1/expectedNativeVagueHint",
+          "target": "legacy.en.0645",
+          "answer": "THROUGHOUT",
+          "sourceRowType": "remainingLiveMeaningReview",
+          "field": "expectedNativeVagueHint"
+        },
+        {
+          "path": "content/source/norwegian-bokmal-63.json",
+          "pointer": "/entries/1/expectedNativeVagueHint",
+          "target": "legacy.en.0645",
+          "answer": "THROUGHOUT",
+          "sourceRowType": "entries",
+          "field": "expectedNativeVagueHint"
+        },
+        {
+          "path": "content/source/norwegian-bokmal-65.json",
+          "pointer": "/links/1/expectedVagueHint",
+          "target": "legacy.en.0645",
+          "answer": "THROUGHOUT",
+          "sourceRowType": "links",
+          "field": "expectedVagueHint"
+        }
+      ],
+      "rawProjectedFields": 1,
+      "partialLookupChanges": 1
+    },
+    "reviewNotes": "THROUGHOUT already-authored temporal rain scene, exact direct definition and level preserved. #46 has alternative direct and inferential pair and review signature, and full language-specific evidence still required for time/spatial distinction. HEARTBREAK and FURTHERMORE remain unchanged. No new clue text.",
+    "dedup": {
+      "clueRefs": 50,
+      "vocabularyRefs": 18,
+      "openPrMetadata": 399,
+      "nonDependabotPrFileLists": 372,
+      "totalPrFileEntries": 3606,
+      "relevantUniqueBlobs": 407,
+      "exactChangeMatchesPerSelectedField": 1,
+      "competingDirectDelta": 1,
+      "competingVagueDelta": 1,
+      "competingReviewSignature": 1,
+      "pr46ExactMergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+      "pr46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "pr46CurrentBase": "f85f4f9611eaee1c18a852367cb546541b65c1a4",
+      "other": "PR #730/#733 enWaiting scope only, not a desired clue replacement. No other concrete competing target delta found in screened candidates."
+    },
+    "sharedFiles": {
+      "scope": "Diagnostic only. B30/B32 share norwegian-bokmal-51 and B32/B33 share danish-70; earlier B29/B30/B31 and both this time share existing-review/en and sync-review-successors. Re-evaluate only after #46 reconciliation on fresh exact source; do not combine dry-run successor append indices or adopt historical stacked commits."
+    },
+    "media": "No new image/effect/design needed; no speech synthesis or integration. Existing clue speech/locale and actual retrieval must be verified only at authorized release stage.",
+    "mainQa": "#803 exact main QA and verified live evidence already in journal 8026828680. #798 exact head 3c57f61378b9ddba0c80d020651f992d503c35f4, QA 51559055968 completed/success, substantive Claude HOLD per Joakim 8031035752; :30 owns, no new QA/PR/merge/main write.",
+    "handoff": "No eligible handoff of these three competing fields. Central release owner and #794 F receiver reconcile exact alternative #46 and signatures in an authorized normal PR after appropriate stage, then exact typed source, full build, supported language lookup, mandatory QA and Joakim approval. No activation or live claim.",
+    "next": "Next existing independent EN family 16 legacy.en.0304/.0305/.0309/.0310, then sports refs 17–20 (21 distinct fields together in these five refs; no exact duplicate in all other clues manifests); fresh current source and candidate reconciliation, no new writing. B33 ordinary native EN ends .0645. Existing SV B34/B35 already recovery-annotated.",
+    "scope": "Append-only metadata checkpoint to existing non-publishing draft, original payload preserved, no runtime source or history rewrites."
   }
 }
