@@ -1,0 +1,678 @@
+{
+  "schemaVersion": 1,
+  "packageId": "SV-BEGINNER-CLUES-52-20261212",
+  "inventoryId": "C02",
+  "type": "sound-play",
+  "rotation": "Svenska/Engelska",
+  "language": "sv",
+  "locale": "sv-SE",
+  "role": ":46",
+  "status": "hold",
+  "base": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+  "original": {
+    "base": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+    "head": "ab25fb748128d647535e25ef596a0bfcf1cea19b",
+    "sourcePR": 679,
+    "journal": [
+      "https://github.com/JGrunander/blomkampen/pull/679#issuecomment-7658743322",
+      "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7660628298"
+    ],
+    "sourceBlobs": [
+      {
+        "path": "src/content/beginnerSwedishReviewed.json",
+        "previous": "c72bf55db58a89fe41cd31a49f53e40d56d2c9f3",
+        "next": "39ca5ffe4cc78357ff86955565f33ce4e9825e76"
+      },
+      {
+        "path": "src/content/beginnerWords.ts",
+        "previous": "49e9804c7de6f2336c00e79c2e3b2bdc6224d084",
+        "next": "53ca2b015c13e606aea4b234775c259363849a17"
+      }
+    ]
+  },
+  "sourceBlobs": [
+    {
+      "path": "src/content/beginnerSwedishReviewed.json",
+      "current": "c72bf55db58a89fe41cd31a49f53e40d56d2c9f3"
+    },
+    {
+      "path": "src/content/beginnerWords.ts",
+      "current": "49e9804c7de6f2336c00e79c2e3b2bdc6224d084"
+    }
+  ],
+  "target": {
+    "mode": "Nybörjare",
+    "language": "sv",
+    "routes": [
+      "/",
+      "/dela/spraklekar"
+    ],
+    "canonicalPath": "src/content/beginnerSwedishReviewed.json",
+    "mapping": "rows[].id → rows[].clue; Easy requires corresponding beginnerSwedishWords word/clue mirror in src/content/beginnerWords.ts; both source updates must be atomic, not a second sak-ID."
+  },
+  "changes": [
+    {
+      "entryId": "beginner.sv.easy.öra",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Kroppsdel på sidan av huvudet som du lyssnar med.",
+      "next": "Det sitter på sidan av huvudet och hjälper dig att höra.",
+      "level": "easy",
+      "word": "ÖRA",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.easy.get",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett djur med horn som kan säga mä.",
+      "next": "Ett djur som ofta har horn, kan ha skägg och gärna klättrar.",
+      "level": "easy",
+      "word": "GET",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.easy.haj",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En stor fisk med vassa tänder.",
+      "next": "En fisk med vassa tänder och en spetsig fena på ryggen.",
+      "level": "easy",
+      "word": "HAJ",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.easy.val",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett jättestort djur som lever i havet.",
+      "next": "Ett stort havsdjur som simmar upp till ytan för att andas.",
+      "level": "easy",
+      "word": "VAL",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.easy.rum",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett av flera utrymmen inne i ett hus.",
+      "next": "En del av ett hus med väggar, till exempel där du sover.",
+      "level": "easy",
+      "word": "RUM",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.easy.bad",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "När du hoppar i vattnet kan du ta ett sådant.",
+      "next": "Du kan ta ett sådant i en balja eller en sjö.",
+      "level": "easy",
+      "word": "BAD",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.easy.ost",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Du kan ha den på smörgåsen.",
+      "next": "Den görs ofta av mjölk och kan skäras i skivor till en smörgås.",
+      "level": "easy",
+      "word": "OST",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.kam",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Den drar du genom håret för att reda ut tovor.",
+      "next": "Den har en rad små tänder och används för att reda ut håret.",
+      "level": "medium",
+      "word": "KAM",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.kål",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En grönsak med många blad som sitter tätt ihop.",
+      "next": "En grönsak som kan ha stora blad tätt ihop till ett runt huvud.",
+      "level": "medium",
+      "word": "KÅL",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.lim",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Det klibbiga du använder för att fästa papper på papper.",
+      "next": "Något klibbigt som får två papper att sitta ihop.",
+      "level": "medium",
+      "word": "LIM",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.liv",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Det har alla levande människor, djur och växter.",
+      "next": "Det börjar när du föds och varar så länge du finns här på jorden.",
+      "level": "medium",
+      "word": "LIV",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.låt",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En sång eller ett musikstycke som du kan lyssna på.",
+      "next": "En sång eller musik som du kan lyssna på.",
+      "level": "medium",
+      "word": "LÅT",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.gås",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En stor fågel med lång hals som liknar en stor anka.",
+      "next": "En fågel som ofta har lång hals, bred näbb och simfötter.",
+      "level": "medium",
+      "word": "GÅS",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.göm",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En uppmaning att lägga undan en sak så den inte syns.",
+      "next": "Vad säger du till en kompis som ska lägga undan något så att ingen hittar det?",
+      "level": "medium",
+      "word": "GÖM",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.gas",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Det kan driva vissa spisar och kan brinna när man lagar mat.",
+      "next": "Vissa spisar använder det för att få en låga att brinna.",
+      "level": "medium",
+      "word": "GAS",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.bär",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Små söta frukter som växer i skogen, ofta blå eller röda.",
+      "next": "Små frukter som du kan plocka från buskar i skogen.",
+      "level": "medium",
+      "word": "BÄR",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.böj",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Det kan en lärare säga när du ska göra armen krokig.",
+      "next": "Vad säger du åt någon som ska göra armen krokig?",
+      "level": "medium",
+      "word": "BÖJ",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.byt",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En uppmaning när du ska ta en annan plats eller sak i stället.",
+      "next": "Säg åt någon att ta en annan sak i stället för den gamla.",
+      "level": "medium",
+      "word": "BYT",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.dun",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Det mjuka, lätta som finns under ytterfjädrarna på fåglar.",
+      "next": "Mjuka små fjädrar som hjälper fågelungar att hålla värmen.",
+      "level": "medium",
+      "word": "DUN",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.dra",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Motsatsen till att skjuta något ifrån dig: du tar det mot dig.",
+      "next": "Det gör du med ett rep när du vill få något närmare dig.",
+      "level": "medium",
+      "word": "DRA",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.eko",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "När ditt rop kommer tillbaka från ett berg hör du ett sådant.",
+      "next": "Du ropar vid ett berg och hör samma rop en gång till. Vad heter ljudet?",
+      "level": "medium",
+      "word": "EKO",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.hal",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Så kan en isig väg vara när man lätt slinter.",
+      "next": "Så kan en isig väg vara när fötterna lätt glider.",
+      "level": "medium",
+      "word": "HAL",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.hov",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Den hårda delen längst ner på hästens ben.",
+      "next": "Den hårda delen längst ner på hästens fot, där en hästsko kan sitta.",
+      "level": "medium",
+      "word": "HOV",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.mät",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En uppmaning att använda en linjal för att se hur lång något är.",
+      "next": "Vad säger du åt någon som ska ta reda på hur långt ett streck är med en linjal?",
+      "level": "medium",
+      "word": "MÄT",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.mår",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Det verb som fyller luckan i frågan \"Hur ___ du idag?\"",
+      "next": "Vilket ord saknas i frågan om hur någon känner sig? Hur … du i dag?",
+      "level": "medium",
+      "word": "MÅR",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.ord",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Bokstäver som sätts ihop och betyder något kan bilda ett sådant.",
+      "next": "Hund och katt är två exempel på sådana. Vi använder dem när vi pratar.",
+      "level": "medium",
+      "word": "ORD",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.söm",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En rad stygn som håller ihop tygstycken.",
+      "next": "En rad små stygn som håller ihop två tygbitar.",
+      "level": "medium",
+      "word": "SÖM",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.medium.trä",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett hårt material som man kan såga och bygga möbler av.",
+      "next": "Materialet i en bräda eller i många möbler.",
+      "level": "medium",
+      "word": "TRÄ",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.sil",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Den har många hål och hjälper dig hälla bort pastavatten.",
+      "next": "Med den kan du ta bort tebladen ur teet.",
+      "level": "hard",
+      "word": "SIL",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.sot",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Det svarta pulvret som kan fastna i en skorsten.",
+      "next": "Svart pulver från rök som kan fastna i en skorsten.",
+      "level": "hard",
+      "word": "SOT",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.sök",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett kort uppmaningsord när du ska leta efter något.",
+      "next": "Vad säger du till en hund när den ska leta efter något?",
+      "level": "hard",
+      "word": "SÖK",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.säg",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En uppmaning när du ska berätta något med rösten.",
+      "next": "Vad är ett kort ord för att be någon tala om svaret högt?",
+      "level": "hard",
+      "word": "SÄG",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.vas",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett kärl där man ställer blommor i vatten.",
+      "next": "Där ställer du blommor i vatten.",
+      "level": "hard",
+      "word": "VAS",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.vax",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett ämne som många levande ljus är gjorda av.",
+      "next": "Många ljus är gjorda av det här. Det blir mjukt och kan smälta när det blir varmt.",
+      "level": "hard",
+      "word": "VAX",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.vis",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Så kan en person som ger kloka råd beskrivas.",
+      "next": "Så är en person som är klok och förstår mycket.",
+      "level": "hard",
+      "word": "VIS",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.väs",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Låtsas vara en arg katt och gör ett långt sss-ljud.",
+      "next": "Vad säger du till någon som ska låta som en arg katt?",
+      "level": "hard",
+      "word": "VÄS",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.väx",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En uppmaning till en liten planta att bli större.",
+      "next": "Vad kan du säga till en liten planta när du vill att den ska bli större?",
+      "level": "hard",
+      "word": "VÄX",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.gel",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En tjock kladdig massa som ibland sätts i håret.",
+      "next": "En tjock, kladdig massa som kan användas för att få håret att stå upp.",
+      "level": "hard",
+      "word": "GEL",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.gök",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En fågel vars läte många härmar med ko-ko.",
+      "next": "En fågel som ropar med två toner. En del klockor härmar dess läte.",
+      "level": "hard",
+      "word": "GÖK",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.gym",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett rum med redskap där människor tränar sina muskler.",
+      "next": "En plats med vikter och andra saker som man kan träna med.",
+      "level": "hard",
+      "word": "GYM",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.gör",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En uppmaning när någon ska sätta igång med en uppgift.",
+      "next": "Vilket ord saknas i uppmaningen? … klart din uppgift nu.",
+      "level": "hard",
+      "word": "GÖR",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.fil",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En syrlig vit mjölkprodukt som äts med flingor.",
+      "next": "En vit, lite syrlig mjölkprodukt som du kan äta med flingor.",
+      "level": "hard",
+      "word": "FIL",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.tid",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Det som en klocka visar och hjälper oss passa.",
+      "next": "Det som klockan hjälper oss att hålla reda på.",
+      "level": "hard",
+      "word": "TID",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.tur",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Det är din ___ när du får göra nästa drag i ett spel.",
+      "next": "Du väntar på den när ni spelar ett spel där alla får göra ett drag var.",
+      "level": "hard",
+      "word": "TUR",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.två",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Hur många skor brukar man ha på båda fötterna tillsammans?",
+      "next": "Så många skor finns det i ett vanligt par.",
+      "level": "hard",
+      "word": "TVÅ",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.töm",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En uppmaning när du ska hälla allt vatten ur en hink.",
+      "next": "Säg åt någon att hälla ut allt vatten ur en hink.",
+      "level": "hard",
+      "word": "TÖM",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.tal",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett annat ord för ett nummer i matematiken.",
+      "next": "Tre och tio är exempel på sådana. Du använder dem när du räknar.",
+      "level": "hard",
+      "word": "TAL",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.tam",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Så kallas ett djur som är vant vid människor och inte vilt.",
+      "next": "Så är ett djur som är vant vid människor och inte vilt.",
+      "level": "hard",
+      "word": "TAM",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.mys",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En uppmaning att ha det skönt under en filt, kanske med en bok.",
+      "next": "Vad kan du säga åt någon som ska ha det skönt under en filt?",
+      "level": "hard",
+      "word": "MYS",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.nål",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En tunn vass metallsak som används när man syr.",
+      "next": "En tunn, vass sak med ett litet hål för tråden när du syr.",
+      "level": "hard",
+      "word": "NÅL",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.nöt",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Något med hårt skal som en ekorre kan samla.",
+      "next": "Den har ofta ett hårt skal och kan vara mat för en ekorre.",
+      "level": "hard",
+      "word": "NÖT",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    },
+    {
+      "entryId": "beginner.sv.hard.nys",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En uppmaning när näsan kittlar och luften plötsligt kommer ut.",
+      "next": "Kittlar det i näsan? Vilket ord saknas i uppmaningen: … i armvecket!",
+      "level": "hard",
+      "word": "NYS",
+      "sourcePath": "src/content/beginnerSwedishReviewed.json"
+    }
+  ],
+  "mirrorChanges": [
+    {
+      "entryId": "beginner.sv.easy.öra",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Kroppsdel på sidan av huvudet som du lyssnar med.",
+      "next": "Det sitter på sidan av huvudet och hjälper dig att höra.",
+      "word": "ÖRA",
+      "sourcePath": "src/content/beginnerWords.ts",
+      "selector": "beginnerSwedishWords by exact word"
+    },
+    {
+      "entryId": "beginner.sv.easy.get",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett djur med horn som kan säga mä.",
+      "next": "Ett djur som ofta har horn, kan ha skägg och gärna klättrar.",
+      "word": "GET",
+      "sourcePath": "src/content/beginnerWords.ts",
+      "selector": "beginnerSwedishWords by exact word"
+    },
+    {
+      "entryId": "beginner.sv.easy.haj",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "En stor fisk med vassa tänder.",
+      "next": "En fisk med vassa tänder och en spetsig fena på ryggen.",
+      "word": "HAJ",
+      "sourcePath": "src/content/beginnerWords.ts",
+      "selector": "beginnerSwedishWords by exact word"
+    },
+    {
+      "entryId": "beginner.sv.easy.val",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett jättestort djur som lever i havet.",
+      "next": "Ett stort havsdjur som simmar upp till ytan för att andas.",
+      "word": "VAL",
+      "sourcePath": "src/content/beginnerWords.ts",
+      "selector": "beginnerSwedishWords by exact word"
+    },
+    {
+      "entryId": "beginner.sv.easy.rum",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Ett av flera utrymmen inne i ett hus.",
+      "next": "En del av ett hus med väggar, till exempel där du sover.",
+      "word": "RUM",
+      "sourcePath": "src/content/beginnerWords.ts",
+      "selector": "beginnerSwedishWords by exact word"
+    },
+    {
+      "entryId": "beginner.sv.easy.bad",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "När du hoppar i vattnet kan du ta ett sådant.",
+      "next": "Du kan ta ett sådant i en balja eller en sjö.",
+      "word": "BAD",
+      "sourcePath": "src/content/beginnerWords.ts",
+      "selector": "beginnerSwedishWords by exact word"
+    },
+    {
+      "entryId": "beginner.sv.easy.ost",
+      "field": "clue",
+      "operation": "replace",
+      "previous": "Du kan ha den på smörgåsen.",
+      "next": "Den görs ofta av mjölk och kan skäras i skivor till en smörgås.",
+      "word": "OST",
+      "sourcePath": "src/content/beginnerWords.ts",
+      "selector": "beginnerSwedishWords by exact word"
+    }
+  ],
+  "sourceVerification": {
+    "method": "Read original base/head and pinned current main; exact before/after field comparison and isolated in-memory source projection, not runtime QA.",
+    "checksPassed": 584,
+    "checksFailed": 0,
+    "levels": {
+      "easy": 7,
+      "medium": 21,
+      "hard": 24
+    },
+    "uniqueExistingIds": 150,
+    "alreadyApplied": 0,
+    "stale": 0,
+    "mirrorEquality": true,
+    "scope": "Targeted open PR/ref inventory only, not exhaustive historical semantic dedup."
+  },
+  "dependencies": [
+    "#749 Swedish three-level rules: retain level behavior and the stableTarget change from #800 when safely rebased.",
+    "#636 overlapping distractor keys: do not replace whole historical files; preserve current and approved non-clue fields.",
+    "#794 F or explicitly approved ordinary manual delivery, exact authorized receiver, source mapping, approval, QA and production verification."
+  ],
+  "report": {
+    "workstream": "sound-play",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "baseTasks": 52,
+    "variants": 0,
+    "counterScope": "52 existing clue IDs recovered, not newly authored exercises or live totals",
+    "integrationReady": 0,
+    "liveVerified": 0
+  },
+  "next": "Owner/central coordination must verify exact current base, mapping and fresh target, materialize only clue fields and seven mirrors through ordinary PR, full required QA plus sv/en shared routes, Swedish level coverage, listening especially MÅR/GÖR/NYS, iPad and live SHA; no approval asserted."
+}
