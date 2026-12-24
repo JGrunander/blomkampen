@@ -582,7 +582,7 @@
       "Obligatory validate-and-test and word-bank-qa, full project build and appropriate regression. Actual gameplay, playback on relevant devices and Cloudflare commit receipt required.",
       "WIP 3, central :00/Actions only; no competing PR or QA dispatch."
     ],
-    "intake": "#793 draft, typed content contract unresolved as of 7931881782. Use existing adapter only after approval and coordinated gates."
+    "intake": "Only existing sole receiver :00 under #731/#794/4a, after verified supported clue policy and current exact source/owner gates. #793 archive, never active handoff."
   },
   "validation": {
     "structuralChecks": [
@@ -808,7 +808,25 @@
     },
     "limitations": "No new built bank, exerciseHint lookup, native/child acceptance, project QA, browser, physical iPad, audio or live verification. Historical pretest not rerun without materialized candidate."
   },
-  "entries": [
+  "provenance": {
+    "createdFor": "2026-12-22 05:16 CET",
+    "journal": "#731",
+    "scope": "storage only; not approval, release queue or runtime source"
+  },
+  "next": {
+    "oddRotation": [
+      "shared.school.mathematics.sv:direct",
+      "shared.school.written-test.sv:direct",
+      "shared.expression.high-school.sv:direct"
+    ],
+    "evenRotation": [
+      "is.ordinary.313.01",
+      "is.ordinary.313.02",
+      "is.ordinary.314.01"
+    ],
+    "condition": "Fresh dedup and exact historical signatures before recovery."
+  },
+  "changes": [
     {
       "contentId": "subject.home.hallway.sv:vague",
       "entryId": "subject.home.hallway.sv",
@@ -819,7 +837,7 @@
       "acceptedAnswers": [
         "KORRIDOR"
       ],
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-48656d6d61"
       ],
@@ -834,7 +852,7 @@
       "effectiveSourceDisplayWord": "KORRIDOR",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "School corridor scene is concrete and separate from the direct definition; preserve existing KORRIDOR replacement, never restore HALL.",
       "dependencies": [
@@ -919,7 +937,7 @@
       "effectiveSourceDisplayWord": "GÅRD",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Play scene is separate from direct definition; a fence is an example rather than a necessary feature of every yard. Check against neighbouring patio/deck concepts during semantic acceptance.",
       "dependencies": [
@@ -989,7 +1007,7 @@
       "acceptedAnswers": [
         "HÄNGSLEN"
       ],
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-4b6cc3a4646572"
       ],
@@ -1004,7 +1022,7 @@
       "effectiveSourceDisplayWord": "HÄNGSLEN",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "hold-competing-target",
       "activationApproved": false,
       "reviewNote": "Clothing fastening provides different inference from shoulders/trousers; fastening is an example, not universal hardware. Preserve exact historical wording until approval.",
       "dependencies": [
@@ -1065,22 +1083,476 @@
       ]
     }
   ],
-  "provenance": {
-    "createdFor": "2026-12-22 05:16 CET",
-    "journal": "#731",
-    "scope": "storage only; not approval, release queue or runtime source"
-  },
-  "next": {
-    "oddRotation": [
-      "shared.school.mathematics.sv:direct",
-      "shared.school.written-test.sv:direct",
-      "shared.expression.high-school.sv:direct"
+  "recoveryCheckpoint20261224T0216": {
+    "scheduledLocal": "2026-12-24T02:16:00+01:00",
+    "role": 16,
+    "type": "clues",
+    "language": "sv",
+    "rotation": "Alla språk – enbart återhämtning; sv/en först",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
     ],
-    "evenRotation": [
-      "is.ordinary.313.01",
-      "is.ordinary.313.02",
-      "is.ordinary.314.01"
+    "priorManifest": {
+      "ref": "drafts/clues/sv/clue-sv-home-clothing-recovery-20261222-0516",
+      "head": "e0e1d75d5e0a46ba09a4845a31337e1d8f881999",
+      "blob": "f02e8488fa27def5523d240df42c676bb77b2b0f",
+      "originalRowsKey": "entries",
+      "normalization": "Renamed legacy entries array to changes, retaining original rows/metadata and exact values; current changes authoritative, original blob remains historical. Four changed level labels across both packages; no gameplay level changes.",
+      "originalIntakeDescription": "#793 draft, typed content contract unresolved as of 7931881782. Use existing adapter only after approval and coordinated gates."
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8016001649,
+    "checkedFields": [
+      {
+        "contentId": "subject.home.hallway.sv:vague",
+        "entryId": "subject.home.hallway.sv",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "När du lämnar ett rum kan du behöva gå längs denna för att nå nästa.",
+        "next": "Flera dörrar sitter på rad på vägen mellan två klassrum.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/46/vagueHint",
+          "effectiveDisplayWord": "KORRIDOR"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-03.json",
+          "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+          "pointer": "/321",
+          "entryId": "subject.home.hallway.sv",
+          "language": "sv",
+          "answer": "KORRIDOR",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "KORRIDOR",
+          "level": "medium",
+          "draftLevelBefore": "hard",
+          "metadataCorrected": true
+        },
+        "counterpartBefore": {
+          "hint": "En lång gång inomhus som förbinder olika rum.",
+          "vagueHint": "När du lämnar ett rum kan du behöva gå längs denna för att nå nästa."
+        },
+        "counterpartAfter": {
+          "hint": "En lång gång inomhus som förbinder olika rum.",
+          "vagueHint": "Flera dörrar sitter på rad på vägen mellan två klassrum."
+        },
+        "signatureProof": {
+          "before": "71ee40ad8f7d5a2efb68fad4b6a721fd0f33398f8d7d9308ff1a38be00a128d5",
+          "after": "81736d0532ca2961b02e44b3ebb399c254ae4ca5d8106db40c9067198f3d1809",
+          "originalDecisionMap": {
+            "reviewedEntrySignatures": "71ee40ad8f7d5a2efb68fad4b6a721fd0f33398f8d7d9308ff1a38be00a128d5",
+            "secondReviewSignatures": "71ee40ad8f7d5a2efb68fad4b6a721fd0f33398f8d7d9308ff1a38be00a128d5"
+          },
+          "pairBeforeSha256": "ac1009cf59311cf3e617ab5586e40492ec1195dce983f986b549dbf9e632d0d0",
+          "pairAfterSha256": "c81abd0780dde14ffec3b9dca2556dc02945c04d06dff5ee404cb50e5193d547",
+          "originalBaselineMatches": true
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Current previous and paired clue, original reviewed content, exact signature and scoped lookup match. Preserve actual word level and counterpart. Await authorized receiver and exact full QA/owner approval."
+      },
+      {
+        "contentId": "subject.home.yard.sv:vague",
+        "entryId": "subject.home.yard.sv",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "Marken utanför huset där man kan leka eller ställa utemöbler.",
+        "next": "Där ute kan en boll rulla mellan huset och staketet.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/47/vagueHint",
+          "effectiveDisplayWord": "GÅRD"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-03.json",
+          "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+          "pointer": "/334",
+          "entryId": "subject.home.yard.sv",
+          "language": "sv",
+          "answer": "GÅRD",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "GÅRD",
+          "level": "easy",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": false
+        },
+        "counterpartBefore": {
+          "hint": "Öppen mark intill ett hus.",
+          "vagueHint": "Marken utanför huset där man kan leka eller ställa utemöbler."
+        },
+        "counterpartAfter": {
+          "hint": "Öppen mark intill ett hus.",
+          "vagueHint": "Där ute kan en boll rulla mellan huset och staketet."
+        },
+        "signatureProof": {
+          "before": "479002e4b991c38e0162333b56f5c15c90ea5f178fc056f227f172bde74bbbe4",
+          "after": "2cb6325d43128155a5b0014954fd5e3a379dc2479e3752b8390ee867139e5f78",
+          "originalDecisionMap": {
+            "reviewedEntrySignatures": "479002e4b991c38e0162333b56f5c15c90ea5f178fc056f227f172bde74bbbe4",
+            "secondReviewSignatures": "479002e4b991c38e0162333b56f5c15c90ea5f178fc056f227f172bde74bbbe4"
+          },
+          "pairBeforeSha256": "f46cc4a0b7d27b47adf23ffd9f7f6c0cd45a87a45d8f23b12e9d45259ba1acbf",
+          "pairAfterSha256": "01aee2a59d7aefa8cd587b07db19f308b075b23c14c6cadf2395cd9196809f8b",
+          "originalBaselineMatches": true
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Current previous and paired clue, original reviewed content, exact signature and scoped lookup match. Preserve actual word level and counterpart. Await authorized receiver and exact full QA/owner approval."
+      },
+      {
+        "contentId": "subject.clothing.suspenders.sv:vague",
+        "entryId": "subject.clothing.suspenders.sv",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "Två band tar vägen över axlarna när midjan behöver hjälp att hålla upp byxorna.",
+        "next": "När barnet klär upp sig knäpps två remmar fast både fram och bak vid midjan.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/291/vagueHint",
+          "effectiveDisplayWord": "HÄNGSLEN"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-03.json",
+          "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+          "pointer": "/593",
+          "entryId": "subject.clothing.suspenders.sv",
+          "language": "sv",
+          "answer": "HÄNGSLEN",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "HÄNGSLEN",
+          "level": "medium",
+          "draftLevelBefore": "hard",
+          "metadataCorrected": true
+        },
+        "counterpartBefore": {
+          "hint": "Band över axlarna som håller byxorna uppe.",
+          "vagueHint": "Två band tar vägen över axlarna när midjan behöver hjälp att hålla upp byxorna."
+        },
+        "counterpartAfter": {
+          "hint": "Band över axlarna som håller byxorna uppe.",
+          "vagueHint": "När barnet klär upp sig knäpps två remmar fast både fram och bak vid midjan."
+        },
+        "signatureProof": {
+          "before": "eba261ae7ab61115c658477192fc91978f21e6986918d21764d88d6fa280f3a5",
+          "after": "175bd208e261542f2b2df13c6fb0dae54e1cd74cb6964169e913b9febfa8878e",
+          "originalDecisionMap": {
+            "reviewedEntrySignatures": "eba261ae7ab61115c658477192fc91978f21e6986918d21764d88d6fa280f3a5",
+            "secondReviewSignatures": "eba261ae7ab61115c658477192fc91978f21e6986918d21764d88d6fa280f3a5"
+          },
+          "pairBeforeSha256": "071f205dc38baab22da7f0fa318c71913fb529a6e7b3172e3fb67b1599a1a609",
+          "pairAfterSha256": "ea7a4b7c49f58e5e9367a8f23b5f58d7810d7f8db105849ae861abd959881d47",
+          "originalBaselineMatches": true
+        },
+        "status": "hold-competing-target",
+        "rationale": "HOLD: open #46 has a different explicit vagueHint for exactly this ID. Do not materialize until individual target contention resolved."
+      }
     ],
-    "condition": "Fresh dedup and exact historical signatures before recovery."
+    "selectedIds": [
+      "subject.home.hallway.sv:vague",
+      "subject.home.yard.sv:vague"
+    ],
+    "heldIds": [
+      "subject.clothing.suspenders.sv:vague"
+    ],
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRsRead": 400,
+      "nonDependabotPRFilesRead": 3607,
+      "jsonOccurrencesRead": 729,
+      "uniqueRelevantJsonBlobsRead": 479,
+      "exactTargetNextDuplicates": 0,
+      "pendingIntegrationBlob": "788ded276aefb216de5f34b960af43ac0533cfec",
+      "pendingIntegrationMatches": 0,
+      "issue118RecentComments": 0,
+      "oldPR46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "oldPR46FieldEvidence": [
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "entryId": "subject.home.hallway.sv",
+          "row": "71ee40ad8f7d5a2efb68fad4b6a721fd0f33398f8d7d9308ff1a38be00a128d5"
+        },
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "entryId": "subject.home.yard.sv",
+          "row": "479002e4b991c38e0162333b56f5c15c90ea5f178fc056f227f172bde74bbbe4"
+        },
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "entryId": "subject.clothing.suspenders.sv",
+          "row": "595e11f0cff2882b66dce6a12d67b048d3319bff85975b8fb5f830485808ca95"
+        },
+        {
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "entryId": "subject.home.hallway.sv",
+          "row": {
+            "entryId": "subject.home.hallway.sv",
+            "conceptId": "subject.home.hallway",
+            "displayWord": "HALL",
+            "vagueHint": "När du lämnar ett rum kan du behöva gå längs denna för att nå nästa.",
+            "replacementDisplayWord": "KORRIDOR",
+            "hint": "En lång gång inomhus som förbinder olika rum."
+          }
+        },
+        {
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "entryId": "subject.home.yard.sv",
+          "row": {
+            "entryId": "subject.home.yard.sv",
+            "conceptId": "subject.home.yard",
+            "displayWord": "GÅRD",
+            "difficulty": "easy",
+            "vagueHint": "Marken utanför huset där man kan leka eller ställa utemöbler."
+          }
+        },
+        {
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "entryId": "subject.clothing.suspenders.sv",
+          "row": {
+            "entryId": "subject.clothing.suspenders.sv",
+            "conceptId": "subject.clothing.suspenders",
+            "displayWord": "HÄNGSLEN",
+            "vagueHint": "Kan ersätta ett bälte men går över axlarna i stället för runt midjan."
+          }
+        }
+      ],
+      "scope": "Dedup by exact stable entryId + field + desired next. Existing PR #46 has EN different vague counterparts but no competing direct fields; hallway/yard SV previous unchanged, suspenders different explicit vague target held. #729/#679 level rows match current; #410/#411/#412 older Icelandic source reuses PAJAMAS/NECKTIE support – check later scope, no open PR direct matching target. Older #46 metadata/signatures must never be blanket adopted; recheck source snapshots before receipt."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "exactBytesVerified": true
+      },
+      "exerciseHint": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8",
+        "exactBytesVerified": true
+      },
+      "signature": {
+        "path": "scripts/audit-existing-content.cjs",
+        "blob": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+        "exactBytesVerified": true,
+        "extractedExactEntrySignatureFunction": true,
+        "baselineDecisionsBlob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd"
+      },
+      "rawEntries": 70,
+      "correctionRows": 63,
+      "lookupCount": 700,
+      "individual": [
+        {
+          "id": "subject.home.hallway.sv",
+          "field": "vagueHint",
+          "lookups": 1,
+          "keys": [
+            "subject.home.hallway.sv|sv"
+          ],
+          "beforeSignature": "71ee40ad8f7d5a2efb68fad4b6a721fd0f33398f8d7d9308ff1a38be00a128d5",
+          "afterSignature": "81736d0532ca2961b02e44b3ebb399c254ae4ca5d8106db40c9067198f3d1809",
+          "originalSignatureMatches": true
+        },
+        {
+          "id": "subject.home.yard.sv",
+          "field": "vagueHint",
+          "lookups": 1,
+          "keys": [
+            "subject.home.yard.sv|sv"
+          ],
+          "beforeSignature": "479002e4b991c38e0162333b56f5c15c90ea5f178fc056f227f172bde74bbbe4",
+          "afterSignature": "2cb6325d43128155a5b0014954fd5e3a379dc2479e3752b8390ee867139e5f78",
+          "originalSignatureMatches": true
+        },
+        {
+          "id": "subject.clothing.suspenders.sv",
+          "field": "vagueHint",
+          "lookups": 1,
+          "keys": [
+            "subject.clothing.suspenders.sv|sv"
+          ],
+          "beforeSignature": "eba261ae7ab61115c658477192fc91978f21e6986918d21764d88d6fa280f3a5",
+          "afterSignature": "175bd208e261542f2b2df13c6fb0dae54e1cd74cb6964169e913b9febfa8878e",
+          "originalSignatureMatches": true
+        }
+      ],
+      "selectedTogether": {
+        "result": "PASS",
+        "checkedFields": 7,
+        "selected": [
+          "legacy.en.0500",
+          "legacy.en.0501",
+          "legacy.en.0503",
+          "legacy.en.0507",
+          "subject.home.hallway.sv",
+          "subject.home.yard.sv"
+        ],
+        "changedLookups": 42,
+        "sv": 2,
+        "en": 40,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "heldUnchanged": true
+      },
+      "otherLookupsIdentical": 658,
+      "fullQA": false,
+      "liveVerified": false,
+      "limitations": "Exact current scoped catalogue projection; no full built bank or runtime/browser/voice/device acceptance. Held suspenders individually tested but excluded from proposed delta. Receiver verifies all actual built language peers, including generated Danish support and real level/route/audio."
+    },
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "preparedBlob": "653aa7939333471c9bfbb9892013469c8b5b35bd",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/15",
+            "b": {
+              "entryId": "subject.home.hallway.sv",
+              "conceptId": "subject.home.hallway",
+              "displayWord": "KORRIDOR",
+              "previous": {
+                "hint": "En lång gång inomhus som förbinder olika rum.",
+                "vagueHint": "När du lämnar ett rum kan du behöva gå längs denna för att nå nästa."
+              },
+              "reviewed": {
+                "hint": "En lång gång inomhus som förbinder olika rum.",
+                "vagueHint": "Flera dörrar sitter på rad på vägen mellan två klassrum."
+              }
+            },
+            "historicalPath": "/0"
+          },
+          {
+            "p": "/16",
+            "b": {
+              "entryId": "subject.home.yard.sv",
+              "conceptId": "subject.home.yard",
+              "displayWord": "GÅRD",
+              "previous": {
+                "hint": "Öppen mark intill ett hus.",
+                "vagueHint": "Marken utanför huset där man kan leka eller ställa utemöbler."
+              },
+              "reviewed": {
+                "hint": "Öppen mark intill ett hus.",
+                "vagueHint": "Där ute kan en boll rulla mellan huset och staketet."
+              }
+            },
+            "historicalPath": "/0"
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "preparedBlob": "cf97c5e0dbaef29707bb4528a12482457c8d9eab",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/entries/49",
+            "b": {
+              "entryId": "subject.home.hallway.sv",
+              "previous": {
+                "reviewedEntrySignatures": "71ee40ad8f7d5a2efb68fad4b6a721fd0f33398f8d7d9308ff1a38be00a128d5",
+                "secondReviewSignatures": "71ee40ad8f7d5a2efb68fad4b6a721fd0f33398f8d7d9308ff1a38be00a128d5"
+              },
+              "current": "81736d0532ca2961b02e44b3ebb399c254ae4ca5d8106db40c9067198f3d1809",
+              "historicalComparisonSignature": "71ee40ad8f7d5a2efb68fad4b6a721fd0f33398f8d7d9308ff1a38be00a128d5",
+              "decision": "Ersätter ”gå längs denna” med en konkret ledtråd i skolmiljö."
+            },
+            "historicalPath": "/entries/0"
+          },
+          {
+            "p": "/entries/50",
+            "b": {
+              "entryId": "subject.home.yard.sv",
+              "previous": {
+                "reviewedEntrySignatures": "479002e4b991c38e0162333b56f5c15c90ea5f178fc056f227f172bde74bbbe4",
+                "secondReviewSignatures": "479002e4b991c38e0162333b56f5c15c90ea5f178fc056f227f172bde74bbbe4"
+              },
+              "current": "2cb6325d43128155a5b0014954fd5e3a379dc2479e3752b8390ee867139e5f78",
+              "historicalComparisonSignature": "479002e4b991c38e0162333b56f5c15c90ea5f178fc056f227f172bde74bbbe4",
+              "decision": "Ger den vaga en egen lekscen i stället för två definitioner som nästan säger samma sak."
+            },
+            "historicalPath": "/entries/0"
+          }
+        ]
+      }
+    ],
+    "preparedDeltaNotes": "Proposed adapter append and exact calculated successor append for selected two IDs only. Historical pair raw hashes match. Successor decision is original 13/12 review text, not owner approval. Do not write baseline decision file; these proposed rows need receiver's actual built signature validation; held suspenders excluded.",
+    "sharedSuccessorDependency": "Both EN and SV manifests prepare append to same existing sync-review-successors.json from same base. Serialize/rebase through sole receiver and recalculate per real main; do not overwrite or independently publish. Six-row combined forecast for evidence only: 0babdc7c2bd651502789bd065d5bc1ec47d83afd",
+    "historicalSourceEvidence": {
+      "journal": [
+        7670486054,
+        7671183575
+      ],
+      "originalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+      "originalCatalogBlob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd",
+      "originalManifestRawSha256": "4d3ab37f18bac5303f4e44cbae6be5a598e2f7eeee5b6ed3e40b5ebb8119457f",
+      "originalManifestRows": 70,
+      "pairHashesMatch": true,
+      "originalReportStatus": "Lokalt förprov, not release acceptance"
+    },
+    "handoff": "Existing sole release owner :00, #731/#794; B1 C #803 exact head 4ddf9a9ca051db83291c44eb71beee28cd1a0dd6 10/10 checks per 8015335711, draft HOLD for exact owner mandate/exclusive slot, preview not live; #798 technically green but sak/right review HOLD. No intake, activation, merge, QA run, new PR or #793 promotion. Recheck current refs, B1 C production, typed clue policy and successor dependencies; explicitly approved exact normal PR/full QA/history, actual Cloudflare retrieval required.",
+    "media": {
+      "text": "Existing reviewed data only, no new text",
+      "image": "No new image requirement; existing mappings unchanged, actual live not tested",
+      "azure": "No synthesis/ordinary integration, recipient verifies existing voice routing",
+      "elevenLabs": "Not required",
+      "design": "Not required"
+    },
+    "next": {
+      "ref": "drafts/clues/sv/clue-sv-school-recovery-20261222-0716",
+      "head": "e21b764e04b84af73fd6c9565c139740636ad5bb",
+      "contentIds": [
+        "shared.school.mathematics.sv:direct",
+        "shared.school.written-test.sv:direct",
+        "shared.expression.high-school.sv:direct"
+      ]
+    },
+    "counts": {
+      "checked": 3,
+      "conditional": 2,
+      "hold": 1,
+      "metadataLevelLabelsCorrected": 2,
+      "normalizedChangesRows": 3,
+      "newContent": 0,
+      "intake": 0,
+      "live": 0
+    }
   }
 }
