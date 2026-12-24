@@ -342,5 +342,81 @@
     },
     "next": "Copilot: re-use exact existing two-hunk delta only once, after #794 and reservation permit. Do not copy entire CSS or old PR. No new tests executed in this pass.",
     "activationApproved": false
+  },
+  "revalidation20261224_0330": {
+    "status": "HOLD; two existing exact hunks apply without context conflicts to post-#800/#799 main in memory; no runtime edit",
+    "observedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "sourcePath": "src/index.css",
+    "mainBlob": "4247528f084d288882c760665d13164a51a683e5",
+    "keyboardBlob": "7e2eebcdc83042c4b71706a5a4e566b87cf52fcb",
+    "previousEvidence": "revalidation20261223_0630.sourceDelta",
+    "originalCandidate": "c60f9c6d727396b58065e487e198ab9d28639d79",
+    "duplicatePR759": "12be56300ddf5cf0fc7b574fe4f279eae19356ce",
+    "checks": [
+      {
+        "name": "portrait-auto-default-keys-and-placeholder exact unique before",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-default-keys-and-placeholder absent after",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-default-keys-and-placeholder source candidate match",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-default-keys-and-placeholder #759 duplicate match",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-default-keys-and-placeholder portrait <=480",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-control-padding exact unique before",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-control-padding absent after",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-control-padding source candidate match",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-control-padding #759 duplicate match",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-control-padding portrait <=480",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-control-padding unique new block",
+        "ok": true
+      },
+      {
+        "name": "portrait-auto-default-keys-and-placeholder unique new block",
+        "ok": true
+      },
+      {
+        "name": "reverse replacements reproduce exact current main bytes",
+        "ok": true
+      },
+      {
+        "name": "Keyboard component unchanged",
+        "ok": true
+      },
+      {
+        "name": "#800 tablet section unchanged",
+        "ok": true
+      }
+    ],
+    "scope": "Only two previously approved keyboard delta blocks; no historical #652 whole-file merge. No A25/flower adjustment, no hand-alphabet target repositioning on small phones, no #800 tablet changes. The keyboard sizing and control padding may indirectly alter available artwork space: verify actual unchanged small-phone hand-alphabet target layout in both modes and if conflict, hold that case for Copilot to isolate without altering owner scope.",
+    "dedup": "Same two hunks #652 and #759; reviewed #798/#803/#800/#772/#657/#655/#660 diffs, no exact keyboard overlaps; #801 pull endpoint 404, not exhaustive. One implementation only. Coordinate A09/desktop separate and #759, no separate competing merge.",
+    "runtimeQA": "not run; use existing browserAcceptance matrix plus verify small-phone hand alphabet baseline normal/zoom and both modes, no clipped controls, 481px boundary and iPad/desktop. Actual rendered values and visual acceptance remain required.",
+    "activationApproved": false
   }
 }
