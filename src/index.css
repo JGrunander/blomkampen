@@ -2248,12 +2248,13 @@ button[data-undo-glow="true"] > svg {
     white-space: nowrap;
     padding-inline: 3px;
   }
-  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content.game-content:has([data-game-keyboard]) {
+  /* Hand alphabet uses the drag round’s normal document flow in both modes. Keep the entire hand, magnifier and flower above the controls. */
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"]:where(:not([data-sign-alphabet])) .game-content.game-content:has([data-game-keyboard]) {
     height: var(--game-anchor-height);
     box-sizing: border-box;
     padding-bottom: max(3px, env(safe-area-inset-bottom));
   }
-  .word-game-shell[data-game-mode="word"][data-size-mode="auto"] .game-content:has([data-game-keyboard]) > .hint-flower-group.hint-flower-group {
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"]:where(:not([data-sign-alphabet])) .game-content:has([data-game-keyboard]) > .hint-flower-group.hint-flower-group {
     flex: 1 1 0;
     min-height: 0;
     overflow-y: auto;
