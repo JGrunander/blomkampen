@@ -1200,5 +1200,566 @@
       "note": "Verify #369 and current main/reservations; 20:16 checkpoint."
     },
     "remainingByCategoryLanguage": "ej mätt"
+  },
+  "recoveryCheckpoint20261224T0816": {
+    "scheduledLocal": "2026-12-24T08:16:00+01:00",
+    "role": ":16 Huvudspel",
+    "rotation": "Alla språk, återhämtning sv/en först",
+    "main": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "sourceJournal": 8024432898,
+    "latestJournal": 8024432898,
+    "previousOwnCheckpoint": 8023369921,
+    "scope": "Existing material only, no active QA/integration. #803 TEST EJ MERGE, #798 draft mediepaus. B1/F and owner gates remain.",
+    "dedup": {
+      "clueDraftRefs": 50,
+      "vocabularyDraftRefs": 18,
+      "openPRs": 400,
+      "nonDependabotPRFileLists": 373,
+      "candidateFiles": 3607,
+      "relevantUniqueBlobs": 717,
+      "errors": 0,
+      "otherDraftSameEntryAndField": 0,
+      "screenedExactIDs": 119,
+      "sourceReservations": "No selected primary field reserved by another open PR or latest journal. Existing release reservations unchanged.",
+      "notes": "#730/#733 IDs in remaining inventory only; #729/#679 primary levels match main; #410/#411/#412 older Icelandic start-bank rows not the native EN source change (#09.19 is sv support). #46 exact merge-base 294546f5e1a821044200f9ff0585e424e2498b80 comparison finds 6 peer-only changes (including peer decision signatures), no selected primary source delta. Recheck if any advances.",
+      "primaryLevelProof": {
+        "mainBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+        "pr729Blob": "ad93dfa8847d0f768b042e5ccc99c657a45f7f1c",
+        "pr679Blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+        "allElevenMatch": true
+      }
+    },
+    "newWords": 0,
+    "newClues": 0,
+    "mainActivated": 0,
+    "liveVerified": 0,
+    "remainingByLanguageCategory": "ej mätt",
+    "media": "Text-only; no new media requirements established, no media processing.",
+    "parent": "f2dfd092e2698f93df768dc4d2aa16378b29690a",
+    "parentManifestBlob": "b1071e19e0c368107dbfa0d069aa9654082ba610",
+    "historicalSource": {
+      "ref": "work/qa-auto-clues-en-28-20261217",
+      "base": "d0eddee901b65516b0586289cfd198a1f069c644",
+      "head": "1e63c5eac865ea4294e4c7d58b3c85a6ab6a6d7c",
+      "contentCommit": "75e0b67137b42cbc193a90c94b52ed5f666db15f",
+      "tree": "bb33b745e4c9db71d684edf581a203ecae9032b2",
+      "baseTree": "18b15a68bca1dc5d8ea31f458fe8e75a8252467f",
+      "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7823186401",
+      "reservation": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7822901043",
+      "originalFilePairs": [
+        {
+          "path": "content/source/danish-13.json",
+          "ref": "d0eddee901b65516b0586289cfd198a1f069c644",
+          "blob": "b27acd3fdf27a176c2409fbe4871bedd7edbff9c"
+        },
+        {
+          "path": "content/source/danish-13.json",
+          "ref": "1e63c5eac865ea4294e4c7d58b3c85a6ab6a6d7c",
+          "blob": "1c75874967d8fef2fee27e2e0ce34318a4e14b31"
+        },
+        {
+          "path": "content/source/danish-75.json",
+          "ref": "d0eddee901b65516b0586289cfd198a1f069c644",
+          "blob": "eb7baa35036598cc66f3c2173e03cd6f520e9aee"
+        },
+        {
+          "path": "content/source/danish-75.json",
+          "ref": "1e63c5eac865ea4294e4c7d58b3c85a6ab6a6d7c",
+          "blob": "1ffdc640d3dd066044bed9c2c9e775700499091d"
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "ref": "d0eddee901b65516b0586289cfd198a1f069c644",
+          "blob": "8d56a5cdc0cdc6c962969ffa21f2ae0ddf3d8350"
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "ref": "1e63c5eac865ea4294e4c7d58b3c85a6ab6a6d7c",
+          "blob": "207d5fa1b58fbed8825312b8d1df41afb9c8064d"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "ref": "d0eddee901b65516b0586289cfd198a1f069c644",
+          "blob": "9326b6b095c6d39fc15b0affc6c4cf5d040b4b97"
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "ref": "1e63c5eac865ea4294e4c7d58b3c85a6ab6a6d7c",
+          "blob": "40542e2fa503db17fb9392a3466c8e066ebdced6"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "ref": "d0eddee901b65516b0586289cfd198a1f069c644",
+          "blob": "fc94abce257a76c8187f67ee47c95664d42340df"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "ref": "1e63c5eac865ea4294e4c7d58b3c85a6ab6a6d7c",
+          "blob": "2054e82c7c9d95ed6897a2c412f5378fc135fe50"
+        },
+        {
+          "path": "content/source/icelandic-09.json",
+          "ref": "d0eddee901b65516b0586289cfd198a1f069c644",
+          "blob": "e87a0dbba0a87cf6a21c6858f4ff224a1f78a04d"
+        },
+        {
+          "path": "content/source/icelandic-09.json",
+          "ref": "1e63c5eac865ea4294e4c7d58b3c85a6ab6a6d7c",
+          "blob": "f74e99731b5f3b282fbe68992b0eebd4a8b825f5"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "ref": "d0eddee901b65516b0586289cfd198a1f069c644",
+          "blob": "bbbc179bf24a2f274359a6a0ed254c12308fa562"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "ref": "1e63c5eac865ea4294e4c7d58b3c85a6ab6a6d7c",
+          "blob": "456a789841d4598cc98d31111121a1d389f5c0d5"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "ref": "d0eddee901b65516b0586289cfd198a1f069c644",
+          "blob": "e41744c93ec6578b4e870c3e08b0e54b4cad2e60"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "ref": "1e63c5eac865ea4294e4c7d58b3c85a6ab6a6d7c",
+          "blob": "91f184782bd11f13863cd91e1cb4ca43d1fd2fe8"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "ref": "d0eddee901b65516b0586289cfd198a1f069c644",
+          "blob": "eef9dec6f239adbb8c3d52990191b962cf7cd196"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "ref": "1e63c5eac865ea4294e4c7d58b3c85a6ab6a6d7c",
+          "blob": "232389b2bcf239056aae39f17c1816e42c941efc"
+        }
+      ],
+      "provenance": "Recovered B28's exact historical delta only (three already authored English direct clues). Stacked work descendants B29–33 inherit the same target rows. B27 remains independent, no re-authoring or copy of entire historical branch."
+    },
+    "changes": [
+      {
+        "entryId": "legacy.en.0563",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "The room where you shower.",
+        "next": "A room with a bath or shower where people wash.",
+        "conceptId": "subject.home.bathroom",
+        "word": "BATHROOM",
+        "level": "easy",
+        "previousSignature": "bfdb1eb34d8fa95f8179020bc35be3f0d33186c720a036a4594f4061ea194963",
+        "nextSignature": "72f010d30e3cb13fc2f976658293ad5aed605cd421bf067b4f23d9e8fed98780",
+        "sourcePath": "content/source/existing-review/en.json",
+        "sourcePointer": "/97/hint",
+        "targetRoutes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "status": "source-delta-prepared-conditional"
+      },
+      {
+        "entryId": "legacy.en.0565",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "You walk up them to the next floor.",
+        "next": "A set of steps that leads from one floor of a building to another.",
+        "conceptId": "subject.home.stairs",
+        "word": "STAIRS",
+        "level": "easy",
+        "previousSignature": "96c92906ffabd10d61b4918df141e789874a470e1a44ffa90b61c2f7178074ed",
+        "nextSignature": "cf3cee47e947a10b59aa5706d4894573211181e8f5cb9b206f52156614a9d0c4",
+        "sourcePath": "content/source/existing-review/en.json",
+        "sourcePointer": "/99/hint",
+        "targetRoutes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "status": "source-delta-prepared-conditional"
+      },
+      {
+        "entryId": "legacy.en.0568",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "You walk on it indoors.",
+        "next": "The flat surface inside a room that you walk on.",
+        "conceptId": "subject.home.floor",
+        "word": "FLOOR",
+        "level": "easy",
+        "previousSignature": "0e3e08ab3c771a551945b567f310a671761dd81282ed03d56a34faec13e32816",
+        "nextSignature": "47783672555878335606f7c8cd48c4b7bc892729381b375135d237968e33679a",
+        "sourcePath": "content/source/existing-review/en.json",
+        "sourcePointer": "/102/hint",
+        "targetRoutes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "status": "source-delta-prepared-conditional"
+      }
+    ],
+    "canonicalPreparation": {
+      "sources": [
+        {
+          "path": "content/source/danish-13.json",
+          "baseBlob": "442e856f53cb4c9f8b983e50f2566e9d5c0cc1e7",
+          "originalBaseBlob": "b27acd3fdf27a176c2409fbe4871bedd7edbff9c",
+          "originalHeadBlob": "1c75874967d8fef2fee27e2e0ce34318a4e14b31",
+          "projection": "e856f18b5905b429902041f3dddba3a04c51aaa9",
+          "expected": "e856f18b5905b429902041f3dddba3a04c51aaa9",
+          "preparedMatch": true,
+          "changes": [
+            {
+              "pointer": "/entries/2/pairs/en/hint",
+              "previous": "The room where you shower.",
+              "next": "A room with a bath or shower where people wash.",
+              "currentPointer": "/entries/2/pairs/en/hint",
+              "actualPrevious": "The room where you shower.",
+              "hold": false
+            },
+            {
+              "pointer": "/entries/4/pairs/en/hint",
+              "previous": "You walk up them to the next floor.",
+              "next": "A set of steps that leads from one floor of a building to another.",
+              "currentPointer": "/entries/4/pairs/en/hint",
+              "actualPrevious": "You walk up them to the next floor.",
+              "hold": false
+            },
+            {
+              "pointer": "/entries/7/pairs/en/hint",
+              "previous": "You walk on it indoors.",
+              "next": "The flat surface inside a room that you walk on.",
+              "currentPointer": "/entries/7/pairs/en/hint",
+              "actualPrevious": "You walk on it indoors.",
+              "hold": false
+            }
+          ]
+        },
+        {
+          "path": "content/source/danish-75.json",
+          "baseBlob": "dae594e17ad3325369edeec5c2672298f5270133",
+          "originalBaseBlob": "eb7baa35036598cc66f3c2173e03cd6f520e9aee",
+          "originalHeadBlob": "1ffdc640d3dd066044bed9c2c9e775700499091d",
+          "projection": "6fc419177509ff84b19d6bb58aeda43ea935c3e2",
+          "expected": "6fc419177509ff84b19d6bb58aeda43ea935c3e2",
+          "preparedMatch": true,
+          "changes": [
+            {
+              "pointer": "/rows/17/sourceHint",
+              "previous": "The room where you shower.",
+              "next": "A room with a bath or shower where people wash.",
+              "currentPointer": "/rows/17/sourceHint",
+              "actualPrevious": "The room where you shower.",
+              "hold": false
+            },
+            {
+              "pointer": "/rows/125/sourceHint",
+              "previous": "You walk on it indoors.",
+              "next": "The flat surface inside a room that you walk on.",
+              "currentPointer": "/rows/125/sourceHint",
+              "actualPrevious": "You walk on it indoors.",
+              "hold": false
+            }
+          ]
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "baseBlob": "3b30190c32af4f105caa0a98baae01eb1a13f549",
+          "originalBaseBlob": "8d56a5cdc0cdc6c962969ffa21f2ae0ddf3d8350",
+          "originalHeadBlob": "207d5fa1b58fbed8825312b8d1df41afb9c8064d",
+          "projection": "7aced0fbd1098ffe9a90d9e3170105654f62304b",
+          "expected": "7aced0fbd1098ffe9a90d9e3170105654f62304b",
+          "preparedMatch": true,
+          "changes": [
+            {
+              "pointer": "/rows/9/sourceHint",
+              "previous": "You walk up them to the next floor.",
+              "next": "A set of steps that leads from one floor of a building to another.",
+              "currentPointer": "/rows/9/sourceHint",
+              "actualPrevious": "You walk up them to the next floor.",
+              "hold": false
+            }
+          ]
+        },
+        {
+          "path": "content/source/english-beginner-400-2026-11-04.json",
+          "baseBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+          "originalBaseBlob": "9326b6b095c6d39fc15b0affc6c4cf5d040b4b97",
+          "originalHeadBlob": "40542e2fa503db17fb9392a3466c8e066ebdced6",
+          "projection": "90f88caf11d6e024b900ff71d7788b02e8beb200",
+          "expected": "90f88caf11d6e024b900ff71d7788b02e8beb200",
+          "preparedMatch": true,
+          "changes": [
+            {
+              "pointer": "/existingEnglishClueEdits/206/hint",
+              "previous": "The room where you shower.",
+              "next": "A room with a bath or shower where people wash.",
+              "currentPointer": "/existingEnglishClueEdits/206/hint",
+              "actualPrevious": "The room where you shower.",
+              "hold": false
+            },
+            {
+              "pointer": "/existingEnglishClueEdits/208/hint",
+              "previous": "You walk up them to the next floor.",
+              "next": "A set of steps that leads from one floor of a building to another.",
+              "currentPointer": "/existingEnglishClueEdits/208/hint",
+              "actualPrevious": "You walk up them to the next floor.",
+              "hold": false
+            },
+            {
+              "pointer": "/existingEnglishClueEdits/210/hint",
+              "previous": "You walk on it indoors.",
+              "next": "The flat surface inside a room that you walk on.",
+              "currentPointer": "/existingEnglishClueEdits/210/hint",
+              "actualPrevious": "You walk on it indoors.",
+              "hold": false
+            }
+          ]
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "originalBaseBlob": "fc94abce257a76c8187f67ee47c95664d42340df",
+          "originalHeadBlob": "2054e82c7c9d95ed6897a2c412f5378fc135fe50",
+          "projection": "dacba04fd9c900e0d5a77eca9e7a56442726b38f",
+          "expected": "dacba04fd9c900e0d5a77eca9e7a56442726b38f",
+          "preparedMatch": true,
+          "changes": [
+            {
+              "pointer": "/97/hint",
+              "previous": "The room where you shower.",
+              "next": "A room with a bath or shower where people wash.",
+              "currentPointer": "/97/hint",
+              "actualPrevious": "The room where you shower.",
+              "hold": false
+            },
+            {
+              "pointer": "/99/hint",
+              "previous": "You walk up them to the next floor.",
+              "next": "A set of steps that leads from one floor of a building to another.",
+              "currentPointer": "/99/hint",
+              "actualPrevious": "You walk up them to the next floor.",
+              "hold": false
+            },
+            {
+              "pointer": "/102/hint",
+              "previous": "You walk on it indoors.",
+              "next": "The flat surface inside a room that you walk on.",
+              "currentPointer": "/102/hint",
+              "actualPrevious": "You walk on it indoors.",
+              "hold": false
+            }
+          ]
+        },
+        {
+          "path": "content/source/icelandic-09.json",
+          "baseBlob": "2874b6963d4ea0eb863da710f39539621d361dfc",
+          "originalBaseBlob": "e87a0dbba0a87cf6a21c6858f4ff224a1f78a04d",
+          "originalHeadBlob": "f74e99731b5f3b282fbe68992b0eebd4a8b825f5",
+          "projection": "ddd3bda638cdef87d9a64044ec2dfd046fbe43e7",
+          "expected": "ddd3bda638cdef87d9a64044ec2dfd046fbe43e7",
+          "preparedMatch": true,
+          "changes": [
+            {
+              "pointer": "/rows/18/hintTranslations/en/hint",
+              "previous": "You walk on it indoors.",
+              "next": "The flat surface inside a room that you walk on.",
+              "currentPointer": "/rows/18/hintTranslations/en/hint",
+              "actualPrevious": "You walk on it indoors.",
+              "hold": false
+            },
+            {
+              "pointer": "/rows/24/hintTranslations/en/hint",
+              "previous": "The room where you shower.",
+              "next": "A room with a bath or shower where people wash.",
+              "currentPointer": "/rows/24/hintTranslations/en/hint",
+              "actualPrevious": "The room where you shower.",
+              "hold": false
+            },
+            {
+              "pointer": "/rows/26/hintTranslations/en/hint",
+              "previous": "You walk up them to the next floor.",
+              "next": "A set of steps that leads from one floor of a building to another.",
+              "currentPointer": "/rows/26/hintTranslations/en/hint",
+              "actualPrevious": "You walk up them to the next floor.",
+              "hold": false
+            }
+          ]
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "originalBaseBlob": "bbbc179bf24a2f274359a6a0ed254c12308fa562",
+          "originalHeadBlob": "456a789841d4598cc98d31111121a1d389f5c0d5",
+          "projection": "e59f674518e54884d4e7b6a686bf28e3337f4c55",
+          "expected": "e59f674518e54884d4e7b6a686bf28e3337f4c55",
+          "preparedMatch": true,
+          "changes": [
+            {
+              "pointer": "/entries/159",
+              "next": {
+                "entryId": "legacy.en.0563",
+                "previous": {
+                  "reviewedEntrySignatures": "bfdb1eb34d8fa95f8179020bc35be3f0d33186c720a036a4594f4061ea194963",
+                  "secondReviewSignatures": "bfdb1eb34d8fa95f8179020bc35be3f0d33186c720a036a4594f4061ea194963"
+                },
+                "current": "72f010d30e3cb13fc2f976658293ad5aed605cd421bf067b4f23d9e8fed98780",
+                "historicalComparisonSignature": "bfdb1eb34d8fa95f8179020bc35be3f0d33186c720a036a4594f4061ea194963",
+                "decision": "Breddar den direkta badrumsdefinitionen från enbart dusch till ett rum med bad eller dusch där människor tvättar sig; den separata handduks- och tvålsituationen behålls som vag ledtråd."
+              },
+              "currentPointer": "/entries/49",
+              "hold": false
+            },
+            {
+              "pointer": "/entries/160",
+              "next": {
+                "entryId": "legacy.en.0565",
+                "previous": {
+                  "reviewedEntrySignatures": "96c92906ffabd10d61b4918df141e789874a470e1a44ffa90b61c2f7178074ed",
+                  "secondReviewSignatures": "96c92906ffabd10d61b4918df141e789874a470e1a44ffa90b61c2f7178074ed"
+                },
+                "current": "cf3cee47e947a10b59aa5706d4894573211181e8f5cb9b206f52156614a9d0c4",
+                "historicalComparisonSignature": "96c92906ffabd10d61b4918df141e789874a470e1a44ffa90b61c2f7178074ed",
+                "decision": "Ersätter handlingsfrasen med en fullständig direktdefinition av en uppsättning steg mellan två våningsplan; den separata hiss- och andfåddhetssituationen behålls som vag ledtråd."
+              },
+              "currentPointer": "/entries/50",
+              "hold": false
+            },
+            {
+              "pointer": "/entries/161",
+              "next": {
+                "entryId": "legacy.en.0568",
+                "previous": {
+                  "reviewedEntrySignatures": "0e3e08ab3c771a551945b567f310a671761dd81282ed03d56a34faec13e32816",
+                  "secondReviewSignatures": "0e3e08ab3c771a551945b567f310a671761dd81282ed03d56a34faec13e32816"
+                },
+                "current": "47783672555878335606f7c8cd48c4b7bc892729381b375135d237968e33679a",
+                "historicalComparisonSignature": "0e3e08ab3c771a551945b567f310a671761dd81282ed03d56a34faec13e32816",
+                "decision": "Ersätter handlingsfrasen med en konkret barnvänlig direktdefinition av den plana ytan inne i ett rum som man går på; den separata tappade-pennan-situationen behålls som vag ledtråd."
+              },
+              "currentPointer": "/entries/51",
+              "hold": false
+            }
+          ]
+        }
+      ],
+      "materializationReady": false,
+      "note": "Preserve all original source mirrors and successor signatures. Recompute shared sync-review-successors.json against exact fresh main before sequential application; do not merge projections blindly. Only existing main-game legacy.en IDs (not new beginner entries)."
+    },
+    "verification": {
+      "entries": 80,
+      "fields": [
+        {
+          "entryId": "legacy.en.0563",
+          "pointer": "/hint",
+          "previous": "The room where you shower.",
+          "next": "A room with a bath or shower where people wash."
+        },
+        {
+          "entryId": "legacy.en.0565",
+          "pointer": "/hint",
+          "previous": "You walk up them to the next floor.",
+          "next": "A set of steps that leads from one floor of a building to another."
+        },
+        {
+          "entryId": "legacy.en.0568",
+          "pointer": "/hint",
+          "previous": "You walk on it indoors.",
+          "next": "The flat surface inside a room that you walk on."
+        }
+      ],
+      "signatures": [
+        {
+          "entryId": "legacy.en.0561",
+          "before": "f1b263f31b7a4c65e72a0ed841ecafab6c6817d3b8f3cd54e3f64303d6b36948",
+          "after": "f1b263f31b7a4c65e72a0ed841ecafab6c6817d3b8f3cd54e3f64303d6b36948",
+          "retained": false,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        },
+        {
+          "entryId": "legacy.en.0562",
+          "before": "2a816c62948b135e2d28db8a115994ae7d0800aff44a6a56f848e21f2df716cb",
+          "after": "2a816c62948b135e2d28db8a115994ae7d0800aff44a6a56f848e21f2df716cb",
+          "retained": false,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        },
+        {
+          "entryId": "legacy.en.0563",
+          "before": "bfdb1eb34d8fa95f8179020bc35be3f0d33186c720a036a4594f4061ea194963",
+          "after": "72f010d30e3cb13fc2f976658293ad5aed605cd421bf067b4f23d9e8fed98780",
+          "retained": false,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        },
+        {
+          "entryId": "legacy.en.0564",
+          "before": "5d01a47abb17ff9339f4635bbefe4331f1ce68498a8d14218e4a939e00a9569a",
+          "after": "5d01a47abb17ff9339f4635bbefe4331f1ce68498a8d14218e4a939e00a9569a",
+          "retained": false,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        },
+        {
+          "entryId": "legacy.en.0565",
+          "before": "96c92906ffabd10d61b4918df141e789874a470e1a44ffa90b61c2f7178074ed",
+          "after": "cf3cee47e947a10b59aa5706d4894573211181e8f5cb9b206f52156614a9d0c4",
+          "retained": false,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        },
+        {
+          "entryId": "legacy.en.0566",
+          "before": "7eed3a079149ea0b9eb3b1593258375786a005abe30691ee3621235aec582895",
+          "after": "7eed3a079149ea0b9eb3b1593258375786a005abe30691ee3621235aec582895",
+          "retained": false,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        },
+        {
+          "entryId": "legacy.en.0567",
+          "before": "5ccccf4bbe7cdacedcc1d478735c6e27fbd01d013a62007590ab2bb3badfa4c3",
+          "after": "5ccccf4bbe7cdacedcc1d478735c6e27fbd01d013a62007590ab2bb3badfa4c3",
+          "retained": false,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        },
+        {
+          "entryId": "legacy.en.0568",
+          "before": "0e3e08ab3c771a551945b567f310a671761dd81282ed03d56a34faec13e32816",
+          "after": "47783672555878335606f7c8cd48c4b7bc892729381b375135d237968e33679a",
+          "retained": false,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        }
+      ],
+      "rawSourceOnly": true,
+      "retainedDirect": 5,
+      "retainedVague": 8,
+      "exactHistoricalSignatures": true,
+      "sourceMirrorFields": 12,
+      "sourceProjectionsMatch": true,
+      "excludedAlreadyHistoricalSuccessors": [
+        "legacy.en.0569",
+        "legacy.en.0570",
+        "legacy.en.0571"
+      ],
+      "originalBuildEvidenceOnly": true,
+      "fullBuild": false,
+      "GithubQA": false,
+      "deviceLive": false
+    },
+    "next": {
+      "ref": "drafts/clues/en/clue-en-home-29-20261222",
+      "head": "9fdb249552cba6b7612e4d4c133c3764814dc57a",
+      "blob": "b85069a27283204d21520617edee854fa81e06bd",
+      "entryIds": [
+        "legacy.en.0575",
+        "legacy.en.0577"
+      ],
+      "note": "fresh read and dedup before preparation; no activation."
+    }
   }
 }
