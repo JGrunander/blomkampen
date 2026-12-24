@@ -229,5 +229,1433 @@
       "status": "held-for-typed-source-handoff",
       "activationApproved": false
     }
-  ]
+  ],
+  "recoveryCheckpoint20261224T1316": {
+    "scheduledLocal": "2026-12-24T13:16:00+01:00",
+    "role": ":16 Huvudspel",
+    "rotation": "Udda schematimme, redan producerade engelska/svenska ledtrådar – bara EN i detta paket",
+    "main": "a59f30e925a764962940788e00b29546ee0b81d2",
+    "previousDraftHead": "c7beaf719afeb804ab95a7583f3ebafe8031c47c",
+    "previousManifestBlob": "9b338082951bf11f024ea9e96b720dc67f708b1e",
+    "journalReadThrough": 8032394615,
+    "previousOwnCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8031307445",
+    "status": "conditional-exact-existing-source-delta-await-authorized-F-clues-receiver-and-release-grinds",
+    "newAuthoredText": 0,
+    "newWords": 0,
+    "recoveredExistingDirectFields": 3,
+    "recoveredExistingVagueFields": 1,
+    "conditionalFieldIds": [
+      "legacy.en.0483:hint",
+      "legacy.en.0483:vagueHint",
+      "legacy.en.0487:hint",
+      "legacy.en.0489:hint"
+    ],
+    "holdFields": [],
+    "currentGameplayLabels": [
+      {
+        "entryId": "legacy.en.0483",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Fighting with gloves in a ring.",
+        "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+        "conceptId": "legacy.sv.0483",
+        "word": "BOXING",
+        "acceptedAnswers": [
+          "BOXING"
+        ],
+        "legacyRecordedDifficulty": "easy",
+        "currentGameplayLevel": "easy",
+        "currentSignature": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0",
+        "proposedSignature": "55f2efb98beb892ae6567024e3bc7991531eec644e3a3b82900ef61371d3bf99",
+        "status": "conditional-exact-source-preparation-await-authorized-receiver-and-full-QA"
+      },
+      {
+        "entryId": "legacy.en.0483",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+        "next": "Two competitors wear padded gloves while ropes surround the square place where they compete.",
+        "conceptId": "legacy.sv.0483",
+        "word": "BOXING",
+        "acceptedAnswers": [
+          "BOXING"
+        ],
+        "legacyRecordedDifficulty": "easy",
+        "currentGameplayLevel": "easy",
+        "currentSignature": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0",
+        "proposedSignature": "55f2efb98beb892ae6567024e3bc7991531eec644e3a3b82900ef61371d3bf99",
+        "status": "conditional-exact-source-preparation-await-authorized-receiver-and-full-QA"
+      },
+      {
+        "entryId": "legacy.en.0487",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Ball game in water with goals",
+        "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+        "conceptId": "legacy.sv.0487",
+        "word": "WATER POLO",
+        "acceptedAnswers": [
+          "WATER POLO"
+        ],
+        "legacyRecordedDifficulty": "hard",
+        "currentGameplayLevel": "medium",
+        "currentSignature": "e04fefb2f21a48abbb91e3ce0232f8ce48ec1251e19167c3a7fd59a8a35a4970",
+        "proposedSignature": "3d1ca91e6ec68fb2c9c47f7a7c9e4778b5c60d2a36270d21db0fe8eb76fbd286",
+        "status": "conditional-exact-source-preparation-await-authorized-receiver-and-full-QA"
+      },
+      {
+        "entryId": "legacy.en.0489",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Shooting arrows at a target",
+        "next": "A sport in which you use a bow to shoot arrows at a target.",
+        "conceptId": "shared.extra.archery",
+        "word": "ARCHERY",
+        "acceptedAnswers": [
+          "ARCHERY"
+        ],
+        "legacyRecordedDifficulty": "hard",
+        "currentGameplayLevel": "hard",
+        "currentSignature": "e363121af21ed7d4cacc4e3b7b686b6513fd73c94c27a97392dd328c6d6bdd91",
+        "proposedSignature": "dbb4c5d1c5932cab4bb4351b3459b137e039f24c9038162b02677a78cb536fbd",
+        "status": "conditional-exact-source-preparation-await-authorized-receiver-and-full-QA"
+      }
+    ],
+    "levelNotes": "Root changes[].level is the historical binary editorial difficulty, not the current gameplay level. Use currentGameplayLevel in this checkpoint (word-levels.json and gameplayWordLevel). No game-level change proposed.",
+    "sourceProof": [
+      {
+        "path": "content/source/existing-review/en.json",
+        "originalBase": {
+          "ref": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+          "blob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70"
+        },
+        "originalHead": {
+          "ref": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+          "blob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea"
+        },
+        "before": {
+          "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "sha256": "727df636d4af12263becf98f26b3f809030f0ca233683866a86701b97856218c"
+        },
+        "afterPrepared": {
+          "blob": "d0365d1a89ca89a2344046c9aecd3f7dae0cfc7c",
+          "sha256": "c250861ac37d87ec44aa0b7da52fabeaa805ba04f0a5935a9ba56cb7db9f8e70"
+        },
+        "historicalReconstructionExact": true,
+        "delta": [
+          {
+            "originalPointer": "/89/hint",
+            "pointer": "/89/hint",
+            "operation": "replace",
+            "previous": "Ball game in water with goals",
+            "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "sourceEntryId": "legacy.en.0487",
+            "mapping": {
+              "kind": "canonical-native",
+              "entryId": "legacy.en.0487",
+              "field": "hint",
+              "conceptId": "legacy.sv.0487",
+              "displayWord": "WATERPOLO",
+              "replacementDisplayWord": "WATER POLO"
+            }
+          },
+          {
+            "originalPointer": "/457/hint",
+            "pointer": "/457/hint",
+            "operation": "replace",
+            "previous": "Fighting with gloves in a ring.",
+            "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "sourceEntryId": "legacy.en.0483",
+            "mapping": {
+              "kind": "canonical-native",
+              "entryId": "legacy.en.0483",
+              "field": "hint",
+              "conceptId": "legacy.sv.0483",
+              "displayWord": "BOXING"
+            }
+          },
+          {
+            "originalPointer": "/457/vagueHint",
+            "pointer": "/457/vagueHint",
+            "operation": "replace",
+            "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+            "next": "Two competitors wear padded gloves while ropes surround the square place where they compete.",
+            "sourceEntryId": "legacy.en.0483",
+            "mapping": {
+              "kind": "canonical-native",
+              "entryId": "legacy.en.0483",
+              "field": "vagueHint",
+              "conceptId": "legacy.sv.0483",
+              "displayWord": "BOXING"
+            }
+          },
+          {
+            "originalPointer": "/462/hint",
+            "pointer": "/462/hint",
+            "operation": "replace",
+            "previous": "Shooting arrows at a target",
+            "next": "A sport in which you use a bow to shoot arrows at a target.",
+            "sourceEntryId": "legacy.en.0489",
+            "mapping": {
+              "kind": "canonical-native",
+              "entryId": "legacy.en.0489",
+              "field": "hint",
+              "conceptId": "shared.extra.archery",
+              "displayWord": "ARCHERY"
+            }
+          }
+        ]
+      },
+      {
+        "path": "content/source/danish-22.json",
+        "originalBase": {
+          "ref": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+          "blob": "f9b59a6e88fdab9ee9f8a1cce3fa8edb4e92d434"
+        },
+        "originalHead": {
+          "ref": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+          "blob": "94e2d511a9a3a90b187a2a0118d5e0a1e11e25a9"
+        },
+        "before": {
+          "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+          "blob": "87d130e7d371f4b3ac6fbd25deb501ee17e0efd2",
+          "sha256": "0b43a59eb31ff07e553a3d30c3c60a02882a0076ded87ac22ca36565aaae1b95"
+        },
+        "afterPrepared": {
+          "blob": "f1bf0804d2ba40129059c9c83ada08ef5ac0b8f4",
+          "sha256": "d8a631590095a9de388a569da4497fcccf9e903d2a892ffb8b5fe44780575bcf"
+        },
+        "historicalReconstructionExact": true,
+        "delta": [
+          {
+            "originalPointer": "/entries/22/pairs/en/hint",
+            "pointer": "/entries/22/pairs/en/hint",
+            "operation": "replace",
+            "previous": "Fighting with gloves in a ring.",
+            "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "sourceEntryId": "legacy.en.0483",
+            "mapping": {
+              "kind": "historical-companion",
+              "entryId": "danish.sports.22",
+              "field": "hint",
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0483",
+              "expectedSourceAnswer": "BOXING",
+              "conceptId": "legacy.sv.0483",
+              "word": "BOKSNING"
+            }
+          },
+          {
+            "originalPointer": "/entries/22/pairs/en/vagueHint",
+            "pointer": "/entries/22/pairs/en/vagueHint",
+            "operation": "replace",
+            "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+            "next": "Two competitors wear padded gloves while ropes surround the square place where they compete.",
+            "sourceEntryId": "legacy.en.0483",
+            "mapping": {
+              "kind": "historical-companion",
+              "entryId": "danish.sports.22",
+              "field": "vagueHint",
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0483",
+              "expectedSourceAnswer": "BOXING",
+              "conceptId": "legacy.sv.0483",
+              "word": "BOKSNING"
+            }
+          },
+          {
+            "originalPointer": "/entries/26/pairs/en/hint",
+            "pointer": "/entries/26/pairs/en/hint",
+            "operation": "replace",
+            "previous": "Ball game in water with goals.",
+            "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "sourceEntryId": "legacy.en.0487",
+            "mapping": {
+              "kind": "historical-companion",
+              "entryId": "danish.sports.26",
+              "field": "hint",
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0487",
+              "expectedSourceAnswer": "WATER POLO",
+              "conceptId": "legacy.sv.0487",
+              "word": "VANDPOLO"
+            }
+          },
+          {
+            "originalPointer": "/entries/28/pairs/en/hint",
+            "pointer": "/entries/28/pairs/en/hint",
+            "operation": "replace",
+            "previous": "Shooting arrows at a target.",
+            "next": "A sport in which you use a bow to shoot arrows at a target.",
+            "sourceEntryId": "legacy.en.0489",
+            "mapping": {
+              "kind": "historical-companion",
+              "entryId": "danish.sports.28",
+              "field": "hint",
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0489",
+              "expectedSourceAnswer": "ARCHERY",
+              "conceptId": "shared.extra.archery",
+              "word": "BUESKYDNING"
+            }
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "originalBase": {
+          "ref": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+          "blob": "b1a96b0ce406a1938ccc6018f3ceadd8981a206f"
+        },
+        "originalHead": {
+          "ref": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+          "blob": "781440bfd245dd2526416ed06df6dbef9fe70401"
+        },
+        "before": {
+          "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+          "blob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "sha256": "a13dfc862f21cd0fdab822a777c984758eaff55126737da5b57d17f7cecfa11c"
+        },
+        "afterPrepared": {
+          "blob": "ae82e9e1851cf012e9916ba157e4adc26a003c23",
+          "sha256": "6667b75d224e05751648f8be7273081d0a9ad3ff1b13ebd71ca1196b70f27f8c"
+        },
+        "historicalReconstructionExact": true,
+        "delta": [
+          {
+            "originalPointer": "/entries/125",
+            "pointer": "/entries/49",
+            "operation": "add",
+            "next": {
+              "entryId": "legacy.en.0483",
+              "previous": {
+                "reviewedEntrySignatures": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0",
+                "secondReviewSignatures": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0"
+              },
+              "current": "55f2efb98beb892ae6567024e3bc7991531eec644e3a3b82900ef61371d3bf99",
+              "historicalComparisonSignature": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0",
+              "decision": "Ersätter det korta kampfragmentet med en fullständig barnvänlig direktdefinition av boxning mellan två personer med vadderade handskar i en ring; den vaga ledtråden blir en konkret scen med handskar, rep och tävlingsyta."
+            },
+            "sourceEntryId": "legacy.en.0483",
+            "mapping": {
+              "kind": "review-successor",
+              "entryId": "legacy.en.0483"
+            }
+          },
+          {
+            "originalPointer": "/entries/126",
+            "pointer": "/entries/50",
+            "operation": "add",
+            "next": {
+              "entryId": "legacy.en.0487",
+              "previous": {
+                "reviewedEntrySignatures": "e04fefb2f21a48abbb91e3ce0232f8ce48ec1251e19167c3a7fd59a8a35a4970",
+                "secondReviewSignatures": "e04fefb2f21a48abbb91e3ce0232f8ce48ec1251e19167c3a7fd59a8a35a4970"
+              },
+              "current": "3d1ca91e6ec68fb2c9c47f7a7c9e4778b5c60d2a36270d21db0fe8eb76fbd286",
+              "historicalComparisonSignature": "e04fefb2f21a48abbb91e3ce0232f8ce48ec1251e19167c3a7fd59a8a35a4970",
+              "decision": "Ersätter substantivfragmentet med en fullständig direktdefinition av lagsporten i vatten där spelare passar en boll och försöker göra mål; den separata flytande passnings- och skottsituationen behålls som vag ledtråd."
+            },
+            "sourceEntryId": "legacy.en.0487",
+            "mapping": {
+              "kind": "review-successor",
+              "entryId": "legacy.en.0487"
+            }
+          },
+          {
+            "originalPointer": "/entries/127",
+            "pointer": "/entries/51",
+            "operation": "add",
+            "next": {
+              "entryId": "legacy.en.0489",
+              "previous": {
+                "reviewedEntrySignatures": "e363121af21ed7d4cacc4e3b7b686b6513fd73c94c27a97392dd328c6d6bdd91",
+                "secondReviewSignatures": "e363121af21ed7d4cacc4e3b7b686b6513fd73c94c27a97392dd328c6d6bdd91"
+              },
+              "current": "dbb4c5d1c5932cab4bb4351b3459b137e039f24c9038162b02677a78cb536fbd",
+              "historicalComparisonSignature": "e363121af21ed7d4cacc4e3b7b686b6513fd73c94c27a97392dd328c6d6bdd91",
+              "decision": "Ersätter verbfragmentet med en fullständig direktdefinition av sporten där en båge används för att skjuta pilar mot en måltavla; den separata båg-, sträng- och pilsituationen behålls som vag ledtråd."
+            },
+            "sourceEntryId": "legacy.en.0489",
+            "mapping": {
+              "kind": "review-successor",
+              "entryId": "legacy.en.0489"
+            }
+          }
+        ]
+      }
+    ],
+    "fullHistoricalSourceProof": [
+      {
+        "path": "docs/content-review/current-workstream.json",
+        "originalBase": "59ed5ffcb624022468ffb5c4894fbe79963b7416",
+        "originalHead": "8f1258a1d86813d72305d49f08e5194118039ecd",
+        "exactOriginal": true,
+        "deltaKeys": [
+          "languageContinuation",
+          "ordinaryWorkstream20261112"
+        ]
+      },
+      {
+        "path": "docs/content-review/overview-runs.json",
+        "originalBase": "0810c6b0207806421d5e947c6a7b37f3204d0f7c",
+        "originalHead": "c1316c733519c64c1ab7611a3a08ac72e30e9cc0",
+        "exactOriginal": true,
+        "deltaKeys": {
+          "beforeRows": 356,
+          "afterRows": 357,
+          "newRows": [
+            "englishLaunchSportsClues04_20261217"
+          ]
+        }
+      }
+    ],
+    "signatureAndLevelProof": [
+      {
+        "entryId": "legacy.en.0483",
+        "word": "BOXING",
+        "conceptId": "legacy.sv.0483",
+        "accepted": [
+          "BOXING"
+        ],
+        "level": "easy",
+        "before": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0",
+        "after": "55f2efb98beb892ae6567024e3bc7991531eec644e3a3b82900ef61371d3bf99",
+        "decision": {
+          "reviewedEntrySignatures": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0",
+          "secondReviewSignatures": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0"
+        },
+        "successor": {
+          "entryId": "legacy.en.0483",
+          "previous": {
+            "reviewedEntrySignatures": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0",
+            "secondReviewSignatures": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0"
+          },
+          "current": "55f2efb98beb892ae6567024e3bc7991531eec644e3a3b82900ef61371d3bf99",
+          "historicalComparisonSignature": "9a6bb6e82cd637ade5aeba871f641225caa0fcaa9a406efa6b6fc2285f001ca0",
+          "decision": "Ersätter det korta kampfragmentet med en fullständig barnvänlig direktdefinition av boxning mellan två personer med vadderade handskar i en ring; den vaga ledtråden blir en konkret scen med handskar, rep och tävlingsyta."
+        }
+      },
+      {
+        "entryId": "legacy.en.0487",
+        "word": "WATER POLO",
+        "conceptId": "legacy.sv.0487",
+        "accepted": [
+          "WATER POLO"
+        ],
+        "level": "medium",
+        "before": "e04fefb2f21a48abbb91e3ce0232f8ce48ec1251e19167c3a7fd59a8a35a4970",
+        "after": "3d1ca91e6ec68fb2c9c47f7a7c9e4778b5c60d2a36270d21db0fe8eb76fbd286",
+        "decision": {
+          "reviewedEntrySignatures": "e04fefb2f21a48abbb91e3ce0232f8ce48ec1251e19167c3a7fd59a8a35a4970",
+          "secondReviewSignatures": "e04fefb2f21a48abbb91e3ce0232f8ce48ec1251e19167c3a7fd59a8a35a4970"
+        },
+        "successor": {
+          "entryId": "legacy.en.0487",
+          "previous": {
+            "reviewedEntrySignatures": "e04fefb2f21a48abbb91e3ce0232f8ce48ec1251e19167c3a7fd59a8a35a4970",
+            "secondReviewSignatures": "e04fefb2f21a48abbb91e3ce0232f8ce48ec1251e19167c3a7fd59a8a35a4970"
+          },
+          "current": "3d1ca91e6ec68fb2c9c47f7a7c9e4778b5c60d2a36270d21db0fe8eb76fbd286",
+          "historicalComparisonSignature": "e04fefb2f21a48abbb91e3ce0232f8ce48ec1251e19167c3a7fd59a8a35a4970",
+          "decision": "Ersätter substantivfragmentet med en fullständig direktdefinition av lagsporten i vatten där spelare passar en boll och försöker göra mål; den separata flytande passnings- och skottsituationen behålls som vag ledtråd."
+        }
+      },
+      {
+        "entryId": "legacy.en.0489",
+        "word": "ARCHERY",
+        "conceptId": "shared.extra.archery",
+        "accepted": [
+          "ARCHERY"
+        ],
+        "level": "hard",
+        "before": "e363121af21ed7d4cacc4e3b7b686b6513fd73c94c27a97392dd328c6d6bdd91",
+        "after": "dbb4c5d1c5932cab4bb4351b3459b137e039f24c9038162b02677a78cb536fbd",
+        "decision": {
+          "reviewedEntrySignatures": "e363121af21ed7d4cacc4e3b7b686b6513fd73c94c27a97392dd328c6d6bdd91",
+          "secondReviewSignatures": "e363121af21ed7d4cacc4e3b7b686b6513fd73c94c27a97392dd328c6d6bdd91"
+        },
+        "successor": {
+          "entryId": "legacy.en.0489",
+          "previous": {
+            "reviewedEntrySignatures": "e363121af21ed7d4cacc4e3b7b686b6513fd73c94c27a97392dd328c6d6bdd91",
+            "secondReviewSignatures": "e363121af21ed7d4cacc4e3b7b686b6513fd73c94c27a97392dd328c6d6bdd91"
+          },
+          "current": "dbb4c5d1c5932cab4bb4351b3459b137e039f24c9038162b02677a78cb536fbd",
+          "historicalComparisonSignature": "e363121af21ed7d4cacc4e3b7b686b6513fd73c94c27a97392dd328c6d6bdd91",
+          "decision": "Ersätter verbfragmentet med en fullständig direktdefinition av sporten där en båge används för att skjuta pilar mot en måltavla; den separata båg-, sträng- och pilsituationen behålls som vag ledtråd."
+        }
+      }
+    ],
+    "rawPeerProjection": {
+      "scope": "186 raw catalog entries in exact concept/support-link closure across five packages; 171 current editorial corrections, targeted rather than full built bank",
+      "rawCatalogBlobs": [
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+        },
+        {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+        },
+        {
+          "path": "src/content/catalog/entries-02.json",
+          "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe"
+        },
+        {
+          "path": "src/content/catalog/entries-03.json",
+          "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd"
+        },
+        {
+          "path": "src/content/catalog/entries-04.json",
+          "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+        },
+        {
+          "path": "src/content/catalog/entries-05.json",
+          "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f"
+        },
+        {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+        },
+        {
+          "path": "src/content/catalog/entries-07.json",
+          "blob": "a86a32455e15df46b6ddd1e86f93ec7ca6b8fcd4"
+        },
+        {
+          "path": "src/content/catalog/entries-08.json",
+          "blob": "6eb51809d87362306b584d2cd2d90900297c9340"
+        },
+        {
+          "path": "src/content/catalog/entries-09.json",
+          "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+        },
+        {
+          "path": "src/content/catalog/entries-10.json",
+          "blob": "eebe68d04fd94dbf109545846b6c536a8d66cf7f"
+        },
+        {
+          "path": "src/content/catalog/entries-11.json",
+          "blob": "b1787e4cf91c98dfc4791727bee9271216e7f608"
+        },
+        {
+          "path": "src/content/catalog/entries-12.json",
+          "blob": "0624e61f7b42e4d272ffc6f5e20c85c5f8cd51c7"
+        },
+        {
+          "path": "src/content/catalog/entries-13.json",
+          "blob": "73db9aeae2c18e6eaca41c6e1ff56f43b3605410"
+        },
+        {
+          "path": "src/content/catalog/entries-14.json",
+          "blob": "208c45d046da3de39c2f71d26b4f5b4ed15255d5"
+        },
+        {
+          "path": "src/content/catalog/entries-15.json",
+          "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58"
+        },
+        {
+          "path": "src/content/catalog/entries-16.json",
+          "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+        },
+        {
+          "path": "src/content/catalog/entries-17.json",
+          "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8"
+        }
+      ],
+      "correctionSources": [
+        {
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+        },
+        {
+          "path": "content/source/existing-review/sr.json",
+          "blob": "7b0a71ec4df9f4c8d6dcc2f55e01101b33b1097e"
+        },
+        {
+          "path": "content/source/existing-review/de.json",
+          "blob": "c9e6375bce66f7909bb2c39e78a6987384d040dc"
+        },
+        {
+          "path": "content/source/existing-review/es.json",
+          "blob": "2a776ee2f0351b44a96e71e1d850a8857a2ac5d2"
+        },
+        {
+          "path": "content/source/existing-review/zh-Hans.json",
+          "blob": "470293794a11ae17f6407290a2b01170d13ba9de"
+        },
+        {
+          "path": "content/source/existing-review/ja.json",
+          "blob": "860aa2a06499987fa89d6f221c5ac4e2220edf2a"
+        },
+        {
+          "path": "content/source/existing-review/ko.json",
+          "blob": "f8f898b4f402a3deaceab781ac7c2123f5d3395f"
+        },
+        {
+          "path": "content/source/existing-review/fr.json",
+          "blob": "408d442846de89150d128cda5469db5860e5e328"
+        },
+        {
+          "path": "content/source/existing-review/grammar.json",
+          "blob": "03c13a03ee9021b7cd998c65c02696b9afe60722"
+        },
+        {
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+        }
+      ],
+      "changedRawFields": [
+        {
+          "entryId": "legacy.sv.0483",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Fighting with gloves in a ring.",
+          "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring."
+        },
+        {
+          "entryId": "legacy.sv.0483",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+          "next": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+        },
+        {
+          "entryId": "legacy.sv.0487",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Ball game in water with goals",
+          "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal."
+        },
+        {
+          "entryId": "legacy.en.0483",
+          "pointer": "/hint",
+          "previous": "Fighting with gloves in a ring.",
+          "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring."
+        },
+        {
+          "entryId": "legacy.en.0483",
+          "pointer": "/vagueHint",
+          "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+          "next": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+        },
+        {
+          "entryId": "legacy.en.0487",
+          "pointer": "/hint",
+          "previous": "Ball game in water with goals",
+          "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal."
+        },
+        {
+          "entryId": "legacy.en.0489",
+          "pointer": "/hint",
+          "previous": "Shooting arrows at a target",
+          "next": "A sport in which you use a bow to shoot arrows at a target."
+        },
+        {
+          "entryId": "legacy.sr.0483",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Fighting with gloves in a ring.",
+          "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring."
+        },
+        {
+          "entryId": "legacy.sr.0483",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+          "next": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+        },
+        {
+          "entryId": "legacy.sr.0487",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Ball game in water with goals",
+          "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal."
+        },
+        {
+          "entryId": "legacy.sr.0489",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Shooting arrows at a target",
+          "next": "A sport in which you use a bow to shoot arrows at a target."
+        },
+        {
+          "entryId": "extension.fr.sv.0483",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Fighting with gloves in a ring.",
+          "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring."
+        },
+        {
+          "entryId": "extension.fr.sv.0483",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+          "next": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+        },
+        {
+          "entryId": "extension.fr.sv.0487",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Ball game in water with goals",
+          "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal."
+        },
+        {
+          "entryId": "extension.fr.en.0489",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Shooting arrows at a target",
+          "next": "A sport in which you use a bow to shoot arrows at a target."
+        },
+        {
+          "entryId": "shared.next.0483.de",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Fighting with gloves in a ring.",
+          "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring."
+        },
+        {
+          "entryId": "shared.next.0483.de",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+          "next": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+        },
+        {
+          "entryId": "shared.next.0483.es",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Fighting with gloves in a ring.",
+          "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring."
+        },
+        {
+          "entryId": "shared.next.0483.es",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+          "next": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+        },
+        {
+          "entryId": "shared.next.0483.zh-Hans",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Fighting with gloves in a ring.",
+          "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring."
+        },
+        {
+          "entryId": "shared.next.0483.zh-Hans",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+          "next": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+        },
+        {
+          "entryId": "shared.next.0483.ja",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Fighting with gloves in a ring.",
+          "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring."
+        },
+        {
+          "entryId": "shared.next.0483.ja",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+          "next": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+        },
+        {
+          "entryId": "shared.next.0483.ko",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Fighting with gloves in a ring.",
+          "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring."
+        },
+        {
+          "entryId": "shared.next.0483.ko",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+          "next": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+        },
+        {
+          "entryId": "shared.next.0487.de",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Ball game in water with goals",
+          "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal."
+        },
+        {
+          "entryId": "shared.next.0487.es",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Ball game in water with goals",
+          "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal."
+        },
+        {
+          "entryId": "shared.next.0487.zh-Hans",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Ball game in water with goals",
+          "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal."
+        },
+        {
+          "entryId": "shared.next.0487.ja",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Ball game in water with goals",
+          "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal."
+        },
+        {
+          "entryId": "shared.next.0487.ko",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Ball game in water with goals",
+          "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal."
+        },
+        {
+          "entryId": "shared.extra.archery.sv",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Shooting arrows at a target",
+          "next": "A sport in which you use a bow to shoot arrows at a target."
+        },
+        {
+          "entryId": "shared.next.archery.de",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Shooting arrows at a target",
+          "next": "A sport in which you use a bow to shoot arrows at a target."
+        },
+        {
+          "entryId": "shared.next.archery.es",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Shooting arrows at a target",
+          "next": "A sport in which you use a bow to shoot arrows at a target."
+        },
+        {
+          "entryId": "shared.next.archery.zh-Hans",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Shooting arrows at a target",
+          "next": "A sport in which you use a bow to shoot arrows at a target."
+        },
+        {
+          "entryId": "shared.next.archery.ja",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Shooting arrows at a target",
+          "next": "A sport in which you use a bow to shoot arrows at a target."
+        },
+        {
+          "entryId": "shared.next.archery.ko",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Shooting arrows at a target",
+          "next": "A sport in which you use a bow to shoot arrows at a target."
+        },
+        {
+          "entryId": "legacy.sv.0483.fi",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Fighting with gloves in a ring.",
+          "next": "A sport in which two people wearing padded gloves try to hit each other inside a ring."
+        },
+        {
+          "entryId": "legacy.sv.0483.fi",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "Padded gloves and a roped ring are characteristic of the sport.",
+          "next": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+        },
+        {
+          "entryId": "legacy.sv.0487.fi",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Ball game in water with goals",
+          "next": "A team sport played in water, where players pass a ball and try to score in the other team's goal."
+        },
+        {
+          "entryId": "shared.extra.archery.fi",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Shooting arrows at a target",
+          "next": "A sport in which you use a bow to shoot arrows at a target."
+        }
+      ]
+    },
+    "partialLookupProof": {
+      "scriptBlobs": [
+        {
+          "path": "src/content/word-levels.json",
+          "sha": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "actual": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        {
+          "path": "src/utils/wordLevels.ts",
+          "sha": "f5fab793f54800a8074f7651db3370b844c7a9ed",
+          "actual": "f5fab793f54800a8074f7651db3370b844c7a9ed"
+        },
+        {
+          "path": "scripts/review-existing-content.cjs",
+          "sha": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+          "actual": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+        },
+        {
+          "path": "scripts/audit-existing-content.cjs",
+          "sha": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+          "actual": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13"
+        },
+        {
+          "path": "src/content/exercises.ts",
+          "sha": "894660877a41fcd71137856a7978cd75be774eb8",
+          "actual": "894660877a41fcd71137856a7978cd75be774eb8"
+        },
+        {
+          "path": "src/content/grammarReview.ts",
+          "sha": "2a6d0cf0e353567c3ec940ca3331107f0719e390",
+          "actual": "2a6d0cf0e353567c3ec940ca3331107f0719e390"
+        }
+      ],
+      "changedEnglishLookupPairs": [
+        {
+          "key": "legacy.sv.0483|en",
+          "previous": {
+            "hint": "Fighting with gloves in a ring.",
+            "vagueHint": "Padded gloves and a roped ring are characteristic of the sport."
+          },
+          "next": {
+            "hint": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "vagueHint": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+          }
+        },
+        {
+          "key": "legacy.sv.0487|en",
+          "previous": {
+            "hint": "Ball game in water with goals",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          },
+          "next": {
+            "hint": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          }
+        },
+        {
+          "key": "legacy.en.0483|en",
+          "previous": {
+            "hint": "Fighting with gloves in a ring.",
+            "vagueHint": "Padded gloves and a roped ring are characteristic of the sport."
+          },
+          "next": {
+            "hint": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "vagueHint": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+          }
+        },
+        {
+          "key": "legacy.en.0487|en",
+          "previous": {
+            "hint": "Ball game in water with goals",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          },
+          "next": {
+            "hint": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          }
+        },
+        {
+          "key": "legacy.en.0489|en",
+          "previous": {
+            "hint": "Shooting arrows at a target",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          },
+          "next": {
+            "hint": "A sport in which you use a bow to shoot arrows at a target.",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          }
+        },
+        {
+          "key": "legacy.sr.0483|en",
+          "previous": {
+            "hint": "Fighting with gloves in a ring.",
+            "vagueHint": "Padded gloves and a roped ring are characteristic of the sport."
+          },
+          "next": {
+            "hint": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "vagueHint": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+          }
+        },
+        {
+          "key": "legacy.sr.0487|en",
+          "previous": {
+            "hint": "Ball game in water with goals",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          },
+          "next": {
+            "hint": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          }
+        },
+        {
+          "key": "legacy.sr.0489|en",
+          "previous": {
+            "hint": "Shooting arrows at a target",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          },
+          "next": {
+            "hint": "A sport in which you use a bow to shoot arrows at a target.",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          }
+        },
+        {
+          "key": "extension.fr.sv.0483|en",
+          "previous": {
+            "hint": "Fighting with gloves in a ring.",
+            "vagueHint": "Padded gloves and a roped ring are characteristic of the sport."
+          },
+          "next": {
+            "hint": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "vagueHint": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+          }
+        },
+        {
+          "key": "extension.fr.sv.0487|en",
+          "previous": {
+            "hint": "Ball game in water with goals",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          },
+          "next": {
+            "hint": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          }
+        },
+        {
+          "key": "extension.fr.en.0489|en",
+          "previous": {
+            "hint": "Shooting arrows at a target",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          },
+          "next": {
+            "hint": "A sport in which you use a bow to shoot arrows at a target.",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          }
+        },
+        {
+          "key": "shared.next.0483.de|en",
+          "previous": {
+            "hint": "Fighting with gloves in a ring.",
+            "vagueHint": "Padded gloves and a roped ring are characteristic of the sport."
+          },
+          "next": {
+            "hint": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "vagueHint": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+          }
+        },
+        {
+          "key": "shared.next.0483.es|en",
+          "previous": {
+            "hint": "Fighting with gloves in a ring.",
+            "vagueHint": "Padded gloves and a roped ring are characteristic of the sport."
+          },
+          "next": {
+            "hint": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "vagueHint": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+          }
+        },
+        {
+          "key": "shared.next.0483.zh-Hans|en",
+          "previous": {
+            "hint": "Fighting with gloves in a ring.",
+            "vagueHint": "Padded gloves and a roped ring are characteristic of the sport."
+          },
+          "next": {
+            "hint": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "vagueHint": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+          }
+        },
+        {
+          "key": "shared.next.0483.ja|en",
+          "previous": {
+            "hint": "Fighting with gloves in a ring.",
+            "vagueHint": "Padded gloves and a roped ring are characteristic of the sport."
+          },
+          "next": {
+            "hint": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "vagueHint": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+          }
+        },
+        {
+          "key": "shared.next.0483.ko|en",
+          "previous": {
+            "hint": "Fighting with gloves in a ring.",
+            "vagueHint": "Padded gloves and a roped ring are characteristic of the sport."
+          },
+          "next": {
+            "hint": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "vagueHint": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+          }
+        },
+        {
+          "key": "shared.next.0487.de|en",
+          "previous": {
+            "hint": "Ball game in water with goals",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          },
+          "next": {
+            "hint": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          }
+        },
+        {
+          "key": "shared.next.0487.es|en",
+          "previous": {
+            "hint": "Ball game in water with goals",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          },
+          "next": {
+            "hint": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          }
+        },
+        {
+          "key": "shared.next.0487.zh-Hans|en",
+          "previous": {
+            "hint": "Ball game in water with goals",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          },
+          "next": {
+            "hint": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          }
+        },
+        {
+          "key": "shared.next.0487.ja|en",
+          "previous": {
+            "hint": "Ball game in water with goals",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          },
+          "next": {
+            "hint": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          }
+        },
+        {
+          "key": "shared.next.0487.ko|en",
+          "previous": {
+            "hint": "Ball game in water with goals",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          },
+          "next": {
+            "hint": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          }
+        },
+        {
+          "key": "shared.extra.archery.sv|en",
+          "previous": {
+            "hint": "Shooting arrows at a target",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          },
+          "next": {
+            "hint": "A sport in which you use a bow to shoot arrows at a target.",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          }
+        },
+        {
+          "key": "shared.next.archery.de|en",
+          "previous": {
+            "hint": "Shooting arrows at a target",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          },
+          "next": {
+            "hint": "A sport in which you use a bow to shoot arrows at a target.",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          }
+        },
+        {
+          "key": "shared.next.archery.es|en",
+          "previous": {
+            "hint": "Shooting arrows at a target",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          },
+          "next": {
+            "hint": "A sport in which you use a bow to shoot arrows at a target.",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          }
+        },
+        {
+          "key": "shared.next.archery.zh-Hans|en",
+          "previous": {
+            "hint": "Shooting arrows at a target",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          },
+          "next": {
+            "hint": "A sport in which you use a bow to shoot arrows at a target.",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          }
+        },
+        {
+          "key": "shared.next.archery.ja|en",
+          "previous": {
+            "hint": "Shooting arrows at a target",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          },
+          "next": {
+            "hint": "A sport in which you use a bow to shoot arrows at a target.",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          }
+        },
+        {
+          "key": "shared.next.archery.ko|en",
+          "previous": {
+            "hint": "Shooting arrows at a target",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          },
+          "next": {
+            "hint": "A sport in which you use a bow to shoot arrows at a target.",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          }
+        },
+        {
+          "key": "legacy.sv.0483.fi|en",
+          "previous": {
+            "hint": "Fighting with gloves in a ring.",
+            "vagueHint": "Padded gloves and a roped ring are characteristic of the sport."
+          },
+          "next": {
+            "hint": "A sport in which two people wearing padded gloves try to hit each other inside a ring.",
+            "vagueHint": "Two competitors wear padded gloves while ropes surround the square place where they compete."
+          }
+        },
+        {
+          "key": "legacy.sv.0487.fi|en",
+          "previous": {
+            "hint": "Ball game in water with goals",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          },
+          "next": {
+            "hint": "A team sport played in water, where players pass a ball and try to score in the other team's goal.",
+            "vagueHint": "Teammates pass and shoot at goal while staying afloat."
+          }
+        },
+        {
+          "key": "shared.extra.archery.fi|en",
+          "previous": {
+            "hint": "Shooting arrows at a target",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          },
+          "next": {
+            "hint": "A sport in which you use a bow to shoot arrows at a target.",
+            "vagueHint": "A curved bow and a taut string send arrows towards the target."
+          }
+        }
+      ],
+      "changedOtherLanguageLookupPairs": 0,
+      "svLaunchPR730Commutativity": true,
+      "notes": "Local source-level applyCorrections, applyPublishedClueRevisions, signature and exerciseHint. Independently checked historical source projection; not full staged build/adapter, browser, physical iPad, speech or GitHub QA. Finnish patch identity checked by acceptedAnswers[0], the actual applyGrammarReview guard, not display capitalization."
+    },
+    "dedup": {
+      "readAllNamedDrafts": {
+        "clues": 50,
+        "vocabulary": 18
+      },
+      "openPRs": 400,
+      "nonDependabotPRFileLists": 373,
+      "relevantChangedHeadBlobsFetched": 150,
+      "otherDraftExactOrCompetingENFields": 0,
+      "otherDraftReferences": [
+        {
+          "id": "legacy.en.0483",
+          "field": "hint",
+          "b": "drafts/clues/sv/clue-sv-b22-20261221",
+          "idHit": true,
+          "nextHit": false
+        },
+        {
+          "id": "legacy.en.0483",
+          "field": "vagueHint",
+          "b": "drafts/clues/sv/clue-sv-b22-20261221",
+          "idHit": true,
+          "nextHit": false
+        },
+        {
+          "id": "legacy.en.0487",
+          "field": "hint",
+          "b": "drafts/clues/sv/clue-sv-b22-20261221",
+          "idHit": true,
+          "nextHit": false
+        }
+      ],
+      "prChecks": [
+        {
+          "number": 733,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "mergeBase": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "headBlob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "scope": 9,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 733,
+          "path": "content/source/sync-review-successors.json",
+          "mergeBase": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "headBlob": "206333ddb9fbd94b3a555349a928fa18e6fc30c2",
+          "scope": 9,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 730,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "mergeBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "headBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "scope": 9,
+          "changedRelevantKeys": [
+            "legacy.sv.0487"
+          ]
+        },
+        {
+          "number": 730,
+          "path": "content/source/sync-review-successors.json",
+          "mergeBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "baseBlob": "5c8197b88adeab7de20d1df4d61eb3d2df2a6aa2",
+          "headBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "scope": 9,
+          "changedRelevantKeys": [
+            "legacy.sv.0487"
+          ]
+        },
+        {
+          "number": 730,
+          "path": "docs/content-review/current-workstream.json",
+          "mergeBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "baseBlob": "733299b1c51721fcf7a239947bbd24a0606ddd9b",
+          "headBlob": "67e352d72110b8969e6eb2c3f46893199d54b056",
+          "scope": 0,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 729,
+          "path": "docs/content-review/current-workstream.json",
+          "mergeBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "a13595e60bd32dc2112642752012d6d0f18900ab",
+          "baseBlob": "733299b1c51721fcf7a239947bbd24a0606ddd9b",
+          "headBlob": "fb314d12ddce8b794550f09da0f97403be33a267",
+          "scope": 0,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 729,
+          "path": "src/content/word-levels.json",
+          "mergeBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "a13595e60bd32dc2112642752012d6d0f18900ab",
+          "baseBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "headBlob": "ad93dfa8847d0f768b042e5ccc99c657a45f7f1c",
+          "scope": 32,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 679,
+          "path": "docs/content-review/current-workstream.json",
+          "mergeBase": "c87f8b89e42c85ad1ecc8ef7881ef1ca2fccf251",
+          "head": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6",
+          "baseBlob": "f1d62a767e745eeff5c7fe89fc3df323c0b24606",
+          "headBlob": "733299b1c51721fcf7a239947bbd24a0606ddd9b",
+          "scope": 0,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 679,
+          "path": "src/content/word-levels.json",
+          "mergeBase": "c87f8b89e42c85ad1ecc8ef7881ef1ca2fccf251",
+          "head": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6",
+          "baseBlob": "1624be419c4a2f4b67d3baf91a0dca1ea6ae6a2e",
+          "headBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "scope": 32,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review-decisions.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "b94acf6c8a6f83be69680a3262aa114287e1e09d",
+          "headBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/de.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "4b2e1045175fc5c87c5f294ae20c7d434494609a",
+          "headBlob": "266293fcdeb2c80485908c7aa79b0df90577f742",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/en.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "d4b085d2edd1ccac021008d3b4e871c0c17ae7ed",
+          "headBlob": "01e11421b797f54e0263889199772f11da17913a",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/es.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "6cf2cbf7d339a57a6d4d03ff151d1cc5cba074f8",
+          "headBlob": "bcaa46c64f5bc62404d3764230c7f458feaa9d82",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/fr.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "93417319bd7403f82b4b06da8776c9b5b0c4bed6",
+          "headBlob": "ab31e66ce9d0c985e7232235b9f4f9f56ba029f2",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/ja.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "15e6979002b893aa8d248ce49bf691d9bcad1b3c",
+          "headBlob": "f8858caa2b777d431ecfdcfa755efde3b8b1c5ca",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/ko.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "147f5202d37e28be121c0f088667133c39048080",
+          "headBlob": "df94f5f816e861cba69a389e09ee5b6d51ffa5fa",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/sr.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "e86b3aa1fc3a323441233a950f04a4ad8719ce20",
+          "headBlob": "53d4a9f356e5b66cf2c7c33895e82fea25a5f9e1",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/sv.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "5d00b0fd3c3573cf9fafb8581bb3f2bd2eabcee0",
+          "headBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/zh-Hans.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "ab41700fb487404eea208210b18ac82a7446921c",
+          "headBlob": "83493c04d31e1701ed5545f95452e436ce0c5f9f",
+          "scope": 19,
+          "changedRelevantKeys": []
+        }
+      ],
+      "notes": "Actual PR merge-base vs head scoped by stable target/peer; #46 selected source rows/signatures unchanged, #729/#679 selected levels unchanged, #730/#733 Swedish-only launch/related history, #730 selected launch layer commutes in local lookup. B22 Swedish dependency mentions only; no competing EN target. #798 changed independently only image/README on its reserved PR; #804 design separate."
+    },
+    "reviewNotes": "Re-read the verified historical source, prior exact journal, meaning and natural complete direct sentences; direct/vague pairs and exact answer retained except historically changed vague fields SURFING and BOXING. For UNCLE/AUNT the retained sibling/cousin scene is a valid illustrative case, not an exhaustive relationship definition; no new prose authored. Historical journal QA not current approval.",
+    "sharedFiles": "These projections are independent on the exact current main; shared EN source/successor arrays may need sequential re-materialization by authorized receiver. Apply only listed exact field delta, recompute append index and hashes after each actual main change. Never cherry-pick or replay old entire history/current-workstream; history row ID is specified.",
+    "media": "No newly required image, audio, SFX or design material. Existing clue display and speech for exact ID/level/language/routes must be tested at actual production stage. No media creation/integration here.",
+    "handoff": "Existing #731/#794/4a via :00 and sole authorized content receiver when selected clue type and current manual release slot are explicitly supported; Copilot materializes exact scoped source diff and fresh normal GitHub QA/Claude/Joakim approval; no competing release, activation, merge or extra queue. #793 references in the original manifest are historical only.",
+    "scope": "Existing ref only. Historical root payload untouched. This checkpoint is a non-publication workfile; no self approval, no runtime changes, no full QA/live credit.",
+    "next": "Receive exact delta only after current release reservations/etap permit; use latest main/head and verify source, exact signatures, history, target route / and /dela/alla-ord, sv/en and relevant devices before production receipt."
+  }
 }
