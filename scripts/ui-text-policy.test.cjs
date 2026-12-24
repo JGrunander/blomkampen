@@ -159,7 +159,34 @@ test('runs the trusted workflow only for the classifier’s text-package output'
   assert.doesNotMatch(workflow, /^\s*env:\s*\{/mu);
   assert.match(workflow, /run: GITHUB_EVENT_PATH="\$RUNNER_TEMP\/verified-pr-event\.json" node scripts\/ui-text-probe\.cjs/u);
   assert.doesNotMatch(workflow, /(?:contents|pull-requests|checks|actions):\s*write/u);
+  assert.doesNotMatch(workflow, /(?:contents|pull-requests|checks|actions):\s*\*/u);
+  assert.doesNotMatch(workflow, /id-token:\s*write/u);
+  assert.match(workflow, /id-token:\s*none/u);
+  assert.equal((workflow.match(/actions\/checkout@11bd71901bbe5b1630ceea73d27597364c9af683/gu) || []).length, 1);
+  assert.match(workflow, /ref: refs\/heads\/main/u);
+  assert.match(workflow, /persist-credentials: false/u);
+  assert.equal((workflow.match(/actions\/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020/gu) || []).length, 1);
+  assert.doesNotMatch(workflow, /actions\/setup-node@(?:v\d|[^0-9])/u);
+  assert.equal((workflow.match(/\{\{\s*github\.token\s*\}\}/gu) || []).length, 2);
+  assert.equal((workflow.match(/env -u UI_TEXT_API_TOKEN git fetch/gu) || []).length, 2);
+  assert.doesNotMatch(workflow, /^\s*(?!env -u)git fetch --no-tags origin/mu);
   assert.doesNotMatch(workflow, /\$\{\{\s*secrets\./u);
+});
+
+test('removes the dispatch API token from every git environment', () => {
+  const env = {
+    UI_TEXT_API_TOKEN: 'test-token-not-a-credential',
+    GH_TOKEN: 'other-sensitive-value',
+    PATH: process.env.PATH,
+  };
+  const gitEnv = policy.dispatchGitEnv(env);
+  assert.equal('UI_TEXT_API_TOKEN' in gitEnv, false);
+  assert.equal(gitEnv.GH_TOKEN, 'other-sensitive-value');
+  const policySource = fs.readFileSync(
+    path.join(__dirname, 'ui-text-policy.cjs'),
+    'utf8',
+  );
+  assert.match(policySource, /const gitEnv = dispatchGitEnv\(process\.env\);/u);
 });
 
 test('requires a scoped API token and never exposes it in fetch failures', async () => {
@@ -189,6 +216,59 @@ test('requires a scoped API token and never exposes it in fetch failures', async
     global.fetch = previousFetch;
     if (previousToken === undefined) delete process.env.UI_TEXT_API_TOKEN;
     else process.env.UI_TEXT_API_TOKEN = previousToken;
+  }
+});
+
+test('completes createDispatchEvent with exact PR metadata and live git refs', async () => {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'ui-text-dispatch-full-'));
+  const remote = path.join(temp, 'remote.git');
+  const work = path.join(temp, 'work');
+  const git = (...args) => execFileSync('git', args, {
+    cwd: work,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  fs.mkdirSync(work);
+  execFileSync('git', ['init', '--bare', '--quiet', remote], {stdio: 'ignore'});
+  git('init', '--quiet');
+  git('config', 'user.name', 'Dispatch test');
+  git('config', 'user.email', 'dispatch-test@example.invalid');
+  fs.writeFileSync(path.join(work, 'base.txt'), 'base\n');
+  git('add', 'base.txt');
+  git('commit', '--quiet', '-m', 'base', '-m', fixtureCoauthor);
+  const base = git('rev-parse', 'HEAD').trim();
+  git('branch', '-M', 'main');
+  git('remote', 'add', 'origin', remote);
+  git('push', '--quiet', 'origin', `HEAD:refs/heads/main`);
+  fs.writeFileSync(path.join(work, 'head.txt'), 'head\n');
+  git('add', 'head.txt');
+  git('commit', '--quiet', '-m', 'head', '-m', fixtureCoauthor);
+  const head = git('rev-parse', 'HEAD').trim();
+  git('push', '--quiet', 'origin', `HEAD:refs/pull/42/head`);
+  const previousToken = process.env.UI_TEXT_API_TOKEN;
+  const previousFetch = global.fetch;
+  process.env.UI_TEXT_API_TOKEN = 'test-token-not-a-credential';
+  global.fetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      number: 42,
+      state: 'open',
+      merged_at: null,
+      base: {ref: 'main', sha: base, repo: {full_name: 'JGrunander/blomkampen'}},
+      head: {sha: head, repo: {full_name: 'JGrunander/blomkampen'}},
+    }),
+  });
+  try {
+    const event = await policy.createDispatchEvent(
+      work, '42', base, head, 'JGrunander/blomkampen',
+    );
+    assert.equal(event.pull_request.number, 42);
+  } finally {
+    global.fetch = previousFetch;
+    if (previousToken === undefined) delete process.env.UI_TEXT_API_TOKEN;
+    else process.env.UI_TEXT_API_TOKEN = previousToken;
+    fs.rmSync(temp, {recursive: true, force: true});
   }
 });
 
