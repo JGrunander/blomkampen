@@ -5192,5 +5192,341 @@
       "live": "not verified",
       "ownerApproval": "none"
     }
+  },
+  "recoveryCheckpoint20261224T0816": {
+    "scheduledLocal": "2026-12-24T08:16:00+01:00",
+    "role": ":16 Huvudspel",
+    "rotation": "Alla språk, återhämtning sv/en först",
+    "main": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "sourceJournal": 8024432898,
+    "latestJournal": 8024432898,
+    "previousOwnCheckpoint": 8023369921,
+    "scope": "Existing material only, no active QA/integration. #803 TEST EJ MERGE, #798 draft mediepaus. B1/F and owner gates remain.",
+    "dedup": {
+      "clueDraftRefs": 50,
+      "vocabularyDraftRefs": 18,
+      "openPRs": 400,
+      "nonDependabotPRFileLists": 373,
+      "candidateFiles": 3607,
+      "relevantUniqueBlobs": 717,
+      "errors": 0,
+      "otherDraftSameEntryAndField": 0,
+      "screenedExactIDs": 119,
+      "sourceReservations": "No selected primary field reserved by another open PR or latest journal. Existing release reservations unchanged.",
+      "notes": "#730/#733 IDs in remaining inventory only; #729/#679 primary levels match main; #410/#411/#412 older Icelandic start-bank rows not the native EN source change (#09.19 is sv support). #46 exact merge-base 294546f5e1a821044200f9ff0585e424e2498b80 comparison finds 6 peer-only changes (including peer decision signatures), no selected primary source delta. Recheck if any advances.",
+      "primaryLevelProof": {
+        "mainBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+        "pr729Blob": "ad93dfa8847d0f768b042e5ccc99c657a45f7f1c",
+        "pr679Blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+        "allElevenMatch": true
+      }
+    },
+    "newWords": 0,
+    "newClues": 0,
+    "mainActivated": 0,
+    "liveVerified": 0,
+    "remainingByLanguageCategory": "ej mätt",
+    "media": "Text-only; no new media requirements established, no media processing.",
+    "parent": "1a49073202a95da3ee9d08f23c0347489a832fe4",
+    "parentManifestBlob": "a33257781d405118d454f853b2636d3ee76d9ee3",
+    "historicalSource": {
+      "journal": [
+        7668871294,
+        7671183575
+      ],
+      "rawCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+      }
+    },
+    "changes": [
+      {
+        "entryId": "shared.expression.chocolate-cake.sv",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Mjukt sött bakverk som smakar kakao.",
+        "next": "Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.",
+        "conceptId": "shared.expression.chocolate-cake",
+        "word": "CHOKLADKAKA",
+        "level": "hard",
+        "previousSignature": "6629a8a38362b6f28a8e57c8b21732ad2ee89fa57289d651cd764b4ca9a0213b",
+        "nextSignature": "096696485e6769bad7eb9b6ba45e946b6f609bcea7cfb1db2e6348d9db55f344",
+        "decisionSignatures": {
+          "reviewedEntrySignatures": "6629a8a38362b6f28a8e57c8b21732ad2ee89fa57289d651cd764b4ca9a0213b",
+          "secondReviewSignatures": "6629a8a38362b6f28a8e57c8b21732ad2ee89fa57289d651cd764b4ca9a0213b"
+        },
+        "currentPair": {
+          "hint": "Mjukt sött bakverk som smakar kakao.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "reviewedPair": {
+          "hint": "Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.",
+          "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+        },
+        "sourceCatalog": {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        "targetRoutes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "status": "hold",
+        "reason": "Existing distinct linked legacy.sv.0608 uses same desired direct text but different previous value; supportCluesFromEntryId = shared.expression.chocolate-cake.sv. Variant has its own existing checkpoint/HOLD; do not duplicate or blind-activate. Historical shared-ID review is not approval of the variant.",
+        "relatedRef": "drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716",
+        "relatedHead": "6630e79b584886d51c3c95b36716da3c9db91f75",
+        "relatedBlob": "be99769d306e45dd7b460220bbc06fb10d7f05e4"
+      },
+      {
+        "entryId": "shared.expression.hot-dog.sv",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen.",
+        "next": "Barnet håller maten i en avlång pappersficka så att senapen inte kladdar på handen.",
+        "conceptId": "shared.expression.hot-dog",
+        "word": "VARMKORV MED BRÖD",
+        "level": "hard",
+        "previousSignature": "a5e4e6a6b9544724cb21e612e8eb61a1aba75987be163e1a27228e57148c05b5",
+        "nextSignature": "fc46ece4b0f507a53dbbe0956255d841e0cb8d8177cb5f1f0cba03c3ce1f90e3",
+        "decisionSignatures": {
+          "reviewedEntrySignatures": "a5e4e6a6b9544724cb21e612e8eb61a1aba75987be163e1a27228e57148c05b5",
+          "secondReviewSignatures": "a5e4e6a6b9544724cb21e612e8eb61a1aba75987be163e1a27228e57148c05b5"
+        },
+        "currentPair": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+        },
+        "reviewedPair": {
+          "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+          "vagueHint": "Barnet håller maten i en avlång pappersficka så att senapen inte kladdar på handen."
+        },
+        "sourceCatalog": {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        "targetRoutes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "status": "source-delta-prepared-conditional",
+        "reason": "Byter berättarramen mot ett konkret syfte som fungerar vid uppläsning."
+      },
+      {
+        "entryId": "shared.expression.peanut-butter.sv",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd.",
+        "next": "En klick kan bredas på varmt rostat bröd. I vissa burkar finns knapriga bitar kvar.",
+        "conceptId": "shared.expression.peanut-butter",
+        "word": "JORDNÖTSSMÖR",
+        "level": "hard",
+        "previousSignature": "2cda1efd0bbd9132aef3f18681dd0e1b7aaeca9459df0c80335caddad432604f",
+        "nextSignature": "f1c5ab4e519cefbbc1bce9fe9115307c513238549d8f626bbaa8b96bfad9f4db",
+        "decisionSignatures": {
+          "reviewedEntrySignatures": "2cda1efd0bbd9132aef3f18681dd0e1b7aaeca9459df0c80335caddad432604f",
+          "secondReviewSignatures": "2cda1efd0bbd9132aef3f18681dd0e1b7aaeca9459df0c80335caddad432604f"
+        },
+        "currentPair": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+        },
+        "reviewedPair": {
+          "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+          "vagueHint": "En klick kan bredas på varmt rostat bröd. I vissa burkar finns knapriga bitar kvar."
+        },
+        "sourceCatalog": {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        "targetRoutes": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "status": "source-delta-prepared-conditional",
+        "reason": "Byter det otydliga ”slätt” mot kontrasten mellan ett bredbart pålägg och knapriga bitar."
+      }
+    ],
+    "canonicalPreparation": {
+      "sources": [
+        {
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+          "preparedBlob": "2d5d2e56ef68e112ef783d185395fc8c8b0320fb",
+          "preparedSha256": "e78bfaf8dcd218cc9d39584b4db1df394c664f5fb4c33309ea88895c3ae598f7",
+          "changes": [
+            {
+              "pointer": "/15",
+              "operation": "add",
+              "next": {
+                "entryId": "shared.expression.hot-dog.sv",
+                "conceptId": "shared.expression.hot-dog",
+                "displayWord": "VARMKORV MED BRÖD",
+                "previous": {
+                  "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+                  "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+                },
+                "reviewed": {
+                  "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+                  "vagueHint": "Barnet håller maten i en avlång pappersficka så att senapen inte kladdar på handen."
+                }
+              }
+            },
+            {
+              "pointer": "/16",
+              "operation": "add",
+              "next": {
+                "entryId": "shared.expression.peanut-butter.sv",
+                "conceptId": "shared.expression.peanut-butter",
+                "displayWord": "JORDNÖTSSMÖR",
+                "previous": {
+                  "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+                  "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+                },
+                "reviewed": {
+                  "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+                  "vagueHint": "En klick kan bredas på varmt rostat bröd. I vissa burkar finns knapriga bitar kvar."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "preparedBlob": "c942ff6a6dc1e5934b7ff444edb9e4fa273bdb13",
+          "preparedSha256": "00ebc6fb5e6b685b3748ccfc05d2f9c72392239a26a01317a2b338a2e81916bc",
+          "changes": [
+            {
+              "pointer": "/entries/49",
+              "operation": "add",
+              "next": {
+                "entryId": "shared.expression.hot-dog.sv",
+                "previous": {
+                  "reviewedEntrySignatures": "a5e4e6a6b9544724cb21e612e8eb61a1aba75987be163e1a27228e57148c05b5",
+                  "secondReviewSignatures": "a5e4e6a6b9544724cb21e612e8eb61a1aba75987be163e1a27228e57148c05b5"
+                },
+                "current": "fc46ece4b0f507a53dbbe0956255d841e0cb8d8177cb5f1f0cba03c3ce1f90e3",
+                "historicalComparisonSignature": "a5e4e6a6b9544724cb21e612e8eb61a1aba75987be163e1a27228e57148c05b5",
+                "decision": "Byter berättarramen mot ett konkret syfte som fungerar vid uppläsning."
+              }
+            },
+            {
+              "pointer": "/entries/50",
+              "operation": "add",
+              "next": {
+                "entryId": "shared.expression.peanut-butter.sv",
+                "previous": {
+                  "reviewedEntrySignatures": "2cda1efd0bbd9132aef3f18681dd0e1b7aaeca9459df0c80335caddad432604f",
+                  "secondReviewSignatures": "2cda1efd0bbd9132aef3f18681dd0e1b7aaeca9459df0c80335caddad432604f"
+                },
+                "current": "f1c5ab4e519cefbbc1bce9fe9115307c513238549d8f626bbaa8b96bfad9f4db",
+                "historicalComparisonSignature": "2cda1efd0bbd9132aef3f18681dd0e1b7aaeca9459df0c80335caddad432604f",
+                "decision": "Byter det otydliga ”slätt” mot kontrasten mellan ett bredbart pålägg och knapriga bitar."
+              }
+            }
+          ]
+        }
+      ],
+      "materializationReady": false,
+      "note": "Exact two additions to launch-sv-clue-revisions and two successors; no held row applied. Recompute shared successor source against fresh main before each sequential handoff, no blind merge."
+    },
+    "verification": {
+      "scope": "targeted raw catalogue + exact Danish 123 semantic overlay + existing launch adapter; not complete generated bank or browser QA",
+      "entries": 81,
+      "lookups": 810,
+      "corrections": 64,
+      "results": [
+        {
+          "id": "shared.expression.chocolate-cake.sv",
+          "signatureMatches": true,
+          "held": true
+        },
+        {
+          "id": "shared.expression.hot-dog.sv",
+          "signatureMatches": true,
+          "held": false
+        },
+        {
+          "id": "shared.expression.peanut-butter.sv",
+          "signatureMatches": true,
+          "held": false
+        }
+      ],
+      "combined": {
+        "selected": [
+          "shared.expression.hot-dog.sv",
+          "shared.expression.peanut-butter.sv"
+        ],
+        "changedLookups": [
+          {
+            "key": "shared.expression.hot-dog.sv|sv",
+            "before": {
+              "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+              "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+            },
+            "after": {
+              "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+              "vagueHint": "Barnet håller maten i en avlång pappersficka så att senapen inte kladdar på handen."
+            }
+          },
+          {
+            "key": "shared.expression.peanut-butter.sv|sv",
+            "before": {
+              "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+              "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+            },
+            "after": {
+              "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+              "vagueHint": "En klick kan bredas på varmt rostat bröd. I vissa burkar finns knapriga bitar kvar."
+            }
+          }
+        ],
+        "otherLookupsIdentical": true,
+        "heldUnchanged": true,
+        "idempotent": true,
+        "otherNonCluePropertiesIdentical": true
+      },
+      "sourceAdapter": [
+        {
+          "path": "scripts/audit-existing-content.cjs",
+          "blob": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13"
+        },
+        {
+          "path": "scripts/review-existing-content.cjs",
+          "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+        },
+        {
+          "path": "scripts/build-content.cjs",
+          "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d"
+        },
+        {
+          "path": "content/source/danish-123.json",
+          "blob": "c1c4f4ac439383bca6bc34fe04c55952fb50573a"
+        },
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd"
+        }
+      ],
+      "fullBuild": false,
+      "GithubQA": false,
+      "deviceLive": false,
+      "staleDuplicateRejected": true
+    },
+    "next": {
+      "ref": "drafts/clues/sv/clue-sv-b06-b07-20261221",
+      "head": "fb15dd26ed7f4c3088b48091c2ca3d4f53774bb4",
+      "blob": "92ee1cee88ff3441c3cd9038a5aadde7caa08755",
+      "entryIds": [
+        "legacy.sv.0143",
+        "legacy.sv.0169",
+        "legacy.sv.0266"
+      ],
+      "note": "Food packet 12 checked across existing checkpoints; 9 conditional, 3 hold. Fresh historical and #730/#733 conflict comparison before any candidate handoff."
+    }
   }
 }
