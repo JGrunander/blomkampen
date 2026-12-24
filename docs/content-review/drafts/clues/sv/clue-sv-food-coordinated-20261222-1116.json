@@ -5528,5 +5528,1008 @@
       ],
       "note": "Food packet 12 checked across existing checkpoints; 9 conditional, 3 hold. Fresh historical and #730/#733 conflict comparison before any candidate handoff."
     }
+  },
+  "changes": [
+    {
+      "contentId": "legacy.sv.0089:direct",
+      "entryId": "legacy.sv.0089",
+      "conceptId": "legacy.sv.0089",
+      "displayWord": "GLASS",
+      "acceptedAnswers": [
+        "GLASS"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "easy",
+      "legacyCatalogDifficulty": "easy",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+      "next": "En söt efterrätt som äts fryst, ofta i en strut eller en liten skål.",
+      "sourceCluePair": {
+        "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+        "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+      },
+      "reviewedCluePair": {
+        "hint": "En söt efterrätt som äts fryst, ofta i en strut eller en liten skål.",
+        "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+      },
+      "pairEvidence": {
+        "entryId": "legacy.sv.0089",
+        "beforeSha256": "753efb6d78d0ecd53b0ff361131de322976669545e5b901bf57698141d3b5df9",
+        "afterSha256": "cbc66927b7463b4d56dfc74490b24c44716388acdec1fbbd7fef6f45366edad8"
+      },
+      "originalReportHashPrefixes": [
+        "753efb6d78d0",
+        "cbc66927b746"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "source-delta-prepared-conditional",
+      "activationApproved": false,
+      "reviewNote": "Byter ”serveras” och ”bägare” mot enklare ord. Den vaga låter barnet tänka på något som smälter.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.en.0616",
+          "extension.fr.en.0616"
+        ],
+        "knownSupportClueSourceIds": [],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0616",
+      "producerReviewNote": "Byter ”serveras” och ”bägare” mot enklare ord. Den vaga låter barnet tänka på något som smälter.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "legacy.sv.0124:vague",
+      "entryId": "legacy.sv.0124",
+      "conceptId": "legacy.sv.0124",
+      "displayWord": "KÖTTBULLAR",
+      "acceptedAnswers": [
+        "KÖTTBULLAR"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "vagueHint",
+      "clueType": "vague",
+      "operation": "replace",
+      "previous": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln.",
+      "next": "En bit av middagen rullar genom såsen just när barnet ska fånga den med gaffeln.",
+      "sourceCluePair": {
+        "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+        "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+      },
+      "reviewedCluePair": {
+        "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+        "vagueHint": "En bit av middagen rullar genom såsen just när barnet ska fånga den med gaffeln."
+      },
+      "pairEvidence": {
+        "entryId": "legacy.sv.0124",
+        "beforeSha256": "5da7d61f7f5d9c4fa1085c82d2c7ce1d038b05ee5f6c850889c67f09819faf33",
+        "afterSha256": "ab3893735446a17066035dbdabd17fe58b2dd91d5ea0cd873e72b5f192b04653"
+      },
+      "originalReportHashPrefixes": [
+        "5da7d61f7f5d",
+        "ab3893735446"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "source-delta-prepared-conditional",
+      "activationApproved": false,
+      "reviewNote": "Kortare mening som behåller ledtrådens rörelse och undviker ”spetsa”.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.en.0592",
+          "legacy.sr.0592"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0601"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0616",
+      "producerReviewNote": "Kortare mening som behåller ledtrådens rörelse och undviker ”spetsa”.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "legacy.sv.0126:direct",
+      "entryId": "legacy.sv.0126",
+      "conceptId": "shared-game.strawberry",
+      "displayWord": "JORDGUBBE",
+      "acceptedAnswers": [
+        "JORDGUBBE"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+      "next": "Ett bär som oftast är rött när det är moget. Det har många små prickar på utsidan.",
+      "sourceCluePair": {
+        "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+        "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett bär som oftast är rött när det är moget. Det har många små prickar på utsidan.",
+        "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+      },
+      "pairEvidence": {
+        "entryId": "legacy.sv.0126",
+        "beforeSha256": "8e570afe27376c15b0a6e71d39f6d8404c7307dedfc541bb04db9a5193c86a5b",
+        "afterSha256": "55e8b3c94d414bacef81dda46f3a510e7b584fd08c52ae15f6fd38a334fa0ec6"
+      },
+      "originalReportHashPrefixes": [
+        "8e570afe2737",
+        "55e8b3c94d41"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "source-delta-prepared-conditional",
+      "activationApproved": false,
+      "reviewNote": "Byter tekniskt och osäkert formulerade ”fröliknande” mot det synliga kännetecknet.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0587",
+          "legacy.en.0589",
+          "legacy.sr.0588",
+          "extension.fr.sv.0587"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0587"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0616",
+      "producerReviewNote": "Byter tekniskt och osäkert formulerade ”fröliknande” mot det synliga kännetecknet.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "legacy.sv.0128:direct",
+      "entryId": "legacy.sv.0128",
+      "conceptId": "legacy.sv.0128",
+      "displayWord": "BLÅBÄR",
+      "acceptedAnswers": [
+        "BLÅBÄR"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "easy",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+      "next": "Ett litet mörkblått bär som ofta växer på låga plantor i skogen.",
+      "sourceCluePair": {
+        "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+        "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett litet mörkblått bär som ofta växer på låga plantor i skogen.",
+        "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+      },
+      "pairEvidence": {
+        "entryId": "legacy.sv.0128",
+        "beforeSha256": "e931489ab22443907825ab5739a47c984461bbaf9c192c50e11e207444560936",
+        "afterSha256": "6bd174fd5071fb2dfc079f130520dcbfc26bb12fa5b2f693cef6454e7b66a8ff"
+      },
+      "originalReportHashPrefixes": [
+        "e931489ab224",
+        "6bd174fd5071"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "source-delta-prepared-conditional",
+      "activationApproved": false,
+      "reviewNote": "Byter ”vilda ris” och ”hedmark” mot vardagliga ord och behåller miljön.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0592",
+          "extension.fr.sv.0592"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0592"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0616",
+      "producerReviewNote": "Byter ”vilda ris” och ”hedmark” mot vardagliga ord och behåller miljön.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "legacy.sv.0129:direct",
+      "entryId": "legacy.sv.0129",
+      "conceptId": "legacy.sv.0129",
+      "displayWord": "VATTENMELON",
+      "acceptedAnswers": [
+        "VATTENMELON"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+      "next": "En stor frukt med grönt skal. När man delar den är den oftast röd och full av söt saft.",
+      "sourceCluePair": {
+        "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+        "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+      },
+      "reviewedCluePair": {
+        "hint": "En stor frukt med grönt skal. När man delar den är den oftast röd och full av söt saft.",
+        "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+      },
+      "pairEvidence": {
+        "entryId": "legacy.sv.0129",
+        "beforeSha256": "6363afc72421bc840020973be9025719929468c2f204c35b6c361fe10d87aba3",
+        "afterSha256": "968583003a97a8beb3978695bbec7892eb8ee2988d176b8a1dae6824156c5e5a"
+      },
+      "originalReportHashPrefixes": [
+        "6363afc72421",
+        "968583003a97"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "hold-pedagogical-overlap",
+      "activationApproved": false,
+      "reviewNote": "Byter ”saftigt fruktkött” mot det barnet ser när frukten delas.",
+      "holdReason": "Direktförslaget och oförändrad vag innehåller samma fras 'söt saft'; håll för en mer självständig direkt/vag avgränsning. Inget nytt förslag författat.",
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.en.0593",
+          "legacy.sr.0591"
+        ],
+        "knownSupportClueSourceIds": [],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0616",
+      "producerReviewNote": "Direktförslaget och oförändrad vag innehåller samma fras 'söt saft'; håll för en mer självständig direkt/vag avgränsning. Inget nytt förslag författat.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "shared.extra.hamburger.sv:direct",
+      "entryId": "shared.extra.hamburger.sv",
+      "conceptId": "shared.extra.hamburger",
+      "displayWord": "HAMBURGARE",
+      "acceptedAnswers": [
+        "HAMBURGARE"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+      "next": "En rund, platt biff i ett bröd, ofta med sallad och sås.",
+      "sourceCluePair": {
+        "hint": "Rund brödbulle med stekt färsbiff och andra tillbehör.",
+        "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+      },
+      "reviewedCluePair": {
+        "hint": "En rund, platt biff i ett bröd, ofta med sallad och sås.",
+        "vagueHint": "Den kan ligga i en liten hopvikbar kartong bredvid en påse pommes frites."
+      },
+      "pairEvidence": {
+        "entryId": "shared.extra.hamburger.sv",
+        "beforeSha256": "90fa5d23598d2d2325dfe366423fdcdf36ae339903d3ff6c19156a3479b6f5a8",
+        "afterSha256": "2df91f2078575eacbf80477336546a8eddd62dc58b5d846873e9fd2363c499c0"
+      },
+      "originalReportHashPrefixes": [
+        "90fa5d23598d",
+        "2df91f207857"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "source-delta-prepared-conditional",
+      "activationApproved": false,
+      "reviewNote": "Byter ”färsbiff och andra tillbehör” mot form och kända exempel.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "extension.fr.sv.0613"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0613"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0716",
+      "producerReviewNote": "Byter ”färsbiff och andra tillbehör” mot form och kända exempel.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "shared.expression.potato-gratin.sv:vague",
+      "entryId": "shared.expression.potato-gratin.sv",
+      "conceptId": "shared.expression.potato-gratin",
+      "displayWord": "POTATISGRATÄNG",
+      "acceptedAnswers": [
+        "POTATISGRATÄNG"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "field": "vagueHint",
+      "clueType": "vague",
+      "operation": "replace",
+      "previous": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn.",
+      "next": "Det som brukar skäras till pommes frites skivas tunt och får puttra i grädde i ugnen.",
+      "sourceCluePair": {
+        "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+        "vagueHint": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn."
+      },
+      "reviewedCluePair": {
+        "hint": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+        "vagueHint": "Det som brukar skäras till pommes frites skivas tunt och får puttra i grädde i ugnen."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.potato-gratin.sv",
+        "beforeSha256": "8ec6068f1be7b34659004bb480ec309f6730dde1be154e48e18c4c429b03db47",
+        "afterSha256": "33436b7ff762c33d80a576a53e6d19e0fb81ceef265fa514fb639b50860646df"
+      },
+      "originalReportHashPrefixes": [
+        "8ec6068f1be7",
+        "33436b7ff762"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "source-delta-prepared-conditional",
+      "activationApproved": false,
+      "reviewNote": "Byter ”huvudråvaran får sällskap” mot två synliga handlingar utan att ge rättens namn.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0602"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0602"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0716",
+      "producerReviewNote": "Byter ”huvudråvaran får sällskap” mot två synliga handlingar utan att ge rättens namn.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "shared.expression.fruit-salad.sv:vague",
+      "entryId": "shared.expression.fruit-salad.sv",
+      "conceptId": "shared.expression.fruit-salad",
+      "displayWord": "FRUKTSALLAD",
+      "acceptedAnswers": [
+        "FRUKTSALLAD"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "vagueHint",
+      "clueType": "vague",
+      "operation": "replace",
+      "previous": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter.",
+      "next": "Alla får varsin skål där bitar i olika färger har blandats till efterrätt.",
+      "sourceCluePair": {
+        "hint": "En blandning av olika frukter skurna i små bitar.",
+        "vagueHint": "Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter."
+      },
+      "reviewedCluePair": {
+        "hint": "En blandning av olika frukter skurna i små bitar.",
+        "vagueHint": "Alla får varsin skål där bitar i olika färger har blandats till efterrätt."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.fruit-salad.sv",
+        "beforeSha256": "bed5adc05747f8dff07cee62b45e37990b7b9b126bfbf791092c7f974f6d0b6c",
+        "afterSha256": "18b7cb1a09643768983119ba274f694ca20aa30d99210abf915b60ad27de0e2d"
+      },
+      "originalReportHashPrefixes": [
+        "bed5adc05747",
+        "18b7cb1a0964"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "source-delta-prepared-conditional",
+      "activationApproved": false,
+      "reviewNote": "Ger ett spår om den färdiga rätten. Den direkta nämner fortfarande frukten uttryckligen.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0604"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0604"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0716",
+      "producerReviewNote": "Ger ett spår om den färdiga rätten. Den direkta nämner fortfarande frukten uttryckligen.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "shared.expression.tomato-soup.sv:direct",
+      "entryId": "shared.expression.tomato-soup.sv",
+      "conceptId": "shared.expression.tomato-soup",
+      "displayWord": "TOMATSOPPA",
+      "acceptedAnswers": [
+        "TOMATSOPPA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "medium",
+      "legacyCatalogDifficulty": "hard",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+      "next": "En varm rätt av tomater som brukar serveras i skål och ätas med sked.",
+      "sourceCluePair": {
+        "hint": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+        "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+      },
+      "reviewedCluePair": {
+        "hint": "En varm rätt av tomater som brukar serveras i skål och ätas med sked.",
+        "vagueHint": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.tomato-soup.sv",
+        "beforeSha256": "e117f5de58495a933e3bf24467e9e68110249f32a6dbb8ed0aadedbb6cffe5ee",
+        "afterSha256": "98c3035fb8ed7e88d11b30cb8475e5cd67912e2dc09bc5dba7b6a8737a2c90a3"
+      },
+      "originalReportHashPrefixes": [
+        "e117f5de5849",
+        "98c3035fb8ed"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "hold-sakgranskning",
+      "activationApproved": false,
+      "reviewNote": "Tar bort formuleringen ”flytande maträtt” och använder ett vanligt sätt att servera rätten.",
+      "holdReason": "Nya direkta 'äts med sked' återger den redan vaga skedledtråden. Behåll källan tills de två typerna granskats separat.",
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0605"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0605"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0716",
+      "producerReviewNote": "Nya direkta 'äts med sked' återger den redan vaga skedledtråden. Behåll källan tills de två typerna granskats separat.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "shared.expression.chocolate-cake.sv:direct",
+      "entryId": "shared.expression.chocolate-cake.sv",
+      "conceptId": "shared.expression.chocolate-cake",
+      "displayWord": "CHOKLADKAKA",
+      "acceptedAnswers": [
+        "CHOKLADKAKA"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "field": "hint",
+      "clueType": "direct",
+      "operation": "replace",
+      "previous": "Mjukt sött bakverk som smakar kakao.",
+      "next": "Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.",
+      "sourceCluePair": {
+        "hint": "Mjukt sött bakverk som smakar kakao.",
+        "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.",
+        "vagueHint": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.chocolate-cake.sv",
+        "beforeSha256": "0af2da84a5d089ca096aac83d42e7cfed1d4ca082f2f7b31223b9292792fa9fd",
+        "afterSha256": "22b67739a2c110b1dde3f3b4ae31aaddcb4a16bf9de5747dc73658e3f610bb51"
+      },
+      "originalReportHashPrefixes": [
+        "0af2da84a5d0",
+        "22b67739a2c1"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "hold",
+      "activationApproved": false,
+      "reviewNote": "Gör fragmentet till en naturlig mening och ger ett ytterligare kännetecken.",
+      "holdReason": "Existing distinct linked legacy.sv.0608 uses same desired direct text but different previous value; supportCluesFromEntryId = shared.expression.chocolate-cake.sv. Variant has its own existing checkpoint/HOLD; do not duplicate or blind-activate. Historical shared-ID review is not approval of the variant.",
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.sv.0608"
+        ],
+        "knownSupportClueSourceIds": [
+          "legacy.sv.0608"
+        ],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0816",
+      "producerReviewNote": "Existing distinct linked legacy.sv.0608 uses same desired direct text but different previous value; supportCluesFromEntryId = shared.expression.chocolate-cake.sv. Variant has its own existing checkpoint/HOLD; do not duplicate or blind-activate. Historical shared-ID review is not approval of the variant.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "shared.expression.hot-dog.sv:vague",
+      "entryId": "shared.expression.hot-dog.sv",
+      "conceptId": "shared.expression.hot-dog",
+      "displayWord": "VARMKORV MED BRÖD",
+      "acceptedAnswers": [
+        "VARMKORV MED BRÖD"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "field": "vagueHint",
+      "clueType": "vague",
+      "operation": "replace",
+      "previous": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen.",
+      "next": "Barnet håller maten i en avlång pappersficka så att senapen inte kladdar på handen.",
+      "sourceCluePair": {
+        "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+        "vagueHint": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen."
+      },
+      "reviewedCluePair": {
+        "hint": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+        "vagueHint": "Barnet håller maten i en avlång pappersficka så att senapen inte kladdar på handen."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.hot-dog.sv",
+        "beforeSha256": "360f50bd64024af63b7959259dfc5f26a85a786a4ed30dc6fd8b29f7f47cf22c",
+        "afterSha256": "6c99718b16baf4db64f1109ad6ec2b541a58cf07038466094a49caed687d5bc6"
+      },
+      "originalReportHashPrefixes": [
+        "360f50bd6402",
+        "6c99718b16ba"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "source-delta-prepared-conditional",
+      "activationApproved": false,
+      "reviewNote": "Byter berättarramen mot ett konkret syfte som fungerar vid uppläsning.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.en.0617"
+        ],
+        "knownSupportClueSourceIds": [],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0816",
+      "producerReviewNote": "Byter berättarramen mot ett konkret syfte som fungerar vid uppläsning.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    },
+    {
+      "contentId": "shared.expression.peanut-butter.sv:vague",
+      "entryId": "shared.expression.peanut-butter.sv",
+      "conceptId": "shared.expression.peanut-butter",
+      "displayWord": "JORDNÖTSSMÖR",
+      "acceptedAnswers": [
+        "JORDNÖTSSMÖR"
+      ],
+      "language": "sv",
+      "clueLanguage": "sv",
+      "categoryIds": [
+        "food",
+        "french-expressions"
+      ],
+      "exerciseType": "vocabulary",
+      "partOfSpeech": "noun",
+      "level": "hard",
+      "legacyCatalogDifficulty": "hard",
+      "field": "vagueHint",
+      "clueType": "vague",
+      "operation": "replace",
+      "previous": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd.",
+      "next": "En klick kan bredas på varmt rostat bröd. I vissa burkar finns knapriga bitar kvar.",
+      "sourceCluePair": {
+        "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+        "vagueHint": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd."
+      },
+      "reviewedCluePair": {
+        "hint": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+        "vagueHint": "En klick kan bredas på varmt rostat bröd. I vissa burkar finns knapriga bitar kvar."
+      },
+      "pairEvidence": {
+        "entryId": "shared.expression.peanut-butter.sv",
+        "beforeSha256": "b299703d36322ac7862ff818695a7edfbb68693a610328ef52e1c7373355fdc4",
+        "afterSha256": "f094caccd930d6afc17e135e31feddf21e7e6ae4f0a0cf75cd3160b05cccc2c2"
+      },
+      "originalReportHashPrefixes": [
+        "b299703d3632",
+        "f094caccd930"
+      ],
+      "sourceCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "historicalStatus": "Samordnas",
+      "status": "source-delta-prepared-conditional",
+      "activationApproved": false,
+      "reviewNote": "Byter det otydliga ”slätt” mot kontrasten mellan ett bredbart pålägg och knapriga bitar.",
+      "holdReason": null,
+      "dependencies": {
+        "historicallyNamedPeerIds": [
+          "legacy.en.0625"
+        ],
+        "knownSupportClueSourceIds": [],
+        "operation": "Native sv pair only; preserve all independent Swedish support lookups, other native clues, answer form, existing links and levels. Do not edit peer source arrays."
+      },
+      "role": ":16",
+      "type": "clues",
+      "sourceCheckpoint": "recoveryCheckpoint20261224T0816",
+      "producerReviewNote": "Byter det otydliga ”slätt” mot kontrasten mellan ett bredbart pålägg och knapriga bitar.",
+      "target": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+        "routes": [
+          "/",
+          "/dela/alla-ord"
+        ]
+      },
+      "releaseStatus": "hold-until-supported-receiver-independent-review-and-owner-pilot-approval"
+    }
+  ],
+  "recoveryCheckpoint20261224T1416": {
+    "scheduledLocal": "2026-12-24T14:16:00+01:00",
+    "role": ":16 Huvudspel",
+    "language": "sv",
+    "type": "clues",
+    "rotation": "Jämn timme, endast återhämtning",
+    "currentMain": "a59f30e925a764962940788e00b29546ee0b81d2",
+    "previousDraftHead": "fde1d7750f1efa06812f898aa2a9b76368b770e8",
+    "previousManifestBlob": "7d43cd13cb4d7e525cb4764ef0afadf2115c7a7c",
+    "sourceCheckpoints": [
+      "recoveryCheckpoint20261224T0616",
+      "recoveryCheckpoint20261224T0716",
+      "recoveryCheckpoint20261224T0816"
+    ],
+    "journalReadThrough": 8034212174,
+    "ownerOrder": "https://github.com/JGrunander/blomkampen/issues/794#issuecomment-8032965607",
+    "status": "root-changes-normalized-storage-only-receiver-off",
+    "newWords": 0,
+    "newClues": 0,
+    "rootTypedFields": 12,
+    "conditionalFields": [
+      "legacy.sv.0089:hint",
+      "legacy.sv.0124:vagueHint",
+      "legacy.sv.0126:hint",
+      "legacy.sv.0128:hint",
+      "shared.extra.hamburger.sv:hint",
+      "shared.expression.potato-gratin.sv:vagueHint",
+      "shared.expression.fruit-salad.sv:vagueHint",
+      "shared.expression.hot-dog.sv:vagueHint",
+      "shared.expression.peanut-butter.sv:vagueHint"
+    ],
+    "heldFields": [
+      "legacy.sv.0129:hint",
+      "shared.expression.tomato-soup.sv:hint",
+      "shared.expression.chocolate-cake.sv:hint"
+    ],
+    "sourceCurrent": {
+      "rawCatalog": [
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+        },
+        {
+          "path": "src/content/catalog/entries-05.json",
+          "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+          "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+        },
+        {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+        }
+      ],
+      "editorial": {
+        "path": "content/source/existing-review/sv.json",
+        "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "launch": {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      },
+      "successor": {
+        "path": "content/source/sync-review-successors.json",
+        "blob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "ref": "a59f30e925a764962940788e00b29546ee0b81d2"
+      }
+    },
+    "verification": {
+      "exactPreviousAndNextMatchArchived": 12,
+      "exactRawCatalogPrevious": 12,
+      "exactEditorialPrevious": 12,
+      "rawIdentityAndLanguageMatch": 12,
+      "sourceBlobsForExistingCanonicalProofUnchanged": true,
+      "rootDedupAgainstOtherClueRefs": 0,
+      "combinedAppendProjection": [
+        {
+          "source": "launch",
+          "before": 15,
+          "after": 24,
+          "issues": 0,
+          "ids": [
+            "legacy.sv.0089",
+            "legacy.sv.0124",
+            "legacy.sv.0126",
+            "legacy.sv.0128",
+            "shared.extra.hamburger.sv",
+            "shared.expression.potato-gratin.sv",
+            "shared.expression.fruit-salad.sv",
+            "shared.expression.hot-dog.sv",
+            "shared.expression.peanut-butter.sv"
+          ]
+        },
+        {
+          "source": "successor",
+          "before": 49,
+          "after": 58,
+          "issues": 0,
+          "ids": [
+            "legacy.sv.0089",
+            "legacy.sv.0124",
+            "legacy.sv.0126",
+            "legacy.sv.0128",
+            "shared.extra.hamburger.sv",
+            "shared.expression.potato-gratin.sv",
+            "shared.expression.fruit-salad.sv",
+            "shared.expression.hot-dog.sv",
+            "shared.expression.peanut-butter.sv"
+          ]
+        }
+      ],
+      "fullBuild": false,
+      "GithubQA": false,
+      "liveVerified": false,
+      "scope": "Storage normalization. Historical source deltas and producer checks remain in the three prior checkpoints; no new content, no changed canonical sources, no independent review or acceptance."
+    },
+    "handoff": "Existing :00/sole authorized receiver after owner order step 2 and later pilot authorization, with fresh main/reservations, original evidence and full typed policy. Preserve three individual holds; nine conditional are not intake/release approved. The receiver is OFF and no pilot is started."
   }
 }
