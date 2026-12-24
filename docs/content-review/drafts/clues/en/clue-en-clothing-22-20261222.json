@@ -96,7 +96,7 @@
     "sv-en shared runtime"
   ],
   "dependencies": [
-    "typed source handoff #793 and exact owner approval",
+    "typed clue handoff #794/4a via existing sole receiver, exact owner approval; #793 archive only",
     "original predecessor MAIN-CLUES-EN-20261217-21; reconcile five companion files and successor signatures/history against fresh main; no ancestor replay",
     "global semantic/reservation dedup and full QA through central Actions"
   ],
@@ -140,8 +140,9 @@
         "previousBlob": "484c71ceac90441a800315a29e3024d4812f3130",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812814721"
       },
-      "status": "held-for-typed-source-handoff",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0501:direct",
@@ -173,8 +174,9 @@
         "previousBlob": "484c71ceac90441a800315a29e3024d4812f3130",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812814721"
       },
-      "status": "held-for-typed-source-handoff",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0503:direct",
@@ -184,7 +186,7 @@
       "acceptedAnswers": [
         "PAJAMAS"
       ],
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-4b6cc3a4646572"
       ],
@@ -206,8 +208,9 @@
         "previousBlob": "484c71ceac90441a800315a29e3024d4812f3130",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812814721"
       },
-      "status": "held-for-typed-source-handoff",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0507:direct",
@@ -217,7 +220,7 @@
       "acceptedAnswers": [
         "NECKTIE"
       ],
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-4b6cc3a4646572"
       ],
@@ -239,8 +242,683 @@
         "previousBlob": "484c71ceac90441a800315a29e3024d4812f3130",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7812814721"
       },
-      "status": "held-for-typed-source-handoff",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en"
     }
-  ]
+  ],
+  "recoveryCheckpoint20261224T0216": {
+    "scheduledLocal": "2026-12-24T02:16:00+01:00",
+    "role": 16,
+    "type": "clues",
+    "language": "en",
+    "rotation": "Alla språk – enbart återhämtning; sv/en först",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/en/clue-en-clothing-22-20261222",
+      "head": "14e12497664f1564736f90be06f6cc26d137c647",
+      "blob": "17f13480dabe0b178f1ff890c841b984deae4a01",
+      "originalRowsKey": "changes",
+      "normalization": "Existing changes retained; draft level and clue-language/status metadata corrected only.",
+      "originalDependencies": [
+        "typed source handoff #793 and exact owner approval",
+        "original predecessor MAIN-CLUES-EN-20261217-21; reconcile five companion files and successor signatures/history against fresh main; no ancestor replay",
+        "global semantic/reservation dedup and full QA through central Actions"
+      ]
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8016001649,
+    "checkedFields": [
+      {
+        "contentId": "legacy.en.0500:direct",
+        "entryId": "legacy.en.0500",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Wrapped around the neck for warmth.",
+        "next": "A long piece of cloth worn around the neck to keep warm.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/262/hint",
+          "effectiveDisplayWord": "SCARF"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/151",
+          "entryId": "legacy.en.0500",
+          "language": "en",
+          "answer": "SCARF",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "SCARF",
+          "level": "easy",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": false
+        },
+        "counterpartBefore": {
+          "hint": "Wrapped around the neck for warmth.",
+          "vagueHint": "Before a winter walk, a long soft strip rests below the chin."
+        },
+        "counterpartAfter": {
+          "hint": "A long piece of cloth worn around the neck to keep warm.",
+          "vagueHint": "Before a winter walk, a long soft strip rests below the chin."
+        },
+        "signatureProof": {
+          "before": "f585504f15b7a37d2a997ff7bc11c531b7fa843b6a6486e3b65ccbd4f54e6581",
+          "after": "5dfe6f865234540aee84239f4054af66d68f92379212affff115695faad08293",
+          "originalDecisionMap": {
+            "reviewedEntrySignatures": "f585504f15b7a37d2a997ff7bc11c531b7fa843b6a6486e3b65ccbd4f54e6581",
+            "secondReviewSignatures": "f585504f15b7a37d2a997ff7bc11c531b7fa843b6a6486e3b65ccbd4f54e6581"
+          },
+          "pairBeforeSha256": "e134f553e95ea2a4eba8ed6616dd049c09580880abba4840b838722192fac1d6",
+          "pairAfterSha256": "450b6849735a3b44825c578f764138f8aace2b0229cf17a25f5c5432ac51434c",
+          "originalBaselineMatches": true
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Current previous and paired clue, original reviewed content, exact signature and scoped lookup match. Preserve actual word level and counterpart. Await authorized receiver and exact full QA/owner approval."
+      },
+      {
+        "contentId": "legacy.en.0501:direct",
+        "entryId": "legacy.en.0501",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Protection from the sun on head.",
+        "next": "A soft hat with a brim at the front, often worn to shade the eyes from the sun.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/263/hint",
+          "effectiveDisplayWord": "CAP"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/152",
+          "entryId": "legacy.en.0501",
+          "language": "en",
+          "answer": "CAP",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "CAP",
+          "level": "easy",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": false
+        },
+        "counterpartBefore": {
+          "hint": "Protection from the sun on head.",
+          "vagueHint": "When the sun dazzles, the player tips the front brim farther down."
+        },
+        "counterpartAfter": {
+          "hint": "A soft hat with a brim at the front, often worn to shade the eyes from the sun.",
+          "vagueHint": "When the sun dazzles, the player tips the front brim farther down."
+        },
+        "signatureProof": {
+          "before": "d9d93aaba772ac41f408f1afeebff899518a1cc7ebd4efbfac84548b1d313d39",
+          "after": "c866e259be6118be83ac88dc9a4db77cabf90a6724ef10a4bc27e2b8f912a8ea",
+          "originalDecisionMap": {
+            "reviewedEntrySignatures": "d9d93aaba772ac41f408f1afeebff899518a1cc7ebd4efbfac84548b1d313d39",
+            "secondReviewSignatures": "d9d93aaba772ac41f408f1afeebff899518a1cc7ebd4efbfac84548b1d313d39"
+          },
+          "pairBeforeSha256": "ccd9a8b6fdce36efd431de6eb97478135c68575c836ca95777490d96dcd218c5",
+          "pairAfterSha256": "d496ad855cb1c3bd7fb5ef83ed0ea091f9f415fb5ce8f443ae09efd86b1ae550",
+          "originalBaselineMatches": true
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Current previous and paired clue, original reviewed content, exact signature and scoped lookup match. Preserve actual word level and counterpart. Await authorized receiver and exact full QA/owner approval."
+      },
+      {
+        "contentId": "legacy.en.0503:direct",
+        "entryId": "legacy.en.0503",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Clothes you sleep in",
+        "next": "Soft clothes worn in bed or while getting ready to sleep.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/265/hint",
+          "effectiveDisplayWord": "PAJAMAS"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/154",
+          "entryId": "legacy.en.0503",
+          "language": "en",
+          "answer": "PAJAMAS",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "PAJAMAS",
+          "level": "medium",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": true
+        },
+        "counterpartBefore": {
+          "hint": "Clothes you sleep in",
+          "vagueHint": "After brushing teeth at bedtime, daytime clothes give way to a soft night-time change."
+        },
+        "counterpartAfter": {
+          "hint": "Soft clothes worn in bed or while getting ready to sleep.",
+          "vagueHint": "After brushing teeth at bedtime, daytime clothes give way to a soft night-time change."
+        },
+        "signatureProof": {
+          "before": "0840857d1d18ce4d4306c8662c8961949b4e016e1c4087660424d93731eee5fc",
+          "after": "c5512b63b3a35751ff81be0e672ed47f87c6264a914ca86f47b3566982e54fb1",
+          "originalDecisionMap": {
+            "reviewedEntrySignatures": "0840857d1d18ce4d4306c8662c8961949b4e016e1c4087660424d93731eee5fc",
+            "secondReviewSignatures": "0840857d1d18ce4d4306c8662c8961949b4e016e1c4087660424d93731eee5fc"
+          },
+          "pairBeforeSha256": "e7ca4bf9e63cbfc5e5e145b2dc82f0bb0befdbe9e9199b1ce8b0416436527695",
+          "pairAfterSha256": "1d88a6c570485ad8bfeb8f5da8f5c66b7f349bea0e3be3518409dc7d899e874a",
+          "originalBaselineMatches": true
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Current previous and paired clue, original reviewed content, exact signature and scoped lookup match. Preserve actual word level and counterpart. Await authorized receiver and exact full QA/owner approval."
+      },
+      {
+        "contentId": "legacy.en.0507:direct",
+        "entryId": "legacy.en.0507",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Tied around the neck with a suit",
+        "next": "A long strip of cloth tied in a knot below the collar, often worn with a suit.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/269/hint",
+          "effectiveDisplayWord": "NECKTIE"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/158",
+          "entryId": "legacy.en.0507",
+          "language": "en",
+          "answer": "NECKTIE",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "NECKTIE",
+          "level": "medium",
+          "draftLevelBefore": "hard",
+          "metadataCorrected": true
+        },
+        "counterpartBefore": {
+          "hint": "Tied around the neck with a suit",
+          "vagueHint": "In front of the mirror, the guest adjusts a cloth knot below the collar."
+        },
+        "counterpartAfter": {
+          "hint": "A long strip of cloth tied in a knot below the collar, often worn with a suit.",
+          "vagueHint": "In front of the mirror, the guest adjusts a cloth knot below the collar."
+        },
+        "signatureProof": {
+          "before": "40a168999c0b26df44d55b9fc0905d8b57b013fabf47fac761d5a6e9fca1aa52",
+          "after": "d64f94a563349916037c2244f1828afb88dc69155d1b60c03e45fdbeb5b88324",
+          "originalDecisionMap": {
+            "reviewedEntrySignatures": "40a168999c0b26df44d55b9fc0905d8b57b013fabf47fac761d5a6e9fca1aa52",
+            "secondReviewSignatures": "40a168999c0b26df44d55b9fc0905d8b57b013fabf47fac761d5a6e9fca1aa52"
+          },
+          "pairBeforeSha256": "a0dbfe2b0fee046e5f111e38f7a5155963d4c6ec08c4451cdd8909e1ecc0584a",
+          "pairAfterSha256": "c89f05f6f502c20f35c3933bde508bd297c5e49781875b32e2b072c62b32c65e",
+          "originalBaselineMatches": true
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Current previous and paired clue, original reviewed content, exact signature and scoped lookup match. Preserve actual word level and counterpart. Await authorized receiver and exact full QA/owner approval."
+      }
+    ],
+    "selectedIds": [
+      "legacy.en.0500:direct",
+      "legacy.en.0501:direct",
+      "legacy.en.0503:direct",
+      "legacy.en.0507:direct"
+    ],
+    "heldIds": [],
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRsRead": 400,
+      "nonDependabotPRFilesRead": 3607,
+      "jsonOccurrencesRead": 729,
+      "uniqueRelevantJsonBlobsRead": 479,
+      "exactTargetNextDuplicates": 0,
+      "pendingIntegrationBlob": "788ded276aefb216de5f34b960af43ac0533cfec",
+      "pendingIntegrationMatches": 0,
+      "issue118RecentComments": 0,
+      "oldPR46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "oldPR46FieldEvidence": [
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "entryId": "legacy.en.0500",
+          "row": "1e9e73c54567e13e86a35ad7e5ffbafde1f064657c044ea9532f93f74355925c"
+        },
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "entryId": "legacy.en.0501",
+          "row": "24b486d0515a879c3df3d2dcb1b407e87d9649d314303aa838243f076faf9f60"
+        },
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "entryId": "legacy.en.0503",
+          "row": "f1287bfd69b3dcb3eb0d0e80dedf61cecdec10a2e1811666f5e5b47d912655b9"
+        },
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "entryId": "legacy.en.0507",
+          "row": "57f03f7f2d58697982c2b75425077d90f3dd9644fbb38d5d8fce1ebf0cf2ed57"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "entryId": "legacy.en.0500",
+          "row": {
+            "entryId": "legacy.en.0500",
+            "conceptId": "subject.clothing.scarf",
+            "displayWord": "SCARF",
+            "vagueHint": "The ends may hang over your coat after the fabric is wrapped beneath your chin."
+          }
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "entryId": "legacy.en.0501",
+          "row": {
+            "entryId": "legacy.en.0501",
+            "conceptId": "subject.clothing.cap",
+            "displayWord": "CAP",
+            "vagueHint": "A projecting brim at the front can shade your eyes."
+          }
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "entryId": "legacy.en.0503",
+          "row": {
+            "entryId": "legacy.en.0503",
+            "conceptId": "subject.clothing.pajamas",
+            "displayWord": "PAJAMAS",
+            "vagueHint": "Often changed for daytime clothes after getting out of bed."
+          }
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "entryId": "legacy.en.0507",
+          "row": {
+            "entryId": "legacy.en.0507",
+            "conceptId": "subject.clothing.necktie",
+            "displayWord": "NECKTIE",
+            "vagueHint": "Its knot sits under the shirt collar and the longer end hangs over the chest."
+          }
+        }
+      ],
+      "scope": "Dedup by exact stable entryId + field + desired next. Existing PR #46 has EN different vague counterparts but no competing direct fields; hallway/yard SV previous unchanged, suspenders different explicit vague target held. #729/#679 level rows match current; #410/#411/#412 older Icelandic source reuses PAJAMAS/NECKTIE support – check later scope, no open PR direct matching target. Older #46 metadata/signatures must never be blanket adopted; recheck source snapshots before receipt."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "exactBytesVerified": true
+      },
+      "exerciseHint": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8",
+        "exactBytesVerified": true
+      },
+      "signature": {
+        "path": "scripts/audit-existing-content.cjs",
+        "blob": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+        "exactBytesVerified": true,
+        "extractedExactEntrySignatureFunction": true,
+        "baselineDecisionsBlob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd"
+      },
+      "rawEntries": 70,
+      "correctionRows": 63,
+      "lookupCount": 700,
+      "individual": [
+        {
+          "id": "legacy.en.0500",
+          "field": "hint",
+          "lookups": 10,
+          "keys": [
+            "legacy.sv.0500|en",
+            "legacy.en.0500|en",
+            "legacy.sr.0500|en",
+            "subject.clothing.scarf.de|en",
+            "subject.clothing.scarf.es|en",
+            "subject.clothing.scarf.zh-Hans|en",
+            "subject.clothing.scarf.ja|en",
+            "subject.clothing.scarf.ko|en",
+            "subject.clothing.scarf.fr|en",
+            "subject.clothing.scarf.fi|en"
+          ],
+          "beforeSignature": "f585504f15b7a37d2a997ff7bc11c531b7fa843b6a6486e3b65ccbd4f54e6581",
+          "afterSignature": "5dfe6f865234540aee84239f4054af66d68f92379212affff115695faad08293",
+          "originalSignatureMatches": true
+        },
+        {
+          "id": "legacy.en.0501",
+          "field": "hint",
+          "lookups": 10,
+          "keys": [
+            "legacy.sv.0501|en",
+            "legacy.en.0501|en",
+            "legacy.sr.0501|en",
+            "subject.clothing.cap.de|en",
+            "subject.clothing.cap.es|en",
+            "subject.clothing.cap.zh-Hans|en",
+            "subject.clothing.cap.ja|en",
+            "subject.clothing.cap.ko|en",
+            "subject.clothing.cap.fr|en",
+            "subject.clothing.cap.fi|en"
+          ],
+          "beforeSignature": "d9d93aaba772ac41f408f1afeebff899518a1cc7ebd4efbfac84548b1d313d39",
+          "afterSignature": "c866e259be6118be83ac88dc9a4db77cabf90a6724ef10a4bc27e2b8f912a8ea",
+          "originalSignatureMatches": true
+        },
+        {
+          "id": "legacy.en.0503",
+          "field": "hint",
+          "lookups": 10,
+          "keys": [
+            "legacy.sv.0503|en",
+            "legacy.en.0503|en",
+            "legacy.sr.0503|en",
+            "subject.clothing.pajamas.de|en",
+            "subject.clothing.pajamas.es|en",
+            "subject.clothing.pajamas.zh-Hans|en",
+            "subject.clothing.pajamas.ja|en",
+            "subject.clothing.pajamas.ko|en",
+            "subject.clothing.pajamas.fr|en",
+            "subject.clothing.pajamas.fi|en"
+          ],
+          "beforeSignature": "0840857d1d18ce4d4306c8662c8961949b4e016e1c4087660424d93731eee5fc",
+          "afterSignature": "c5512b63b3a35751ff81be0e672ed47f87c6264a914ca86f47b3566982e54fb1",
+          "originalSignatureMatches": true
+        },
+        {
+          "id": "legacy.en.0507",
+          "field": "hint",
+          "lookups": 10,
+          "keys": [
+            "legacy.sv.0507|en",
+            "legacy.en.0507|en",
+            "legacy.sr.0507|en",
+            "subject.clothing.necktie.de|en",
+            "subject.clothing.necktie.es|en",
+            "subject.clothing.necktie.zh-Hans|en",
+            "subject.clothing.necktie.ja|en",
+            "subject.clothing.necktie.ko|en",
+            "subject.clothing.necktie.fr|en",
+            "subject.clothing.necktie.fi|en"
+          ],
+          "beforeSignature": "40a168999c0b26df44d55b9fc0905d8b57b013fabf47fac761d5a6e9fca1aa52",
+          "afterSignature": "d64f94a563349916037c2244f1828afb88dc69155d1b60c03e45fdbeb5b88324",
+          "originalSignatureMatches": true
+        }
+      ],
+      "selectedTogether": {
+        "result": "PASS",
+        "checkedFields": 7,
+        "selected": [
+          "legacy.en.0500",
+          "legacy.en.0501",
+          "legacy.en.0503",
+          "legacy.en.0507",
+          "subject.home.hallway.sv",
+          "subject.home.yard.sv"
+        ],
+        "changedLookups": 42,
+        "sv": 2,
+        "en": 40,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "heldUnchanged": true
+      },
+      "otherLookupsIdentical": 658,
+      "fullQA": false,
+      "liveVerified": false,
+      "limitations": "Exact current scoped catalogue projection; no full built bank or runtime/browser/voice/device acceptance. Held suspenders individually tested but excluded from proposed delta. Receiver verifies all actual built language peers, including generated Danish support and real level/route/audio."
+    },
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/danish-12.json",
+        "baseBlob": "6a307007700c5fb6461bb314cc56b9799b335ef8",
+        "preparedBlob": "56b956a85cbf9417b0ac3271f74df2c6ab684831",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/entries/8/pairs/en/hint",
+            "a": "Wrapped around the neck for warmth.",
+            "b": "A long piece of cloth worn around the neck to keep warm."
+          },
+          {
+            "p": "/entries/9/pairs/en/hint",
+            "a": "Protection from the sun on head.",
+            "b": "A soft hat with a brim at the front, often worn to shade the eyes from the sun."
+          },
+          {
+            "p": "/entries/11/pairs/en/hint",
+            "a": "Clothes you sleep in.",
+            "b": "Soft clothes worn in bed or while getting ready to sleep."
+          }
+        ],
+        "originalHistoricalBaseBlob": "666526eaa66ff184fb2bb72f94dbc15ad9738e1f",
+        "originalHistoricalHeadBlob": "9beadf9a4211c018f726a5af91779d69c3f2eacc"
+      },
+      {
+        "path": "content/source/danish-14.json",
+        "baseBlob": "bcb335b917193ea3332ee65e8f677e6a4e940785",
+        "preparedBlob": "24b5078f990556f4fe3b5f93591db7d9a137faaa",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/entries/2/pairs/en/hint",
+            "a": "Tied around the neck with a suit.",
+            "b": "A long strip of cloth tied in a knot below the collar, often worn with a suit."
+          }
+        ],
+        "originalHistoricalBaseBlob": "bcb335b917193ea3332ee65e8f677e6a4e940785",
+        "originalHistoricalHeadBlob": "24b5078f990556f4fe3b5f93591db7d9a137faaa"
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "preparedBlob": "69610d46b908d148010024d320efd7f2043f0359",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/262/hint",
+            "a": "Wrapped around the neck for warmth.",
+            "b": "A long piece of cloth worn around the neck to keep warm."
+          },
+          {
+            "p": "/263/hint",
+            "a": "Protection from the sun on head.",
+            "b": "A soft hat with a brim at the front, often worn to shade the eyes from the sun."
+          },
+          {
+            "p": "/265/hint",
+            "a": "Clothes you sleep in",
+            "b": "Soft clothes worn in bed or while getting ready to sleep."
+          },
+          {
+            "p": "/269/hint",
+            "a": "Tied around the neck with a suit",
+            "b": "A long strip of cloth tied in a knot below the collar, often worn with a suit."
+          }
+        ],
+        "originalHistoricalBaseBlob": "484c71ceac90441a800315a29e3024d4812f3130",
+        "originalHistoricalHeadBlob": "4885360a2621d6615f094ff4832bd81c97ae9a87"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "preparedBlob": "8abd8815a1f128925a8b7079c1792ed550fa7464",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/entries/49",
+            "b": {
+              "entryId": "legacy.en.0500",
+              "previous": {
+                "reviewedEntrySignatures": "f585504f15b7a37d2a997ff7bc11c531b7fa843b6a6486e3b65ccbd4f54e6581",
+                "secondReviewSignatures": "f585504f15b7a37d2a997ff7bc11c531b7fa843b6a6486e3b65ccbd4f54e6581"
+              },
+              "current": "5dfe6f865234540aee84239f4054af66d68f92379212affff115695faad08293",
+              "historicalComparisonSignature": "f585504f15b7a37d2a997ff7bc11c531b7fa843b6a6486e3b65ccbd4f54e6581",
+              "decision": "Ersätter participfragmentet med en fullständig direktdefinition av ett långt tygstycke som bärs runt halsen för värme; den separata vinterpromenaden behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/132"
+          },
+          {
+            "p": "/entries/50",
+            "b": {
+              "entryId": "legacy.en.0501",
+              "previous": {
+                "reviewedEntrySignatures": "d9d93aaba772ac41f408f1afeebff899518a1cc7ebd4efbfac84548b1d313d39",
+                "secondReviewSignatures": "d9d93aaba772ac41f408f1afeebff899518a1cc7ebd4efbfac84548b1d313d39"
+              },
+              "current": "c866e259be6118be83ac88dc9a4db77cabf90a6724ef10a4bc27e2b8f912a8ea",
+              "historicalComparisonSignature": "d9d93aaba772ac41f408f1afeebff899518a1cc7ebd4efbfac84548b1d313d39",
+              "decision": "Ersätter det grammatiskt svaga fragmentet med en fullständig direktdefinition av en mjuk mössa med skärm framtill som skyddar ögonen från solen; den separata sol- och skärmsituationen behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/133"
+          },
+          {
+            "p": "/entries/51",
+            "b": {
+              "entryId": "legacy.en.0503",
+              "previous": {
+                "reviewedEntrySignatures": "0840857d1d18ce4d4306c8662c8961949b4e016e1c4087660424d93731eee5fc",
+                "secondReviewSignatures": "0840857d1d18ce4d4306c8662c8961949b4e016e1c4087660424d93731eee5fc"
+              },
+              "current": "c5512b63b3a35751ff81be0e672ed47f87c6264a914ca86f47b3566982e54fb1",
+              "historicalComparisonSignature": "0840857d1d18ce4d4306c8662c8961949b4e016e1c4087660424d93731eee5fc",
+              "decision": "Ersätter meningsfragmentet med en fullständig direktdefinition av mjuka kläder som bärs i sängen eller inför sömn; den separata tandborstnings- och nattombytessituationen behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/134"
+          },
+          {
+            "p": "/entries/52",
+            "b": {
+              "entryId": "legacy.en.0507",
+              "previous": {
+                "reviewedEntrySignatures": "40a168999c0b26df44d55b9fc0905d8b57b013fabf47fac761d5a6e9fca1aa52",
+                "secondReviewSignatures": "40a168999c0b26df44d55b9fc0905d8b57b013fabf47fac761d5a6e9fca1aa52"
+              },
+              "current": "d64f94a563349916037c2244f1828afb88dc69155d1b60c03e45fdbeb5b88324",
+              "historicalComparisonSignature": "40a168999c0b26df44d55b9fc0905d8b57b013fabf47fac761d5a6e9fca1aa52",
+              "decision": "Ersätter meningsfragmentet med en fullständig direktdefinition av en lång tygremsa som knyts under kragen och ofta bärs till kostym; den separata spegel- och knutsituationen behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/135"
+          }
+        ],
+        "originalHistoricalBaseBlob": "b525e10ab9946f2e8a2e58264bba15273759bc30",
+        "originalHistoricalHeadBlob": "0dcd316d49a40a5085574bd61f570693ed488ab4"
+      }
+    ],
+    "preparedDeltaNotes": "Historical four separate source files, exact before/punctuation and EN support pairs; no native Danish content change. Exact B22 historic successor rows, append stable IDs against current base, not whole-file replay. Re-evaluate predecessor packages and shared successor file if main advances.",
+    "sharedSuccessorDependency": "Both EN and SV manifests prepare append to same existing sync-review-successors.json from same base. Serialize/rebase through sole receiver and recalculate per real main; do not overwrite or independently publish. Six-row combined forecast for evidence only: 0babdc7c2bd651502789bd065d5bc1ec47d83afd",
+    "historicalSourceEvidence": {
+      "journal": [
+        7812814721,
+        7812518107
+      ],
+      "base": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+      "head": "4a45c4503d8164c52222935a7bd97240730ead1a",
+      "tree": "af0a57b51cd6ff36085950c44ab832ddf73f525a",
+      "sourceRef": "work/qa-auto-clues-en-22-20261217",
+      "actualHistoricalBaseAndHeadBlobs": [
+        {
+          "path": "content/source/danish-12.json",
+          "baseBlob": "666526eaa66ff184fb2bb72f94dbc15ad9738e1f",
+          "headBlob": "9beadf9a4211c018f726a5af91779d69c3f2eacc"
+        },
+        {
+          "path": "content/source/danish-14.json",
+          "baseBlob": "bcb335b917193ea3332ee65e8f677e6a4e940785",
+          "headBlob": "24b5078f990556f4fe3b5f93591db7d9a137faaa"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "baseBlob": "484c71ceac90441a800315a29e3024d4812f3130",
+          "headBlob": "4885360a2621d6615f094ff4832bd81c97ae9a87"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "b525e10ab9946f2e8a2e58264bba15273759bc30",
+          "headBlob": "0dcd316d49a40a5085574bd61f570693ed488ab4"
+        }
+      ],
+      "successorBeforeAndAfterSignaturesMatch": true,
+      "predecessorPackage": "MAIN-CLUES-EN-20261217-21; previous :16 proof 8014385866; do not wholesale replay predecessor or count it twice."
+    },
+    "handoff": "Existing sole release owner :00, #731/#794; B1 C #803 exact head 4ddf9a9ca051db83291c44eb71beee28cd1a0dd6 10/10 checks per 8015335711, draft HOLD for exact owner mandate/exclusive slot, preview not live; #798 technically green but sak/right review HOLD. No intake, activation, merge, QA run, new PR or #793 promotion. Recheck current refs, B1 C production, typed clue policy and successor dependencies; explicitly approved exact normal PR/full QA/history, actual Cloudflare retrieval required.",
+    "media": {
+      "text": "Existing reviewed data only, no new text",
+      "image": "No new image requirement; existing mappings unchanged, actual live not tested",
+      "azure": "No synthesis/ordinary integration, recipient verifies existing voice routing",
+      "elevenLabs": "Not required",
+      "design": "Not required"
+    },
+    "next": {
+      "ref": "drafts/clues/en/clue-en-clothing-23-20261222",
+      "head": "0379e8bbd6fd26ff66853b85c8ba10a5ed74d9c9",
+      "contentIds": [
+        "legacy.en.0509:direct",
+        "legacy.en.0510:direct",
+        "legacy.en.0511:direct",
+        "legacy.en.0515:direct"
+      ]
+    },
+    "counts": {
+      "checked": 4,
+      "conditional": 4,
+      "hold": 0,
+      "metadataLevelLabelsCorrected": 2,
+      "normalizedChangesRows": 0,
+      "newContent": 0,
+      "intake": 0,
+      "live": 0
+    }
+  }
 }
