@@ -9626,5 +9626,464 @@
       "intake": 0,
       "live": 0
     }
+  },
+  "recoveryCheckpoint20261224T1616": {
+    "scheduledLocal": "2026-12-24T16:16:00+01:00",
+    "role": ":16",
+    "type": "clues",
+    "language": "sv",
+    "rotation": "Alla språk – enbart återhämtning, sv/en först",
+    "mode": "alla-ord",
+    "status": "technical-projection-only-independent-review-required",
+    "checkedMain": "a59f30e925a764962940788e00b29546ee0b81d2",
+    "priorManifest": {
+      "ref": "drafts/clues/sv/clue-sv-food-recovery-20261222-0916",
+      "head": "d979055837ca3f71c36edaa515a4adfe5dcbc552",
+      "blob": "2448bf6fa2dc1b35ab70e30cf38d5627f288ce02"
+    },
+    "journalReadThrough": 8037302452,
+    "priorJournal": 8035931725,
+    "ownerOrder": 8032965607,
+    "sourceRefs": {
+      "current": [
+        {
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+        },
+        {
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "8cd9426c141ac8ed02cad88791456fd302851b06"
+        },
+        {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        {
+          "path": "content/source/existing-hint-corrections.json",
+          "blob": "dae2c8271e4763bce70d7844f2910a5dc2db7fb8"
+        },
+        {
+          "path": "scripts/review-existing-content.cjs",
+          "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+        },
+        {
+          "path": "scripts/audit-existing-content.cjs",
+          "blob": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13"
+        },
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd"
+        },
+        {
+          "path": "scripts/qa-impact-plan.cjs",
+          "blob": "92b084f4018f48a4777fc3874595817d09e9162b"
+        },
+        {
+          "path": "content/source/danish-123.json",
+          "blob": "c1c4f4ac439383bca6bc34fe04c55952fb50573a"
+        },
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+        }
+      ],
+      "historical": {
+        "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "blobs": [
+          {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "35187aa6350705f4424e4453e0ce0a576117ca3b"
+          },
+          {
+            "path": "content/source/existing-review-decisions.json",
+            "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd"
+          },
+          {
+            "path": "content/source/existing-review/sv.json",
+            "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+          },
+          {
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f"
+          }
+        ],
+        "originalReviewComment": 7668871294,
+        "originalManifestComment": 7671183575,
+        "originalManifestRows": 70,
+        "originalManifestSha256": "4d3ab37f18bac5303f4e44cbae6be5a598e2f7eeee5b6ed3e40b5ebb8119457f"
+      }
+    },
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRHeadersRead": 401,
+      "otherClueManifestOverlap": 0,
+      "launchCandidates": [
+        {
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "overlap": 0
+        },
+        {
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "overlap": 0
+        }
+      ],
+      "unchangedRelevantOpenPRHeads": [
+        {
+          "number": 730,
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897"
+        },
+        {
+          "number": 733,
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9"
+        },
+        {
+          "number": 729,
+          "head": "a13595e60bd32dc2112642752012d6d0f18900ab"
+        },
+        {
+          "number": 679,
+          "head": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6"
+        },
+        {
+          "number": 46,
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9"
+        }
+      ],
+      "ownBranchOpenPRs": 0
+    },
+    "proposedCanonicalCompanion": {
+      "path": "content/source/sync-review-successors.json",
+      "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+      "operation": "Append-only proposal against exact main; do not write runtime/source or assert review. Recipient recomputes effective signatures, checks real independent review and historical comparison before materializing.",
+      "delta": [
+        {
+          "entryId": "legacy.sv.0091",
+          "previous": {
+            "reviewedEntrySignatures": "2d0ddba55000be4f589b68ebd39a20d5d5571be40bdf7e5481fe1659c4418263",
+            "secondReviewSignatures": "2d0ddba55000be4f589b68ebd39a20d5d5571be40bdf7e5481fe1659c4418263"
+          },
+          "current": "33decd89a422f7644a2ef388ab95707fe79f246326fe1a847f3bb5fc9f397e72",
+          "historicalComparisonSignature": "2d0ddba55000be4f589b68ebd39a20d5d5571be40bdf7e5481fe1659c4418263",
+          "decision": "Förklarar vad som finns inuti och gör den vaga ledtråden till en grillscen utan att upprepa skinnet."
+        },
+        {
+          "entryId": "legacy.sv.0097",
+          "previous": {
+            "reviewedEntrySignatures": "6e9960895859669fca12f4c6fb197b9e2b654a7f598cc5426eb2b393207b6e0f",
+            "secondReviewSignatures": "6e9960895859669fca12f4c6fb197b9e2b654a7f598cc5426eb2b393207b6e0f"
+          },
+          "current": "572d4701d34196c7a31d4a9a4c62bb0f41f50cb603b569c4d69c1da7ae2fdace",
+          "historicalComparisonSignature": "6e9960895859669fca12f4c6fb197b9e2b654a7f598cc5426eb2b393207b6e0f",
+          "decision": "Tar bort den omständliga formuleringen ”av vätskan från pressad”."
+        },
+        {
+          "entryId": "legacy.sv.0103",
+          "previous": {
+            "reviewedEntrySignatures": "537fb32998d6fea0ebd4b25ce0feddeb92f95999e406faebe06400f4bcf17e5d",
+            "secondReviewSignatures": "537fb32998d6fea0ebd4b25ce0feddeb92f95999e406faebe06400f4bcf17e5d"
+          },
+          "current": "7de081c6ad2e584b83e8cebfc2916aa93d2bd9f9eb5c159d0359f744bbd01cfa",
+          "historicalComparisonSignature": "537fb32998d6fea0ebd4b25ce0feddeb92f95999e406faebe06400f4bcf17e5d",
+          "decision": "Gör den direkta meningen kortare och behåller den tydliga sakuppgiften."
+        },
+        {
+          "entryId": "legacy.sv.0104",
+          "previous": {
+            "reviewedEntrySignatures": "ebd1499e3ed6e45d45c1d40f5110189e7ab3a3fb738fbfe5186cf88735e8537f",
+            "secondReviewSignatures": "ebd1499e3ed6e45d45c1d40f5110189e7ab3a3fb738fbfe5186cf88735e8537f"
+          },
+          "current": "fa8b6aa90830c0b205cdc0788dce5312cc8ff582a6a750ad1fde4c35beb69629",
+          "historicalComparisonSignature": "ebd1499e3ed6e45d45c1d40f5110189e7ab3a3fb738fbfe5186cf88735e8537f",
+          "decision": "Ger välbekanta exempel direkt och tar bort den långa inledningen i den vaga scenen."
+        },
+        {
+          "entryId": "legacy.sv.0108",
+          "previous": {
+            "reviewedEntrySignatures": "5f280bd4d37474bc8642a146d86d82f631128019a67eceaaca69fad027fdf261",
+            "secondReviewSignatures": "5f280bd4d37474bc8642a146d86d82f631128019a67eceaaca69fad027fdf261"
+          },
+          "current": "cac3e035ad57769a625524bf9ad3d6b02b8c5380ced8f2588005321d0d8c3a62",
+          "historicalComparisonSignature": "5f280bd4d37474bc8642a146d86d82f631128019a67eceaaca69fad027fdf261",
+          "decision": "Förklarar vad vaxkakor är utan att kräva att barnet känner till ordet."
+        },
+        {
+          "entryId": "legacy.sv.0109",
+          "previous": {
+            "reviewedEntrySignatures": "cc40bfa8b5b50f333dedd3dda081bd514b5250e0b6358af2d5f22eeec21fd13b",
+            "secondReviewSignatures": "cc40bfa8b5b50f333dedd3dda081bd514b5250e0b6358af2d5f22eeec21fd13b"
+          },
+          "current": "bb88c07d9ecbd8d006440559ac36f408203e0b23925e81c8ef4f52254d78ec11",
+          "historicalComparisonSignature": "cc40bfa8b5b50f333dedd3dda081bd514b5250e0b6358af2d5f22eeec21fd13b",
+          "decision": "Gör fragmentet till en naturlig mening med ett hörbart kännetecken."
+        },
+        {
+          "entryId": "legacy.sv.0114",
+          "previous": {
+            "reviewedEntrySignatures": "00d48081c33954460afc98625103a951ae958b7eaa563c698dd1ee8d238dec49",
+            "secondReviewSignatures": "00d48081c33954460afc98625103a951ae958b7eaa563c698dd1ee8d238dec49"
+          },
+          "current": "fdf984fb60b97bb77468201dcfc69dfc9d24b0338844e8c618ef5dcb478587a7",
+          "historicalComparisonSignature": "00d48081c33954460afc98625103a951ae958b7eaa563c698dd1ee8d238dec49",
+          "decision": "Förklarar vad jäsningen gör utan att använda ordet ”jäsning”."
+        },
+        {
+          "entryId": "legacy.sv.0116",
+          "previous": {
+            "reviewedEntrySignatures": "6a47dbc8e6970592ad5e5166efe90b88887076674173ab6a30f4299f96c8d557",
+            "secondReviewSignatures": "6a47dbc8e6970592ad5e5166efe90b88887076674173ab6a30f4299f96c8d557"
+          },
+          "current": "67a9d0cb9751c5c26d2213decb661d01faaed34bbaa36d26f679bbe71bfc11e6",
+          "historicalComparisonSignature": "6a47dbc8e6970592ad5e5166efe90b88887076674173ab6a30f4299f96c8d557",
+          "decision": "Byter ”ätlig” mot en vardaglig mening."
+        },
+        {
+          "entryId": "legacy.sv.0117",
+          "previous": {
+            "reviewedEntrySignatures": "0ae837f90dcc63221958ce245df4e7ba7b2631b22dcd2f425b6d96819da53479",
+            "secondReviewSignatures": "0ae837f90dcc63221958ce245df4e7ba7b2631b22dcd2f425b6d96819da53479"
+          },
+          "current": "54bd7c3357ede693a19e8cc7a3a4d4ec6c3fe89a630ee7e3113b53096d9bd278",
+          "historicalComparisonSignature": "0ae837f90dcc63221958ce245df4e7ba7b2631b22dcd2f425b6d96819da53479",
+          "decision": "Tar bort ”råkost” och ger ett synligt spår både kallt och varmt."
+        },
+        {
+          "entryId": "legacy.sv.0118",
+          "previous": {
+            "reviewedEntrySignatures": "1c6b0f23e2c80f2b8f31eb30d60be9445b6de0612b41847618cb63b91432ac5a",
+            "secondReviewSignatures": "1c6b0f23e2c80f2b8f31eb30d60be9445b6de0612b41847618cb63b91432ac5a"
+          },
+          "current": "9b8ebbd6fd45b6c0da07d112b3159182a9dc65d10fa6042e049dcf4ce22a7d06",
+          "historicalComparisonSignature": "1c6b0f23e2c80f2b8f31eb30d60be9445b6de0612b41847618cb63b91432ac5a",
+          "decision": "Byter ”ätlig” mot konkreta sätt att laga den."
+        },
+        {
+          "entryId": "legacy.sv.0119",
+          "previous": {
+            "reviewedEntrySignatures": "360bfb3c854459871155c5fe5e8c81fc50fc5cb64f6d5dd691efdc219e6722a5",
+            "secondReviewSignatures": "360bfb3c854459871155c5fe5e8c81fc50fc5cb64f6d5dd691efdc219e6722a5"
+          },
+          "current": "7af83eeef51f261144ceefbcfdfe31896a124144bd2725ff06249fbee930f968",
+          "historicalComparisonSignature": "360bfb3c854459871155c5fe5e8c81fc50fc5cb64f6d5dd691efdc219e6722a5",
+          "decision": "Lägger till det barnet ser när grönsaken skärs upp."
+        },
+        {
+          "entryId": "legacy.sv.0121",
+          "previous": {
+            "reviewedEntrySignatures": "485114b4e41ee8a53a5d7d7f66a3646c498200369f7a3865f31fd652f6a82608",
+            "secondReviewSignatures": "485114b4e41ee8a53a5d7d7f66a3646c498200369f7a3865f31fd652f6a82608"
+          },
+          "current": "a342d737a6a7dafeefe85ca7d34b76aea9c1b714c5418b1ca4faaa4183c054b5",
+          "historicalComparisonSignature": "485114b4e41ee8a53a5d7d7f66a3646c498200369f7a3865f31fd652f6a82608",
+          "decision": "Byter ”täta buketter” och ”ångkokas” mot en förklaring av formen och en kort liknelse."
+        },
+        {
+          "entryId": "legacy.sv.0122",
+          "previous": {
+            "reviewedEntrySignatures": "8b44a0b199e5ce8f0e98d5844d970b2fc8276c97f937d74d8214a014d180eed1",
+            "secondReviewSignatures": "8b44a0b199e5ce8f0e98d5844d970b2fc8276c97f937d74d8214a014d180eed1"
+          },
+          "current": "5ae3566ef1f8adce47336c21a5622e9cb330f5f018c860054cffec43f9fe3917",
+          "historicalComparisonSignature": "8b44a0b199e5ce8f0e98d5844d970b2fc8276c97f937d74d8214a014d180eed1",
+          "decision": "Gör uppgiftens valda betydelse tydlig eftersom ordet också kan betyda en maträtt. Den vaga ger en scen utan att namnge typen av grönsak."
+        },
+        {
+          "entryId": "legacy.sv.0127",
+          "previous": {
+            "reviewedEntrySignatures": "60187886ef4fdf07e7d2e3ca6e95044c6a08cdd994ce342770e33027046286f4",
+            "secondReviewSignatures": "60187886ef4fdf07e7d2e3ca6e95044c6a08cdd994ce342770e33027046286f4"
+          },
+          "current": "e6bbfbc8cccca9ad35d93f26ba1ba8c2a0ef1a8e28e0f4b37b75a25014cb068e",
+          "historicalComparisonSignature": "60187886ef4fdf07e7d2e3ca6e95044c6a08cdd994ce342770e33027046286f4",
+          "decision": "Visar vad ”många små delar” betyder och behåller den vaga ledtråden om den ihåliga formen."
+        }
+      ]
+    },
+    "pairedExistingEvidence": [
+      {
+        "entryId": "legacy.sv.0091",
+        "fields": [
+          "hint",
+          "vagueHint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261223T2016",
+        "originalPairHash": "c6ce9f04c1bc5c7e414215c78d3f171d26c214073db62d0d6ea67f4baf6d03f2"
+      },
+      {
+        "entryId": "legacy.sv.0097",
+        "fields": [
+          "hint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261223T2016",
+        "originalPairHash": "e30631a8e51b800b5365b629cd696ef620e6221fe4925d3b710daaaa57bfb242"
+      },
+      {
+        "entryId": "legacy.sv.0103",
+        "fields": [
+          "hint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261223T2116",
+        "originalPairHash": "900c4f97ebcbcbd79cd2e896d8791e28369981b464f46c486a26f1a6d43f9b5c"
+      },
+      {
+        "entryId": "legacy.sv.0104",
+        "fields": [
+          "hint",
+          "vagueHint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261223T2116",
+        "originalPairHash": "110327a0fd840c51a38e8caf4422bd871f29760d702b1c4b67a087d3a9e1ac9c"
+      },
+      {
+        "entryId": "legacy.sv.0108",
+        "fields": [
+          "hint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261223T2216",
+        "originalPairHash": "556f0f3c798330f257b5cb39a90fdc0be15b3cefd0b350da72d81f94bb83ec0c"
+      },
+      {
+        "entryId": "legacy.sv.0109",
+        "fields": [
+          "hint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261223T2216",
+        "originalPairHash": "6f03dacd41694703a7e457938da946ec8c80958e9dc08864f8ecb8b3b4aa55a6"
+      },
+      {
+        "entryId": "legacy.sv.0114",
+        "fields": [
+          "hint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261223T2316",
+        "originalPairHash": "bcb05208c9be5086b36bd930090a6943cd339891c42764c19466c620ab5a3fe0"
+      },
+      {
+        "entryId": "legacy.sv.0116",
+        "fields": [
+          "hint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261223T2316",
+        "originalPairHash": "fb07a2949c5ad3366f4c5ecbbba0c3c5f78a4fe9c07a7150d546be0fa64d2377"
+      },
+      {
+        "entryId": "legacy.sv.0117",
+        "fields": [
+          "vagueHint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261223T2316",
+        "originalPairHash": "5bc5c56ee6b8305d6f8e60dfc5146e0d0664fd9b62eb1274fe7314096585d878"
+      },
+      {
+        "entryId": "legacy.sv.0118",
+        "fields": [
+          "hint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261224T0016",
+        "originalPairHash": "a249edca65733c23ca237a8e9ca637a27644e0867611cdb1aa806b60945002dd"
+      },
+      {
+        "entryId": "legacy.sv.0119",
+        "fields": [
+          "hint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261224T0016",
+        "originalPairHash": "9c48c5296fe92d3b36980f1a27a8532d277a5cb7354e5e9e2ca3a941ff0e7b04"
+      },
+      {
+        "entryId": "legacy.sv.0121",
+        "fields": [
+          "hint",
+          "vagueHint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261224T0016",
+        "originalPairHash": "850b17cd8ece939f08b339fab474145d8fbf75987f18aec3ddcfc5bc39402f4b"
+      },
+      {
+        "entryId": "legacy.sv.0122",
+        "fields": [
+          "hint",
+          "vagueHint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261224T0116",
+        "originalPairHash": "aad9e090aa9990d70c2af4e84bc282910e2f23374323ca56f46cf75302de27be"
+      },
+      {
+        "entryId": "legacy.sv.0127",
+        "fields": [
+          "hint"
+        ],
+        "checkpoint": "recoveryCheckpoint20261224T0116",
+        "originalPairHash": "3eb9ba257a90e2d87236237f376e9fa921f3a40bf6eca83a7907d7e59d3306a7"
+      }
+    ],
+    "verification": {
+      "scope": "Native repo functions run on projected existing raw entries and exact source pairs only; not full bank, build, GitHub QA or live.",
+      "result": "PASS",
+      "exactHistoricalPairMatches": 14,
+      "rootFieldMatches": 18,
+      "previousMatchesCurrentAndHistoricalFirstAndSecondReview": 14,
+      "afterSignatureComputed": 14,
+      "existingLaunchOrSuccessorOverlap": 0,
+      "afterAdapterIdempotent": true,
+      "unchangedProjectedNonClueProperties": true,
+      "qaImpactProjection": {
+        "classification": "review-pending",
+        "reason": "append-only reviewed Swedish launch clues; effective dependency comparison required; exact append-only review signature companion",
+        "ids": [
+          "legacy.sv.0091",
+          "legacy.sv.0097",
+          "legacy.sv.0103",
+          "legacy.sv.0104",
+          "legacy.sv.0108",
+          "legacy.sv.0109",
+          "legacy.sv.0114",
+          "legacy.sv.0116",
+          "legacy.sv.0117",
+          "legacy.sv.0118",
+          "legacy.sv.0119",
+          "legacy.sv.0121",
+          "legacy.sv.0122",
+          "legacy.sv.0127"
+        ],
+        "successors": [
+          "legacy.sv.0091",
+          "legacy.sv.0097",
+          "legacy.sv.0103",
+          "legacy.sv.0104",
+          "legacy.sv.0108",
+          "legacy.sv.0109",
+          "legacy.sv.0114",
+          "legacy.sv.0116",
+          "legacy.sv.0117",
+          "legacy.sv.0118",
+          "legacy.sv.0119",
+          "legacy.sv.0121",
+          "legacy.sv.0122",
+          "legacy.sv.0127"
+        ],
+        "sourceOnly": true
+      },
+      "independentReview": false,
+      "fullEffectiveDependencyComparison": false,
+      "fullQA": false,
+      "liveVerified": false
+    },
+    "counts": {
+      "newText": 0,
+      "previouslyPreparedFieldsWithNewTechnicalCompanion": 18,
+      "entryIds": 14,
+      "existingHoldFieldsPreserved": 17,
+      "activated": 0,
+      "intake": 0,
+      "live": 0
+    },
+    "handoff": "Existing sole coordinator/receiver, :00 via #731/#794; only security step 1 #805 active. This is a draft technical proposal, not independent review/activation or an active release. Step 2 remains off at merge; recompute effective full-bank dependency comparison, exact prior and current signatures and target mapping on fresh base, obtain independent review, required pilot owner approval and normal QA/live receipt when allowed. Preserve original 35 root fields, all 17 HOLD, existing coordinated food ref (9 other entry IDs, 9 field candidates incl one multiword FULL-QA-only). No competing release."
   }
 }
