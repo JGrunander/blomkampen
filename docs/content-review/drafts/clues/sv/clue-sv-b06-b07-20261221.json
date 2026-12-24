@@ -707,5 +707,529 @@
       "activationApproved": false,
       "baselineVerification": "Exact prior value and identity in current source and catalog; absent in current launch adapter; competing original PRs retained."
     }
-  ]
+  ],
+  "recoveryCheckpoint20261224T0916": {
+    "scheduledLocal": "2026-12-24T09:16:00+01:00",
+    "role": ":16 huvudspel",
+    "rotation": "Svenska/Engelska",
+    "main": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "previousOwnJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8025031334",
+    "latestJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8026156321",
+    "releaseReservation": "PR #803 exact head 4ddf9a9ca051db83291c44eb71beee28cd1a0dd6; new explicit conditional merge approval in #803 comment 8026443806; only central release owner, no release action by :16. #798 paused.",
+    "scope": "Isolerat källprov, faktiskt adaptertest; ej komplett byggd bank, GitHub QA eller Cloudflare-liveprov. 0 nyproducerade ord/ledtrådar, inga media.",
+    "matchingRefsVerified": 68,
+    "openPrHeadsVerified": 400,
+    "nonDependabotPRFileLists": 373,
+    "pathsScreened": 3607,
+    "relevantUniqueBlobsRead": 420,
+    "readErrors": 0,
+    "levelsProof": [
+      {
+        "ref": "a13595e60bd32dc2112642752012d6d0f18900ab",
+        "blob": "ad93dfa8847d0f768b042e5ccc99c657a45f7f1c",
+        "changes": []
+      },
+      {
+        "ref": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+        "changes": []
+      }
+    ],
+    "noDuplicateDraft": true,
+    "sourceAudit": "#46 targeted actual merge-base/head comparison: zero selected entry/peer diff; #729/#679 exact level values unchanged for 15 target IDs.",
+    "package": "B06/B07",
+    "originalManifestBlob": "92ee1cee88ff3441c3cd9038a5aadde7caa08755",
+    "parent": "fb15dd26ed7f4c3088b48091c2ca3d4f53774bb4",
+    "disposition": "HOLD all 7 entire pairs, no choice or mixing. Both historical alternatives are technically reconstructed with 14/14 after signatures and 14/14 previous/decision comparisons exact; #733 inherits #730 identical pair, not third variant. 12 fields both change, 2 retained by alternative (#730/#733, AXEL vague and SÅNG direct); all 14 differing next values remain held as complete-pair dependencies.",
+    "alternativeProof": [
+      {
+        "id": "legacy.sv.0143",
+        "word": "MÅNE",
+        "level": {
+          "word": "MÅNE",
+          "level": "easy"
+        },
+        "competingFields": [
+          "hint",
+          "vagueHint"
+        ],
+        "priorRetainedByAlternative": [],
+        "proofs": [
+          {
+            "before": "d7ccf7803a0fbbbec6e07e914c05003a6ad8bd34f02cd4501641e5f4dfba5f74",
+            "after": "f82412caf9620c2a4e7ddc506d8ea6253f9b62636a630461e9062d71e06cbd51",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "d7ccf7803a0fbbbec6e07e914c05003a6ad8bd34f02cd4501641e5f4dfba5f74",
+              "secondReviewSignatures": "d7ccf7803a0fbbbec6e07e914c05003a6ad8bd34f02cd4501641e5f4dfba5f74"
+            },
+            "expectedAfter": "f82412caf9620c2a4e7ddc506d8ea6253f9b62636a630461e9062d71e06cbd51",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0143|sv",
+                "before": {
+                  "hint": "En naturlig himlakropp som går runt jorden",
+                  "vagueHint": "Ser ut att ändra form på himlen"
+                },
+                "after": {
+                  "hint": "Ett stort klot som kretsar runt jorden och syns på himlen.",
+                  "vagueHint": "Ibland ser du en tunn skära, ibland en halv skiva och ibland en hel rund skiva."
+                }
+              }
+            ]
+          },
+          {
+            "before": "d7ccf7803a0fbbbec6e07e914c05003a6ad8bd34f02cd4501641e5f4dfba5f74",
+            "after": "cc64226de0405576dbaa835af3cab04690cb97d2f297d0a067a0b6a568e6ddfc",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "d7ccf7803a0fbbbec6e07e914c05003a6ad8bd34f02cd4501641e5f4dfba5f74",
+              "secondReviewSignatures": "d7ccf7803a0fbbbec6e07e914c05003a6ad8bd34f02cd4501641e5f4dfba5f74"
+            },
+            "expectedAfter": "cc64226de0405576dbaa835af3cab04690cb97d2f297d0a067a0b6a568e6ddfc",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0143|sv",
+                "before": {
+                  "hint": "En naturlig himlakropp som går runt jorden",
+                  "vagueHint": "Ser ut att ändra form på himlen"
+                },
+                "after": {
+                  "hint": "Den går runt jorden, och vi kan ofta se den lysa på natten.",
+                  "vagueHint": "Ibland ser den ut som en rund skiva. Ibland syns bara en tunn skära."
+                }
+              }
+            ]
+          }
+        ],
+        "hold": true
+      },
+      {
+        "id": "legacy.sv.0169",
+        "word": "STJÄRNA",
+        "level": {
+          "word": "STJÄRNA",
+          "level": "hard"
+        },
+        "competingFields": [
+          "hint",
+          "vagueHint"
+        ],
+        "priorRetainedByAlternative": [],
+        "proofs": [
+          {
+            "before": "4ec331dd277dec436426a9a4a921bc2d6636673b28145c6ee4563ec3b76a8331",
+            "after": "419b253a17f1643efbccb5ab1304c018d63e4f4966901224f5d75482b17d11f1",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "4ec331dd277dec436426a9a4a921bc2d6636673b28145c6ee4563ec3b76a8331",
+              "secondReviewSignatures": "4ec331dd277dec436426a9a4a921bc2d6636673b28145c6ee4563ec3b76a8331"
+            },
+            "expectedAfter": "419b253a17f1643efbccb5ab1304c018d63e4f4966901224f5d75482b17d11f1",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0169|sv",
+                "before": {
+                  "hint": "En himlakropp som lyser med eget ljus, till exempel solen.",
+                  "vagueHint": "Glittrar i mörkret"
+                },
+                "after": {
+                  "hint": "Ett mycket stort, hett gasklot som lyser med eget ljus. Solen är en sådan.",
+                  "vagueHint": "Den ser liten ut på natthimlen men kan vara mycket större än jorden."
+                }
+              }
+            ]
+          },
+          {
+            "before": "4ec331dd277dec436426a9a4a921bc2d6636673b28145c6ee4563ec3b76a8331",
+            "after": "e0b0db207317a4a040a8718f12e7a711ec78774b0af1d5ac5df61016c364b14b",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "4ec331dd277dec436426a9a4a921bc2d6636673b28145c6ee4563ec3b76a8331",
+              "secondReviewSignatures": "4ec331dd277dec436426a9a4a921bc2d6636673b28145c6ee4563ec3b76a8331"
+            },
+            "expectedAfter": "e0b0db207317a4a040a8718f12e7a711ec78774b0af1d5ac5df61016c364b14b",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0169|sv",
+                "before": {
+                  "hint": "En himlakropp som lyser med eget ljus, till exempel solen.",
+                  "vagueHint": "Glittrar i mörkret"
+                },
+                "after": {
+                  "hint": "Ett klot långt borta i rymden som lyser av sig självt. Solen är ett exempel.",
+                  "vagueHint": "Flera sådana kan bilda ett mönster på natthimlen, som en vagn eller en björn."
+                }
+              }
+            ]
+          }
+        ],
+        "hold": true
+      },
+      {
+        "id": "legacy.sv.0266",
+        "word": "KRITA",
+        "level": {
+          "word": "KRITA",
+          "level": "easy"
+        },
+        "competingFields": [
+          "hint",
+          "vagueHint"
+        ],
+        "priorRetainedByAlternative": [],
+        "proofs": [
+          {
+            "before": "ef718e026e5a1ea727b9f96d217b9494d777fbf3bc80aac58da9ee291b8317b1",
+            "after": "484ea1c37e30402e53062cf7da3374978710119b9b5364fdbe9eacbd96576629",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "ef718e026e5a1ea727b9f96d217b9494d777fbf3bc80aac58da9ee291b8317b1",
+              "secondReviewSignatures": "ef718e026e5a1ea727b9f96d217b9494d777fbf3bc80aac58da9ee291b8317b1"
+            },
+            "expectedAfter": "484ea1c37e30402e53062cf7da3374978710119b9b5364fdbe9eacbd96576629",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0266|sv",
+                "before": {
+                  "hint": "En mjuk vit eller färgad pinne att skriva på tavlan med.",
+                  "vagueHint": "Smular av sig"
+                },
+                "after": {
+                  "hint": "En vit eller färgad pinne som du kan skriva eller rita med på en tavla.",
+                  "vagueHint": "När den dras över tavlan blir ett pudrigt streck kvar och små smulor kan falla."
+                }
+              }
+            ]
+          },
+          {
+            "before": "ef718e026e5a1ea727b9f96d217b9494d777fbf3bc80aac58da9ee291b8317b1",
+            "after": "83c761217315db21a5ae1618a560071758a28915d9a814470e9351ede8f31ab5",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "ef718e026e5a1ea727b9f96d217b9494d777fbf3bc80aac58da9ee291b8317b1",
+              "secondReviewSignatures": "ef718e026e5a1ea727b9f96d217b9494d777fbf3bc80aac58da9ee291b8317b1"
+            },
+            "expectedAfter": "83c761217315db21a5ae1618a560071758a28915d9a814470e9351ede8f31ab5",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0266|sv",
+                "before": {
+                  "hint": "En mjuk vit eller färgad pinne att skriva på tavlan med.",
+                  "vagueHint": "Smular av sig"
+                },
+                "after": {
+                  "hint": "En mjuk vit eller färgad pinne som du kan skriva eller rita med.",
+                  "vagueHint": "När man suddar efter den kan det bli ett fint damm på händerna."
+                }
+              }
+            ]
+          }
+        ],
+        "hold": true
+      },
+      {
+        "id": "legacy.sv.0246",
+        "word": "AXEL",
+        "level": {
+          "word": "AXEL",
+          "level": "easy"
+        },
+        "competingFields": [
+          "hint",
+          "vagueHint"
+        ],
+        "priorRetainedByAlternative": [
+          "vagueHint"
+        ],
+        "proofs": [
+          {
+            "before": "9db94e784aae4069d4acc55280e084685d7852955856fac6e1ccd31b3c20a424",
+            "after": "d2dd1d9ed46b0120c9d608abe5e171a791ebac52b723abd8a9096cfbad9a3833",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "9db94e784aae4069d4acc55280e084685d7852955856fac6e1ccd31b3c20a424",
+              "secondReviewSignatures": "9db94e784aae4069d4acc55280e084685d7852955856fac6e1ccd31b3c20a424"
+            },
+            "expectedAfter": "d2dd1d9ed46b0120c9d608abe5e171a791ebac52b723abd8a9096cfbad9a3833",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0246|sv",
+                "before": {
+                  "hint": "Området där armen möter överdelen av bålen.",
+                  "vagueHint": "Här kan remmen till en väska vila."
+                },
+                "after": {
+                  "hint": "Kroppsdelen där armen sitter fast vid överkroppen.",
+                  "vagueHint": "Här kan en ryggsäcksrem vila när du bär den."
+                }
+              }
+            ]
+          },
+          {
+            "before": "9db94e784aae4069d4acc55280e084685d7852955856fac6e1ccd31b3c20a424",
+            "after": "98f08241f18d99cdb8f48300a3c7640ab4e36784c78de9711ac265044b024224",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "9db94e784aae4069d4acc55280e084685d7852955856fac6e1ccd31b3c20a424",
+              "secondReviewSignatures": "9db94e784aae4069d4acc55280e084685d7852955856fac6e1ccd31b3c20a424"
+            },
+            "expectedAfter": "98f08241f18d99cdb8f48300a3c7640ab4e36784c78de9711ac265044b024224",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0246|sv",
+                "before": {
+                  "hint": "Området där armen möter överdelen av bålen.",
+                  "vagueHint": "Här kan remmen till en väska vila."
+                },
+                "after": {
+                  "hint": "Delen högst upp på sidan av kroppen, där armen sitter fast.",
+                  "vagueHint": "Här kan remmen till en väska vila."
+                }
+              }
+            ]
+          }
+        ],
+        "hold": true
+      },
+      {
+        "id": "legacy.sv.0249",
+        "word": "ÖGONBRYN",
+        "level": {
+          "word": "ÖGONBRYN",
+          "level": "medium"
+        },
+        "competingFields": [
+          "hint",
+          "vagueHint"
+        ],
+        "priorRetainedByAlternative": [],
+        "proofs": [
+          {
+            "before": "73827f358e2d59de71014d43d0f66fe9e75de4ae1a923716b9801d231a0f691d",
+            "after": "ae4a1f9543ba08ee9a5cd6816e32e5dd076053fa76d97582251593aa7d37223c",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "73827f358e2d59de71014d43d0f66fe9e75de4ae1a923716b9801d231a0f691d",
+              "secondReviewSignatures": "73827f358e2d59de71014d43d0f66fe9e75de4ae1a923716b9801d231a0f691d"
+            },
+            "expectedAfter": "ae4a1f9543ba08ee9a5cd6816e32e5dd076053fa76d97582251593aa7d37223c",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0249|sv",
+                "before": {
+                  "hint": "Hår ovanför ögonen",
+                  "vagueHint": "Kan höjas för att visa förvåning."
+                },
+                "after": {
+                  "hint": "Hårraderna som sitter som två bågar ovanför ögonen.",
+                  "vagueHint": "De kan höjas när du blir förvånad och rynkas när du funderar."
+                }
+              }
+            ]
+          },
+          {
+            "before": "73827f358e2d59de71014d43d0f66fe9e75de4ae1a923716b9801d231a0f691d",
+            "after": "2fe79456d644175d31edb3361a538366190093c18b25a84647de61b6f7f38e5d",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "73827f358e2d59de71014d43d0f66fe9e75de4ae1a923716b9801d231a0f691d",
+              "secondReviewSignatures": "73827f358e2d59de71014d43d0f66fe9e75de4ae1a923716b9801d231a0f691d"
+            },
+            "expectedAfter": "2fe79456d644175d31edb3361a538366190093c18b25a84647de61b6f7f38e5d",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0249|sv",
+                "before": {
+                  "hint": "Hår ovanför ögonen",
+                  "vagueHint": "Kan höjas för att visa förvåning."
+                },
+                "after": {
+                  "hint": "Den böjda raden av hår ovanför ett öga.",
+                  "vagueHint": "När du ser något oväntat kan du höja det utan att säga ett ord."
+                }
+              }
+            ]
+          }
+        ],
+        "hold": true
+      },
+      {
+        "id": "legacy.sv.0279",
+        "word": "SÅNG",
+        "level": {
+          "word": "SÅNG",
+          "level": "easy"
+        },
+        "competingFields": [
+          "hint",
+          "vagueHint"
+        ],
+        "priorRetainedByAlternative": [
+          "hint"
+        ],
+        "proofs": [
+          {
+            "before": "8d317858aed15c0cc60cb48a93fcc9d8986e8a48be7d6788db7c4a6649794b11",
+            "after": "af5d5b6a36c9c5ab909c012378e6f9a86b2c6b5bf98d2d3c329e4f0dad79ccec",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "8d317858aed15c0cc60cb48a93fcc9d8986e8a48be7d6788db7c4a6649794b11",
+              "secondReviewSignatures": "8d317858aed15c0cc60cb48a93fcc9d8986e8a48be7d6788db7c4a6649794b11"
+            },
+            "expectedAfter": "af5d5b6a36c9c5ab909c012378e6f9a86b2c6b5bf98d2d3c329e4f0dad79ccec",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0279|sv",
+                "before": {
+                  "hint": "Ett musikstycke med ord som framförs med rösten.",
+                  "vagueHint": "Melodi och text"
+                },
+                "after": {
+                  "hint": "Musik med både melodi och ord som sjungs med rösten.",
+                  "vagueHint": "Den kan ha verser och en refräng som många lär sig att sjunga med i."
+                }
+              }
+            ]
+          },
+          {
+            "before": "8d317858aed15c0cc60cb48a93fcc9d8986e8a48be7d6788db7c4a6649794b11",
+            "after": "1aaffe2293c57f837a606f5be92dbc38f6870b69d15d89f0b7274dc54d359628",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "8d317858aed15c0cc60cb48a93fcc9d8986e8a48be7d6788db7c4a6649794b11",
+              "secondReviewSignatures": "8d317858aed15c0cc60cb48a93fcc9d8986e8a48be7d6788db7c4a6649794b11"
+            },
+            "expectedAfter": "1aaffe2293c57f837a606f5be92dbc38f6870b69d15d89f0b7274dc54d359628",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0279|sv",
+                "before": {
+                  "hint": "Ett musikstycke med ord som framförs med rösten.",
+                  "vagueHint": "Melodi och text"
+                },
+                "after": {
+                  "hint": "Ett musikstycke med ord som framförs med rösten.",
+                  "vagueHint": "Någon nynnar först och sjunger sedan orden till samma melodi."
+                }
+              }
+            ]
+          }
+        ],
+        "hold": true
+      },
+      {
+        "id": "legacy.sv.0287",
+        "word": "ATLAS",
+        "level": {
+          "word": "ATLAS",
+          "level": "medium"
+        },
+        "competingFields": [
+          "hint",
+          "vagueHint"
+        ],
+        "priorRetainedByAlternative": [],
+        "proofs": [
+          {
+            "before": "c9391a6580a883fd2e3bc046af1de1cc7c41b8d73b1a56c65b094da7464e32e8",
+            "after": "ca88553ae8b86fe69030328d8f7109b71e370f8d5ee8adf5397222b7548fbdb0",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "c9391a6580a883fd2e3bc046af1de1cc7c41b8d73b1a56c65b094da7464e32e8",
+              "secondReviewSignatures": "c9391a6580a883fd2e3bc046af1de1cc7c41b8d73b1a56c65b094da7464e32e8"
+            },
+            "expectedAfter": "ca88553ae8b86fe69030328d8f7109b71e370f8d5ee8adf5397222b7548fbdb0",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0287|sv",
+                "before": {
+                  "hint": "Bok med geografiska kartor",
+                  "vagueHint": "Visar världen"
+                },
+                "after": {
+                  "hint": "En bok med kartor över länder, världsdelar och andra platser.",
+                  "vagueHint": "Du bläddrar mellan kartor för att hitta var ett land, ett hav eller en stad ligger."
+                }
+              }
+            ]
+          },
+          {
+            "before": "c9391a6580a883fd2e3bc046af1de1cc7c41b8d73b1a56c65b094da7464e32e8",
+            "after": "900125638aff20faf90d1f38ec6b0c6b7e7dde2b7466db854c8b082afca9bc85",
+            "expectedPrior": {
+              "reviewedEntrySignatures": "c9391a6580a883fd2e3bc046af1de1cc7c41b8d73b1a56c65b094da7464e32e8",
+              "secondReviewSignatures": "c9391a6580a883fd2e3bc046af1de1cc7c41b8d73b1a56c65b094da7464e32e8"
+            },
+            "expectedAfter": "900125638aff20faf90d1f38ec6b0c6b7e7dde2b7466db854c8b082afca9bc85",
+            "priorMatches": true,
+            "currentDecisionMatches": true,
+            "afterMatches": true,
+            "lookups": [
+              {
+                "key": "legacy.sv.0287|sv",
+                "before": {
+                  "hint": "Bok med geografiska kartor",
+                  "vagueHint": "Visar världen"
+                },
+                "after": {
+                  "hint": "En bok med kartor över olika delar av världen.",
+                  "vagueHint": "Bläddra vidare från Norden till andra världsdelar utan att lämna stolen."
+                }
+              }
+            ]
+          }
+        ],
+        "hold": true
+      }
+    ],
+    "scopeDetails": {
+      "entries": 124,
+      "lookups": 1180,
+      "corrections": 97,
+      "checks": "each variant separately, exact before/after, prior signature and current decision, unchanged other lookups and non-clue fields, adapter idempotence; not actual gameplay."
+    },
+    "counts": {
+      "reviewedPairs": 7,
+      "heldFields": 14,
+      "priorRetainedByAlternative": 2,
+      "competingChangedByBoth": 12,
+      "newText": 0,
+      "conditionallyPrepared": 0,
+      "activated": 0,
+      "liveVerified": 0
+    },
+    "next": "Do not repeat until new decision. Eligible editorial receiver must select a whole reviewed pair per ID and exact new successor, validate current base. Continue independent existing drafts/clues/sv/clue-sv-sports-35-20261223 IDs legacy.sv.0462/0464.",
+    "revalidatedMainAfterB1C": {
+      "main": "a59f30e925a764962940788e00b29546ee0b81d2",
+      "previousMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+      "compare": "Only src/content/shareCategoryCopy.json +1/-1, 2 commits ahead, 0 behind. The target source, all catalog shards, level and review adapters untouched. Previous exact source proof remains valid; no new tests or release initiated. PR #803 merged by release owner; no new production receipt observed."
+    }
+  }
 }
