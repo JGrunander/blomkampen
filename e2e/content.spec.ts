@@ -97,6 +97,8 @@ test('Swedish alphabet has no extra accented E and CAFÉ is solvable with E',asy
 test('all 29 hand alphabet mappings use the new atlas with the answer labels masked',async({page})=>{
  await page.goto('/teckensprak');
  await expect(page.getByRole('heading',{name:'Svenska handalfabetet · A–Ö'})).toBeVisible();
+ await expect(page.getByText('Illustrationerna är AI-genererade för Blomkampen.',{exact:true})).toBeVisible();
+ await expect(page.locator('body')).not.toContainText('Sveriges Dövas Riksförbund');
  const letters=page.getByTestId('hand-alphabet-letter');await expect(letters).toHaveCount(29);
  expect(await letters.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-letter')).join(''))).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ');
  const expectedSources=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'].map(letter=>{
