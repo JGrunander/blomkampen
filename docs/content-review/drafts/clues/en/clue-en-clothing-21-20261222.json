@@ -8,7 +8,7 @@
   "role": ":16",
   "owner": ":16",
   "recoveredBy": ":00",
-  "status": "held-for-typed-source-handoff",
+  "status": "conditional-subset-prepared-hold-release-gates",
   "activationApproved": false,
   "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
   "source": {
@@ -111,7 +111,7 @@
       "acceptedAnswers": [
         "TROUSERS"
       ],
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-4b6cc3a4646572"
       ],
@@ -133,8 +133,10 @@
         "previousBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7811046566"
       },
-      "status": "held-for-typed-source-handoff",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en",
+      "legacyCatalogDifficulty": "easy"
     },
     {
       "contentId": "legacy.en.0492:direct",
@@ -144,7 +146,7 @@
       "acceptedAnswers": [
         "SWEATER"
       ],
-      "level": "easy",
+      "level": "medium",
       "categoryIds": [
         "legacy-4b6cc3a4646572"
       ],
@@ -166,8 +168,10 @@
         "previousBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7811046566"
       },
-      "status": "held-for-typed-source-handoff",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en",
+      "legacyCatalogDifficulty": "easy"
     },
     {
       "contentId": "legacy.en.0497:direct",
@@ -199,8 +203,9 @@
         "previousBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7811046566"
       },
-      "status": "held-for-typed-source-handoff",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0499:direct",
@@ -232,8 +237,1461 @@
         "previousBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7811046566"
       },
-      "status": "held-for-typed-source-handoff",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en"
     }
-  ]
+  ],
+  "recoveryCheckpoint20261224T0116": {
+    "scheduledLocal": "2026-12-24T01:16:00+01:00",
+    "role": 16,
+    "type": "clues",
+    "language": "en",
+    "rotation": "Svenska/Engelska – endast redan framtaget",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/en/clue-en-clothing-21-20261222",
+      "head": "1819e99ba8a707122da38658094ec42e8d42a2fd",
+      "blob": "24be9bc84dff9f2c8818517bf1f6e200da5be9db"
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8013950517,
+    "checkedFields": [
+      {
+        "contentId": "legacy.en.0491:direct",
+        "entryId": "legacy.en.0491",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Clothing for the legs",
+        "next": "Clothing worn from the waist down, with a separate part for each leg.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/253/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/142",
+          "entryId": "legacy.en.0491",
+          "language": "en",
+          "answer": "TROUSERS",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "TROUSERS",
+          "level": "medium",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": true
+        },
+        "counterpartBefore": {
+          "hint": "Clothing for the legs",
+          "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+        },
+        "counterpartAfter": {
+          "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+          "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical exact reviewed text and current paired clues match; direct definition is factual, vag scenario separate. #46 has no explicit direct target field but an older different vague clue/signature on the same entry: preserve current paired vague and current signatures; revalidate #46 reservation before materializing, no whole-row replay. Conditional, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/253",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "Two long sections to put your legs into, often with pockets near the hips.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "5b9c1e65561820d8280de159986ea0ce2c5bf0b9ccaf1a0e7722c9540bd66c58",
+          "secondSignature": null,
+          "currentReviewedSignature": "fd25b9d49b1376f40e2a72d5fbace20a6d6765110e7df5af4b756006af072ce6",
+          "currentSecondSignature": "fd25b9d49b1376f40e2a72d5fbace20a6d6765110e7df5af4b756006af072ce6"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0491|en",
+            "before": {
+              "hint": "Clothing for the legs",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            },
+            "after": {
+              "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            }
+          },
+          {
+            "key": "legacy.en.0491|en",
+            "before": {
+              "hint": "Clothing for the legs",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            },
+            "after": {
+              "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            }
+          },
+          {
+            "key": "legacy.sr.0491|en",
+            "before": {
+              "hint": "Clothing for the legs",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            },
+            "after": {
+              "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            }
+          },
+          {
+            "key": "subject.clothing.trousers.de|en",
+            "before": {
+              "hint": "Clothing for the legs",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            },
+            "after": {
+              "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            }
+          },
+          {
+            "key": "subject.clothing.trousers.es|en",
+            "before": {
+              "hint": "Clothing for the legs",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            },
+            "after": {
+              "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            }
+          },
+          {
+            "key": "subject.clothing.trousers.zh-Hans|en",
+            "before": {
+              "hint": "Clothing for the legs",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            },
+            "after": {
+              "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            }
+          },
+          {
+            "key": "subject.clothing.trousers.ja|en",
+            "before": {
+              "hint": "Clothing for the legs",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            },
+            "after": {
+              "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            }
+          },
+          {
+            "key": "subject.clothing.trousers.ko|en",
+            "before": {
+              "hint": "Clothing for the legs",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            },
+            "after": {
+              "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            }
+          },
+          {
+            "key": "subject.clothing.trousers.fr|en",
+            "before": {
+              "hint": "Clothing for the legs",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            },
+            "after": {
+              "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            }
+          },
+          {
+            "key": "subject.clothing.trousers.fi|en",
+            "before": {
+              "hint": "Clothing for the legs",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            },
+            "after": {
+              "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+              "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0492:direct",
+        "entryId": "legacy.en.0492",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Warm top made of fabric",
+        "next": "A warm top for the upper body, often knitted from wool or yarn.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/254/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/143",
+          "entryId": "legacy.en.0492",
+          "language": "en",
+          "answer": "SWEATER",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "SWEATER",
+          "level": "medium",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": true
+        },
+        "counterpartBefore": {
+          "hint": "Warm top made of fabric",
+          "vagueHint": "Knitting needles click as a soft winter top takes shape."
+        },
+        "counterpartAfter": {
+          "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+          "vagueHint": "Knitting needles click as a soft winter top takes shape."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical exact reviewed text and current paired clues match; direct definition is factual, vag scenario separate. #46 has no explicit direct target field but an older different vague clue/signature on the same entry: preserve current paired vague and current signatures; revalidate #46 reservation before materializing, no whole-row replay. Conditional, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/254",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "Often pulled over the head and knitted from soft yarn.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "3d7ea719cdcaebb43e264e28f200dcdd817d01665d15e883889c673c96108eb9",
+          "secondSignature": null,
+          "currentReviewedSignature": "95703bd76b440cabadbcf92667d73f7692f342a8c5f8a636ca63963efece2be7",
+          "currentSecondSignature": "95703bd76b440cabadbcf92667d73f7692f342a8c5f8a636ca63963efece2be7"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0492|en",
+            "before": {
+              "hint": "Warm top made of fabric",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            },
+            "after": {
+              "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            }
+          },
+          {
+            "key": "legacy.en.0492|en",
+            "before": {
+              "hint": "Warm top made of fabric",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            },
+            "after": {
+              "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            }
+          },
+          {
+            "key": "legacy.sr.0492|en",
+            "before": {
+              "hint": "Warm top made of fabric",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            },
+            "after": {
+              "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            }
+          },
+          {
+            "key": "subject.clothing.sweater.de|en",
+            "before": {
+              "hint": "Warm top made of fabric",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            },
+            "after": {
+              "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            }
+          },
+          {
+            "key": "subject.clothing.sweater.es|en",
+            "before": {
+              "hint": "Warm top made of fabric",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            },
+            "after": {
+              "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            }
+          },
+          {
+            "key": "subject.clothing.sweater.zh-Hans|en",
+            "before": {
+              "hint": "Warm top made of fabric",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            },
+            "after": {
+              "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            }
+          },
+          {
+            "key": "subject.clothing.sweater.ja|en",
+            "before": {
+              "hint": "Warm top made of fabric",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            },
+            "after": {
+              "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            }
+          },
+          {
+            "key": "subject.clothing.sweater.ko|en",
+            "before": {
+              "hint": "Warm top made of fabric",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            },
+            "after": {
+              "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            }
+          },
+          {
+            "key": "subject.clothing.sweater.fr|en",
+            "before": {
+              "hint": "Warm top made of fabric",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            },
+            "after": {
+              "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            }
+          },
+          {
+            "key": "subject.clothing.sweater.fi|en",
+            "before": {
+              "hint": "Warm top made of fabric",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            },
+            "after": {
+              "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+              "vagueHint": "Knitting needles click as a soft winter top takes shape."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0497:direct",
+        "entryId": "legacy.en.0497",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Protects feet when walking.",
+        "next": "Things worn on the feet to protect them while walking or running.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/259/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/148",
+          "entryId": "legacy.en.0497",
+          "language": "en",
+          "answer": "SHOES",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "SHOES",
+          "level": "easy",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": false
+        },
+        "counterpartBefore": {
+          "hint": "Protects feet when walking.",
+          "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+        },
+        "counterpartAfter": {
+          "hint": "Things worn on the feet to protect them while walking or running.",
+          "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical exact reviewed text and current paired clues match; direct definition is factual, vag scenario separate. #46 has no explicit direct target field but an older different vague clue/signature on the same entry: preserve current paired vague and current signatures; revalidate #46 reservation before materializing, no whole-row replay. Conditional, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/259",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "Their soles meet the ground as you walk; the upper part may have laces.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "f9af494efa8b808fe2710e87363d232e0675200496551fd19794b95292b0eeda",
+          "secondSignature": null,
+          "currentReviewedSignature": "e52e71caf6753226057090aae85ef4a0c67d74b29b2e2826c6cf4575ca161c66",
+          "currentSecondSignature": "e52e71caf6753226057090aae85ef4a0c67d74b29b2e2826c6cf4575ca161c66"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0497|en",
+            "before": {
+              "hint": "Protects feet when walking.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            },
+            "after": {
+              "hint": "Things worn on the feet to protect them while walking or running.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            }
+          },
+          {
+            "key": "legacy.en.0497|en",
+            "before": {
+              "hint": "Protects feet when walking.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            },
+            "after": {
+              "hint": "Things worn on the feet to protect them while walking or running.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            }
+          },
+          {
+            "key": "legacy.sr.0497|en",
+            "before": {
+              "hint": "Protects feet when walking.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            },
+            "after": {
+              "hint": "Things worn on the feet to protect them while walking or running.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            }
+          },
+          {
+            "key": "subject.clothing.shoes.de|en",
+            "before": {
+              "hint": "Protects feet when walking.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            },
+            "after": {
+              "hint": "Things worn on the feet to protect them while walking or running.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            }
+          },
+          {
+            "key": "subject.clothing.shoes.es|en",
+            "before": {
+              "hint": "Protects feet when walking.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            },
+            "after": {
+              "hint": "Things worn on the feet to protect them while walking or running.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            }
+          },
+          {
+            "key": "subject.clothing.shoes.zh-Hans|en",
+            "before": {
+              "hint": "Protects feet when walking.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            },
+            "after": {
+              "hint": "Things worn on the feet to protect them while walking or running.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            }
+          },
+          {
+            "key": "subject.clothing.shoes.ja|en",
+            "before": {
+              "hint": "Protects feet when walking.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            },
+            "after": {
+              "hint": "Things worn on the feet to protect them while walking or running.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            }
+          },
+          {
+            "key": "subject.clothing.shoes.ko|en",
+            "before": {
+              "hint": "Protects feet when walking.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            },
+            "after": {
+              "hint": "Things worn on the feet to protect them while walking or running.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            }
+          },
+          {
+            "key": "subject.clothing.shoes.fr|en",
+            "before": {
+              "hint": "Protects feet when walking.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            },
+            "after": {
+              "hint": "Things worn on the feet to protect them while walking or running.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            }
+          },
+          {
+            "key": "subject.clothing.shoes.fi|en",
+            "before": {
+              "hint": "Protects feet when walking.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            },
+            "after": {
+              "hint": "Things worn on the feet to protect them while walking or running.",
+              "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0499:direct",
+        "entryId": "legacy.en.0499",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Short pants for summer.",
+        "next": "Clothing with two leg openings that ends above or near the knees.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/261/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "pointer": "/150",
+          "entryId": "legacy.en.0499",
+          "language": "en",
+          "answer": "SHORTS",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "SHORTS",
+          "level": "easy",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": false
+        },
+        "counterpartBefore": {
+          "hint": "Short pants for summer.",
+          "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+        },
+        "counterpartAfter": {
+          "hint": "Clothing with two leg openings that ends above or near the knees.",
+          "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical exact reviewed text and current paired clues match; direct definition is factual, vag scenario separate. #46 has no explicit direct target field but an older different vague clue/signature on the same entry: preserve current paired vague and current signatures; revalidate #46 reservation before materializing, no whole-row replay. Conditional, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/en.json",
+          "blob": "01e11421b797f54e0263889199772f11da17913a",
+          "pointer": "/261",
+          "targetFieldPresent": false,
+          "targetField": null,
+          "companion": "Often leave your knees uncovered on a warm summer day.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "b57113e6e911d938abf58109b3631a91ca9db5797ac8cf070dedcbd53b1188ba",
+          "secondSignature": null,
+          "currentReviewedSignature": "99bce347e85815bac2e63fe383b017ec2274fa24cfe830fb6b04a8443950f722",
+          "currentSecondSignature": "99bce347e85815bac2e63fe383b017ec2274fa24cfe830fb6b04a8443950f722"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0499|en",
+            "before": {
+              "hint": "Short pants for summer.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            },
+            "after": {
+              "hint": "Clothing with two leg openings that ends above or near the knees.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            }
+          },
+          {
+            "key": "legacy.en.0499|en",
+            "before": {
+              "hint": "Short pants for summer.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            },
+            "after": {
+              "hint": "Clothing with two leg openings that ends above or near the knees.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            }
+          },
+          {
+            "key": "legacy.sr.0499|en",
+            "before": {
+              "hint": "Short pants for summer.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            },
+            "after": {
+              "hint": "Clothing with two leg openings that ends above or near the knees.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            }
+          },
+          {
+            "key": "subject.clothing.shorts.de|en",
+            "before": {
+              "hint": "Short pants for summer.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            },
+            "after": {
+              "hint": "Clothing with two leg openings that ends above or near the knees.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            }
+          },
+          {
+            "key": "subject.clothing.shorts.es|en",
+            "before": {
+              "hint": "Short pants for summer.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            },
+            "after": {
+              "hint": "Clothing with two leg openings that ends above or near the knees.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            }
+          },
+          {
+            "key": "subject.clothing.shorts.zh-Hans|en",
+            "before": {
+              "hint": "Short pants for summer.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            },
+            "after": {
+              "hint": "Clothing with two leg openings that ends above or near the knees.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            }
+          },
+          {
+            "key": "subject.clothing.shorts.ja|en",
+            "before": {
+              "hint": "Short pants for summer.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            },
+            "after": {
+              "hint": "Clothing with two leg openings that ends above or near the knees.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            }
+          },
+          {
+            "key": "subject.clothing.shorts.ko|en",
+            "before": {
+              "hint": "Short pants for summer.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            },
+            "after": {
+              "hint": "Clothing with two leg openings that ends above or near the knees.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            }
+          },
+          {
+            "key": "subject.clothing.shorts.fr|en",
+            "before": {
+              "hint": "Short pants for summer.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            },
+            "after": {
+              "hint": "Clothing with two leg openings that ends above or near the knees.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            }
+          },
+          {
+            "key": "subject.clothing.shorts.fi|en",
+            "before": {
+              "hint": "Short pants for summer.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            },
+            "after": {
+              "hint": "Clothing with two leg openings that ends above or near the knees.",
+              "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+            }
+          }
+        ]
+      }
+    ],
+    "selectedIds": [
+      "legacy.en.0491:direct",
+      "legacy.en.0492:direct",
+      "legacy.en.0497:direct",
+      "legacy.en.0499:direct"
+    ],
+    "heldIds": [],
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRsRead": 400,
+      "nonDependabotPRFilesRead": 3607,
+      "jsonOccurrencesRead": 729,
+      "uniqueRelevantJsonBlobsRead": 479,
+      "exactTargetNextDuplicates": 0,
+      "oldPR46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "scope": "Stable entryId + field + desired value; #46 has conflicting BLUEBERRY target and older EN counterpart/signatures; preserve exact current pair and resolve individual competing target. #729/#679 only older Icelandic link evidence for .0122/.0127."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 8,
+      "rawEntries": 70,
+      "correctionRows": 63,
+      "lookupCount": 700,
+      "selectedTogether": {
+        "result": "PASS",
+        "changedLookups": 42,
+        "sv": 2,
+        "en": 40,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "selected": [
+          "legacy.en.0491",
+          "legacy.en.0492",
+          "legacy.en.0497",
+          "legacy.en.0499",
+          "legacy.sv.0122",
+          "legacy.sv.0122",
+          "legacy.sv.0127"
+        ]
+      },
+      "individualLookupChanges": [
+        {
+          "id": "legacy.en.0491",
+          "field": "hint",
+          "count": 10,
+          "language": "en"
+        },
+        {
+          "id": "legacy.en.0492",
+          "field": "hint",
+          "count": 10,
+          "language": "en"
+        },
+        {
+          "id": "legacy.en.0497",
+          "field": "hint",
+          "count": 10,
+          "language": "en"
+        },
+        {
+          "id": "legacy.en.0499",
+          "field": "hint",
+          "count": 10,
+          "language": "en"
+        }
+      ],
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "exactBytesVerified": true
+      },
+      "exerciseHint": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8",
+        "exactBytesVerified": true
+      },
+      "exactBaseBytesVerified": true,
+      "fullQA": false,
+      "liveVerified": false,
+      "limitations": "Scoped local adapter/lookup on current catalog projection, not full build or QA. 42 selected published lookups changed (2 sv, 40 en), 658 other published lookups identical. Held blueberry individually verified but not part of selected canonical delta. EN historical companion source deltas and successor signatures exact; full recipient build/history and runtime mapping proof required."
+    },
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "preparedBlob": "b8e75fa5bc34d6e0ac3008d3da443780fbf7bd5c",
+        "changes": [
+          {
+            "p": "/253/hint",
+            "a": "Clothing for the legs",
+            "b": "Clothing worn from the waist down, with a separate part for each leg.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "entryId": "legacy.en.0491",
+                "conceptId": "subject.clothing.trousers",
+                "displayWord": "TROUSERS",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately.",
+                "hint": "Clothing for the legs"
+              },
+              {
+                "entryId": "legacy.en.0491",
+                "conceptId": "subject.clothing.trousers",
+                "displayWord": "TROUSERS",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately.",
+                "hint": "Clothing worn from the waist down, with a separate part for each leg."
+              },
+              {
+                "entryId": "legacy.en.0491",
+                "conceptId": "subject.clothing.trousers",
+                "displayWord": "TROUSERS",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately.",
+                "hint": "Clothing for the legs"
+              }
+            ]
+          },
+          {
+            "p": "/254/hint",
+            "a": "Warm top made of fabric",
+            "b": "A warm top for the upper body, often knitted from wool or yarn.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "entryId": "legacy.en.0492",
+                "conceptId": "subject.clothing.sweater",
+                "displayWord": "SWEATER",
+                "vagueHint": "Knitting needles click as a soft winter top takes shape.",
+                "hint": "Warm top made of fabric"
+              },
+              {
+                "entryId": "legacy.en.0492",
+                "conceptId": "subject.clothing.sweater",
+                "displayWord": "SWEATER",
+                "vagueHint": "Knitting needles click as a soft winter top takes shape.",
+                "hint": "A warm top for the upper body, often knitted from wool or yarn."
+              },
+              {
+                "entryId": "legacy.en.0492",
+                "conceptId": "subject.clothing.sweater",
+                "displayWord": "SWEATER",
+                "vagueHint": "Knitting needles click as a soft winter top takes shape.",
+                "hint": "Warm top made of fabric"
+              }
+            ]
+          },
+          {
+            "p": "/259/hint",
+            "a": "Protects feet when walking.",
+            "b": "Things worn on the feet to protect them while walking or running.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "entryId": "legacy.en.0497",
+                "conceptId": "subject.clothing.shoes",
+                "displayWord": "SHOES",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet.",
+                "hint": "Protects feet when walking."
+              },
+              {
+                "entryId": "legacy.en.0497",
+                "conceptId": "subject.clothing.shoes",
+                "displayWord": "SHOES",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet.",
+                "hint": "Things worn on the feet to protect them while walking or running."
+              },
+              {
+                "entryId": "legacy.en.0497",
+                "conceptId": "subject.clothing.shoes",
+                "displayWord": "SHOES",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet.",
+                "hint": "Protects feet when walking."
+              }
+            ]
+          },
+          {
+            "p": "/261/hint",
+            "a": "Short pants for summer.",
+            "b": "Clothing with two leg openings that ends above or near the knees.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "entryId": "legacy.en.0499",
+                "conceptId": "subject.clothing.shorts",
+                "displayWord": "SHORTS",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg.",
+                "hint": "Short pants for summer."
+              },
+              {
+                "entryId": "legacy.en.0499",
+                "conceptId": "subject.clothing.shorts",
+                "displayWord": "SHORTS",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg.",
+                "hint": "Clothing with two leg openings that ends above or near the knees."
+              },
+              {
+                "entryId": "legacy.en.0499",
+                "conceptId": "subject.clothing.shorts",
+                "displayWord": "SHORTS",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg.",
+                "hint": "Short pants for summer."
+              }
+            ]
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+        "originalHistoricalHeadBlob": "484c71ceac90441a800315a29e3024d4812f3130"
+      },
+      {
+        "path": "content/source/danish-12.json",
+        "baseBlob": "6a307007700c5fb6461bb314cc56b9799b335ef8",
+        "preparedBlob": "c40500c23dc2cffb12a4eca928d615e86cab2eb5",
+        "changes": [
+          {
+            "p": "/entries/0/pairs/en/hint",
+            "a": "Clothing for the legs.",
+            "b": "Clothing worn from the waist down, with a separate part for each leg.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Clothing for the legs.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              },
+              {
+                "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              },
+              {
+                "hint": "Clothing for the legs.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "sourceLanguage": "en",
+                "sourceEntryId": "legacy.en.0491",
+                "expectedSourceAnswer": "TROUSERS",
+                "conceptId": "subject.clothing.trousers",
+                "entryId": "danish.clothing.subject.clothing.trousers",
+                "word": "BUKSER",
+                "level": "medium",
+                "levelReason": "Hyppigt flertalsord med seks bogstaver, sk-gruppe og svag slutstavelse."
+              },
+              "snapshot": {}
+            }
+          },
+          {
+            "p": "/entries/1/pairs/en/hint",
+            "a": "Warm top made of fabric.",
+            "b": "A warm top for the upper body, often knitted from wool or yarn.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Warm top made of fabric.",
+                "vagueHint": "Knitting needles click as a soft winter top takes shape."
+              },
+              {
+                "hint": "A warm top for the upper body, often knitted from wool or yarn.",
+                "vagueHint": "Knitting needles click as a soft winter top takes shape."
+              },
+              {
+                "hint": "Warm top made of fabric.",
+                "vagueHint": "Knitting needles click as a soft winter top takes shape."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "sourceLanguage": "en",
+                "sourceEntryId": "legacy.en.0492",
+                "expectedSourceAnswer": "SWEATER",
+                "conceptId": "subject.clothing.sweater",
+                "entryId": "danish.clothing.subject.clothing.sweater",
+                "word": "TRØJE",
+                "level": "easy",
+                "levelReason": "Hyppigt kropsnært hverdagsord i en kort grundform; strikket overdel er den valgte betydning."
+              },
+              "snapshot": {}
+            }
+          },
+          {
+            "p": "/entries/5/pairs/en/hint",
+            "a": "Protects feet when walking.",
+            "b": "Things worn on the feet to protect them while walking or running.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Protects feet when walking.",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+              },
+              {
+                "hint": "Things worn on the feet to protect them while walking or running.",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+              },
+              {
+                "hint": "Protects feet when walking.",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "sourceLanguage": "en",
+                "sourceEntryId": "legacy.en.0497",
+                "expectedSourceAnswer": "SHOES",
+                "conceptId": "subject.clothing.shoes",
+                "entryId": "danish.clothing.subject.clothing.shoes",
+                "word": "SKO",
+                "level": "easy",
+                "levelReason": "Kort og velkendt grundform, som også bruges i flertal; parbetydningen er valgt."
+              },
+              "snapshot": {}
+            }
+          },
+          {
+            "p": "/entries/7/pairs/en/hint",
+            "a": "Short pants for summer.",
+            "b": "Clothing with two leg openings that ends above or near the knees.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Short pants for summer.",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+              },
+              {
+                "hint": "Clothing with two leg openings that ends above or near the knees.",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+              },
+              {
+                "hint": "Short pants for summer.",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "sourceLanguage": "en",
+                "sourceEntryId": "legacy.en.0499",
+                "expectedSourceAnswer": "SHORTS",
+                "conceptId": "subject.clothing.shorts",
+                "entryId": "danish.clothing.subject.clothing.shorts",
+                "word": "SHORTS",
+                "level": "hard",
+                "levelReason": "Låneord med sh og slutgruppen rts; flertalsformen kræver mere end enkel dansk lydstavning."
+              },
+              "snapshot": {}
+            }
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "7b3d98957a9ea9ad10d5c431b7ef4d7c9ed386a6",
+        "originalHistoricalHeadBlob": "666526eaa66ff184fb2bb72f94dbc15ad9738e1f"
+      },
+      {
+        "path": "content/source/danish-90.json",
+        "baseBlob": "6248ac0bef89ed493f6edc6bd4eb06ac2d61f069",
+        "preparedBlob": "302c4805cef85141abb9e1942c6b7550a1395b3e",
+        "changes": [
+          {
+            "p": "/rows/2/beforeEntry/hintTranslations/en/hint",
+            "a": "Clothing for the legs.",
+            "b": "Clothing worn from the waist down, with a separate part for each leg.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Clothing for the legs.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              },
+              {
+                "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              },
+              {
+                "hint": "Clothing for the legs.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "entryId": "danish.clothing.subject.clothing.trousers",
+                "word": "BUKSER"
+              },
+              "snapshot": {
+                "entryId": "danish.clothing.subject.clothing.trousers",
+                "conceptId": "subject.clothing.trousers",
+                "language": "da",
+                "displayWord": "BUKSER",
+                "inputAlphabetId": "da"
+              }
+            }
+          },
+          {
+            "p": "/rows/2/afterEntry/hintTranslations/en/hint",
+            "a": "Clothing for the legs.",
+            "b": "Clothing worn from the waist down, with a separate part for each leg.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Clothing for the legs.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              },
+              {
+                "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              },
+              {
+                "hint": "Clothing for the legs.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "entryId": "danish.clothing.subject.clothing.trousers",
+                "word": "BUKSER"
+              },
+              "snapshot": {
+                "entryId": "danish.clothing.subject.clothing.trousers",
+                "conceptId": "subject.clothing.trousers",
+                "language": "da",
+                "displayWord": "BUKSER",
+                "inputAlphabetId": "da"
+              }
+            }
+          },
+          {
+            "p": "/rows/2/beforeBuildEntry/hintTranslations/en/hint",
+            "a": "Clothing for the legs.",
+            "b": "Clothing worn from the waist down, with a separate part for each leg.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Clothing for the legs.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              },
+              {
+                "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              },
+              {
+                "hint": "Clothing for the legs.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "entryId": "danish.clothing.subject.clothing.trousers",
+                "word": "BUKSER"
+              },
+              "snapshot": {
+                "entryId": "danish.clothing.subject.clothing.trousers",
+                "conceptId": "subject.clothing.trousers",
+                "language": "da",
+                "displayWord": "BUKSER",
+                "inputAlphabetId": "da"
+              }
+            }
+          },
+          {
+            "p": "/rows/2/afterBuildEntry/hintTranslations/en/hint",
+            "a": "Clothing for the legs.",
+            "b": "Clothing worn from the waist down, with a separate part for each leg.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Clothing for the legs.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              },
+              {
+                "hint": "Clothing worn from the waist down, with a separate part for each leg.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              },
+              {
+                "hint": "Clothing for the legs.",
+                "vagueHint": "As the child walks through tall grass, the fabric protects each leg separately."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "entryId": "danish.clothing.subject.clothing.trousers",
+                "word": "BUKSER"
+              },
+              "snapshot": {
+                "entryId": "danish.clothing.subject.clothing.trousers",
+                "conceptId": "subject.clothing.trousers",
+                "language": "da",
+                "displayWord": "BUKSER",
+                "inputAlphabetId": "da"
+              }
+            }
+          },
+          {
+            "p": "/rows/4/beforeBuildEntry/hintTranslations/en/hint",
+            "a": "Protects feet when walking.",
+            "b": "Things worn on the feet to protect them while walking or running.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Protects feet when walking.",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+              },
+              {
+                "hint": "Things worn on the feet to protect them while walking or running.",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+              },
+              {
+                "hint": "Protects feet when walking.",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "entryId": "danish.clothing.subject.clothing.shoes",
+                "word": "SKO"
+              },
+              "snapshot": {
+                "entryId": "danish.clothing.subject.clothing.shoes",
+                "conceptId": "subject.clothing.shoes",
+                "language": "da",
+                "displayWord": "SKO",
+                "inputAlphabetId": "da"
+              }
+            }
+          },
+          {
+            "p": "/rows/4/afterBuildEntry/hintTranslations/en/hint",
+            "a": "Protects feet when walking.",
+            "b": "Things worn on the feet to protect them while walking or running.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Protects feet when walking.",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+              },
+              {
+                "hint": "Things worn on the feet to protect them while walking or running.",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+              },
+              {
+                "hint": "Protects feet when walking.",
+                "vagueHint": "A pair waits by the door to meet the pavement instead of your bare feet."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "entryId": "danish.clothing.subject.clothing.shoes",
+                "word": "SKO"
+              },
+              "snapshot": {
+                "entryId": "danish.clothing.subject.clothing.shoes",
+                "conceptId": "subject.clothing.shoes",
+                "language": "da",
+                "displayWord": "SKO",
+                "inputAlphabetId": "da"
+              }
+            }
+          },
+          {
+            "p": "/rows/5/beforeBuildEntry/hintTranslations/en/hint",
+            "a": "Short pants for summer.",
+            "b": "Clothing with two leg openings that ends above or near the knees.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Short pants for summer.",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+              },
+              {
+                "hint": "Clothing with two leg openings that ends above or near the knees.",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+              },
+              {
+                "hint": "Short pants for summer.",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "entryId": "danish.clothing.subject.clothing.shorts",
+                "word": "SHORTS"
+              },
+              "snapshot": {
+                "entryId": "danish.clothing.subject.clothing.shorts",
+                "conceptId": "subject.clothing.shorts",
+                "language": "da",
+                "displayWord": "SHORTS",
+                "inputAlphabetId": "da"
+              }
+            }
+          },
+          {
+            "p": "/rows/5/afterBuildEntry/hintTranslations/en/hint",
+            "a": "Short pants for summer.",
+            "b": "Clothing with two leg openings that ends above or near the knees.",
+            "previousMatch": true,
+            "identity": [
+              {
+                "hint": "Short pants for summer.",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+              },
+              {
+                "hint": "Clothing with two leg openings that ends above or near the knees.",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+              },
+              {
+                "hint": "Short pants for summer.",
+                "vagueHint": "On a hot day, the child wants bare lower legs but a separate opening for each leg."
+              }
+            ],
+            "stableIdentity": {
+              "top": {
+                "entryId": "danish.clothing.subject.clothing.shorts",
+                "word": "SHORTS"
+              },
+              "snapshot": {
+                "entryId": "danish.clothing.subject.clothing.shorts",
+                "conceptId": "subject.clothing.shorts",
+                "language": "da",
+                "displayWord": "SHORTS",
+                "inputAlphabetId": "da"
+              }
+            }
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "6248ac0bef89ed493f6edc6bd4eb06ac2d61f069",
+        "originalHistoricalHeadBlob": "302c4805cef85141abb9e1942c6b7550a1395b3e"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "preparedBlob": "5c83bfd3aa76f1e58de68bac58bdbdc8b1a13d22",
+        "changes": [
+          {
+            "p": "/entries/49",
+            "b": {
+              "entryId": "legacy.en.0491",
+              "previous": {
+                "reviewedEntrySignatures": "fd25b9d49b1376f40e2a72d5fbace20a6d6765110e7df5af4b756006af072ce6",
+                "secondReviewSignatures": "fd25b9d49b1376f40e2a72d5fbace20a6d6765110e7df5af4b756006af072ce6"
+              },
+              "current": "57f8b7859833abe45d7a753bb86f81635245f107678b40de74db1b57b565e67a",
+              "historicalComparisonSignature": "fd25b9d49b1376f40e2a72d5fbace20a6d6765110e7df5af4b756006af072ce6",
+              "decision": "Ersätter det korta fragmentet med en fullständig barnvänlig direktdefinition av ett plagg från midjan och nedåt med en separat del för varje ben; den separata höggrässituationen behålls som vag ledtråd."
+            },
+            "previousMatch": true,
+            "historicalPath": "/entries/128"
+          },
+          {
+            "p": "/entries/50",
+            "b": {
+              "entryId": "legacy.en.0492",
+              "previous": {
+                "reviewedEntrySignatures": "95703bd76b440cabadbcf92667d73f7692f342a8c5f8a636ca63963efece2be7",
+                "secondReviewSignatures": "95703bd76b440cabadbcf92667d73f7692f342a8c5f8a636ca63963efece2be7"
+              },
+              "current": "1364afc72bf7574297da649257d76edeb3e2c491ac3e1c1779b27b5a0027c66d",
+              "historicalComparisonSignature": "95703bd76b440cabadbcf92667d73f7692f342a8c5f8a636ca63963efece2be7",
+              "decision": "Ersätter det otydliga materialfragmentet med en fullständig barnvänlig direktdefinition av en varm överdel som ofta stickas av ull eller garn; den separata stickningssituationen behålls som vag ledtråd."
+            },
+            "previousMatch": true,
+            "historicalPath": "/entries/129"
+          },
+          {
+            "p": "/entries/51",
+            "b": {
+              "entryId": "legacy.en.0497",
+              "previous": {
+                "reviewedEntrySignatures": "e52e71caf6753226057090aae85ef4a0c67d74b29b2e2826c6cf4575ca161c66",
+                "secondReviewSignatures": "e52e71caf6753226057090aae85ef4a0c67d74b29b2e2826c6cf4575ca161c66"
+              },
+              "current": "cdfc6b7d02e48a59e5d3a091ae2a6bd1d391ecb8707a268830632ba17379d516",
+              "historicalComparisonSignature": "e52e71caf6753226057090aae85ef4a0c67d74b29b2e2826c6cf4575ca161c66",
+              "decision": "Ersätter verbfragmentet med en fullständig barnvänlig direktdefinition av saker som bärs på fötterna för att skydda dem vid gång eller löpning; den separata dörr- och trottoarsituationen behålls som vag ledtråd."
+            },
+            "previousMatch": true,
+            "historicalPath": "/entries/130"
+          },
+          {
+            "p": "/entries/52",
+            "b": {
+              "entryId": "legacy.en.0499",
+              "previous": {
+                "reviewedEntrySignatures": "99bce347e85815bac2e63fe383b017ec2274fa24cfe830fb6b04a8443950f722",
+                "secondReviewSignatures": "99bce347e85815bac2e63fe383b017ec2274fa24cfe830fb6b04a8443950f722"
+              },
+              "current": "a29287d32c9f18cfd7fa4224a622c509880e0ba694052840a4ab7c6cbe6dde82",
+              "historicalComparisonSignature": "99bce347e85815bac2e63fe383b017ec2274fa24cfe830fb6b04a8443950f722",
+              "decision": "Ersätter den svarsavslöjande säsongsfrasen med en fullständig direktdefinition av ett plagg med två benöppningar som slutar vid eller ovanför knäna; den separata varmdagssituationen behålls som vag ledtråd."
+            },
+            "previousMatch": true,
+            "historicalPath": "/entries/131"
+          }
+        ],
+        "baseBytesVerified": true,
+        "originalHistoricalBaseBlob": "781440bfd245dd2526416ed06df6dbef9fe70401",
+        "originalHistoricalHeadBlob": "b525e10ab9946f2e8a2e58264bba15273759bc30"
+      }
+    ],
+    "historicalSourceEvidence": {
+      "journal": [
+        7811046566,
+        7810830968
+      ],
+      "base": "65d4a0d4c8f66014a8c923f5b3cf2010b3a90897",
+      "head": "585c03a5fc46d97038b3a4e7b83d1f2b93d00894",
+      "originalFiles": [
+        {
+          "path": "content/source/existing-review/en.json",
+          "baseBlob": "542ff99fcd41e626d15b9c4e776fbda5686b66ea",
+          "headBlob": "484c71ceac90441a800315a29e3024d4812f3130"
+        },
+        {
+          "path": "content/source/danish-12.json",
+          "baseBlob": "7b3d98957a9ea9ad10d5c431b7ef4d7c9ed386a6",
+          "headBlob": "666526eaa66ff184fb2bb72f94dbc15ad9738e1f"
+        },
+        {
+          "path": "content/source/danish-90.json",
+          "baseBlob": "6248ac0bef89ed493f6edc6bd4eb06ac2d61f069",
+          "headBlob": "302c4805cef85141abb9e1942c6b7550a1395b3e"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "781440bfd245dd2526416ed06df6dbef9fe70401",
+          "headBlob": "b525e10ab9946f2e8a2e58264bba15273759bc30"
+        }
+      ],
+      "successorPreviousMatchesCurrent": true,
+      "companionScope": "Only historical same English main-game clue fields, including EN support translations for Danish and required Danish snapshot copies. No new native-language text or Nybörjare entries. Historical history files remain provenance only; receiver creates truthful history row."
+    },
+    "handoff": "Existing sole release owner :00, #731/#794. B1 A/B closed without merge, C #803 exact head 4ddf9a9ca051db83291c44eb71beee28cd1a0dd6 trusted policy/browser PASS, ordinary QA 51459642004 ongoing. #798 separate draft run 51453815998 success; no media acceptance inferred. Not approved for activation/intake, do not start PR/QA or merge. #793 archive, not receiver. Recheck B1/C production, trigger rollout and relevant policy, predecessor packages, #761/#46 metadata and exact current refs before canonical materialization. Explicit approval, full QA and Cloudflare retrieval required.",
+    "media": {
+      "text": "Existing reviewed clue; no new text",
+      "image": "No new image requirement; existing mappings unchanged, actual live not tested",
+      "azure": "No synthesis/ordinary integration, existing voice mapping must be verified by recipient",
+      "elevenLabs": "Not required for clue-only change",
+      "design": "Not required; shared routes unchanged"
+    },
+    "next": "drafts/clues/en/clue-en-clothing-22-20261222 @ 14e12497664f1564736f90be06f6cc26d137c647: legacy.en.0500 SCARF, .0501 CAP, .0503 PAJAMAS, .0507 NECKTIE",
+    "counts": {
+      "checked": 4,
+      "conditional": 4,
+      "hold": 0,
+      "allPackageConditional": 4,
+      "allPackageHeld": 0,
+      "allPackageUnchecked": 0,
+      "draftLevelLabelsCorrected": 2,
+      "addedNewContent": 0,
+      "intake": 0,
+      "live": 0
+    }
+  }
 }
