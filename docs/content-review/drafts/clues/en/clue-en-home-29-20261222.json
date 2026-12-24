@@ -1059,5 +1059,320 @@
       "checkpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7968287908"
     },
     "remainingByCategoryLanguage": "ej mätt"
+  },
+  "recoveryCheckpoint20261224T0916": {
+    "scheduledLocal": "2026-12-24T09:16:00+01:00",
+    "role": ":16 huvudspel",
+    "rotation": "Svenska/Engelska",
+    "main": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "previousOwnJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8025031334",
+    "latestJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8026156321",
+    "releaseReservation": "PR #803 exact head 4ddf9a9ca051db83291c44eb71beee28cd1a0dd6; new explicit conditional merge approval in #803 comment 8026443806; only central release owner, no release action by :16. #798 paused.",
+    "scope": "Isolerat källprov, faktiskt adaptertest; ej komplett byggd bank, GitHub QA eller Cloudflare-liveprov. 0 nyproducerade ord/ledtrådar, inga media.",
+    "matchingRefsVerified": 68,
+    "openPrHeadsVerified": 400,
+    "nonDependabotPRFileLists": 373,
+    "pathsScreened": 3607,
+    "relevantUniqueBlobsRead": 420,
+    "readErrors": 0,
+    "levelsProof": [
+      {
+        "ref": "a13595e60bd32dc2112642752012d6d0f18900ab",
+        "blob": "ad93dfa8847d0f768b042e5ccc99c657a45f7f1c",
+        "changes": []
+      },
+      {
+        "ref": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6",
+        "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+        "changes": []
+      }
+    ],
+    "noDuplicateDraft": true,
+    "sourceAudit": "#46 targeted actual merge-base/head comparison: zero selected entry/peer diff; #729/#679 exact level values unchanged for 15 target IDs.",
+    "package": "B29",
+    "originalManifestBlob": "b85069a27283204d21520617edee854fa81e06bd",
+    "parent": "9fdb249552cba6b7612e4d4c133c3764814dc57a",
+    "disposition": "2 tidigare ändrade engelska direkta fält förberedda villkorat; 6 direkta och 8 vaga matchar oförändrat. Ingen aktiv kandidat/intag. Ägarbeslut, aktuell supported policy/manuell reservation, exact base/head QA och produktion återstår.",
+    "sourceProof": [
+      {
+        "path": "content/source/danish-13.json",
+        "baseBlob": "442e856f53cb4c9f8b983e50f2566e9d5c0cc1e7",
+        "originalBaseBlob": "1c75874967d8fef2fee27e2e0ce34318a4e14b31",
+        "originalHeadBlob": "c5387cf7c1b5e2eb15835dfe75d0ba05eeab02ab",
+        "projection": "c4c8168b7a421a12f0f378ea62f1de25bd301e5c",
+        "expected": "c4c8168b7a421a12f0f378ea62f1de25bd301e5c",
+        "preparedMatch": true,
+        "changes": [
+          {
+            "pointer": "/entries/14/pairs/en/hint",
+            "previous": "Furniture for storing books.",
+            "next": "A piece of furniture with shelves for storing books.",
+            "currentPointer": "/entries/14/pairs/en/hint",
+            "actualPrevious": "Furniture for storing books.",
+            "hold": false
+          },
+          {
+            "pointer": "/entries/16/pairs/en/hint",
+            "previous": "Room below ground level in the house.",
+            "next": "A room or floor in a building that is partly or completely below ground.",
+            "currentPointer": "/entries/16/pairs/en/hint",
+            "actualPrevious": "Room below ground level in the house.",
+            "hold": false
+          }
+        ]
+      },
+      {
+        "path": "content/source/danish-75.json",
+        "baseBlob": "dae594e17ad3325369edeec5c2672298f5270133",
+        "originalBaseBlob": "1ffdc640d3dd066044bed9c2c9e775700499091d",
+        "originalHeadBlob": "0158f210955a4083f59bc7ccbdbe7416213759f9",
+        "projection": "4f847ae06b9e818ffe2fd8c85bfc2949abd3ca58",
+        "expected": "4f847ae06b9e818ffe2fd8c85bfc2949abd3ca58",
+        "preparedMatch": true,
+        "changes": [
+          {
+            "pointer": "/rows/33/sourceHint",
+            "previous": "Furniture for storing books.",
+            "next": "A piece of furniture with shelves for storing books.",
+            "currentPointer": "/rows/33/sourceHint",
+            "actualPrevious": "Furniture for storing books.",
+            "hold": false
+          }
+        ]
+      },
+      {
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "baseBlob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "originalBaseBlob": "40542e2fa503db17fb9392a3466c8e066ebdced6",
+        "originalHeadBlob": "a86026ec74300e47e5f737f665104b932eef1071",
+        "projection": "b3ff61a8741132027dc2658c0da84ac41fc065a9",
+        "expected": "b3ff61a8741132027dc2658c0da84ac41fc065a9",
+        "preparedMatch": true,
+        "changes": [
+          {
+            "pointer": "/existingEnglishClueEdits/213/hint",
+            "previous": "Furniture for storing books.",
+            "next": "A piece of furniture with shelves for storing books.",
+            "currentPointer": "/existingEnglishClueEdits/213/hint",
+            "actualPrevious": "Furniture for storing books.",
+            "hold": false
+          }
+        ]
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "originalBaseBlob": "2054e82c7c9d95ed6897a2c412f5378fc135fe50",
+        "originalHeadBlob": "6c52e43baddc5645376a61953d3c07ec33c0779c",
+        "projection": "2805150269d49ac9ec977c2a711fb5ee1d1b75bd",
+        "expected": "2805150269d49ac9ec977c2a711fb5ee1d1b75bd",
+        "preparedMatch": true,
+        "changes": [
+          {
+            "pointer": "/109/hint",
+            "previous": "Furniture for storing books.",
+            "next": "A piece of furniture with shelves for storing books.",
+            "currentPointer": "/109/hint",
+            "actualPrevious": "Furniture for storing books.",
+            "hold": false
+          },
+          {
+            "pointer": "/111/hint",
+            "previous": "Room below ground level in the house",
+            "next": "A room or floor in a building that is partly or completely below ground.",
+            "currentPointer": "/111/hint",
+            "actualPrevious": "Room below ground level in the house",
+            "hold": false
+          }
+        ]
+      },
+      {
+        "path": "content/source/icelandic-09.json",
+        "baseBlob": "2874b6963d4ea0eb863da710f39539621d361dfc",
+        "originalBaseBlob": "f74e99731b5f3b282fbe68992b0eebd4a8b825f5",
+        "originalHeadBlob": "835a1faee02d85e75f82127c25b6309520aeb8e0",
+        "projection": "c07243895de15cb059f07bb4509cf30475776531",
+        "expected": "c07243895de15cb059f07bb4509cf30475776531",
+        "preparedMatch": true,
+        "changes": [
+          {
+            "pointer": "/rows/29/hintTranslations/en/hint",
+            "previous": "Furniture for storing books.",
+            "next": "A piece of furniture with shelves for storing books.",
+            "currentPointer": "/rows/29/hintTranslations/en/hint",
+            "actualPrevious": "Furniture for storing books.",
+            "hold": false
+          }
+        ]
+      },
+      {
+        "path": "content/source/icelandic-19.json",
+        "baseBlob": "a87f3adfd7a9a362cef282c6a5a97f17448d26f3",
+        "originalBaseBlob": "5e7dba05537ea4115b62abe06e658fa0e4b129c9",
+        "originalHeadBlob": "9f02766a10f90df22b60ca35b7341a424be9d180",
+        "projection": "bbb6dc6ebc3bc0723509d176288f283b353fd236",
+        "expected": "bbb6dc6ebc3bc0723509d176288f283b353fd236",
+        "preparedMatch": true,
+        "changes": [
+          {
+            "pointer": "/rows/20/hintTranslations/en/hint",
+            "previous": "Room below ground level in the house",
+            "next": "A room or floor in a building that is partly or completely below ground.",
+            "currentPointer": "/rows/20/hintTranslations/en/hint",
+            "actualPrevious": "Room below ground level in the house",
+            "hold": false
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalBaseBlob": "456a789841d4598cc98d31111121a1d389f5c0d5",
+        "originalHeadBlob": "6cfa9e76c35950f14d3a3a511a95907cdd4b59b6",
+        "projection": "937a8e65ec5f8d0a3195f28aaaeda42d839d4845",
+        "expected": "937a8e65ec5f8d0a3195f28aaaeda42d839d4845",
+        "preparedMatch": true,
+        "changes": [
+          {
+            "pointer": "/entries/162",
+            "next": {
+              "entryId": "legacy.en.0575",
+              "previous": {
+                "reviewedEntrySignatures": "a90ecd4b068ff92496885ad8f1998eef7b6c5e44c904fbcdd0fac6ed7bb5e2a4",
+                "secondReviewSignatures": "a90ecd4b068ff92496885ad8f1998eef7b6c5e44c904fbcdd0fac6ed7bb5e2a4"
+              },
+              "current": "631e64f057bfd5bdfe8857dd437a3b1307dc6351cf7344af7f1da32c9ddafe5d",
+              "historicalComparisonSignature": "a90ecd4b068ff92496885ad8f1998eef7b6c5e44c904fbcdd0fac6ed7bb5e2a4",
+              "decision": "Ersätter meningsfragmentet med en fullständig barnvänlig direktdefinition av en möbel med hyllor för böcker; den separata bibliotekssituationen behålls som vag ledtråd."
+            },
+            "currentPointer": "/entries/49",
+            "hold": false
+          },
+          {
+            "pointer": "/entries/163",
+            "next": {
+              "entryId": "legacy.en.0577",
+              "previous": {
+                "reviewedEntrySignatures": "f12f56977eb9b87ffff6a576eb66e54af75b5ee249bd3ef99af04febc10dfe9d",
+                "secondReviewSignatures": "f12f56977eb9b87ffff6a576eb66e54af75b5ee249bd3ef99af04febc10dfe9d"
+              },
+              "current": "47a7d85b491c6d7273046eeb3e081a44bd5c01e47c6e408ff25d2886515b2d59",
+              "historicalComparisonSignature": "f12f56977eb9b87ffff6a576eb66e54af75b5ee249bd3ef99af04febc10dfe9d",
+              "decision": "Ersätter meningsfragmentet med en fullständig direktdefinition som omfattar ett rum eller våningsplan helt eller delvis under mark; den separata trapp- och lådsituationen behålls som vag ledtråd."
+            },
+            "currentPointer": "/entries/50",
+            "hold": false
+          }
+        ]
+      }
+    ],
+    "actualRuntimeProjection": {
+      "entries": 81,
+      "fields": [
+        {
+          "entryId": "legacy.en.0575",
+          "pointer": "/hint",
+          "previous": "Furniture for storing books.",
+          "next": "A piece of furniture with shelves for storing books."
+        },
+        {
+          "entryId": "legacy.en.0577",
+          "pointer": "/hint",
+          "previous": "Room below ground level in the house",
+          "next": "A room or floor in a building that is partly or completely below ground."
+        },
+        {
+          "entryId": "subject.home.bookshelf.fi",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Furniture for storing books.",
+          "next": "A piece of furniture with shelves for storing books."
+        },
+        {
+          "entryId": "subject.home.basement.fi",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Room below ground level in the house",
+          "next": "A room or floor in a building that is partly or completely below ground."
+        }
+      ],
+      "signatures": [
+        {
+          "entryId": "legacy.en.0572",
+          "before": "fabb26c1d53bf88904ccd582e24a3c7161ad8b79e39e2081bdd709f13f37626d",
+          "after": "fabb26c1d53bf88904ccd582e24a3c7161ad8b79e39e2081bdd709f13f37626d",
+          "retained": true,
+          "historicalLevel": "medium",
+          "currentLevel": "medium"
+        },
+        {
+          "entryId": "legacy.en.0573",
+          "before": "335eb3bc509eaa72289eaa0605ef1d635de7385ae11a5c48df94cf533acd6f55",
+          "after": "335eb3bc509eaa72289eaa0605ef1d635de7385ae11a5c48df94cf533acd6f55",
+          "retained": true,
+          "historicalLevel": "medium",
+          "currentLevel": "medium"
+        },
+        {
+          "entryId": "legacy.en.0574",
+          "before": "326c420c816e9e4e4c24990216c3cfd275f2cb5c47ff324c09695f6b78d71386",
+          "after": "326c420c816e9e4e4c24990216c3cfd275f2cb5c47ff324c09695f6b78d71386",
+          "retained": true,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        },
+        {
+          "entryId": "legacy.en.0575",
+          "before": "a90ecd4b068ff92496885ad8f1998eef7b6c5e44c904fbcdd0fac6ed7bb5e2a4",
+          "after": "631e64f057bfd5bdfe8857dd437a3b1307dc6351cf7344af7f1da32c9ddafe5d",
+          "retained": false,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        },
+        {
+          "entryId": "legacy.en.0576",
+          "before": "95d0108c6562e2a5d4b0bcdcdb1d1911b3026b2097d38c7e0fa5e033b00d2729",
+          "after": "95d0108c6562e2a5d4b0bcdcdb1d1911b3026b2097d38c7e0fa5e033b00d2729",
+          "retained": true,
+          "historicalLevel": "medium",
+          "currentLevel": "medium"
+        },
+        {
+          "entryId": "legacy.en.0577",
+          "before": "f12f56977eb9b87ffff6a576eb66e54af75b5ee249bd3ef99af04febc10dfe9d",
+          "after": "47a7d85b491c6d7273046eeb3e081a44bd5c01e47c6e408ff25d2886515b2d59",
+          "retained": false,
+          "historicalLevel": "medium",
+          "currentLevel": "medium"
+        },
+        {
+          "entryId": "legacy.en.0578",
+          "before": "d4d3b4b8bc87030fc049f939d35d8d19b9a9e2806f82999925acd374f9d97c11",
+          "after": "d4d3b4b8bc87030fc049f939d35d8d19b9a9e2806f82999925acd374f9d97c11",
+          "retained": true,
+          "historicalLevel": "easy",
+          "currentLevel": "easy"
+        },
+        {
+          "entryId": "legacy.en.0579",
+          "before": "7d3e8b4c3b60bf5e58a410df0e994d06d9523ef8d42d84b0c064c4e174af8918",
+          "after": "7d3e8b4c3b60bf5e58a410df0e994d06d9523ef8d42d84b0c064c4e174af8918",
+          "retained": true,
+          "historicalLevel": "hard",
+          "currentLevel": "hard"
+        }
+      ],
+      "rawSourceOnly": true
+    },
+    "sourceRef": "original B29 exact base/head already documented; 7/7 local byte-identical projections, 6 proven mirrors, 2 absent successors, 2 native + 2 already-defined English support (fi entry IDs, not new Finnish content).",
+    "dedup": "No exact selected desired triple on another named categorized manifest; #410/#411/#412 Icelandic changes not the selected clues; historical stacked descendants are not separate release candidates.",
+    "counts": {
+      "previouslyProducedDirectFieldsReverified": 2,
+      "retainedDirect": 6,
+      "retainedVague": 8,
+      "conditionallyPrepared": 2,
+      "newText": 0,
+      "activated": 0,
+      "liveVerified": 0
+    },
+    "next": "B30 existing drafts/clues/en/clue-en-mixed-30-20261223, legacy.en.0598 / legacy.en.0599; re-read actual main, current reservations and originals before any handoff."
   }
 }
