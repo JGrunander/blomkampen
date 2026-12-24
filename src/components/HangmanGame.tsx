@@ -572,7 +572,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   useClueTitleWidth(gameContentRef, `${language}:${soundPlay}:${hasCustomWords}`);
   const canonicalCategory = extractCategoryName(currentWord.category);
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
-  const tabletQuery = '(pointer: coarse) and (min-width: 700px) and (min-height: 650px) and (max-width: 1440px)';
+  const tabletQuery = '(pointer: coarse) and (min-width: 700px) and (min-height: 650px) and (max-width: 1440px), (pointer: fine) and (min-width: 1100px) and (min-height: 700px)';
   const [tabletViewport,setTabletViewport] = useState(()=>window.matchMedia?.(tabletQuery).matches ?? false);
   useEffect(()=>{
     const query=window.matchMedia?.(tabletQuery);
