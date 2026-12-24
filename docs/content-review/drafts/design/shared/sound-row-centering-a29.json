@@ -2106,5 +2106,157 @@
     },
     "next": "Authorized existing Copilot writer only, exact new base/head and WIP3 reservation; A29 DOM integration and measured runtime gaps still open. Keep A09 desktop sign, small mobile and existing iPad layout. Color subdelta separable; actual visual/browser/full QA, Claude, exact owner approval, central exclusive release and both live SHA/runtime checks. No new media or activation.",
     "activationApproved": false
+  },
+  "sourceDerivedFixture20261224T0830": {
+    "date": "2026-12-24",
+    "base": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "sourceBlobs": {
+      "css": "4247528f084d288882c760665d13164a51a683e5",
+      "sound": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+      "hangman": "3c8bf998bf5f30dd4d99bec67434215ef1e8ccfa",
+      "fit": "f897b88ae8d475b3a85e2c31adbabcff101ef888"
+    },
+    "status": "source-derived isolated Chromium fixture, not runtime QA or approval",
+    "newFinding": "The actual current anchor CSS distributes spare height differently in picture/count and fullscreen/normal mode (index.css lines 2057–2071, 2131–2166); the existing solver can equalize all three internal gaps without changing outer anchors or box dimensions in a fixture that includes those rules. Do not remove the actual anchor margins. The focus row can contain hint/reveal or overhanging flower art, so actual visual geometry must still be checked in game.",
+    "fixture": {
+      "environment": "Python Playwright with /usr/bin/chromium, headless; no application build or network",
+      "source": "Exact source-derived CSS rule bodies and selectors at index.css 2057–2071 and 2131–2166; the four direct sibling selectors from SwedishSoundPlay.tsx 637–751; actual helper.source and viewportAdapter.source above, copied without alteration. Remaining dimensions/styles are synthetic.",
+      "recipe": "Build flex-column .game-content under .word-game-shell[data-game-mode=sound][data-size-mode=auto], with 60px synthetic header and direct child section[data-sound-play][data-answer-kind] max-width 440px, gap and --sound-play-gap 12px. Four direct rows: focus height 100px, task height 36 (pictures) or 64 (count), actions height 44, answer height 120. Add an absolutely positioned 1px sr-only status paragraph before answer. Use border-box sizing and flex-shrink 0 for synthetic rows. Set --game-anchor-height=max(400,(viewportHeight-16)/scale)px and uniform canvas transform scale(s); add data-fullscreen for fullscreen cases. Measure DOMRect, computed canvas DOMMatrix and computed section rowGap. Call saved normalizeMeasuredSoundRows with originTop=canvas rect top and prior offsets [0,0], then equalizeSoundRows with minGap=rowGap and tolerance=2. Apply only CSS translate to two middle rows, remeasure and subtract actual prior offsets; compare anchors/dimensions, repeated offsets and equal gaps within 0.15 viewport px. For guards use 800px logical height/scale 1 and manual mode or an inserted visible 24px row before answers (interveningVisible=true); expect null and unchanged geometry.",
+      "viewports": [
+        [
+          390,
+          844
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          768,
+          1024
+        ],
+        [
+          1024,
+          768
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1920,
+          1080
+        ]
+      ],
+      "matrix": "Each viewport: 2 answer kinds × 2 fullscreen flags × 2 synthetic scales (.85,1.25) plus 2 guard cases (manual and visible intervening block). 60 total. The scales are fixture inputs, not claims about actual game auto scale.",
+      "passed": 60,
+      "total": 60,
+      "applied": 44,
+      "unchanged": 16,
+      "unchangedDetails": "12 manual/intervening guard cases and 4 near-balanced 844×390 cases within the 2 logical px tolerance.",
+      "examples": [
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "kind": "pictures",
+          "fullscreen": false,
+          "scale": 0.85,
+          "before": [
+            217.892,
+            10.2,
+            10.2
+          ],
+          "after": [
+            79.431,
+            79.431,
+            79.431
+          ]
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "kind": "pictures",
+          "fullscreen": true,
+          "scale": 0.85,
+          "before": [
+            147.807,
+            10.2,
+            147.82
+          ],
+          "after": [
+            101.942,
+            101.942,
+            101.942
+          ]
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "kind": "count",
+          "fullscreen": false,
+          "scale": 0.85,
+          "before": [
+            133.941,
+            133.928,
+            20.4
+          ],
+          "after": [
+            96.09,
+            96.09,
+            96.09
+          ]
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "kind": "count",
+          "fullscreen": true,
+          "scale": 0.85,
+          "before": [
+            136.491,
+            10.2,
+            136.478
+          ],
+          "after": [
+            94.39,
+            94.39,
+            94.39
+          ]
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "kind": "pictures",
+          "fullscreen": false,
+          "scale": 1.25,
+          "before": [
+            17.5,
+            15,
+            15
+          ],
+          "after": [
+            17.5,
+            15,
+            15
+          ],
+          "held": true
+        }
+      ],
+      "allAnchorsAndDimensionsPreserved": true,
+      "allRepeatChecksPassed": true,
+      "allAppliedGapsEqualWithinTolerance": true
+    },
+    "implementationHandoff": "Use existing source helpers only through reserved Copilot writer. Scope to exactly one direct SwedishSoundPlay section with all four real direct rows, skip BeginnerSoundPlay and word/sign alphabet. Preserve the current anchor rules and actual fit hook. Recompute after round/feedback/hint/resize/fullscreen/font/image and actual canvas scale changes, including preview style changes (ResizeObserver alone will not detect transform-only changes); clear on manual mode, missing rows, visible intervening controls, unmount or invalid scale. Verify complete ancestor transform/zoom before enabling, prevent observer/write loops; validate visible petal/hint/reveal geometry and actual controls, routes, all languages and physical iPad as applicable. Fixture does not execute React, full stylesheet, actual app, click/keyboard, observer lifecycle, preview drag, other modes or deployed build. No new runtime source, media, QA dispatch or activation.",
+    "activationApproved": false
   }
 }
