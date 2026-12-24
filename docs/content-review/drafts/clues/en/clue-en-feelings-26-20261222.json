@@ -1364,5 +1364,234 @@
       "fallback": "is.ordinary.321.01 per #369 on fresh dedup if 320 not independently receivable"
     },
     "remainingByCategoryLanguage": "ej mätt"
+  },
+  "recoveryCheckpoint20261224T0616": {
+    "scheduledLocal": "2026-12-24T06:16:00+01:00",
+    "role": ":16 Huvudspelet",
+    "rotation": "Alla språk, återhämtning sv/en först",
+    "main": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "sourceJournal": 8021451776,
+    "latestJournal": 8021538860,
+    "dedup": {
+      "draftClues": 50,
+      "draftVocabulary": 18,
+      "openPRs": 400,
+      "nonDependabotPRFileLists": 373,
+      "relevantJsonBlobs": 479,
+      "retrievalErrors": 0,
+      "otherDraftSameEntryAndField": 0,
+      "activeSourceReservations": "No exact selected primary target reservation found in fresh journal and open PR scan; release reservations remain in force.",
+      "notes": "No competing target primary source change found. #730/#733 target IDs are inventory only; #729/#679 are earlier level/link proposals, not clue-value diffs; #46 merge-base comparison finds stale peer-only changes not the selected native IDs. Keep #46 and old Icelandic/level PRs separate; recheck all peers if any PR advances. #411/#410/#412 older Icelandic start-bank rows not the native EN source change."
+    },
+    "scope": "Existing content only; no release, no PR, no Actions QA, no owner approval. Exact ordinary candidate QA, B1/F and owner/user gates remain mandatory.",
+    "newWords": 0,
+    "newClues": 0,
+    "mainActivated": 0,
+    "liveVerified": 0,
+    "media": {
+      "image": "not newly needed; no change/order",
+      "voice": "existing mapping and live playback must be checked after eventual integration; no synthesis",
+      "effect": "not required",
+      "design": "not required"
+    },
+    "remainingByLanguageCategory": null,
+    "parent": "82921c7e88d5f4853f3cf218e6183fddf7af6d32",
+    "parentManifestBlob": "476200584bef77edb029907ed245803e97441a39",
+    "changes": [
+      {
+        "entryId": "legacy.en.0542",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Feels sorrow or unhappiness.",
+        "next": "Feeling unhappy or full of sorrow.",
+        "status": "hold-derived-whole-bank-hashes",
+        "route": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "reason": "Existing 76/77 predecessor bank hashes require recalculation on actual receiver base and complete paired source delta. No historic hash copied; no promotion."
+      },
+      {
+        "entryId": "legacy.en.0545",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Has little energy and needs rest.",
+        "next": "Feeling low on energy and needing rest or sleep.",
+        "status": "hold-derived-whole-bank-hashes",
+        "route": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "reason": "Existing 76/77 predecessor bank hashes require recalculation on actual receiver base and complete paired source delta. No historic hash copied; no promotion."
+      },
+      {
+        "entryId": "legacy.en.0546",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Feels the need to eat.",
+        "next": "Feeling that your body needs food.",
+        "status": "hold-derived-whole-bank-hashes",
+        "route": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "reason": "Existing 76/77 predecessor bank hashes require recalculation on actual receiver base and complete paired source delta. No historic hash copied; no promotion."
+      },
+      {
+        "entryId": "legacy.en.0547",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Feels the need to drink.",
+        "next": "Feeling that your body needs a drink.",
+        "status": "hold-derived-whole-bank-hashes",
+        "route": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "reason": "Existing 76/77 predecessor bank hashes require recalculation on actual receiver base and complete paired source delta. No historic hash copied; no promotion."
+      },
+      {
+        "entryId": "legacy.en.0550",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Feels eager and enthusiastic while looking forward to something.",
+        "next": "Feeling very eager and full of energy because something interesting is about to happen.",
+        "status": "hold-derived-whole-bank-hashes",
+        "route": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "reason": "Existing 76/77 predecessor bank hashes require recalculation on actual receiver base and complete paired source delta. No historic hash copied; no promotion."
+      }
+    ],
+    "verification": {
+      "scope": "22 original/current source blobs rehashed; existing semantic source recipe replayed against main. All 9 projections match saved hashes, exact 5 native values + 23 mirror values + 5 successors. Two projected blobs excluded from materialization.",
+      "sourceFileChecks": [
+        {
+          "path": "content/source/danish-161.json",
+          "baseBlob": "a45fab35996efada8a517510e7c05e83affa0425",
+          "historicalBefore": "a45fab35996efada8a517510e7c05e83affa0425",
+          "historicalAfter": "2656a135803f66d4526cde072540f5e531c64651",
+          "verifiedProjectionBlob": "2656a135803f66d4526cde072540f5e531c64651",
+          "projectionMatches": true,
+          "fieldCount": 8,
+          "hold": 0,
+          "completeTextProjection": true
+        },
+        {
+          "path": "content/source/danish-162.json",
+          "baseBlob": "2f9bce03224ba20bdb370b5b64b40ec8544c4caf",
+          "historicalBefore": "2f9bce03224ba20bdb370b5b64b40ec8544c4caf",
+          "historicalAfter": "1f52c3eaeda14488843bddc00054d553f32d3364",
+          "verifiedProjectionBlob": "1f52c3eaeda14488843bddc00054d553f32d3364",
+          "projectionMatches": true,
+          "fieldCount": 2,
+          "hold": 0,
+          "completeTextProjection": true
+        },
+        {
+          "path": "content/source/danish-21.json",
+          "baseBlob": "d640d47d57d3ed417c6022fc50b7312c4ada848d",
+          "historicalBefore": "d640d47d57d3ed417c6022fc50b7312c4ada848d",
+          "historicalAfter": "5499fc8f157714ea9d9e8308056d35d1af9fcf8e",
+          "verifiedProjectionBlob": "5499fc8f157714ea9d9e8308056d35d1af9fcf8e",
+          "projectionMatches": true,
+          "fieldCount": 5,
+          "hold": 0,
+          "completeTextProjection": true
+        },
+        {
+          "path": "content/source/danish-76.json",
+          "baseBlob": "f9b4924bf71c1add6404ac564fc76e3782eee035",
+          "historicalBefore": "48de55f35e3a3eb51217ed97cab78af983a6489c",
+          "historicalAfter": "77f01cf7a7598d4e3245ceede7c42ffc90e68c67",
+          "verifiedProjectionBlob": "fabcc442345b46d45eb185f0a9f4c13ea0e4b29a",
+          "projectionMatches": true,
+          "fieldCount": 3,
+          "hold": 1,
+          "completeTextProjection": false
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "baseBlob": "3b30190c32af4f105caa0a98baae01eb1a13f549",
+          "historicalBefore": "f4ea8b01d50cb225610571cc36014a26788b6bda",
+          "historicalAfter": "8d56a5cdc0cdc6c962969ffa21f2ae0ddf3d8350",
+          "verifiedProjectionBlob": "6596813873a380798de33834e2494643a9aedd3d",
+          "projectionMatches": true,
+          "fieldCount": 2,
+          "hold": 1,
+          "completeTextProjection": false
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "historicalBefore": "5d16a32dd88ac2e5db567dc977977780fda158f7",
+          "historicalAfter": "7519f3b089e45d8d9b778c448dc7565390a37a36",
+          "verifiedProjectionBlob": "4313b4188801e53298175719419ae2d1e51983e7",
+          "projectionMatches": true,
+          "fieldCount": 5,
+          "hold": 0,
+          "completeTextProjection": true
+        },
+        {
+          "path": "content/source/icelandic-04.json",
+          "baseBlob": "2d2a465b20883b976903b5df20f44144f2fca7ee",
+          "historicalBefore": "2d2a465b20883b976903b5df20f44144f2fca7ee",
+          "historicalAfter": "78e7e723a7f5675912560c89a582e12b9cc73a91",
+          "verifiedProjectionBlob": "78e7e723a7f5675912560c89a582e12b9cc73a91",
+          "projectionMatches": true,
+          "fieldCount": 1,
+          "hold": 0,
+          "completeTextProjection": true
+        },
+        {
+          "path": "content/source/icelandic-08.json",
+          "baseBlob": "332fd8e3d87b418c3b0babbf3b16244914e77390",
+          "historicalBefore": "332fd8e3d87b418c3b0babbf3b16244914e77390",
+          "historicalAfter": "e662a1102478188a60c62c54c28a954426fa9f69",
+          "verifiedProjectionBlob": "e662a1102478188a60c62c54c28a954426fa9f69",
+          "projectionMatches": true,
+          "fieldCount": 4,
+          "hold": 0,
+          "completeTextProjection": true
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "historicalBefore": "61316ecd268223ede34f87e3fe00db6b58a4e333",
+          "historicalAfter": "b7e26d179c5efe24832e45ad8c70dde47880207b",
+          "verifiedProjectionBlob": "8d525586d83d9c28a1dec7e849800e69633daa2e",
+          "projectionMatches": true,
+          "fieldCount": 5,
+          "hold": 0,
+          "completeTextProjection": true
+        }
+      ],
+      "holdPointers": [
+        {
+          "path": "content/source/danish-76.json",
+          "pointer": "/baselineBankHash",
+          "previous": "dad4bb110c33b016575ab18a99f145cc0f5fa68b0b6c09d6428849630bd26547",
+          "historicalNextNotCurrent": "5bac79c17657a6fc8d31d53dbffe2d920fbbbbbb07b480184792b077ed0c8b3b",
+          "required": "Compute current candidate reconstructed predecessor bank SHA256 with existing check scripts; exact baseline level/hash checks retained."
+        },
+        {
+          "path": "content/source/danish-77.json",
+          "pointer": "/baselineBankHash",
+          "previous": "14c51654362029f3e81a8937ffc67b60b6cd28d8060bec01f42f54840ac53ff9",
+          "historicalNextNotCurrent": "97269de84befb863ca5f5876cae7237582a47e08fbf7a9d13c3b5d9a660e6858",
+          "required": "Compute current candidate reconstructed predecessor bank SHA256 with existing check scripts; exact baseline level/hash checks retained."
+        }
+      ],
+      "materializationReady": false,
+      "fullBuild": false
+    },
+    "next": {
+      "ref": "drafts/clues/en/clue-en-feelings-27-20261222",
+      "head": "45d9bad1f365d67191b183cf25d3d37113b308b1",
+      "blob": "5ccf8c4926cd9d32c84e8c0297a52c3d6c9beec7",
+      "entryId": "legacy.en.0551",
+      "word": "JEALOUS"
+    }
   }
 }
