@@ -260,5 +260,1718 @@
       "status": "held-for-typed-source-handoff",
       "activationApproved": false
     }
-  ]
+  ],
+  "recoveryCheckpoint20261224T1316": {
+    "scheduledLocal": "2026-12-24T13:16:00+01:00",
+    "role": ":16 Huvudspel",
+    "rotation": "Udda schematimme, redan producerade engelska/svenska ledtrådar – bara EN i detta paket",
+    "main": "a59f30e925a764962940788e00b29546ee0b81d2",
+    "previousDraftHead": "13e93f989234e30be2e780b7f1ad92c06d0f6cad",
+    "previousManifestBlob": "e5135ceb73b509cff07d3abc24ad7259a4c8d4b1",
+    "journalReadThrough": 8032394615,
+    "previousOwnCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8031307445",
+    "status": "conditional-exact-existing-source-delta-await-authorized-F-clues-receiver-and-release-grinds",
+    "newAuthoredText": 0,
+    "newWords": 0,
+    "recoveredExistingDirectFields": 4,
+    "recoveredExistingVagueFields": 1,
+    "conditionalFieldIds": [
+      "legacy.en.0482:hint",
+      "legacy.en.0484:hint",
+      "legacy.en.0484:vagueHint",
+      "legacy.en.0485:hint",
+      "legacy.en.0486:hint"
+    ],
+    "holdFields": [],
+    "currentGameplayLabels": [
+      {
+        "entryId": "legacy.en.0482",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Running, jumping and throwing at arena",
+        "next": "A group of sports in which people compete in running, jumping and throwing events.",
+        "conceptId": "legacy.sv.0482",
+        "word": "ATHLETICS",
+        "acceptedAnswers": [
+          "ATHLETICS"
+        ],
+        "legacyRecordedDifficulty": "hard",
+        "currentGameplayLevel": "hard",
+        "currentSignature": "e10e7a58fbf15c4035df30e4251f314a832e534fc89893fe072d0545dc8f79ff",
+        "proposedSignature": "1ffd850859b9c024b562252f1003e22a3bba69e77d684b12cd7da1e73cb8c387",
+        "status": "conditional-exact-source-preparation-await-authorized-receiver-and-full-QA"
+      },
+      {
+        "entryId": "legacy.en.0484",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Stand on a board and ride waves",
+        "next": "A sport in which you ride ocean waves while standing or balancing on a board.",
+        "conceptId": "legacy.sv.0484",
+        "word": "SURFING",
+        "acceptedAnswers": [
+          "SURFING"
+        ],
+        "legacyRecordedDifficulty": "easy",
+        "currentGameplayLevel": "medium",
+        "currentSignature": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db",
+        "proposedSignature": "a2f6feb33c204231c2e296dd06a900c92b12087c3e85211aaf1a7db46b857449",
+        "status": "conditional-exact-source-preparation-await-authorized-receiver-and-full-QA"
+      },
+      {
+        "entryId": "legacy.en.0484",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "You balance on a board as a wave carries it forward.",
+        "next": "You paddle out, wait for the swell and stand as the water lifts you.",
+        "conceptId": "legacy.sv.0484",
+        "word": "SURFING",
+        "acceptedAnswers": [
+          "SURFING"
+        ],
+        "legacyRecordedDifficulty": "easy",
+        "currentGameplayLevel": "medium",
+        "currentSignature": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db",
+        "proposedSignature": "a2f6feb33c204231c2e296dd06a900c92b12087c3e85211aaf1a7db46b857449",
+        "status": "conditional-exact-source-preparation-await-authorized-receiver-and-full-QA"
+      },
+      {
+        "entryId": "legacy.en.0485",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Swim, cycle and run in one race",
+        "next": "A race in which competitors swim, cycle and run, one after another.",
+        "conceptId": "legacy.sv.0485",
+        "word": "TRIATHLON",
+        "acceptedAnswers": [
+          "TRIATHLON"
+        ],
+        "legacyRecordedDifficulty": "hard",
+        "currentGameplayLevel": "hard",
+        "currentSignature": "7bc4913ee2a4e4ad22e6938c73f750707e4a2d6cc9a7b7dde2765a3ad044bda4",
+        "proposedSignature": "54ceb8908b6e89bafe2caf8ee54bbf5c3f3762b8e5098f1cabf461b23047d369",
+        "status": "conditional-exact-source-preparation-await-authorized-receiver-and-full-QA"
+      },
+      {
+        "entryId": "legacy.en.0486",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Slide stones on ice toward a target",
+        "next": "A team sport in which players slide heavy stones across ice towards a marked target.",
+        "conceptId": "legacy.sv.0486",
+        "word": "CURLING",
+        "acceptedAnswers": [
+          "CURLING"
+        ],
+        "legacyRecordedDifficulty": "hard",
+        "currentGameplayLevel": "hard",
+        "currentSignature": "a14c45dcb6f29c6e5d0baf2aac3a66c8c8c3677b8e2bfc87ab16d4f608473e96",
+        "proposedSignature": "65215aae672131f908d3f1f3be6e6c905f3033bf41c61323b3dccf432f4ee8c4",
+        "status": "conditional-exact-source-preparation-await-authorized-receiver-and-full-QA"
+      }
+    ],
+    "levelNotes": "Root changes[].level is the historical binary editorial difficulty, not the current gameplay level. Use currentGameplayLevel in this checkpoint (word-levels.json and gameplayWordLevel). No game-level change proposed.",
+    "sourceProof": [
+      {
+        "path": "content/source/danish-22.json",
+        "originalBase": {
+          "ref": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+          "blob": "b0ff0952321b3395081548431c8301aa5d5afd14"
+        },
+        "originalHead": {
+          "ref": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+          "blob": "f9b59a6e88fdab9ee9f8a1cce3fa8edb4e92d434"
+        },
+        "before": {
+          "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+          "blob": "87d130e7d371f4b3ac6fbd25deb501ee17e0efd2",
+          "sha256": "0b43a59eb31ff07e553a3d30c3c60a02882a0076ded87ac22ca36565aaae1b95"
+        },
+        "afterPrepared": {
+          "blob": "9d95516613e4748d08bac2044b1efdb431f315a0",
+          "sha256": "e33a76c91b48fccd63c94a65fe800a1f30d1c21eabf46238269155f097d75b72"
+        },
+        "historicalReconstructionExact": true,
+        "delta": [
+          {
+            "originalPointer": "/entries/21/pairs/en/hint",
+            "pointer": "/entries/21/pairs/en/hint",
+            "operation": "replace",
+            "previous": "Running, jumping and throwing at arena.",
+            "next": "A group of sports in which people compete in running, jumping and throwing events.",
+            "sourceEntryId": "legacy.en.0482",
+            "mapping": {
+              "kind": "historical-companion",
+              "entryId": "danish.sports.21",
+              "field": "hint",
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0482",
+              "expectedSourceAnswer": "ATHLETICS",
+              "conceptId": "legacy.sv.0482",
+              "word": "ATLETIK"
+            }
+          },
+          {
+            "originalPointer": "/entries/23/pairs/en/hint",
+            "pointer": "/entries/23/pairs/en/hint",
+            "operation": "replace",
+            "previous": "Stand on a board and ride waves.",
+            "next": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "sourceEntryId": "legacy.en.0484",
+            "mapping": {
+              "kind": "historical-companion",
+              "entryId": "danish.sports.23",
+              "field": "hint",
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0484",
+              "expectedSourceAnswer": "SURFING",
+              "conceptId": "legacy.sv.0484",
+              "word": "SURFING"
+            }
+          },
+          {
+            "originalPointer": "/entries/23/pairs/en/vagueHint",
+            "pointer": "/entries/23/pairs/en/vagueHint",
+            "operation": "replace",
+            "previous": "You balance on a board as a wave carries it forward.",
+            "next": "You paddle out, wait for the swell and stand as the water lifts you.",
+            "sourceEntryId": "legacy.en.0484",
+            "mapping": {
+              "kind": "historical-companion",
+              "entryId": "danish.sports.23",
+              "field": "vagueHint",
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0484",
+              "expectedSourceAnswer": "SURFING",
+              "conceptId": "legacy.sv.0484",
+              "word": "SURFING"
+            }
+          },
+          {
+            "originalPointer": "/entries/24/pairs/en/hint",
+            "pointer": "/entries/24/pairs/en/hint",
+            "operation": "replace",
+            "previous": "Swim, cycle and run in one race.",
+            "next": "A race in which competitors swim, cycle and run, one after another.",
+            "sourceEntryId": "legacy.en.0485",
+            "mapping": {
+              "kind": "historical-companion",
+              "entryId": "danish.sports.24",
+              "field": "hint",
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0485",
+              "expectedSourceAnswer": "TRIATHLON",
+              "conceptId": "legacy.sv.0485",
+              "word": "TRIATLON"
+            }
+          },
+          {
+            "originalPointer": "/entries/25/pairs/en/hint",
+            "pointer": "/entries/25/pairs/en/hint",
+            "operation": "replace",
+            "previous": "Slide stones on ice toward a target.",
+            "next": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "sourceEntryId": "legacy.en.0486",
+            "mapping": {
+              "kind": "historical-companion",
+              "entryId": "danish.sports.25",
+              "field": "hint",
+              "sourceLanguage": "en",
+              "sourceEntryId": "legacy.en.0486",
+              "expectedSourceAnswer": "CURLING",
+              "conceptId": "legacy.sv.0486",
+              "word": "CURLING"
+            }
+          }
+        ]
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "originalBase": {
+          "ref": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+          "blob": "b608492038f39e757812e3995f2f6f3fd6834d47"
+        },
+        "originalHead": {
+          "ref": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+          "blob": "3502d2995e16ae973e26e7f8666b4b6d13ea7f70"
+        },
+        "before": {
+          "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "sha256": "727df636d4af12263becf98f26b3f809030f0ca233683866a86701b97856218c"
+        },
+        "afterPrepared": {
+          "blob": "674c0211e6c79b8b78bd57d435c86a94c2e30288",
+          "sha256": "f8a92f939e367cb1629e944c5132a73b7dfa3f4ebeb1ad579f18a9143c104777"
+        },
+        "historicalReconstructionExact": true,
+        "delta": [
+          {
+            "originalPointer": "/456/hint",
+            "pointer": "/456/hint",
+            "operation": "replace",
+            "previous": "Running, jumping and throwing at arena",
+            "next": "A group of sports in which people compete in running, jumping and throwing events.",
+            "sourceEntryId": "legacy.en.0482",
+            "mapping": {
+              "kind": "canonical-native",
+              "entryId": "legacy.en.0482",
+              "field": "hint",
+              "conceptId": "legacy.sv.0482",
+              "displayWord": "ATHLETICS"
+            }
+          },
+          {
+            "originalPointer": "/458/hint",
+            "pointer": "/458/hint",
+            "operation": "replace",
+            "previous": "Stand on a board and ride waves",
+            "next": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "sourceEntryId": "legacy.en.0484",
+            "mapping": {
+              "kind": "canonical-native",
+              "entryId": "legacy.en.0484",
+              "field": "hint",
+              "conceptId": "legacy.sv.0484",
+              "displayWord": "SURFING"
+            }
+          },
+          {
+            "originalPointer": "/458/vagueHint",
+            "pointer": "/458/vagueHint",
+            "operation": "replace",
+            "previous": "You balance on a board as a wave carries it forward.",
+            "next": "You paddle out, wait for the swell and stand as the water lifts you.",
+            "sourceEntryId": "legacy.en.0484",
+            "mapping": {
+              "kind": "canonical-native",
+              "entryId": "legacy.en.0484",
+              "field": "vagueHint",
+              "conceptId": "legacy.sv.0484",
+              "displayWord": "SURFING"
+            }
+          },
+          {
+            "originalPointer": "/459/hint",
+            "pointer": "/459/hint",
+            "operation": "replace",
+            "previous": "Swim, cycle and run in one race",
+            "next": "A race in which competitors swim, cycle and run, one after another.",
+            "sourceEntryId": "legacy.en.0485",
+            "mapping": {
+              "kind": "canonical-native",
+              "entryId": "legacy.en.0485",
+              "field": "hint",
+              "conceptId": "legacy.sv.0485",
+              "displayWord": "TRIATHLON"
+            }
+          },
+          {
+            "originalPointer": "/460/hint",
+            "pointer": "/460/hint",
+            "operation": "replace",
+            "previous": "Slide stones on ice toward a target",
+            "next": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "sourceEntryId": "legacy.en.0486",
+            "mapping": {
+              "kind": "canonical-native",
+              "entryId": "legacy.en.0486",
+              "field": "hint",
+              "conceptId": "legacy.sv.0486",
+              "displayWord": "CURLING"
+            }
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "originalBase": {
+          "ref": "2d8f46bfc25c828169067a50ee515ac7a0026c12",
+          "blob": "9d1176e8e23cdb442cc24fa6f322894b4eea5c5b"
+        },
+        "originalHead": {
+          "ref": "27372df5fbc3fe6acd08f94e1d01e2b115081714",
+          "blob": "b1a96b0ce406a1938ccc6018f3ceadd8981a206f"
+        },
+        "before": {
+          "ref": "a59f30e925a764962940788e00b29546ee0b81d2",
+          "blob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "sha256": "a13dfc862f21cd0fdab822a777c984758eaff55126737da5b57d17f7cecfa11c"
+        },
+        "afterPrepared": {
+          "blob": "8d32fa5d2c5c42e21844c230bc3fb28f27ca7a8e",
+          "sha256": "efd1f0de90f1355dd3057816b839df42f8ed7a5d30306245aaefbcb1528431eb"
+        },
+        "historicalReconstructionExact": true,
+        "delta": [
+          {
+            "originalPointer": "/entries/121",
+            "pointer": "/entries/49",
+            "operation": "add",
+            "next": {
+              "entryId": "legacy.en.0482",
+              "previous": {
+                "reviewedEntrySignatures": "e10e7a58fbf15c4035df30e4251f314a832e534fc89893fe072d0545dc8f79ff",
+                "secondReviewSignatures": "e10e7a58fbf15c4035df30e4251f314a832e534fc89893fe072d0545dc8f79ff"
+              },
+              "current": "1ffd850859b9c024b562252f1003e22a3bba69e77d684b12cd7da1e73cb8c387",
+              "historicalComparisonSignature": "e10e7a58fbf15c4035df30e4251f314a832e534fc89893fe072d0545dc8f79ff",
+              "decision": "Ersätter det grammatiskt ofullständiga arenafragmentet med en fullständig direktdefinition av friidrott som en grupp tävlingar i löpning, hopp och kast; de separata grenexemplen behålls som vag ledtråd."
+            },
+            "sourceEntryId": "legacy.en.0482",
+            "mapping": {
+              "kind": "review-successor",
+              "entryId": "legacy.en.0482"
+            }
+          },
+          {
+            "originalPointer": "/entries/122",
+            "pointer": "/entries/50",
+            "operation": "add",
+            "next": {
+              "entryId": "legacy.en.0484",
+              "previous": {
+                "reviewedEntrySignatures": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db",
+                "secondReviewSignatures": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db"
+              },
+              "current": "a2f6feb33c204231c2e296dd06a900c92b12087c3e85211aaf1a7db46b857449",
+              "historicalComparisonSignature": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db",
+              "decision": "Ersätter imperativfragmentet med en fullständig direktdefinition av surfing på havsvågor och gör den vaga ledtråden mer situationsrik genom paddling, väntan på dyningen och uppresning på brädan."
+            },
+            "sourceEntryId": "legacy.en.0484",
+            "mapping": {
+              "kind": "review-successor",
+              "entryId": "legacy.en.0484"
+            }
+          },
+          {
+            "originalPointer": "/entries/123",
+            "pointer": "/entries/51",
+            "operation": "add",
+            "next": {
+              "entryId": "legacy.en.0485",
+              "previous": {
+                "reviewedEntrySignatures": "7bc4913ee2a4e4ad22e6938c73f750707e4a2d6cc9a7b7dde2765a3ad044bda4",
+                "secondReviewSignatures": "7bc4913ee2a4e4ad22e6938c73f750707e4a2d6cc9a7b7dde2765a3ad044bda4"
+              },
+              "current": "54ceb8908b6e89bafe2caf8ee54bbf5c3f3762b8e5098f1cabf461b23047d369",
+              "historicalComparisonSignature": "7bc4913ee2a4e4ad22e6938c73f750707e4a2d6cc9a7b7dde2765a3ad044bda4",
+              "decision": "Ersätter verbfragmentet med en fullständig direktdefinition av ett lopp där deltagarna simmar, cyklar och springer i följd; den separata ordningssituationen behålls som vag ledtråd."
+            },
+            "sourceEntryId": "legacy.en.0485",
+            "mapping": {
+              "kind": "review-successor",
+              "entryId": "legacy.en.0485"
+            }
+          },
+          {
+            "originalPointer": "/entries/124",
+            "pointer": "/entries/52",
+            "operation": "add",
+            "next": {
+              "entryId": "legacy.en.0486",
+              "previous": {
+                "reviewedEntrySignatures": "a14c45dcb6f29c6e5d0baf2aac3a66c8c8c3677b8e2bfc87ab16d4f608473e96",
+                "secondReviewSignatures": "a14c45dcb6f29c6e5d0baf2aac3a66c8c8c3677b8e2bfc87ab16d4f608473e96"
+              },
+              "current": "65215aae672131f908d3f1f3be6e6c905f3033bf41c61323b3dccf432f4ee8c4",
+              "historicalComparisonSignature": "a14c45dcb6f29c6e5d0baf2aac3a66c8c8c3677b8e2bfc87ab16d4f608473e96",
+              "decision": "Ersätter imperativfragmentet med en fullständig direktdefinition av lagsporten där tunga stenar glider över is mot ett markerat mål; den separata sopningssituationen behålls som vag ledtråd."
+            },
+            "sourceEntryId": "legacy.en.0486",
+            "mapping": {
+              "kind": "review-successor",
+              "entryId": "legacy.en.0486"
+            }
+          }
+        ]
+      }
+    ],
+    "fullHistoricalSourceProof": [
+      {
+        "path": "docs/content-review/current-workstream.json",
+        "originalBase": "dd3c24670142077f12055753e22b42a33dc388a4",
+        "originalHead": "59ed5ffcb624022468ffb5c4894fbe79963b7416",
+        "exactOriginal": true,
+        "deltaKeys": [
+          "languageContinuation",
+          "ordinaryWorkstream20261112"
+        ]
+      },
+      {
+        "path": "docs/content-review/overview-runs.json",
+        "originalBase": "205b7b7b0e42af5d04c09be4ed0398851b192693",
+        "originalHead": "0810c6b0207806421d5e947c6a7b37f3204d0f7c",
+        "exactOriginal": true,
+        "deltaKeys": {
+          "beforeRows": 355,
+          "afterRows": 356,
+          "newRows": [
+            "englishLaunchSportsClues03_20261217"
+          ]
+        }
+      }
+    ],
+    "signatureAndLevelProof": [
+      {
+        "entryId": "legacy.en.0482",
+        "word": "ATHLETICS",
+        "conceptId": "legacy.sv.0482",
+        "accepted": [
+          "ATHLETICS"
+        ],
+        "level": "hard",
+        "before": "e10e7a58fbf15c4035df30e4251f314a832e534fc89893fe072d0545dc8f79ff",
+        "after": "1ffd850859b9c024b562252f1003e22a3bba69e77d684b12cd7da1e73cb8c387",
+        "decision": {
+          "reviewedEntrySignatures": "e10e7a58fbf15c4035df30e4251f314a832e534fc89893fe072d0545dc8f79ff",
+          "secondReviewSignatures": "e10e7a58fbf15c4035df30e4251f314a832e534fc89893fe072d0545dc8f79ff"
+        },
+        "successor": {
+          "entryId": "legacy.en.0482",
+          "previous": {
+            "reviewedEntrySignatures": "e10e7a58fbf15c4035df30e4251f314a832e534fc89893fe072d0545dc8f79ff",
+            "secondReviewSignatures": "e10e7a58fbf15c4035df30e4251f314a832e534fc89893fe072d0545dc8f79ff"
+          },
+          "current": "1ffd850859b9c024b562252f1003e22a3bba69e77d684b12cd7da1e73cb8c387",
+          "historicalComparisonSignature": "e10e7a58fbf15c4035df30e4251f314a832e534fc89893fe072d0545dc8f79ff",
+          "decision": "Ersätter det grammatiskt ofullständiga arenafragmentet med en fullständig direktdefinition av friidrott som en grupp tävlingar i löpning, hopp och kast; de separata grenexemplen behålls som vag ledtråd."
+        }
+      },
+      {
+        "entryId": "legacy.en.0484",
+        "word": "SURFING",
+        "conceptId": "legacy.sv.0484",
+        "accepted": [
+          "SURFING"
+        ],
+        "level": "medium",
+        "before": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db",
+        "after": "a2f6feb33c204231c2e296dd06a900c92b12087c3e85211aaf1a7db46b857449",
+        "decision": {
+          "reviewedEntrySignatures": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db",
+          "secondReviewSignatures": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db"
+        },
+        "successor": {
+          "entryId": "legacy.en.0484",
+          "previous": {
+            "reviewedEntrySignatures": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db",
+            "secondReviewSignatures": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db"
+          },
+          "current": "a2f6feb33c204231c2e296dd06a900c92b12087c3e85211aaf1a7db46b857449",
+          "historicalComparisonSignature": "94ab66d2f1a0f0b70cb8d40cddcacf8369ae543c44af21fce1832bfb7079c2db",
+          "decision": "Ersätter imperativfragmentet med en fullständig direktdefinition av surfing på havsvågor och gör den vaga ledtråden mer situationsrik genom paddling, väntan på dyningen och uppresning på brädan."
+        }
+      },
+      {
+        "entryId": "legacy.en.0485",
+        "word": "TRIATHLON",
+        "conceptId": "legacy.sv.0485",
+        "accepted": [
+          "TRIATHLON"
+        ],
+        "level": "hard",
+        "before": "7bc4913ee2a4e4ad22e6938c73f750707e4a2d6cc9a7b7dde2765a3ad044bda4",
+        "after": "54ceb8908b6e89bafe2caf8ee54bbf5c3f3762b8e5098f1cabf461b23047d369",
+        "decision": {
+          "reviewedEntrySignatures": "7bc4913ee2a4e4ad22e6938c73f750707e4a2d6cc9a7b7dde2765a3ad044bda4",
+          "secondReviewSignatures": "7bc4913ee2a4e4ad22e6938c73f750707e4a2d6cc9a7b7dde2765a3ad044bda4"
+        },
+        "successor": {
+          "entryId": "legacy.en.0485",
+          "previous": {
+            "reviewedEntrySignatures": "7bc4913ee2a4e4ad22e6938c73f750707e4a2d6cc9a7b7dde2765a3ad044bda4",
+            "secondReviewSignatures": "7bc4913ee2a4e4ad22e6938c73f750707e4a2d6cc9a7b7dde2765a3ad044bda4"
+          },
+          "current": "54ceb8908b6e89bafe2caf8ee54bbf5c3f3762b8e5098f1cabf461b23047d369",
+          "historicalComparisonSignature": "7bc4913ee2a4e4ad22e6938c73f750707e4a2d6cc9a7b7dde2765a3ad044bda4",
+          "decision": "Ersätter verbfragmentet med en fullständig direktdefinition av ett lopp där deltagarna simmar, cyklar och springer i följd; den separata ordningssituationen behålls som vag ledtråd."
+        }
+      },
+      {
+        "entryId": "legacy.en.0486",
+        "word": "CURLING",
+        "conceptId": "legacy.sv.0486",
+        "accepted": [
+          "CURLING"
+        ],
+        "level": "hard",
+        "before": "a14c45dcb6f29c6e5d0baf2aac3a66c8c8c3677b8e2bfc87ab16d4f608473e96",
+        "after": "65215aae672131f908d3f1f3be6e6c905f3033bf41c61323b3dccf432f4ee8c4",
+        "decision": {
+          "reviewedEntrySignatures": "a14c45dcb6f29c6e5d0baf2aac3a66c8c8c3677b8e2bfc87ab16d4f608473e96",
+          "secondReviewSignatures": "a14c45dcb6f29c6e5d0baf2aac3a66c8c8c3677b8e2bfc87ab16d4f608473e96"
+        },
+        "successor": {
+          "entryId": "legacy.en.0486",
+          "previous": {
+            "reviewedEntrySignatures": "a14c45dcb6f29c6e5d0baf2aac3a66c8c8c3677b8e2bfc87ab16d4f608473e96",
+            "secondReviewSignatures": "a14c45dcb6f29c6e5d0baf2aac3a66c8c8c3677b8e2bfc87ab16d4f608473e96"
+          },
+          "current": "65215aae672131f908d3f1f3be6e6c905f3033bf41c61323b3dccf432f4ee8c4",
+          "historicalComparisonSignature": "a14c45dcb6f29c6e5d0baf2aac3a66c8c8c3677b8e2bfc87ab16d4f608473e96",
+          "decision": "Ersätter imperativfragmentet med en fullständig direktdefinition av lagsporten där tunga stenar glider över is mot ett markerat mål; den separata sopningssituationen behålls som vag ledtråd."
+        }
+      }
+    ],
+    "rawPeerProjection": {
+      "scope": "186 raw catalog entries in exact concept/support-link closure across five packages; 171 current editorial corrections, targeted rather than full built bank",
+      "rawCatalogBlobs": [
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+        },
+        {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+        },
+        {
+          "path": "src/content/catalog/entries-02.json",
+          "blob": "3aa02ccb6bef57fffc7478d67e807346d0c2d5fe"
+        },
+        {
+          "path": "src/content/catalog/entries-03.json",
+          "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd"
+        },
+        {
+          "path": "src/content/catalog/entries-04.json",
+          "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+        },
+        {
+          "path": "src/content/catalog/entries-05.json",
+          "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f"
+        },
+        {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+        },
+        {
+          "path": "src/content/catalog/entries-07.json",
+          "blob": "a86a32455e15df46b6ddd1e86f93ec7ca6b8fcd4"
+        },
+        {
+          "path": "src/content/catalog/entries-08.json",
+          "blob": "6eb51809d87362306b584d2cd2d90900297c9340"
+        },
+        {
+          "path": "src/content/catalog/entries-09.json",
+          "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+        },
+        {
+          "path": "src/content/catalog/entries-10.json",
+          "blob": "eebe68d04fd94dbf109545846b6c536a8d66cf7f"
+        },
+        {
+          "path": "src/content/catalog/entries-11.json",
+          "blob": "b1787e4cf91c98dfc4791727bee9271216e7f608"
+        },
+        {
+          "path": "src/content/catalog/entries-12.json",
+          "blob": "0624e61f7b42e4d272ffc6f5e20c85c5f8cd51c7"
+        },
+        {
+          "path": "src/content/catalog/entries-13.json",
+          "blob": "73db9aeae2c18e6eaca41c6e1ff56f43b3605410"
+        },
+        {
+          "path": "src/content/catalog/entries-14.json",
+          "blob": "208c45d046da3de39c2f71d26b4f5b4ed15255d5"
+        },
+        {
+          "path": "src/content/catalog/entries-15.json",
+          "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58"
+        },
+        {
+          "path": "src/content/catalog/entries-16.json",
+          "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+        },
+        {
+          "path": "src/content/catalog/entries-17.json",
+          "blob": "03b4df249706e755dbe05be84e88fb3552cc02c8"
+        }
+      ],
+      "correctionSources": [
+        {
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773"
+        },
+        {
+          "path": "content/source/existing-review/sr.json",
+          "blob": "7b0a71ec4df9f4c8d6dcc2f55e01101b33b1097e"
+        },
+        {
+          "path": "content/source/existing-review/de.json",
+          "blob": "c9e6375bce66f7909bb2c39e78a6987384d040dc"
+        },
+        {
+          "path": "content/source/existing-review/es.json",
+          "blob": "2a776ee2f0351b44a96e71e1d850a8857a2ac5d2"
+        },
+        {
+          "path": "content/source/existing-review/zh-Hans.json",
+          "blob": "470293794a11ae17f6407290a2b01170d13ba9de"
+        },
+        {
+          "path": "content/source/existing-review/ja.json",
+          "blob": "860aa2a06499987fa89d6f221c5ac4e2220edf2a"
+        },
+        {
+          "path": "content/source/existing-review/ko.json",
+          "blob": "f8f898b4f402a3deaceab781ac7c2123f5d3395f"
+        },
+        {
+          "path": "content/source/existing-review/fr.json",
+          "blob": "408d442846de89150d128cda5469db5860e5e328"
+        },
+        {
+          "path": "content/source/existing-review/grammar.json",
+          "blob": "03c13a03ee9021b7cd998c65c02696b9afe60722"
+        },
+        {
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3"
+        }
+      ],
+      "changedRawFields": [
+        {
+          "entryId": "legacy.sv.0482",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Running, jumping and throwing at arena",
+          "next": "A group of sports in which people compete in running, jumping and throwing events."
+        },
+        {
+          "entryId": "legacy.sv.0484",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Stand on a board and ride waves",
+          "next": "A sport in which you ride ocean waves while standing or balancing on a board."
+        },
+        {
+          "entryId": "legacy.sv.0484",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "You balance on a board as a wave carries it forward.",
+          "next": "You paddle out, wait for the swell and stand as the water lifts you."
+        },
+        {
+          "entryId": "legacy.sv.0485",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Swim, cycle and run in one race",
+          "next": "A race in which competitors swim, cycle and run, one after another."
+        },
+        {
+          "entryId": "legacy.sv.0486",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Slide stones on ice toward a target",
+          "next": "A team sport in which players slide heavy stones across ice towards a marked target."
+        },
+        {
+          "entryId": "legacy.en.0482",
+          "pointer": "/hint",
+          "previous": "Running, jumping and throwing at arena",
+          "next": "A group of sports in which people compete in running, jumping and throwing events."
+        },
+        {
+          "entryId": "legacy.en.0484",
+          "pointer": "/hint",
+          "previous": "Stand on a board and ride waves",
+          "next": "A sport in which you ride ocean waves while standing or balancing on a board."
+        },
+        {
+          "entryId": "legacy.en.0484",
+          "pointer": "/vagueHint",
+          "previous": "You balance on a board as a wave carries it forward.",
+          "next": "You paddle out, wait for the swell and stand as the water lifts you."
+        },
+        {
+          "entryId": "legacy.en.0485",
+          "pointer": "/hint",
+          "previous": "Swim, cycle and run in one race",
+          "next": "A race in which competitors swim, cycle and run, one after another."
+        },
+        {
+          "entryId": "legacy.en.0486",
+          "pointer": "/hint",
+          "previous": "Slide stones on ice toward a target",
+          "next": "A team sport in which players slide heavy stones across ice towards a marked target."
+        },
+        {
+          "entryId": "legacy.sr.0482",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Running, jumping and throwing at arena",
+          "next": "A group of sports in which people compete in running, jumping and throwing events."
+        },
+        {
+          "entryId": "legacy.sr.0484",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Stand on a board and ride waves",
+          "next": "A sport in which you ride ocean waves while standing or balancing on a board."
+        },
+        {
+          "entryId": "legacy.sr.0484",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "You balance on a board as a wave carries it forward.",
+          "next": "You paddle out, wait for the swell and stand as the water lifts you."
+        },
+        {
+          "entryId": "legacy.sr.0485",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Swim, cycle and run in one race",
+          "next": "A race in which competitors swim, cycle and run, one after another."
+        },
+        {
+          "entryId": "legacy.sr.0486",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Slide stones on ice toward a target",
+          "next": "A team sport in which players slide heavy stones across ice towards a marked target."
+        },
+        {
+          "entryId": "extension.fr.sv.0482",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Running, jumping and throwing at arena",
+          "next": "A group of sports in which people compete in running, jumping and throwing events."
+        },
+        {
+          "entryId": "extension.fr.sv.0484",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Stand on a board and ride waves",
+          "next": "A sport in which you ride ocean waves while standing or balancing on a board."
+        },
+        {
+          "entryId": "extension.fr.sv.0484",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "You balance on a board as a wave carries it forward.",
+          "next": "You paddle out, wait for the swell and stand as the water lifts you."
+        },
+        {
+          "entryId": "extension.fr.sv.0485",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Swim, cycle and run in one race",
+          "next": "A race in which competitors swim, cycle and run, one after another."
+        },
+        {
+          "entryId": "extension.fr.sv.0486",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Slide stones on ice toward a target",
+          "next": "A team sport in which players slide heavy stones across ice towards a marked target."
+        },
+        {
+          "entryId": "shared.next.0482.de",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Running, jumping and throwing at arena",
+          "next": "A group of sports in which people compete in running, jumping and throwing events."
+        },
+        {
+          "entryId": "shared.next.0482.es",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Running, jumping and throwing at arena",
+          "next": "A group of sports in which people compete in running, jumping and throwing events."
+        },
+        {
+          "entryId": "shared.next.0482.zh-Hans",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Running, jumping and throwing at arena",
+          "next": "A group of sports in which people compete in running, jumping and throwing events."
+        },
+        {
+          "entryId": "shared.next.0482.ja",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Running, jumping and throwing at arena",
+          "next": "A group of sports in which people compete in running, jumping and throwing events."
+        },
+        {
+          "entryId": "shared.next.0482.ko",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Running, jumping and throwing at arena",
+          "next": "A group of sports in which people compete in running, jumping and throwing events."
+        },
+        {
+          "entryId": "shared.next.0484.de",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Stand on a board and ride waves",
+          "next": "A sport in which you ride ocean waves while standing or balancing on a board."
+        },
+        {
+          "entryId": "shared.next.0484.de",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "You balance on a board as a wave carries it forward.",
+          "next": "You paddle out, wait for the swell and stand as the water lifts you."
+        },
+        {
+          "entryId": "shared.next.0484.es",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Stand on a board and ride waves",
+          "next": "A sport in which you ride ocean waves while standing or balancing on a board."
+        },
+        {
+          "entryId": "shared.next.0484.es",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "You balance on a board as a wave carries it forward.",
+          "next": "You paddle out, wait for the swell and stand as the water lifts you."
+        },
+        {
+          "entryId": "shared.next.0484.zh-Hans",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Stand on a board and ride waves",
+          "next": "A sport in which you ride ocean waves while standing or balancing on a board."
+        },
+        {
+          "entryId": "shared.next.0484.zh-Hans",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "You balance on a board as a wave carries it forward.",
+          "next": "You paddle out, wait for the swell and stand as the water lifts you."
+        },
+        {
+          "entryId": "shared.next.0484.ja",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Stand on a board and ride waves",
+          "next": "A sport in which you ride ocean waves while standing or balancing on a board."
+        },
+        {
+          "entryId": "shared.next.0484.ja",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "You balance on a board as a wave carries it forward.",
+          "next": "You paddle out, wait for the swell and stand as the water lifts you."
+        },
+        {
+          "entryId": "shared.next.0484.ko",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Stand on a board and ride waves",
+          "next": "A sport in which you ride ocean waves while standing or balancing on a board."
+        },
+        {
+          "entryId": "shared.next.0484.ko",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "You balance on a board as a wave carries it forward.",
+          "next": "You paddle out, wait for the swell and stand as the water lifts you."
+        },
+        {
+          "entryId": "shared.next.0485.de",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Swim, cycle and run in one race",
+          "next": "A race in which competitors swim, cycle and run, one after another."
+        },
+        {
+          "entryId": "shared.next.0485.es",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Swim, cycle and run in one race",
+          "next": "A race in which competitors swim, cycle and run, one after another."
+        },
+        {
+          "entryId": "shared.next.0485.zh-Hans",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Swim, cycle and run in one race",
+          "next": "A race in which competitors swim, cycle and run, one after another."
+        },
+        {
+          "entryId": "shared.next.0485.ja",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Swim, cycle and run in one race",
+          "next": "A race in which competitors swim, cycle and run, one after another."
+        },
+        {
+          "entryId": "shared.next.0485.ko",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Swim, cycle and run in one race",
+          "next": "A race in which competitors swim, cycle and run, one after another."
+        },
+        {
+          "entryId": "shared.next.0486.de",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Slide stones on ice toward a target",
+          "next": "A team sport in which players slide heavy stones across ice towards a marked target."
+        },
+        {
+          "entryId": "shared.next.0486.es",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Slide stones on ice toward a target",
+          "next": "A team sport in which players slide heavy stones across ice towards a marked target."
+        },
+        {
+          "entryId": "shared.next.0486.zh-Hans",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Slide stones on ice toward a target",
+          "next": "A team sport in which players slide heavy stones across ice towards a marked target."
+        },
+        {
+          "entryId": "shared.next.0486.ja",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Slide stones on ice toward a target",
+          "next": "A team sport in which players slide heavy stones across ice towards a marked target."
+        },
+        {
+          "entryId": "shared.next.0486.ko",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Slide stones on ice toward a target",
+          "next": "A team sport in which players slide heavy stones across ice towards a marked target."
+        },
+        {
+          "entryId": "legacy.sv.0482.fi",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Running, jumping and throwing at arena",
+          "next": "A group of sports in which people compete in running, jumping and throwing events."
+        },
+        {
+          "entryId": "legacy.sv.0484.fi",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Stand on a board and ride waves",
+          "next": "A sport in which you ride ocean waves while standing or balancing on a board."
+        },
+        {
+          "entryId": "legacy.sv.0484.fi",
+          "pointer": "/hintTranslations/en/vagueHint",
+          "previous": "You balance on a board as a wave carries it forward.",
+          "next": "You paddle out, wait for the swell and stand as the water lifts you."
+        },
+        {
+          "entryId": "legacy.sv.0485.fi",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Swim, cycle and run in one race",
+          "next": "A race in which competitors swim, cycle and run, one after another."
+        },
+        {
+          "entryId": "legacy.sv.0486.fi",
+          "pointer": "/hintTranslations/en/hint",
+          "previous": "Slide stones on ice toward a target",
+          "next": "A team sport in which players slide heavy stones across ice towards a marked target."
+        }
+      ]
+    },
+    "partialLookupProof": {
+      "scriptBlobs": [
+        {
+          "path": "src/content/word-levels.json",
+          "sha": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "actual": "c6466a0a85884fd3bb9e69616985b0c8934dc953"
+        },
+        {
+          "path": "src/utils/wordLevels.ts",
+          "sha": "f5fab793f54800a8074f7651db3370b844c7a9ed",
+          "actual": "f5fab793f54800a8074f7651db3370b844c7a9ed"
+        },
+        {
+          "path": "scripts/review-existing-content.cjs",
+          "sha": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+          "actual": "a330bdf9ec75774181ecae8f1eac1e61c183bb23"
+        },
+        {
+          "path": "scripts/audit-existing-content.cjs",
+          "sha": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+          "actual": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13"
+        },
+        {
+          "path": "src/content/exercises.ts",
+          "sha": "894660877a41fcd71137856a7978cd75be774eb8",
+          "actual": "894660877a41fcd71137856a7978cd75be774eb8"
+        },
+        {
+          "path": "src/content/grammarReview.ts",
+          "sha": "2a6d0cf0e353567c3ec940ca3331107f0719e390",
+          "actual": "2a6d0cf0e353567c3ec940ca3331107f0719e390"
+        }
+      ],
+      "changedEnglishLookupPairs": [
+        {
+          "key": "legacy.sv.0482|en",
+          "previous": {
+            "hint": "Running, jumping and throwing at arena",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          },
+          "next": {
+            "hint": "A group of sports in which people compete in running, jumping and throwing events.",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          }
+        },
+        {
+          "key": "legacy.sv.0484|en",
+          "previous": {
+            "hint": "Stand on a board and ride waves",
+            "vagueHint": "You balance on a board as a wave carries it forward."
+          },
+          "next": {
+            "hint": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "vagueHint": "You paddle out, wait for the swell and stand as the water lifts you."
+          }
+        },
+        {
+          "key": "legacy.sv.0485|en",
+          "previous": {
+            "hint": "Swim, cycle and run in one race",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          },
+          "next": {
+            "hint": "A race in which competitors swim, cycle and run, one after another.",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          }
+        },
+        {
+          "key": "legacy.sv.0486|en",
+          "previous": {
+            "hint": "Slide stones on ice toward a target",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          },
+          "next": {
+            "hint": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          }
+        },
+        {
+          "key": "legacy.en.0482|en",
+          "previous": {
+            "hint": "Running, jumping and throwing at arena",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          },
+          "next": {
+            "hint": "A group of sports in which people compete in running, jumping and throwing events.",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          }
+        },
+        {
+          "key": "legacy.en.0484|en",
+          "previous": {
+            "hint": "Stand on a board and ride waves",
+            "vagueHint": "You balance on a board as a wave carries it forward."
+          },
+          "next": {
+            "hint": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "vagueHint": "You paddle out, wait for the swell and stand as the water lifts you."
+          }
+        },
+        {
+          "key": "legacy.en.0485|en",
+          "previous": {
+            "hint": "Swim, cycle and run in one race",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          },
+          "next": {
+            "hint": "A race in which competitors swim, cycle and run, one after another.",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          }
+        },
+        {
+          "key": "legacy.en.0486|en",
+          "previous": {
+            "hint": "Slide stones on ice toward a target",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          },
+          "next": {
+            "hint": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          }
+        },
+        {
+          "key": "legacy.sr.0482|en",
+          "previous": {
+            "hint": "Running, jumping and throwing at arena",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          },
+          "next": {
+            "hint": "A group of sports in which people compete in running, jumping and throwing events.",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          }
+        },
+        {
+          "key": "legacy.sr.0484|en",
+          "previous": {
+            "hint": "Stand on a board and ride waves",
+            "vagueHint": "You balance on a board as a wave carries it forward."
+          },
+          "next": {
+            "hint": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "vagueHint": "You paddle out, wait for the swell and stand as the water lifts you."
+          }
+        },
+        {
+          "key": "legacy.sr.0485|en",
+          "previous": {
+            "hint": "Swim, cycle and run in one race",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          },
+          "next": {
+            "hint": "A race in which competitors swim, cycle and run, one after another.",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          }
+        },
+        {
+          "key": "legacy.sr.0486|en",
+          "previous": {
+            "hint": "Slide stones on ice toward a target",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          },
+          "next": {
+            "hint": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          }
+        },
+        {
+          "key": "extension.fr.sv.0482|en",
+          "previous": {
+            "hint": "Running, jumping and throwing at arena",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          },
+          "next": {
+            "hint": "A group of sports in which people compete in running, jumping and throwing events.",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          }
+        },
+        {
+          "key": "extension.fr.sv.0484|en",
+          "previous": {
+            "hint": "Stand on a board and ride waves",
+            "vagueHint": "You balance on a board as a wave carries it forward."
+          },
+          "next": {
+            "hint": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "vagueHint": "You paddle out, wait for the swell and stand as the water lifts you."
+          }
+        },
+        {
+          "key": "extension.fr.sv.0485|en",
+          "previous": {
+            "hint": "Swim, cycle and run in one race",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          },
+          "next": {
+            "hint": "A race in which competitors swim, cycle and run, one after another.",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          }
+        },
+        {
+          "key": "extension.fr.sv.0486|en",
+          "previous": {
+            "hint": "Slide stones on ice toward a target",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          },
+          "next": {
+            "hint": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          }
+        },
+        {
+          "key": "shared.next.0482.de|en",
+          "previous": {
+            "hint": "Running, jumping and throwing at arena",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          },
+          "next": {
+            "hint": "A group of sports in which people compete in running, jumping and throwing events.",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          }
+        },
+        {
+          "key": "shared.next.0482.es|en",
+          "previous": {
+            "hint": "Running, jumping and throwing at arena",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          },
+          "next": {
+            "hint": "A group of sports in which people compete in running, jumping and throwing events.",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          }
+        },
+        {
+          "key": "shared.next.0482.zh-Hans|en",
+          "previous": {
+            "hint": "Running, jumping and throwing at arena",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          },
+          "next": {
+            "hint": "A group of sports in which people compete in running, jumping and throwing events.",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          }
+        },
+        {
+          "key": "shared.next.0482.ja|en",
+          "previous": {
+            "hint": "Running, jumping and throwing at arena",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          },
+          "next": {
+            "hint": "A group of sports in which people compete in running, jumping and throwing events.",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          }
+        },
+        {
+          "key": "shared.next.0482.ko|en",
+          "previous": {
+            "hint": "Running, jumping and throwing at arena",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          },
+          "next": {
+            "hint": "A group of sports in which people compete in running, jumping and throwing events.",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          }
+        },
+        {
+          "key": "shared.next.0484.de|en",
+          "previous": {
+            "hint": "Stand on a board and ride waves",
+            "vagueHint": "You balance on a board as a wave carries it forward."
+          },
+          "next": {
+            "hint": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "vagueHint": "You paddle out, wait for the swell and stand as the water lifts you."
+          }
+        },
+        {
+          "key": "shared.next.0484.es|en",
+          "previous": {
+            "hint": "Stand on a board and ride waves",
+            "vagueHint": "You balance on a board as a wave carries it forward."
+          },
+          "next": {
+            "hint": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "vagueHint": "You paddle out, wait for the swell and stand as the water lifts you."
+          }
+        },
+        {
+          "key": "shared.next.0484.zh-Hans|en",
+          "previous": {
+            "hint": "Stand on a board and ride waves",
+            "vagueHint": "You balance on a board as a wave carries it forward."
+          },
+          "next": {
+            "hint": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "vagueHint": "You paddle out, wait for the swell and stand as the water lifts you."
+          }
+        },
+        {
+          "key": "shared.next.0484.ja|en",
+          "previous": {
+            "hint": "Stand on a board and ride waves",
+            "vagueHint": "You balance on a board as a wave carries it forward."
+          },
+          "next": {
+            "hint": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "vagueHint": "You paddle out, wait for the swell and stand as the water lifts you."
+          }
+        },
+        {
+          "key": "shared.next.0484.ko|en",
+          "previous": {
+            "hint": "Stand on a board and ride waves",
+            "vagueHint": "You balance on a board as a wave carries it forward."
+          },
+          "next": {
+            "hint": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "vagueHint": "You paddle out, wait for the swell and stand as the water lifts you."
+          }
+        },
+        {
+          "key": "shared.next.0485.de|en",
+          "previous": {
+            "hint": "Swim, cycle and run in one race",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          },
+          "next": {
+            "hint": "A race in which competitors swim, cycle and run, one after another.",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          }
+        },
+        {
+          "key": "shared.next.0485.es|en",
+          "previous": {
+            "hint": "Swim, cycle and run in one race",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          },
+          "next": {
+            "hint": "A race in which competitors swim, cycle and run, one after another.",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          }
+        },
+        {
+          "key": "shared.next.0485.zh-Hans|en",
+          "previous": {
+            "hint": "Swim, cycle and run in one race",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          },
+          "next": {
+            "hint": "A race in which competitors swim, cycle and run, one after another.",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          }
+        },
+        {
+          "key": "shared.next.0485.ja|en",
+          "previous": {
+            "hint": "Swim, cycle and run in one race",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          },
+          "next": {
+            "hint": "A race in which competitors swim, cycle and run, one after another.",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          }
+        },
+        {
+          "key": "shared.next.0485.ko|en",
+          "previous": {
+            "hint": "Swim, cycle and run in one race",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          },
+          "next": {
+            "hint": "A race in which competitors swim, cycle and run, one after another.",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          }
+        },
+        {
+          "key": "shared.next.0486.de|en",
+          "previous": {
+            "hint": "Slide stones on ice toward a target",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          },
+          "next": {
+            "hint": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          }
+        },
+        {
+          "key": "shared.next.0486.es|en",
+          "previous": {
+            "hint": "Slide stones on ice toward a target",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          },
+          "next": {
+            "hint": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          }
+        },
+        {
+          "key": "shared.next.0486.zh-Hans|en",
+          "previous": {
+            "hint": "Slide stones on ice toward a target",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          },
+          "next": {
+            "hint": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          }
+        },
+        {
+          "key": "shared.next.0486.ja|en",
+          "previous": {
+            "hint": "Slide stones on ice toward a target",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          },
+          "next": {
+            "hint": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          }
+        },
+        {
+          "key": "shared.next.0486.ko|en",
+          "previous": {
+            "hint": "Slide stones on ice toward a target",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          },
+          "next": {
+            "hint": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          }
+        },
+        {
+          "key": "legacy.sv.0482.fi|en",
+          "previous": {
+            "hint": "Running, jumping and throwing at arena",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          },
+          "next": {
+            "hint": "A group of sports in which people compete in running, jumping and throwing events.",
+            "vagueHint": "Sprinting, long jump and shot put belong to this group of sports."
+          }
+        },
+        {
+          "key": "legacy.sv.0484.fi|en",
+          "previous": {
+            "hint": "Stand on a board and ride waves",
+            "vagueHint": "You balance on a board as a wave carries it forward."
+          },
+          "next": {
+            "hint": "A sport in which you ride ocean waves while standing or balancing on a board.",
+            "vagueHint": "You paddle out, wait for the swell and stand as the water lifts you."
+          }
+        },
+        {
+          "key": "legacy.sv.0485.fi|en",
+          "previous": {
+            "hint": "Swim, cycle and run in one race",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          },
+          "next": {
+            "hint": "A race in which competitors swim, cycle and run, one after another.",
+            "vagueHint": "After the swim comes the bicycle, and the final section is on foot."
+          }
+        },
+        {
+          "key": "legacy.sv.0486.fi|en",
+          "previous": {
+            "hint": "Slide stones on ice toward a target",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          },
+          "next": {
+            "hint": "A team sport in which players slide heavy stones across ice towards a marked target.",
+            "vagueHint": "Teammates sweep ahead of a sliding stone on the frozen lane."
+          }
+        }
+      ],
+      "changedOtherLanguageLookupPairs": 0,
+      "svLaunchPR730Commutativity": true,
+      "notes": "Local source-level applyCorrections, applyPublishedClueRevisions, signature and exerciseHint. Independently checked historical source projection; not full staged build/adapter, browser, physical iPad, speech or GitHub QA. Finnish patch identity checked by acceptedAnswers[0], the actual applyGrammarReview guard, not display capitalization."
+    },
+    "dedup": {
+      "readAllNamedDrafts": {
+        "clues": 50,
+        "vocabulary": 18
+      },
+      "openPRs": 400,
+      "nonDependabotPRFileLists": 373,
+      "relevantChangedHeadBlobsFetched": 150,
+      "otherDraftExactOrCompetingENFields": 0,
+      "otherDraftReferences": [
+        {
+          "id": "legacy.en.0482",
+          "field": "hint",
+          "b": "drafts/clues/sv/clue-sv-b22-20261221",
+          "idHit": true,
+          "nextHit": false
+        },
+        {
+          "id": "legacy.en.0484",
+          "field": "hint",
+          "b": "drafts/clues/sv/clue-sv-b22-20261221",
+          "idHit": true,
+          "nextHit": false
+        },
+        {
+          "id": "legacy.en.0484",
+          "field": "vagueHint",
+          "b": "drafts/clues/sv/clue-sv-b22-20261221",
+          "idHit": true,
+          "nextHit": false
+        },
+        {
+          "id": "legacy.en.0485",
+          "field": "hint",
+          "b": "drafts/clues/sv/clue-sv-b22-20261221",
+          "idHit": true,
+          "nextHit": false
+        },
+        {
+          "id": "legacy.en.0486",
+          "field": "hint",
+          "b": "drafts/clues/sv/clue-sv-b22-20261221",
+          "idHit": true,
+          "nextHit": false
+        }
+      ],
+      "prChecks": [
+        {
+          "number": 733,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "mergeBase": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "headBlob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "scope": 9,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 733,
+          "path": "content/source/sync-review-successors.json",
+          "mergeBase": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "baseBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "headBlob": "206333ddb9fbd94b3a555349a928fa18e6fc30c2",
+          "scope": 9,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 730,
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "mergeBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "headBlob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "scope": 9,
+          "changedRelevantKeys": [
+            "legacy.sv.0482",
+            "legacy.sv.0484",
+            "legacy.sv.0485",
+            "legacy.sv.0486"
+          ]
+        },
+        {
+          "number": 730,
+          "path": "content/source/sync-review-successors.json",
+          "mergeBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "baseBlob": "5c8197b88adeab7de20d1df4d61eb3d2df2a6aa2",
+          "headBlob": "5b485172e70e8195b9b11c25522ce31c8b1b7098",
+          "scope": 9,
+          "changedRelevantKeys": [
+            "legacy.sv.0482",
+            "legacy.sv.0484",
+            "legacy.sv.0485",
+            "legacy.sv.0486"
+          ]
+        },
+        {
+          "number": 730,
+          "path": "docs/content-review/current-workstream.json",
+          "mergeBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "baseBlob": "733299b1c51721fcf7a239947bbd24a0606ddd9b",
+          "headBlob": "67e352d72110b8969e6eb2c3f46893199d54b056",
+          "scope": 0,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 729,
+          "path": "docs/content-review/current-workstream.json",
+          "mergeBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "a13595e60bd32dc2112642752012d6d0f18900ab",
+          "baseBlob": "733299b1c51721fcf7a239947bbd24a0606ddd9b",
+          "headBlob": "fb314d12ddce8b794550f09da0f97403be33a267",
+          "scope": 0,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 729,
+          "path": "src/content/word-levels.json",
+          "mergeBase": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+          "head": "a13595e60bd32dc2112642752012d6d0f18900ab",
+          "baseBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "headBlob": "ad93dfa8847d0f768b042e5ccc99c657a45f7f1c",
+          "scope": 32,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 679,
+          "path": "docs/content-review/current-workstream.json",
+          "mergeBase": "c87f8b89e42c85ad1ecc8ef7881ef1ca2fccf251",
+          "head": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6",
+          "baseBlob": "f1d62a767e745eeff5c7fe89fc3df323c0b24606",
+          "headBlob": "733299b1c51721fcf7a239947bbd24a0606ddd9b",
+          "scope": 0,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 679,
+          "path": "src/content/word-levels.json",
+          "mergeBase": "c87f8b89e42c85ad1ecc8ef7881ef1ca2fccf251",
+          "head": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6",
+          "baseBlob": "1624be419c4a2f4b67d3baf91a0dca1ea6ae6a2e",
+          "headBlob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "scope": 32,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review-decisions.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "b94acf6c8a6f83be69680a3262aa114287e1e09d",
+          "headBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/de.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "4b2e1045175fc5c87c5f294ae20c7d434494609a",
+          "headBlob": "266293fcdeb2c80485908c7aa79b0df90577f742",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/en.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "d4b085d2edd1ccac021008d3b4e871c0c17ae7ed",
+          "headBlob": "01e11421b797f54e0263889199772f11da17913a",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/es.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "6cf2cbf7d339a57a6d4d03ff151d1cc5cba074f8",
+          "headBlob": "bcaa46c64f5bc62404d3764230c7f458feaa9d82",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/fr.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "93417319bd7403f82b4b06da8776c9b5b0c4bed6",
+          "headBlob": "ab31e66ce9d0c985e7232235b9f4f9f56ba029f2",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/ja.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "15e6979002b893aa8d248ce49bf691d9bcad1b3c",
+          "headBlob": "f8858caa2b777d431ecfdcfa755efde3b8b1c5ca",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/ko.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "147f5202d37e28be121c0f088667133c39048080",
+          "headBlob": "df94f5f816e861cba69a389e09ee5b6d51ffa5fa",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/sr.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "e86b3aa1fc3a323441233a950f04a4ad8719ce20",
+          "headBlob": "53d4a9f356e5b66cf2c7c33895e82fea25a5f9e1",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/sv.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "5d00b0fd3c3573cf9fafb8581bb3f2bd2eabcee0",
+          "headBlob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "scope": 19,
+          "changedRelevantKeys": []
+        },
+        {
+          "number": 46,
+          "path": "content/source/existing-review/zh-Hans.json",
+          "mergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "baseBlob": "ab41700fb487404eea208210b18ac82a7446921c",
+          "headBlob": "83493c04d31e1701ed5545f95452e436ce0c5f9f",
+          "scope": 19,
+          "changedRelevantKeys": []
+        }
+      ],
+      "notes": "Actual PR merge-base vs head scoped by stable target/peer; #46 selected source rows/signatures unchanged, #729/#679 selected levels unchanged, #730/#733 Swedish-only launch/related history, #730 selected launch layer commutes in local lookup. B22 Swedish dependency mentions only; no competing EN target. #798 changed independently only image/README on its reserved PR; #804 design separate."
+    },
+    "reviewNotes": "Re-read the verified historical source, prior exact journal, meaning and natural complete direct sentences; direct/vague pairs and exact answer retained except historically changed vague fields SURFING and BOXING. For UNCLE/AUNT the retained sibling/cousin scene is a valid illustrative case, not an exhaustive relationship definition; no new prose authored. Historical journal QA not current approval.",
+    "sharedFiles": "These projections are independent on the exact current main; shared EN source/successor arrays may need sequential re-materialization by authorized receiver. Apply only listed exact field delta, recompute append index and hashes after each actual main change. Never cherry-pick or replay old entire history/current-workstream; history row ID is specified.",
+    "media": "No newly required image, audio, SFX or design material. Existing clue display and speech for exact ID/level/language/routes must be tested at actual production stage. No media creation/integration here.",
+    "handoff": "Existing #731/#794/4a via :00 and sole authorized content receiver when selected clue type and current manual release slot are explicitly supported; Copilot materializes exact scoped source diff and fresh normal GitHub QA/Claude/Joakim approval; no competing release, activation, merge or extra queue. #793 references in the original manifest are historical only.",
+    "scope": "Existing ref only. Historical root payload untouched. This checkpoint is a non-publication workfile; no self approval, no runtime changes, no full QA/live credit.",
+    "next": "Receive exact delta only after current release reservations/etap permit; use latest main/head and verify source, exact signatures, history, target route / and /dela/alla-ord, sv/en and relevant devices before production receipt."
+  }
 }
