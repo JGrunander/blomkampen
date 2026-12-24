@@ -406,12 +406,41 @@
           "hund",
           "katt"
         ]
+      },
+      {
+        "id": "sv-rhyme-20261127-replacement-016",
+        "spokenPrompt": "Vad rimmar på grus?",
+        "answer": "hus",
+        "choices": [
+          "hus",
+          "sol",
+          "flaska"
+        ]
+      },
+      {
+        "id": "sv-rhyme-20261127-replacement-041",
+        "spokenPrompt": "Vad rimmar på krok?",
+        "answer": "bok",
+        "choices": [
+          "bok",
+          "ko",
+          "banan"
+        ]
       }
     ],
-    "expectedRawDirectDelta": 1,
-    "expectedUniqueIdDelta": 1,
+    "expectedRawDirectDelta": 3,
+    "expectedUniqueIdDelta": 3,
     "expectedRawAllDelta": 0,
     "expectedRawCourseDelta": 0,
-    "expectedMax": 1146
+    "expectedMax": 1146,
+    "latestActivation": {
+      "baseSha": "c20f8063d63d1ed98d21c883ed86619a7b73b223",
+      "addedIds": [
+        "sv-rhyme-20261127-replacement-016",
+        "sv-rhyme-20261127-replacement-041"
+      ],
+      "rawDirectDelta": 2,
+      "uniqueIdDelta": 2
+    }
   }
 }

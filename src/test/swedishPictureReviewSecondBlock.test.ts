@@ -55,7 +55,7 @@ it('keeps the historical main path unchanged',()=>{
  for(const [i,bank] of banks.entries())expect(bank.length,stages[i]).toBe(plan.stages[i].rawRows+(stages[i]==='ending'?plan.expectedRestUniqueIdDelta+plan.expectedFollowupUniqueIdDelta:stages[i]==='rhyme'?plan.rhymeFollowup.expectedRawDirectDelta:0));
  const rhyme=banks[1];
  const rhymeIds=plan.rhymeFollowup.additions.map((row:{id:string})=>row.id);
- expect(rhymeIds).toEqual(["sv-rhyme-20261123-044"]);
+ expect(rhymeIds).toEqual(["sv-rhyme-20261123-044","sv-rhyme-20261127-replacement-016","sv-rhyme-20261127-replacement-041"]);
  const priorRhyme=rhyme.filter(r=>!rhymeIds.includes(r[3]?.oralTaskId));
  expect(priorRhyme).toHaveLength(plan.stages[1].rawRows);
  for(const row of plan.rhymeFollowup.additions){
