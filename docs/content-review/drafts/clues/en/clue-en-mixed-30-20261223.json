@@ -1492,5 +1492,665 @@
       "checkpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7968287908"
     },
     "remainingByCategoryLanguage": "ej mätt"
+  },
+  "recoveryCheckpoint20261224T1016": {
+    "scheduledLocal": "2026-12-24T10:16:00+01:00",
+    "role": ":16 Huvudspel",
+    "rotation": "Jämn timme, återhämtning enbart sv/en först",
+    "main": "a59f30e925a764962940788e00b29546ee0b81d2",
+    "previousDraftHead": "cd3f50bfe22359f7200da14d32a3a6a059ba3d4e",
+    "previousManifestBlob": "276757fde73fb5683c59c6f93fedb4527a7ad354",
+    "journalReadThrough": 8027810524,
+    "previousOwnCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8026568828",
+    "status": "conditional-source-handoff-await-receiver",
+    "recoveredExistingDirectFields": 2,
+    "retainedReviewedDirect": 18,
+    "retainedReviewedVague": 20,
+    "newAuthoredText": 0,
+    "newWords": 0,
+    "conditionalFieldIds": [
+      "legacy.en.0598",
+      "legacy.en.0599"
+    ],
+    "holdFields": [],
+    "sourceProof": [
+      {
+        "path": "content/source/danish-28.json",
+        "baseBlob": "ecc7a8345bd9fd7e6f50fd5153d9e35cb90310df",
+        "originalBaseBlob": "ecc7a8345bd9fd7e6f50fd5153d9e35cb90310df",
+        "originalHeadBlob": "1f7f3db1453973417e7e837eaf323f0b0469e37f",
+        "preparedBlob": "1f7f3db1453973417e7e837eaf323f0b0469e37f",
+        "preparedSha256": "6b6c1862cb334d6aab3efddadaccfa430645b9ed6a33863e6e6e2c8bcdb4a1ca",
+        "changes": [
+          {
+            "pointer": "/entries/5/pairs/en/hint",
+            "previous": "Storm with lightning and loud booms.",
+            "next": "A storm with flashes of lightning, loud booms and often heavy rain.",
+            "currentPointer": "/entries/5/pairs/en/hint",
+            "target": "legacy.en.0598",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/norwegian-bokmal-51.json",
+        "baseBlob": "acad7c514b59e03954b8f226948b9e5a95e75abf",
+        "originalBaseBlob": "acad7c514b59e03954b8f226948b9e5a95e75abf",
+        "originalHeadBlob": "8259318770e86de143e93ec814044c1e2af454a6",
+        "preparedBlob": "8259318770e86de143e93ec814044c1e2af454a6",
+        "preparedSha256": "abf2b3ad42f6bdbb028eb5f6d1d501614439775e58c08c28802af2b5484838e9",
+        "changes": [
+          {
+            "pointer": "/entries/4/expectedHint",
+            "previous": "Water falling from a cliff",
+            "next": "A place where a river or stream flows over a steep edge or cliff.",
+            "currentPointer": "/entries/4/expectedHint",
+            "target": "legacy.en.0599",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "originalBaseBlob": "6c52e43baddc5645376a61953d3c07ec33c0779c",
+        "originalHeadBlob": "45537cf1a370b117bac168a783a09572f8a41775",
+        "preparedBlob": "9f196eb3e779484d8f58eda51651181d381c1237",
+        "preparedSha256": "f8171815cbd6d011a8253baa04750ee1ba1100ebf4d9ee06d16ec0535fcff053",
+        "changes": [
+          {
+            "pointer": "/432/hint",
+            "previous": "Storm with lightning and loud booms",
+            "next": "A storm with flashes of lightning, loud booms and often heavy rain.",
+            "currentPointer": "/432/hint",
+            "target": "legacy.en.0598",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/433/hint",
+            "previous": "Water falling from a cliff",
+            "next": "A place where a river or stream flows over a steep edge or cliff.",
+            "currentPointer": "/433/hint",
+            "target": "legacy.en.0599",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalBaseBlob": "6cfa9e76c35950f14d3a3a511a95907cdd4b59b6",
+        "originalHeadBlob": "b5de67142e030bb87d39e4d99cbcb9df9284f79c",
+        "preparedBlob": "ccc308022717779b77b44ee671c928c98b650de4",
+        "preparedSha256": "376751567675dcf553b4d471106e54cfae096a8025ed622a9d6e7fb5826b37a8",
+        "changes": [
+          {
+            "pointer": "/entries/164",
+            "next": {
+              "entryId": "legacy.en.0598",
+              "previous": {
+                "reviewedEntrySignatures": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c",
+                "secondReviewSignatures": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c"
+              },
+              "current": "4e551201f3010fd4d290230649bfee164eb573cce445f38c3b50cfad223e13f4",
+              "historicalComparisonSignature": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c",
+              "decision": "Ersätter meningsfragmentet med en fullständig barnvänlig direktdefinition av ett oväder med blixtar, höga knallar och ofta kraftigt regn; den separata picknickscenen behålls som vag ledtråd."
+            },
+            "currentPointer": "/entries/49",
+            "target": "legacy.en.0598",
+            "operation": "add"
+          },
+          {
+            "pointer": "/entries/165",
+            "next": {
+              "entryId": "legacy.en.0599",
+              "previous": {
+                "reviewedEntrySignatures": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f",
+                "secondReviewSignatures": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f"
+              },
+              "current": "e6fb03290bc096333cb613f5206fed055aec0bb26358f43a23a0199de3858830",
+              "historicalComparisonSignature": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f",
+              "decision": "Ersätter meningsfragmentet med en fullständig direktdefinition av en plats där en flod eller bäck rinner över en brant kant eller klippa; den separata vandringsscenen behålls som vag ledtråd."
+            },
+            "currentPointer": "/entries/50",
+            "target": "legacy.en.0599",
+            "operation": "add"
+          }
+        ]
+      }
+    ],
+    "fullHistoricalSourceProof": [
+      {
+        "path": "content/source/danish-28.json",
+        "baseBlob": "ecc7a8345bd9fd7e6f50fd5153d9e35cb90310df",
+        "originalBaseBlob": "ecc7a8345bd9fd7e6f50fd5153d9e35cb90310df",
+        "originalHeadBlob": "1f7f3db1453973417e7e837eaf323f0b0469e37f",
+        "preparedBlob": "1f7f3db1453973417e7e837eaf323f0b0469e37f",
+        "preparedSha256": "6b6c1862cb334d6aab3efddadaccfa430645b9ed6a33863e6e6e2c8bcdb4a1ca",
+        "changes": [
+          {
+            "pointer": "/entries/5/pairs/en/hint",
+            "previous": "Storm with lightning and loud booms.",
+            "next": "A storm with flashes of lightning, loud booms and often heavy rain.",
+            "currentPointer": "/entries/5/pairs/en/hint",
+            "target": "legacy.en.0598",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/norwegian-bokmal-51.json",
+        "baseBlob": "acad7c514b59e03954b8f226948b9e5a95e75abf",
+        "originalBaseBlob": "acad7c514b59e03954b8f226948b9e5a95e75abf",
+        "originalHeadBlob": "8259318770e86de143e93ec814044c1e2af454a6",
+        "preparedBlob": "8259318770e86de143e93ec814044c1e2af454a6",
+        "preparedSha256": "abf2b3ad42f6bdbb028eb5f6d1d501614439775e58c08c28802af2b5484838e9",
+        "changes": [
+          {
+            "pointer": "/entries/4/expectedHint",
+            "previous": "Water falling from a cliff",
+            "next": "A place where a river or stream flows over a steep edge or cliff.",
+            "currentPointer": "/entries/4/expectedHint",
+            "target": "legacy.en.0599",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "originalBaseBlob": "6c52e43baddc5645376a61953d3c07ec33c0779c",
+        "originalHeadBlob": "45537cf1a370b117bac168a783a09572f8a41775",
+        "preparedBlob": "9f196eb3e779484d8f58eda51651181d381c1237",
+        "preparedSha256": "f8171815cbd6d011a8253baa04750ee1ba1100ebf4d9ee06d16ec0535fcff053",
+        "changes": [
+          {
+            "pointer": "/432/hint",
+            "previous": "Storm with lightning and loud booms",
+            "next": "A storm with flashes of lightning, loud booms and often heavy rain.",
+            "currentPointer": "/432/hint",
+            "target": "legacy.en.0598",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/433/hint",
+            "previous": "Water falling from a cliff",
+            "next": "A place where a river or stream flows over a steep edge or cliff.",
+            "currentPointer": "/433/hint",
+            "target": "legacy.en.0599",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalBaseBlob": "6cfa9e76c35950f14d3a3a511a95907cdd4b59b6",
+        "originalHeadBlob": "b5de67142e030bb87d39e4d99cbcb9df9284f79c",
+        "preparedBlob": "ccc308022717779b77b44ee671c928c98b650de4",
+        "preparedSha256": "376751567675dcf553b4d471106e54cfae096a8025ed622a9d6e7fb5826b37a8",
+        "changes": [
+          {
+            "pointer": "/entries/164",
+            "next": {
+              "entryId": "legacy.en.0598",
+              "previous": {
+                "reviewedEntrySignatures": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c",
+                "secondReviewSignatures": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c"
+              },
+              "current": "4e551201f3010fd4d290230649bfee164eb573cce445f38c3b50cfad223e13f4",
+              "historicalComparisonSignature": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c",
+              "decision": "Ersätter meningsfragmentet med en fullständig barnvänlig direktdefinition av ett oväder med blixtar, höga knallar och ofta kraftigt regn; den separata picknickscenen behålls som vag ledtråd."
+            },
+            "currentPointer": "/entries/49",
+            "target": "legacy.en.0598",
+            "operation": "add"
+          },
+          {
+            "pointer": "/entries/165",
+            "next": {
+              "entryId": "legacy.en.0599",
+              "previous": {
+                "reviewedEntrySignatures": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f",
+                "secondReviewSignatures": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f"
+              },
+              "current": "e6fb03290bc096333cb613f5206fed055aec0bb26358f43a23a0199de3858830",
+              "historicalComparisonSignature": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f",
+              "decision": "Ersätter meningsfragmentet med en fullständig direktdefinition av en plats där en flod eller bäck rinner över en brant kant eller klippa; den separata vandringsscenen behålls som vag ledtråd."
+            },
+            "currentPointer": "/entries/50",
+            "target": "legacy.en.0599",
+            "operation": "add"
+          }
+        ]
+      }
+    ],
+    "signatureAndLevelProof": [
+      {
+        "entryId": "legacy.en.0582",
+        "before": "ba599d1ca5ef80481f1995ce6820a876109c2a1d352f754aa453888a6964b55e",
+        "after": "ba599d1ca5ef80481f1995ce6820a876109c2a1d352f754aa453888a6964b55e",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0583",
+        "before": "5a0577f572d73f8b10a36fa117d596392c04881a461d7ab67bd8b93146d601fa",
+        "after": "5a0577f572d73f8b10a36fa117d596392c04881a461d7ab67bd8b93146d601fa",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0584",
+        "before": "ed6de0e6ecefe7cf3646cf42509a545df8df7d27687a16d92709328212cc7243",
+        "after": "ed6de0e6ecefe7cf3646cf42509a545df8df7d27687a16d92709328212cc7243",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0585",
+        "before": "00d4a1c3b42a70d50173fc7c03c6b181a59078f76f7f41e168ec00b24956684b",
+        "after": "00d4a1c3b42a70d50173fc7c03c6b181a59078f76f7f41e168ec00b24956684b",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0586",
+        "before": "e69c5fddc2ce2d71c184eaa4dad6fdd1254b5182d50e2e58fddf0e1890661601",
+        "after": "e69c5fddc2ce2d71c184eaa4dad6fdd1254b5182d50e2e58fddf0e1890661601",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0587",
+        "before": "d79afe4051841847f8ad868da34edc751e79694a8b656ba148dd0279c14a2079",
+        "after": "d79afe4051841847f8ad868da34edc751e79694a8b656ba148dd0279c14a2079",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0588",
+        "before": "8a0edd3e4bffb09484857bfa38bdf8ec0297f6440d04e6349095a8dc13870854",
+        "after": "8a0edd3e4bffb09484857bfa38bdf8ec0297f6440d04e6349095a8dc13870854",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0589",
+        "before": "5a2d257fffa0dc92b95835d74f0c2c6c3b1226b7f3beb55a7afcf24f698b5c6e",
+        "after": "5a2d257fffa0dc92b95835d74f0c2c6c3b1226b7f3beb55a7afcf24f698b5c6e",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.en.0590",
+        "before": "6b19eb522c9d0f9676e651cec3beba1323ce36b0a813d522981caa52ca4bc75b",
+        "after": "6b19eb522c9d0f9676e651cec3beba1323ce36b0a813d522981caa52ca4bc75b",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0591",
+        "before": "79281b482efcbada948ca84b4d4a1f84bf727a68e63c427f251461c728728a67",
+        "after": "79281b482efcbada948ca84b4d4a1f84bf727a68e63c427f251461c728728a67",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.en.0592",
+        "before": "47b4433328bf1af7e2136a787c36453749edf23c9ef5c0a4e0d5fe451dca112c",
+        "after": "47b4433328bf1af7e2136a787c36453749edf23c9ef5c0a4e0d5fe451dca112c",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0593",
+        "before": "58cff09e654b1dbdfe65c64c18c6ab5307abd471553daf9d522ac75516e423a5",
+        "after": "58cff09e654b1dbdfe65c64c18c6ab5307abd471553daf9d522ac75516e423a5",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.en.0594",
+        "before": "c7f6fb925a21d499f0fc182e5610f73683ac9539d57dc5687de1147b35a6217f",
+        "after": "c7f6fb925a21d499f0fc182e5610f73683ac9539d57dc5687de1147b35a6217f",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0595",
+        "before": "afdfea71e58ad623cc6794a579a1747b3a4ac0d20eefdca044845cc0f5bc1794",
+        "after": "afdfea71e58ad623cc6794a579a1747b3a4ac0d20eefdca044845cc0f5bc1794",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.en.0596",
+        "before": "504c53b48697c38bf95822b30beab9edb5107a383569bbd6a6bfef9fb7d6b4c5",
+        "after": "504c53b48697c38bf95822b30beab9edb5107a383569bbd6a6bfef9fb7d6b4c5",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0597",
+        "before": "4130a62072d25dcd09cee922119860de4342455a76e076639a148e0beffde8bd",
+        "after": "4130a62072d25dcd09cee922119860de4342455a76e076639a148e0beffde8bd",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0598",
+        "before": "b12359b57474e3c4e7c3bdb176df4cbe459b97d3e9ca61f5d2d8e137f5c37b4c",
+        "after": "4e551201f3010fd4d290230649bfee164eb573cce445f38c3b50cfad223e13f4",
+        "retained": false,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0599",
+        "before": "9343f1ebdfbaea09b4ed22f27c7c19ed8f709c47280599266dba9230a08bdb3f",
+        "after": "e6fb03290bc096333cb613f5206fed055aec0bb26358f43a23a0199de3858830",
+        "retained": false,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.en.0600",
+        "before": "10bd73a6d0b8c187fea2848282b5fce4749e67f316dd2272531263e311b0870a",
+        "after": "10bd73a6d0b8c187fea2848282b5fce4749e67f316dd2272531263e311b0870a",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0601",
+        "before": "a164a7d559c1b9230f3184076e84c100db4306d70eaf58e53b84a3b0ed67963d",
+        "after": "a164a7d559c1b9230f3184076e84c100db4306d70eaf58e53b84a3b0ed67963d",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      }
+    ],
+    "rawPeerProjection": [
+      {
+        "entryId": "legacy.en.0598",
+        "pointer": "/hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "legacy.en.0599",
+        "pointer": "/hint",
+        "previous": "Water falling from a cliff",
+        "next": "A place where a river or stream flows over a steep edge or cliff."
+      },
+      {
+        "entryId": "legacy.sr.0596",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "extension.fr.en.0598",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.extra.thunderstorm.sv",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.next.thunderstorm.de",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.next.thunderstorm.es",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.next.thunderstorm.zh-Hans",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.next.thunderstorm.ja",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.next.thunderstorm.ko",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      },
+      {
+        "entryId": "shared.extra.thunderstorm.fi",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Storm with lightning and loud booms",
+        "next": "A storm with flashes of lightning, loud booms and often heavy rain."
+      }
+    ],
+    "partialLookupProof": [
+      {
+        "key": "legacy.en.0598|en",
+        "previous": {
+          "hint": "Storm with lightning and loud booms",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        },
+        "next": {
+          "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        }
+      },
+      {
+        "key": "legacy.en.0599|en",
+        "previous": {
+          "hint": "Water falling from a cliff",
+          "vagueHint": "The walker hears a roar before the white curtain appears between the rocks."
+        },
+        "next": {
+          "hint": "A place where a river or stream flows over a steep edge or cliff.",
+          "vagueHint": "The walker hears a roar before the white curtain appears between the rocks."
+        }
+      },
+      {
+        "key": "legacy.sr.0596|en",
+        "previous": {
+          "hint": "Storm with lightning and loud booms",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        },
+        "next": {
+          "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        }
+      },
+      {
+        "key": "extension.fr.en.0598|en",
+        "previous": {
+          "hint": "Storm with lightning and loud booms",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        },
+        "next": {
+          "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        }
+      },
+      {
+        "key": "shared.extra.thunderstorm.sv|en",
+        "previous": {
+          "hint": "Storm with lightning and loud booms",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        },
+        "next": {
+          "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        }
+      },
+      {
+        "key": "shared.next.thunderstorm.de|en",
+        "previous": {
+          "hint": "Storm with lightning and loud booms",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        },
+        "next": {
+          "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        }
+      },
+      {
+        "key": "shared.next.thunderstorm.es|en",
+        "previous": {
+          "hint": "Storm with lightning and loud booms",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        },
+        "next": {
+          "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        }
+      },
+      {
+        "key": "shared.next.thunderstorm.zh-Hans|en",
+        "previous": {
+          "hint": "Storm with lightning and loud booms",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        },
+        "next": {
+          "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        }
+      },
+      {
+        "key": "shared.next.thunderstorm.ja|en",
+        "previous": {
+          "hint": "Storm with lightning and loud booms",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        },
+        "next": {
+          "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        }
+      },
+      {
+        "key": "shared.next.thunderstorm.ko|en",
+        "previous": {
+          "hint": "Storm with lightning and loud booms",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        },
+        "next": {
+          "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        }
+      },
+      {
+        "key": "shared.extra.thunderstorm.fi|en",
+        "previous": {
+          "hint": "Storm with lightning and loud booms",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        },
+        "next": {
+          "hint": "A storm with flashes of lightning, loud booms and often heavy rain.",
+          "vagueHint": "The family packs up the picnic as dark summer clouds are followed by sudden booms from the sky."
+        }
+      }
+    ],
+    "localTests": {
+      "rawConceptSupportClosure": 230,
+      "editorialCorrections": 210,
+      "allSignaturesVerified": 20,
+      "exactHistoricalSourceProjectionBlobs": 4,
+      "scope": "Actual current applyCorrections, applyPublishedClueRevisions and exerciseHint over raw concept/support peers. Exact source field and SHA1/SHA256 projections, not full generated catalog, adapter build, GitHub QA or browser/live. Full generated Danish/Icelandic mirror and Norwegian guard checks still required by receiving PR.",
+      "currentAdapterBlobs": {
+        "scripts/review-existing-content.cjs": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "scripts/audit-existing-content.cjs": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+        "src/content/exercises.ts": "894660877a41fcd71137856a7978cd75be774eb8"
+      }
+    },
+    "reviewNotes": "THUNDERSTORM and WATERFALL existing direct definitions are factual complete child-readable statements; separate picnic and walker/rushing-water vague clues retained; TORDENVEJR en mirror exact, VANNFALL native meaning guard expectedHint only; no new Danish/Norwegian/Finnish authored text.",
+    "dedup": {
+      "clueRefs": 50,
+      "vocabularyRefs": 18,
+      "openPrMetadata": 399,
+      "nonDependabotPrFileLists": 372,
+      "totalPrFileEntries": 3606,
+      "relevantUniqueBlobs": 428,
+      "exactChangeMatches": 1,
+      "competingDirectDelta": 0,
+      "competingSameSignature": 0,
+      "pr46ExactMergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+      "pr46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "pr46SelectedTargetAndProjectedPeerCorrectionOrReviewSignatureChanges": 0,
+      "other": "PR #729/#679 added unrelated Icelandic hall entries/level deltas; #761 SNÖ successor only. Retained rows are not new changes."
+    },
+    "sharedFiles": {
+      "jointEN30SV35Selected": {
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "preparedBlob": "863296166203f0c92365ba618d07f7b732b34e92",
+        "preparedSha256": "15e6785f041852c0dff64c4dd2ec4631eccd3584fad0328a50e4715254d95610",
+        "entries": [
+          "legacy.en.0598",
+          "legacy.en.0599",
+          "legacy.sv.0462"
+        ]
+      },
+      "includingPriorB29": [
+        {
+          "path": "content/source/existing-review/en.json",
+          "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "ids": [
+            "/109/hint",
+            "/111/hint",
+            "/432/hint",
+            "/433/hint"
+          ],
+          "blob": "2651be6296944f17fb98c870074016b563e92163",
+          "sha256": "e6858e111001a2aaa72cd8f529033f176e15b094612c27eb2fbb93f75616a43c"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "ids": [
+            "legacy.en.0575",
+            "legacy.en.0577",
+            "legacy.en.0598",
+            "legacy.en.0599",
+            "legacy.sv.0462"
+          ],
+          "blob": "e644e74a1345786701649a6140addbcf568c93b5",
+          "sha256": "e90902f3daa268ab95c055e1daa9dfcee628304ac77b82cb53ed10b59fcd1b73"
+        }
+      ],
+      "priorB29Ref": "6b0d9fc50474daea79523280b4f8696f86d762fc",
+      "note": "Exact demonstrations of ordered non-overlapping source edits only. Rebase expected pointers and successor append on actual main per package; never blindly replace shared blobs or cherry-pick whole manifests. No release authorization."
+    },
+    "media": "Not needed for these existing clue-only changes: no alteration of answer, media, routes, or native other-language clues. Existing ordinary media and live verification remain release-stage obligations.",
+    "mainQa": "51545293436 in_progress observed; central owns #803 verification. #798 explicitly next per 8026707166; no competing PR or QA",
+    "handoff": "Existing #731 central owner and #794/4a receiver only, after #798 priority and correct stage. Fresh exact main / reservation / dedup, materialize precise typed source delta, full deterministic build, targeted supported-language lookup incl generated peers, mandatory QA and Joakim approval on exact normal PR. Not materialized, not activation approved, not live.",
+    "next": "Existing EN B31, legacy.en.0609 and .0611, check exact current source and reservations before preparation.",
+    "scope": "Metadata-only append to the existing non-publishing draft, original payload preserved; no runtime source or history rewrites."
   }
 }
