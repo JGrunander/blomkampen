@@ -780,7 +780,7 @@
       ],
       "language": "sv",
       "clueLanguage": "sv",
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-536b6f6c61"
       ],
@@ -795,7 +795,7 @@
       "originalSourceDisplayWord": "MATEMATIK",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7670486054",
       "historicalStatus": "Lokalt förprov",
-      "status": "conditional-prepared-not-accepted",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Enklare direktdefinition med räkning och former; vag pizzascen oförändrad. Japanska さんすう har snävare skolstadium, endast sv-ledtrådsfält får ändras; kontrollera svensk uppslagning och behåll lokala betydelser.",
       "dependencies": [
@@ -1125,5 +1125,460 @@
         "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
       }
     }
-  ]
+  ],
+  "recoveryCheckpoint20261224T0316": {
+    "scheduledLocal": "2026-12-24T03:16:00+01:00",
+    "role": 16,
+    "type": "clues",
+    "language": "sv",
+    "rotation": "Svenska/Engelska – endast redan författat innehåll",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/sv/clue-sv-school-recovery-20261222-0716",
+      "head": "e21b764e04b84af73fd6c9565c139740636ad5bb",
+      "blob": "d45047146143fae9a28f7c4c5f5dbe2d2fabf293",
+      "normalization": "Original changes array, before/after, provenance and existing approval flags retained; only level/status/clue-language metadata and fresh evidence."
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8017041810,
+    "checkedFields": [
+      {
+        "contentId": "shared.school.mathematics.sv:direct",
+        "entryId": "shared.school.mathematics.sv",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Skolämnet där man arbetar med tal, former och beräkningar.",
+        "next": "Skolämnet där man räknar och lär sig om olika former.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/216/hint",
+          "effectiveDisplayWord": "MATEMATIK"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-04.json",
+          "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+          "entryId": "shared.school.mathematics.sv",
+          "answer": "MATEMATIK",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "MATEMATIK",
+          "level": "medium",
+          "draftLevelBefore": "hard",
+          "metadataCorrected": true
+        },
+        "cluePairBefore": {
+          "hint": "Skolämnet där man arbetar med tal, former och beräkningar.",
+          "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas."
+        },
+        "cluePairAfter": {
+          "hint": "Skolämnet där man räknar och lär sig om olika former.",
+          "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas."
+        },
+        "lookupKeys": [
+          "shared.school.mathematics.sv|sv"
+        ],
+        "signatureBefore": "7b8af7c9f229e8251c23c425b62c0a97e3402fb8b32d01daf7d0ac69ce4d3944",
+        "signatureAfter": "26b9f260d22266ed0a632185e30c4421da9817ae2c72a7457a516902e390ddfd",
+        "condition": "Conditional handoff: source and previous verified; not approved or live",
+        "candidateConflicts": [
+          {
+            "prs": [
+              46
+            ],
+            "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+            "path": "content/source/existing-review/sv.json",
+            "row": {
+              "path": "/216",
+              "id": "shared.school.mathematics.sv",
+              "word": "MATEMATIK",
+              "vagueHint": "Här möter du plustecken, trianglar och bråk.",
+              "exact": []
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "shared.school.written-test.sv:direct",
+        "entryId": "shared.school.written-test.sv",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "En kunskapskontroll där man skriver sina svar.",
+        "next": "En skoluppgift där man visar vad man kan genom att skriva svar på frågor.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/218/hint",
+          "effectiveDisplayWord": "SKRIFTLIGT PROV"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-04.json",
+          "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de",
+          "entryId": "shared.school.written-test.sv",
+          "answer": "SKRIFTLIGT PROV",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "SKRIFTLIGT PROV",
+          "level": "hard",
+          "draftLevelBefore": "hard",
+          "metadataCorrected": false
+        },
+        "cluePairBefore": {
+          "hint": "En kunskapskontroll där man skriver sina svar.",
+          "vagueHint": "Det är tyst i rummet medan pennorna rör sig; läraren samlar in bladen efteråt."
+        },
+        "cluePairAfter": {
+          "hint": "En skoluppgift där man visar vad man kan genom att skriva svar på frågor.",
+          "vagueHint": "Det är tyst i rummet medan pennorna rör sig; läraren samlar in bladen efteråt."
+        },
+        "lookupKeys": [
+          "shared.school.written-test.sv|sv"
+        ],
+        "signatureBefore": "fe863e03e6e2ab9ea8651a7051c5dc650e7e216de3a59a50ffe5f806050889b2",
+        "signatureAfter": "8dde21599012c062482394f353a144c2a2b01b4962183fa766f346fd280b4624",
+        "condition": "HOLD: proposed wording also describes an ordinary school assignment; no rewrite during pause.",
+        "candidateConflicts": [
+          {
+            "prs": [
+              46
+            ],
+            "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+            "path": "content/source/existing-review/sv.json",
+            "row": {
+              "path": "/218",
+              "id": "shared.school.written-test.sv",
+              "word": "SKRIFTLIGT PROV",
+              "vagueHint": "Svaren lämnas på papper i stället för att bara sägas högt.",
+              "exact": []
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "shared.expression.high-school.sv:direct",
+        "entryId": "shared.expression.high-school.sv",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "En skola på utbildningsnivån efter den första skolutbildningen; åldrarna varierar mellan länder.",
+        "next": "En skola för äldre elever som kommer efter de första skolåren. När den börjar kan skilja sig mellan länder.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/69/hint",
+          "effectiveDisplayWord": "SEKUNDÄRSKOLA"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec",
+          "entryId": "shared.expression.high-school.sv",
+          "answer": "SEKUNDÄRSKOLA",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "SEKUNDÄRSKOLA",
+          "level": "hard",
+          "draftLevelBefore": "hard",
+          "metadataCorrected": false
+        },
+        "cluePairBefore": {
+          "hint": "En skola på utbildningsnivån efter den första skolutbildningen; åldrarna varierar mellan länder.",
+          "vagueHint": "När eleverna blir äldre får de ofta fler ämneslärare och börjar fundera på utbildning och yrken."
+        },
+        "cluePairAfter": {
+          "hint": "En skola för äldre elever som kommer efter de första skolåren. När den börjar kan skilja sig mellan länder.",
+          "vagueHint": "När eleverna blir äldre får de ofta fler ämneslärare och börjar fundera på utbildning och yrken."
+        },
+        "lookupKeys": [
+          "shared.expression.high-school.sv|sv"
+        ],
+        "signatureBefore": "a095516e2a22b8baa9d8f1e1352c0637a410656250397b3110f858ca99b1f1cb",
+        "signatureAfter": "ceb21b743549a3d320d5e5578b2a1073b61cf559941c5ef26f3e0305799e8b52",
+        "condition": "HOLD: semantic differences between regional school stages and exact same field conflicting in #46; no rewrite or new mapping.",
+        "candidateConflicts": [
+          {
+            "prs": [
+              46
+            ],
+            "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+            "path": "content/source/existing-review/sv.json",
+            "row": {
+              "path": "/69",
+              "id": "shared.expression.high-school.sv",
+              "word": "SEKUNDÄRSKOLA",
+              "hint": "Skola på nivån efter den grundläggande primärutbildningen; åldrarna varierar mellan länder.",
+              "vagueHint": "Här går ungdomar vidare från de första skolåren mot senare studier eller arbete.",
+              "exact": []
+            }
+          }
+        ]
+      }
+    ],
+    "selectedIds": [
+      "shared.school.mathematics.sv:direct"
+    ],
+    "heldIds": [
+      "shared.school.written-test.sv:direct",
+      "shared.expression.high-school.sv:direct"
+    ],
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRsRead": 400,
+      "nonDependabotPRFilesRead": 3607,
+      "jsonOccurrencesRead": 733,
+      "uniqueRelevantJsonBlobsRead": 483,
+      "exactTargetNextDuplicates": 0,
+      "pendingIntegrationBlob": "788ded276aefb216de5f34b960af43ac0533cfec",
+      "pendingIntegrationMatches": 0,
+      "issue118UpdatedAt": "2026-12-11T23:54:20Z",
+      "notes": "No competing direct EN clue target in open PRs; #46 older vague fields differ and must not overwrite current counterpart. #46 has different explicit direct for high-school, hold. #410/#411/#412 older Icelandic evidence references waistcoat/sandals/bathrobe, recheck actual support mapping before integration. SV B22 contains separate SV fields for three corresponding concepts, no EN direct duplicate. Checked named clue/vocabulary refs plus all open PR metadata/non-dependabot changed files, content/source, src/content and docs JSON blobs; no claim about unrelated media or historical unpublished branches."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "exactBytesVerified": true
+      },
+      "exerciseHint": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8",
+        "exactBytesVerified": true
+      },
+      "signature": {
+        "path": "scripts/audit-existing-content.cjs",
+        "blob": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+        "exactBytesVerified": true,
+        "baselineDecisionsBlob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd"
+      },
+      "rawEntries": 67,
+      "correctionRows": 63,
+      "lookupCount": 670,
+      "individual": [
+        {
+          "id": "shared.school.mathematics.sv",
+          "language": "sv",
+          "field": "hint",
+          "before": {
+            "hint": "Skolämnet där man arbetar med tal, former och beräkningar.",
+            "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas."
+          },
+          "after": {
+            "hint": "Skolämnet där man räknar och lär sig om olika former.",
+            "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas."
+          },
+          "beforeSignature": "7b8af7c9f229e8251c23c425b62c0a97e3402fb8b32d01daf7d0ac69ce4d3944",
+          "afterSignature": "26b9f260d22266ed0a632185e30c4421da9817ae2c72a7457a516902e390ddfd",
+          "expected": {
+            "reviewedEntrySignatures": "7b8af7c9f229e8251c23c425b62c0a97e3402fb8b32d01daf7d0ac69ce4d3944",
+            "secondReviewSignatures": "7b8af7c9f229e8251c23c425b62c0a97e3402fb8b32d01daf7d0ac69ce4d3944"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "60d33bac570707e36ef7c955b65cfa3d5210bf09b1ec3ee6d36e65e1606f5b06",
+          "pairAfterSha256": "abb00c9147616fcd4120c7f5724aebb689f2ae95ba690c71259576e7c81c5302",
+          "lookups": 1,
+          "keys": [
+            "shared.school.mathematics.sv|sv"
+          ]
+        },
+        {
+          "id": "shared.school.written-test.sv",
+          "language": "sv",
+          "field": "hint",
+          "before": {
+            "hint": "En kunskapskontroll där man skriver sina svar.",
+            "vagueHint": "Det är tyst i rummet medan pennorna rör sig; läraren samlar in bladen efteråt."
+          },
+          "after": {
+            "hint": "En skoluppgift där man visar vad man kan genom att skriva svar på frågor.",
+            "vagueHint": "Det är tyst i rummet medan pennorna rör sig; läraren samlar in bladen efteråt."
+          },
+          "beforeSignature": "fe863e03e6e2ab9ea8651a7051c5dc650e7e216de3a59a50ffe5f806050889b2",
+          "afterSignature": "8dde21599012c062482394f353a144c2a2b01b4962183fa766f346fd280b4624",
+          "expected": {
+            "reviewedEntrySignatures": "fe863e03e6e2ab9ea8651a7051c5dc650e7e216de3a59a50ffe5f806050889b2",
+            "secondReviewSignatures": "fe863e03e6e2ab9ea8651a7051c5dc650e7e216de3a59a50ffe5f806050889b2"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "881a1d33c53aea6d298136787700cd775c2dd797558391eb76d6606872ed6f1e",
+          "pairAfterSha256": "963a80cc7ab5d3e1654950a049b3551ea63cdc82dd7d7aca261a113991eef376",
+          "lookups": 1,
+          "keys": [
+            "shared.school.written-test.sv|sv"
+          ]
+        },
+        {
+          "id": "shared.expression.high-school.sv",
+          "language": "sv",
+          "field": "hint",
+          "before": {
+            "hint": "En skola på utbildningsnivån efter den första skolutbildningen; åldrarna varierar mellan länder.",
+            "vagueHint": "När eleverna blir äldre får de ofta fler ämneslärare och börjar fundera på utbildning och yrken."
+          },
+          "after": {
+            "hint": "En skola för äldre elever som kommer efter de första skolåren. När den börjar kan skilja sig mellan länder.",
+            "vagueHint": "När eleverna blir äldre får de ofta fler ämneslärare och börjar fundera på utbildning och yrken."
+          },
+          "beforeSignature": "a095516e2a22b8baa9d8f1e1352c0637a410656250397b3110f858ca99b1f1cb",
+          "afterSignature": "ceb21b743549a3d320d5e5578b2a1073b61cf559941c5ef26f3e0305799e8b52",
+          "expected": {
+            "reviewedEntrySignatures": "a095516e2a22b8baa9d8f1e1352c0637a410656250397b3110f858ca99b1f1cb",
+            "secondReviewSignatures": "a095516e2a22b8baa9d8f1e1352c0637a410656250397b3110f858ca99b1f1cb"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "c921f26e7bb3570320126f463202b498744d42c9b0e6c892947549ba31871d1d",
+          "pairAfterSha256": "7e251ce4ece3aef04e2fe7b637933e5f46cdf08828b09ae1eee8f22c9db86e1f",
+          "lookups": 1,
+          "keys": [
+            "shared.expression.high-school.sv|sv"
+          ]
+        }
+      ],
+      "combined": {
+        "result": "PASS",
+        "checkedFields": 7,
+        "selected": [
+          "legacy.en.0509",
+          "legacy.en.0510",
+          "legacy.en.0511",
+          "legacy.en.0515",
+          "shared.school.mathematics.sv"
+        ],
+        "changedLookups": 41,
+        "sv": 1,
+        "en": 40,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "heldUnchanged": true
+      },
+      "scope": "Targeted local catalog/adapter simulation only, not project build, Actions, iPad, browser, production or fully built derived banks."
+    },
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "preparedBlob": "4b113c04009b893d6a4dd5467db95d53186c6adc",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/15",
+            "b": {
+              "entryId": "shared.school.mathematics.sv",
+              "conceptId": "shared.school.mathematics.sv",
+              "displayWord": "MATEMATIK",
+              "previous": {
+                "hint": "Skolämnet där man arbetar med tal, former och beräkningar.",
+                "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas."
+              },
+              "reviewed": {
+                "hint": "Skolämnet där man räknar och lär sig om olika former.",
+                "vagueHint": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas."
+              }
+            },
+            "historicalPath": "/0"
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "preparedBlob": "207f6ae8da8e69364224e97abb4b42ca21635f06",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/entries/49",
+            "b": {
+              "entryId": "shared.school.mathematics.sv",
+              "previous": {
+                "reviewedEntrySignatures": "7b8af7c9f229e8251c23c425b62c0a97e3402fb8b32d01daf7d0ac69ce4d3944",
+                "secondReviewSignatures": "7b8af7c9f229e8251c23c425b62c0a97e3402fb8b32d01daf7d0ac69ce4d3944"
+              },
+              "current": "26b9f260d22266ed0a632185e30c4421da9817ae2c72a7457a516902e390ddfd",
+              "historicalComparisonSignature": "7b8af7c9f229e8251c23c425b62c0a97e3402fb8b32d01daf7d0ac69ce4d3944",
+              "decision": "Byter ”arbetar med tal” och ”beräkningar” mot två enkla exempel från lektionen."
+            },
+            "historicalPath": "/entries/0"
+          }
+        ]
+      }
+    ],
+    "preparedDeltaNotes": "Only MATEMATIK adapter and proposed successor row. Held two explicitly excluded. Decision is historical 13/12 review text, not approval. Verify actual built signatures at recipient.",
+    "sharedSuccessorDependency": "Both packages (and older prepared packages) append to same sync-review-successors.json. Serialize by sole owner on real main and recompute after each commit, no independent overwrite. Five-row combined forecast for evidence only: 968e97a27b4bd73861b870cc661adddb991f8082",
+    "historicalSourceEvidence": {
+      "journal": [
+        7670486054,
+        7671183575
+      ],
+      "originalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+      "originalCatalogBlobs": [
+        {
+          "path": "src/content/catalog/entries-04.json",
+          "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+        },
+        {
+          "path": "src/content/catalog/entries-06.json",
+          "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+        }
+      ],
+      "originalManifestRawSha256": "4d3ab37f18bac5303f4e44cbae6be5a598e2f7eeee5b6ed3e40b5ebb8119457f",
+      "originalManifestRows": 70,
+      "pairHashesMatch": true,
+      "originalReportStatus": "Lokalt förprov, not release acceptance"
+    },
+    "handoff": "Existing sole release owner :00, #731/#794; #803 exact head remains draft and hold pending owner mandate/exclusive slot/live. #798 technical QA green but sak/right review HOLD. No intake, activation, merge, QA run, new PR or #793 promotion. Recheck exact refs, typed clue policy, authorization, full history validation and QA, Cloudflare and actual gameplay/per-device voice retrieval; no new media.",
+    "media": {
+      "text": "Existing reviewed data only, no new text",
+      "image": "No new image requirement; existing mappings unchanged, actual live not tested",
+      "azure": "No synthesis/ordinary integration; recipient verifies existing voice routing",
+      "elevenLabs": "Not required",
+      "design": "Not required"
+    },
+    "next": {
+      "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+      "head": "2220d2b7ec289611b57db06efd7822d8bf87def4",
+      "contentIds": [
+        "shared.expression.childbook.sv:direct",
+        "shared.expression.schoolbag.sv:direct",
+        "shared.expression.notebook.sv:direct",
+        "shared.expression.tshirt.sv:direct",
+        "shared.expression.tshirt.sv:vague"
+      ]
+    },
+    "counts": {
+      "checked": 3,
+      "conditional": 1,
+      "hold": 2,
+      "metadataLevelLabelsCorrected": 1,
+      "normalizedChangesRows": 0,
+      "newContent": 0,
+      "intake": 0,
+      "live": 0
+    }
+  }
 }
