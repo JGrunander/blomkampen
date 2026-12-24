@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "type": "design",
+  "language": "shared",
+  "role": 30,
+  "date": "2026-12-24",
+  "id": "DESIGN-DND-POT-BUTTON-20261223",
+  "mapping": [
+    "befintlig handalfabetsknapp i blomkrukan",
+    "huvud/Dela/sv-en via gemensam komponent"
+  ],
+  "activationApproved": false,
+  "status": "prepared-source-delta-only; not runtime implementation or release",
+  "sourceOrders": [
+    8002390898,
+    8003026696,
+    8009066337,
+    8011010097
+  ],
+  "sourceRef": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+  "base": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+  "files": [
+    {
+      "path": "src/components/SignRoundBack.tsx",
+      "before": "8b34ce67604044d6a3d93846cc2ae584aba695b4",
+      "operation": "replace-exact-line",
+      "previous": "      <span className=\"relative block aspect-square w-3/5 rounded-full bg-white text-[#14243a] shadow-md\">",
+      "next": "      <span className=\"relative block aspect-square w-3/5 rounded-full bg-[radial-gradient(ellipse_at_35%_25%,#fff_40%,#f7f7f7_72%,#e9e9e9_100%)] text-[#14243a] shadow-[inset_0_1px_1px_#ffffff,inset_0_-3px_4px_#bcbcbc,0_3px_5px_#00000040] [button:active_>_&]:shadow-[inset_0_1px_3px_#bcbcbc,0_1px_2px_#00000026]\">"
+    }
+  ],
+  "dependencies": [
+    "#798 has first manual release priority when eligible; do not change images",
+    "B1 #803 separately coordinated by :00",
+    "authorized existing Copilot author, WIP3, single release owner and actual exact approval"
+  ],
+  "staticChecks": {
+    "uniqueAnchor": true,
+    "exactOneLine": true,
+    "roundAndWidth": true,
+    "iconColor": true,
+    "otherBytesUnchanged": true,
+    "neutralPalette": true,
+    "sameClickAndFocus": true
+  },
+  "sourceConsumer": {
+    "path": "src/components/HangmanGame.tsx",
+    "blob": "3c8bf998bf5f30dd4d99bec67434215ef1e8ccfa",
+    "line": 1918,
+    "behavior": "drag/keyboard toggle via existing onBack and FlowerDisplay potControl; no consumer changes"
+  },
+  "dedup": {
+    "checkedPRs": [
+      798,
+      803,
+      772,
+      657,
+      652,
+      655,
+      660,
+      800,
+      759,
+      748
+    ],
+    "result": "No SignRoundBack.tsx in these changed-file lists; not exhaustive all historic refs."
+  },
+  "acceptance": [
+    "Exact same diameter, circular geometry, position, hitbox, focus outline, both icon glyphs/positions and white front icon background.",
+    "Only neutral white/grayscale surface relief and contact shadow. On press shadow changes without transform, layout shift, or changed interaction.",
+    "Compile Tailwind 3.4 arbitrary parent-active variant and verify actual computed normal/pressed shadows; proposed CSS values are unapproved technical implementation details, not rendered acceptance.",
+    "Visual before/after and functional click/touch/keyboard/drag in main/Dela/sv-en on small mobile, both iPad orientations and desktop. No clipping, no change to flower or pot.",
+    "Exact targeted browser QA, full QA, independent Claude review, Joakim exact approval, normal serial release and Cloudflare actual SHA/live."
+  ],
+  "media": {
+    "work": "not needed",
+    "azure": "not needed",
+    "elevenLabs": "not needed"
+  },
+  "qa": {
+    "static": "7 checks in memory; no runtime build, screenshot or QA run",
+    "live": "not verified"
+  },
+  "handoff": "Existing nonpublishing evidence ref only; Copilot alone implements when reserved. Do not copy into #798, reopen #800/#799, or activate automatically."
+}
