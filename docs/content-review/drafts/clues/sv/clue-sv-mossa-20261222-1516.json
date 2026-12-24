@@ -26,14 +26,81 @@
       "field": "hint",
       "operation": "replace",
       "previous": "Mjuk huvudbonad som värmer när det är kallt.",
-      "next": "Ett mjukt plagg som du har på huvudet för att hålla dig varm."
+      "next": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+      "contentId": "legacy.sv.0494:direct",
+      "language": "sv",
+      "clueLanguage": "sv",
+      "role": ":16 Huvudspelet",
+      "clueType": "direct",
+      "conceptId": "subject.clothing.winter-hat",
+      "displayWord": "MÖSSA",
+      "acceptedAnswers": [
+        "MÖSSA"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourceRef": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+      "sourcePath": "content/source/existing-review/sv.json",
+      "sourceBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+      "status": "conditionally-prepared-not-active",
+      "effectivePreviousPair": {
+        "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+        "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+      },
+      "rawCatalogPair": {
+        "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+        "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+      },
+      "preparedPair": {
+        "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+        "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+      }
     },
     {
       "entryId": "legacy.sv.0494",
       "field": "vagueHint",
       "operation": "replace",
       "previous": "Före snöleken letar barnet efter något mjukt till hjässan och öronen.",
-      "next": "Innan barnet går ut i snön drar det ned det mjuka tyget över öronen."
+      "next": "Innan barnet går ut i snön drar det ned det mjuka tyget över öronen.",
+      "contentId": "legacy.sv.0494:vague",
+      "language": "sv",
+      "clueLanguage": "sv",
+      "role": ":16 Huvudspelet",
+      "clueType": "vague",
+      "conceptId": "subject.clothing.winter-hat",
+      "displayWord": "MÖSSA",
+      "acceptedAnswers": [
+        "MÖSSA"
+      ],
+      "level": "easy",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "exerciseType": "vocabulary",
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourceRef": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+      "sourcePath": "content/source/existing-review/sv.json",
+      "sourceBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+      "status": "hold-later-retain-and-direct-dependency",
+      "effectivePreviousPair": {
+        "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+        "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+      },
+      "rawCatalogPair": {
+        "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+        "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+      },
+      "holdReason": "Later retain decision 7901455312; preserve historical vague proposal without applying. Requires independently reviewed exact current pair and owner normal PR review."
     }
   ],
   "provenance": {
@@ -815,5 +882,257 @@
     "liveVerifiedNew": 0,
     "totalPublished": null
   },
-  "next": "B25 legacy.en.0533 and .0537; recover previous exact branch without reauthoring."
+  "next": "B25 legacy.en.0533 and .0537; recover previous exact branch without reauthoring.",
+  "recoveryCheckpoint20261224T0516": {
+    "scheduledLocal": "2026-12-24T05:16:00+01:00",
+    "rotation": "Svenska/Engelska",
+    "main": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "previousDraftHead": "a41358ba25ff2f621808fd84c820e18ec2e7d91c",
+    "previousDraftBlob": "cd3cbde73e0b842c77ddf64e5b795f3956fcaabf",
+    "previousRoleCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8018918654",
+    "journalThrough": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8019942932",
+    "currentIntake": "F clues receiver not verified/authorized at this checkpoint, #803 TEST EJ MERGE, #798 media HOLD; no active release",
+    "selectedContentIds": [
+      "legacy.sv.0494:direct"
+    ],
+    "heldContentIds": [
+      "legacy.sv.0494:vague"
+    ],
+    "sourceBlobs": {
+      "content/source/existing-review/sv.json": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+      "content/source/launch-sv-clue-revisions.json": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+      "content/source/sync-review-successors.json": "8cd9426c141ac8ed02cad88791456fd302851b06",
+      "src/content/catalog/entries-00.json": "865a48000277303fb80be6f399ca4d39ced74f58",
+      "content/source/danish-12.json": "6a307007700c5fb6461bb314cc56b9799b335ef8",
+      "content/source/existing-review-decisions.json": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+      "src/content/word-levels.json": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+      "src/content/catalog/meta.json": "f11b6c3feb18faac8e1392b3d5c3089d3d8d87ed",
+      "scripts/review-existing-content.cjs": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+      "scripts/audit-existing-content.cjs": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+      "src/content/exercises.ts": "894660877a41fcd71137856a7978cd75be774eb8",
+      "scripts/build-content.cjs": "9a44bea6ea80b385f8ced0e31c2810fa179c474d"
+    },
+    "sourceDelta": {
+      "preparedOnly": true,
+      "files": [
+        {
+          "path": "content/source/existing-review/sv.json",
+          "baseBlob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "preparedBlob": "8c7e90e225905ab00af5dffdd4f98274be0a5e89",
+          "preparedSha256": "f8399b4ee0ced42b1e7b35e64e3e156f1f9104f905c9e31b1e0292b351eab6b2",
+          "changes": [
+            {
+              "operation": "replace",
+              "p": "/271/hint",
+              "a": "Mjuk huvudbonad som värmer när det är kallt.",
+              "b": "Ett mjukt plagg som du har på huvudet för att hålla dig varm."
+            }
+          ]
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "preparedBlob": "3ed4fc9cfbf79b69158729a2a7d5b0d5d35ee80e",
+          "preparedSha256": "789fdaa1fe9b32ba0bed8c68cdf9b9f708e6c1b0c417e2864cc4acd448f571b6",
+          "changes": [
+            {
+              "operation": "append-if-id-absent",
+              "expectedAbsent": true,
+              "p": "/entries/49",
+              "b": {
+                "entryId": "legacy.sv.0494",
+                "previous": {
+                  "reviewedEntrySignatures": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448",
+                  "secondReviewSignatures": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448"
+                },
+                "current": "0dfc47f2cf38dd0f4f77ec4b39c76d223858329693c1f83ca2493dd3bcc7c550",
+                "historicalComparisonSignature": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448",
+                "decision": "Godkänd svensk direktledtråd i #735. Skriv ut vad plagget gör i stället för det svårare ordet huvudbonad."
+              },
+              "historicalPath": "/entries/0"
+            }
+          ]
+        }
+      ],
+      "receiptNote": "Exact original source deltas recalculated against current source bytes. Never replay historical workstream/overview bytes. Receiver must validate exact current base, materialize canonical diff and truthful runtime history, run ordinary QA, obtain owner approval, central merge and live verification. Combined successor projections for en/sv must be regenerated if base changes.",
+      "sameBaseCombinedSuccessorBlob": "77287e7bed2254516553dc275cdcb670482deacf"
+    },
+    "dedup": {
+      "namedClueRefs": 50,
+      "namedVocabularyRefs": 18,
+      "namedManifestsRead": 68,
+      "openPRs": 400,
+      "nonDependabotPRs": 373,
+      "prFilesRead": 3607,
+      "relevantJSONUniqueBlobsRead": 479,
+      "blobErrors": 0,
+      "duplicateTargetOtherDrafts": 0,
+      "sourceCollisionInOpenPRDiffs": 0,
+      "matchingPRs": [
+        46,
+        679,
+        729,
+        730,
+        733
+      ],
+      "notes": [
+        "#46 exact target editorial rows and decision signatures identical across its merge-base and head; older snapshots are not competing changes.",
+        "#730/#733 have inventory ID references in documentation, not these canonical source deltas.",
+        "#729/#679 are level records for these targets with identical current word/levels, not clue changes.",
+        "Other old Icelandic review report patches #378/#410/#411/#412 quote old support pair, no new matching native source delta."
+      ],
+      "pr46": {
+        "base": "294546f5e1a821044200f9ff0585e424e2498b80",
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "files": [
+          {
+            "path": "content/source/existing-review/en.json",
+            "ref": "294546f5e1a821044200f9ff0585e424e2498b80",
+            "blob": "d4b085d2edd1ccac021008d3b4e871c0c17ae7ed"
+          },
+          {
+            "path": "content/source/existing-review/en.json",
+            "ref": "b09f98569ebcaf12ab368604fafa179191285ae9",
+            "blob": "01e11421b797f54e0263889199772f11da17913a"
+          },
+          {
+            "path": "content/source/existing-review/sv.json",
+            "ref": "294546f5e1a821044200f9ff0585e424e2498b80",
+            "blob": "5d00b0fd3c3573cf9fafb8581bb3f2bd2eabcee0"
+          },
+          {
+            "path": "content/source/existing-review/sv.json",
+            "ref": "b09f98569ebcaf12ab368604fafa179191285ae9",
+            "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+          },
+          {
+            "path": "content/source/existing-review-decisions.json",
+            "ref": "294546f5e1a821044200f9ff0585e424e2498b80",
+            "blob": "b94acf6c8a6f83be69680a3262aa114287e1e09d"
+          },
+          {
+            "path": "content/source/existing-review-decisions.json",
+            "ref": "b09f98569ebcaf12ab368604fafa179191285ae9",
+            "blob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718"
+          }
+        ]
+      }
+    },
+    "localTargetedEvidence": {
+      "method": "Current pinned source applyCorrections / applyPublishedClueRevisions / equivalentEntry / exerciseHint / entrySignature; real Git blob SHA-1 and prepared SHA-256; current individual word-levels tested; exact previous and after values, same answer, categories and all non-clue data; duplicate rejection and idempotence; held field unchanged.",
+      "wholeProjection": {
+        "entries": 30,
+        "corrections": 27,
+        "lookups": 300,
+        "checkedFields": 4,
+        "selected": 3,
+        "changedLookups": 30,
+        "en": 20,
+        "sv": 10,
+        "allOtherLookupsIdentical": true,
+        "heldUnchanged": true
+      },
+      "results": [
+        {
+          "id": "legacy.sv.0494",
+          "field": "hint",
+          "language": "sv",
+          "before": {
+            "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+            "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+          },
+          "after": {
+            "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+            "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+          },
+          "beforeSignature": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448",
+          "afterSignature": "0dfc47f2cf38dd0f4f77ec4b39c76d223858329693c1f83ca2493dd3bcc7c550",
+          "keys": [
+            "legacy.sv.0494|sv",
+            "legacy.en.0494|sv",
+            "legacy.sr.0494|sv",
+            "subject.clothing.winter-hat.de|sv",
+            "subject.clothing.winter-hat.es|sv",
+            "subject.clothing.winter-hat.zh-Hans|sv",
+            "subject.clothing.winter-hat.ja|sv",
+            "subject.clothing.winter-hat.ko|sv",
+            "subject.clothing.winter-hat.fr|sv",
+            "subject.clothing.winter-hat.fi|sv"
+          ],
+          "lookups": 10,
+          "pairBeforeSha256": "6ef01a3199578c5476376c74bbdcc9f108f5a8efe105293de75cb59cec4e98d7",
+          "pairAfterSha256": "de2cc8d823e9a086e12144be531e2f59d88c80734bec4107de69122d1d41cf70"
+        },
+        {
+          "id": "legacy.sv.0494",
+          "field": "vagueHint",
+          "hold": true,
+          "previousVerified": true,
+          "before": {
+            "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+            "vagueHint": "Före snöleken letar barnet efter något mjukt till hjässan och öronen."
+          },
+          "afterProposed": {
+            "hint": "Mjuk huvudbonad som värmer när det är kallt.",
+            "vagueHint": "Innan barnet går ut i snön drar det ned det mjuka tyget över öronen."
+          },
+          "beforeSignature": "9a0d7c86ed3c93c015385606ff55df0244b194259941106cde6876e0cb178448"
+        }
+      ],
+      "separateExplicitDanishSource": "Danish-12 explicit HUE Swedish support direct remains old and unchanged; not within this restored exact historical delta. Historical full build 11 affected vs current 10 raw peer lookups; full current runtime impact not certified.",
+      "notFullBuild": true,
+      "actionsQA": false,
+      "liveVerified": false
+    },
+    "handoff": {
+      "recipient": ":00 / central Actions, Copilot sole active source author",
+      "status": "conditional-draft-only",
+      "required": [
+        "verified typed clues path in correct #794 phase or explicit permitted manual intake",
+        "fresh exclusive reservation and exact base/head source diff",
+        "targeted actual built-game clue and metadata checks, required QA, real owner normal PR approval",
+        "central merge and actual Cloudflare version plus / and /dela/alla-ord, sv/en, iPad/device and existing Hör mapping/playback"
+      ],
+      "media": "No new image/effect/design needed for exact text delta; existing media mappings not measured. No synthesis; no media integration."
+    },
+    "counts": {
+      "previouslySavedFieldsChecked": 2,
+      "newFieldLabels": 2,
+      "previouslyPreparedConditional": 1,
+      "held": 1,
+      "newAuthoredText": 0,
+      "newRecoveredText": 0,
+      "newWords": 0,
+      "newActivationApproval": 0,
+      "activePR": 0,
+      "QA": 0,
+      "main": 0,
+      "live": 0
+    },
+    "next": {
+      "ref": "drafts/clues/sv/clue-sv-food-coordinated-20261222-1116",
+      "head": "a63ad7266f19cb1708f768cb87721f546079f477",
+      "blob": "c3c35546f44da17aa91c2b4b59cf696f0d9e6f2b",
+      "contentIds": [
+        "legacy.sv.0089:direct",
+        "legacy.sv.0124:vague",
+        "legacy.sv.0126:direct",
+        "legacy.sv.0128:direct",
+        "legacy.sv.0129:direct"
+      ],
+      "scope": "first four previously saved valid candidates and preserve explicit watermelon HOLD, do not reauthor"
+    },
+    "originalProof": {
+      "mergedPR": 735,
+      "mergedSHA": "ca5e10e063c207b5e96cde3ba67c1578e7a8a215",
+      "originalHead": "b9ddaa2ea9a06c09777a64d309c0d92b9b7a551b",
+      "originalRawCatalogBlob": "865a48000277303fb80be6f399ca4d39ced74f58",
+      "historicalRawCatalogBlob": "35187aa6350705f4424e4453e0ce0a576117ca3b",
+      "clothesSyncBlob": "0088c5646b57922342fc7e23bf21674ed024c538",
+      "formerLiveAndExactDiff": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7674847222",
+      "historicalVague": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7671183575",
+      "laterRetain": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7901455312",
+      "note": "Raw catalogue already shows earlier approved #735 text. Active correction overrides it to old direct; exact restoration of overlay only. Historical later retention of raw direct and no new vague choice. No assertion of current live."
+    }
+  }
 }
