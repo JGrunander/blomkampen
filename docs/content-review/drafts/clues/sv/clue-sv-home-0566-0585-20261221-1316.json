@@ -1638,5 +1638,463 @@
       "liveVerified": 0
     },
     "next": "Next existing package drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516; read its actual first entry, dedup and exact source; no new content."
+  },
+  "recoveryCheckpoint20261224T1716": {
+    "scheduledLocal": "2026-12-24T17:16:00+01:00",
+    "role": ":16",
+    "type": "clues",
+    "language": "sv",
+    "rotation": "Svenska/Engelska – endast redan framtaget",
+    "mode": "Alla ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord"
+    ],
+    "status": "technical-projection-only-independent-review-required",
+    "checkedMain": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2",
+    "priorManifest": {
+      "ref": "drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316",
+      "head": "d32f24ca76eaf3f36ef6946fc5786dc8ea90cfa7",
+      "blob": "5477b6fc0625915265fc1e30688bf031bd57fa21"
+    },
+    "journalReadThrough": 8038962297,
+    "priorJournal": 8037858710,
+    "ownerOrder": 8032965607,
+    "newMainScope": {
+      "previous": "a59f30e925a764962940788e00b29546ee0b81d2",
+      "mergePR": 798,
+      "comparedChangedFiles": [
+        "e2e/content.spec.ts",
+        "public/sign-language/alphabet/README.md",
+        "public/sign-language/alphabet/a.png",
+        "public/sign-language/alphabet/aa.png",
+        "public/sign-language/alphabet/ae.png",
+        "public/sign-language/alphabet/b.png",
+        "public/sign-language/alphabet/c.png",
+        "public/sign-language/alphabet/d.png",
+        "public/sign-language/alphabet/e.png",
+        "public/sign-language/alphabet/f.png",
+        "public/sign-language/alphabet/g.png",
+        "public/sign-language/alphabet/h.png",
+        "public/sign-language/alphabet/i.png",
+        "public/sign-language/alphabet/j.png",
+        "public/sign-language/alphabet/k.png",
+        "public/sign-language/alphabet/l.png",
+        "public/sign-language/alphabet/m.png",
+        "public/sign-language/alphabet/n.png",
+        "public/sign-language/alphabet/o.png",
+        "public/sign-language/alphabet/oe.svg",
+        "public/sign-language/alphabet/p.png",
+        "public/sign-language/alphabet/q.png",
+        "public/sign-language/alphabet/r.png",
+        "public/sign-language/alphabet/s.png",
+        "public/sign-language/alphabet/t.png",
+        "public/sign-language/alphabet/u.png",
+        "public/sign-language/alphabet/v.png",
+        "public/sign-language/alphabet/w.png",
+        "public/sign-language/alphabet/x.png",
+        "public/sign-language/alphabet/y.png",
+        "public/sign-language/alphabet/z.png",
+        "src/pages/Teckensprak.tsx"
+      ],
+      "clueSourceOrAdapterChanged": false,
+      "releaseVerificationNotPerformedHere": true
+    },
+    "sourceRefs": {
+      "current": [
+        {
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        },
+        {
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "blob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "blob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        },
+        {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        },
+        {
+          "path": "content/source/existing-hint-corrections.json",
+          "blob": "dae2c8271e4763bce70d7844f2910a5dc2db7fb8",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        },
+        {
+          "path": "scripts/review-existing-content.cjs",
+          "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        },
+        {
+          "path": "scripts/audit-existing-content.cjs",
+          "blob": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        },
+        {
+          "path": "scripts/build-content.cjs",
+          "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        },
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        },
+        {
+          "path": "scripts/qa-impact-plan.cjs",
+          "blob": "92b084f4018f48a4777fc3874595817d09e9162b",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        },
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "ref": "8b5f5fb3e4a792bdaffd4669e825fcc65d2f83b2"
+        }
+      ],
+      "originalReview": {
+        "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "tableComment": 7670486054,
+        "machineComment": 7671183575,
+        "manifestRows": 70,
+        "manifestSha256": "4d3ab37f18bac5303f4e44cbae6be5a598e2f7eeee5b6ed3e40b5ebb8119457f",
+        "blobs": [
+          {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "35187aa6350705f4424e4453e0ce0a576117ca3b"
+          },
+          {
+            "path": "content/source/existing-review-decisions.json",
+            "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd"
+          },
+          {
+            "path": "content/source/existing-review/sv.json",
+            "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5"
+          },
+          {
+            "path": "content/source/launch-sv-clue-revisions.json",
+            "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f"
+          }
+        ]
+      },
+      "historicalComparison": {
+        "ref": "d12034cc34a2ad6489c37e49202f012050df2217",
+        "blobs": [
+          {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "3ef8b18b34e3abdfcee55f9b4a9792ac386e73d3"
+          },
+          {
+            "path": "content/source/existing-review-decisions.json",
+            "blob": "6a2716c4002fcbe2a30a209e5d2b25538445ede5"
+          },
+          {
+            "path": "content/source/existing-review/sv.json",
+            "blob": "aa88909728bbdbfe4f15eb87b24079c9e29ddae1"
+          }
+        ],
+        "note": "Actual historicalComparison ref from current sync-review-successors ledger, native projection and both recorded review maps checked."
+      }
+    },
+    "dedup": {
+      "clueManifestRefsRead": 50,
+      "vocabularyManifestRefsRead": 18,
+      "openPRHeadersRead": 400,
+      "otherDraftEntryOverlap": 0,
+      "openPRsUpdatedSincePriorPackageAudit": [
+        804,
+        805
+      ],
+      "updatedPRFileListsContentTargetOverlap": 0,
+      "unchangedRelevantOpenPRHeads": [
+        {
+          "number": 733,
+          "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9"
+        },
+        {
+          "number": 730,
+          "head": "6b2050d6af7d86785744cca4dcbde1212ce76897"
+        },
+        {
+          "number": 729,
+          "head": "a13595e60bd32dc2112642752012d6d0f18900ab"
+        },
+        {
+          "number": 679,
+          "head": "4cdedc4f8a6d2e6ce3ee1cce0e8a31992aea32d6"
+        },
+        {
+          "number": 46,
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9"
+        }
+      ],
+      "launchCandidateBlobs": [
+        {
+          "ref": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+          "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+          "selectedTargetOverlap": 0
+        },
+        {
+          "ref": "6b2050d6af7d86785744cca4dcbde1212ce76897",
+          "blob": "940be3e2261c05d7b4036c816e434b2f076ec86d",
+          "selectedTargetOverlap": 0
+        }
+      ],
+      "oldPR46Blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+      "exactTargetAlternativeForSelectedRows": 0,
+      "ownBranchOpenPRs": 0,
+      "previousBroaderAudit": "recoveryCheckpoint20261223T1216.dedup; latest 400 PR heads, changed active PR file lists actually read, unchanged source evidence reused"
+    },
+    "pairedExistingEvidence": {
+      "sourceCheckpoint": "recoveryCheckpoint20261223T1216.preparedCanonicalDelta.adapterRecords",
+      "fields": [
+        {
+          "entryId": "legacy.sv.0566",
+          "field": "vagueHint",
+          "answer": "FÖNSTER",
+          "pairHash": "3111c89c244549e67eab220ac2f694935d26c70d7f873a4e201ac249e00ee08d",
+          "beforeHash": "cf344b915a285de59fe3713311310e4f939d55fdee5db226157310d91241d95e",
+          "oldAuthoredHash": "cf344b915a285de59fe3713311310e4f939d55fdee5db226157310d91241d95e",
+          "historicalComparisonSignature": "cf344b915a285de59fe3713311310e4f939d55fdee5db226157310d91241d95e",
+          "afterHash": "edd00e8d76bf00b862139af7c64388a8a9bbaf23d42db22a2de839471e03b9e2",
+          "oldPR46Field": "Släpper in dagsljus men kan hålla regnet ute när det är stängt."
+        },
+        {
+          "entryId": "legacy.sv.0570",
+          "field": "hint",
+          "answer": "KYLSKÅP",
+          "pairHash": "be09c0d3292daa463072ed0ee6ef74b4d67df283cca8a56ba69f007fbe8f36c7",
+          "beforeHash": "e07e0320fb2c5c5d532d96be0b5b14f86e18ea9ebe5cbf9a8c654bf1d5d49d61",
+          "oldAuthoredHash": "e07e0320fb2c5c5d532d96be0b5b14f86e18ea9ebe5cbf9a8c654bf1d5d49d61",
+          "historicalComparisonSignature": "e07e0320fb2c5c5d532d96be0b5b14f86e18ea9ebe5cbf9a8c654bf1d5d49d61",
+          "afterHash": "89cf9e6044719c20e09b8bdc700ac4f2b1b0b463ccd012a7800ab68c22fa4d82",
+          "oldPR46Field": null
+        },
+        {
+          "entryId": "legacy.sv.0571",
+          "field": "hint",
+          "answer": "SPIS",
+          "pairHash": "8a62d617f09af8ddbd3a0496defb21adcc249f41e3e4da8fb7b3dad124c7cf67",
+          "beforeHash": "a0fb9aa5ac5c75cab5937b85d04eccaf619f8eda9dbb122f445b4088172e2009",
+          "oldAuthoredHash": "a0fb9aa5ac5c75cab5937b85d04eccaf619f8eda9dbb122f445b4088172e2009",
+          "historicalComparisonSignature": "a0fb9aa5ac5c75cab5937b85d04eccaf619f8eda9dbb122f445b4088172e2009",
+          "afterHash": "9b36d0a1d2fec1c1b480f762076c0e05443ac44faa17633a901109bff0e63932",
+          "oldPR46Field": null
+        },
+        {
+          "entryId": "legacy.sv.0574",
+          "field": "hint",
+          "answer": "MATTA",
+          "pairHash": "7ca6685a88323f26bf02608a7cb5ed026ed5c7e398d773cac500683914851fd0",
+          "beforeHash": "41a3a82bd34e4a42b1cb78173e4f6a3c0b171b8c4a87d8375377dce961a67030",
+          "oldAuthoredHash": "41a3a82bd34e4a42b1cb78173e4f6a3c0b171b8c4a87d8375377dce961a67030",
+          "historicalComparisonSignature": "41a3a82bd34e4a42b1cb78173e4f6a3c0b171b8c4a87d8375377dce961a67030",
+          "afterHash": "6a75255d6ae7be5009a0c469cc5bd752b925a359e76236d218d328b678315a35",
+          "oldPR46Field": null
+        },
+        {
+          "entryId": "legacy.sv.0577",
+          "field": "hint",
+          "answer": "KÄLLARE",
+          "pairHash": "201658bfabd5f026e5ad2895aff1f367f3a758638a5c224987bbb99868864a7c",
+          "beforeHash": "55e9d0f11fceee738104db56345d1d441f1f29aa53aacb1be127fc13e9a84469",
+          "oldAuthoredHash": "55e9d0f11fceee738104db56345d1d441f1f29aa53aacb1be127fc13e9a84469",
+          "historicalComparisonSignature": "55e9d0f11fceee738104db56345d1d441f1f29aa53aacb1be127fc13e9a84469",
+          "afterHash": "e083b34361cbeab3cc71b73932bdaee16f651c9fcfe14fcd47914965f54fae6a",
+          "oldPR46Field": null
+        },
+        {
+          "entryId": "legacy.sv.0579",
+          "field": "hint",
+          "answer": "VERANDA",
+          "pairHash": "95064dd0f7f18455dee9ebb9dd15508a34586017118c7e3702fff94d81821e4d",
+          "beforeHash": "56d4ac399e32c2b1ea9002182ab2fa658ed71382691ece171a27980984f2b268",
+          "oldAuthoredHash": "56d4ac399e32c2b1ea9002182ab2fa658ed71382691ece171a27980984f2b268",
+          "historicalComparisonSignature": "56d4ac399e32c2b1ea9002182ab2fa658ed71382691ece171a27980984f2b268",
+          "afterHash": "74d8d7b6f75bd30afc4e28feb4633186dcc6b7fc355c45d2f22cdcb8ac7d5dfc",
+          "oldPR46Field": null
+        },
+        {
+          "entryId": "legacy.sv.0580",
+          "field": "hint",
+          "answer": "SKORSTEN",
+          "pairHash": "a9ded60158fa00e9f41598af6abb94cafe9bbe51c5c8b563e4d398ef0df78fa9",
+          "beforeHash": "bb626ee1353cad53caf3cd0c06a8e4b1a97d5c92551a3ec5c7312bbb573425f1",
+          "oldAuthoredHash": "bb626ee1353cad53caf3cd0c06a8e4b1a97d5c92551a3ec5c7312bbb573425f1",
+          "historicalComparisonSignature": "bb626ee1353cad53caf3cd0c06a8e4b1a97d5c92551a3ec5c7312bbb573425f1",
+          "afterHash": "3d5c3ad2cba1fde7e770ae952e284e43d5f1f340f0a32ae3d6768ed26696cd30",
+          "oldPR46Field": null
+        },
+        {
+          "entryId": "legacy.sv.0584",
+          "field": "hint",
+          "answer": "ALTAN",
+          "pairHash": "45a76975f6f87201e623036b66116b5818385ea1734fe49c85e172edf08f5fc0",
+          "beforeHash": "f9d97d07f0772b4dea317e344977ef769ed06234cecfa2b80ecd56e17ad239ca",
+          "oldAuthoredHash": "f9d97d07f0772b4dea317e344977ef769ed06234cecfa2b80ecd56e17ad239ca",
+          "historicalComparisonSignature": "f9d97d07f0772b4dea317e344977ef769ed06234cecfa2b80ecd56e17ad239ca",
+          "afterHash": "8a4f6d2063d9197e8634572cabaf7bc3e0dbf911f47ca413277728a20c324183",
+          "oldPR46Field": null
+        }
+      ]
+    },
+    "proposedCanonicalCompanion": {
+      "path": "content/source/sync-review-successors.json",
+      "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+      "operation": "Append-only proposal on exact checked main; preserve old metadata, retain draft status, recompute effective native and dependency signatures and independent review before any receiver materialization.",
+      "delta": [
+        {
+          "entryId": "legacy.sv.0566",
+          "previous": {
+            "reviewedEntrySignatures": "cf344b915a285de59fe3713311310e4f939d55fdee5db226157310d91241d95e",
+            "secondReviewSignatures": "cf344b915a285de59fe3713311310e4f939d55fdee5db226157310d91241d95e"
+          },
+          "current": "edd00e8d76bf00b862139af7c64388a8a9bbaf23d42db22a2de839471e03b9e2",
+          "historicalComparisonSignature": "cf344b915a285de59fe3713311310e4f939d55fdee5db226157310d91241d95e",
+          "decision": "Ger den vaga ett eget spår. Den direkta har redan förklarat att det släpper in ljus."
+        },
+        {
+          "entryId": "legacy.sv.0570",
+          "previous": {
+            "reviewedEntrySignatures": "e07e0320fb2c5c5d532d96be0b5b14f86e18ea9ebe5cbf9a8c654bf1d5d49d61",
+            "secondReviewSignatures": "e07e0320fb2c5c5d532d96be0b5b14f86e18ea9ebe5cbf9a8c654bf1d5d49d61"
+          },
+          "current": "89cf9e6044719c20e09b8bdc700ac4f2b1b0b463ccd012a7800ab68c22fa4d82",
+          "historicalComparisonSignature": "e07e0320fb2c5c5d532d96be0b5b14f86e18ea9ebe5cbf9a8c654bf1d5d49d61",
+          "decision": "Avgränsar svaret mot exempelvis en frys eller en kylväska med formen skåp."
+        },
+        {
+          "entryId": "legacy.sv.0571",
+          "previous": {
+            "reviewedEntrySignatures": "a0fb9aa5ac5c75cab5937b85d04eccaf619f8eda9dbb122f445b4088172e2009",
+            "secondReviewSignatures": "a0fb9aa5ac5c75cab5937b85d04eccaf619f8eda9dbb122f445b4088172e2009"
+          },
+          "current": "9b36d0a1d2fec1c1b480f762076c0e05443ac44faa17633a901109bff0e63932",
+          "historicalComparisonSignature": "a0fb9aa5ac5c75cab5937b85d04eccaf619f8eda9dbb122f445b4088172e2009",
+          "decision": "Ger ett synligt kännetecken så att flera möjliga köksföremål blir mindre lika."
+        },
+        {
+          "entryId": "legacy.sv.0574",
+          "previous": {
+            "reviewedEntrySignatures": "41a3a82bd34e4a42b1cb78173e4f6a3c0b171b8c4a87d8375377dce961a67030",
+            "secondReviewSignatures": "41a3a82bd34e4a42b1cb78173e4f6a3c0b171b8c4a87d8375377dce961a67030"
+          },
+          "current": "6a75255d6ae7be5009a0c469cc5bd752b925a359e76236d218d328b678315a35",
+          "historicalComparisonSignature": "41a3a82bd34e4a42b1cb78173e4f6a3c0b171b8c4a87d8375377dce961a67030",
+          "decision": "Tar bort fackorden ”vävd”, ”knuten” och ”textil” men behåller vad föremålet används till."
+        },
+        {
+          "entryId": "legacy.sv.0577",
+          "previous": {
+            "reviewedEntrySignatures": "55e9d0f11fceee738104db56345d1d441f1f29aa53aacb1be127fc13e9a84469",
+            "secondReviewSignatures": "55e9d0f11fceee738104db56345d1d441f1f29aa53aacb1be127fc13e9a84469"
+          },
+          "current": "e083b34361cbeab3cc71b73932bdaee16f651c9fcfe14fcd47914965f54fae6a",
+          "historicalComparisonSignature": "55e9d0f11fceee738104db56345d1d441f1f29aa53aacb1be127fc13e9a84469",
+          "decision": "Byter ”under marknivå” mot vanlig svenska och tillåter rum som bara delvis ligger under marken."
+        },
+        {
+          "entryId": "legacy.sv.0579",
+          "previous": {
+            "reviewedEntrySignatures": "56d4ac399e32c2b1ea9002182ab2fa658ed71382691ece171a27980984f2b268",
+            "secondReviewSignatures": "56d4ac399e32c2b1ea9002182ab2fa658ed71382691ece171a27980984f2b268"
+          },
+          "current": "74d8d7b6f75bd30afc4e28feb4633186dcc6b7fc355c45d2f22cdcb8ac7d5dfc",
+          "historicalComparisonSignature": "56d4ac399e32c2b1ea9002182ab2fa658ed71382691ece171a27980984f2b268",
+          "decision": "Gör den direkta till en hel mening. Den vaga kan fortfarande beskriva regnskyddet som en scen."
+        },
+        {
+          "entryId": "legacy.sv.0580",
+          "previous": {
+            "reviewedEntrySignatures": "bb626ee1353cad53caf3cd0c06a8e4b1a97d5c92551a3ec5c7312bbb573425f1",
+            "secondReviewSignatures": "bb626ee1353cad53caf3cd0c06a8e4b1a97d5c92551a3ec5c7312bbb573425f1"
+          },
+          "current": "3d5c3ad2cba1fde7e770ae952e284e43d5f1f340f0a32ae3d6768ed26696cd30",
+          "historicalComparisonSignature": "bb626ee1353cad53caf3cd0c06a8e4b1a97d5c92551a3ec5c7312bbb573425f1",
+          "decision": "Förklarar hur röken leds så att ledtråden inte passar lika bra för ett fönster eller en dörr."
+        },
+        {
+          "entryId": "legacy.sv.0584",
+          "previous": {
+            "reviewedEntrySignatures": "f9d97d07f0772b4dea317e344977ef769ed06234cecfa2b80ecd56e17ad239ca",
+            "secondReviewSignatures": "f9d97d07f0772b4dea317e344977ef769ed06234cecfa2b80ecd56e17ad239ca"
+          },
+          "current": "8a4f6d2063d9197e8634572cabaf7bc3e0dbf911f47ca413277728a20c324183",
+          "historicalComparisonSignature": "f9d97d07f0772b4dea317e344977ef769ed06234cecfa2b80ecd56e17ad239ca",
+          "decision": "Byter ”öppen plattform” mot ett känt ord och visar vad som kan skilja den från andra uteplatser."
+        }
+      ]
+    },
+    "verification": {
+      "kind": "Scoped actual entrySignature, applyCorrections, applyPublishedClueRevisions, launchImpact and withReviewSuccessors on native raw-entry projection and exact ledgers; no complete post-overlay catalog build or runtime peer validation.",
+      "result": "PASS",
+      "originalManifestHashVerified": true,
+      "exactOriginalPairsAndTable": 8,
+      "exactCurrentPreviousAndRootChanges": 8,
+      "exactOriginalAndCurrentFirstSecondBeforeSignatures": 8,
+      "exactLedgerHistoricalComparisonFirstSecondSignatures": 8,
+      "afterNativeSignaturesComputed": 8,
+      "adapterIdempotence": 8,
+      "stalePairRejected": 8,
+      "nonCluePropertiesUnchangedInProjection": 8,
+      "qaImpact": {
+        "classification": "review-pending",
+        "reason": "append-only reviewed Swedish launch clues; effective dependency comparison required; exact append-only review signature companion",
+        "ids": [
+          "legacy.sv.0566",
+          "legacy.sv.0570",
+          "legacy.sv.0571",
+          "legacy.sv.0574",
+          "legacy.sv.0577",
+          "legacy.sv.0579",
+          "legacy.sv.0580",
+          "legacy.sv.0584"
+        ],
+        "successors": [
+          "legacy.sv.0566",
+          "legacy.sv.0570",
+          "legacy.sv.0571",
+          "legacy.sv.0574",
+          "legacy.sv.0577",
+          "legacy.sv.0579",
+          "legacy.sv.0580",
+          "legacy.sv.0584"
+        ],
+        "coverage": [
+          "unit:all",
+          "browser:all"
+        ]
+      },
+      "fullEffectiveDependencyComparison": false,
+      "independentReview": false,
+      "fullQA": false,
+      "liveVerified": false
+    },
+    "counts": {
+      "newWords": 0,
+      "newTexts": 0,
+      "previouslyPreparedFieldsTechnicallyComplemented": 8,
+      "stableEntryIds": 8,
+      "originalRootChanges": 17,
+      "priorReconciliationHoldsPreserved": 9,
+      "activeIntake": 0,
+      "main": 0,
+      "live": 0
+    },
+    "media": {
+      "text": "Existing reviewed proposal; no new writing",
+      "workImage": "Existing mapping unchanged; actual retrieval not checked",
+      "azure": "No synthesis/ordinary integration, recipient checks existing voice mapping",
+      "elevenLabs": "Not required for clue-only change",
+      "design": "No change"
+    },
+    "handoff": "Existing sole coordinator/receiver via #731/#794; only security step 1 #805 active, clue receiver off at merge. Preserve all prior holds, no new review/activation or active PR/QA. At permitted step recompute effective full-bank/peer dependencies, validate native signature and source/previous on fresh main, independent content review, two approved pilots, exact ordinary QA and Cloudflare retrieval in both routes; no claim of release readiness.",
+    "next": "Reuse existing B23 draft only; check exact historical/native-signature evidence and previous on fresh refs for legacy.sv.0561:hint and legacy.sv.0562:hint in clue-sv-pre-38-20261221-1116. Preserve separate reconciliation holds."
   }
 }
