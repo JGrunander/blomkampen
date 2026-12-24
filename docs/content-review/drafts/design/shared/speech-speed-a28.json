@@ -308,5 +308,411 @@
     "browser": "not run",
     "release": "not approved"
   },
-  "live": "unverified"
+  "live": "unverified",
+  "compatibilityCheckpoint20261224T0530": {
+    "date": "2026-12-24",
+    "role": ":30",
+    "base": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "activationApproved": false,
+    "sourceOrders": [
+      7872956178,
+      7802169232,
+      8009066337
+    ],
+    "scope": "Isolated proposed selection/retention state model and exact current call-site map; no runtime source or release branch edits. Reuse earlier recordedSpeechPlaybackRate candidate; no duplicate implementation.",
+    "model": {
+      "source": "function initialSpeed(){return {slowdown:35,keep:true}}\n\nfunction selectSpeed(state,slowdown){return Number.isInteger(slowdown)&&slowdown>=0&&slowdown<=50&&slowdown%5===0?{...state,slowdown}:state}\n\nfunction setKeep(state,keep){return typeof keep===\"boolean\"?{...state,keep}:state}\n\nfunction nextExercise(state){return state.keep?state:{...state,slowdown:35}}\n\nfunction resetSpeed(state){return {...state,slowdown:35}}\n\nfunction normalPercent(state){return 100-state.slowdown}\n\nfunction scopedSpeechRate(state){return normalPercent(state)/100}",
+      "language": "JavaScript (pure functions, direct execution; TS integration pending)",
+      "tests": [
+        {
+          "name": "default reduction",
+          "actual": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "default equals 65 percent of normal",
+          "actual": 65,
+          "expected": 65,
+          "pass": true
+        },
+        {
+          "name": "native scoped option candidate",
+          "actual": 0.65,
+          "expected": 0.65,
+          "pass": true
+        },
+        {
+          "name": "fast endpoint",
+          "actual": 100,
+          "expected": 100,
+          "pass": true
+        },
+        {
+          "name": "slow endpoint",
+          "actual": 50,
+          "expected": 50,
+          "pass": true
+        },
+        {
+          "name": "valid step",
+          "actual": 80,
+          "expected": 80,
+          "pass": true
+        },
+        {
+          "name": "invalid -5",
+          "actual": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "invalid 55",
+          "actual": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "invalid 33",
+          "actual": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "invalid NaN",
+          "actual": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "invalid null",
+          "actual": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "invalid 35",
+          "actual": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "invalid 35.5",
+          "actual": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "keep next",
+          "actual": {
+            "slowdown": 20,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 20,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "per exercise reset",
+          "actual": {
+            "slowdown": 35,
+            "keep": false
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": false
+          },
+          "pass": true
+        },
+        {
+          "name": "reset preserves keep false",
+          "actual": {
+            "slowdown": 35,
+            "keep": false
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": false
+          },
+          "pass": true
+        },
+        {
+          "name": "reset preserves keep true",
+          "actual": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "invalid keep type",
+          "actual": {
+            "slowdown": 20,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 20,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "initial immutable",
+          "actual": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "selected immutable",
+          "actual": {
+            "slowdown": 20,
+            "keep": true
+          },
+          "expected": {
+            "slowdown": 20,
+            "keep": true
+          },
+          "pass": true
+        },
+        {
+          "name": "toggle keeps current rate",
+          "actual": {
+            "slowdown": 20,
+            "keep": false
+          },
+          "expected": {
+            "slowdown": 20,
+            "keep": false
+          },
+          "pass": true
+        },
+        {
+          "name": "successive next at default",
+          "actual": {
+            "slowdown": 35,
+            "keep": false
+          },
+          "expected": {
+            "slowdown": 35,
+            "keep": false
+          },
+          "pass": true
+        },
+        {
+          "name": "supported reduction 0",
+          "actual": 100,
+          "expected": 100,
+          "pass": true
+        },
+        {
+          "name": "supported reduction 5",
+          "actual": 95,
+          "expected": 95,
+          "pass": true
+        },
+        {
+          "name": "supported reduction 10",
+          "actual": 90,
+          "expected": 90,
+          "pass": true
+        },
+        {
+          "name": "supported reduction 15",
+          "actual": 85,
+          "expected": 85,
+          "pass": true
+        },
+        {
+          "name": "supported reduction 20",
+          "actual": 80,
+          "expected": 80,
+          "pass": true
+        },
+        {
+          "name": "supported reduction 25",
+          "actual": 75,
+          "expected": 75,
+          "pass": true
+        },
+        {
+          "name": "supported reduction 30",
+          "actual": 70,
+          "expected": 70,
+          "pass": true
+        },
+        {
+          "name": "supported reduction 35",
+          "actual": 65,
+          "expected": 65,
+          "pass": true
+        },
+        {
+          "name": "supported reduction 40",
+          "actual": 60,
+          "expected": 60,
+          "pass": true
+        },
+        {
+          "name": "supported reduction 45",
+          "actual": 55,
+          "expected": 55,
+          "pass": true
+        },
+        {
+          "name": "supported reduction 50",
+          "actual": 50,
+          "expected": 50,
+          "pass": true
+        }
+      ],
+      "passed": 33,
+      "total": 33
+    },
+    "interpretation": "Latest default 35 and earlier allowed 50–100% normal, 5% steps: proposed internal slowdown 0–50, default 35 maps to 65% normal. This preserves Sonia -35% source at factor 1 via prior verified ratio function. No percent in closed label. Open-slider display convention and device-specific audible fallback still need integration/visual acceptance; no final UI or audio semantics approved by this checkpoint.",
+    "sourceMap": [
+      {
+        "path": "src/utils/speechHelper.ts",
+        "blob": "ac0fd27fc43b62f24915f139f8c6bf9ffe3f898c",
+        "lines": [
+          137,
+          140,
+          178
+        ],
+        "before": "utterance.rate = options?.rate ?? 0.85;",
+        "action": "Keep existing shared fallback and existing callers unchanged. Proposed opt-in scoped rate parameter for exercise speech only; 0.65 at default, subject to auditory acceptance; do not globally set 0.65 or double apply recorded-speech correction."
+      },
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "blob": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+        "lines": [
+          277,
+          287,
+          311,
+          321,
+          330,
+          342,
+          378,
+          417,
+          426,
+          437,
+          442,
+          703
+        ],
+        "before": [
+          "speakText(question, language)",
+          "speakText(spoken,language)",
+          "speakText(text, language)",
+          "playRound(round, true)"
+        ],
+        "action": "Pass selected scoped speech options at four TTS call sites (two text paths). Keep both new Audio(url) effect paths and generation/mute/cancel unchanged. Coordinate existing A27 exact patch before altering replay; do not accidentally restore fullReplay on Hör."
+      },
+      {
+        "path": "src/components/HintCard.tsx",
+        "blob": "6a58aa39703266efb4c18bf580f7585d1f738640",
+        "lines": [
+          96,
+          112,
+          140
+        ],
+        "before": "speakText(textToRead, speechLanguage);",
+        "action": "Only the actual Hear handler receives selected speech option. Preserve hint language, Icelandic voice, mute and category/hint concatenation."
+      },
+      {
+        "path": "src/pages/BeginnerSoundPlay.tsx",
+        "blob": "6e5bc56cbfd621420662a199e9a78778dfa95ca6",
+        "lines": [
+          51,
+          169,
+          187,
+          197,
+          234
+        ],
+        "before": "speakText(text, language)",
+        "action": "Use shared control model where speech exists; preserve explicit Hör, current clue, no unexpected replay and existing undo."
+      },
+      {
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "3c8bf998bf5f30dd4d99bec67434215ef1e8ccfa",
+        "lines": [
+          1758,
+          1762
+        ],
+        "action": "Existing shared entry points render BeginnerSoundPlay, SwedishSoundPlay and HintCard. Their keyed remounts mean component-local state alone cannot reliably preserve selection across exercise changes. Integrate shared owner above remount boundaries, no per-route duplicated speed logic; verify all relevant routes/sign speech separately."
+      }
+    ],
+    "integrationRequirements": [
+      "On new logical exercise when keep=false, reset only rate to default; do not reset on wrong answer or manual Hear. Do not start playback as a side effect of selection/reset. Test Undo and category changes with existing hooks rather than assuming exact round identity.",
+      "Control above down arrow, downward overlay, no layout movement, escape/outside click; keep checkbox defaults true. Scope source changes to shared speech UI, no unrelated global fallback rate or effect audio changes.",
+      "Prior A27 manifest b6514601231f7d12b2792cd2780fb3b594a6ff0b is separate exact replay delta, current main still has fullReplay=true. Do not copy old full source or adjust A27 behavior twice.",
+      "#788 private recorded speech remains F/HOLD. Existing ratio helper may be used only after validated source metadata. Existing unknown clips retain rate 1. No media or #788 changes."
+    ],
+    "qa": {
+      "isolatedStateAssertions": "33/33 pass",
+      "runtime": "not run",
+      "browser": "not run",
+      "auditory": "not run",
+      "release": "not approved"
+    },
+    "status": "proposed exact state model and scoped call-site evidence, no source changes or runtime proof"
+  }
 }
