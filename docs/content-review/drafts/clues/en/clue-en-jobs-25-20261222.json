@@ -78,14 +78,84 @@
       "field": "hint",
       "operation": "replace",
       "previous": "Researches events and reports the news through different media.",
-      "next": "A person who investigates events, checks facts and reports news through newspapers, television, radio or online."
+      "next": "A person who investigates events, checks facts and reports news through newspapers, television, radio or online.",
+      "contentId": "legacy.en.0533:direct",
+      "language": "en",
+      "clueLanguage": "en",
+      "role": ":16 Huvudspelet",
+      "clueType": "direct",
+      "conceptId": "subject.job.journalist",
+      "displayWord": "JOURNALIST",
+      "acceptedAnswers": [
+        "JOURNALIST"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourceRef": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "status": "conditionally-prepared-not-active",
+      "effectivePreviousPair": {
+        "hint": "Researches events and reports the news through different media.",
+        "vagueHint": "Two witnesses give different accounts; before the news goes out, this person tries to establish what is accurate."
+      },
+      "rawCatalogPair": {
+        "hint": "Researches events and reports the news through different media.",
+        "vagueHint": "Two witnesses give different accounts; before the news goes out, this person tries to establish what is accurate."
+      },
+      "preparedPair": {
+        "hint": "A person who investigates events, checks facts and reports news through newspapers, television, radio or online.",
+        "vagueHint": "Two witnesses give different accounts; before the news goes out, this person tries to establish what is accurate."
+      }
     },
     {
       "entryId": "legacy.en.0537",
       "field": "hint",
       "operation": "replace",
       "previous": "Represents their country in relations with other states.",
-      "next": "A person who represents their country and works with other countries to maintain good relations and resolve disagreements."
+      "next": "A person who represents their country and works with other countries to maintain good relations and resolve disagreements.",
+      "contentId": "legacy.en.0537:direct",
+      "language": "en",
+      "clueLanguage": "en",
+      "role": ":16 Huvudspelet",
+      "clueType": "direct",
+      "conceptId": "subject.job.diplomat",
+      "displayWord": "DIPLOMAT",
+      "acceptedAnswers": [
+        "DIPLOMAT"
+      ],
+      "level": "hard",
+      "categoryIds": [
+        "legacy-59726b656e"
+      ],
+      "exerciseType": "vocabulary",
+      "targetRoutes": [
+        "/",
+        "/dela/alla-ord"
+      ],
+      "sourceRef": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+      "sourcePath": "content/source/existing-review/en.json",
+      "sourceBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "status": "conditionally-prepared-not-active",
+      "effectivePreviousPair": {
+        "hint": "Represents their country in relations with other states.",
+        "vagueHint": "May take part in negotiations between states or work at an embassy."
+      },
+      "rawCatalogPair": {
+        "hint": "Represents their country in relations with other states.",
+        "vagueHint": "May take part in negotiations between states or work at an embassy."
+      },
+      "preparedPair": {
+        "hint": "A person who represents their country and works with other countries to maintain good relations and resolve disagreements.",
+        "vagueHint": "May take part in negotiations between states or work at an embassy."
+      }
     }
   ],
   "entries": [
@@ -259,5 +329,358 @@
     "liveVerifiedNew": 0,
     "totalPublished": null
   },
-  "next": "legacy.en.0541 HAPPY; legacy.en.0542 SAD first historical weak direct clue; check exact current sources/reservations and prior candidate before authoring."
+  "next": "legacy.en.0541 HAPPY; legacy.en.0542 SAD first historical weak direct clue; check exact current sources/reservations and prior candidate before authoring.",
+  "recoveryCheckpoint20261224T0516": {
+    "scheduledLocal": "2026-12-24T05:16:00+01:00",
+    "rotation": "Svenska/Engelska",
+    "main": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "previousDraftHead": "8ab1ed413d0c59292709565057e68d4b14851457",
+    "previousDraftBlob": "d3e844e6fea58897320520a5caa19bfab44500c9",
+    "previousRoleCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8018918654",
+    "journalThrough": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8019942932",
+    "currentIntake": "F clues receiver not verified/authorized at this checkpoint, #803 TEST EJ MERGE, #798 media HOLD; no active release",
+    "selectedContentIds": [
+      "legacy.en.0533:direct",
+      "legacy.en.0537:direct"
+    ],
+    "heldContentIds": [],
+    "sourceBlobs": {
+      "content/source/existing-review/en.json": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+      "content/source/danish-19.json": "b4fcc4149ac9c3bcc053b4304ca9d2d08d9b7618",
+      "content/source/sync-review-successors.json": "8cd9426c141ac8ed02cad88791456fd302851b06",
+      "src/content/catalog/entries-01.json": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+      "content/source/existing-review-decisions.json": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+      "src/content/word-levels.json": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+      "src/content/catalog/meta.json": "f11b6c3feb18faac8e1392b3d5c3089d3d8d87ed",
+      "scripts/review-existing-content.cjs": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+      "scripts/audit-existing-content.cjs": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+      "src/content/exercises.ts": "894660877a41fcd71137856a7978cd75be774eb8",
+      "scripts/build-content.cjs": "9a44bea6ea80b385f8ced0e31c2810fa179c474d"
+    },
+    "sourceDelta": {
+      "preparedOnly": true,
+      "files": [
+        {
+          "path": "content/source/danish-19.json",
+          "baseBlob": "b4fcc4149ac9c3bcc053b4304ca9d2d08d9b7618",
+          "preparedBlob": "a7cc810afd95d1fc91a93ebf65b5562d93fa37c0",
+          "preparedSha256": "8bf6f3252637e2986c16ee339ddc7c0710e7f8ebe96cd2744f570b2d752faac7",
+          "changes": [
+            {
+              "operation": "replace",
+              "p": "/entries/16/pairs/en/hint",
+              "a": "Researches events and reports the news through different media.",
+              "b": "A person who investigates events, checks facts and reports news through newspapers, television, radio or online."
+            },
+            {
+              "operation": "replace",
+              "p": "/entries/20/pairs/en/hint",
+              "a": "Represents their country in relations with other states.",
+              "b": "A person who represents their country and works with other countries to maintain good relations and resolve disagreements."
+            }
+          ]
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "preparedBlob": "2e9eaf2315942ca374ff19623248ae3c9c820c94",
+          "preparedSha256": "6b7f5a13b7b67e559d762cf25afc21cec21d12e633a0a7d676418b7a4aafc6a2",
+          "changes": [
+            {
+              "operation": "replace",
+              "p": "/290/hint",
+              "a": "Researches events and reports the news through different media.",
+              "b": "A person who investigates events, checks facts and reports news through newspapers, television, radio or online."
+            },
+            {
+              "operation": "replace",
+              "p": "/293/hint",
+              "a": "Represents their country in relations with other states.",
+              "b": "A person who represents their country and works with other countries to maintain good relations and resolve disagreements."
+            }
+          ]
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "preparedBlob": "a318e57c3b1096b5716d5af420dc4a7a513601e6",
+          "preparedSha256": "ca97b1b49f70db07a342420aa81510dd31e25956f34c09e6566e3b33028e4fff",
+          "changes": [
+            {
+              "operation": "append-if-id-absent",
+              "expectedAbsent": true,
+              "p": "/entries/49",
+              "b": {
+                "entryId": "legacy.en.0533",
+                "previous": {
+                  "reviewedEntrySignatures": "710c9d73c128ead9df5b4962fd830fddbf7e61fa06aae783bbc8d5fdd3c2be97",
+                  "secondReviewSignatures": "710c9d73c128ead9df5b4962fd830fddbf7e61fa06aae783bbc8d5fdd3c2be97"
+                },
+                "current": "66de8c4d946a40a303a10898cfb1a7ca580a80ac2502c667f92f6079813a43ba",
+                "historicalComparisonSignature": "710c9d73c128ead9df5b4962fd830fddbf7e61fa06aae783bbc8d5fdd3c2be97",
+                "decision": "Ersätter verbfrasen med en fullständig barnvänlig direktdefinition av en person som undersöker händelser, kontrollerar fakta och rapporterar nyheter i flera slags medier; den separata vittnes- och faktakontrollsituationen behålls som vag ledtråd."
+              },
+              "historicalPath": "/entries/144"
+            },
+            {
+              "operation": "append-if-id-absent",
+              "expectedAbsent": true,
+              "p": "/entries/50",
+              "b": {
+                "entryId": "legacy.en.0537",
+                "previous": {
+                  "reviewedEntrySignatures": "f24d056e262cdf40932ab8b9aea4c5481d83f2aedd1d414e5dd340667d5d74ad",
+                  "secondReviewSignatures": "f24d056e262cdf40932ab8b9aea4c5481d83f2aedd1d414e5dd340667d5d74ad"
+                },
+                "current": "66d88492431cea5910dba8389094b1ff84c878bbda94ac03a519c9a31910fd84",
+                "historicalComparisonSignature": "f24d056e262cdf40932ab8b9aea4c5481d83f2aedd1d414e5dd340667d5d74ad",
+                "decision": "Ersätter verbfrasen med en fullständig barnvänlig direktdefinition av en person som företräder sitt land och samarbetar med andra länder för goda relationer och lösning av meningsskiljaktigheter; den separata förhandlings- och ambassadsituationen behålls som vag ledtråd."
+              },
+              "historicalPath": "/entries/145"
+            }
+          ]
+        }
+      ],
+      "receiptNote": "Exact original source deltas recalculated against current source bytes. Never replay historical workstream/overview bytes. Receiver must validate exact current base, materialize canonical diff and truthful runtime history, run ordinary QA, obtain owner approval, central merge and live verification. Combined successor projections for en/sv must be regenerated if base changes.",
+      "sameBaseCombinedSuccessorBlob": "77287e7bed2254516553dc275cdcb670482deacf"
+    },
+    "dedup": {
+      "namedClueRefs": 50,
+      "namedVocabularyRefs": 18,
+      "namedManifestsRead": 68,
+      "openPRs": 400,
+      "nonDependabotPRs": 373,
+      "prFilesRead": 3607,
+      "relevantJSONUniqueBlobsRead": 479,
+      "blobErrors": 0,
+      "duplicateTargetOtherDrafts": 0,
+      "sourceCollisionInOpenPRDiffs": 0,
+      "matchingPRs": [
+        46,
+        679,
+        729,
+        730,
+        733
+      ],
+      "notes": [
+        "#46 exact target editorial rows and decision signatures identical across its merge-base and head; older snapshots are not competing changes.",
+        "#730/#733 have inventory ID references in documentation, not these canonical source deltas.",
+        "#729/#679 are level records for these targets with identical current word/levels, not clue changes.",
+        "Other old Icelandic review report patches #378/#410/#411/#412 quote old support pair, no new matching native source delta."
+      ],
+      "pr46": {
+        "base": "294546f5e1a821044200f9ff0585e424e2498b80",
+        "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+        "files": [
+          {
+            "path": "content/source/existing-review/en.json",
+            "ref": "294546f5e1a821044200f9ff0585e424e2498b80",
+            "blob": "d4b085d2edd1ccac021008d3b4e871c0c17ae7ed"
+          },
+          {
+            "path": "content/source/existing-review/en.json",
+            "ref": "b09f98569ebcaf12ab368604fafa179191285ae9",
+            "blob": "01e11421b797f54e0263889199772f11da17913a"
+          },
+          {
+            "path": "content/source/existing-review/sv.json",
+            "ref": "294546f5e1a821044200f9ff0585e424e2498b80",
+            "blob": "5d00b0fd3c3573cf9fafb8581bb3f2bd2eabcee0"
+          },
+          {
+            "path": "content/source/existing-review/sv.json",
+            "ref": "b09f98569ebcaf12ab368604fafa179191285ae9",
+            "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7"
+          },
+          {
+            "path": "content/source/existing-review-decisions.json",
+            "ref": "294546f5e1a821044200f9ff0585e424e2498b80",
+            "blob": "b94acf6c8a6f83be69680a3262aa114287e1e09d"
+          },
+          {
+            "path": "content/source/existing-review-decisions.json",
+            "ref": "b09f98569ebcaf12ab368604fafa179191285ae9",
+            "blob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718"
+          }
+        ]
+      }
+    },
+    "localTargetedEvidence": {
+      "method": "Current pinned source applyCorrections / applyPublishedClueRevisions / equivalentEntry / exerciseHint / entrySignature; real Git blob SHA-1 and prepared SHA-256; current individual word-levels tested; exact previous and after values, same answer, categories and all non-clue data; duplicate rejection and idempotence; held field unchanged.",
+      "wholeProjection": {
+        "entries": 30,
+        "corrections": 27,
+        "lookups": 300,
+        "checkedFields": 4,
+        "selected": 3,
+        "changedLookups": 30,
+        "en": 20,
+        "sv": 10,
+        "allOtherLookupsIdentical": true,
+        "heldUnchanged": true
+      },
+      "results": [
+        {
+          "id": "legacy.en.0533",
+          "field": "hint",
+          "language": "en",
+          "before": {
+            "hint": "Researches events and reports the news through different media.",
+            "vagueHint": "Two witnesses give different accounts; before the news goes out, this person tries to establish what is accurate."
+          },
+          "after": {
+            "hint": "A person who investigates events, checks facts and reports news through newspapers, television, radio or online.",
+            "vagueHint": "Two witnesses give different accounts; before the news goes out, this person tries to establish what is accurate."
+          },
+          "beforeSignature": "710c9d73c128ead9df5b4962fd830fddbf7e61fa06aae783bbc8d5fdd3c2be97",
+          "afterSignature": "66de8c4d946a40a303a10898cfb1a7ca580a80ac2502c667f92f6079813a43ba",
+          "keys": [
+            "legacy.sv.0533|en",
+            "legacy.en.0533|en",
+            "legacy.sr.0533|en",
+            "subject.job.journalist.de|en",
+            "subject.job.journalist.es|en",
+            "subject.job.journalist.zh-Hans|en",
+            "subject.job.journalist.ja|en",
+            "subject.job.journalist.ko|en",
+            "subject.job.journalist.fr|en",
+            "subject.job.journalist.fi|en"
+          ],
+          "lookups": 10,
+          "pairBeforeSha256": "27b43024c707232790a212a13ff2bd156b5f22e8c0b2a48f03ea13463d51a75d",
+          "pairAfterSha256": "79a172c0542b07b6b905377722e3e51fa3f172883c7410176c6b5ceeeda54b0d"
+        },
+        {
+          "id": "legacy.en.0537",
+          "field": "hint",
+          "language": "en",
+          "before": {
+            "hint": "Represents their country in relations with other states.",
+            "vagueHint": "May take part in negotiations between states or work at an embassy."
+          },
+          "after": {
+            "hint": "A person who represents their country and works with other countries to maintain good relations and resolve disagreements.",
+            "vagueHint": "May take part in negotiations between states or work at an embassy."
+          },
+          "beforeSignature": "f24d056e262cdf40932ab8b9aea4c5481d83f2aedd1d414e5dd340667d5d74ad",
+          "afterSignature": "66d88492431cea5910dba8389094b1ff84c878bbda94ac03a519c9a31910fd84",
+          "keys": [
+            "legacy.sv.0537|en",
+            "legacy.en.0537|en",
+            "legacy.sr.0537|en",
+            "subject.job.diplomat.de|en",
+            "subject.job.diplomat.es|en",
+            "subject.job.diplomat.zh-Hans|en",
+            "subject.job.diplomat.ja|en",
+            "subject.job.diplomat.ko|en",
+            "subject.job.diplomat.fr|en",
+            "subject.job.diplomat.fi|en"
+          ],
+          "lookups": 10,
+          "pairBeforeSha256": "6825c0297149f11ba89a7be072f8b92ac28d2a83390807c2048bbfcca37d9946",
+          "pairAfterSha256": "c7c8751ef2b5318159a2424a0ec1da4b5c862c118e95050eed446061e4e5b7c8"
+        }
+      ],
+      "separateExplicitDanishSource": "Two exact Danish-19 English support hint changes and no other fields, native Danish unchanged; no full Danish runtime build.",
+      "notFullBuild": true,
+      "actionsQA": false,
+      "liveVerified": false
+    },
+    "handoff": {
+      "recipient": ":00 / central Actions, Copilot sole active source author",
+      "status": "conditional-draft-only",
+      "required": [
+        "verified typed clues path in correct #794 phase or explicit permitted manual intake",
+        "fresh exclusive reservation and exact base/head source diff",
+        "targeted actual built-game clue and metadata checks, required QA, real owner normal PR approval",
+        "central merge and actual Cloudflare version plus / and /dela/alla-ord, sv/en, iPad/device and existing Hör mapping/playback"
+      ],
+      "media": "No new image/effect/design needed for exact text delta; existing media mappings not measured. No synthesis; no media integration."
+    },
+    "counts": {
+      "previouslySavedFieldsChecked": 2,
+      "newFieldLabels": 2,
+      "previouslyPreparedConditional": 2,
+      "held": 0,
+      "newAuthoredText": 0,
+      "newRecoveredText": 0,
+      "newWords": 0,
+      "newActivationApproval": 0,
+      "activePR": 0,
+      "QA": 0,
+      "main": 0,
+      "live": 0
+    },
+    "next": {
+      "ref": "drafts/clues/en/clue-en-feelings-26-20261222",
+      "head": "82921c7e88d5f4853f3cf218e6183fddf7af6d32",
+      "blob": "476200584bef77edb029907ed245803e97441a39",
+      "contentIds": [
+        "legacy.en.0542:direct",
+        "legacy.en.0545:direct",
+        "legacy.en.0546:direct",
+        "legacy.en.0547:direct",
+        "legacy.en.0550:direct"
+      ]
+    },
+    "originalProof": {
+      "originalBase": "b965098b8e2aa625b3227038302d5f82c441cfcd",
+      "originalHead": "c01b919f5670102920e9c02e8b5cb9896f11533f",
+      "originalTree": "5a914c05e2cb09faadfbfcf63cdd0eb8dde32222",
+      "originalFilePairs": [
+        {
+          "path": "content/source/danish-19.json",
+          "ref": "b965098b8e2aa625b3227038302d5f82c441cfcd",
+          "blob": "8e8a9fbc427b7b237a827403f26796052501126c"
+        },
+        {
+          "path": "content/source/danish-19.json",
+          "ref": "c01b919f5670102920e9c02e8b5cb9896f11533f",
+          "blob": "2e243ed175f08dd20645e48e76a12ac20079ebee"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "ref": "b965098b8e2aa625b3227038302d5f82c441cfcd",
+          "blob": "d2150ccbc8189742c4857e3f2fcab7cb2fd2bcaa"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "ref": "c01b919f5670102920e9c02e8b5cb9896f11533f",
+          "blob": "5d16a32dd88ac2e5db567dc977977780fda158f7"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "ref": "b965098b8e2aa625b3227038302d5f82c441cfcd",
+          "blob": "e8496512927696c71f7ad6498e9f94f4344f48d5"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "ref": "c01b919f5670102920e9c02e8b5cb9896f11533f",
+          "blob": "61316ecd268223ede34f87e3fe00db6b58a4e333"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "ref": "b965098b8e2aa625b3227038302d5f82c441cfcd",
+          "blob": "6424b441d912f46b2712636cc23eb0079f28469f"
+        },
+        {
+          "path": "docs/content-review/current-workstream.json",
+          "ref": "c01b919f5670102920e9c02e8b5cb9896f11533f",
+          "blob": "563fb4707402b2bb43eed4531fec6d0672735539"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "ref": "b965098b8e2aa625b3227038302d5f82c441cfcd",
+          "blob": "6396e45ce7db0eeb52ff321f53062d661ab3682a"
+        },
+        {
+          "path": "docs/content-review/overview-runs.json",
+          "ref": "c01b919f5670102920e9c02e8b5cb9896f11533f",
+          "blob": "2f6ddf2d67f84910f971acb7b37b1c11d4d0f1ba"
+        }
+      ],
+      "originalJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7818026549",
+      "exactOriginalDiff": "two EN hint changes, two linked Danish-19 EN hint changes, two successor records; preserve original historical doc files but do not replay"
+    }
+  }
 }
