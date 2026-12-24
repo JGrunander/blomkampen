@@ -4030,5 +4030,498 @@
     ],
     "sourceComment": 7670486054,
     "note": "Four earlier 70-manifest clothing IDs .0494/.0506/.0513/.0515 have prior-text differences against current main; inspect exact signatures separately, do not blindly promote. The school proposals are visible in source with old text and no matching examined sv draft; recheck peer and actual source."
+  },
+  "recoveryCheckpoint20261224T0616": {
+    "scheduledLocal": "2026-12-24T06:16:00+01:00",
+    "role": ":16 Huvudspelet",
+    "rotation": "Alla språk, återhämtning sv/en först",
+    "main": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "sourceJournal": 8021451776,
+    "latestJournal": 8021538860,
+    "dedup": {
+      "draftClues": 50,
+      "draftVocabulary": 18,
+      "openPRs": 400,
+      "nonDependabotPRFileLists": 373,
+      "relevantJsonBlobs": 479,
+      "retrievalErrors": 0,
+      "otherDraftSameEntryAndField": 0,
+      "activeSourceReservations": "No exact selected primary target reservation found in fresh journal and open PR scan; release reservations remain in force.",
+      "notes": "No competing target primary source change found. #730/#733 target IDs are inventory only; #729/#679 are earlier level/link proposals, not clue-value diffs; #46 merge-base comparison finds stale peer-only changes not the selected native IDs. Keep #46 and old Icelandic/level PRs separate; recheck all peers if any PR advances. #411/#410/#412 older Icelandic start-bank rows not the native EN source change."
+    },
+    "scope": "Existing content only; no release, no PR, no Actions QA, no owner approval. Exact ordinary candidate QA, B1/F and owner/user gates remain mandatory.",
+    "newWords": 0,
+    "newClues": 0,
+    "mainActivated": 0,
+    "liveVerified": 0,
+    "media": {
+      "image": "not newly needed; no change/order",
+      "voice": "existing mapping and live playback must be checked after eventual integration; no synthesis",
+      "effect": "not required",
+      "design": "not required"
+    },
+    "remainingByLanguageCategory": null,
+    "parent": "a63ad7266f19cb1708f768cb87721f546079f477",
+    "parentManifestBlob": "c3c35546f44da17aa91c2b4b59cf696f0d9e6f2b",
+    "historicalSource": {
+      "comment": 7668871294,
+      "originalBase": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+      "originalCatalogBlob": "35187aa6350705f4424e4453e0ce0a576117ca3b",
+      "excludedFrom70PairOriginal": true
+    },
+    "changes": [
+      {
+        "entryId": "legacy.sv.0089",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+        "next": "En söt efterrätt som äts fryst, ofta i en strut eller en liten skål.",
+        "level": "easy",
+        "previousSignature": "4427080b22169d838d30e2777f8ccc8c023f20d33226e63d11f7f56ce45f65e2",
+        "nextSignature": "537baddbebab337abba5a2f0e4fb5e4364f13672fd33cb42b8a47eb173c94f63",
+        "decisionSignatures": {
+          "reviewedEntrySignatures": "4427080b22169d838d30e2777f8ccc8c023f20d33226e63d11f7f56ce45f65e2",
+          "secondReviewSignatures": "4427080b22169d838d30e2777f8ccc8c023f20d33226e63d11f7f56ce45f65e2"
+        },
+        "currentPair": {
+          "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "reviewedPair": {
+          "hint": "En söt efterrätt som äts fryst, ofta i en strut eller en liten skål.",
+          "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+        },
+        "sourceCatalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        "status": "source-delta-prepared-conditional",
+        "reason": "Byter ”serveras” och ”bägare” mot enklare ord. Den vaga låter barnet tänka på något som smälter.",
+        "route": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "localLookupChanges": [
+          "legacy.sv.0089|sv"
+        ]
+      },
+      {
+        "entryId": "legacy.sv.0124",
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln.",
+        "next": "En bit av middagen rullar genom såsen just när barnet ska fånga den med gaffeln.",
+        "level": "medium",
+        "previousSignature": "d62519b0db56dd883602f9710d5086245f37350f6df1143d03d0a693427ca84c",
+        "nextSignature": "4e7058beb944918172abed20eac8948adeca14fcffa5cba9f8a5f241cff51443",
+        "decisionSignatures": {
+          "reviewedEntrySignatures": "d62519b0db56dd883602f9710d5086245f37350f6df1143d03d0a693427ca84c",
+          "secondReviewSignatures": "d62519b0db56dd883602f9710d5086245f37350f6df1143d03d0a693427ca84c"
+        },
+        "currentPair": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+        },
+        "reviewedPair": {
+          "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+          "vagueHint": "En bit av middagen rullar genom såsen just när barnet ska fånga den med gaffeln."
+        },
+        "sourceCatalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        "status": "source-delta-prepared-conditional",
+        "reason": "Kortare mening som behåller ledtrådens rörelse och undviker ”spetsa”.",
+        "route": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "localLookupChanges": [
+          "legacy.sv.0124|sv"
+        ]
+      },
+      {
+        "entryId": "legacy.sv.0126",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+        "next": "Ett bär som oftast är rött när det är moget. Det har många små prickar på utsidan.",
+        "level": "medium",
+        "previousSignature": "c60381f0c5c81cc4503e46bc42a95b5d35ae9b4e50f9381f24d815a36805e39c",
+        "nextSignature": "7224615aec61e75e97c4351cc20f03093cfc8d6ded6d67a67e3d53e5feea0c1a",
+        "decisionSignatures": {
+          "reviewedEntrySignatures": "c60381f0c5c81cc4503e46bc42a95b5d35ae9b4e50f9381f24d815a36805e39c",
+          "secondReviewSignatures": "c60381f0c5c81cc4503e46bc42a95b5d35ae9b4e50f9381f24d815a36805e39c"
+        },
+        "currentPair": {
+          "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "reviewedPair": {
+          "hint": "Ett bär som oftast är rött när det är moget. Det har många små prickar på utsidan.",
+          "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+        },
+        "sourceCatalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        "status": "source-delta-prepared-conditional",
+        "reason": "Byter tekniskt och osäkert formulerade ”fröliknande” mot det synliga kännetecknet.",
+        "route": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "localLookupChanges": [
+          "legacy.sv.0126|sv"
+        ]
+      },
+      {
+        "entryId": "legacy.sv.0128",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+        "next": "Ett litet mörkblått bär som ofta växer på låga plantor i skogen.",
+        "level": "medium",
+        "previousSignature": "8a0e0ca521d59e0e239b451ff34ae571da5ec3897ed23385f06a309361401572",
+        "nextSignature": "be2f8cb6f93fd9368dfb31629ffdccb1da19fc40fb48db55206e1307ab4ebf0c",
+        "decisionSignatures": {
+          "reviewedEntrySignatures": "8a0e0ca521d59e0e239b451ff34ae571da5ec3897ed23385f06a309361401572",
+          "secondReviewSignatures": "8a0e0ca521d59e0e239b451ff34ae571da5ec3897ed23385f06a309361401572"
+        },
+        "currentPair": {
+          "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "reviewedPair": {
+          "hint": "Ett litet mörkblått bär som ofta växer på låga plantor i skogen.",
+          "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+        },
+        "sourceCatalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        "status": "source-delta-prepared-conditional",
+        "reason": "Byter ”vilda ris” och ”hedmark” mot vardagliga ord och behåller miljön.",
+        "route": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "localLookupChanges": [
+          "legacy.sv.0128|sv"
+        ]
+      },
+      {
+        "entryId": "legacy.sv.0129",
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+        "next": "En stor frukt med grönt skal. När man delar den är den oftast röd och full av söt saft.",
+        "level": "medium",
+        "previousSignature": "21dfc57a68142860bdc75bd064cbe0f133fef3d6e0840718f96f94908af2a279",
+        "nextSignature": "6f4adba7faeebbbd717ac5e7180025479f134322c299c2c1f7599e8bebd180f2",
+        "decisionSignatures": {
+          "reviewedEntrySignatures": "21dfc57a68142860bdc75bd064cbe0f133fef3d6e0840718f96f94908af2a279",
+          "secondReviewSignatures": "21dfc57a68142860bdc75bd064cbe0f133fef3d6e0840718f96f94908af2a279"
+        },
+        "currentPair": {
+          "hint": "Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "reviewedPair": {
+          "hint": "En stor frukt med grönt skal. När man delar den är den oftast röd och full av söt saft.",
+          "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+        },
+        "sourceCatalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        "status": "hold-pedagogical-overlap",
+        "reason": "Direktförslaget och oförändrad vag innehåller samma fras 'söt saft'; håll för en mer självständig direkt/vag avgränsning. Inget nytt förslag författat.",
+        "route": [
+          "/",
+          "/dela/alla-ord"
+        ],
+        "localLookupChanges": [
+          "legacy.sv.0129|sv"
+        ]
+      }
+    ],
+    "canonicalPreparation": {
+      "sources": [
+        {
+          "path": "content/source/launch-sv-clue-revisions.json",
+          "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+          "preparedBlob": "0087290c37d0c61923827ed2161a9d2b41654529",
+          "preparedSha256": "d033409405e081e759052b216df9c32377784f5b01ca9e547bd4991d99df2113",
+          "changes": [
+            {
+              "pointer": "/15",
+              "operation": "add",
+              "next": {
+                "entryId": "legacy.sv.0089",
+                "conceptId": "legacy.sv.0089",
+                "displayWord": "GLASS",
+                "previous": {
+                  "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+                  "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+                },
+                "reviewed": {
+                  "hint": "En söt efterrätt som äts fryst, ofta i en strut eller en liten skål.",
+                  "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+                }
+              }
+            },
+            {
+              "pointer": "/16",
+              "operation": "add",
+              "next": {
+                "entryId": "legacy.sv.0124",
+                "conceptId": "legacy.sv.0124",
+                "displayWord": "KÖTTBULLAR",
+                "previous": {
+                  "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+                  "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+                },
+                "reviewed": {
+                  "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+                  "vagueHint": "En bit av middagen rullar genom såsen just när barnet ska fånga den med gaffeln."
+                }
+              }
+            },
+            {
+              "pointer": "/17",
+              "operation": "add",
+              "next": {
+                "entryId": "legacy.sv.0126",
+                "conceptId": "shared-game.strawberry",
+                "displayWord": "JORDGUBBE",
+                "previous": {
+                  "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+                  "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+                },
+                "reviewed": {
+                  "hint": "Ett bär som oftast är rött när det är moget. Det har många små prickar på utsidan.",
+                  "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+                }
+              }
+            },
+            {
+              "pointer": "/18",
+              "operation": "add",
+              "next": {
+                "entryId": "legacy.sv.0128",
+                "conceptId": "legacy.sv.0128",
+                "displayWord": "BLÅBÄR",
+                "previous": {
+                  "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+                  "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+                },
+                "reviewed": {
+                  "hint": "Ett litet mörkblått bär som ofta växer på låga plantor i skogen.",
+                  "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "preparedBlob": "2e65004ce5cb620aa253bf2b56aabc58fed81e36",
+          "preparedSha256": "c0584a003ae063edd43b0b45f7b1403d352db87b6d63a1f33c593570d0ee2357",
+          "changes": [
+            {
+              "pointer": "/entries/49",
+              "operation": "add",
+              "next": {
+                "entryId": "legacy.sv.0089",
+                "previous": {
+                  "reviewedEntrySignatures": "4427080b22169d838d30e2777f8ccc8c023f20d33226e63d11f7f56ce45f65e2",
+                  "secondReviewSignatures": "4427080b22169d838d30e2777f8ccc8c023f20d33226e63d11f7f56ce45f65e2"
+                },
+                "current": "537baddbebab337abba5a2f0e4fb5e4364f13672fd33cb42b8a47eb173c94f63",
+                "historicalComparisonSignature": "4427080b22169d838d30e2777f8ccc8c023f20d33226e63d11f7f56ce45f65e2",
+                "decision": "Byter ”serveras” och ”bägare” mot enklare ord. Den vaga låter barnet tänka på något som smälter."
+              }
+            },
+            {
+              "pointer": "/entries/50",
+              "operation": "add",
+              "next": {
+                "entryId": "legacy.sv.0124",
+                "previous": {
+                  "reviewedEntrySignatures": "d62519b0db56dd883602f9710d5086245f37350f6df1143d03d0a693427ca84c",
+                  "secondReviewSignatures": "d62519b0db56dd883602f9710d5086245f37350f6df1143d03d0a693427ca84c"
+                },
+                "current": "4e7058beb944918172abed20eac8948adeca14fcffa5cba9f8a5f241cff51443",
+                "historicalComparisonSignature": "d62519b0db56dd883602f9710d5086245f37350f6df1143d03d0a693427ca84c",
+                "decision": "Kortare mening som behåller ledtrådens rörelse och undviker ”spetsa”."
+              }
+            },
+            {
+              "pointer": "/entries/51",
+              "operation": "add",
+              "next": {
+                "entryId": "legacy.sv.0126",
+                "previous": {
+                  "reviewedEntrySignatures": "c60381f0c5c81cc4503e46bc42a95b5d35ae9b4e50f9381f24d815a36805e39c",
+                  "secondReviewSignatures": "c60381f0c5c81cc4503e46bc42a95b5d35ae9b4e50f9381f24d815a36805e39c"
+                },
+                "current": "7224615aec61e75e97c4351cc20f03093cfc8d6ded6d67a67e3d53e5feea0c1a",
+                "historicalComparisonSignature": "c60381f0c5c81cc4503e46bc42a95b5d35ae9b4e50f9381f24d815a36805e39c",
+                "decision": "Byter tekniskt och osäkert formulerade ”fröliknande” mot det synliga kännetecknet."
+              }
+            },
+            {
+              "pointer": "/entries/52",
+              "operation": "add",
+              "next": {
+                "entryId": "legacy.sv.0128",
+                "previous": {
+                  "reviewedEntrySignatures": "8a0e0ca521d59e0e239b451ff34ae571da5ec3897ed23385f06a309361401572",
+                  "secondReviewSignatures": "8a0e0ca521d59e0e239b451ff34ae571da5ec3897ed23385f06a309361401572"
+                },
+                "current": "be2f8cb6f93fd9368dfb31629ffdccb1da19fc40fb48db55206e1307ab4ebf0c",
+                "historicalComparisonSignature": "8a0e0ca521d59e0e239b451ff34ae571da5ec3897ed23385f06a309361401572",
+                "decision": "Byter ”vilda ris” och ”hedmark” mot vardagliga ord och behåller miljön."
+              }
+            }
+          ]
+        }
+      ],
+      "scope": "Exact prepared per-file append recipe on current main, no canonical source file edited. Four entries only. Prepared blobs are separate conditional projections, not commits or actual intakes.",
+      "materializationReady": false,
+      "fullBankDependency": "Receiver must run complete bank/level/signature and existing Danish 76/77 baseline checks; no copy of historic hashes and no test changes. Any actual stale dependency goes hold.",
+      "unchangedOriginalEntries": 7
+    },
+    "verification": {
+      "status": "PASS targeted deterministic projection",
+      "currentSource": [
+        {
+          "path": "content/source/existing-review-decisions.json",
+          "blob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        {
+          "path": "scripts/review-existing-content.cjs",
+          "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        {
+          "path": "src/content/exercises.ts",
+          "blob": "894660877a41fcd71137856a7978cd75be774eb8",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        {
+          "path": "scripts/audit-existing-content.cjs",
+          "blob": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        {
+          "path": "scripts/build-content.cjs",
+          "blob": "9a44bea6ea80b385f8ced0e31c2810fa179c474d",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        {
+          "path": "scripts/danish-77-check.cjs",
+          "blob": "ff1fea4cde1a0dfa4024962f064a9d37d4f3a851",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        {
+          "path": "scripts/danish-76-check.cjs",
+          "blob": "8ddb412d27d420d30273df586fe57c38d753dbea",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        {
+          "path": "scripts/danish-123.cjs",
+          "blob": "15e9eea40ad2020ca91efc5346c0d0b5b1cccdf4",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        },
+        {
+          "path": "content/source/danish-123.json",
+          "blob": "c1c4f4ac439383bca6bc34fe04c55952fb50573a",
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d"
+        }
+      ],
+      "entries": 100,
+      "lookups": 1000,
+      "changedLookups": [
+        {
+          "key": "legacy.sv.0089|sv",
+          "before": {
+            "hint": "En fryst, söt efterrätt som ofta serveras i strut eller bägare.",
+            "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+          },
+          "after": {
+            "hint": "En söt efterrätt som äts fryst, ofta i en strut eller en liten skål.",
+            "vagueHint": "Kan skopas till kulor, men blir snart rinnande om den lämnas framme."
+          }
+        },
+        {
+          "key": "legacy.sv.0124|sv",
+          "before": {
+            "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+            "vagueHint": "I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln."
+          },
+          "after": {
+            "hint": "Små bollar av kryddad köttfärs som steks eller kokas.",
+            "vagueHint": "En bit av middagen rullar genom såsen just när barnet ska fånga den med gaffeln."
+          }
+        },
+        {
+          "key": "legacy.sv.0126|sv",
+          "before": {
+            "hint": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+            "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+          },
+          "after": {
+            "hint": "Ett bär som oftast är rött när det är moget. Det har många små prickar på utsidan.",
+            "vagueHint": "På kalaset får den röda frukten en plats ovanpå den vita grädden."
+          }
+        },
+        {
+          "key": "legacy.sv.0128|sv",
+          "before": {
+            "hint": "Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.",
+            "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+          },
+          "after": {
+            "hint": "Ett litet mörkblått bär som ofta växer på låga plantor i skogen.",
+            "vagueHint": "Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar."
+          }
+        }
+      ],
+      "unchangedLookups": 996,
+      "allOtherLookupsIdentical": true,
+      "nonCluePropertiesIdentical": true,
+      "heldUnchanged": true,
+      "idempotent": true,
+      "originalReportExactFivePairsAndPrefixHashes": true,
+      "staleAndDuplicateRejected": true,
+      "decisionSignaturesMatched": 5,
+      "completeBuild": false,
+      "live": false,
+      "limits": "targeted raw catalogue + exact Danish 123 semantic overlay + existing launch adapter; not complete generated bank or browser QA"
+    },
+    "next": {
+      "ref": "drafts/clues/sv/clue-sv-food-coordinated-20261222-1116",
+      "entryIds": [
+        "shared.extra.hamburger.sv",
+        "shared.expression.potato-gratin.sv",
+        "shared.expression.fruit-salad.sv",
+        "shared.expression.tomato-soup.sv"
+      ],
+      "note": "Inspect remaining exact entries without duplication; tomato-soup stays hold pending original pedagogical review. Preserve other seven entries."
+    }
   }
 }
