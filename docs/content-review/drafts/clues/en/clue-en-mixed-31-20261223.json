@@ -1616,5 +1616,896 @@
       "checkpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7968287908"
     },
     "remainingByCategoryLanguage": "ej mätt"
+  },
+  "recoveryCheckpoint20261224T1116": {
+    "scheduledLocal": "2026-12-24T11:16:00+01:00",
+    "role": ":16 Huvudspel",
+    "rotation": "Udda timme, Svenska/Engelska – endast återhämtning",
+    "main": "a59f30e925a764962940788e00b29546ee0b81d2",
+    "previousDraftHead": "7f10968645a5d23e734ff34e230da4318d0b5cbb",
+    "previousManifestBlob": "3928d6c96ac231b77c8a6a310bd42a138ae44617",
+    "journalReadThrough": 8029389850,
+    "previousOwnCheckpoint": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8028099373",
+    "status": "conditional-source-handoff-await-receiver",
+    "recoveredExistingDirectFields": 2,
+    "retainedReviewedDirect": 18,
+    "retainedReviewedVague": 20,
+    "newAuthoredText": 0,
+    "newWords": 0,
+    "conditionalFieldIds": [
+      "legacy.en.0609",
+      "legacy.en.0611"
+    ],
+    "holdFields": [],
+    "sourceProof": [
+      {
+        "path": "content/source/danish-29.json",
+        "baseBlob": "d01d3c9c5af9fb72b04a29360ba3c0da49aa095a",
+        "originalBaseBlob": "4ee273afc98e3021379b5dc15f07f51b3b2e81bd",
+        "originalHeadBlob": "53fde76d0ffcb46bff2070db2b7fd0fadb13aa11",
+        "preparedBlob": "9583139cac94e87e6c5d39abd0ad571cf6e92e7e",
+        "preparedSha256": "366d1e072243b232bb75e889ea50c5a333eb4f74e15c5395993d1b3b0123557b",
+        "changes": [
+          {
+            "pointer": "/entries/8/pairs/en/hint",
+            "previous": "Cream that protects against the sun.",
+            "next": "A cream or lotion put on the skin to help protect it from the sun.",
+            "currentPointer": "/entries/8/pairs/en/hint",
+            "target": "legacy.en.0609",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/entries/9/pairs/en/hint",
+            "previous": "Tower with a light that guides ships.",
+            "next": "A tall tower with a powerful light that helps guide ships near the coast.",
+            "currentPointer": "/entries/9/pairs/en/hint",
+            "target": "legacy.en.0611",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "originalBaseBlob": "45537cf1a370b117bac168a783a09572f8a41775",
+        "originalHeadBlob": "a090a5914f636f669c1901e1126035792e704c1f",
+        "preparedBlob": "a3c00696bb0ff12aa8d95a826ca08ec367df6163",
+        "preparedSha256": "db28c87ddf14583159028d3e759915b6e98953bdd3ac50f38b7841c860d069c3",
+        "changes": [
+          {
+            "pointer": "/515/hint",
+            "previous": "Cream that protects against the sun",
+            "next": "A cream or lotion put on the skin to help protect it from the sun.",
+            "currentPointer": "/515/hint",
+            "target": "legacy.en.0609",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/516/hint",
+            "previous": "Tower with a light that guides ships",
+            "next": "A tall tower with a powerful light that helps guide ships near the coast.",
+            "currentPointer": "/516/hint",
+            "target": "legacy.en.0611",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/icelandic-22.json",
+        "baseBlob": "1891ba048d7dcdbb0104002f4ebff63ff556af38",
+        "originalBaseBlob": "35f61e1975fecafa266c71afa7c1312292b2b063",
+        "originalHeadBlob": "d6914a19397243693d0cc95e10d2f35335a02af9",
+        "preparedBlob": "34630e876856db4da4fa28e6732ea0cd5ef16f07",
+        "preparedSha256": "b9d1904342b1cd8011ae0374d35ae4cf824fd93257f6fe2ee0189b4a437fc25b",
+        "changes": [
+          {
+            "pointer": "/rows/20/hintTranslations/en/hint",
+            "previous": "Cream that protects against the sun",
+            "next": "A cream or lotion put on the skin to help protect it from the sun.",
+            "currentPointer": "/rows/20/hintTranslations/en/hint",
+            "target": "legacy.en.0609",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/rows/22/hintTranslations/en/hint",
+            "previous": "Tower with a light that guides ships",
+            "next": "A tall tower with a powerful light that helps guide ships near the coast.",
+            "currentPointer": "/rows/22/hintTranslations/en/hint",
+            "target": "legacy.en.0611",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalBaseBlob": "b5de67142e030bb87d39e4d99cbcb9df9284f79c",
+        "originalHeadBlob": "02de23376cc7fc9e16ac254bde674a7c85647370",
+        "preparedBlob": "0da6a4ef94f617238af569190837dce54b586dcf",
+        "preparedSha256": "ad15d8468f491924616898f39d467ddfa91854b480141e877dc6cc8784d0863a",
+        "changes": [
+          {
+            "pointer": "/entries/166",
+            "next": {
+              "entryId": "legacy.en.0609",
+              "previous": {
+                "reviewedEntrySignatures": "bd6e7c246dea6ae979dbaafce49f374507111a38f06cd69f69fc6967b06e85e2",
+                "secondReviewSignatures": "bd6e7c246dea6ae979dbaafce49f374507111a38f06cd69f69fc6967b06e85e2"
+              },
+              "current": "6f56109489c9d7e80c718098318827dd6adcbbe897e15dad02f4e5dadcb799df",
+              "historicalComparisonSignature": "bd6e7c246dea6ae979dbaafce49f374507111a38f06cd69f69fc6967b06e85e2",
+              "decision": "Ersätter meningsfragmentet med en fullständig barnvänlig direktdefinition av solskydd som kräm eller lotion på huden; den separata strandsituationen behålls som vag ledtråd."
+            },
+            "currentPointer": "/entries/49",
+            "target": "legacy.en.0609",
+            "operation": "add"
+          },
+          {
+            "pointer": "/entries/167",
+            "next": {
+              "entryId": "legacy.en.0611",
+              "previous": {
+                "reviewedEntrySignatures": "e42849fcffd81d1f3d604a19fae9f2d65483ff8958441e205ca0809af9dec92f",
+                "secondReviewSignatures": "e42849fcffd81d1f3d604a19fae9f2d65483ff8958441e205ca0809af9dec92f"
+              },
+              "current": "04374380e4b2c1e9fd7c2c0ca6920883dbb0e39ed010cbbb191e69a0ccea7dd4",
+              "historicalComparisonSignature": "e42849fcffd81d1f3d604a19fae9f2d65483ff8958441e205ca0809af9dec92f",
+              "decision": "Ersätter meningsfragmentet med en fullständig barnvänlig direktdefinition av ett högt torn vars starka ljus vägleder fartyg nära kusten; den separata sjöfararsituationen behålls som vag ledtråd."
+            },
+            "currentPointer": "/entries/50",
+            "target": "legacy.en.0611",
+            "operation": "add"
+          }
+        ]
+      }
+    ],
+    "fullHistoricalSourceProof": [
+      {
+        "path": "content/source/danish-29.json",
+        "baseBlob": "d01d3c9c5af9fb72b04a29360ba3c0da49aa095a",
+        "originalBaseBlob": "4ee273afc98e3021379b5dc15f07f51b3b2e81bd",
+        "originalHeadBlob": "53fde76d0ffcb46bff2070db2b7fd0fadb13aa11",
+        "preparedBlob": "9583139cac94e87e6c5d39abd0ad571cf6e92e7e",
+        "preparedSha256": "366d1e072243b232bb75e889ea50c5a333eb4f74e15c5395993d1b3b0123557b",
+        "changes": [
+          {
+            "pointer": "/entries/8/pairs/en/hint",
+            "previous": "Cream that protects against the sun.",
+            "next": "A cream or lotion put on the skin to help protect it from the sun.",
+            "currentPointer": "/entries/8/pairs/en/hint",
+            "target": "legacy.en.0609",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/entries/9/pairs/en/hint",
+            "previous": "Tower with a light that guides ships.",
+            "next": "A tall tower with a powerful light that helps guide ships near the coast.",
+            "currentPointer": "/entries/9/pairs/en/hint",
+            "target": "legacy.en.0611",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "originalBaseBlob": "45537cf1a370b117bac168a783a09572f8a41775",
+        "originalHeadBlob": "a090a5914f636f669c1901e1126035792e704c1f",
+        "preparedBlob": "a3c00696bb0ff12aa8d95a826ca08ec367df6163",
+        "preparedSha256": "db28c87ddf14583159028d3e759915b6e98953bdd3ac50f38b7841c860d069c3",
+        "changes": [
+          {
+            "pointer": "/515/hint",
+            "previous": "Cream that protects against the sun",
+            "next": "A cream or lotion put on the skin to help protect it from the sun.",
+            "currentPointer": "/515/hint",
+            "target": "legacy.en.0609",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/516/hint",
+            "previous": "Tower with a light that guides ships",
+            "next": "A tall tower with a powerful light that helps guide ships near the coast.",
+            "currentPointer": "/516/hint",
+            "target": "legacy.en.0611",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/icelandic-22.json",
+        "baseBlob": "1891ba048d7dcdbb0104002f4ebff63ff556af38",
+        "originalBaseBlob": "35f61e1975fecafa266c71afa7c1312292b2b063",
+        "originalHeadBlob": "d6914a19397243693d0cc95e10d2f35335a02af9",
+        "preparedBlob": "34630e876856db4da4fa28e6732ea0cd5ef16f07",
+        "preparedSha256": "b9d1904342b1cd8011ae0374d35ae4cf824fd93257f6fe2ee0189b4a437fc25b",
+        "changes": [
+          {
+            "pointer": "/rows/20/hintTranslations/en/hint",
+            "previous": "Cream that protects against the sun",
+            "next": "A cream or lotion put on the skin to help protect it from the sun.",
+            "currentPointer": "/rows/20/hintTranslations/en/hint",
+            "target": "legacy.en.0609",
+            "operation": "replace"
+          },
+          {
+            "pointer": "/rows/22/hintTranslations/en/hint",
+            "previous": "Tower with a light that guides ships",
+            "next": "A tall tower with a powerful light that helps guide ships near the coast.",
+            "currentPointer": "/rows/22/hintTranslations/en/hint",
+            "target": "legacy.en.0611",
+            "operation": "replace"
+          }
+        ]
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "originalBaseBlob": "b5de67142e030bb87d39e4d99cbcb9df9284f79c",
+        "originalHeadBlob": "02de23376cc7fc9e16ac254bde674a7c85647370",
+        "preparedBlob": "0da6a4ef94f617238af569190837dce54b586dcf",
+        "preparedSha256": "ad15d8468f491924616898f39d467ddfa91854b480141e877dc6cc8784d0863a",
+        "changes": [
+          {
+            "pointer": "/entries/166",
+            "next": {
+              "entryId": "legacy.en.0609",
+              "previous": {
+                "reviewedEntrySignatures": "bd6e7c246dea6ae979dbaafce49f374507111a38f06cd69f69fc6967b06e85e2",
+                "secondReviewSignatures": "bd6e7c246dea6ae979dbaafce49f374507111a38f06cd69f69fc6967b06e85e2"
+              },
+              "current": "6f56109489c9d7e80c718098318827dd6adcbbe897e15dad02f4e5dadcb799df",
+              "historicalComparisonSignature": "bd6e7c246dea6ae979dbaafce49f374507111a38f06cd69f69fc6967b06e85e2",
+              "decision": "Ersätter meningsfragmentet med en fullständig barnvänlig direktdefinition av solskydd som kräm eller lotion på huden; den separata strandsituationen behålls som vag ledtråd."
+            },
+            "currentPointer": "/entries/49",
+            "target": "legacy.en.0609",
+            "operation": "add"
+          },
+          {
+            "pointer": "/entries/167",
+            "next": {
+              "entryId": "legacy.en.0611",
+              "previous": {
+                "reviewedEntrySignatures": "e42849fcffd81d1f3d604a19fae9f2d65483ff8958441e205ca0809af9dec92f",
+                "secondReviewSignatures": "e42849fcffd81d1f3d604a19fae9f2d65483ff8958441e205ca0809af9dec92f"
+              },
+              "current": "04374380e4b2c1e9fd7c2c0ca6920883dbb0e39ed010cbbb191e69a0ccea7dd4",
+              "historicalComparisonSignature": "e42849fcffd81d1f3d604a19fae9f2d65483ff8958441e205ca0809af9dec92f",
+              "decision": "Ersätter meningsfragmentet med en fullständig barnvänlig direktdefinition av ett högt torn vars starka ljus vägleder fartyg nära kusten; den separata sjöfararsituationen behålls som vag ledtråd."
+            },
+            "currentPointer": "/entries/50",
+            "target": "legacy.en.0611",
+            "operation": "add"
+          }
+        ]
+      }
+    ],
+    "signatureAndLevelProof": [
+      {
+        "entryId": "legacy.en.0602",
+        "before": "a3b79576417b73077ac656629c5ec6ba55aaaf833e6966fdb191a1bfe9eae754",
+        "after": "a3b79576417b73077ac656629c5ec6ba55aaaf833e6966fdb191a1bfe9eae754",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.en.0603",
+        "before": "67c29f037ab55fa3e4d5769ecb8360b8113f5ffd6978391dec5b21b11675471d",
+        "after": "67c29f037ab55fa3e4d5769ecb8360b8113f5ffd6978391dec5b21b11675471d",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0604",
+        "before": "b723c1d7be047b38b85cfc6fb696533f115f2e974bfde5ca0ff653d3393cea70",
+        "after": "b723c1d7be047b38b85cfc6fb696533f115f2e974bfde5ca0ff653d3393cea70",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0605",
+        "before": "7900ca2c530cc56190d2bfb54e5e6ca44d5596289aa6a9067cc8d4a9f05fd7a4",
+        "after": "7900ca2c530cc56190d2bfb54e5e6ca44d5596289aa6a9067cc8d4a9f05fd7a4",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0606",
+        "before": "b884acfb88282871ede313c49dea8b07e9910904de50ecc1f6f1b4decb4dce22",
+        "after": "b884acfb88282871ede313c49dea8b07e9910904de50ecc1f6f1b4decb4dce22",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0607",
+        "before": "74f488a986e7747d6f1fe40b53179a6c0cb707358d33d7ceb730643974250cf2",
+        "after": "74f488a986e7747d6f1fe40b53179a6c0cb707358d33d7ceb730643974250cf2",
+        "retained": true,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0608",
+        "before": "4494020ff30039d55ce95a768ba963e2ac35153467dfdbb8963a1e3bec1fb02c",
+        "after": "4494020ff30039d55ce95a768ba963e2ac35153467dfdbb8963a1e3bec1fb02c",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0609",
+        "before": "bd6e7c246dea6ae979dbaafce49f374507111a38f06cd69f69fc6967b06e85e2",
+        "after": "6f56109489c9d7e80c718098318827dd6adcbbe897e15dad02f4e5dadcb799df",
+        "retained": false,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0610",
+        "before": "057ac72abd9226b918f3488faccadc3ac5a28f4404c857bbf082838e403a5fbf",
+        "after": "057ac72abd9226b918f3488faccadc3ac5a28f4404c857bbf082838e403a5fbf",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0611",
+        "before": "e42849fcffd81d1f3d604a19fae9f2d65483ff8958441e205ca0809af9dec92f",
+        "after": "04374380e4b2c1e9fd7c2c0ca6920883dbb0e39ed010cbbb191e69a0ccea7dd4",
+        "retained": false,
+        "historicalLevel": "hard",
+        "currentLevel": "hard"
+      },
+      {
+        "entryId": "legacy.en.0613",
+        "before": "9ec07a58dee46fcfe1ab56991d729947d7e81e44e3fe2e9bad0bd22c76667eb4",
+        "after": "9ec07a58dee46fcfe1ab56991d729947d7e81e44e3fe2e9bad0bd22c76667eb4",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.en.0614",
+        "before": "21b48193769c8e0f300585ba534eb96e199403c9b1c639773d2d333a1907c375",
+        "after": "21b48193769c8e0f300585ba534eb96e199403c9b1c639773d2d333a1907c375",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0615",
+        "before": "e2f8d063107eadb105b3c5ec766f26dadd48d38acd7a27e08099ea86a39ae6e0",
+        "after": "e2f8d063107eadb105b3c5ec766f26dadd48d38acd7a27e08099ea86a39ae6e0",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.en.0616",
+        "before": "cb215c2ed826cb9d98324e542d461a28af63cb97c104c1fe362301303efd3198",
+        "after": "cb215c2ed826cb9d98324e542d461a28af63cb97c104c1fe362301303efd3198",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0617",
+        "before": "dd2ed73165b79f44c91718b6299ce845444911c2125e21ea501975bf2f67b9fa",
+        "after": "dd2ed73165b79f44c91718b6299ce845444911c2125e21ea501975bf2f67b9fa",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0618",
+        "before": "a2317640baa347ee9e90983ac969fe6cad22a330a1089a428d85eb1a679e8089",
+        "after": "a2317640baa347ee9e90983ac969fe6cad22a330a1089a428d85eb1a679e8089",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0619",
+        "before": "a0a8b22c3943f81777ef8837b8d69248253e83f90b248ff0cb33fc1b9fadfe2d",
+        "after": "a0a8b22c3943f81777ef8837b8d69248253e83f90b248ff0cb33fc1b9fadfe2d",
+        "retained": true,
+        "historicalLevel": "easy",
+        "currentLevel": "easy"
+      },
+      {
+        "entryId": "legacy.en.0620",
+        "before": "cb5c03b418c2f2b8de6f4e8be197c61befcfb2fe330b9c3048fbb0dce0cf47e9",
+        "after": "cb5c03b418c2f2b8de6f4e8be197c61befcfb2fe330b9c3048fbb0dce0cf47e9",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.en.0621",
+        "before": "2c8e56b75c478fef38dca49b392df13ca40da5c1a0cdc32359e796865fee4801",
+        "after": "2c8e56b75c478fef38dca49b392df13ca40da5c1a0cdc32359e796865fee4801",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      },
+      {
+        "entryId": "legacy.en.0622",
+        "before": "137173071690724cb7947cc0c40e4e802eec514a7dc390cb59402183e80168dc",
+        "after": "137173071690724cb7947cc0c40e4e802eec514a7dc390cb59402183e80168dc",
+        "retained": true,
+        "historicalLevel": "medium",
+        "currentLevel": "medium"
+      }
+    ],
+    "rawPeerProjection": [
+      {
+        "entryId": "legacy.en.0609",
+        "pointer": "/hint",
+        "previous": "Cream that protects against the sun",
+        "next": "A cream or lotion put on the skin to help protect it from the sun."
+      },
+      {
+        "entryId": "legacy.en.0611",
+        "pointer": "/hint",
+        "previous": "Tower with a light that guides ships",
+        "next": "A tall tower with a powerful light that helps guide ships near the coast."
+      },
+      {
+        "entryId": "legacy.sr.0607",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Cream that protects against the sun",
+        "next": "A cream or lotion put on the skin to help protect it from the sun."
+      },
+      {
+        "entryId": "legacy.sr.0609",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Tower with a light that guides ships",
+        "next": "A tall tower with a powerful light that helps guide ships near the coast."
+      },
+      {
+        "entryId": "extension.fr.en.0609",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Cream that protects against the sun",
+        "next": "A cream or lotion put on the skin to help protect it from the sun."
+      },
+      {
+        "entryId": "extension.fr.en.0611",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Tower with a light that guides ships",
+        "next": "A tall tower with a powerful light that helps guide ships near the coast."
+      },
+      {
+        "entryId": "shared.extra.sunscreen.sv",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Cream that protects against the sun",
+        "next": "A cream or lotion put on the skin to help protect it from the sun."
+      },
+      {
+        "entryId": "shared.next.sunscreen.de",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Cream that protects against the sun",
+        "next": "A cream or lotion put on the skin to help protect it from the sun."
+      },
+      {
+        "entryId": "shared.next.sunscreen.es",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Cream that protects against the sun",
+        "next": "A cream or lotion put on the skin to help protect it from the sun."
+      },
+      {
+        "entryId": "shared.next.sunscreen.zh-Hans",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Cream that protects against the sun",
+        "next": "A cream or lotion put on the skin to help protect it from the sun."
+      },
+      {
+        "entryId": "shared.next.sunscreen.ja",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Cream that protects against the sun",
+        "next": "A cream or lotion put on the skin to help protect it from the sun."
+      },
+      {
+        "entryId": "shared.next.sunscreen.ko",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Cream that protects against the sun",
+        "next": "A cream or lotion put on the skin to help protect it from the sun."
+      },
+      {
+        "entryId": "shared.extra.lighthouse.sv",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Tower with a light that guides ships",
+        "next": "A tall tower with a powerful light that helps guide ships near the coast."
+      },
+      {
+        "entryId": "shared.next.lighthouse.de",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Tower with a light that guides ships",
+        "next": "A tall tower with a powerful light that helps guide ships near the coast."
+      },
+      {
+        "entryId": "shared.next.lighthouse.es",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Tower with a light that guides ships",
+        "next": "A tall tower with a powerful light that helps guide ships near the coast."
+      },
+      {
+        "entryId": "shared.next.lighthouse.zh-Hans",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Tower with a light that guides ships",
+        "next": "A tall tower with a powerful light that helps guide ships near the coast."
+      },
+      {
+        "entryId": "shared.next.lighthouse.ja",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Tower with a light that guides ships",
+        "next": "A tall tower with a powerful light that helps guide ships near the coast."
+      },
+      {
+        "entryId": "shared.next.lighthouse.ko",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Tower with a light that guides ships",
+        "next": "A tall tower with a powerful light that helps guide ships near the coast."
+      },
+      {
+        "entryId": "shared.extra.sunscreen.fi",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Cream that protects against the sun",
+        "next": "A cream or lotion put on the skin to help protect it from the sun."
+      },
+      {
+        "entryId": "shared.extra.lighthouse.fi",
+        "pointer": "/hintTranslations/en/hint",
+        "previous": "Tower with a light that guides ships",
+        "next": "A tall tower with a powerful light that helps guide ships near the coast."
+      }
+    ],
+    "partialLookupProof": [
+      {
+        "key": "legacy.en.0609|en",
+        "previous": {
+          "hint": "Cream that protects against the sun",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        },
+        "next": {
+          "hint": "A cream or lotion put on the skin to help protect it from the sun.",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        }
+      },
+      {
+        "key": "legacy.en.0611|en",
+        "previous": {
+          "hint": "Tower with a light that guides ships",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        },
+        "next": {
+          "hint": "A tall tower with a powerful light that helps guide ships near the coast.",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        }
+      },
+      {
+        "key": "legacy.sr.0607|en",
+        "previous": {
+          "hint": "Cream that protects against the sun",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        },
+        "next": {
+          "hint": "A cream or lotion put on the skin to help protect it from the sun.",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        }
+      },
+      {
+        "key": "legacy.sr.0609|en",
+        "previous": {
+          "hint": "Tower with a light that guides ships",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        },
+        "next": {
+          "hint": "A tall tower with a powerful light that helps guide ships near the coast.",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        }
+      },
+      {
+        "key": "extension.fr.en.0609|en",
+        "previous": {
+          "hint": "Cream that protects against the sun",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        },
+        "next": {
+          "hint": "A cream or lotion put on the skin to help protect it from the sun.",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        }
+      },
+      {
+        "key": "extension.fr.en.0611|en",
+        "previous": {
+          "hint": "Tower with a light that guides ships",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        },
+        "next": {
+          "hint": "A tall tower with a powerful light that helps guide ships near the coast.",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        }
+      },
+      {
+        "key": "shared.extra.sunscreen.sv|en",
+        "previous": {
+          "hint": "Cream that protects against the sun",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        },
+        "next": {
+          "hint": "A cream or lotion put on the skin to help protect it from the sun.",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        }
+      },
+      {
+        "key": "shared.next.sunscreen.de|en",
+        "previous": {
+          "hint": "Cream that protects against the sun",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        },
+        "next": {
+          "hint": "A cream or lotion put on the skin to help protect it from the sun.",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        }
+      },
+      {
+        "key": "shared.next.sunscreen.es|en",
+        "previous": {
+          "hint": "Cream that protects against the sun",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        },
+        "next": {
+          "hint": "A cream or lotion put on the skin to help protect it from the sun.",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        }
+      },
+      {
+        "key": "shared.next.sunscreen.zh-Hans|en",
+        "previous": {
+          "hint": "Cream that protects against the sun",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        },
+        "next": {
+          "hint": "A cream or lotion put on the skin to help protect it from the sun.",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        }
+      },
+      {
+        "key": "shared.next.sunscreen.ja|en",
+        "previous": {
+          "hint": "Cream that protects against the sun",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        },
+        "next": {
+          "hint": "A cream or lotion put on the skin to help protect it from the sun.",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        }
+      },
+      {
+        "key": "shared.next.sunscreen.ko|en",
+        "previous": {
+          "hint": "Cream that protects against the sun",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        },
+        "next": {
+          "hint": "A cream or lotion put on the skin to help protect it from the sun.",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        }
+      },
+      {
+        "key": "shared.extra.lighthouse.sv|en",
+        "previous": {
+          "hint": "Tower with a light that guides ships",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        },
+        "next": {
+          "hint": "A tall tower with a powerful light that helps guide ships near the coast.",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        }
+      },
+      {
+        "key": "shared.next.lighthouse.de|en",
+        "previous": {
+          "hint": "Tower with a light that guides ships",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        },
+        "next": {
+          "hint": "A tall tower with a powerful light that helps guide ships near the coast.",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        }
+      },
+      {
+        "key": "shared.next.lighthouse.es|en",
+        "previous": {
+          "hint": "Tower with a light that guides ships",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        },
+        "next": {
+          "hint": "A tall tower with a powerful light that helps guide ships near the coast.",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        }
+      },
+      {
+        "key": "shared.next.lighthouse.zh-Hans|en",
+        "previous": {
+          "hint": "Tower with a light that guides ships",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        },
+        "next": {
+          "hint": "A tall tower with a powerful light that helps guide ships near the coast.",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        }
+      },
+      {
+        "key": "shared.next.lighthouse.ja|en",
+        "previous": {
+          "hint": "Tower with a light that guides ships",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        },
+        "next": {
+          "hint": "A tall tower with a powerful light that helps guide ships near the coast.",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        }
+      },
+      {
+        "key": "shared.next.lighthouse.ko|en",
+        "previous": {
+          "hint": "Tower with a light that guides ships",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        },
+        "next": {
+          "hint": "A tall tower with a powerful light that helps guide ships near the coast.",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        }
+      },
+      {
+        "key": "shared.extra.sunscreen.fi|en",
+        "previous": {
+          "hint": "Cream that protects against the sun",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        },
+        "next": {
+          "hint": "A cream or lotion put on the skin to help protect it from the sun.",
+          "vagueHint": "Before a sunny day at the beach, you spread this from a bottle or tube onto your skin."
+        }
+      },
+      {
+        "key": "shared.extra.lighthouse.fi|en",
+        "previous": {
+          "hint": "Tower with a light that guides ships",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        },
+        "next": {
+          "hint": "A tall tower with a powerful light that helps guide ships near the coast.",
+          "vagueHint": "A light signal helps sailors recognise the coast."
+        }
+      }
+    ],
+    "localTests": {
+      "rawConceptSupportClosure": 231,
+      "editorialCorrections": 213,
+      "allSignaturesVerified": 20,
+      "exactHistoricalSourceProjectionBlobs": 4,
+      "scope": "Actual current applyCorrections, applyPublishedClueRevisions and exerciseHint over raw concept/support peers. Exact source field and SHA1/SHA256 projections, not full generated catalog, adapter build, GitHub QA or browser/live.",
+      "currentAdapterBlobs": {
+        "scripts/review-existing-content.cjs": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "scripts/audit-existing-content.cjs": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+        "scripts/build-content.cjs": "9a44bea6ea80b385f8ced0e31c2810fa179c474d",
+        "src/content/exercises.ts": "894660877a41fcd71137856a7978cd75be774eb8",
+        "scripts/danish-123.cjs": "15e9eea40ad2020ca91efc5346c0d0b5b1cccdf4",
+        "scripts/danish-43.cjs": "50956cf4dd419d43f69625a86306545c310e0d91",
+        "scripts/danish-44.cjs": "5b16515fa17add7ef207b3624d68a3417fc36338",
+        "scripts/danish-90.cjs": "cd051262455728d59d49fafa63f92f0558801ba1",
+        "scripts/norwegian-bokmal-68.cjs": "8ca01fd2691ba08eb0a967168c0d7383d26e1878",
+        "scripts/norwegian-bokmal-73.cjs": "43124e794c1b8a9e21253ea5f263a2ec64a7bfb9",
+        "scripts/danish-29.cjs": "3be1868948621c501a923644cc4f695710d21b6d",
+        "scripts/icelandic-ordinary-source-adapter.cjs": "fc0e341bc67180406571413c9792201751f8c077",
+        "scripts/plan-icelandic-ordinary-import.cjs": "ab0f38c4c6d70206f4536b2a6099bc1a320fde1f"
+      },
+      "selectedMirrorRows": [
+        {
+          "path": "content/source/danish-29.json",
+          "entryId": "danish.things.012",
+          "conceptId": "shared.extra.sunscreen",
+          "sourceEntryId": "legacy.en.0609",
+          "sourceAnswer": "SUNSCREEN"
+        },
+        {
+          "path": "content/source/danish-29.json",
+          "entryId": "danish.things.014",
+          "conceptId": "shared.extra.lighthouse",
+          "sourceEntryId": "legacy.en.0611",
+          "sourceAnswer": "LIGHTHOUSE"
+        },
+        {
+          "path": "content/source/icelandic-22.json",
+          "entryId": "is.ordinary.22.21",
+          "conceptId": "shared.extra.sunscreen",
+          "sourceEntryId": "legacy.en.0609",
+          "sourceAnswer": "SUNSCREEN",
+          "isCurrentPilotSelected": true,
+          "swedishLink": {
+            "sourceConceptId": "shared.extra.sunscreen",
+            "targetEntryId": "shared.extra.sunscreen.sv",
+            "targetConceptId": "shared.extra.sunscreen",
+            "targetPrimaryAnswer": "SOLKRÄM",
+            "reviewReference": "docs/content-review/icelandic-reviewed-95-20261205.md"
+          }
+        },
+        {
+          "path": "content/source/icelandic-22.json",
+          "entryId": "is.ordinary.22.23",
+          "conceptId": "shared.extra.lighthouse",
+          "sourceEntryId": "legacy.en.0611",
+          "sourceAnswer": "LIGHTHOUSE",
+          "isCurrentPilotSelected": false,
+          "swedishLink": null
+        }
+      ],
+      "rawProjectedFields": 20,
+      "partialLookupChanges": 20
+    },
+    "reviewNotes": "SUNSCREEN and LIGHTHOUSE existing direct definitions are factual complete child-readable statements. Separate vague clues retained. 0603, 0606, 0607 withheld in historical source; 0612 already successor and not counted. Danish English mirrors and Icelandic English support exact row identity; 22.21 selected, 22.23 VITI is not selected in current Icelandic Swedish link selection, preserve original source only. No new text.",
+    "dedup": {
+      "clueRefs": 50,
+      "vocabularyRefs": 18,
+      "openPrMetadata": 399,
+      "nonDependabotPrFileLists": 372,
+      "totalPrFileEntries": 3606,
+      "relevantUniqueBlobs": 161,
+      "exactChangeMatchesPerSelectedField": 1,
+      "competingDirectDelta": 0,
+      "competingSameSignature": 0,
+      "pr46ExactMergeBase": "294546f5e1a821044200f9ff0585e424e2498b80",
+      "pr46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "pr46RelevantNativeAndLanguageCorrectionChanges": 0,
+      "pr46RelevantReviewSignatureAdditions": 0,
+      "other": "PR #412/#411/#410/#388 Icelandic review decisions contain VITI scope/reviewedItemIds only; no EN field delta or review decision; PR #729/#679 other Icelandic selected hall entries. No active edit to selected direct targets found."
+    },
+    "sharedFiles": {
+      "jointSelectedB29B30B31andSV35ISHOCKEY": [
+        {
+          "path": "content/source/existing-review/en.json",
+          "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "preparedBlob": "6b93f9102468ec1a11be88b9841249a36f67f2bf",
+          "preparedSha256": "5c9d8acce57a536284df73731f7c713cd8825573cef56f8ad8ac92e0f6d3e7f0",
+          "ids": [
+            "/109/hint",
+            "/111/hint",
+            "/432/hint",
+            "/433/hint",
+            "/515/hint",
+            "/516/hint"
+          ]
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+          "preparedBlob": "b2af645e4907e98bf6175243188ff4878e84aa8d",
+          "preparedSha256": "b2e398ed5c0c7bff796153b7be766c8b07b866ce692ba1771f93dfeb7e92b6d5",
+          "ids": [
+            "legacy.en.0575",
+            "legacy.en.0577",
+            "legacy.en.0598",
+            "legacy.en.0599",
+            "legacy.sv.0462",
+            "legacy.en.0609",
+            "legacy.en.0611"
+          ]
+        }
+      ],
+      "scope": "Read-only combined projection from distinct pointers and unique successors on exact base. Not actual source changes; require new main recheck before handoff."
+    },
+    "media": "No new media required for these existing clue-only changes; no sound/image production or integration. Ordinary media and live verification remain release-stage obligations.",
+    "mainQa": "#803 exact main QA 51545293436 and responsive 51545293337 success; central verify-production 51557517524 success and existing live evidence 8026828680. #798 on authorized 3c57f61378b9ddba0c80d020651f992d503c35f4 draft QA 51559055968 in_progress; :30 owns. No competing PR/QA.",
+    "handoff": "Existing #731 central owner and #794 receiver only after priority reservation and correct stage. Fresh exact main/reservation/dedup, materialize precise typed source delta, full deterministic build, targeted supported-language lookup incl generated peers, mandatory QA and Joakim approval on exact normal PR. Not materialized, not activation approved, not live.",
+    "next": "Existing EN B32 legacy.en.0629 and legacy.en.0633, then B33 legacy.en.0645. Fresh current source / reservation first. For SV already annotated existing packages, continue only with concrete unresolved reviewed source evidence.",
+    "scope": "Metadata-only append to the existing non-publishing draft, original payload preserved; no runtime source or history rewrites."
   }
 }
