@@ -8,7 +8,7 @@
   "role": ":16",
   "owner": ":16",
   "recoveredBy": ":00",
-  "status": "held-for-F-content-policy",
+  "status": "producer-verified-conditional-handoff",
   "activationApproved": false,
   "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
   "source": {
@@ -155,8 +155,10 @@
         "previousBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7816344952"
       },
-      "status": "held-for-F-content-policy",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "role": ":16",
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0527:direct",
@@ -188,8 +190,10 @@
         "previousBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7816344952"
       },
-      "status": "held-for-F-content-policy",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "role": ":16",
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0529:direct",
@@ -221,8 +225,10 @@
         "previousBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7816344952"
       },
-      "status": "held-for-F-content-policy",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "role": ":16",
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0532:direct",
@@ -254,8 +260,687 @@
         "previousBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7816344952"
       },
-      "status": "held-for-F-content-policy",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "role": ":16",
+      "clueLanguage": "en"
     }
-  ]
+  ],
+  "recoveryCheckpoint20261224T0416": {
+    "scheduledLocal": "2026-12-24T04:16:00+01:00",
+    "scope": "Huvudspel :16, even hour recovery of existing exact wording only; sv/en; no new content",
+    "mainVerified": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "priorDraftHead": "50f87c7cbd8703bf7c36355bc32b9da53a88c875",
+    "priorDraftBlob": "62437f39d887c015686ca194939dec4530d72806",
+    "priorJournal": 8017484067,
+    "latestJournalRead": 8018735552,
+    "checkedFields": [
+      {
+        "contentId": "legacy.en.0518:direct",
+        "entryId": "legacy.en.0518",
+        "conceptId": "subject.job.police-officer",
+        "field": "hint",
+        "operation": "replace",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": ":16",
+        "displayWord": "POLICE OFFICER",
+        "acceptedAnswers": [
+          "POLICE OFFICER"
+        ],
+        "gameplayLevel": "hard",
+        "legacyDifficulty": "hard",
+        "previous": "Investigates crimes and helps keep people safe.",
+        "next": "A person trained to help keep people safe, enforce laws and investigate crimes.",
+        "sourceCluePair": {
+          "hint": "Investigates crimes and helps keep people safe.",
+          "vagueHint": "May gather witness statements and look for the person who committed a crime."
+        },
+        "reviewedFieldPair": {
+          "hint": "A person trained to help keep people safe, enforce laws and investigate crimes.",
+          "vagueHint": "May gather witness statements and look for the person who committed a crime."
+        },
+        "catalog": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 169
+        },
+        "editorial": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "index": 278
+        },
+        "levelSource": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": {
+            "word": "POLICE OFFICER",
+            "level": "hard"
+          }
+        },
+        "sourceProof": {
+          "id": "legacy.en.0518",
+          "language": "en",
+          "field": "hint",
+          "before": {
+            "hint": "Investigates crimes and helps keep people safe.",
+            "vagueHint": "May gather witness statements and look for the person who committed a crime."
+          },
+          "after": {
+            "hint": "A person trained to help keep people safe, enforce laws and investigate crimes.",
+            "vagueHint": "May gather witness statements and look for the person who committed a crime."
+          },
+          "beforeSignature": "8c63dca1081aa23d7050263227629916f47775ee3784daf04a7e66a6016a22b5",
+          "afterSignature": "c6327f64321e6898b83f21af4e090ce02a63f19dce2577d1b12133137ea6aff7",
+          "expected": {
+            "reviewedEntrySignatures": "8c63dca1081aa23d7050263227629916f47775ee3784daf04a7e66a6016a22b5",
+            "secondReviewSignatures": "8c63dca1081aa23d7050263227629916f47775ee3784daf04a7e66a6016a22b5"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "41f169075af4466b786afd6801bc6b15dde539bdb47c6dfc023fa0951d3411d2",
+          "pairAfterSha256": "cdec9a476a3af8c21eda9cda3d44ac15bc6b1be959b8fcb8694489b32cf58820",
+          "lookups": 10,
+          "keys": [
+            "legacy.sv.0518|en",
+            "legacy.en.0518|en",
+            "legacy.sr.0518|en",
+            "subject.job.police-officer.de|en",
+            "subject.job.police-officer.es|en",
+            "subject.job.police-officer.zh-Hans|en",
+            "subject.job.police-officer.ja|en",
+            "subject.job.police-officer.ko|en",
+            "subject.job.police-officer.fr|en",
+            "subject.job.police-officer.fi|en"
+          ]
+        },
+        "originalReview": {
+          "ref": "work/qa-auto-clues-en-24-20261217",
+          "head": "b965098b8e2aa625b3227038302d5f82c441cfcd",
+          "base": "72524faea05ee1bb1eb835800a49272b48bc4e77",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d2150ccbc8189742c4857e3f2fcab7cb2fd2bcaa",
+          "previousBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
+          "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7816344952",
+          "originalTree": "369b25f17bc769d5a8d1b0ab44ef58470483b302"
+        },
+        "status": "producer-verified-conditional-handoff"
+      },
+      {
+        "contentId": "legacy.en.0527:direct",
+        "entryId": "legacy.en.0527",
+        "conceptId": "subject.job.house-painter",
+        "field": "hint",
+        "operation": "replace",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": ":16",
+        "displayWord": "HOUSE PAINTER",
+        "acceptedAnswers": [
+          "HOUSE PAINTER"
+        ],
+        "gameplayLevel": "hard",
+        "legacyDifficulty": "hard",
+        "previous": "Applies paint to walls and other building surfaces as a job.",
+        "next": "A person whose job is to paint walls and other surfaces in buildings.",
+        "sourceCluePair": {
+          "hint": "Applies paint to walls and other building surfaces as a job.",
+          "vagueHint": "Often covers the floor before a roller gives the wall a new colour."
+        },
+        "reviewedFieldPair": {
+          "hint": "A person whose job is to paint walls and other surfaces in buildings.",
+          "vagueHint": "Often covers the floor before a roller gives the wall a new colour."
+        },
+        "catalog": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 178
+        },
+        "editorial": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "index": 285
+        },
+        "levelSource": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": {
+            "word": "HOUSE PAINTER",
+            "level": "hard"
+          }
+        },
+        "sourceProof": {
+          "id": "legacy.en.0527",
+          "language": "en",
+          "field": "hint",
+          "before": {
+            "hint": "Applies paint to walls and other building surfaces as a job.",
+            "vagueHint": "Often covers the floor before a roller gives the wall a new colour."
+          },
+          "after": {
+            "hint": "A person whose job is to paint walls and other surfaces in buildings.",
+            "vagueHint": "Often covers the floor before a roller gives the wall a new colour."
+          },
+          "beforeSignature": "30cd544cca108c279afbefb4d0ca5c8aff4523a102a365a1c724e3c86a458df9",
+          "afterSignature": "3dfe1a542aaae1532de23db1296254bf2c6186122e8b1a91e296ccfe37d35ccb",
+          "expected": {
+            "reviewedEntrySignatures": "30cd544cca108c279afbefb4d0ca5c8aff4523a102a365a1c724e3c86a458df9",
+            "secondReviewSignatures": "30cd544cca108c279afbefb4d0ca5c8aff4523a102a365a1c724e3c86a458df9"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "dc335513aa102fec069ea94ab4b5c46ba8da1225100257a6ed216f7f719af0f1",
+          "pairAfterSha256": "e9914722d6a02d0611744a5da85abb311cf7fbe37ac576ac445a915788c0bb53",
+          "lookups": 10,
+          "keys": [
+            "legacy.sv.0527|en",
+            "legacy.en.0527|en",
+            "legacy.sr.0527|en",
+            "subject.job.house-painter.de|en",
+            "subject.job.house-painter.es|en",
+            "subject.job.house-painter.zh-Hans|en",
+            "subject.job.house-painter.ja|en",
+            "subject.job.house-painter.ko|en",
+            "subject.job.house-painter.fr|en",
+            "subject.job.house-painter.fi|en"
+          ]
+        },
+        "originalReview": {
+          "ref": "work/qa-auto-clues-en-24-20261217",
+          "head": "b965098b8e2aa625b3227038302d5f82c441cfcd",
+          "base": "72524faea05ee1bb1eb835800a49272b48bc4e77",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d2150ccbc8189742c4857e3f2fcab7cb2fd2bcaa",
+          "previousBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
+          "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7816344952",
+          "originalTree": "369b25f17bc769d5a8d1b0ab44ef58470483b302"
+        },
+        "status": "producer-verified-conditional-handoff"
+      },
+      {
+        "contentId": "legacy.en.0529:direct",
+        "entryId": "legacy.en.0529",
+        "conceptId": "subject.job.mail-carrier",
+        "field": "hint",
+        "operation": "replace",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": ":16",
+        "displayWord": "MAIL CARRIER",
+        "acceptedAnswers": [
+          "MAIL CARRIER"
+        ],
+        "gameplayLevel": "hard",
+        "legacyDifficulty": "hard",
+        "previous": "Delivers letters and other mail to the intended recipients.",
+        "next": "A person whose job is to deliver letters and other mail to homes and businesses.",
+        "sourceCluePair": {
+          "hint": "Delivers letters and other mail to the intended recipients.",
+          "vagueHint": "This person may leave a bundle of envelopes at your door, then carry on to the neighbour’s."
+        },
+        "reviewedFieldPair": {
+          "hint": "A person whose job is to deliver letters and other mail to homes and businesses.",
+          "vagueHint": "This person may leave a bundle of envelopes at your door, then carry on to the neighbour’s."
+        },
+        "catalog": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 180
+        },
+        "editorial": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "index": 287
+        },
+        "levelSource": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": {
+            "word": "MAIL CARRIER",
+            "level": "hard"
+          }
+        },
+        "sourceProof": {
+          "id": "legacy.en.0529",
+          "language": "en",
+          "field": "hint",
+          "before": {
+            "hint": "Delivers letters and other mail to the intended recipients.",
+            "vagueHint": "This person may leave a bundle of envelopes at your door, then carry on to the neighbour’s."
+          },
+          "after": {
+            "hint": "A person whose job is to deliver letters and other mail to homes and businesses.",
+            "vagueHint": "This person may leave a bundle of envelopes at your door, then carry on to the neighbour’s."
+          },
+          "beforeSignature": "89dff72539c605ff5e02a26e3f0fe4e7ec8af5400e43b2b707d63f18c35baae2",
+          "afterSignature": "ad22edaa02df6951bada5605b54a35dd2c78e265a22ca9de79adace1761f5ff4",
+          "expected": {
+            "reviewedEntrySignatures": "89dff72539c605ff5e02a26e3f0fe4e7ec8af5400e43b2b707d63f18c35baae2",
+            "secondReviewSignatures": "89dff72539c605ff5e02a26e3f0fe4e7ec8af5400e43b2b707d63f18c35baae2"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "a735582a2546be4e2fd76588ced9763c0f20ac2fa6d49ba70e89fffae433de18",
+          "pairAfterSha256": "1bfdb5bad8205a9d6afe0f92d27f5e7ec9cba7169d4c43fb24ddfb9b7ddae09c",
+          "lookups": 10,
+          "keys": [
+            "legacy.sv.0529|en",
+            "legacy.en.0529|en",
+            "legacy.sr.0529|en",
+            "subject.job.mail-carrier.de|en",
+            "subject.job.mail-carrier.es|en",
+            "subject.job.mail-carrier.zh-Hans|en",
+            "subject.job.mail-carrier.ja|en",
+            "subject.job.mail-carrier.ko|en",
+            "subject.job.mail-carrier.fr|en",
+            "subject.job.mail-carrier.fi|en"
+          ]
+        },
+        "originalReview": {
+          "ref": "work/qa-auto-clues-en-24-20261217",
+          "head": "b965098b8e2aa625b3227038302d5f82c441cfcd",
+          "base": "72524faea05ee1bb1eb835800a49272b48bc4e77",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d2150ccbc8189742c4857e3f2fcab7cb2fd2bcaa",
+          "previousBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
+          "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7816344952",
+          "originalTree": "369b25f17bc769d5a8d1b0ab44ef58470483b302"
+        },
+        "status": "producer-verified-conditional-handoff"
+      },
+      {
+        "contentId": "legacy.en.0532:direct",
+        "entryId": "legacy.en.0532",
+        "conceptId": "subject.job.archaeologist",
+        "field": "hint",
+        "operation": "replace",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": ":16",
+        "displayWord": "ARCHAEOLOGIST",
+        "acceptedAnswers": [
+          "ARCHAEOLOGIST"
+        ],
+        "gameplayLevel": "hard",
+        "legacyDifficulty": "hard",
+        "previous": "Studies past human societies through objects and other material remains.",
+        "next": "A person who studies how people lived in the past by examining objects, buildings and other remains.",
+        "sourceCluePair": {
+          "hint": "Studies past human societies through objects and other material remains.",
+          "vagueHint": "A pottery fragment and traces of an old house foundation can reveal how people once lived."
+        },
+        "reviewedFieldPair": {
+          "hint": "A person who studies how people lived in the past by examining objects, buildings and other remains.",
+          "vagueHint": "A pottery fragment and traces of an old house foundation can reveal how people once lived."
+        },
+        "catalog": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "index": 183
+        },
+        "editorial": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "index": 289
+        },
+        "levelSource": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "level": {
+            "word": "ARCHAEOLOGIST",
+            "level": "hard"
+          }
+        },
+        "sourceProof": {
+          "id": "legacy.en.0532",
+          "language": "en",
+          "field": "hint",
+          "before": {
+            "hint": "Studies past human societies through objects and other material remains.",
+            "vagueHint": "A pottery fragment and traces of an old house foundation can reveal how people once lived."
+          },
+          "after": {
+            "hint": "A person who studies how people lived in the past by examining objects, buildings and other remains.",
+            "vagueHint": "A pottery fragment and traces of an old house foundation can reveal how people once lived."
+          },
+          "beforeSignature": "b70e71c90cfe8142cf041f34c270f3c7c748077860b3bf9f577aedb6f42625a4",
+          "afterSignature": "ebcc5ae2e0a6248dfccf7acd4ab73cc6a5f4dd76ed37bdc84816cb0b557be532",
+          "expected": {
+            "reviewedEntrySignatures": "b70e71c90cfe8142cf041f34c270f3c7c748077860b3bf9f577aedb6f42625a4",
+            "secondReviewSignatures": "b70e71c90cfe8142cf041f34c270f3c7c748077860b3bf9f577aedb6f42625a4"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "7979984e4a4569783d58963f30bcdfbf85323d18041fd366ec0860ba5245613e",
+          "pairAfterSha256": "d9a21f9fee497da05bf01c65547c94a19e51c4930f39b184e7ded3d9788e9ad6",
+          "lookups": 10,
+          "keys": [
+            "legacy.sv.0532|en",
+            "legacy.en.0532|en",
+            "legacy.sr.0532|en",
+            "subject.job.archaeologist.de|en",
+            "subject.job.archaeologist.es|en",
+            "subject.job.archaeologist.zh-Hans|en",
+            "subject.job.archaeologist.ja|en",
+            "subject.job.archaeologist.ko|en",
+            "subject.job.archaeologist.fr|en",
+            "subject.job.archaeologist.fi|en"
+          ]
+        },
+        "originalReview": {
+          "ref": "work/qa-auto-clues-en-24-20261217",
+          "head": "b965098b8e2aa625b3227038302d5f82c441cfcd",
+          "base": "72524faea05ee1bb1eb835800a49272b48bc4e77",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d2150ccbc8189742c4857e3f2fcab7cb2fd2bcaa",
+          "previousBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
+          "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7816344952",
+          "originalTree": "369b25f17bc769d5a8d1b0ab44ef58470483b302"
+        },
+        "status": "producer-verified-conditional-handoff"
+      }
+    ],
+    "selectedIds": [
+      "legacy.en.0518:direct",
+      "legacy.en.0527:direct",
+      "legacy.en.0529:direct",
+      "legacy.en.0532:direct"
+    ],
+    "heldIds": [],
+    "dedup": {
+      "namedClueRefs": 50,
+      "namedVocabularyRefs": 18,
+      "exactTargetMatchesOutsideOwnDrafts": 0,
+      "openPRs": 400,
+      "nonDependabotPRFileListings": 373,
+      "listedChangedFiles": 3607,
+      "relevantJSONFileOccurrences": 729,
+      "uniqueRelevantJSONBlobs": 479,
+      "errors": 0,
+      "pr46": "Actual per-target editorial rows and signatures unchanged vs merge base 294546f5e1a821044200f9ff0585e424e2498b80; older snapshot, no target change; preserve current counterpart. #730/#733 reports and #729/#679 level/workstream only. No exact proposed value in scanned relevant blobs.",
+      "reservations": "#803 draft QA 51459642004 green but HOLD B1 dispatch/receipt + authorization; #798 still draft HOLD; :00 sole release owner. No competing PR, QA or merge."
+    },
+    "localProof": {
+      "result": "PASS",
+      "exactScriptBlobs": {
+        "scripts/review-existing-content.cjs": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "src/content/exercises.ts": "894660877a41fcd71137856a7978cd75be774eb8",
+        "scripts/audit-existing-content.cjs": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13"
+      },
+      "rawConceptEntries": 80,
+      "correctionRows": 72,
+      "lookups": 800,
+      "combined": {
+        "result": "PASS",
+        "checkedFields": 9,
+        "selected": [
+          "legacy.en.0518",
+          "legacy.en.0527",
+          "legacy.en.0529",
+          "legacy.en.0532",
+          "shared.expression.childbook.sv",
+          "shared.expression.schoolbag.sv",
+          "shared.expression.tshirt.sv",
+          "shared.expression.tshirt.sv"
+        ],
+        "changedLookups": 43,
+        "sv": 3,
+        "en": 40,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "heldUnchanged": true
+      },
+      "fullBuild": false,
+      "QA": false,
+      "live": false,
+      "scope": "Actual targeted source functions, raw 10-language catalogue concept peers only. All 9 before values/facits/signatures and historical proposals exact; only expected 43 clue lookups differ across selected conditional fields; other properties unchanged, idempotency, duplicate/stale rejection for native SV. Notebook unchanged in selected result. Separate exact current Danish and Icelandic support source JSON deltas checked for EN; not a full generated bank or route/audio/browser/device test."
+    },
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/danish-19.json",
+        "baseBlob": "b4fcc4149ac9c3bcc053b4304ca9d2d08d9b7618",
+        "preparedBlob": "a74f415721374dd1570c08580e01bd48f16171b0",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/entries/2/pairs/en/hint",
+            "a": "Investigates crimes and helps keep people safe.",
+            "b": "A person trained to help keep people safe, enforce laws and investigate crimes."
+          },
+          {
+            "p": "/entries/11/pairs/en/hint",
+            "a": "Applies paint to walls and other building surfaces as a job.",
+            "b": "A person whose job is to paint walls and other surfaces in buildings."
+          },
+          {
+            "p": "/entries/12/pairs/en/hint",
+            "a": "Delivers letters and other mail to the intended recipients.",
+            "b": "A person whose job is to deliver letters and other mail to homes and businesses."
+          },
+          {
+            "p": "/entries/15/pairs/en/hint",
+            "a": "Studies past human societies through objects and other material remains.",
+            "b": "A person who studies how people lived in the past by examining objects, buildings and other remains."
+          }
+        ],
+        "originalHistoricalBaseBlob": "0889466e849aca5a584d662ac06adf7c73f4286b",
+        "originalHistoricalHeadBlob": "8e8a9fbc427b7b237a827403f26796052501126c"
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "preparedBlob": "e63d5d5702666b38a6905c35ba179d40d97bae8a",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/278/hint",
+            "a": "Investigates crimes and helps keep people safe.",
+            "b": "A person trained to help keep people safe, enforce laws and investigate crimes."
+          },
+          {
+            "p": "/285/hint",
+            "a": "Applies paint to walls and other building surfaces as a job.",
+            "b": "A person whose job is to paint walls and other surfaces in buildings."
+          },
+          {
+            "p": "/287/hint",
+            "a": "Delivers letters and other mail to the intended recipients.",
+            "b": "A person whose job is to deliver letters and other mail to homes and businesses."
+          },
+          {
+            "p": "/289/hint",
+            "a": "Studies past human societies through objects and other material remains.",
+            "b": "A person who studies how people lived in the past by examining objects, buildings and other remains."
+          }
+        ],
+        "originalHistoricalBaseBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4",
+        "originalHistoricalHeadBlob": "d2150ccbc8189742c4857e3f2fcab7cb2fd2bcaa"
+      },
+      {
+        "path": "content/source/icelandic-15.json",
+        "baseBlob": "f439d6f0bfcf5a568945a58ae4752f238ed0a6d9",
+        "preparedBlob": "568df35057c0aa71f02eaa6b2e77cf5308e8769d",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/rows/18/hintTranslations/en/hint",
+            "a": "Investigates crimes and helps keep people safe.",
+            "b": "A person trained to help keep people safe, enforce laws and investigate crimes."
+          },
+          {
+            "p": "/rows/27/hintTranslations/en/hint",
+            "a": "Applies paint to walls and other building surfaces as a job.",
+            "b": "A person whose job is to paint walls and other surfaces in buildings."
+          },
+          {
+            "p": "/rows/29/hintTranslations/en/hint",
+            "a": "Delivers letters and other mail to the intended recipients.",
+            "b": "A person whose job is to deliver letters and other mail to homes and businesses."
+          }
+        ],
+        "originalHistoricalBaseBlob": "b11b0bb7ad2f39bfd86b4cc418dd02fb96dc66d5",
+        "originalHistoricalHeadBlob": "95d5e3e34e9b36408f2c0d37471de1a1518ded89"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "preparedBlob": "e862fe48d8dee7abe56136c992fdd1590f3fcdac",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/entries/49",
+            "b": {
+              "entryId": "legacy.en.0518",
+              "previous": {
+                "reviewedEntrySignatures": "8c63dca1081aa23d7050263227629916f47775ee3784daf04a7e66a6016a22b5",
+                "secondReviewSignatures": "8c63dca1081aa23d7050263227629916f47775ee3784daf04a7e66a6016a22b5"
+              },
+              "current": "c6327f64321e6898b83f21af4e090ce02a63f19dce2577d1b12133137ea6aff7",
+              "historicalComparisonSignature": "8c63dca1081aa23d7050263227629916f47775ee3784daf04a7e66a6016a22b5",
+              "decision": "Ersätter verbfragmentet med en fullständig barnvänlig direktdefinition av en utbildad person som hjälper till att skydda människor, upprätthålla lagar och utreda brott; den separata vittnes- och utredningssituationen behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/140"
+          },
+          {
+            "p": "/entries/50",
+            "b": {
+              "entryId": "legacy.en.0527",
+              "previous": {
+                "reviewedEntrySignatures": "30cd544cca108c279afbefb4d0ca5c8aff4523a102a365a1c724e3c86a458df9",
+                "secondReviewSignatures": "30cd544cca108c279afbefb4d0ca5c8aff4523a102a365a1c724e3c86a458df9"
+              },
+              "current": "3dfe1a542aaae1532de23db1296254bf2c6186122e8b1a91e296ccfe37d35ccb",
+              "historicalComparisonSignature": "30cd544cca108c279afbefb4d0ca5c8aff4523a102a365a1c724e3c86a458df9",
+              "decision": "Ersätter verbfragmentet med en fullständig direktdefinition av en person vars yrke är att måla väggar och andra ytor i byggnader; den separata golv-, roller- och väggsituationen behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/141"
+          },
+          {
+            "p": "/entries/51",
+            "b": {
+              "entryId": "legacy.en.0529",
+              "previous": {
+                "reviewedEntrySignatures": "89dff72539c605ff5e02a26e3f0fe4e7ec8af5400e43b2b707d63f18c35baae2",
+                "secondReviewSignatures": "89dff72539c605ff5e02a26e3f0fe4e7ec8af5400e43b2b707d63f18c35baae2"
+              },
+              "current": "ad22edaa02df6951bada5605b54a35dd2c78e265a22ca9de79adace1761f5ff4",
+              "historicalComparisonSignature": "89dff72539c605ff5e02a26e3f0fe4e7ec8af5400e43b2b707d63f18c35baae2",
+              "decision": "Ersätter verbfragmentet med en fullständig direktdefinition av en person vars yrke är att leverera brev och annan post till hem och företag; den separata dörr- och grannsituationen behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/142"
+          },
+          {
+            "p": "/entries/52",
+            "b": {
+              "entryId": "legacy.en.0532",
+              "previous": {
+                "reviewedEntrySignatures": "b70e71c90cfe8142cf041f34c270f3c7c748077860b3bf9f577aedb6f42625a4",
+                "secondReviewSignatures": "b70e71c90cfe8142cf041f34c270f3c7c748077860b3bf9f577aedb6f42625a4"
+              },
+              "current": "ebcc5ae2e0a6248dfccf7acd4ab73cc6a5f4dd76ed37bdc84816cb0b557be532",
+              "historicalComparisonSignature": "b70e71c90cfe8142cf041f34c270f3c7c748077860b3bf9f577aedb6f42625a4",
+              "decision": "Ersätter verbfragmentet med en fullständig barnvänlig direktdefinition av en person som undersöker hur människor levde förr genom föremål, byggnader och andra lämningar; den separata skärv- och husgrundssituationen behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/143"
+          }
+        ],
+        "originalHistoricalBaseBlob": "66facecf1dceced499adeba60889c818f69d1d65",
+        "originalHistoricalHeadBlob": "e8496512927696c71f7ad6498e9f94f4344f48d5"
+      }
+    ],
+    "sharedSuccessorSerialization": {
+      "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+      "combinedPreparedBlob": "ec2d20e7b90786f24953c8a4ff241cfe50ee9436",
+      "entries": [
+        "legacy.en.0518",
+        "legacy.en.0527",
+        "legacy.en.0529",
+        "legacy.en.0532",
+        "shared.expression.childbook.sv",
+        "shared.expression.schoolbag.sv",
+        "shared.expression.tshirt.sv"
+      ],
+      "rule": "Illustrative combined append only if both packages later approved together on same fresh base; otherwise individual delta only. Rebase by stable ID and freshly verify signatures, no overwrite or parallel writers."
+    },
+    "handoff": {
+      "recipient": ":00 only / central Actions, Copilot sole authorized source author",
+      "status": "conditional-source-prepared-not-active-intake",
+      "pr": false,
+      "qa": false,
+      "main": false,
+      "live": false,
+      "approval": "No owner approval asserted. After #794 appropriate explicit policy/sequence, release reservation/exact owner approval, materialize canonical source delta by normal PR; keep generated catalog, history and test gates. Build, history validators, exact source and full QA, route and actual production verification required.",
+      "media": "Text only; no new picture/effect/design needed, existing read-clue mapping/acoustic proof still required in real release; no synthesis or other media work."
+    },
+    "next": [
+      {
+        "ref": "drafts/clues/en/clue-en-jobs-25-20261222",
+        "head": "8ab1ed413d0c59292709565057e68d4b14851457",
+        "fields": [
+          {
+            "id": "legacy.en.0533",
+            "field": "hint"
+          },
+          {
+            "id": "legacy.en.0537",
+            "field": "hint"
+          }
+        ]
+      },
+      {
+        "ref": "drafts/clues/sv/clue-sv-mossa-20261222-1516",
+        "head": "a41358ba25ff2f621808fd84c820e18ec2e7d91c",
+        "fields": [
+          {
+            "id": "legacy.sv.0494",
+            "field": "hint"
+          },
+          {
+            "id": "legacy.sv.0494",
+            "field": "vagueHint"
+          }
+        ]
+      }
+    ],
+    "counts": {
+      "oldFieldsChecked": 4,
+      "conditionalFields": 4,
+      "holdFields": 0,
+      "newWords": 0,
+      "newAuthoredText": 0,
+      "activeIntake": 0,
+      "main": 0,
+      "live": 0
+    },
+    "historicalGeneratorEvidence": {
+      "path": "scripts/sync-jobs-vocabulary.py",
+      "currentBlob": "1e850d34c8d4e1ec46f1d6df2ec9bd14ca7d24bf",
+      "originalBaseBlob": "1e850d34c8d4e1ec46f1d6df2ec9bd14ca7d24bf",
+      "originalHeadBlob": "2cfb0f800f6b9b924d7ca8b92721eea7b54c69d7",
+      "exactCurrentMatchesHistoricalBase": true,
+      "changes": [
+        {
+          "entryId": "legacy.en.0518",
+          "previous": "Investigates crimes and helps keep people safe.",
+          "next": "A person trained to help keep people safe, enforce laws and investigate crimes."
+        },
+        {
+          "entryId": "legacy.en.0527",
+          "previous": "Applies paint to walls and other building surfaces as a job.",
+          "next": "A person whose job is to paint walls and other surfaces in buildings."
+        }
+      ],
+      "status": "Historical maintenance script writes assembled catalogue; do not invoke or replay. Sole code author decides whether exact two constants are necessary in policy-approved delta; canonical existing-review and reviewed support values only prepared here. No historical workstream/overview replay.",
+      "preparedHistoricalBlob": "2cfb0f800f6b9b924d7ca8b92721eea7b54c69d7"
+    }
+  }
 }
