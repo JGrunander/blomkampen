@@ -65,7 +65,10 @@
     "legacy.sv.0118:direct",
     "legacy.sv.0119:direct",
     "legacy.sv.0121:direct",
-    "legacy.sv.0121:vague"
+    "legacy.sv.0121:vague",
+    "legacy.sv.0122:direct",
+    "legacy.sv.0122:vague",
+    "legacy.sv.0127:direct"
   ],
   "heldContentIds": [
     "legacy.sv.0100:direct",
@@ -83,7 +86,8 @@
     "legacy.sv.0098:vague",
     "legacy.sv.0099:direct",
     "legacy.sv.0101:direct",
-    "legacy.sv.0112:vague"
+    "legacy.sv.0112:vague",
+    "shared.extra.blueberry.sv:vague"
   ],
   "previousOwnCheckpoints": [
     "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7939713146",
@@ -3642,7 +3646,7 @@
     "totalPublishedEntries": null,
     "history": "Inactive working JSON only, do not claim new runtime rows; materialization requires true history checkpoint and both validators."
   },
-  "next": "legacy.sv.0122 SALLAD (hint/vagueHint), legacy.sv.0127 HALLON, shared.extra.blueberry.sv AMERIKANSKT BLÅBÄR; läs exact previous, #46 och dedup före nästa märkning.",
+  "next": "drafts/clues/sv/clue-sv-home-clothing-recovery-20261222-0516 @ e0e1d75d5e0a46ba09a4845a31337e1d8f881999: subject.home.hallway.sv:vague, subject.home.yard.sv:vague, subject.clothing.suspenders.sv:vague; first verify exact previous, mapping and reservations.",
   "changes": [
     {
       "contentId": "legacy.sv.0087:vague",
@@ -4748,7 +4752,7 @@
       "next": "Här menas en grönsak med mjuka eller krispiga blad som ofta äts råa.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Gör uppgiftens valda betydelse tydlig eftersom ordet också kan betyda en maträtt. Den vaga ger en scen utan att namnge typen av grönsak.",
       "sourceCluePair": {
@@ -4784,7 +4788,7 @@
       "next": "När man biter i hamburgaren kan ett grönt blad sticka ut och knastra.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Gör uppgiftens valda betydelse tydlig eftersom ordet också kan betyda en maträtt. Den vaga ger en scen utan att namnge typen av grönsak.",
       "sourceCluePair": {
@@ -4856,7 +4860,7 @@
       "next": "Ett oftast rött bär som består av många små, mjuka kulor som sitter ihop.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "producer-verified-conditional-handoff",
       "activationApproved": false,
       "reviewNote": "Visar vad ”många små delar” betyder och behåller den vaga ledtråden om den ihåliga formen.",
       "sourceCluePair": {
@@ -4892,7 +4896,7 @@
       "next": "På självplocket når de blå bären nästan upp till barnets axlar. När ett bär delas är det ljust inuti.",
       "sourceJournal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7668871294",
       "historicalStatus": "Lokalt förprov",
-      "status": "recovered-draft-not-approved",
+      "status": "hold-open-pr-target-conflict",
       "activationApproved": false,
       "reviewNote": "Ersätter den stela ramen ”på självplockets bild” med en scen som visar höjd och insida.",
       "sourceCluePair": {
@@ -9135,6 +9139,489 @@
       "allPackageConditional": 15,
       "allPackageHeld": 16,
       "allPackageUnchecked": 4,
+      "addedNewContent": 0,
+      "intake": 0,
+      "live": 0
+    }
+  },
+  "recoveryCheckpoint20261224T0116": {
+    "scheduledLocal": "2026-12-24T01:16:00+01:00",
+    "role": 16,
+    "type": "clues",
+    "language": "sv",
+    "rotation": "Svenska/Engelska – endast redan framtaget",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/sv/clue-sv-food-recovery-20261222-0916",
+      "head": "4b94518146c7856efebdab9c53a290bdf8d8b2b2",
+      "blob": "2306d446a29ccd618ba2677ce6cff73b28fddfa2"
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8013950517,
+    "checkedFields": [
+      {
+        "contentId": "legacy.sv.0122:direct",
+        "entryId": "legacy.sv.0122",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+        "next": "Här menas en grönsak med mjuka eller krispiga blad som ofta äts råa.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/362/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "pointer": "/122",
+          "entryId": "legacy.sv.0122",
+          "language": "sv",
+          "answer": "SALLAD",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "SALLAD",
+          "level": "easy",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": false
+        },
+        "counterpartBefore": {
+          "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+          "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+        },
+        "counterpartAfter": {
+          "hint": "Här menas en grönsak med mjuka eller krispiga blad som ofta äts råa.",
+          "vagueHint": "När man biter i hamburgaren kan ett grönt blad sticka ut och knastra."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical reviewed exact previous/next and current source match. Definition of lettuce as leafy vegetable (not dish) and separate burger scene, or raspberry structure vs hollow underside, consistent with existing answer and level. Conditional only, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/362",
+          "targetFieldPresent": true,
+          "targetField": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+          "companion": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "8b44a0b199e5ce8f0e98d5844d970b2fc8276c97f937d74d8214a014d180eed1",
+          "secondSignature": null,
+          "currentReviewedSignature": "8b44a0b199e5ce8f0e98d5844d970b2fc8276c97f937d74d8214a014d180eed1",
+          "currentSecondSignature": "8b44a0b199e5ce8f0e98d5844d970b2fc8276c97f937d74d8214a014d180eed1"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0122|sv",
+            "before": {
+              "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+              "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+            },
+            "after": {
+              "hint": "Här menas en grönsak med mjuka eller krispiga blad som ofta äts råa.",
+              "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.sv.0122:vague",
+        "entryId": "legacy.sv.0122",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare.",
+        "next": "När man biter i hamburgaren kan ett grönt blad sticka ut och knastra.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/362/vagueHint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "pointer": "/122",
+          "entryId": "legacy.sv.0122",
+          "language": "sv",
+          "answer": "SALLAD",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "SALLAD",
+          "level": "easy",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": false
+        },
+        "counterpartBefore": {
+          "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+          "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+        },
+        "counterpartAfter": {
+          "hint": "Här menas en grönsak med mjuka eller krispiga blad som ofta äts råa.",
+          "vagueHint": "När man biter i hamburgaren kan ett grönt blad sticka ut och knastra."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical reviewed exact previous/next and current source match. Definition of lettuce as leafy vegetable (not dish) and separate burger scene, or raspberry structure vs hollow underside, consistent with existing answer and level. Conditional only, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/362",
+          "targetFieldPresent": true,
+          "targetField": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare.",
+          "companion": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "8b44a0b199e5ce8f0e98d5844d970b2fc8276c97f937d74d8214a014d180eed1",
+          "secondSignature": null,
+          "currentReviewedSignature": "8b44a0b199e5ce8f0e98d5844d970b2fc8276c97f937d74d8214a014d180eed1",
+          "currentSecondSignature": "8b44a0b199e5ce8f0e98d5844d970b2fc8276c97f937d74d8214a014d180eed1"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0122|sv",
+            "before": {
+              "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+              "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+            },
+            "after": {
+              "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+              "vagueHint": "När man biter i hamburgaren kan ett grönt blad sticka ut och knastra."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.sv.0127:direct",
+        "entryId": "legacy.sv.0127",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "En liten frukt som ofta är röd och består av många små delar.",
+        "next": "Ett oftast rött bär som består av många små, mjuka kulor som sitter ihop.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/19/hint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "865a48000277303fb80be6f399ca4d39ced74f58",
+          "pointer": "/127",
+          "entryId": "legacy.sv.0127",
+          "language": "sv",
+          "answer": "HALLON",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "HALLON",
+          "level": "easy",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": false
+        },
+        "counterpartBefore": {
+          "hint": "En liten frukt som ofta är röd och består av många små delar.",
+          "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+        },
+        "counterpartAfter": {
+          "hint": "Ett oftast rött bär som består av många små, mjuka kulor som sitter ihop.",
+          "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+        },
+        "status": "producer-verified-conditional-handoff",
+        "rationale": "Historical reviewed exact previous/next and current source match. Definition of lettuce as leafy vegetable (not dish) and separate burger scene, or raspberry structure vs hollow underside, consistent with existing answer and level. Conditional only, not owner approval.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/19",
+          "targetFieldPresent": true,
+          "targetField": "En liten frukt som ofta är röd och består av många små delar.",
+          "companion": "När bäret plockas blir det ofta ihåligt där det satt på plantan.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "60187886ef4fdf07e7d2e3ca6e95044c6a08cdd994ce342770e33027046286f4",
+          "secondSignature": null,
+          "currentReviewedSignature": "60187886ef4fdf07e7d2e3ca6e95044c6a08cdd994ce342770e33027046286f4",
+          "currentSecondSignature": "60187886ef4fdf07e7d2e3ca6e95044c6a08cdd994ce342770e33027046286f4"
+        },
+        "lookupProof": [
+          {
+            "key": "legacy.sv.0127|sv",
+            "before": {
+              "hint": "En liten frukt som ofta är röd och består av många små delar.",
+              "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+            },
+            "after": {
+              "hint": "Ett oftast rött bär som består av många små, mjuka kulor som sitter ihop.",
+              "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "shared.extra.blueberry.sv:vague",
+        "entryId": "shared.extra.blueberry.sv",
+        "language": "sv",
+        "clueLanguage": "sv",
+        "role": 16,
+        "field": "vagueHint",
+        "operation": "replace",
+        "previous": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter.",
+        "next": "På självplocket når de blå bären nästan upp till barnets axlar. När ett bär delas är det ljust inuti.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "e57d79d3097e6a6f835c62b4a2dcf127869b14a5",
+          "pointer": "/373/vagueHint"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-05.json",
+          "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f",
+          "pointer": "/658",
+          "entryId": "shared.extra.blueberry.sv",
+          "language": "sv",
+          "answer": "AMERIKANSKT BLÅBÄR",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "AMERIKANSKT BLÅBÄR",
+          "level": "hard",
+          "draftLevelBefore": "hard",
+          "metadataCorrected": false
+        },
+        "counterpartBefore": {
+          "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+          "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+        },
+        "counterpartAfter": {
+          "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+          "vagueHint": "På självplocket når de blå bären nästan upp till barnets axlar. När ett bär delas är det ljust inuti."
+        },
+        "status": "hold-open-pr-target-conflict",
+        "rationale": "HOLD: open #46 has a different explicit vagueHint for exactly this ID. Current source and historical manifest match, but target-field contention must be resolved individually; do not materialize this row.",
+        "oldPR46": {
+          "head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "3a7332f41ea51dc4711af7deab381c376dc2f1d7",
+          "pointer": "/373",
+          "targetFieldPresent": true,
+          "targetField": "Busken blir vanligen betydligt högre än skogens låga ris, och bärets insida färgar av sig mindre.",
+          "companion": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+          "reviewDecisionsBlob": "066963dd77e07c5d4b8032cdf0e97fb08ab11718",
+          "reviewedSignature": "79a55fb68be7f1fc0ffe406429d96d254f27e9066a7c764b9dfd2cea29f05f5d",
+          "secondSignature": null,
+          "currentReviewedSignature": "7fffb00360fc849ef0cd5f3eb2fecedd2ef3a22c20d0a5e124f46c9ff30e4dd2",
+          "currentSecondSignature": "7fffb00360fc849ef0cd5f3eb2fecedd2ef3a22c20d0a5e124f46c9ff30e4dd2"
+        },
+        "lookupProof": [
+          {
+            "key": "shared.extra.blueberry.sv|sv",
+            "before": {
+              "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+              "vagueHint": "På självplockets bild går besökarna i rader mellan höga buskar och plockar blå frukter."
+            },
+            "after": {
+              "hint": "Ett odlat blått bär med ljust fruktkött från en buske med ursprung i Nordamerika.",
+              "vagueHint": "På självplocket når de blå bären nästan upp till barnets axlar. När ett bär delas är det ljust inuti."
+            }
+          }
+        ]
+      }
+    ],
+    "selectedIds": [
+      "legacy.sv.0122:direct",
+      "legacy.sv.0122:vague",
+      "legacy.sv.0127:direct"
+    ],
+    "heldIds": [
+      "shared.extra.blueberry.sv:vague"
+    ],
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRsRead": 400,
+      "nonDependabotPRFilesRead": 3607,
+      "jsonOccurrencesRead": 729,
+      "uniqueRelevantJsonBlobsRead": 479,
+      "exactTargetNextDuplicates": 0,
+      "oldPR46Head": "b09f98569ebcaf12ab368604fafa179191285ae9",
+      "scope": "Stable entryId + field + desired value; #46 has conflicting BLUEBERRY target and older EN counterpart/signatures; preserve exact current pair and resolve individual competing target. #729/#679 only older Icelandic link evidence for .0122/.0127."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "checkedFields": 8,
+      "rawEntries": 70,
+      "correctionRows": 63,
+      "lookupCount": 700,
+      "selectedTogether": {
+        "result": "PASS",
+        "changedLookups": 42,
+        "sv": 2,
+        "en": 40,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "selected": [
+          "legacy.en.0491",
+          "legacy.en.0492",
+          "legacy.en.0497",
+          "legacy.en.0499",
+          "legacy.sv.0122",
+          "legacy.sv.0122",
+          "legacy.sv.0127"
+        ]
+      },
+      "individualLookupChanges": [
+        {
+          "id": "legacy.sv.0122",
+          "field": "hint",
+          "count": 1,
+          "language": "sv"
+        },
+        {
+          "id": "legacy.sv.0122",
+          "field": "vagueHint",
+          "count": 1,
+          "language": "sv"
+        },
+        {
+          "id": "legacy.sv.0127",
+          "field": "hint",
+          "count": 1,
+          "language": "sv"
+        },
+        {
+          "id": "shared.extra.blueberry.sv",
+          "field": "vagueHint",
+          "count": 1,
+          "language": "sv"
+        }
+      ],
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "exactBytesVerified": true
+      },
+      "exerciseHint": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8",
+        "exactBytesVerified": true
+      },
+      "exactBaseBytesVerified": true,
+      "fullQA": false,
+      "liveVerified": false,
+      "limitations": "Scoped local adapter/lookup on current catalog projection, not full build or QA. 42 selected published lookups changed (2 sv, 40 en), 658 other published lookups identical. Held blueberry individually verified but not part of selected canonical delta. EN historical companion source deltas and successor signatures exact; full recipient build/history and runtime mapping proof required."
+    },
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "baseBlob": "2af49c5b5d62d3dab7e405161094afe099a787e3",
+        "preparedBlob": "adf91101850434c1e1a813d8db17a1c5940b7808",
+        "baseBytesVerified": true,
+        "operation": "Append 2 exact stable-ID rows (3 fields) only; exclude held blueberry, merge with prior subsets only by ID, never apply prepared blob over changed base",
+        "delta": [
+          {
+            "entryId": "legacy.sv.0122",
+            "conceptId": "legacy.sv.0122",
+            "displayWord": "SALLAD",
+            "previous": {
+              "hint": "En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.",
+              "vagueHint": "Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare."
+            },
+            "reviewed": {
+              "hint": "Här menas en grönsak med mjuka eller krispiga blad som ofta äts råa.",
+              "vagueHint": "När man biter i hamburgaren kan ett grönt blad sticka ut och knastra."
+            }
+          },
+          {
+            "entryId": "legacy.sv.0127",
+            "conceptId": "legacy.sv.0127",
+            "displayWord": "HALLON",
+            "previous": {
+              "hint": "En liten frukt som ofta är röd och består av många små delar.",
+              "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+            },
+            "reviewed": {
+              "hint": "Ett oftast rött bär som består av många små, mjuka kulor som sitter ihop.",
+              "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+            }
+          }
+        ]
+      }
+    ],
+    "historicalSourceEvidence": {
+      "journal": [
+        7668871294,
+        7671183575
+      ],
+      "originalCatalogBlobs": [
+        {
+          "path": "src/content/catalog/entries-00.json",
+          "blob": "35187aa6350705f4424e4453e0ce0a576117ca3b"
+        },
+        {
+          "path": "src/content/catalog/entries-05.json",
+          "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f"
+        }
+      ],
+      "originalManifestRows": 70,
+      "originalManifestRawSha256": "0c3e112e321aa08b91a40a0bfc2a4a3696eefd99143b905300f139fa58a76b6c",
+      "pairDigests": [
+        {
+          "entryId": "legacy.sv.0122",
+          "sourcePairSha256": "aad9e090aa9990d70c2af4e84bc282910e2f23374323ca56f46cf75302de27be",
+          "nextPairSha256": "4b40ac3ff4a0db9f986f11c4dc9762448054e7bf9873001a5ec3f49ce7320d0d"
+        },
+        {
+          "entryId": "legacy.sv.0127",
+          "sourcePairSha256": "3eb9ba257a90e2d87236237f376e9fa921f3a40bf6eca83a7907d7e59d3306a7",
+          "nextPairSha256": "330b13d9132083ce840f6d05d814dc3bc21c79883b38f30fc6e6778cc3b7a7dd"
+        },
+        {
+          "entryId": "shared.extra.blueberry.sv",
+          "sourcePairSha256": "7eacea452a5a0af42be6db7150ac9c8c09b65b027bf8e408f74281a1fcb88a3e",
+          "nextPairSha256": "5b3b8f7cbc5e45ec06e9f30a78a7c81945791ca88a97209ff2d7343d071bd072"
+        }
+      ]
+    },
+    "handoff": "Existing sole release owner :00, #731/#794. B1 A/B closed without merge, C #803 exact head 4ddf9a9ca051db83291c44eb71beee28cd1a0dd6 trusted policy/browser PASS, ordinary QA 51459642004 ongoing. #798 separate draft run 51453815998 success; no media acceptance inferred. Not approved for activation/intake, do not start PR/QA or merge. #793 archive, not receiver. Recheck B1/C production, trigger rollout and relevant policy, predecessor packages, #761/#46 metadata and exact current refs before canonical materialization. Explicit approval, full QA and Cloudflare retrieval required.",
+    "media": {
+      "text": "Existing reviewed clue; no new text",
+      "image": "No new image requirement; existing mappings unchanged, actual live not tested",
+      "azure": "No synthesis/ordinary integration, existing voice mapping must be verified by recipient",
+      "elevenLabs": "Not required for clue-only change",
+      "design": "Not required; shared routes unchanged"
+    },
+    "next": "drafts/clues/sv/clue-sv-home-clothing-recovery-20261222-0516 @ e0e1d75d5e0a46ba09a4845a31337e1d8f881999: subject.home.hallway.sv:vague, subject.home.yard.sv:vague, subject.clothing.suspenders.sv:vague",
+    "counts": {
+      "checked": 4,
+      "conditional": 3,
+      "hold": 1,
+      "allPackageConditional": 18,
+      "allPackageHeld": 17,
+      "allPackageUnchecked": 0,
+      "draftLevelLabelsCorrected": 0,
       "addedNewContent": 0,
       "intake": 0,
       "live": 0
