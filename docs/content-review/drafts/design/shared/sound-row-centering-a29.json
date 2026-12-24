@@ -2034,5 +2034,77 @@
       }
     ],
     "integration": "Reuse exact patch through Copilot/authorized existing manual PR route; do not overwrite intervening changes. Keep separate subdelta from geometry for diagnosis. Test neutral/replay computed color equality, keyboard focus, green correct/red wrong, mobile/iPad/desktop and shared routes; exact current head/base full QA, owner approval, Cloudflare live receipts. No duplicate package, no change to activationApproved."
+  },
+  "compatibilityCheckpoint20261224T0430": {
+    "date": "2026-12-24T04:30:00+01:00",
+    "base": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "sourceOrder": [
+      8009066337,
+      8011010097
+    ],
+    "status": "static source compatibility only; no runtime source or release change",
+    "originalBase": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
+    "sourceBlobs": [
+      {
+        "path": "src/pages/SwedishSoundPlay.tsx",
+        "blob": "8beb8dc49ce74068ea6384dce8faa696fc90d023",
+        "unchanged": true
+      },
+      {
+        "path": "src/index.css",
+        "blob": "4247528f084d288882c760665d13164a51a683e5",
+        "unchanged": false
+      },
+      {
+        "path": "src/hooks/useGameScreenFit.ts",
+        "blob": "f897b88ae8d475b3a85e2c31adbabcff101ef888",
+        "unchanged": true
+      },
+      {
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "3c8bf998bf5f30dd4d99bec67434215ef1e8ccfa",
+        "unchanged": false
+      },
+      {
+        "path": "src/pages/BeginnerSoundPlay.tsx",
+        "blob": "6e5bc56cbfd621420662a199e9a78778dfa95ca6",
+        "unchanged": true
+      }
+    ],
+    "checks": {
+      "kind": "21 static assertions executed in JS against fetched current and historical source, not project QA",
+      "passed": 21,
+      "total": 21,
+      "details": [
+        "5/5 file identities matched expected changed/unchanged set",
+        "Old CSS blocks lines 2057–2071 and 2131–2166 each occur unchanged once in current CSS",
+        "Actual canvas zoom transform and sound/auto shell selectors retained (3 checks)",
+        "Four sound-row selectors remain in source",
+        "All three exact original color patch hunks from 32e21b892c332425760b08494e1b13796ee5b81a apply once in memory (2 test hunks and 1 JSX hunk)",
+        "Reverse both patched files byte-for-byte (2 checks)",
+        "Only neutral class token changes in JSX; replay uses same purple token (2 checks)"
+      ]
+    },
+    "color": {
+      "sourceCommit": "32e21b892c332425760b08494e1b13796ee5b81a",
+      "testBlob": "c8bc5dde4474d5bfacc554e8cd22c411bf592478",
+      "before": "border-teal-800",
+      "after": "border-purple-100",
+      "scope": "picture answer card; no change to white background, inline solved/error state or replay",
+      "integration": "Reuse the original exact patch; validate actual computed styles, correct/incorrect/focus/hover and routes. Test existing challenge/adaptive state where replay may be absent. No test weakening."
+    },
+    "overlap": {
+      "reviewedPrs": [
+        798,
+        803,
+        772,
+        657,
+        655,
+        660
+      ],
+      "finding": "No matching color/row/zoom strings in relevant returned patches; #772 touches CSS and SwedishSoundPlay, #657 touches CSS and HangmanGame, #660 touches HangmanGame; reconcile actual combined diff with authorized writer, not exhaustive semantic dedup."
+    },
+    "next": "Authorized existing Copilot writer only, exact new base/head and WIP3 reservation; A29 DOM integration and measured runtime gaps still open. Keep A09 desktop sign, small mobile and existing iPad layout. Color subdelta separable; actual visual/browser/full QA, Claude, exact owner approval, central exclusive release and both live SHA/runtime checks. No new media or activation.",
+    "activationApproved": false
   }
 }
