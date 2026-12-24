@@ -8,7 +8,7 @@
   "role": ":16",
   "owner": ":16",
   "recoveredBy": ":00",
-  "status": "held-for-F-content-policy",
+  "status": "held-for-typed-source-handoff",
   "activationApproved": false,
   "base": "7fafd11270142c790cbd1cd1bc2ba3e56b4dac23",
   "source": {
@@ -133,7 +133,7 @@
       "acceptedAnswers": [
         "BLAZER"
       ],
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-4b6cc3a4646572"
       ],
@@ -155,8 +155,9 @@
         "previousBlob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7814590786"
       },
-      "status": "held-for-F-content-policy",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0510:direct",
@@ -188,8 +189,9 @@
         "previousBlob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7814590786"
       },
-      "status": "held-for-F-content-policy",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0511:direct",
@@ -221,8 +223,9 @@
         "previousBlob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7814590786"
       },
-      "status": "held-for-F-content-policy",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en"
     },
     {
       "contentId": "legacy.en.0515:direct",
@@ -232,7 +235,7 @@
       "acceptedAnswers": [
         "BATHROBE"
       ],
-      "level": "hard",
+      "level": "medium",
       "categoryIds": [
         "legacy-4b6cc3a4646572"
       ],
@@ -254,8 +257,777 @@
         "previousBlob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
         "journal": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-7814590786"
       },
-      "status": "held-for-F-content-policy",
-      "activationApproved": false
+      "status": "producer-verified-conditional-handoff",
+      "activationApproved": false,
+      "clueLanguage": "en"
     }
-  ]
+  ],
+  "recoveryCheckpoint20261224T0316": {
+    "scheduledLocal": "2026-12-24T03:16:00+01:00",
+    "role": 16,
+    "type": "clues",
+    "language": "en",
+    "rotation": "Svenska/Engelska – endast redan författat innehåll",
+    "mode": "alla-ord",
+    "routes": [
+      "/",
+      "/dela/alla-ord",
+      "sv/en shared runtime"
+    ],
+    "priorManifest": {
+      "ref": "drafts/clues/en/clue-en-clothing-23-20261222",
+      "head": "0379e8bbd6fd26ff66853b85c8ba10a5ed74d9c9",
+      "blob": "f6ff7db7a3b23039415522a2aaafd8c471346bff",
+      "normalization": "Original changes array, before/after, provenance and existing approval flags retained; only level/status/clue-language metadata and fresh evidence."
+    },
+    "checkedMain": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+    "journalReadThrough": 8017041810,
+    "checkedFields": [
+      {
+        "contentId": "legacy.en.0509:direct",
+        "entryId": "legacy.en.0509",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Finer jacket over a shirt",
+        "next": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/270/hint",
+          "effectiveDisplayWord": "BLAZER"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "entryId": "legacy.en.0509",
+          "answer": "BLAZER",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "BLAZER",
+          "level": "medium",
+          "draftLevelBefore": "hard",
+          "metadataCorrected": true
+        },
+        "cluePairBefore": {
+          "hint": "Finer jacket over a shirt",
+          "vagueHint": "For the meeting, a more formal top with folded lapels goes over the shirt."
+        },
+        "cluePairAfter": {
+          "hint": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers.",
+          "vagueHint": "For the meeting, a more formal top with folded lapels goes over the shirt."
+        },
+        "lookupKeys": [
+          "legacy.en.0509|en",
+          "legacy.sr.0509|en",
+          "legacy.sv.0509|en",
+          "subject.clothing.blazer.de|en",
+          "subject.clothing.blazer.es|en",
+          "subject.clothing.blazer.zh-Hans|en",
+          "subject.clothing.blazer.ja|en",
+          "subject.clothing.blazer.ko|en",
+          "subject.clothing.blazer.fr|en",
+          "subject.clothing.blazer.fi|en"
+        ],
+        "signatureBefore": "bc3d67a1ce175e9c345b44150ab5d920522ca46ebaaf2c66e602e1b9d434d9fe",
+        "signatureAfter": "b8fcfefef12979e099ced1d64d94fbbebebdabf1319f40da6756cecdc92877ec",
+        "condition": "Conditional handoff: source and previous verified; not approved or live",
+        "candidateConflicts": [
+          {
+            "prs": [
+              46
+            ],
+            "blob": "01e11421b797f54e0263889199772f11da17913a",
+            "path": "content/source/existing-review/en.json",
+            "row": {
+              "path": "/270",
+              "id": "legacy.en.0509",
+              "word": "BLAZER",
+              "vagueHint": "A tailored outer layer with lapels, often worn over a shirt.",
+              "exact": []
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0510:direct",
+        "entryId": "legacy.en.0510",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Sleeveless garment over a shirt",
+        "next": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/271/hint",
+          "effectiveDisplayWord": "WAISTCOAT"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "entryId": "legacy.en.0510",
+          "answer": "WAISTCOAT",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "WAISTCOAT",
+          "level": "hard",
+          "draftLevelBefore": "hard",
+          "metadataCorrected": false
+        },
+        "cluePairBefore": {
+          "hint": "Sleeveless garment over a shirt",
+          "vagueHint": "The shirt sleeves remain fully visible despite an extra layer over the chest."
+        },
+        "cluePairAfter": {
+          "hint": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket.",
+          "vagueHint": "The shirt sleeves remain fully visible despite an extra layer over the chest."
+        },
+        "lookupKeys": [
+          "legacy.en.0510|en",
+          "legacy.sr.0510|en",
+          "legacy.sv.0510|en",
+          "subject.clothing.waistcoat.de|en",
+          "subject.clothing.waistcoat.es|en",
+          "subject.clothing.waistcoat.zh-Hans|en",
+          "subject.clothing.waistcoat.ja|en",
+          "subject.clothing.waistcoat.ko|en",
+          "subject.clothing.waistcoat.fr|en",
+          "subject.clothing.waistcoat.fi|en"
+        ],
+        "signatureBefore": "66819dad82d67b1d4021ee4d9f5e54dfcba1f165bd150ec5f13e15c41f62591e",
+        "signatureAfter": "28a9c1ed5c83a66d1d851d060955b2e10c9d1ef9cd28e77cd603cf550979392b",
+        "condition": "Conditional handoff: source and previous verified; not approved or live",
+        "candidateConflicts": [
+          {
+            "prs": [
+              411,
+              410,
+              412
+            ],
+            "blob": "96f375253bceb44eff31e99f9636cebf628d306e",
+            "path": "content/source/icelandic-19.json",
+            "row": {
+              "path": "/rows/13/reusedSupportEvidence",
+              "id": "legacy.en.0510",
+              "exact": []
+            }
+          },
+          {
+            "prs": [
+              46
+            ],
+            "blob": "01e11421b797f54e0263889199772f11da17913a",
+            "path": "content/source/existing-review/en.json",
+            "row": {
+              "path": "/271",
+              "id": "legacy.en.0510",
+              "word": "WAISTCOAT",
+              "vagueHint": "Your arms stay uncovered while the front often buttons over a shirt.",
+              "exact": []
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0511:direct",
+        "entryId": "legacy.en.0511",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Open shoes for summer.",
+        "next": "Open shoes held on the feet by straps, often worn in warm weather.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/51/hint",
+          "effectiveDisplayWord": "SANDALS"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "entryId": "legacy.en.0511",
+          "answer": "SANDALS",
+          "legacyDifficulty": "easy"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "SANDALS",
+          "level": "easy",
+          "draftLevelBefore": "easy",
+          "metadataCorrected": false
+        },
+        "cluePairBefore": {
+          "hint": "Open shoes for summer.",
+          "vagueHint": "On the summer walk, toes see daylight between the straps."
+        },
+        "cluePairAfter": {
+          "hint": "Open shoes held on the feet by straps, often worn in warm weather.",
+          "vagueHint": "On the summer walk, toes see daylight between the straps."
+        },
+        "lookupKeys": [
+          "legacy.en.0511|en",
+          "legacy.sr.0511|en",
+          "legacy.sv.0511|en",
+          "subject.clothing.sandals.de|en",
+          "subject.clothing.sandals.es|en",
+          "subject.clothing.sandals.zh-Hans|en",
+          "subject.clothing.sandals.ja|en",
+          "subject.clothing.sandals.ko|en",
+          "subject.clothing.sandals.fr|en",
+          "subject.clothing.sandals.fi|en"
+        ],
+        "signatureBefore": "3138d2c297a1500e11fb32cbdbb17811385635d64024db54ebb4f9370e50c203",
+        "signatureAfter": "3c1b55f0ff19c3aa1c397f3fcc568bcfefea8c05befbac7d8b8ccb9ebb45fd38",
+        "condition": "Conditional handoff: source and previous verified; not approved or live",
+        "candidateConflicts": [
+          {
+            "prs": [
+              411,
+              410,
+              412
+            ],
+            "blob": "96f375253bceb44eff31e99f9636cebf628d306e",
+            "path": "content/source/icelandic-19.json",
+            "row": {
+              "path": "/rows/14/reusedSupportEvidence",
+              "id": "legacy.en.0511",
+              "exact": []
+            }
+          },
+          {
+            "prs": [
+              46
+            ],
+            "blob": "01e11421b797f54e0263889199772f11da17913a",
+            "path": "content/source/existing-review/en.json",
+            "row": {
+              "path": "/51",
+              "id": "legacy.en.0511",
+              "word": "SANDALS",
+              "vagueHint": "Straps can hold them in place while your toes get some air.",
+              "exact": []
+            }
+          }
+        ]
+      },
+      {
+        "contentId": "legacy.en.0515:direct",
+        "entryId": "legacy.en.0515",
+        "language": "en",
+        "clueLanguage": "en",
+        "role": 16,
+        "field": "hint",
+        "operation": "replace",
+        "previous": "Soft garment worn at home after shower",
+        "next": "A loose, soft garment tied with a belt and often worn after a bath or shower.",
+        "source": {
+          "ref": "b9856894c36c7c53a4e46afde32b280d3b537a3d",
+          "path": "content/source/existing-review/en.json",
+          "blob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+          "pointer": "/275/hint",
+          "effectiveDisplayWord": "BATHROBE"
+        },
+        "catalog": {
+          "path": "src/content/catalog/entries-01.json",
+          "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655",
+          "entryId": "legacy.en.0515",
+          "answer": "BATHROBE",
+          "legacyDifficulty": "hard"
+        },
+        "levelSource": {
+          "path": "src/content/word-levels.json",
+          "blob": "c6466a0a85884fd3bb9e69616985b0c8934dc953",
+          "word": "BATHROBE",
+          "level": "medium",
+          "draftLevelBefore": "hard",
+          "metadataCorrected": true
+        },
+        "cluePairBefore": {
+          "hint": "Soft garment worn at home after shower",
+          "vagueHint": "After bathing, the guest ties a soft band around the body before breakfast."
+        },
+        "cluePairAfter": {
+          "hint": "A loose, soft garment tied with a belt and often worn after a bath or shower.",
+          "vagueHint": "After bathing, the guest ties a soft band around the body before breakfast."
+        },
+        "lookupKeys": [
+          "legacy.en.0515|en",
+          "legacy.sr.0515|en",
+          "legacy.sv.0515|en",
+          "subject.clothing.bathrobe.de|en",
+          "subject.clothing.bathrobe.es|en",
+          "subject.clothing.bathrobe.zh-Hans|en",
+          "subject.clothing.bathrobe.ja|en",
+          "subject.clothing.bathrobe.ko|en",
+          "subject.clothing.bathrobe.fr|en",
+          "subject.clothing.bathrobe.fi|en"
+        ],
+        "signatureBefore": "f9bcc663aeb4107a5f35231c643db6431119378d065ee03e23acba4981210207",
+        "signatureAfter": "b4fc86a0a068067489cd1187962456904d6c5138befb7433f2f7b3a0fb23b212",
+        "condition": "Conditional handoff: source and previous verified; not approved or live",
+        "candidateConflicts": [
+          {
+            "prs": [
+              411,
+              410,
+              412
+            ],
+            "blob": "96f375253bceb44eff31e99f9636cebf628d306e",
+            "path": "content/source/icelandic-19.json",
+            "row": {
+              "path": "/rows/17/reusedSupportEvidence",
+              "id": "legacy.en.0515",
+              "exact": []
+            }
+          },
+          {
+            "prs": [
+              46
+            ],
+            "blob": "01e11421b797f54e0263889199772f11da17913a",
+            "path": "content/source/existing-review/en.json",
+            "row": {
+              "path": "/275",
+              "id": "legacy.en.0515",
+              "word": "BATHROBE",
+              "vagueHint": "May be tied with a soft band around the waist after stepping out of the shower.",
+              "exact": []
+            }
+          }
+        ]
+      }
+    ],
+    "selectedIds": [
+      "legacy.en.0509:direct",
+      "legacy.en.0510:direct",
+      "legacy.en.0511:direct",
+      "legacy.en.0515:direct"
+    ],
+    "heldIds": [],
+    "dedup": {
+      "draftRefsRead": 68,
+      "clueRefsRead": 50,
+      "openPRsRead": 400,
+      "nonDependabotPRFilesRead": 3607,
+      "jsonOccurrencesRead": 733,
+      "uniqueRelevantJsonBlobsRead": 483,
+      "exactTargetNextDuplicates": 0,
+      "pendingIntegrationBlob": "788ded276aefb216de5f34b960af43ac0533cfec",
+      "pendingIntegrationMatches": 0,
+      "issue118UpdatedAt": "2026-12-11T23:54:20Z",
+      "notes": "No competing direct EN clue target in open PRs; #46 older vague fields differ and must not overwrite current counterpart. #46 has different explicit direct for high-school, hold. #410/#411/#412 older Icelandic evidence references waistcoat/sandals/bathrobe, recheck actual support mapping before integration. SV B22 contains separate SV fields for three corresponding concepts, no EN direct duplicate. Checked named clue/vocabulary refs plus all open PR metadata/non-dependabot changed files, content/source, src/content and docs JSON blobs; no claim about unrelated media or historical unpublished branches."
+    },
+    "scopedLocalTest": {
+      "result": "PASS",
+      "adapter": {
+        "path": "scripts/review-existing-content.cjs",
+        "blob": "a330bdf9ec75774181ecae8f1eac1e61c183bb23",
+        "exactBytesVerified": true
+      },
+      "exerciseHint": {
+        "path": "src/content/exercises.ts",
+        "blob": "894660877a41fcd71137856a7978cd75be774eb8",
+        "exactBytesVerified": true
+      },
+      "signature": {
+        "path": "scripts/audit-existing-content.cjs",
+        "blob": "477b7bff59d4e3c09d43bd8f5eb1e7eb30646e13",
+        "exactBytesVerified": true,
+        "baselineDecisionsBlob": "820a3680d9bdeaa0f371d6eea907abecb3f643fd"
+      },
+      "rawEntries": 67,
+      "correctionRows": 63,
+      "lookupCount": 670,
+      "individual": [
+        {
+          "id": "legacy.en.0509",
+          "language": "en",
+          "field": "hint",
+          "before": {
+            "hint": "Finer jacket over a shirt",
+            "vagueHint": "For the meeting, a more formal top with folded lapels goes over the shirt."
+          },
+          "after": {
+            "hint": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers.",
+            "vagueHint": "For the meeting, a more formal top with folded lapels goes over the shirt."
+          },
+          "beforeSignature": "bc3d67a1ce175e9c345b44150ab5d920522ca46ebaaf2c66e602e1b9d434d9fe",
+          "afterSignature": "b8fcfefef12979e099ced1d64d94fbbebebdabf1319f40da6756cecdc92877ec",
+          "expected": {
+            "reviewedEntrySignatures": "bc3d67a1ce175e9c345b44150ab5d920522ca46ebaaf2c66e602e1b9d434d9fe",
+            "secondReviewSignatures": "bc3d67a1ce175e9c345b44150ab5d920522ca46ebaaf2c66e602e1b9d434d9fe"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "b669df879bbc0c1f90fa35333668ba7ae53483c0fa2b19a9862bf44778c8dda5",
+          "pairAfterSha256": "5bd80af193ae6bdf315ee0d33c7c9f3c362ec310e98224f2262009cc21dfba0b",
+          "lookups": 10,
+          "keys": [
+            "legacy.en.0509|en",
+            "legacy.sr.0509|en",
+            "legacy.sv.0509|en",
+            "subject.clothing.blazer.de|en",
+            "subject.clothing.blazer.es|en",
+            "subject.clothing.blazer.zh-Hans|en",
+            "subject.clothing.blazer.ja|en",
+            "subject.clothing.blazer.ko|en",
+            "subject.clothing.blazer.fr|en",
+            "subject.clothing.blazer.fi|en"
+          ]
+        },
+        {
+          "id": "legacy.en.0510",
+          "language": "en",
+          "field": "hint",
+          "before": {
+            "hint": "Sleeveless garment over a shirt",
+            "vagueHint": "The shirt sleeves remain fully visible despite an extra layer over the chest."
+          },
+          "after": {
+            "hint": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket.",
+            "vagueHint": "The shirt sleeves remain fully visible despite an extra layer over the chest."
+          },
+          "beforeSignature": "66819dad82d67b1d4021ee4d9f5e54dfcba1f165bd150ec5f13e15c41f62591e",
+          "afterSignature": "28a9c1ed5c83a66d1d851d060955b2e10c9d1ef9cd28e77cd603cf550979392b",
+          "expected": {
+            "reviewedEntrySignatures": "66819dad82d67b1d4021ee4d9f5e54dfcba1f165bd150ec5f13e15c41f62591e",
+            "secondReviewSignatures": "66819dad82d67b1d4021ee4d9f5e54dfcba1f165bd150ec5f13e15c41f62591e"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "5a20d09cf3cfd281543671cc90802e6741cc5ca2b1039f67f64ceca26bb13887",
+          "pairAfterSha256": "658e4ed47f66250854b3990cd8953da0e7db6b5712c6f8959639e7573764fd2c",
+          "lookups": 10,
+          "keys": [
+            "legacy.en.0510|en",
+            "legacy.sr.0510|en",
+            "legacy.sv.0510|en",
+            "subject.clothing.waistcoat.de|en",
+            "subject.clothing.waistcoat.es|en",
+            "subject.clothing.waistcoat.zh-Hans|en",
+            "subject.clothing.waistcoat.ja|en",
+            "subject.clothing.waistcoat.ko|en",
+            "subject.clothing.waistcoat.fr|en",
+            "subject.clothing.waistcoat.fi|en"
+          ]
+        },
+        {
+          "id": "legacy.en.0511",
+          "language": "en",
+          "field": "hint",
+          "before": {
+            "hint": "Open shoes for summer.",
+            "vagueHint": "On the summer walk, toes see daylight between the straps."
+          },
+          "after": {
+            "hint": "Open shoes held on the feet by straps, often worn in warm weather.",
+            "vagueHint": "On the summer walk, toes see daylight between the straps."
+          },
+          "beforeSignature": "3138d2c297a1500e11fb32cbdbb17811385635d64024db54ebb4f9370e50c203",
+          "afterSignature": "3c1b55f0ff19c3aa1c397f3fcc568bcfefea8c05befbac7d8b8ccb9ebb45fd38",
+          "expected": {
+            "reviewedEntrySignatures": "3138d2c297a1500e11fb32cbdbb17811385635d64024db54ebb4f9370e50c203",
+            "secondReviewSignatures": "3138d2c297a1500e11fb32cbdbb17811385635d64024db54ebb4f9370e50c203"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "58b2ae32fdfade53617c284c8be2f2d03af0e618cf87d9bfb6c9e976c6905913",
+          "pairAfterSha256": "d7ece00d3fde51081d2a8baebf8883858ef8fe9e5d2c84a63438e73ed233c08f",
+          "lookups": 10,
+          "keys": [
+            "legacy.en.0511|en",
+            "legacy.sr.0511|en",
+            "legacy.sv.0511|en",
+            "subject.clothing.sandals.de|en",
+            "subject.clothing.sandals.es|en",
+            "subject.clothing.sandals.zh-Hans|en",
+            "subject.clothing.sandals.ja|en",
+            "subject.clothing.sandals.ko|en",
+            "subject.clothing.sandals.fr|en",
+            "subject.clothing.sandals.fi|en"
+          ]
+        },
+        {
+          "id": "legacy.en.0515",
+          "language": "en",
+          "field": "hint",
+          "before": {
+            "hint": "Soft garment worn at home after shower",
+            "vagueHint": "After bathing, the guest ties a soft band around the body before breakfast."
+          },
+          "after": {
+            "hint": "A loose, soft garment tied with a belt and often worn after a bath or shower.",
+            "vagueHint": "After bathing, the guest ties a soft band around the body before breakfast."
+          },
+          "beforeSignature": "f9bcc663aeb4107a5f35231c643db6431119378d065ee03e23acba4981210207",
+          "afterSignature": "b4fc86a0a068067489cd1187962456904d6c5138befb7433f2f7b3a0fb23b212",
+          "expected": {
+            "reviewedEntrySignatures": "f9bcc663aeb4107a5f35231c643db6431119378d065ee03e23acba4981210207",
+            "secondReviewSignatures": "f9bcc663aeb4107a5f35231c643db6431119378d065ee03e23acba4981210207"
+          },
+          "signatureMatches": true,
+          "pairBeforeSha256": "543df28f6f7a7145a347716e5d823719ab630d7fba7c00b8be4ecdffe2ae93eb",
+          "pairAfterSha256": "becb28135ff6795c09661c861463fc0a00d3a9166528e60b965ad4a85fec03b1",
+          "lookups": 10,
+          "keys": [
+            "legacy.en.0515|en",
+            "legacy.sr.0515|en",
+            "legacy.sv.0515|en",
+            "subject.clothing.bathrobe.de|en",
+            "subject.clothing.bathrobe.es|en",
+            "subject.clothing.bathrobe.zh-Hans|en",
+            "subject.clothing.bathrobe.ja|en",
+            "subject.clothing.bathrobe.ko|en",
+            "subject.clothing.bathrobe.fr|en",
+            "subject.clothing.bathrobe.fi|en"
+          ]
+        }
+      ],
+      "combined": {
+        "result": "PASS",
+        "checkedFields": 7,
+        "selected": [
+          "legacy.en.0509",
+          "legacy.en.0510",
+          "legacy.en.0511",
+          "legacy.en.0515",
+          "shared.school.mathematics.sv"
+        ],
+        "changedLookups": 41,
+        "sv": 1,
+        "en": 40,
+        "allOtherLookupsIdentical": true,
+        "nonCluePropertiesIdentical": true,
+        "idempotent": true,
+        "heldUnchanged": true
+      },
+      "scope": "Targeted local catalog/adapter simulation only, not project build, Actions, iPad, browser, production or fully built derived banks."
+    },
+    "preparedCanonicalDelta": [
+      {
+        "path": "content/source/danish-12.json",
+        "baseBlob": "6a307007700c5fb6461bb314cc56b9799b335ef8",
+        "preparedBlob": "5ec1a3772b4b258d7bcacba814154290a58fa858",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/entries/16/pairs/en/hint",
+            "a": "Finer jacket over a shirt.",
+            "b": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers."
+          },
+          {
+            "p": "/entries/17/pairs/en/hint",
+            "a": "Sleeveless garment over a shirt.",
+            "b": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket."
+          },
+          {
+            "p": "/entries/18/pairs/en/hint",
+            "a": "Open shoes for summer.",
+            "b": "Open shoes held on the feet by straps, often worn in warm weather."
+          },
+          {
+            "p": "/entries/22/pairs/en/hint",
+            "a": "Soft garment worn at home after shower.",
+            "b": "A loose, soft garment tied with a belt and often worn after a bath or shower."
+          }
+        ],
+        "originalHistoricalBaseBlob": "9beadf9a4211c018f726a5af91779d69c3f2eacc",
+        "originalHistoricalHeadBlob": "51f5ce28e6e3da153db223e155a096662909bf1a"
+      },
+      {
+        "path": "content/source/danish-90.json",
+        "baseBlob": "6248ac0bef89ed493f6edc6bd4eb06ac2d61f069",
+        "preparedBlob": "9109a9afed2ce9b94ecea09455c8b2babf12cc61",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/rows/7/beforeBuildEntry/hintTranslations/en/hint",
+            "a": "Open shoes for summer.",
+            "b": "Open shoes held on the feet by straps, often worn in warm weather."
+          },
+          {
+            "p": "/rows/7/afterBuildEntry/hintTranslations/en/hint",
+            "a": "Open shoes for summer.",
+            "b": "Open shoes held on the feet by straps, often worn in warm weather."
+          }
+        ],
+        "originalHistoricalBaseBlob": "302c4805cef85141abb9e1942c6b7550a1395b3e",
+        "originalHistoricalHeadBlob": "3d216e25dfa5d6ea547dd2525812d3cacae971f3"
+      },
+      {
+        "path": "content/source/existing-review/en.json",
+        "baseBlob": "d1deefa711162fbff3a61f54fdf00f0a00f70773",
+        "preparedBlob": "f09f674d4b0b69b26eabeb34fdf6e26000e974f7",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/51/hint",
+            "a": "Open shoes for summer.",
+            "b": "Open shoes held on the feet by straps, often worn in warm weather."
+          },
+          {
+            "p": "/270/hint",
+            "a": "Finer jacket over a shirt",
+            "b": "A smart jacket with folded lapels, worn over a shirt and often without matching trousers."
+          },
+          {
+            "p": "/271/hint",
+            "a": "Sleeveless garment over a shirt",
+            "b": "A sleeveless piece of clothing worn over a shirt, often under a suit jacket."
+          },
+          {
+            "p": "/275/hint",
+            "a": "Soft garment worn at home after shower",
+            "b": "A loose, soft garment tied with a belt and often worn after a bath or shower."
+          }
+        ],
+        "originalHistoricalBaseBlob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
+        "originalHistoricalHeadBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4"
+      },
+      {
+        "path": "content/source/sync-review-successors.json",
+        "baseBlob": "8cd9426c141ac8ed02cad88791456fd302851b06",
+        "preparedBlob": "4a129580290b208eca7a6f7edbf3e7d081c3aff8",
+        "baseBytesVerified": true,
+        "changes": [
+          {
+            "p": "/entries/49",
+            "b": {
+              "entryId": "legacy.en.0509",
+              "previous": {
+                "reviewedEntrySignatures": "bc3d67a1ce175e9c345b44150ab5d920522ca46ebaaf2c66e602e1b9d434d9fe",
+                "secondReviewSignatures": "bc3d67a1ce175e9c345b44150ab5d920522ca46ebaaf2c66e602e1b9d434d9fe"
+              },
+              "current": "b8fcfefef12979e099ced1d64d94fbbebebdabf1319f40da6756cecdc92877ec",
+              "historicalComparisonSignature": "bc3d67a1ce175e9c345b44150ab5d920522ca46ebaaf2c66e602e1b9d434d9fe",
+              "decision": "Ersätter det vaga fragmentet med en fullständig direktdefinition av en prydlig kavaj med slag som bärs över skjorta och ofta utan matchande byxor; den separata mötessituationen behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/136"
+          },
+          {
+            "p": "/entries/50",
+            "b": {
+              "entryId": "legacy.en.0510",
+              "previous": {
+                "reviewedEntrySignatures": "66819dad82d67b1d4021ee4d9f5e54dfcba1f165bd150ec5f13e15c41f62591e",
+                "secondReviewSignatures": "66819dad82d67b1d4021ee4d9f5e54dfcba1f165bd150ec5f13e15c41f62591e"
+              },
+              "current": "28a9c1ed5c83a66d1d851d060955b2e10c9d1ef9cd28e77cd603cf550979392b",
+              "historicalComparisonSignature": "66819dad82d67b1d4021ee4d9f5e54dfcba1f165bd150ec5f13e15c41f62591e",
+              "decision": "Ersätter substantivfragmentet med en fullständig direktdefinition av ett ärmlöst plagg som bärs över skjorta och ofta under kavaj; den separata scenen med synliga skjortärmar behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/137"
+          },
+          {
+            "p": "/entries/51",
+            "b": {
+              "entryId": "legacy.en.0511",
+              "previous": {
+                "reviewedEntrySignatures": "3138d2c297a1500e11fb32cbdbb17811385635d64024db54ebb4f9370e50c203",
+                "secondReviewSignatures": "3138d2c297a1500e11fb32cbdbb17811385635d64024db54ebb4f9370e50c203"
+              },
+              "current": "3c1b55f0ff19c3aa1c397f3fcc568bcfefea8c05befbac7d8b8ccb9ebb45fd38",
+              "historicalComparisonSignature": "3138d2c297a1500e11fb32cbdbb17811385635d64024db54ebb4f9370e50c203",
+              "decision": "Ersätter säsongsfragmentet med en fullständig direktdefinition av öppna skor som hålls på fötterna med remmar och ofta bärs i varmt väder; den separata sommarpromenaden behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/138"
+          },
+          {
+            "p": "/entries/52",
+            "b": {
+              "entryId": "legacy.en.0515",
+              "previous": {
+                "reviewedEntrySignatures": "f9bcc663aeb4107a5f35231c643db6431119378d065ee03e23acba4981210207",
+                "secondReviewSignatures": "f9bcc663aeb4107a5f35231c643db6431119378d065ee03e23acba4981210207"
+              },
+              "current": "b4fc86a0a068067489cd1187962456904d6c5138befb7433f2f7b3a0fb23b212",
+              "historicalComparisonSignature": "f9bcc663aeb4107a5f35231c643db6431119378d065ee03e23acba4981210207",
+              "decision": "Ersätter meningsfragmentet med en fullständig direktdefinition av ett löst mjukt plagg som knyts med bälte och ofta bärs efter bad eller dusch; den separata bad- och frukostsituationen behålls som vag ledtråd."
+            },
+            "historicalPath": "/entries/139"
+          }
+        ],
+        "originalHistoricalBaseBlob": "0dcd316d49a40a5085574bd61f570693ed488ab4",
+        "originalHistoricalHeadBlob": "66facecf1dceced499adeba60889c818f69d1d65"
+      }
+    ],
+    "preparedDeltaNotes": "Historic B23 exact direct source and EN support-copy deltas, no Danish content. SANDALS has both snapshot beforeBuildEntry and afterBuildEntry EN hints; retain predecessor B22 and exact historic signature. No ancestor/historical file replay.",
+    "sharedSuccessorDependency": "Both packages (and older prepared packages) append to same sync-review-successors.json. Serialize by sole owner on real main and recompute after each commit, no independent overwrite. Five-row combined forecast for evidence only: 968e97a27b4bd73861b870cc661adddb991f8082",
+    "historicalSourceEvidence": {
+      "journal": [
+        7814590786,
+        7814269922
+      ],
+      "base": "4a45c4503d8164c52222935a7bd97240730ead1a",
+      "head": "72524faea05ee1bb1eb835800a49272b48bc4e77",
+      "tree": "e9b75a974d6a3169ce1c98d31f1a607bbd1ad85d",
+      "sourceRef": "work/qa-auto-clues-en-23-20261217",
+      "actualHistoricalBaseAndHeadBlobs": [
+        {
+          "path": "content/source/danish-12.json",
+          "baseBlob": "9beadf9a4211c018f726a5af91779d69c3f2eacc",
+          "headBlob": "51f5ce28e6e3da153db223e155a096662909bf1a"
+        },
+        {
+          "path": "content/source/danish-90.json",
+          "baseBlob": "302c4805cef85141abb9e1942c6b7550a1395b3e",
+          "headBlob": "3d216e25dfa5d6ea547dd2525812d3cacae971f3"
+        },
+        {
+          "path": "content/source/existing-review/en.json",
+          "baseBlob": "4885360a2621d6615f094ff4832bd81c97ae9a87",
+          "headBlob": "0868f9227f98af8e87f7df1bf2734b8b3d3840c4"
+        },
+        {
+          "path": "content/source/sync-review-successors.json",
+          "baseBlob": "0dcd316d49a40a5085574bd61f570693ed488ab4",
+          "headBlob": "66facecf1dceced499adeba60889c818f69d1d65"
+        }
+      ],
+      "successorBeforeAndAfterSignaturesMatch": true,
+      "predecessorPackage": "B22 exact prior checkpoint 8016060168"
+    },
+    "handoff": "Existing sole release owner :00, #731/#794; #803 exact head remains draft and hold pending owner mandate/exclusive slot/live. #798 technical QA green but sak/right review HOLD. No intake, activation, merge, QA run, new PR or #793 promotion. Recheck exact refs, typed clue policy, authorization, full history validation and QA, Cloudflare and actual gameplay/per-device voice retrieval; no new media.",
+    "media": {
+      "text": "Existing reviewed data only, no new text",
+      "image": "No new image requirement; existing mappings unchanged, actual live not tested",
+      "azure": "No synthesis/ordinary integration; recipient verifies existing voice routing",
+      "elevenLabs": "Not required",
+      "design": "Not required"
+    },
+    "next": {
+      "ref": "drafts/clues/en/clue-en-jobs-24-20261222",
+      "head": "50f87c7cbd8703bf7c36355bc32b9da53a88c875",
+      "contentIds": [
+        "legacy.en.0518:direct",
+        "legacy.en.0527:direct",
+        "legacy.en.0529:direct",
+        "legacy.en.0532:direct"
+      ]
+    },
+    "counts": {
+      "checked": 4,
+      "conditional": 4,
+      "hold": 0,
+      "metadataLevelLabelsCorrected": 2,
+      "normalizedChangesRows": 0,
+      "newContent": 0,
+      "intake": 0,
+      "live": 0
+    }
+  }
 }
