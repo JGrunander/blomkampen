@@ -2203,7 +2203,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
 
         {/* Game Status Modal */}
-        <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} speechLanguage={answerLanguage} />
+        <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} isLetter={isSignAlphabet} onNewGame={startNewGame} language={language} speechLanguage={answerLanguage} />
 
         </>}
         {/* Word Class Info Overlay */}
