@@ -26,7 +26,7 @@ function world(change = () => {}) {
       app: name === p.WORKERS ? { id: 1, slug: 'cloudflare-workers-and-pages' } : { id: p.ACTIONS_APP, slug: 'github-actions' } })),
     pulls: [{ number: 900, node_id: 'N', state: 'open', draft: true, merged_at: null, merge_commit_sha: null, labels: [],
       head: { ref: receiver.BRANCH_PREFIX + prepared.id, sha: HEAD, repo: { full_name: p.REPOSITORY } }, base: { ref: 'main', sha: MAIN },
-      body: '```json\n' + JSON.stringify({ ...manifest, head: HEAD }) + '\n```' }],
+      body: '```json\n' + JSON.stringify({ ...manifest, branch: receiver.BRANCH_PREFIX + prepared.id, head: HEAD }) + '\n```' }],
     texts: { [MAIN]: 'Gammal text', [MERGE]: 'Ny text' },
   };
   change(w);
@@ -122,6 +122,7 @@ for (const [name, change, state] of [
   ['QA was started by hand instead of the PR', w => { w.run.event = 'workflow_dispatch'; }, 'waiting-for-qa'],
   ['QA is from a fork', w => { w.run.head_repository.full_name = 'annan/repo'; }, 'waiting-for-qa'],
   ['another workflow reports success', w => { w.run.path = '.github/workflows/falsk.yml'; }, 'waiting-for-qa'],
+  ['the description still names an older head', w => { w.pulls[0].body = w.pulls[0].body.replace(HEAD, hex('9')); }, 'package-needs-new-base'],
   ['main has moved', w => { w.main = w.live = hex('f'); }, 'package-needs-new-base'],
   ['main is not deployed yet', w => { w.live = hex('f'); }, 'awaiting-live-main'],
   ['a finished manual delivery is waiting', w => { w.pulls.push({ number: 950, state: 'open', draft: false, head: { ref: 'design/x' }, labels: [{ name: p.PRIORITY_LABEL }] }); }, 'manual-delivery-first'],
@@ -153,10 +154,10 @@ for (const [name, change, message] of [
   ['a file differs from the approved drafts', w => { w.blobs[REVIEW] = 'manipulerat'; }, /content differs/],
   ['an extra file is included', w => { w.changed.push({ filename: 'src/main.tsx', status: 'modified' }); }, /other files/],
   ['a file is deleted', w => { w.changed[0].status = 'removed'; }, /other files/],
-  ['there is a second commit', w => { w.parents = [{ sha: hex('9') }]; }, /exact main/],
+  ['the branch is not built on main', w => { w.parents = [{ sha: hex('9') }]; }, /exact main/],
   ['the approval no longer gives this package', w => { w.recompute = receiver.buildPlan({ base: MAIN, language: 'sv', rows: [{ ...row, next: 'Något annat' }], files: w.recompute.files }); }, /no longer give/],
   ['the manifest text was edited', w => { w.pulls[0].body = w.pulls[0].body.replace('Ny text', 'Fel text'); }, /manifest/],
-  ['the manifest names another head', w => { w.pulls[0].body = w.pulls[0].body.replace(HEAD, hex('9')); }, /manifest/],
+  ['the manifest names another branch', w => { w.pulls[0].body = w.pulls[0].body.replace('clue-intake/', 'clue-intake/x'); }, /manifest/],
   ['the old text is not what players see', w => { w.probeFails = 'before'; }, /not visible/],
   ['there are two clue packages', w => { w.pulls.push({ ...structuredClone(w.pulls[0]), number: 901 }); }, /More than one/],
   ['main moves while the PR is made ready', w => { w.onReady = x => { x.main = hex('f'); }; }, /nothing merged/],
@@ -166,6 +167,11 @@ for (const [name, change, message] of [
   const s = world(change);
   await assert.rejects(s.run(), message);
   assert.equal(s.merged(), false);
+});
+
+test('a package moved to current main by an extra commit is accepted', async () => {
+  const s = world(w => { w.parents = [{ sha: hex('9') }, { sha: MAIN }]; });
+  assert.equal((await s.run()).state, 'published');
 });
 
 test('a merge that differs from the tested tree is not reported as published', async () => {

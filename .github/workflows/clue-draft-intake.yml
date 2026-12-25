@@ -1,9 +1,16 @@
 name: Clue draft intake (disabled until owner activation)
 
-# Step 2 in #794. No schedule yet: the 15-minute reconciliation is added only
-# in the owner-approved transition, so no second scheduler starts by merging this.
+# Step 2 in #794. Automatic runs do nothing until the owner sets
+# BLOMKAMPEN_CLUE_RECEIVER_ENABLED. The publisher's completion is the normal
+# wake-up; the schedule is only a reserve, since GitHub often delays it.
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Central publication (serialized release)']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: read
@@ -15,7 +22,10 @@ concurrency:
 jobs:
   plan:
     name: Inventory drafts (read-only)
-    if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main'
+    if: >-
+      (github.event_name == 'workflow_dispatch' || vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true') &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     permissions:

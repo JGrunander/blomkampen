@@ -31,13 +31,8 @@ const isCluePull = pull => pull.head?.ref?.startsWith(receiver.BRANCH_PREFIX) &&
   pull.head.repo?.full_name === REPOSITORY && pull.base?.ref === 'main';
 
 function readManifest(pull) {
-  const block = pull.body?.match(/```json\n([\s\S]*?)\n```/);
-  demand(block, 'Clue PR has no manifest: #' + pull.number);
-  const manifest = JSON.parse(block[1]);
-  demand(manifest.version === 1 && receiver.LANGUAGES.includes(manifest.language) && sha(manifest.base) && manifest.head === pull.head.sha &&
-    pull.head.ref === receiver.BRANCH_PREFIX + manifest.id && Array.isArray(manifest.changes) && manifest.changes.length > 0 &&
-    manifest.id === receiver.packageId(manifest.language, manifest.changes.map(row => ({ ...row, blob: row.draft?.blob }))),
-  'Clue PR manifest does not match its branch: #' + pull.number);
+  const manifest = receiver.readManifest(pull);
+  demand(manifest.head === pull.head.sha, 'Clue PR manifest does not match its branch: #' + pull.number);
   return manifest;
 }
 
@@ -79,8 +74,8 @@ async function verifyQa(read, pull) {
 // approved drafts right now. This is the policy check immediately before merge.
 async function verifyContent({ read, pull, manifest, main, recompute, readBlob }) {
   const [commit, compare] = await Promise.all([read('/git/commits/' + pull.head.sha), read('/compare/' + main + '...' + pull.head.sha)]);
-  demand(commit.parents?.length === 1 && commit.parents[0].sha === main && compare.merge_base_commit?.sha === main && compare.behind_by === 0,
-    'Clue PR is not one commit on exact main');
+  demand(commit.parents?.some(parent => parent.sha === main) && compare.merge_base_commit?.sha === main && compare.behind_by === 0,
+    'Clue PR is not built on exact main');
   const expected = receiver.validatePlan(await recompute(manifest));
   demand(expected.id === manifest.id && expected.base === main && same(expected.changes, manifest.changes) && same(expected.mirrored, manifest.mirrored),
     'Approved drafts no longer give this exact package');
@@ -140,8 +135,9 @@ async function publishClues(io) {
   // 2. A finished manual delivery goes first; drafts do not block.
   const manual = open.find(pull => !pull.draft && pull.labels?.some(label => label.name === PRIORITY_LABEL));
   if (manual) return { state: 'manual-delivery-first', pr: manual.number, wroteMain: false };
-  const pull = await io.read('/pulls/' + candidates[0].number), manifest = readManifest(pull);
-  const main = await io.readMain();
+  const pull = await io.read('/pulls/' + candidates[0].number), main = await io.readMain();
+  if (receiver.readManifest(pull).head !== pull.head.sha) return { state: 'package-needs-new-base', pr: pull.number, wroteMain: false };
+  const manifest = readManifest(pull);
   if (manifest.base !== main) return { state: 'package-needs-new-base', pr: pull.number, wroteMain: false };
   const qa = await verifyQa(io.read, pull);
   if (qa.state === 'waiting') return { state: 'waiting-for-qa', reason: qa.reason, pr: pull.number, wroteMain: false };
@@ -166,4 +162,4 @@ async function publishClues(io) {
 }
 
 module.exports = { ACTIONS_APP, PRIORITY_LABEL, RECEIPT, REPOSITORY, REQUIRED, ROUTES, WORKERS,
-  impactEntries, publishClues, readManifest, readReceipt, verifyContent, verifyQa };
+  impactEntries, publishClues, readReceipt, verifyContent, verifyQa };

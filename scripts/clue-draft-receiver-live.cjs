@@ -177,17 +177,27 @@ async function plan(output, env = process.env) {
   const { base, pulls, approvals, selection } = await inventory({ request: api(env.GH_TOKEN) });
   let prepared = null;
   const active = pulls.find(pull => pull.head.ref.startsWith(receiver.BRANCH_PREFIX));
-  const chosen = active ? null : receiver.choosePackage(selection.ready);
+  let refresh = null, chosen;
+  if (active) {
+    const manifest = receiver.readManifest(active);
+    if (manifest.base !== base || manifest.head !== active.head.sha) {
+      refresh = { pr: active.number, head: active.head.sha };
+      const rows = selection.ready.filter(row => manifest.changes.some(change => change.id === row.id && change.draft.blob === row.blob));
+      demand(rows.length, 'No row in the open clue package is ready any more: #' + active.number);
+      chosen = { language: manifest.language, rows };
+    }
+  } else chosen = receiver.choosePackage(selection.ready);
   if (chosen) {
     withWorktree(base, directory => {
       const { good, bad, files, mirrored, details } = prober({ directory, language: chosen.language, approvals }).isolate(chosen.rows);
       selection.ready = selection.ready.filter(row => !bad.includes(row));
       selection.held.push(...bad.map(row => ({ ...row, reason: 'fails-content-build', detail: details.get(row.id) })));
       if (good.length) prepared = receiver.buildPlan({ base, language: chosen.language, rows: good, files, mirrored });
+      if (prepared && refresh) prepared.refresh = refresh;
     });
   }
   const report = {
-    state: active ? 'open-clue-pr-exists' : prepared ? 'package-prepared' : 'nothing-ready', base, ...(active && { pr: active.number }),
+    state: active && !refresh ? 'open-clue-pr-exists' : refresh && prepared ? 'package-needs-current-main' : prepared ? 'package-prepared' : 'nothing-ready', base, ...(active && { pr: active.number }),
     ...receiver.summarize(selection), prepared: prepared?.changes.length ?? 0,
     // Exact values that an independent reviewer has to repeat in clueApprovals.
     heldRows: selection.held.map(({ ref, blob, entryId, field, reason, detail, holds }) => ({ ref, blob, entryId, field, reason, detail, holds })),

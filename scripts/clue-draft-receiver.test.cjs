@@ -254,6 +254,38 @@ test('a retry reuses the exact interrupted branch and refuses a different one', 
   await assert.rejects(r.openPullRequest({ plan: preparedPlan(), request: other.request }), /do not overwrite/);
 });
 
+test('a waiting package follows main without force, and an interrupted move is completed', async () => {
+  const old = '7'.repeat(40), branch = r.BRANCH_PREFIX + 'sv-gammal', files = { [r.reviewPath('sv')]: 'nytt' };
+  const make = current => {
+    const calls = [], plan = { ...preparedPlan(), files, refresh: { pr: 5, head: old } };
+    const request = async (route, method = 'GET', body) => {
+      calls.push([method, route, body]);
+      if (route.startsWith('/pulls?')) return [{ number: 5, head: { ref: branch, sha: old } }];
+      if (route === '/git/ref/heads/main') return { object: { sha: base } };
+      if (route === '/git/commits/' + base) return { tree: { sha: '1'.repeat(40) } };
+      if (route === '/git/commits/' + old) return current;
+      if (route === '/git/trees') return { sha: '2'.repeat(40) };
+      if (route === '/git/commits') return { sha: '3'.repeat(40) };
+      if (method === 'PATCH') return {};
+      throw Error('Unexpected request ' + route);
+    };
+    return { calls, plan, request };
+  };
+  const moved = make({ tree: { sha: '9'.repeat(40) }, parents: [{ sha: '8'.repeat(40) }] });
+  assert.equal((await r.openPullRequest({ plan: moved.plan, request: moved.request })).state, 'package-moved-to-current-main');
+  assert.deepEqual(moved.calls.find(call => call[1] === '/git/commits')[2].parents, [old, base]);
+  assert.deepEqual(moved.calls.find(call => call[1] === '/git/refs/heads/' + branch)[2], { sha: '3'.repeat(40), force: false });
+  const body = moved.calls.at(-1)[2].body;
+  assert.equal(r.readManifest({ number: 5, body, head: { ref: branch } }).head, '3'.repeat(40));
+  assert.doesNotMatch(body, /refresh/);
+  const interrupted = make({ tree: { sha: '2'.repeat(40) }, parents: [{ sha: '8'.repeat(40) }, { sha: base }] });
+  assert.equal((await r.openPullRequest({ plan: interrupted.plan, request: interrupted.request })).head, old);
+  assert.deepEqual(interrupted.calls.filter(call => call[0] === 'PATCH').map(call => call[1]), ['/pulls/5']);
+  const other = make({});
+  other.plan.refresh.head = '6'.repeat(40);
+  assert.equal((await r.openPullRequest({ plan: other.plan, request: other.request })).state, 'package-changed-during-refresh');
+});
+
 test('a changed plan or another file is refused before any request', async () => {
   for (const edit of [
     plan => { plan.changes[0].next = 'Ändrad efteråt'; },
@@ -277,10 +309,11 @@ test('the write step is closed unless every condition holds', async () => {
   await assert.rejects(live.open('/finns/inte', on), /publication identity/);
 });
 
-test('the workflow stays manual, read-only and keeps the token in one step', () => {
+test('the automatic runs stay behind the switch, and the workflow is read-only and keeps the token in one step', () => {
   const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/clue-draft-intake.yml'), 'utf8');
   const trigger = workflow.slice(workflow.indexOf('\non:'), workflow.indexOf('\npermissions:'));
-  assert.equal(trigger.trim(), 'on:\n  workflow_dispatch:');
+  assert.doesNotMatch(trigger, /push|pull_request|repository_dispatch/);
+  assert.match(workflow, /\n  plan:\n[^]*?\n    if: >-\n      \(github\.event_name == 'workflow_dispatch' \|\| vars\.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true'\) &&/);
   assert.doesNotMatch(workflow, /:\s*write\b|write-all|continue-on-error|pull_request_target/);
   const [plan, open] = workflow.split('\n  open-pr:');
   assert.doesNotMatch(plan, /secrets\./);

@@ -276,6 +276,47 @@ function validatePlan(plan) {
   return plan;
 }
 
+function describe(plan, branch, head) {
+  const { files, refresh, ...manifest } = plan;
+  return 'Automatiskt förberett ledtrådspaket enligt #794. Varje rad har ett separat granskningsgodkännande.\n' +
+    'Ordinarie QA krävs på exakt denna version innan den centrala publiceraren får slå ihop den.\n\n```json\n' +
+    JSON.stringify({ ...manifest, branch, head, paths: Object.keys(files) }, null, 2) + '\n```';
+}
+
+function readManifest(pull) {
+  const manifest = JSON.parse(pull.body?.match(/```json\n([\s\S]*?)\n```/)?.[1] ?? 'null');
+  demand(manifest?.version === 1 && LANGUAGES.includes(manifest.language) && sha(manifest.base) && sha(manifest.head) &&
+    pull.head.ref.startsWith(BRANCH_PREFIX) && manifest.branch === pull.head.ref && Array.isArray(manifest.changes) && manifest.changes.length > 0 &&
+    manifest.id === packageId(manifest.language, manifest.changes.map(row => ({ ...row, blob: row.draft?.blob }))),
+  'Clue PR manifest does not match its branch: #' + pull.number);
+  return manifest;
+}
+
+// Main moved while the package waited. Put the same approved rows on the new
+// main as an ordinary extra commit: no force push, and QA starts again.
+async function refreshPullRequest({ plan, pull, request }) {
+  const branch = pull.head.ref, old = pull.head.sha;
+  const readMain = async () => (await request('/git/ref/heads/main')).object.sha;
+  if (await readMain() !== plan.base) return { state: 'main-moved', wrote: false };
+  const [base, current] = [await request('/git/commits/' + plan.base), await request('/git/commits/' + old)];
+  const tree = await request('/git/trees', 'POST', {
+    base_tree: base.tree.sha,
+    tree: Object.entries(plan.files).map(([path, content]) => ({ path, mode: '100644', type: 'blob', content })),
+  });
+  demand(sha(tree.sha) && tree.sha !== base.tree.sha, 'Clue package does not change main');
+  let head = old;
+  // After an interruption only the description may be missing.
+  if (current.tree.sha !== tree.sha || !current.parents.some(parent => parent.sha === plan.base)) {
+    const commit = await request('/git/commits', 'POST', { message: 'Move clue package to current main (' + plan.id + ')', parents: [old, plan.base], tree: tree.sha });
+    demand(sha(commit.sha), 'Clue commit not confirmed');
+    if (await readMain() !== plan.base) return { state: 'main-moved', wrote: false };
+    await request('/git/refs/heads/' + branch, 'PATCH', { sha: commit.sha, force: false });
+    head = commit.sha;
+  }
+  await request('/pulls/' + pull.number, 'PATCH', { body: describe(plan, branch, head) });
+  return { state: 'package-moved-to-current-main', pr: pull.number, head, wrote: true };
+}
+
 // request(path, method, body, allowMissing) talks to the repository API.
 async function openPullRequest({ plan, request, owner = 'JGrunander' }) {
   validatePlan(plan);
@@ -287,6 +328,10 @@ async function openPullRequest({ plan, request, owner = 'JGrunander' }) {
     if (rows.length < 100) break;
   }
   const active = open.filter(pull => pull.head?.ref?.startsWith(BRANCH_PREFIX));
+  if (plan.refresh && active.length === 1 && active[0].number === plan.refresh.pr && active[0].head.sha === plan.refresh.head) {
+    return refreshPullRequest({ plan, pull: active[0], request });
+  }
+  if (plan.refresh) return { state: 'package-changed-during-refresh', wrote: false };
   if (active.length) return { state: 'open-clue-pr-exists', pr: active[0].number, wrote: false };
   const branch = BRANCH_PREFIX + plan.id;
   const earlier = await request('/pulls?state=all&head=' + encodeURIComponent(owner + ':' + branch));
@@ -317,10 +362,7 @@ async function openPullRequest({ plan, request, owner = 'JGrunander' }) {
     if (await readMain() !== plan.base) return { state: 'main-moved', wrote: false };
     await request('/git/refs', 'POST', { ref: 'refs/heads/' + branch, sha: head });
   }
-  const { files, ...manifest } = plan;
-  const body = 'Automatiskt förberett ledtrådspaket enligt #794 steg 2. Varje rad har ett separat granskningsgodkännande.\n' +
-    'Ordinarie QA krävs. Ingen automatisk merge och ingen publicering.\n\n```json\n' +
-    JSON.stringify({ ...manifest, head, paths: Object.keys(files) }, null, 2) + '\n```';
+  const body = describe(plan, branch, head);
   const pull = await request('/pulls', 'POST', {
     title: 'Ledtrådar ' + plan.language + ' – ' + plan.changes.length + ' granskade ändringar', head: branch, base: 'main', body, draft: true,
   });
@@ -338,5 +380,5 @@ function summarize({ ready, held, done }) {
 module.exports = {
   APPROVALS, BRANCH_PREFIX, DRAFT_PREFIX, LANGUAGES, LAUNCH, MAX_PACKAGE, MIRROR, REF_PREFIX, SUCCESSORS,
   appendSuccessors, applyRows, buildPlan, choosePackage, inspectDraft, isolate, mirrorCopies, openPullRequest,
-  packageId, readApprovals, recordedHolds, reviewPath, selectClues, serialize, summarize, validatePlan,
+  packageId, readApprovals, readManifest, recordedHolds, reviewPath, selectClues, serialize, summarize, validatePlan,
 };
