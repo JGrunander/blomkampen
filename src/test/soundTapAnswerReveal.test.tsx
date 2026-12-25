@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 import { soundTapReveal } from "../content/soundTapReveal";
 import { chineseSentenceSource } from "../content/chineseListeningPath";
@@ -52,7 +52,8 @@ it("shows a hint after two word-count mistakes and reveals the count only when s
   expect(reveal.textContent).toContain("Rätt!");
   expect(reveal.textContent).toContain("2 ord");
   expect(reveal.querySelector(".sr-only")?.textContent).toContain("Hunden, sover");
-  expect(reveal.querySelector(".flex-nowrap")?.textContent).toBe("Hunden|sover");
+  expect(reveal.querySelector(".sound-play-word-tiles")?.textContent).toBe("Hunden|sover");
+  expect(Array.from(reveal.querySelectorAll(".sound-play-word-tile"), tile => tile.textContent)).toEqual(["Hunden", "sover"]);
   expect(hint()).toBeNull();
   expect(focus.contains(reveal)).toBe(true);
   expect(screen.getByRole("button", {name:"Hör meningen"})).toBe(replay);
@@ -131,4 +132,25 @@ it("keeps the whole word together if the source has no verified breaks", () => {
   const reveal=soundTapReveal(round,"en");
   expect(reveal?.exactBreaks).toBe(false);
   expect(reveal?.parts).toEqual(["helikopter"]);
+});
+
+
+it("dismisses the count hint without revealing an answer and resets on the next round", async () => {
+  render(<SwedishSoundPlay language="sv" trainingMode="sentence" muted />);
+  const tap = screen.getByRole("button", {name:"Tryck här"});
+  const check = screen.getByRole("button", {name:"Kolla svaret"});
+  const wrong = () => { fireEvent.click(tap); fireEvent.click(check); };
+  wrong(); wrong();
+  fireEvent.click(screen.getByRole("button", {name:"Stäng ledtråden"}));
+  expect(screen.queryByTestId("sound-play-count-hint")).toBeNull();
+  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+  expect(screen.getByTestId("flower")).toBeTruthy();
+  expect(check).toBeDisabled();
+  wrong();
+  // Framer Motion may retain an exiting node until its animation completes.
+  await waitFor(() => expect(screen.queryByRole("button", {name:"Visa ledtråd"})).toBeNull());
+  expect(screen.queryByTestId("sound-play-count-hint")).toBeNull();
+  fireEvent.click(screen.getByRole("button", {name:"Nästa"}));
+  wrong(); wrong();
+  expect(screen.getByRole("button", {name:"Visa ledtråd"})).toBeTruthy();
 });
