@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/check-progress-history.cjs && node scripts/build-content.cjs && node scripts/export-wordlists.cjs && vite",
-    "build": "node scripts/check-progress-history.cjs && node scripts/build-content.cjs && node scripts/export-wordlists.cjs && vite build",
+    "build": "node scripts/build-with-private-audio.mjs",
     "build:dev": "node scripts/check-progress-history.cjs && node scripts/build-content.cjs && node scripts/export-wordlists.cjs && vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -19,7 +19,8 @@
     "pretest": "node scripts/check-progress-history.cjs && node scripts/build-content.cjs",
     "pretest:watch": "node scripts/check-progress-history.cjs && node scripts/build-content.cjs",
     "content:test-sync": "node scripts/check-language-sync.cjs",
-    "check:progress": "node scripts/check-progress-history.cjs"
+    "check:progress": "node scripts/check-progress-history.cjs",
+    "build:base": "node scripts/check-progress-history.cjs && node scripts/build-content.cjs && node scripts/export-wordlists.cjs && vite build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
