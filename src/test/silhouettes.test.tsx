@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import HangmanGame from '@/components/HangmanGame';
 import SilhouetteHelp, { silhouetteLabels } from '@/components/SilhouetteHelp';
@@ -37,9 +37,9 @@ function guess(letters: string) { for (const key of letters) fireEvent.keyDown(w
 it('offers last help only at one mistake left, reveals on consent, and clears it on a new round', () => {
   startElephant();
   guess('BCDG');
-  expect(screen.queryByRole('button', { name: 'Visa en siluett?' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Visa en siluett av ordet' })).toBeNull();
   guess('H');
-  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett?' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett av ordet' }));
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toHaveAttribute('src', '/silhouettes/s01.png');
   guess('E');
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeTruthy();
@@ -49,7 +49,7 @@ it('offers last help only at one mistake left, reveals on consent, and clears it
 
 it('dismisses the offer after an ordinary correct guess and does not reopen it', () => {
   startElephant(); guess('BCDGH');
-  expect(screen.getByRole('button', { name: 'Visa en siluett?' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Visa en siluett av ordet' })).toBeTruthy();
   guess('E');
   expect(screen.queryByTestId('silhouette-help')).toBeNull();
   guess('L');
@@ -58,10 +58,61 @@ it('dismisses the offer after an ordinary correct guess and does not reopen it',
 
 it('still offers a silhouette with one empty field and hides it when the round ends', () => {
   startElephant(); guess('ELEFAN'); guess('BCDGH');
-  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett?' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett av ordet' }));
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeTruthy();
   guess('T');
   expect(screen.queryByTestId('silhouette-help')).toBeNull();
+});
+
+it.each([
+  ['sv', 'Visa en siluett av ordet', 'Stäng siluettledtråden'],
+  ['en', 'Show a silhouette?', 'Dismiss silhouette clue'],
+] as const)('dismisses the %s silhouette offer independently of consent', (language, offerLabel, dismissLabel) => {
+  const accept = vi.fn();
+  const unavailable = vi.fn();
+  render(<SilhouetteHelp id="s01" language={language} revealed={false} onAccept={accept} onUnavailable={unavailable} />);
+  expect(screen.getByRole('button', { name: offerLabel })).toBeVisible();
+  expect(screen.queryByRole('img', { name: silhouetteLabels[language].image })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: dismissLabel }));
+  expect(unavailable).toHaveBeenCalledOnce();
+  expect(accept).not.toHaveBeenCalled();
+});
+
+it('dismisses the silhouette offer without consuming the last guess or revealing the answer', () => {
+  // Use the real supported reduced-motion preference so jsdom does not inspect
+  // the counter mid entrance animation (initial opacity: 0).
+  const originalMatchMedia = window.matchMedia.bind(window);
+  vi.spyOn(window, 'matchMedia').mockImplementation(query => {
+    const result = originalMatchMedia(query);
+    return query === '(prefers-reduced-motion: reduce)' ? { ...result, matches: true } : result;
+  });
+  startElephant();
+  guess('BCDGH');
+  const remaining = () => screen.getByRole('img', { name: 'Fel: 5 / 6' });
+  expect(remaining()).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Visa en siluett av ordet' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Stäng siluettledtråden' }));
+  expect(screen.queryByTestId('silhouette-help')).toBeNull();
+  expect(screen.queryByRole('img', { name: silhouetteLabels.sv.image })).toBeNull();
+  expect(remaining()).toBeVisible();
+  guess('E');
+  expect(screen.queryByTestId('silhouette-help')).toBeNull();
+  expect(remaining()).toBeVisible();
+});
+
+it('keeps the silhouette zoom close target while reducing the visual icon', async () => {
+  const unavailable = vi.fn();
+  render(<SilhouetteHelp id="s01" language="sv" revealed onAccept={vi.fn()} onUnavailable={unavailable} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Förstora teckenbild' }));
+  expect(screen.getByTestId('sign-image-zoom')).toBeVisible();
+  const close = screen.getByRole('button', { name: 'Stäng förstoring' });
+  expect(close).toHaveClass('h-11', 'w-11');
+  expect(close.querySelector('span')).toHaveClass('h-[33px]', 'w-[33px]');
+  expect(close.querySelector('svg')).toHaveClass('h-[18px]', 'w-[18px]');
+  fireEvent.click(close);
+  await waitFor(() => expect(screen.queryByTestId('sign-image-zoom')).toBeNull());
+  expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeVisible();
+  expect(unavailable).not.toHaveBeenCalled();
 });
 
 it('never enables silhouette help in teacher lists', () => {
