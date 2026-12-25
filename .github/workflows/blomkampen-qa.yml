@@ -233,7 +233,7 @@ jobs:
         run: node --test scripts/ui-text-policy.test.cjs
 
       - name: Test clue draft receiver contracts
-        run: node --test scripts/clue-draft-receiver.test.cjs
+        run: node --test scripts/clue-draft-receiver.test.cjs scripts/clue-publication.test.cjs
 
       - name: Test central publication contracts (read-only fixtures)
         run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs

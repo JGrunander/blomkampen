@@ -154,10 +154,9 @@ async function openPulls(request) {
   }
 }
 
-async function plan(output, env = process.env) {
-  const base = git(['rev-parse', 'HEAD']).trim();
-  const request = api(env.GH_TOKEN);
-  demand(env.GH_TOKEN && (await request('/git/ref/heads/main')).object.sha === base, 'Start from the exact current main');
+// Read drafts, approvals and open PRs against one exact main revision.
+async function inventory({ request, base = git(['rev-parse', 'HEAD']).trim() }) {
+  demand(git(['rev-parse', 'HEAD']).trim() === base && (await request('/git/ref/heads/main')).object.sha === base, 'Start from the exact current main');
   const pulls = await openPulls(request);
   // Fetch without a stored credential; the repository is public. Use exact head
   // commits: GitHub's own refs/pull/N/head can lag behind the branch.
@@ -170,6 +169,12 @@ async function plan(output, env = process.env) {
     reviews: Object.fromEntries(receiver.LANGUAGES.map(language => [language, JSON.parse(show(receiver.reviewPath(language)))])),
     launch: JSON.parse(show(receiver.LAUNCH)), successors: JSON.parse(show(receiver.SUCCESSORS)),
   });
+  return { base, pulls, approvals, selection };
+}
+
+async function plan(output, env = process.env) {
+  demand(env.GH_TOKEN, 'Missing read token');
+  const { base, pulls, approvals, selection } = await inventory({ request: api(env.GH_TOKEN) });
   let prepared = null;
   const active = pulls.find(pull => pull.head.ref.startsWith(receiver.BRANCH_PREFIX));
   const chosen = active ? null : receiver.choosePackage(selection.ready);
@@ -215,4 +220,4 @@ if (require.main === module) {
   if (!action) { console.error('Usage: --plan <file> | --open <file>'); process.exitCode = 2; }
   else action(file).catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { CHECKS, api, open, openReservations, prober, readCatalog, readDrafts, withWorktree };
+module.exports = { CHECKS, api, inventory, open, openReservations, prober, readCatalog, readDrafts, withWorktree };
