@@ -327,3 +327,35 @@ test('the approval register on main stays readable for the receiver', () => {
   assert.ok(approvals.every(row => row.approved === true));
   assert.throws(() => r.readApprovals('{"version":2}'));
 });
+
+// A server that silently closes idle connections, as GitHub does.
+async function withClosingServer(use) {
+  const { spawn } = require('node:child_process');
+  const source = `const s=require('node:net').createServer(c=>{let t;c.on('error',()=>{});c.on('data',()=>{clearTimeout(t);
+    c.write('HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\nConnection: keep-alive\\r\\n\\r\\nok');t=setTimeout(()=>c.destroy(),200)})});
+    s.listen(0,'127.0.0.1',()=>console.log(s.address().port));`;
+  const server = spawn(process.execPath, ['-e', source], { stdio: ['ignore', 'pipe', 'inherit'] });
+  try { return await use('http://127.0.0.1:' + String(await new Promise(resolve => server.stdout.once('data', resolve))).trim() + '/'); }
+  finally { server.kill(); }
+}
+
+test('a request after a long blocking check does not use a closed connection', async () => {
+  await withClosingServer(async url => {
+    for (const method of ['GET', 'POST']) for (let round = 0; round < 3; round++) {
+      await (await live.request(url)).text();
+      require('node:child_process').execFileSync(process.execPath, ['-e', 'setTimeout(()=>{},700)']);
+      assert.equal(await (await live.request(url, { method, ...(method === 'POST' && { body: 'x' }) })).text(), 'ok');
+    }
+  });
+});
+
+test('a lost read is retried, a write is never repeated, and the error names the request', async () => {
+  let calls = 0;
+  const flaky = async () => { if (++calls < 3) throw Object.assign(TypeError('fetch failed'), { cause: { code: 'UND_ERR_SOCKET' } }); return 'svar'; };
+  assert.equal(await live.request('https://example.test/a', {}, { fetcher: flaky, pause: 1 }), 'svar');
+  assert.equal(calls, 3);
+  calls = 0;
+  await assert.rejects(live.request('https://example.test/merge?x=1', { method: 'PUT' }, { fetcher: flaky, pause: 1 }),
+    /PUT https:\/\/example\.test\/merge: fetch failed \(UND_ERR_SOCKET\)/);
+  assert.equal(calls, 1);
+});
