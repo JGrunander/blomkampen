@@ -259,7 +259,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
     return englishAlpha3;
   };
 
-  if(language==='zh-Hans'||language==='ko'||language==='ja')return <>{newWordControl}<CharacterInput extraLetters={extraScriptLetters} key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}}/></>;
+  if(language==='zh-Hans'||language==='ko'||language==='ja')return <CharacterInput newWordControl={newWordControl} extraLetters={extraScriptLetters} key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}}/>;
   const rows = getRows().map(row => [...row]);
   const isQwerty = layout === "qwerty";
 
