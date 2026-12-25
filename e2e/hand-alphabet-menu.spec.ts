@@ -16,6 +16,7 @@ for (const path of ['/', '/dela/alla-ord']) test(`hand alphabet can be played fr
  await page.getByRole('button',{name:letter!,exact:true}).click();
  const result=page.getByRole('dialog');
  await expect(result.getByText(letter!,{exact:true})).toBeVisible();
+ await expect(result.getByText('Bokstaven var:',{exact:true})).toBeVisible();
  await result.getByRole('button',{name:'Nästa',exact:true}).click();
  await expect(result).toBeHidden();
  await expect(page.getByTestId('hand-alphabet-letter')).toBeVisible();
