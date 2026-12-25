@@ -2816,3 +2816,13 @@ button.round-graphite:hover { background: #373841; color: white; }
   .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > :is(.sound-play-task, .sound-play-compact-actions) { zoom: 1.28; }
   .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .sound-play-picture-option > .sound-play-picture-card { min-height: clamp(8rem, 25vh, 14rem); }
 }
+
+/* Standing tablets: the cards already fill the width, so only the question and
+   the Hör/Nästa row are zoomed into the free height. */
+@media (min-width: 768px) and (min-height: 900px) and (orientation: portrait) {
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > :is(.sound-play-task, .sound-play-compact-actions) { zoom: 1.4; }
+}
+@media (min-width: 1000px) and (min-height: 1200px) and (orientation: portrait) {
+  .word-game-shell.word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] [data-sound-play] > .sound-play-picture-grid.sound-play-picture-grid { max-width: none; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > :is(.sound-play-task, .sound-play-compact-actions) { zoom: 1.7; }
+}
