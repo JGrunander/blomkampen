@@ -1770,18 +1770,32 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   width: max-content;
   white-space: nowrap;
 }
-.sound-picture-label-measure::before {
+.sound-picture-label-measure > span {
+  display: inline-block;
+  white-space: pre;
+}
+.sound-picture-label-measure > span::before {
   content: attr(data-text);
+}
+/* A long word on two lines keeps the card's fixed height. */
+.sound-picture-label[data-lines="2"] {
+  line-height: 1.04;
+}
+.sound-picture-line {
+  display: block;
+}
+.sound-picture-line[data-hyphen]::after {
+  content: "-";
 }
 .sound-picture-syllable {
   display: inline-block;
   max-width: 100%;
 }
-.sound-picture-label-text:has(> .sound-picture-syllable + .sound-picture-syllable) {
+.sound-picture-label-text[data-colored] {
   color: #000000;
   white-space: nowrap;
 }
-.sound-picture-label[data-sentence="true"][data-compact="true"] .sound-picture-label-text:has(> .sound-picture-syllable + .sound-picture-syllable) {
+.sound-picture-label[data-sentence="true"][data-compact="true"] .sound-picture-label-text[data-colored] {
   white-space: normal;
 }
 
@@ -1789,7 +1803,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   margin-inline-end: 0.063em;
 }
 
-.sound-picture-syllable:nth-child(even) {
+.sound-picture-syllable[data-even] {
   color: #087c4e;
 }
 @container sound-play (min-width: 25rem) {
@@ -2711,4 +2725,51 @@ button.round-graphite:hover { background: #373841; color: white; }
 @media (orientation:landscape) {
   .word-game-shell[data-sign-tablet-layout] [data-drag-keyboard] [data-drag-keys] > div > div,
   .word-game-shell[data-sign-tablet-layout] [data-game-keyboard] [data-testid="letter-row"] > div > button:first-child { height:calc(clamp(52px,7.7dvh,72px) * var(--sign-key-scale)) !important; }
+}
+
+/* Språklekar (A29, owner decisions 19 and 25 December): the exercise comes first
+   and the flower is a small companion, 40 % smaller including its space. The main
+   game and the beginner game keep their own flower. */
+.word-game-shell[data-game-mode="sound"] .sound-play-flower { zoom: .6; }
+
+/* The pictures use the space this frees. Low landscape phones keep their size. */
+@media (min-height: 501px) {
+  .word-game-shell.word-game-shell[data-game-mode="sound"] .sound-play-picture-option .sound-play-picture-art.sound-play-picture-art { width: 96%; }
+}
+@media (min-width: 768px) and (min-height: 500px) {
+  .word-game-shell.word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-option .sound-play-picture-art.sound-play-picture-art { max-width: clamp(9.5625rem, 21.25vh, 16.25rem); }
+}
+
+/* Zoom first; what it leaves over is shared equally between flower, question,
+   buttons and answers. The answers stay anchored at the bottom. */
+.word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind] {
+  justify-content: space-between;
+  padding-block-start: var(--sound-play-gap);
+}
+.word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind] > * {
+  margin-block: 0;
+}
+
+/* Hör and Nästa are centred together. Feedback and Ångra have their own places
+   on either side, so nothing moves under a finger when they appear. */
+.game-content.game-content [data-sound-play] > .sound-play-compact-actions {
+  grid-template-columns: minmax(0, 1fr) auto clamp(66px, 18%, 104px) minmax(0, 1fr);
+}
+.sound-play-compact-actions > .sound-play-next-pair { display: contents; }
+.sound-play-compact-actions > .sound-play-next-pair > button { align-self: stretch; }
+.sound-play-compact-actions > .sound-play-next-pair > :last-child:not(:first-child) { max-width: 104px; justify-self: start; }
+
+/* Larger screens (owner decision 25 December 22:37): words under the pictures
+   follow the screen height, at most 61 % above the size used until now
+   (1.575rem). Long words still shrink to one line, sentences are unchanged. */
+@media (min-width: 768px) and (min-height: 500px) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-picture-label[data-sentence="false"] {
+    --sound-label-size: clamp(1.81125rem, 4.4vh, 2.53575rem);
+    --sound-label-space: max(3.78rem, calc(var(--sound-label-size) * 2.1));
+  }
+}
+
+/* Standing phones: every card grows into the free height, same shape each round. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .sound-play-picture-option > .sound-play-picture-card { min-height: clamp(8rem, 23.5vh, 13rem); }
 }
