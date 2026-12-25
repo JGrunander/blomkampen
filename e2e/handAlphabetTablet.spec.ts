@@ -1,5 +1,8 @@
 import {test,expect,type Locator,type Page} from '@playwright/test';
 
+// The widest visible part of the flower. Its own box has an empty quarter on each side.
+const visiblePot='.sign-flower-row .flower-canvas-wrap .rounded-t-lg:not(.rounded-b-2xl)';
+
 for(const viewport of [{width:768,height:1024},{width:1024,height:768}]){
  test.describe(`touch tablet ${viewport.width}×${viewport.height}`,()=>{
   test.use({viewport,hasTouch:true,isMobile:true,deviceScaleFactor:1});
@@ -14,17 +17,18 @@ for(const viewport of [{width:768,height:1024},{width:1024,height:768}]){
    const target=host.locator(mode==='drag'?'[data-sign-drop-slot]':'.word-letter-well');
    await expect(target).toHaveCount(1);
    await expect(target).toHaveText('?');
-   await expect(target).toHaveCSS('width','42px');
+   await expect(target).toHaveCSS('width',mode==='drag'?'48px':'42px');
    await expect(target).toHaveCSS('height','48px');
    const slotSize=await target.evaluate(element=>{
      const style=getComputedStyle(element);
      return {width:Number.parseFloat(style.width),height:Number.parseFloat(style.height)};
    });
-   expect(slotSize.width/56).toBe(0.75);
+   // Typing keeps 75% of the earlier slot; dragging has a round target of the same height.
+   expect(slotSize.width).toBe(mode==='drag'?slotSize.height:56*.75);
    expect(slotSize.height/64).toBe(0.75);
    const before=await target.boundingBox();
    const img=page.locator('.sign-character');
-   const flower=page.locator('.sign-flower-row .flower-canvas-wrap');
+   const flower=page.locator(visiblePot);
    const letter=await page.getByTestId('hand-alphabet-letter').getAttribute('data-letter');
    const keyboard=mode==='keyboard'?page.locator('[data-game-keyboard]'):page.locator('[data-drag-keyboard]');
    const keys=mode==='keyboard'?keyboard.locator('[data-testid="letter-row"] > div > button:first-child'):keyboard.locator('[data-drag-keys] > div > div');
@@ -59,7 +63,7 @@ for(const viewport of [{width:768,height:1024},{width:1024,height:768}]){
    }
    await expect(host.locator('[data-sign-round-answer]')).toContainText(letter!);
    await expect(target).toHaveText(letter!);
-   await expect(target).toHaveCSS('width','42px');
+   await expect(target).toHaveCSS('width',mode==='drag'?'48px':'42px');
    await expect(target).toHaveCSS('height','48px');
    const after=await target.boundingBox();
    expect(before).not.toBeNull(); expect(after).not.toBeNull();
@@ -117,11 +121,11 @@ async function verifyDesktopRound(page: Page, mode: 'keyboard' | 'drag', sizeMod
   const target = host.locator(mode==='drag'?'[data-sign-drop-slot]':'.word-letter-well');
   await expect(target).toHaveCount(1);
   await expect(target).toHaveText('?');
-  await expect(target).toHaveCSS('width','42px');
+  await expect(target).toHaveCSS('width',mode==='drag'?'48px':'42px');
   await expect(target).toHaveCSS('height','48px');
 
   const image = page.locator('.sign-character');
-  const flower = page.locator('.sign-flower-row .flower-canvas-wrap');
+  const flower = page.locator(visiblePot);
   const letter = await page.getByTestId('hand-alphabet-letter').getAttribute('data-letter');
   const keyboard = mode==='keyboard'?page.locator('[data-game-keyboard]'):page.locator('[data-drag-keyboard]');
   const keys = mode==='keyboard'
