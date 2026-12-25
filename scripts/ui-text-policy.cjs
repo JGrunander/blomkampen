@@ -271,12 +271,17 @@ async function createDispatchEvent(root, numberInput, base, head, repository) {
   }
   if (!response.ok) fail(`could not verify dispatch PR (HTTP ${response.status})`);
   const pull = validateDispatchPull(await response.json(), {number, repository, base, head});
-  const {UI_TEXT_API_TOKEN: unusedToken, ...gitEnv} = process.env;
+  const gitEnv = dispatchGitEnv(process.env);
   const output = runGit(root, [
     'ls-remote', 'origin', 'refs/heads/main', `refs/pull/${number}/head`,
   ], {env: gitEnv});
   validateDispatchRefs(output, number, base, head);
   return {pull_request: pull};
+}
+
+function dispatchGitEnv(processEnv) {
+  const {UI_TEXT_API_TOKEN: unusedToken, ...gitEnv} = processEnv;
+  return gitEnv;
 }
 
 module.exports = {
@@ -289,6 +294,7 @@ module.exports = {
   compareTextData,
   classifyDiff,
   createDispatchEvent,
+  dispatchGitEnv,
   parseTextData,
   runDataPolicy,
   validateDataDiff,
