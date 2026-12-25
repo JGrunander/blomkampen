@@ -1,5 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
+import {chooseCategory,expectWon,openDifficulty,shownClue,startChosenTraining} from './helpers/game';
 const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
 const languages=[
  {lang:'sv',name:'Svenska',title:'BLOMKAMPEN',entry:'legacy.sv.0000',answer:'KATT',next:'Nytt ord',word:'Ord på:',hint:'Ledtråd på:'},
@@ -34,10 +35,12 @@ async function allKeys(page:Page){
  const result:string[]=[];let steps=0;
  if(await nav.count())while(await nav.getByRole('button').first().isEnabled())await nav.getByRole('button').first().click();
  do{
-  if(++steps>10)throw new Error('Page navigation did not terminate: '+await nav.innerText());
+  if(++steps>60)throw new Error('Page navigation did not terminate: '+await nav.innerText());
   result.push(...await keyboard.getByTestId('character-rows').getByRole('button').allTextContents());
   if(!await nav.count()||!await nav.getByRole('button').last().isEnabled())break;
+  const shown=await nav.getByTestId('character-page').innerText();
   await nav.getByRole('button').last().click();
+  await expect(nav.getByTestId('character-page')).not.toHaveText(shown);
  }while(true);
  return result;
 }
@@ -49,34 +52,49 @@ for(const l of languages)test('same game starts and wins in '+l.lang,async({page
  await expect(page.getByRole('button',{name:l.next,exact:true})).toBeVisible();
  await expect(page.getByText('Motsvarande granskade övning saknas.',{exact:false})).toHaveCount(0);
  for(const c of new Set(l.answer))await guess(page,c);
- await expect(page.getByRole('button',{name:/Spela igen|Play again|Играј поново|Noch einmal|Jugar otra vez|再玩一次|もう一度遊ぶ|다시 하기/})).toBeVisible();
+ await expectWon(page,l.answer);
 });
 test('language flags change the existing game directly, including legacy links with missing concepts',async({page})=>{
  await page.goto('/?mode=words&lang=en&concept=nonexistent');
  for(const l of languages){const current=await page.locator('html').getAttribute('lang');const old=languages.find(x=>x.lang===current)!;await flag(page,old.word,l.name);await expect(page.getByRole('heading',{name:l.title,exact:true})).toBeVisible();await expect(page.getByRole('button',{name:l.next,exact:true})).toBeVisible();await expect(page.getByText('Motsvarande granskade övning saknas.',{exact:false})).toHaveCount(0);await expect(page.getByRole('button',{name:'Hela ord',exact:true})).toHaveCount(0);}
 });
 test('clue switch preserves guesses, answer and word language; speech follows clue language',async({page})=>{
- await page.addInitScript(()=>{const w=window as any;w.spoken=[];speechSynthesis.getVoices=()=>[{lang:'sv-SE',name:'Test Swedish',localService:true,default:false,voiceURI:'test-sv'} as SpeechSynthesisVoice];speechSynthesis.speak=u=>{w.spoken.push({text:u.text,lang:u.lang});u.onend?.(new SpeechSynthesisEvent('end',{utterance:u}));};});
+ await page.addInitScript(()=>{
+  const spoken:{text:string;lang:string}[]=[];(window as any).spoken=spoken;
+  class Utterance{lang='';onstart?:()=>void;onend?:()=>void;constructor(public text:string){}}
+  const voice={lang:'sv-SE',name:'Test Swedish',localService:true,default:false,voiceURI:'test-sv'};
+  const synth=Object.assign(new EventTarget(),{getVoices:()=>[voice],cancel:()=>{},speak:(u:Utterance)=>{spoken.push({text:u.text,lang:u.lang});u.onstart?.();u.onend?.();}});
+  Object.defineProperty(window,'speechSynthesis',{configurable:true,value:synth});
+  Object.defineProperty(window,'SpeechSynthesisUtterance',{configurable:true,value:Utterance});
+ });
  await page.goto('/?lang=de&entry=core.cat.de');await page.getByRole('button',{name:'K',exact:true}).click();
- await flag(page,'Hinweis auf:','Svenska');await expect(page.getByText('Ett husdjur som jamar',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'K',exact:true})).toBeDisabled();await expect(page.locator('html')).toHaveAttribute('lang','de');
+ await flag(page,'Hinweis auf:','Svenska');await expect(page.getByText(shownClue(bank.entries.find((e:any)=>e.entryId==='legacy.sv.0000').hint),{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'K',exact:true})).toBeDisabled();await expect(page.locator('html')).toHaveAttribute('lang','de');
  const unmute=page.getByRole('button',{name:'Ton einschalten',exact:true});if(await unmute.count())await unmute.click();
- await page.getByRole('button',{name:'Kategorie und Hinweis vorlesen',exact:true}).click();await expect.poll(()=>page.evaluate(()=>(window as any).spoken.length)).toBeGreaterThan(0);
- const spoken=await page.evaluate(()=>(window as any).spoken.at(-1));expect(spoken.lang).toBe('sv-SE');expect(spoken.text).toContain('Ett husdjur som jamar');expect(spoken.text).not.toContain('KATZE');
+ await page.getByRole('button',{name:'Hinweis anhören',exact:true}).click();await expect.poll(()=>page.evaluate(()=>(window as any).spoken.length)).toBeGreaterThan(0);
+ const spoken=await page.evaluate(()=>(window as any).spoken.at(-1));expect(spoken.lang).toBe('sv-SE');expect(spoken.text).toContain('husdjur som jamar');expect(spoken.text).not.toContain('KATZE');
 });
 for(const lang of ['ja','ko','zh-Hans'])test('both script layouts use game buttons without text fields in '+lang,async({page})=>{
- await page.goto('/?lang='+lang);const keyboard=page.getByTestId('character-input');
+ await page.goto('/?lang='+lang);const keyboard=page.getByTestId('character-input'),toggle=keyboard.getByRole('button',{name:/↔/});
  await expect(keyboard.getByRole('textbox')).toHaveCount(0);
- const keys=keyboard.getByTestId('character-rows').getByRole('button');const before=await allKeys(page);
- await keyboard.getByRole('button',{name:/↔/}).click();await expect(keyboard.getByTestId('character-page')).toHaveText(/^1 \/ /);
- await expect(keyboard.getByRole('textbox')).toHaveCount(0);expect((await allKeys(page)).sort()).toEqual([...before].sort());
- const key=keys.first();const chosen=await key.innerText();await key.click();await expect(key).toBeDisabled();
- await keyboard.getByRole('button',{name:/↔/}).click();await expect(keyboard.getByTestId('character-page')).toHaveText(/^1 \/ /);await allKeys(page);const nav=keyboard.getByTestId('character-pages');if(await nav.count()){while(!await keyboard.getByRole('button',{name:chosen,exact:true}).count()&&await nav.getByRole('button').first().isEnabled())await nav.getByRole('button').first().click();}await expect(keyboard.getByRole('button',{name:chosen,exact:true})).toBeDisabled();
+ const nav=keyboard.getByTestId('character-pages'),before=await allKeys(page);
+ expect(before.length).toBeGreaterThan(20);expect(new Set(before).size).toBe(before.length);
+ // The other layout is the script's own keyboard, still without a text field.
+ await toggle.click();await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await expect(keyboard.getByTestId('character-rows')).toHaveCount(0);await expect(keyboard.getByRole('textbox')).toHaveCount(0);
+ expect(await keyboard.getByRole('button').count()).toBeGreaterThan(10);
+ await toggle.click();await expect(toggle).toHaveAttribute('aria-pressed','false');expect(await allKeys(page)).toEqual(before);
+ // A guess survives a trip through the other layout.
+ const chosen=before[0];while(await nav.count()&&await nav.getByRole('button').first().isEnabled())await nav.getByRole('button').first().click();
+ const key=keyboard.getByRole('button',{name:chosen,exact:true});await key.click();await expect(key).toBeDisabled();
+ await toggle.click();await toggle.click();await expect(key).toBeDisabled();
 });
 test('German layout includes umlauts and sharp S, Spanish includes ñ and accents',async({page})=>{
  await page.goto('/?lang=de');for(const c of ['Ä','Ö','Ü','ẞ'])await expect(page.getByRole('button',{name:c,exact:true})).toBeVisible();await flag(page,'Wort auf:','Español');for(const c of ['Ñ','Á','É','Í','Ó','Ú','Ü'])await expect(page.getByRole('button',{name:c,exact:true})).toBeVisible();
 });
 test('hard words and indirect hints work through the existing difficulty controls',async({page})=>{
- await page.goto('/?lang=de&entry=core.cat.de');await page.getByRole('button',{name:/Schwierigkeit:/}).click();await page.getByRole('button',{name:'Indirekt',exact:true}).click();await expect(page.getByText('Ein geschickter Freund mit Schnurrhaaren',{exact:true})).toBeVisible();await page.getByRole('button',{name:/Schwierige Wörter/,exact:false}).click();await page.keyboard.press('Escape');await expect(page.getByText('Keine Wörter für diese Auswahl.',{exact:false})).toHaveCount(0);await expect(page.getByRole('button',{name:'Neues Wort',exact:true})).toBeVisible();
+ await page.goto('/?lang=de&entry=core.cat.de');const settings=await openDifficulty(page);await settings.getByRole('button',{name:'Indirekt',exact:true}).click();
+ await expect(page.locator('.hint-clue-text')).toHaveText(shownClue(bank.entries.find((e:any)=>e.entryId==='core.cat.de').vagueHint));
+ const hard=settings.getByRole('group').getByRole('button').last();await expect(hard).toHaveAttribute('aria-pressed','false');await hard.click();await expect(hard).toHaveAttribute('aria-pressed','true');await page.keyboard.press('Escape');await expect(page.getByText('Keine Wörter für diese Auswahl.',{exact:false})).toHaveCount(0);await expect(page.getByRole('button',{name:'Neues Wort',exact:true})).toBeVisible();
 });
 for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1024,height:768}])test('all language layouts fit '+viewport.width,async({page})=>{
  await page.setViewportSize(viewport);
@@ -87,16 +105,15 @@ for(const [lang,entry] of [['de','shared.action.laugh.de'],['es','shared.action.
  const word=bank.entries.find((e:any)=>e.entryId===entry).acceptedAnswers[0];
  await page.goto('/?lang='+lang+'&entry='+entry);
  for(const c of new Set<string>(word))if(c!==' '&&c!=='-')await guess(page,c);
- await expect(page.getByRole('button',{name:/Noch einmal|Jugar otra vez|再玩一次|もう一度遊ぶ|다시 하기/})).toBeVisible();
+ await expectWon(page,word);
 });
 test('German verb filter selects a playable verb and supports Swedish clues',async({page})=>{
  await page.goto('/?lang=de&entry=core.cat.de');
- await page.getByRole('button',{name:/Kategorien:/}).click();
- await page.getByRole('button',{name:'Verb',exact:true}).click();
- await page.keyboard.press('Escape');
- await expect(page.getByText('(Verb)',{exact:true})).toBeVisible();
+ await chooseCategory(page,'Wähle eine oder mehrere Kategorien','Wortarten','Verb');
+ await startChosenTraining(page);
+ await expect(page.getByTestId('flower-word-class').getByText('Verb',{exact:true})).toBeVisible();
  await flag(page,'Hinweis auf:','Svenska');
- await expect(page.getByText('(Verb)',{exact:true})).toBeVisible();
+ await expect(page.getByTestId('flower-word-class').getByText('Verb',{exact:true})).toBeVisible();
  await expect(page.getByText('Översättning saknas',{exact:false})).toHaveCount(0);
 });
 

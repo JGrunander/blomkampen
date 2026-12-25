@@ -57,7 +57,7 @@ async function main(env = process.env) {
   const result = await publishClues({
     read: route => read(route), write, readMain, probe, runId: Number(env.GITHUB_RUN_ID),
     readLive: async () => {
-      const response = await fetch(ORIGIN + '/build-info.json?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(15000) });
+      const response = await live.request(ORIGIN + '/build-info.json?t=' + Date.now(), { cache: 'no-store' }, { timeout: 15000 });
       demand(response.ok, 'Live build-info unavailable');
       return (await response.json()).commit;
     },
@@ -68,10 +68,9 @@ async function main(env = process.env) {
     readTexts: (language, commit) => { git(['fetch', '-q', '--no-tags', 'origin', commit]); return readTexts(language, commit); },
     recompute: manifest => recompute(manifest, route => read(route)),
     markReady: async id => {
-      const response = await fetch('https://api.github.com/graphql', {
+      const response = await live.request('https://api.github.com/graphql', {
         method: 'POST', headers: { authorization: 'Bearer ' + env.BLOMKAMPEN_PUBLICATION_TOKEN, 'content-type': 'application/json' },
         body: JSON.stringify({ query: 'mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){pullRequest{isDraft}}}', variables: { id } }),
-        signal: AbortSignal.timeout(20000),
       });
       const result = response.ok ? await response.json() : null;
       demand(result && !result.errors?.length && result.data?.markPullRequestReadyForReview?.pullRequest?.isDraft === false, 'Draft was not marked ready');

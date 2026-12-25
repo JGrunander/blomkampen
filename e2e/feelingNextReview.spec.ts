@@ -1,5 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
+import {useIndirectClues} from './helpers/game';
 const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
 const pairs=[['sv','lonely'],['en','proud'],['sr','nervous'],['de','excited'],['es','excited'],['fr','proud'],['zh-Hans','excited'],['ja','proud'],['ko','lonely']];
 async function guess(page:Page,c:string){
@@ -17,9 +18,7 @@ for(const [language,key] of pairs)test('feeling has both Swedish clue levels and
  await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
  await page.goto('/?lang='+language+'&entry='+encodeURIComponent(entry.entryId)+'&support=sv');
  await expect(page.getByText(support.hint,{exact:true})).toBeVisible();
- await page.locator('button:visible:has(svg.lucide-sparkles)').first().click();
- await page.locator('[role=dialog] button:has(svg.lucide-brain)').click();
- await page.keyboard.press('Escape');
+ await useIndirectClues(page);
  await expect(page.getByText(support.vagueHint,{exact:true})).toBeVisible();
  const answer=entry.acceptedAnswers[0];
  for(const c of new Set<string>(answer))if(/\p{L}/u.test(c))await guess(page,c);
