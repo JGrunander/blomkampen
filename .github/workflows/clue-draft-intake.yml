@@ -1,10 +1,13 @@
 name: Clue draft intake (disabled until owner activation)
 
 # Step 2 in #794. Automatic runs do nothing until the owner sets
-# BLOMKAMPEN_CLUE_RECEIVER_ENABLED. The publisher's completion is the normal
-# wake-up; the schedule is only a reserve, since GitHub often delays it.
+# BLOMKAMPEN_CLUE_RECEIVER_ENABLED. Wakes at once when main changes and when the
+# publisher finishes, and every 15 minutes from the clock in tools/klocka. The
+# GitHub schedule is only a reserve: measured here it starts hours apart.
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   workflow_run:
     workflows: ['Central publication (serialized release)']
     types: [completed]
@@ -24,7 +27,7 @@ jobs:
     name: Inventory drafts (read-only)
     if: >-
       (github.event_name == 'workflow_dispatch' || vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true') &&
-      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure') &&
       github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 75
