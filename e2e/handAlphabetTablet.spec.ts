@@ -1,7 +1,15 @@
 import {test,expect,type Locator,type Page} from '@playwright/test';
 
-// The widest visible part of the flower. Its own box has an empty quarter on each side.
-const visiblePot='.sign-flower-row .flower-canvas-wrap .rounded-t-lg:not(.rounded-b-2xl)';
+// What a player sees of the flower. Its own box also has an empty quarter on each side.
+const flowerBoxes='.sign-flower-row .flower-canvas-wrap';
+const visibleFlowerBox=(page:Page)=>page.locator(flowerBoxes).evaluate(wrap=>{
+ const painted=[...wrap.querySelectorAll('*')].filter(element=>{
+  const style=getComputedStyle(element);
+  return element.getBoundingClientRect().width>2&&(style.backgroundColor!=='rgba(0, 0, 0, 0)'||style.backgroundImage!=='none');
+ }).map(element=>element.getBoundingClientRect());
+ const x=Math.min(...painted.map(box=>box.left)),right=Math.max(...painted.map(box=>box.right)),own=wrap.getBoundingClientRect();
+ return {x,y:own.y,width:right-x,height:own.height};
+});
 
 for(const viewport of [{width:768,height:1024},{width:1024,height:768}]){
  test.describe(`touch tablet ${viewport.width}×${viewport.height}`,()=>{
@@ -28,13 +36,12 @@ for(const viewport of [{width:768,height:1024},{width:1024,height:768}]){
    expect(slotSize.height/64).toBe(0.75);
    const before=await target.boundingBox();
    const img=page.locator('.sign-character');
-   const flower=page.locator(visiblePot);
    const letter=await page.getByTestId('hand-alphabet-letter').getAttribute('data-letter');
    const keyboard=mode==='keyboard'?page.locator('[data-game-keyboard]'):page.locator('[data-drag-keyboard]');
    const keys=mode==='keyboard'?keyboard.locator('[data-testid="letter-row"] > div > button:first-child'):keyboard.locator('[data-drag-keys] > div > div');
    await expect(keys).toHaveCount(29);
    await expect.poll(async()=>{
-    const [i,a,f,k]=await Promise.all([img.boundingBox(),target.boundingBox(),flower.boundingBox(),keys.first().boundingBox()]);
+    const [i,a,f,k]=await Promise.all([img.boundingBox(),target.boundingBox(),visibleFlowerBox(page),keys.first().boundingBox()]);
     return !!i&&!!a&&!!f&&!!k&&i.x+i.width<=a.x+2&&a.x+a.width<=f.x+2&&Math.abs((a.x-i.x-i.width)-(f.x-a.x-a.width))<=2&&Math.abs((i.y+i.height/2)-(a.y+a.height/2))<20&&Math.abs((f.y+f.height/2)-(a.y+a.height/2))<25&&a.width<i.width*.8&&k.height>=42&&k.y>=a.y+a.height&&k.x>=0;
    }).toBe(true);
    const wrong=keys.filter({hasNotText:new RegExp('^'+letter+'$')}).first();
@@ -125,7 +132,6 @@ async function verifyDesktopRound(page: Page, mode: 'keyboard' | 'drag', sizeMod
   await expect(target).toHaveCSS('height','48px');
 
   const image = page.locator('.sign-character');
-  const flower = page.locator(visiblePot);
   const letter = await page.getByTestId('hand-alphabet-letter').getAttribute('data-letter');
   const keyboard = mode==='keyboard'?page.locator('[data-game-keyboard]'):page.locator('[data-drag-keyboard]');
   const keys = mode==='keyboard'
@@ -134,7 +140,7 @@ async function verifyDesktopRound(page: Page, mode: 'keyboard' | 'drag', sizeMod
   await expect(keys).toHaveCount(29);
   await expect.poll(async()=>{
     const [imageBox,targetBox,flowerBox,keyBox]=await Promise.all([
-      image.boundingBox(),target.boundingBox(),flower.boundingBox(),keys.first().boundingBox(),
+      image.boundingBox(),target.boundingBox(),visibleFlowerBox(page),keys.first().boundingBox(),
     ]);
     if(!imageBox||!targetBox||!flowerBox||!keyBox) return false;
     const imageGap=targetBox.x-imageBox.x-imageBox.width;
