@@ -2746,7 +2746,7 @@ button.round-graphite:hover { background: #373841; color: white; }
    Counting rounds keep their approved layout. */
 .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="pictures"] {
   justify-content: space-between;
-  padding-block-start: var(--sound-play-gap);
+  padding-block-start: 0;
 }
 .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="pictures"] > * {
   margin-block: 0;
@@ -2852,4 +2852,28 @@ button.round-graphite:hover { background: #373841; color: white; }
   .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card.sound-play-picture-card { --sound-card-word: calc(clamp(1.81125rem, 4.4vh, 2.53575rem) * 1.45 + .375rem); padding-block: 6px; }
   .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card .sound-picture-label[data-sentence="false"] { --sound-label-space: calc(var(--sound-label-size) * 1.45); --sound-label-one-line: .62; }
   .word-game-shell.word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-option .sound-play-picture-art.sound-play-picture-art { max-width: clamp(9.5625rem, 25.5vh, 19rem); }
+}
+
+/* Three zones (owner decisions 19 and 26 December): title and menu stay at the
+   top, the cards at the bottom. Flower, question and Hör row all float between
+   them, with the same visible gap everywhere. The empty first item gives the
+   flower a gap of its own; the negative margin removes the blank strip that the
+   flower drawing carries above its petals. */
+.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"]::before {
+  content: "";
+  flex: none;
+  height: 0;
+}
+.word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="pictures"] > :has(> .sound-play-flower) {
+  margin-block-start: -12px;
+}
+@media (max-width: 767px) {
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="pictures"] > :has(> .sound-play-flower) {
+    margin-block-start: -35px;
+  }
+}
+@media (orientation: landscape) and (max-height: 499px) {
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="pictures"] > :has(> .sound-play-flower) {
+    margin-block-start: -19px;
+  }
 }
