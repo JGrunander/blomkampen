@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { SoundPictureLabel } from "@/components/SoundPictureLabel";
+import { fitSoundLabel, soundLabelParts, SoundPictureLabel } from "@/components/SoundPictureLabel";
+import soundLabelBreaks from "@/content/soundLabelBreaks.json";
 import { soundPictureSyllables } from "@/content/soundPictureSyllables";
 import type { ContentLanguage } from "@/content/validation";
 
@@ -36,4 +37,36 @@ it.each<[ContentLanguage, string, string[]]>([
 it("keeps unknown boundaries and single syllables in one part", () => {
   expect(soundPictureSyllables("sv", "Hund")).toEqual(["Hund"]);
   expect(soundPictureSyllables("sv", "Sköldpadda")).toEqual(["Sköldpadda"]);
+});
+
+it("keeps a word on one line until it would be smaller than before", () => {
+  expect(fitSoundLabel([60], 100, 0, 8)).toEqual({ scale: 1, breakAt: 0 });
+  expect(fitSoundLabel([50, 60], 100, 0, 8)).toEqual({ scale: 0.9, breakAt: 0 });
+  expect(fitSoundLabel([200], 100, 0, 8)).toEqual({ scale: 0.495, breakAt: 0 });
+});
+
+it("breaks a long word into the two most even parts", () => {
+  expect(fitSoundLabel([40, 40, 40, 40], 100, 0, 8)).toEqual({ scale: 1, breakAt: 2 });
+  expect(fitSoundLabel([90, 90], 80, 0, 0)).toEqual({ scale: 0.88, breakAt: 1 });
+});
+
+it.each<[ContentLanguage, string, string[]]>([
+  ["sv", "Väckarklocka", ["Väckar", "klocka"]],
+  ["sv", "Handklappning", ["Hand", "klappning"]],
+  ["sv", "Motorcykel", ["Mo", "tor", "cy", "kel"]],
+  ["sv", "Vit bil", ["Vit ", "bil"]],
+  ["de", "Krankenwagen", ["Kranken", "wagen"]],
+  ["sv", "Hund", ["Hund"]],
+])("divides %s %s only where it may be divided", (language, word, parts) => {
+  expect(soundLabelParts(language, word)).toEqual(parts);
+});
+
+it("keeps every stored break inside its word", () => {
+  for (const [language, words] of Object.entries(soundLabelBreaks)) {
+    for (const [word, at] of Object.entries(words)) {
+      expect(at, `${language} ${word}`).toBeGreaterThan(0);
+      expect(at, `${language} ${word}`).toBeLessThan(word.length);
+      expect(soundLabelParts(language as ContentLanguage, word).join("")).toBe(word);
+    }
+  }
 });

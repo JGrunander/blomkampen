@@ -22,6 +22,7 @@ function wordIllustration(language: "sv" | "en", word: string): string | undefin
   const conceptId = soundPlayWordPictureIds[language][word];
   return conceptId ? soundPlayIllustration(conceptId) : undefined;
 }
+import { CountWordTiles } from "@/components/CountWordTiles";
 import { SoundPictureLabel } from "@/components/SoundPictureLabel";
 import { Button } from "@/components/ui/button";
 
@@ -643,16 +644,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               <p aria-hidden="true" className="p-2 text-[1.875rem] font-black leading-snug text-black [overflow-wrap:anywhere] sm:text-[2.34375rem]">
                 {revealedAnswer.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
               </p>
-            ) : <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 p-2 text-[1.875rem] font-black leading-snug sm:text-[2.34375rem]`}>
-              {revealedAnswer.parts.map((part,partIndex) => (
-                <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-1.5">
-                  {partIndex>0 && <span className="shrink-0 font-black text-purple-950">|</span>}
-                  <span className={"min-w-0 max-w-full [overflow-wrap:anywhere] rounded-lg border border-purple-300 px-2 py-1 font-black " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex%4]}>
-                    {part}
-                  </span>
-                </span>
-              ))}
-            </div>}
+            ) : <CountWordTiles parts={revealedAnswer.parts} />}
             <strong aria-hidden="true" className="mt-2 inline-block px-4 py-1 text-[1.875rem] font-black leading-snug tabular-nums [-webkit-text-stroke:0.025em_#3b0764] sm:text-[2.25rem]" style={{backgroundImage:"linear-gradient(90deg,#e53935 0%,#f57c00 18%,#d5a000 33%,#27983e 48%,#008fa8 64%,#385be0 80%,#a33bd0 100%)",backgroundClip:"text",WebkitBackgroundClip:"text",backgroundOrigin:"content-box",color:"transparent"}}>{revealedAnswer.countLabel}</strong>
           </div>
         ) : showCountHint ? (
@@ -749,7 +741,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div> : <div className="sound-play-answer-area sound-play-picture-grid grid gap-x-2 gap-y-1 sm:gap-x-3 sm:gap-y-1.5 w-full">{round[2].map(word =>
           <div key={word} className="sound-play-picture-option min-w-0">
-          <button disabled={solved} onClick={() => choose(word)} className="sound-play-picture-card relative flex min-h-32 min-w-0 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-teal-800 bg-white px-1 py-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl"
+          <button disabled={solved} onClick={() => choose(word)} className="sound-play-picture-card relative flex min-h-32 min-w-0 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-purple-100 bg-white px-1 py-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl"
             aria-label={concealAnswers && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "picture") : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",
