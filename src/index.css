@@ -2602,10 +2602,19 @@ button.round-graphite:hover { background: #373841; color: white; }
   align-items:center;
   justify-content:center;
   width:100%;
-  gap:clamp(10px,2.4vw,25px);
+  gap:clamp(24px,5.2vw,48px);
   margin-block:auto;
 }
 .word-game-shell[data-sign-tablet-layout] .sign-character.sign-character { margin-inline:0; }
+/* The flower is drawn in the middle half of its own box. Take away the empty
+   quarter on each side, so the answer has the same distance to the hand and to
+   the flower that is seen (owner decision 23 December, #731 8011010097). */
+.word-game-shell[data-sign-tablet-layout][data-screen-layout="large"] .sign-flower-row > .sign-flower-wrap.flower-canvas-wrap {
+  margin-inline:calc(-47.5px * var(--fit-flower-scale));
+}
+@media (max-width:767px) {
+  .word-game-shell[data-sign-tablet-layout] .sign-flower-row > .sign-flower-wrap.flower-canvas-wrap { margin-inline:-53px; }
+}
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer {
   --sign-answer-width:2.25rem;
   --sign-answer-height:2.625rem;
