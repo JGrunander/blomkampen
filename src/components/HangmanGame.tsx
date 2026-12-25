@@ -1954,6 +1954,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                       setUsedExtraHelp(true);
                     }}
                     onUnavailable={() => setSilhouetteDecision({ word: currentWord, status: "dismissed" })}
+                    onDismiss={() => setSilhouetteDecision({ word: currentWord, status: "dismissed" })}
                   />
                 )}
               </div>
