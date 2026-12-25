@@ -11,6 +11,7 @@ const APPROVALS = 'docs/content-review/material-intake-approvals.json';
 const LAUNCH = 'content/source/launch-sv-clue-revisions.json';
 const SUCCESSORS = 'content/source/sync-review-successors.json';
 const LANGUAGES = ['sv', 'en'];
+const MIRROR = /^content\/source\/icelandic-[\w-]+\.json$/;
 const FIELDS = { hint: 'direct', vagueHint: 'vague' };
 const REVIEWERS = ['claude', 'joakim'];
 const SIGNATURE_GROUPS = ['reviewedEntrySignatures', 'secondReviewSignatures', 'grammarReviewSignatures'];
@@ -176,6 +177,35 @@ function applyRows(reviewText, rows) {
   return serialize(review);
 }
 
+// Icelandic words show the same Swedish/English clues, stored as reviewed copies
+// that the content build compares with the original. Update such a copy together
+// with its original, but only for the same concept, language and previous text.
+// Separately reviewed Icelandic wordings differ from the original and stay as is.
+function mirrorCopies({ sources, rows, catalog }) {
+  const entries = new Map(catalog.map(entry => [entry.entryId, entry]));
+  const plain = text => typeof text === 'string' ? text.trim().replace(/\.$/, '') : null;
+  const files = {}, mirrored = [];
+  for (const [path, text] of Object.entries(sources)) {
+    demand(MIRROR.test(path), 'Unexpected clue copy source: ' + path);
+    const source = JSON.parse(text);
+    if (!Array.isArray(source.rows) || serialize(source) !== text) continue;
+    let changed = false;
+    for (const row of rows) {
+      const original = entries.get(row.entryId);
+      for (const copy of source.rows) {
+        const reference = entries.get(copy.reusedSupportEvidence?.entryId), pair = copy.hintTranslations?.[row.language];
+        if (!original || !reference || !pair || reference.conceptId !== original.conceptId || copy.conceptId !== original.conceptId) continue;
+        if (plain(pair[row.field]) !== plain(row.previous)) continue;
+        pair[row.field] = row.next;
+        mirrored.push({ path, entryId: copy.entryId, language: row.language, field: row.field, original: row.entryId });
+        changed = true;
+      }
+    }
+    if (changed) files[path] = serialize(source);
+  }
+  return { files, mirrored };
+}
+
 // probe(rows) says whether that exact combination passes the content build.
 // One incompatible row is held; the remaining rows continue.
 function isolate(rows, probe) {
@@ -224,10 +254,10 @@ function packageId(language, rows) {
   return language + '-' + createHash('sha256').update(JSON.stringify(identity)).digest('hex').slice(0, 16);
 }
 
-function buildPlan({ base, language, rows, files }) {
+function buildPlan({ base, language, rows, files, mirrored = [] }) {
   demand(sha(base) && rows.length > 0 && rows.length <= MAX_PACKAGE && rows.every(row => row.language === language), 'Invalid clue package');
   return {
-    version: 1, id: packageId(language, rows), base, language, files,
+    version: 1, id: packageId(language, rows), base, language, files, mirrored,
     changes: rows.map(row => ({
       id: row.id, entryId: row.entryId, field: row.field, operation: 'replace', previous: row.previous, next: row.next,
       draft: { ref: row.ref, path: row.path, blob: row.blob, packageId: row.packageId },
@@ -240,7 +270,8 @@ function validatePlan(plan) {
     plan.changes.length > 0 && plan.changes.length <= MAX_PACKAGE, 'Invalid clue plan');
   const allowed = [reviewPath(plan.language), SUCCESSORS];
   const paths = Object.keys(plan.files ?? {});
-  demand(paths.includes(allowed[0]) && paths.every(path => allowed.includes(path) && typeof plan.files[path] === 'string'), 'Unexpected file in clue plan');
+  demand(paths.includes(allowed[0]) && paths.every(path => typeof plan.files[path] === 'string' &&
+    (allowed.includes(path) || (MIRROR.test(path) && plan.mirrored?.some(item => item.path === path)))), 'Unexpected file in clue plan');
   demand(plan.id === packageId(plan.language, plan.changes.map(row => ({ ...row, blob: row.draft.blob }))), 'Clue plan identity mismatch');
   return plan;
 }
@@ -305,7 +336,7 @@ function summarize({ ready, held, done }) {
 }
 
 module.exports = {
-  APPROVALS, BRANCH_PREFIX, DRAFT_PREFIX, LANGUAGES, LAUNCH, MAX_PACKAGE, REF_PREFIX, SUCCESSORS,
-  appendSuccessors, applyRows, buildPlan, choosePackage, inspectDraft, isolate, openPullRequest,
+  APPROVALS, BRANCH_PREFIX, DRAFT_PREFIX, LANGUAGES, LAUNCH, MAX_PACKAGE, MIRROR, REF_PREFIX, SUCCESSORS,
+  appendSuccessors, applyRows, buildPlan, choosePackage, inspectDraft, isolate, mirrorCopies, openPullRequest,
   packageId, readApprovals, recordedHolds, reviewPath, selectClues, serialize, summarize, validatePlan,
 };

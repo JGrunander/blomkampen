@@ -164,6 +164,25 @@ test('only the named fields change and the file format is preserved', () => {
   assert.throws(() => r.applyRows(text, [{ ...change(1), id: 'x', previous: 'fel' }]), /changed/);
 });
 
+test('an Icelandic copy follows its original, and nothing else does', () => {
+  const file = 'content/source/icelandic-09.json', texts = { hint: 'Gammal direkt 1.', vagueHint: 'Gammal vag 1' };
+  const row = (id, extra = {}) => ({ entryId: id, conceptId: 'concept.1', reusedSupportEvidence: { entryId: 'legacy.sv.1' },
+    hintTranslations: { sv: { ...texts }, en: { ...texts } }, ...extra });
+  const original = { rows: [row('is.1'), row('is.2', { conceptId: 'concept.2' }), row('is.3', { reusedSupportEvidence: { entryId: 'legacy.sv.2' } }),
+    row('is.4', { hintTranslations: { sv: { ...texts, hint: 'Egen granskad text' } } }), row('is.5', { reusedSupportEvidence: null })] };
+  const input = world(), rows = r.selectClues(input).ready;
+  const { files, mirrored } = r.mirrorCopies({ sources: { [file]: r.serialize(original), 'content/source/icelandic-10.json': r.serialize({ rows: [] }) }, rows, catalog: input.catalog });
+  const expected = copy(original);
+  expected.rows[0].hintTranslations.sv.hint = 'Ny direkt 1';
+  assert.deepEqual(Object.keys(files), [file]);
+  assert.deepEqual(JSON.parse(files[file]), expected);
+  assert.deepEqual(mirrored, [{ path: file, entryId: 'is.1', language: 'sv', field: 'hint', original: 'legacy.sv.1' }]);
+  assert.throws(() => r.mirrorCopies({ sources: { 'src/main.tsx': '{}' }, rows, catalog: input.catalog }), /Unexpected/);
+  const plan = r.buildPlan({ base, language: 'sv', rows, files: { [r.reviewPath('sv')]: 'nytt', ...files }, mirrored });
+  assert.equal(r.validatePlan(plan), plan);
+  assert.throws(() => r.validatePlan({ ...plan, mirrored: [] }), /Unexpected file/);
+});
+
 test('successor signatures are appended only when history matches', () => {
   const input = world(), rows = r.selectClues(input).ready, digit = n => String(n).repeat(64);
   const options = { text: r.serialize({ historicalComparison: base, entries: [] }), rows, approvals: input.approvals,

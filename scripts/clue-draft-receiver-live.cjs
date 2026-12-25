@@ -71,7 +71,8 @@ function openReservations(pulls, directory = root) {
 const QUICK = [
   ['scripts/build-content.cjs'],
   ['scripts/check-workstream-content.cjs'],
-  ['--test', 'scripts/audit-cross-language-clue-leaks.test.cjs', 'scripts/ordinary-cross-language-clue-fixes.test.cjs'],
+  ['--test', 'scripts/audit-cross-language-clue-leaks.test.cjs', 'scripts/ordinary-cross-language-clue-fixes.test.cjs',
+    'scripts/icelandic-03-sv-clues.test.cjs', 'scripts/icelandic-reviewed-sv-clues-remaining.test.cjs'],
 ];
 const CHECKS = [...QUICK, ['scripts/check-language-sync.cjs']];
 
@@ -94,7 +95,10 @@ function prober({ directory, language, approvals }) {
   reset();
   const reviewText = fs.readFileSync(file(reviewFile), 'utf8'), ledgerText = fs.readFileSync(file(receiver.SUCCESSORS), 'utf8');
   const baseline = json('content/source/existing-review-decisions.json'), expansion = json('content/source/expansion-review-signatures.json');
-  let files = null;
+  const catalog = readCatalog(directory);
+  const copies = Object.fromEntries(git(['ls-files', '-z', '--', 'content/source'], directory).split('\0')
+    .filter(name => receiver.MIRROR.test(name)).map(name => [name, fs.readFileSync(file(name), 'utf8')]));
+  const state = { files: null, mirrored: [] };
   // Isolation tests a suspect alone last, so its latest failure is its reason.
   const details = new Map();
   const probe = (rows, checks) => {
@@ -102,8 +106,9 @@ function prober({ directory, language, approvals }) {
     const failure = result => (result.stdout + '\n' + result.stderr).split('\n').map(line => line.trim())
       .filter(line => /Error|^\+ |^- /.test(line) && !/^at /.test(line)).slice(0, 4).join(' | ').slice(0, 400) || 'exit ' + result.status;
     try {
-      const candidate = { [reviewFile]: receiver.applyRows(reviewText, rows) };
-      fs.writeFileSync(file(reviewFile), candidate[reviewFile]);
+      const mirror = receiver.mirrorCopies({ sources: copies, rows, catalog });
+      const candidate = { [reviewFile]: receiver.applyRows(reviewText, rows), ...mirror.files };
+      for (const [name, text] of Object.entries(candidate)) fs.writeFileSync(file(name), text);
       const build = run(checks[0]);
       if (build.status !== 0) return refuse(failure(build));
       const after = bank();
@@ -117,15 +122,15 @@ function prober({ directory, language, approvals }) {
         const result = run(check);
         if (result.status !== 0) return refuse(failure(result));
       }
-      files = candidate;
+      Object.assign(state, { files: candidate, mirrored: mirror.mirrored });
       return true;
     } finally { reset(); }
   };
   const isolate = rows => {
     const quick = receiver.isolate(rows, part => probe(part, QUICK));
-    if (!quick.good.length || probe(quick.good, CHECKS)) return { ...quick, files, details };
+    if (!quick.good.length || probe(quick.good, CHECKS)) return { ...quick, ...state, details };
     const full = receiver.isolate(quick.good, part => probe(part, CHECKS));
-    return { good: full.good, bad: [...quick.bad, ...full.bad], files, details };
+    return { good: full.good, bad: [...quick.bad, ...full.bad], ...state, details };
   };
   return { isolate };
 }
@@ -170,10 +175,10 @@ async function plan(output, env = process.env) {
   const chosen = active ? null : receiver.choosePackage(selection.ready);
   if (chosen) {
     withWorktree(base, directory => {
-      const { good, bad, files, details } = prober({ directory, language: chosen.language, approvals }).isolate(chosen.rows);
+      const { good, bad, files, mirrored, details } = prober({ directory, language: chosen.language, approvals }).isolate(chosen.rows);
       selection.ready = selection.ready.filter(row => !bad.includes(row));
       selection.held.push(...bad.map(row => ({ ...row, reason: 'fails-content-build', detail: details.get(row.id) })));
-      if (good.length) prepared = receiver.buildPlan({ base, language: chosen.language, rows: good, files });
+      if (good.length) prepared = receiver.buildPlan({ base, language: chosen.language, rows: good, files, mirrored });
     });
   }
   const report = {
