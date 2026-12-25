@@ -21,11 +21,12 @@ jobs:
   publish:
     if: (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)) && github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main' && vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: ${{ vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true' && '0' || '1' }}
       - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs scripts/central-browser-command.test.cjs
       - name: Verify and merge at most one exact queued candidate
         run: node scripts/central-publication-live.cjs
@@ -33,6 +34,26 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
           BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED: ${{ vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED }}
+      # Reviewed clue packages (#794 step 3). Off until the owner's transition:
+      # without BLOMKAMPEN_CLUE_RECEIVER_ENABLED every step below is skipped.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true'
+        with:
+          node-version: '22'
+      - name: Prepare trusted clue checks
+        if: vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true'
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          node --test scripts/clue-draft-receiver.test.cjs scripts/clue-publication.test.cjs
+      - name: Publish and verify at most one reviewed clue package
+        if: vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true'
+        run: node scripts/clue-publication-live.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
+          BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED: ${{ vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED }}
+          BLOMKAMPEN_CLUE_RECEIVER_ENABLED: ${{ vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED }}
   verify-production:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main' && vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED == 'true'
     runs-on: ubuntu-latest

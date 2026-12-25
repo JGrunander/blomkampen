@@ -1,0 +1,83 @@
+name: Clue draft intake (disabled until owner activation)
+
+# Step 2 in #794. Automatic runs do nothing until the owner sets
+# BLOMKAMPEN_CLUE_RECEIVER_ENABLED. The publisher's completion is the normal
+# wake-up; the schedule is only a reserve, since GitHub often delays it.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Central publication (serialized release)']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blomkampen-clue-draft-intake
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Inventory drafts (read-only)
+    if: >-
+      (github.event_name == 'workflow_dispatch' || vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true') &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      prepared: ${{ steps.plan.outputs.prepared }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --test scripts/clue-draft-receiver.test.cjs
+      - id: plan
+        run: node scripts/clue-draft-receiver-live.cjs --plan "$RUNNER_TEMP/clue-plan.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clue-plan
+          path: ${{ runner.temp }}/clue-plan.json
+          if-no-files-found: error
+          retention-days: 14
+
+  open-pr:
+    name: Open one draft PR (requires activation)
+    needs: plan
+    if: needs.plan.outputs.prepared == 'true' && vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true' && github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: clue-plan
+          path: ${{ runner.temp }}/clue-plan
+      # Runs trusted main code only. The publication identity makes GitHub start
+      # the ordinary pull_request QA, which itself receives no credentials.
+      - run: node scripts/clue-draft-receiver-live.cjs --open "$RUNNER_TEMP/clue-plan/clue-plan.json"
+        env:
+          BLOMKAMPEN_CLUE_RECEIVER_ENABLED: ${{ vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED }}
+          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
