@@ -33,7 +33,7 @@ interface DragState {
   letter: string;
   x: number;
   y: number;
-  key?: { width: number; height: number; radius: string; fontSize: number };
+  fontSize?: number;
 }
 
 // All keyboard layouts (identical to Keyboard.tsx)
@@ -207,13 +207,11 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
     activePointer.current = e.pointerId;
     e.currentTarget.setPointerCapture?.(e.pointerId);
     if (!alphabetRound) { setDragState({ letter, x: e.clientX, y: e.clientY }); return; }
-    // Pick up the whole key as it looks on screen, including the game's zoom.
+    // Pick up the letter a little larger than it looks on the key, including the game's zoom.
     const key = e.currentTarget as HTMLElement;
-    const box = key.getBoundingClientRect();
-    const scale = key.offsetWidth > 0 ? box.width / key.offsetWidth : 1;
-    const style = getComputedStyle(key);
-    setDragState({ letter, x: e.clientX, y: e.clientY, key: { width: box.width, height: box.height,
-      radius: style.borderTopLeftRadius, fontSize: (Number.parseFloat(style.fontSize) || 24) * scale } });
+    const scale = key.offsetWidth > 0 ? key.getBoundingClientRect().width / key.offsetWidth : 1;
+    const size = Number.parseFloat(getComputedStyle(key).fontSize) || 24;
+    setDragState({ letter, x: e.clientX, y: e.clientY, fontSize: Math.max(40, size * scale * 1.25) });
   }, [gameOver, word, filledSlots, guessedLetters, alphabetRound]);
 
   const getButtonStyle = (letter: string) => {
@@ -227,8 +225,8 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
     if (allFilled) {
       return "bg-gradient-to-br from-success via-success/90 to-emerald-400 text-white shadow-lg shadow-success/30 border border-success/50 ring-2 ring-success/20";
     }
-    // The whole key follows the finger, so its own place is empty until it is released.
-    if (alphabetRound && dragState?.letter === letter) return "!border-transparent !bg-transparent !text-transparent !shadow-none";
+    // Only the letter follows the finger; its key stays, empty, until the letter is released.
+    if (alphabetRound && dragState?.letter === letter) return "bg-white/90 !text-transparent border border-primary/20 shadow-lg";
     if (dragState?.letter === letter) {
       return "bg-primary/20 text-primary/40 border border-primary/30";
     }
@@ -403,7 +401,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
           style={{ left: dragState.x, top: dragState.y, transform: "translate(-50%, -50%)", cursor: "none" }}
         >
           {alphabetRound ? <span data-sign-dragged-letter="" className="sign-dragged-letter"
-            style={{ width: dragState.key?.width, height: dragState.key?.height, borderRadius: dragState.key?.radius, fontSize: dragState.key?.fontSize }}>{dragState.letter}<Pointer aria-hidden="true" className="sign-dragging-hand" /></span>
+            style={{ fontSize: dragState.fontSize }}>{dragState.letter}<Pointer aria-hidden="true" className="sign-dragging-hand" /></span>
           : <div className={`${sizes.ghost} rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold flex items-center justify-center shadow-2xl border-2 border-primary scale-110`}>
             {dragState.letter}
           </div>}

@@ -2627,7 +2627,7 @@ button.round-graphite:hover { background: #373841; color: white; }
 }
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-label {
   position:absolute;
-  bottom:calc(100% + 6px);
+  bottom:calc(100% + 18px);
   left:50%;
   transform:translateX(-50%);
   color:hsl(var(--foreground));
@@ -2728,24 +2728,20 @@ button.round-graphite:hover { background: #373841; color: white; }
   box-shadow:0 0 0 6px #efbf5255,0 0 16px 6px #ffe08a99;
 }
 .sign-drop-target:is([data-filled="true"],[data-revealed="true"]) { border-style:solid; }
-/* The key itself, lifted from the keyboard. */
+/* Only the letter is lifted from the keyboard; the light rim keeps it readable. */
 .sign-dragged-letter {
-  display:grid;
-  place-items:center;
-  box-sizing:border-box;
-  background:#fff;
-  color:#43205d;
-  font-weight:800;
+  display:block;
   line-height:1;
-  transform:scale(1.08);
-  box-shadow:0 8px 16px #94641455,0 0 0 1px #efbf5244;
+  font-weight:800;
+  color:#43205d;
+  text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff,0 5px 8px #94641466;
 }
 /* A hand shows that the letter is held; it sits below the letter, never on it. */
 .sign-dragged-letter { position:relative; }
 .sign-dragging-hand {
   position:absolute;
-  left:62%;
-  top:70%;
+  left:68%;
+  top:66%;
   width:2.25rem;
   height:2.25rem;
   fill:#fff;
