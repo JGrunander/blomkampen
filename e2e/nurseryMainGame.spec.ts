@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
+import {chooseCategory,startChosenTraining} from './helpers/game';
 test.beforeEach(async ({page})=>{
- await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
+ await page.addInitScript(()=>{localStorage.setItem('blomkampen.audioIntroSeen','1');sessionStorage.setItem('blomkampen.startChoice.v1','word');});
 });
 test('nursery words use the ordinary flower game and show a masked lyric sentence',async({page})=>{
  await page.setViewportSize({width:390,height:844});
@@ -14,21 +15,16 @@ test('nursery words use the ordinary flower game and show a masked lyric sentenc
 });
 test('Music offers only one ordinary Barnvisor category without the removed birthday category',async({page})=>{
  await page.goto('/?lang=sv');
- await page.locator('.category-picker-trigger').click();
- await page.getByRole('radio',{name:/Välj kategorier själv/}).click();
- const music=page.locator('.category-picker-group').filter({has:page.locator('summary',{hasText:'Musik'})});
- await expect(music).toBeVisible();
- await music.locator('summary').click();
+ const {section:music}=await chooseCategory(page,'Välj en eller flera kategorier','Musik','Barnvisor');
  await expect(music.getByRole('button',{name:/Barnvisor/})).toHaveCount(1);
  await expect(music.locator('a[href*="/barnvisor"]')).toHaveCount(0);
  await expect(music.locator('a[href*="/fodelsedag"]')).toHaveCount(0);
- await music.getByRole('button',{name:/Barnvisor/}).click();
- await page.locator('.category-picker-apply').click();
+ await startChosenTraining(page);
  await expect(page.getByTestId('nursery-lyric-context')).toBeVisible();
  expect(new URL(page.url()).searchParams.get('lang')).toBe('sv');
 });
 test('obsolete nursery page routes back into main game',async({page})=>{
  await page.goto('/barnvisor?lang=sv');
- expect(new URL(page.url()).pathname).toBe('/');
+ await expect.poll(()=>new URL(page.url()).pathname).toBe('/');
  await expect(page.getByTestId('nursery-lyric-context')).toHaveCount(0);
 });
