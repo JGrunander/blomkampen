@@ -7,6 +7,15 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const DEFAULT_SECONDS = 120;
+// One file is longer than a whole balanced shard. Its two halves cover the two
+// game routes and may run in different shards; test names and count are unchanged.
+const SPLIT = {
+  'e2e/icelandic-ordinary-pilot.spec.ts': {
+    shared: 'icelandic-ordinary-pilot\\.spec\\.ts.* /dela/alla-ord ',
+    main: 'icelandic-ordinary-pilot\\.spec\\.ts.* / ',
+  },
+};
+const partName = (file, part) => file + '#' + part;
 const demand = (ok, message) => { if (!ok) throw Error(message); };
 
 function specFiles(directory = path.join(root, 'e2e')) {
@@ -33,11 +42,23 @@ function balance(files, seconds, count) {
 function select(shard, count) {
   demand(Number.isSafeInteger(shard) && shard >= 1 && shard <= count, 'Invalid browser shard');
   const { seconds } = JSON.parse(fs.readFileSync(path.join(__dirname, 'qa-browser-timings.json'), 'utf8'));
-  return balance(specFiles(), seconds, count)[shard - 1].files;
+  const units = specFiles().flatMap(file => SPLIT[file] ? Object.keys(SPLIT[file]).map(part => partName(file, part)) : [file]);
+  const weights = { ...seconds };
+  for (const [file, parts] of Object.entries(SPLIT)) for (const part of Object.keys(parts))
+    weights[partName(file, part)] = seconds[file] / Object.keys(parts).length;
+  return balance(units, weights, count)[shard - 1].files;
+}
+
+// Playwright arguments: every file once, and the other half of a split file excluded.
+function playwrightArguments(units) {
+  const files = [...new Set(units.map(unit => unit.split('#')[0]))];
+  const excluded = files.flatMap(file => Object.entries(SPLIT[file] ?? {})
+    .filter(([part]) => !units.includes(partName(file, part))).map(([, pattern]) => pattern));
+  return excluded.length ? [...files, '--grep-invert=' + excluded.join('|')] : files;
 }
 
 if (require.main === module) {
   const [shard, count] = process.argv.slice(2).map(Number);
-  process.stdout.write(select(shard, count).join('\n') + '\n');
+  process.stdout.write(playwrightArguments(select(shard, count)).join('\n') + '\n');
 }
-module.exports = { DEFAULT_SECONDS, balance, select, specFiles };
+module.exports = { DEFAULT_SECONDS, SPLIT, balance, partName, playwrightArguments, select, specFiles };

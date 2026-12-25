@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {chooseCategory,openDifficulty,startChosenTraining} from './helpers/game';
-test('easy-only categories make hard words unavailable until another category is chosen',async({page})=>{
+test('easy-only categories clear hard selection and explain how to get hard words',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
  await page.goto('/?lang=sv&entry=legacy.sv.0000');
  const hard=()=>page.getByRole('dialog').getByRole('button',{name:/Svår$|Svåra/}).first();
