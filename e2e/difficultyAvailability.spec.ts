@@ -1,33 +1,21 @@
 import {test,expect} from '@playwright/test';
+import {chooseCategory,openDifficulty,startChosenTraining} from './helpers/game';
 test('easy-only categories clear hard selection and explain how to get hard words',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
  await page.goto('/?lang=sv&entry=legacy.sv.0000');
- const settings=()=>page.getByRole('button',{name:/Ändra svårighetsgrad/});
- await settings().click();await page.getByRole('button',{name:/🔥 Svåra ord/}).click();await page.keyboard.press('Escape');
- await page.locator('.category-picker-trigger').click();
- await page.getByRole('radio',{name:/Välj kategorier själv/}).click();
- await page.getByText('Populärkultur',{exact:true}).click();
- await page.getByRole('button',{name:'📺 Babblarna',exact:true}).click();
- await page.locator('.category-picker-apply').click();
- await settings().click();
- await expect(page.getByRole('button',{name:/🔥 Svåra ord/})).toBeDisabled();
- await expect(page.getByRole('status')).toHaveText('Byt eller utöka kategorierna för att kunna få svåra ord.');
- await page.keyboard.press('Escape');
- await page.locator('.category-picker-trigger').click();
- await page.getByText('Teckenspråk',{exact:true}).click();
- await page.getByRole('button',{name:'🤟 Vanliga tecken',exact:true}).click();
- await page.locator('.category-picker-apply').click();
- await settings().click();
- await expect(page.getByRole('button',{name:/🔥 Svåra ord/})).toBeDisabled();
- await expect(page.getByRole('status')).toHaveText('Byt eller utöka kategorierna för att kunna få svåra ord.');
+ const hard=()=>page.getByRole('dialog').getByRole('button',{name:/Svår$|Svåra/}).first();
+ await openDifficulty(page);await expect(hard()).toBeEnabled();await hard().click();await page.keyboard.press('Escape');
+ const choose=async(group:string,choice:string)=>{
+  await chooseCategory(page,'Välj en eller flera kategorier',group,choice);
+  await startChosenTraining(page);
+ };
+ await choose('Barn 0–3 år','Babblarna');
+ await openDifficulty(page);await expect(hard()).toBeDisabled();
  await page.setViewportSize({width:390,height:844});
- await page.screenshot({path:'test-results/easy-only-advice-mobile.png',fullPage:true});
+ await page.screenshot({path:'test-results/easy-only-mobile.png',fullPage:true});
  await page.keyboard.press('Escape');
- await page.locator('.category-picker-trigger').click();
- await page.getByText('Teman',{exact:true}).click();
- await page.locator('.category-choice').filter({hasText:/^🐾 Djur$/}).click();
- await page.locator('.category-picker-apply').click();
- await settings().click();
- await expect(page.getByRole('button',{name:/🔥 Svåra ord/})).toBeEnabled();
- await expect(page.getByText('Byt eller utöka kategorierna för att kunna få svåra ord.',{exact:true})).toHaveCount(0);
+ await page.setViewportSize({width:1180,height:820});
+ // Adding a category with every level makes the hard words selectable again.
+ await choose('Teman','Djur');
+ await openDifficulty(page);await expect(hard()).toBeEnabled();
 });

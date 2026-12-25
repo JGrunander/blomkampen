@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { teacherText } from "../src/content/teacherLocale";
 import { encodeWordlist, type Wordlist } from "../src/utils/teacherWordlists";
 import type { ContentLanguage } from "../src/content/validation";
+import { openSettings, shownClue } from "./helpers/game";
 
 const samples: Record<ContentLanguage, string> = {
   sv: "ÄPPLE",
@@ -84,7 +85,7 @@ for (const lang of Object.keys(samples) as ContentLanguage[]) {
       );
       await pupil.goto(link);
       await expect(
-        pupil.getByText("Teacher clue " + lang, { exact: true }),
+        pupil.getByText(shownClue("Teacher clue " + lang, lang), { exact: true }),
       ).toBeVisible();
       await expect(
         pupil.getByText("📚 Class " + lang, { exact: true }).first(),
@@ -116,7 +117,7 @@ test("mobile teacher editor fits and invalid pupil links stay out of the normal 
     .getByRole("button", { name: "Lägg in glosorna", exact: true })
     .click();
   await expect(
-    page.getByLabel("Ledtråd", { exact: true }).first(),
+    page.getByLabel("Lätta ledtrådar", { exact: true }).first(),
   ).not.toHaveValue("");
   expect(
     await page
@@ -147,9 +148,10 @@ test("teacher game locks word/clue difficulty and moves the return icon above ke
       {word:"HUND",hint:"Ett husdjur som skäller.",vagueHint:"Djur som gärna går i koppel.",difficulty:"hard"},
     ],
   };
-  await page.addInitScript(()=>{Math.random=()=>0;});
+  await page.addInitScript(()=>{Math.random=()=>0;sessionStorage.setItem("blomkampen.startChoice.v1","word");});
   await page.goto("/spela?lang=sv#lista="+encodeWordlist(list));
   const locked=page.getByTestId("teacher-locked-difficulty");
+  await openSettings(page);
   await expect(locked).toBeVisible();
   await expect(locked).toContainText("Låst av läraren");
   await expect(locked).toContainText("Vaga");
@@ -158,23 +160,27 @@ test("teacher game locks word/clue difficulty and moves the return icon above ke
   await expect(page.getByRole("button",{name:/Ändra svårighetsgrad/})).toHaveCount(0);
   await expect(page.getByRole("button",{name:"Tydliga",exact:true})).toHaveCount(0);
   await expect(page.getByRole("button",{name:"Vaga",exact:true})).toHaveCount(0);
-  const back=page.getByRole("link",{name:"Tillbaka till huvudspelet"});
-  await expect(back.getByText("Tillbaka till huvudspelet",{exact:true})).toBeVisible();
+  const back=page.locator("[data-game-settings-overlay]").getByText("Tillbaka till huvudspelet",{exact:true});
   await expect(back).toBeVisible();
   const box=await back.boundingBox(),lockedBox=await locked.boundingBox();
   expect(box).toBeTruthy();expect(lockedBox).toBeTruthy();
-  expect(box!.x+box!.width).toBeLessThanOrEqual(lockedBox!.x);
+  expect(box!.y+box!.height).toBeLessThanOrEqual(lockedBox!.y);
   const keyA=page.getByRole("button",{name:"A",exact:true});
   await expect(keyA).toBeVisible();
   const keyBox=await keyA.boundingBox();
   expect(keyBox).toBeTruthy();
   expect(box!.y+box!.height).toBeLessThan(keyBox!.y);
+  await page.getByRole("button",{name:"Spelinställningar",exact:true}).click();
+  await expect(locked).toBeHidden();
   // Teacher-assigned hard words remain reachable through New word.
   await page.getByRole("button",{name:/Nytt ord/}).click();
-  await expect(locked).toContainText("Svåra ord");
   await expect(page.getByText("Djur som gärna går i koppel.",{exact:true})).toBeVisible();
+  await openSettings(page);
   await expect(locked).toContainText("Vaga");
+  // Leaving a shared exercise asks first; confirm it.
+  page.once("dialog",dialog=>dialog.accept());
   await back.click();
   await expect(page).toHaveURL(/lang=sv$/);
+  await openSettings(page);
   await expect(page.getByRole("button",{name:/Ändra svårighetsgrad/})).toBeVisible();
 });

@@ -16,12 +16,30 @@ function git(args, directory = root) {
   return execFileSync('git', args, { cwd: directory, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 }
 
+// A build or browser check blocks this process for minutes. The server closes the
+// idle connection meanwhile, and Node only notices once it handles events again:
+// without the short pause the next request goes out on a dead connection.
+// Reads are retried. A write is never repeated, since it may have been carried out.
+async function request(url, options = {}, { fetcher = fetch, timeout = 20000, pause = 1000 } = {}) {
+  const attempts = (options.method ?? 'GET') === 'GET' ? 4 : 1;
+  for (let attempt = 1; ; attempt++) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+    try {
+      return await fetcher(url, { ...options, signal: AbortSignal.timeout(timeout) });
+    } catch (error) {
+      if (attempt < attempts) { await new Promise(resolve => setTimeout(resolve, pause * attempt)); continue; }
+      throw Error((options.method ?? 'GET') + ' ' + new URL(url).origin + new URL(url).pathname + ': ' + error.message +
+        (error.cause ? ' (' + (error.cause.code ?? error.cause.message) + ')' : ''), { cause: error });
+    }
+  }
+}
+
 function api(token, fetcher = fetch) {
   return async (route, method = 'GET', body, allowMissing = false) => {
-    const response = await fetcher('https://api.github.com/repos/' + repository + route, {
+    const response = await request('https://api.github.com/repos/' + repository + route, {
       method, headers: { authorization: 'Bearer ' + token, accept: 'application/vnd.github+json', 'content-type': 'application/json' },
-      ...(body && { body: JSON.stringify(body) }), signal: AbortSignal.timeout(20000),
-    });
+      ...(body && { body: JSON.stringify(body) }),
+    }, { fetcher });
     if (allowMissing && response.status === 404) return null;
     demand(response.ok, 'GitHub ' + method + ' ' + route + ' returned HTTP ' + response.status + '; re-read state before retry');
     return response.json();
@@ -230,4 +248,4 @@ if (require.main === module) {
   if (!action) { console.error('Usage: --plan <file> | --open <file>'); process.exitCode = 2; }
   else action(file).catch(error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { CHECKS, api, inventory, open, openReservations, prober, readCatalog, readDrafts, withWorktree };
+module.exports = { request, CHECKS, api, inventory, open, openReservations, prober, readCatalog, readDrafts, withWorktree };
