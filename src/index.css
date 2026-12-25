@@ -2703,13 +2703,22 @@ button.round-graphite:hover { background: #373841; color: white; }
 /* Hand alphabet, drag and drop: a round target with the main game's question
    mark. It glows in the same gold for every letter held over it and shows no
    result colour, so it never tells whether the letter is right. */
-/* Standing phone (owner request 26 December): the heading belongs to the box
-   under it, and the box stands free from the keyboard panel in both modes. */
-@media (orientation:portrait) {
-  .word-game-shell[data-sign-alphabet]:not([data-sign-tablet-layout]) [data-sign-round-answer] { position:relative; top:-18px; }
-  .word-game-shell[data-sign-alphabet]:not([data-sign-tablet-layout]) [data-drag-keyboard] [data-sign-round-answer] { top:-12px; }
-  .word-game-shell[data-sign-alphabet]:not([data-sign-tablet-layout]):has([data-drag-keyboard]) [data-testid="flower-word-class"] { top:6px; }
-}
+/* Phones (owner decision 26 December): heading and answer box are one group. It
+   floats midway between the pictures above and the keyboard panel below, which
+   keep their places. Empty first items give the group the same gap on both sides. */
+.word-game-shell .game-content .sign-answer-group { display:flex; flex:none; flex-direction:column; align-items:center; gap:12px; }
+.word-game-shell .game-content .sign-answer-group > * { margin-block:0; }
+.word-game-shell .game-content:has(.sign-answer-group) > .hint-flower-group.hint-flower-group { flex:0 0 auto !important; margin-bottom:0; }
+.word-game-shell .game-content:has(.sign-answer-group) > .word-game-play-area { flex:1 0 auto; }
+.word-game-shell .word-game-play-area > .game-area.game-area:has(.sign-answer-group) { flex:1 0 auto; margin-top:0; }
+.word-game-shell .game-area:has(.sign-answer-group) > [data-drag-keyboard] { flex:1 0 auto; }
+.word-game-shell .game-area.game-area:has(> .sign-answer-group),
+.word-game-shell .game-area [data-drag-keyboard]:has(> .sign-answer-group) { justify-content:space-between; gap:12px; }
+.word-game-shell .game-area:has(> .sign-answer-group)::before,
+.word-game-shell .game-area [data-drag-keyboard]:has(> .sign-answer-group)::before { content:""; flex:none; height:0; }
+.word-game-shell .game-area:has(> .sign-answer-group) > [data-game-keyboard] { margin-top:0 !important; }
+/* The drag panel is drawn a little above its own box. */
+.word-game-shell .game-area [data-drag-keyboard]:has(> .sign-answer-group) > :last-child { margin-top:11px; }
 .sign-drop-target {
   display:grid;
   place-items:center;

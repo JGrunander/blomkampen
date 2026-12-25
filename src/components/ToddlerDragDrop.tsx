@@ -27,6 +27,8 @@ interface ToddlerDragDropProps {
   showSignToggle?: boolean;
   onSignToggle?: () => void;
   onBackToModePicker?: () => void;
+  /** Heading kept together with the answer box when it is not in the tablet host. */
+  answerHeading?: React.ReactNode;
 }
 
 interface DragState {
@@ -61,7 +63,7 @@ const sizeClasses = {
   5: { button: "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24", text: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl", buttonQwerty: "w-[46px] h-[54px] sm:w-14 sm:h-16 md:w-18 md:h-18 lg:w-24 lg:h-24", textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl", ghost: "w-24 h-24 text-6xl", slot: "w-20 h-22 sm:w-24 sm:h-26", slotText: "text-5xl sm:text-6xl" },
 };
 
-const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
+const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, answerHeading, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [dragState, setDragState] = useState<DragState | null>(null);
   const ghostRef = useRef<HTMLDivElement>(null);
@@ -292,7 +294,8 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
   return (
     <div data-drag-keyboard="" data-letter-size={letterSize} className={`relative flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
          style={dragState ? { cursor: 'none' } : undefined}>
-      {answerTarget ? createPortal(wordSlots,answerTarget) : wordSlots}
+      {answerTarget ? createPortal(wordSlots,answerTarget)
+        : answerHeading ? <div className="sign-answer-group">{answerHeading}{wordSlots}</div> : wordSlots}
 
       {/* Keyboard - identical layout to Keyboard.tsx */}
       {(!allSlotsFilled || newWordControl) && (
