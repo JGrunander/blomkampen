@@ -9,10 +9,19 @@ import { Volume2 } from "lucide-react";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
+const letterLabels: Record<import('@/content/validation').ContentLanguage, string> = {
+  sv: "Bokstaven var: ", en: "The letter was: ", sr: "Слово је било: ",
+  de: "Der Buchstabe war: ", es: "La letra era: ", fr: "La lettre était : ",
+  'zh-Hans': "字母是：", ja: "文字は：", ko: "글자는: ",
+  fi: "Kirjain oli: ", nb: "Bokstaven var: ", da: "Bogstavet var: ",
+};
+
 interface GameStatusProps {
   gameWon: boolean;
   gameLost: boolean;
   word: string;
+  /** The answer is a single letter, as in the hand alphabet, not a word. */
+  isLetter?: boolean;
   onNewGame: () => void;
   speechLanguage?: import('@/content/validation').ContentLanguage | 'is';
   fullPage?: boolean;
@@ -21,7 +30,7 @@ interface GameStatusProps {
   language?: import('@/content/validation').ContentLanguage;
 }
 
-const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speechLanguage = language, fullPage = false, onReplayWord, replayIssue }: GameStatusProps) => {
+const GameStatus = ({ gameWon, gameLost, word, isLetter = false, onNewGame, language = "sv", speechLanguage = language, fullPage = false, onReplayWord, replayIssue }: GameStatusProps) => {
   const { playWinSound, playLoseSound, resetSoundState } = useGameSounds();
   const nextActionRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -94,6 +103,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
   };
 
   const getWordLabel = () => {
+    if (isLetter) return letterLabels[language];
     return gameText(language, "Ordet var: ", "The word was: ", "Реч је била: ");
   };
 

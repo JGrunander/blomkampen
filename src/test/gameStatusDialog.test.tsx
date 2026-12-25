@@ -20,6 +20,11 @@ describe('round result dialog', () => {
     expect(dialog).toHaveAccessibleDescription(/Ordet var:.*SOL/);
   });
 
+  it.each([['sv', /^Bokstaven var:.*O$/], ['en', /^The letter was:.*O$/], ['da', /^Bogstavet var:.*O$/]] as const)('calls a letter answer a letter in %s', (language, description) => {
+    render(<GameStatus gameWon={false} gameLost word="O" isLetter language={language} onNewGame={vi.fn()} />);
+    expect(screen.getByRole('dialog')).toHaveAccessibleDescription(description);
+  });
+
   it('focuses the next-round action when the result opens', () => {
     render(status());
     expect(screen.getByRole('button', { name: 'Nästa' })).toHaveFocus();
