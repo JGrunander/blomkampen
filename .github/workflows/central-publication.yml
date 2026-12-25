@@ -22,6 +22,8 @@ on:
       - scripts/central-general-production.cjs
       - scripts/central-general-browser.cjs
       - scripts/central-general-production.test.cjs
+      - scripts/central-general-adoption.cjs
+      - scripts/central-general-adoption.test.cjs
       - scripts/central-image-browser.cjs
       - scripts/central-browser-command.cjs
       - scripts/central-browser-command.test.cjs
@@ -50,7 +52,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs scripts/central-browser-command.test.cjs
+      - run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs scripts/central-general-adoption.test.cjs scripts/central-browser-command.test.cjs
       - run: node scripts/central-publication.cjs
         env:
           GH_TOKEN: ${{ github.token }}

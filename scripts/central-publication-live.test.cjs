@@ -69,6 +69,20 @@ test('legacy QA receipt cannot authorize a live merge',async()=>{
   await assert.rejects(publishOnce(f.api),/P1–P4 proof/);assert.equal(f.writes(),0);
 });
 
+test('a general package cannot merge without revalidating its current approval',async()=>{
+  const f=fixture();
+  const note=await f.api.readQueue();
+  const queue=JSON.parse(note.body.match(/```json\n([\s\S]*?)\n```/)[1]);
+  queue.packages[0].integrationManifest={kind:'general-package',files:[]};
+  const body='```json\n'+JSON.stringify(queue)+'\n```';
+  f.api.readQueue=async()=>({body});
+  f.api.plan.queueRevision=createHash('sha256').update(body).digest('hex');
+  await assert.rejects(publishOnce(f.api),/Current general approval/);
+  assert.equal(f.writes(),0);
+  assert.equal((await publishOnce({...f.api,verifyGeneral:async()=>true})).state,'awaiting_live');
+  assert.equal(f.writes(),1);
+});
+
 test('verification mode is pinned to the successful main QA revision',()=>{
   const event={BLOMKAMPEN_VERIFY_ONLY:'true',GITHUB_EVENT_NAME:'workflow_run',
     BLOMKAMPEN_QA_SHA:head,GITHUB_SHA:head};

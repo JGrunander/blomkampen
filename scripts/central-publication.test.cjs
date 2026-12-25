@@ -2,7 +2,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { nextPackage, independentlyQueuedPackages, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt, planFileMerge, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser } =
+const { nextPackage, independentlyQueuedPackages, independentlyPromotablePackages,
+  independentPublicationCandidates, evaluate, verifyWaitingFilePackage, verifyDeployedClueReceipt,
+  planFileMerge, compareFileTrees, planFileRebase, rebaseQueueBlocker, verifyTargetedBrowser } =
   require('./central-publication.cjs');
 
 const main = 'a'.repeat(40), head = 'b'.repeat(40);
@@ -269,6 +271,24 @@ test('independent queued packages can proceed around QA-blocked rows, but not un
     pr:{...evidence.pr,number:741,draft:false},
     verified:{state:'waiting-package-qa-confirmed',pr:741,head,base:main}});
   assert.ok(blocked.blockers.includes('dependency-not-production-verified'));
+});
+
+test('exact general packages awaiting QA are considered independently without reordering queue entries',()=>{
+  const queue={schemaVersion:1,packages:[
+    {...second,id:'stale',state:'awaiting_qa',dependsOn:[],integrationManifest:{kind:'file-delta'}},
+    {...second,id:'already-queued',state:'queued',dependsOn:[],integrationManifest:{kind:'file-delta'}},
+    {...second,id:'general-ready',state:'awaiting_qa',dependsOn:[],
+      integrationManifest:{kind:'general-package'}},
+    {...second,id:'typed-ready',state:'awaiting_qa',dependsOn:['published'],
+      integrationManifest:{kind:'typed-content-delta'}},
+    {...second,id:'blocked-dependency',state:'awaiting_qa',dependsOn:['stale'],
+      integrationManifest:{kind:'general-package'}},
+    {...second,id:'published',state:'published',dependsOn:[]},
+  ]};
+  assert.deepEqual(independentlyPromotablePackages(queue).map(item=>item.id),
+    ['general-ready','typed-ready']);
+  assert.deepEqual(independentPublicationCandidates(queue).map(item=>item.id),
+    ['already-queued','general-ready','typed-ready']);
 });
 
 test('a stale but exact file package can be projected onto newer main without reusing QA', () => {
