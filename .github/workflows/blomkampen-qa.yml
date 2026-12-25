@@ -235,6 +235,9 @@ jobs:
       - name: Test clue draft receiver contracts
         run: node --test scripts/clue-draft-receiver.test.cjs scripts/clue-publication.test.cjs
 
+      - name: Test browser shard assignment
+        run: node --test scripts/qa-browser-shards.test.cjs
+
       - name: Test central publication contracts (read-only fixtures)
         run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs
 
@@ -500,9 +503,11 @@ jobs:
         env:
           QA_IMPACT_SIDE: after
         run: |
+          node scripts/qa-browser-shards.cjs ${{ matrix.shard }} "$QA_SHARD_COUNT" > "$RUNNER_TEMP/browser-shard.txt"
           args=()
-          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); elif [ "$QA_SCOPE" = picture-label-css ]; then args=(e2e/pictureLabelFastPath.spec.ts e2e/mobilePortrait.spec.ts); fi
-          npm run test:e2e -- "${args[@]}" --list --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
+          shard=(--shard=${{ matrix.shard }}/"$QA_SHARD_COUNT")
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); elif [ "$QA_SCOPE" = picture-label-css ]; then args=(e2e/pictureLabelFastPath.spec.ts e2e/mobilePortrait.spec.ts); else mapfile -t args < "$RUNNER_TEMP/browser-shard.txt"; test "${#args[@]}" -gt 0 || exit 2; shard=(); fi
+          npm run test:e2e -- "${args[@]}" --list "${shard[@]}"
 
       - name: Run complete browser end-to-end shard
         id: candidate-browser
@@ -511,8 +516,9 @@ jobs:
         run: |
           set +e
           args=()
-          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); elif [ "$QA_SCOPE" = picture-label-css ]; then args=(e2e/pictureLabelFastPath.spec.ts e2e/mobilePortrait.spec.ts); fi
-          PLAYWRIGHT_JSON_OUTPUT_NAME="candidate-playwright-${{ matrix.shard }}.json" npm run test:e2e -- "${args[@]}" --reporter=json --workers=2 --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
+          shard=(--shard=${{ matrix.shard }}/"$QA_SHARD_COUNT")
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); elif [ "$QA_SCOPE" = picture-label-css ]; then args=(e2e/pictureLabelFastPath.spec.ts e2e/mobilePortrait.spec.ts); else mapfile -t args < "$RUNNER_TEMP/browser-shard.txt"; test "${#args[@]}" -gt 0 || exit 2; shard=(); fi
+          PLAYWRIGHT_JSON_OUTPUT_NAME="candidate-playwright-${{ matrix.shard }}.json" npm run test:e2e -- "${args[@]}" --reporter=json --workers=2 "${shard[@]}"
           status=$?
           set -e
           echo "status=$status" >> "$GITHUB_OUTPUT"
@@ -565,8 +571,9 @@ jobs:
           done
           set +e
           args=()
-          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); elif [ "$QA_SCOPE" = picture-label-css ]; then args=(e2e/pictureLabelFastPath.spec.ts e2e/mobilePortrait.spec.ts); fi
-          HTTPS_PROXY= HTTP_PROXY= ALL_PROXY= NO_PROXY=127.0.0.1,localhost E2E_DEPLOYED_URL="http://127.0.0.1:$BASE_PORT" PLAYWRIGHT_JSON_OUTPUT_NAME="base-playwright-${{ matrix.shard }}.json" npm run test:e2e -- "${args[@]}" --reporter=json --workers=2 --shard=${{ matrix.shard }}/"$QA_SHARD_COUNT"
+          shard=(--shard=${{ matrix.shard }}/"$QA_SHARD_COUNT")
+          if [ "$QA_SCOPE" = native-clues ]; then args=(--config=qa-impact.playwright.config.ts); elif [ "$QA_SCOPE" = source-intake ]; then args=(e2e/objectSoundVariation.spec.ts e2e/svBeginnerActivation.spec.ts); elif [ "$QA_SCOPE" = picture-label-css ]; then args=(e2e/pictureLabelFastPath.spec.ts e2e/mobilePortrait.spec.ts); else mapfile -t args < "$RUNNER_TEMP/browser-shard.txt"; test "${#args[@]}" -gt 0 || exit 2; shard=(); fi
+          HTTPS_PROXY= HTTP_PROXY= ALL_PROXY= NO_PROXY=127.0.0.1,localhost E2E_DEPLOYED_URL="http://127.0.0.1:$BASE_PORT" PLAYWRIGHT_JSON_OUTPUT_NAME="base-playwright-${{ matrix.shard }}.json" npm run test:e2e -- "${args[@]}" --reporter=json --workers=2 "${shard[@]}"
           status=$?
           set -e
           echo "status=$status" >> "$GITHUB_OUTPUT"

@@ -27,6 +27,8 @@ const grammarRoundChecks = new Map([
   ['is.ordinary.24.12', {answer:'GÚRKUR', prompt:'Í grænmetiskörfunni eru tvær ___.', category:'Mat'}],
 ]);
 
+// 90 independent tests: let them share both workers instead of queueing on one.
+test.describe.configure({mode:'parallel'});
 for (const route of routes) for (const viewport of devices) for (const wordsInIcelandic of [true,false]) {
   test(`Icelandic pilot ${route} ${viewport.width} ${wordsInIcelandic ? 'is-sv' : 'sv-is'}`, async ({page}) => {
     test.setTimeout(120_000);
