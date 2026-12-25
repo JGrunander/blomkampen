@@ -2845,3 +2845,11 @@ button.round-graphite:hover { background: #373841; color: white; }
   .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .sound-play-picture-card.sound-play-picture-card { --sound-card-word: 1.96rem; }
   .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .sound-play-picture-replay.sound-play-picture-replay { min-height: 34px; padding-block: 2px; }
 }
+
+/* Lying large screens: height is what limits the cards. Wide cards almost never
+   need a second line, so its reserved room goes to the pictures instead. */
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card.sound-play-picture-card { --sound-card-word: calc(clamp(1.81125rem, 4.4vh, 2.53575rem) * 1.45 + .375rem); padding-block: 6px; }
+  .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card .sound-picture-label[data-sentence="false"] { --sound-label-space: calc(var(--sound-label-size) * 1.45); --sound-label-one-line: .62; }
+  .word-game-shell.word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-option .sound-play-picture-art.sound-play-picture-art { max-width: clamp(9.5625rem, 25.5vh, 19rem); }
+}

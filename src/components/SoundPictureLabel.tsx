@@ -26,11 +26,12 @@ interface Fit { scale: number; breakAt: number }
 const FULL: Fit = { scale: 1, breakAt: 0 };
 
 /** Chooses one line, or the most even break between two parts. Widths are in the same unit as box. */
-export function fitSoundLabel(widths: readonly number[], box: number, gap: number, hyphen: number): Fit {
+export function fitSoundLabel(widths: readonly number[], box: number, gap: number, hyphen: number,
+  smallest = SMALLEST_ONE_LINE): Fit {
   const width = (from: number, to: number) => widths.slice(from, to).reduce((sum, part) => sum + part, 0) + gap * (to - from - 1);
   const scaleFor = (size: number) => size > box ? Math.floor(box / size * 990) / 1000 : 1;
   const one: Fit = { scale: scaleFor(width(0, widths.length)), breakAt: 0 };
-  if (one.scale >= SMALLEST_ONE_LINE) return one;
+  if (one.scale >= smallest) return one;
   let best = one;
   let shortest = Infinity;
   for (let at = 1; at < widths.length; at += 1) {
@@ -59,9 +60,11 @@ export function SoundPictureLabel({ text, language }: { text: string; language: 
     // Layout pixels, so the game's own zoom does not change the answer.
     const update = () => {
       const widths = [...ruler.children].map(part => (part as HTMLElement).offsetWidth);
-      const size = Number.parseFloat(getComputedStyle(box).fontSize) || 0;
+      const style = getComputedStyle(box);
+      const size = Number.parseFloat(style.fontSize) || 0;
+      const smallest = Number.parseFloat(style.getPropertyValue("--sound-label-one-line")) || SMALLEST_ONE_LINE;
       const next = box.offsetWidth > 0
-        ? fitSoundLabel(widths, box.offsetWidth, colored ? size * SYLLABLE_GAP : 0, plain ? 0 : size * HYPHEN) : FULL;
+        ? fitSoundLabel(widths, box.offsetWidth, colored ? size * SYLLABLE_GAP : 0, plain ? 0 : size * HYPHEN, smallest) : FULL;
       setFit(now => now.scale === next.scale && now.breakAt === next.breakAt ? now : next);
     };
     update();
