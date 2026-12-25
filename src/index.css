@@ -2602,7 +2602,7 @@ button.round-graphite:hover { background: #373841; color: white; }
   align-items:center;
   justify-content:center;
   width:100%;
-  gap:clamp(40px,8.6vw,96px);
+  gap:clamp(48px,10.2vw,116px);
   margin-block:auto;
 }
 .word-game-shell[data-sign-tablet-layout] .sign-character.sign-character { margin-inline:0; }
@@ -2703,6 +2703,13 @@ button.round-graphite:hover { background: #373841; color: white; }
 /* Hand alphabet, drag and drop: a round target with the main game's question
    mark. It glows in the same gold for every letter held over it and shows no
    result colour, so it never tells whether the letter is right. */
+/* Standing phone (owner request 26 December): the heading belongs to the box
+   under it, and the box stands free from the keyboard panel in both modes. */
+@media (orientation:portrait) {
+  .word-game-shell[data-sign-alphabet]:not([data-sign-tablet-layout]) [data-sign-round-answer] { position:relative; top:-18px; }
+  .word-game-shell[data-sign-alphabet]:not([data-sign-tablet-layout]) [data-drag-keyboard] [data-sign-round-answer] { top:-12px; }
+  .word-game-shell[data-sign-alphabet]:not([data-sign-tablet-layout]):has([data-drag-keyboard]) [data-testid="flower-word-class"] { top:6px; }
+}
 .sign-drop-target {
   display:grid;
   place-items:center;
