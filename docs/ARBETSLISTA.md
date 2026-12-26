@@ -173,6 +173,7 @@ Räknas om vid vridning, byte av övning eller språk och helskärm. Egen zoom g
 - [ ] Texten "Röst för språket saknas på enheten …" ska aldrig visas för barnen.
 - [ ] Språklekar: zoom är steg 1, så stort som får plats. Finns tomrum kvar fördelas det lika mellan raderna (steg 2). Mobil: jämna ut luften ovanför blomman.
 - [ ] Litet kryss på ledtrådsknappen i Språklekar.
+- [ ] Handalfabetet, dra och släpp (Joakim kl. 17.38–17.46): ingen liten hand. Bokstaven man tar blir stor och följer fingret till ringen med ?. Godkänd i #847, testas.
 - Teckenrutan på mobil och de små menyvalen i Blomkampen ändras inte utan nytt beslut.
 
 ## Filmer och förklaringar (Joakim 26 december kl. 16.07)
