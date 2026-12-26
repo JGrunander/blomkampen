@@ -135,14 +135,27 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 | 11 | Mottagare för Språklekars övningar och för nya ord | Ska byggas |
 | 12 | Mottagare för fler språk | Efter svenska och engelska |
 | 13 | Resten av designlistan | Löpande |
+| 14 | 1 370 engelska övningar från ChatGPT (#836) och 121 engelska ord | Granskade, testas |
+| 15 | Ljuden hämtas som ett paket (#837) | Byggt, väntar på Joakims ja |
+| 16 | **Filmer och förklaringar, stora förbättringar** (se eget avsnitt) | Efter allt beslutat material och när utbyggnaden har börjat. **Får inte glömmas** |
+
+## Filmer och förklaringar (Joakim 26 december kl. 16.07)
+
+Ska göras när allt annat beslutat material är inne och den bestämda utbyggnaden har börjat. Texter, bilder och manus visas för Joakim innan något byts.
+
+- [ ] Gå igenom de tre filmerna som finns: Blomkampen, Språklekar och Lärarläge (`public/*-demo.mp4`). De visar äldre utseende.
+- [ ] Gå igenom förklaringarna i spelet: Om spelet (`aboutGame.ts`), Om lärarläget (`aboutTeacher.ts`) och hjälpen i Språklekar (`soundPlayHelpCopy.ts`).
+- [ ] Gör stora förbättringar av båda.
+- [ ] **Egen film bara för Lärarläget.** Den ska förklara arbetet med **glosor**, som är mycket vanligt i klassrummet: läraren lägger in glosor, delar dem med klassen och eleverna övar.
+- [ ] Svenska och engelska först, sedan övriga språk.
 
 ## Joakim
 
 - [x] Säga ja eller nej till de 111 stavelseorden
 - [x] Säga ja eller nej till de 37 omskrivna ledtrådarna
-- [ ] Titta på de 10 första bilderna
+- [x] Titta på de 10 första bilderna
 - [x] Azure: uppgraderat och bytt till S0, budget med larm, 26 december
-- [ ] Lägga in en läsnyckel i Cloudflare för ljudarkivet, när Claude säger till
+- [x] Lägga in en läsnyckel i Cloudflare för ljudarkivet, 26 december. Gäller till 1 juni 2027
 
 ## Läget i siffror
 
