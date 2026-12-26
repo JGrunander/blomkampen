@@ -12,7 +12,7 @@ function list({ root, audio, orders, commit }) {
   const target = path.join(root, 'content/audio/private-audio.json');
   const value = JSON.parse(fs.readFileSync(target, 'utf8'));
   const known = new Set(readList(value).filter(file => file.text).map(file => file.language + ':' + speechKey(file.text)));
-  const files = [];
+  const files = [], replaced = new Set();
   for (const id of orders) {
     const order = JSON.parse(fs.readFileSync(path.join(root, 'content/audio-orders', id + '.json'), 'utf8'));
     for (const clip of order.clips) {
@@ -21,7 +21,8 @@ function list({ root, audio, orders, commit }) {
       const sha256 = createHash('sha256').update(fs.readFileSync(path.join(audio, base + '.mp3'))).digest('hex');
       if (manifest.text !== clip.text || manifest.sha256 !== sha256) throw Error('The recording does not match its order: ' + clip.id);
       const key = language + ':' + speechKey(clip.text);
-      if (known.has(key)) continue;
+      // A recording with a given pronunciation replaces the earlier one.
+      if (known.has(key)) { if (!clip.say || replaced.has(key)) continue; replaced.add(key); }
       known.add(key);
       files.push({ language, text: clip.text, path: base + '.mp3', sha256 });
     }
@@ -33,7 +34,7 @@ function list({ root, audio, orders, commit }) {
     if (createHash('sha256').update(bytes).digest('hex') !== file.sha256) throw Error('A recording in use has changed: ' + file.path);
   }
   const other = value.sources.map(source => ({ ...source, files: source.files.filter(file => !file.path.startsWith('azure/')) })).filter(source => source.files.length);
-  value.sources = [...other, { commit, files: [...speech, ...files] }];
+  value.sources = [...other, { commit, files: [...speech.filter(file => !replaced.has(file.language + ':' + speechKey(file.text))), ...files] }];
   readList(value);
   const text = '{\n  "sources": [\n' + value.sources.map(source => `    {\n      "commit": ${JSON.stringify(source.commit)},\n      "files": [\n` +
     source.files.map(file => '        ' + JSON.stringify(file)).join(',\n') + '\n      ]\n    }').join(',\n') + '\n  ]\n}\n';
