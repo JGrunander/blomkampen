@@ -1,3 +1,4 @@
+import SpeechSpeedControl from "./SpeechSpeedControl";
 import type {IcelandicLanguageChoice} from './LanguageFlagSelector';
 import './HintCard.css';
 import CategoryLabel from './CategoryLabel';
@@ -137,7 +138,7 @@ const HintCard = ({
           )}
         </span>
   );
-  const audioControl = (!muted && showHint && hint && (
+  const audioControl = (!muted && showHint && hint && (<>
             <motion.button
               whileHover={reduceMotion ? undefined : { scale: 1.05 }}
               whileTap={reduceMotion ? undefined : { scale: 0.95 }}
@@ -153,7 +154,8 @@ const HintCard = ({
                 {clueLabels[language][0]}
               </span>
             </motion.button>
-          ));
+            <SpeechSpeedControl language={language} taskKey={hint} />
+          </>));
   const languageControl = (onHintLanguageChange && hintLanguage && (
             <div className="hint-language-control flex-shrink-0 pt-0.5 sm:pt-0">
               <HintLanguageSelector
