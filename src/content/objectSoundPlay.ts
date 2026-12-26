@@ -50,15 +50,30 @@ const concepts = [
   ["pencil-writing", "✏️"],
   ["snow-footsteps", "👣"],
   ["water-drops", "💧"],
+  ["frying", "🍳"],
+  ["washing-hands", "🧼"],
+  ["washing-machine", "🧺"],
+  ["coffee-maker", "☕"],
+  ["kettle", "🫖"],
+  ["whisk", "🥣"],
+  ["chopping", "🥕"],
+  ["cutlery", "🍴"],
+  ["fridge", "🧊"],
+  ["opening-can", "🥫"],
+  ["popcorn", "🍿"],
+  ["pouring-milk", "🥛"],
+  ["toaster", "🍞"],
+  ["motorboat", "🚤"],
 ] as const;
 const BUNDLED = concepts.findIndex(([clip]) => clip === "airplane");
-const available = (language: ContentLanguage, index: number) => index < labels[language].length
-  && !excludedListeningClips.has(concepts[index][0]) && (index < BUNDLED || !!recordedEffect(concepts[index][0]));
+// The old bundled rain and knock stay excluded; their new recordings (26 December) may be used.
+const available = (language: ContentLanguage, index: number) => index < BUNDLED && !excludedListeningClips.has(concepts[index][0])
+  || index < labels[language].length && labels[language].length > BUNDLED && !!recordedEffect(concepts[index][0]);
 const labels: Record<ContentLanguage, string[]> = {
   sv: ["Dörr","Telefon","Piano","Trumma","Väckarklocka","Flöjt","Ambulans","Motorcykel","Regn","Gitarr","Klocka","Hund","Snöstorm","Katt", "Ko", "Får", "Häst", "Anka", "Fågel", "Hav", "Nycklar", "Handklappning", "Bi",
-    "Flygplan", "Buss", "Syrsa", "Elefant", "Groda", "Get", "Gås", "Helikopter", "Höna", "Lejon", "Uggla", "Gris", "Duva", "Tupp", "Toalett", "Tandborste", "Tåg", "Fiol", "Mus", "Dusch", "Klossar", "Bok", "Krita", "Skratt", "Dricka", "Fotboll", "Tangentbord", "Penna", "Steg i snö", "Vattendroppar"],
+    "Flygplan", "Buss", "Syrsa", "Elefant", "Groda", "Get", "Gås", "Helikopter", "Höna", "Lejon", "Uggla", "Gris", "Duva", "Tupp", "Toalett", "Tandborste", "Tåg", "Fiol", "Mus", "Dusch", "Klossar", "Bok", "Krita", "Skratt", "Dricka", "Fotboll", "Tangentbord", "Penna", "Steg i snö", "Vattendroppar", "Stekpanna", "Tvätta händer", "Tvättmaskin", "Kaffebryggare", "Vattenkokare", "Visp", "Hacka morot", "Bestick", "Kylskåp", "Burk", "Popcorn", "Mjölk", "Brödrost", "Motorbåt"],
   en: ["Door","Telephone","Piano","Drum","Alarm clock","Flute","Ambulance","Motorcycle","Rain","Guitar","Clock","Dog","Snowstorm","Cat", "Cow", "Sheep", "Horse", "Duck", "Bird", "Sea", "Keys", "Clapping", "Bee",
-    "Airplane", "Bus", "Cricket", "Elephant", "Frog", "Goat", "Goose", "Helicopter", "Hen", "Lion", "Owl", "Pig", "Pigeon", "Rooster", "Toilet", "Toothbrush", "Train", "Violin", "Mouse", "Shower", "Blocks", "Book", "Chalk", "Laughter", "Drinking", "Football", "Keyboard", "Pencil", "Steps in snow", "Water drops"],
+    "Airplane", "Bus", "Cricket", "Elephant", "Frog", "Goat", "Goose", "Helicopter", "Hen", "Lion", "Owl", "Pig", "Pigeon", "Rooster", "Toilet", "Toothbrush", "Train", "Violin", "Mouse", "Shower", "Blocks", "Book", "Chalk", "Laughter", "Drinking", "Football", "Keyboard", "Pencil", "Steps in snow", "Water drops", "Frying pan", "Washing hands", "Washing machine", "Coffee maker", "Kettle", "Whisk", "Chopping", "Cutlery", "Fridge", "Can", "Popcorn", "Milk", "Toaster", "Motorboat"],
   fi: ["Ovi","Puhelin","Piano","Rumpu","Herätyskello","Huilu","Ambulanssi","Moottoripyörä","Sade","Kitara","Kello","Koira","Lumimyrsky","Kissa", "Lehmä", "Lammas", "Hevonen", "Ankka", "Lintu", "Meri", "Avaimet", "Taputus", "Mehiläinen"],
   nb: ["Dør","Telefon","Piano","Tromme","Vekkerklokke","Fløyte","Ambulanse","Motorsykkel","Regn","Gitar","Klokke","Hund","Snøstorm","Katt", "Ku", "Sau", "Hest", "And", "Fugl", "Hav", "Nøkler", "Klapping", "Bie"],
   da: ["Dør","Telefon","Klaver","Tromme","Vækkeur","Fløjte","Ambulance","Motorcykel","Regn","Guitar","Ur","Hund","Snestorm","Kat", "Ko", "Får", "Hest", "And", "Fugl", "Hav", "Nøgler", "Håndklap", "Bi"],
@@ -147,6 +162,22 @@ const distractorClips: Record<string, readonly [string, string]> = {
   "pencil-writing": ["duck", "drum"],
   "snow-footsteps": ["cat", "phone"],
   "water-drops": ["guitar", "goat"],
+  frying: ["violin", "bus"],
+  "washing-hands": ["dog", "piano"],
+  "washing-machine": ["owl", "violin"],
+  "coffee-maker": ["cat", "drum"],
+  kettle: ["rooster", "guitar"],
+  whisk: ["cow", "train"],
+  chopping: ["flute", "cat"],
+  cutlery: ["frog", "waves"],
+  fridge: ["duck", "children-laughing"],
+  "opening-can": ["lion", "piano"],
+  popcorn: ["horse", "violin"],
+  "pouring-milk": ["phone", "goat"],
+  toaster: ["sheep", "flute"],
+  motorboat: ["bird", "piano"],
+  rain: ["dog", "guitar"],
+  knock: ["cow", "flute"],
 };
 // Apply exclusions between every pair, including the two wrong answers.
 const confusable = [
@@ -154,11 +185,14 @@ const confusable = [
   ["flute", "bird"], ["guitar", "piano"], ["keys", "phone", "clock"],
   ["bird", "duck", "goose", "hen", "rooster", "pigeon", "owl", "cricket", "mouse-animal", "frog"],
   ["sheep", "goat", "cow"], ["lion", "pig", "elephant", "horse"], ["elephant", "goose"],
-  ["engine", "bee", "bus", "train", "airplane", "helicopter", "siren"],
-  ["waves", "shower", "toilet", "water-drops", "drinking", "airplane"],
+  ["engine", "bee", "bus", "train", "airplane", "helicopter", "siren", "motorboat", "washing-machine", "fridge"],
+  ["waves", "shower", "toilet", "water-drops", "drinking", "airplane", "rain", "frying", "washing-hands", "kettle",
+    "coffee-maker", "pouring-milk", "motorboat", "washing-machine"],
+  ["frying", "popcorn", "rain"],
   ["violin", "guitar", "piano", "flute"],
   ["pencil-writing", "chalkboard", "toothbrush", "book-pages", "snow-footsteps"],
-  ["clap", "drum", "football-kick", "blocks", "keyboard-mouse", "snow-footsteps", "keys"],
+  ["clap", "drum", "football-kick", "blocks", "keyboard-mouse", "snow-footsteps", "keys", "knock", "chopping",
+    "whisk", "cutlery", "toaster", "opening-can", "popcorn", "fridge"],
 ];
 function compatible(a: string, b: string) {
   return a !== b && !confusable.some(group => group.includes(a) && group.includes(b));
