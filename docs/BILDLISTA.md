@@ -24,6 +24,13 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 18 | spraklekar-book-pages | Öppen bok där en sida vänds | GODKÄND 26/12, kopplas in med sitt ljud |
 | 19 | spraklekar-water-drops | Vattendroppar som droppar från en kran | GODKÄND 26/12, kopplas in med sitt ljud |
 | 20 | spraklekar-blocks | Träklossar som staplas | GODKÄND 26/12, kopplas in med sitt ljud |
+| 21 | spraklekar-rain | Regndroppar mot ett fönster, inget åskväder | SKA GÖRAS, beställd 26/12. Ljudet är godkänt och väntar på bilden |
+| 22 | spraklekar-frying | Stekpanna med ett ägg som steks, ingen öppen låga | SKA GÖRAS, beställd 26/12. Ljudet är godkänt och väntar på bilden |
+| 23 | spraklekar-washing-hands | Två händer med tvållödder under rinnande vatten | SKA GÖRAS, beställd 26/12. Ljudet är godkänt och väntar på bilden |
+| 24 | spraklekar-washing-machine | Tvättmaskin sedd framifrån, med tvätt i luckan | SKA GÖRAS, beställd 26/12. Ljudet är godkänt och väntar på bilden |
+| 25 | spraklekar-coffee-maker | Kaffebryggare där kaffet rinner ner i kannan | SKA GÖRAS, beställd 26/12. Ljudet är godkänt och väntar på bilden |
+| 26 | spraklekar-kettle | Vattenkokare med lite ånga ur pipen | SKA GÖRAS, beställd 26/12. Ljudet är godkänt och väntar på bilden |
+| 27 | spraklekar-whisk | Visp i en skål med vispad smet | SKA GÖRAS, beställd 26/12. Ljudet är godkänt och väntar på bilden |
 
 ## Krav
 
@@ -41,4 +48,4 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. Efter ja: en ZIP med WebP-filerna och ett manifest med filnamn och sha256.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-Alla 20 får göras klara utan att vänta på svar. Uppdatera inte status här, det gör Claude. Är alla 20 gjorda görs inget mer förrän Joakim beställer.
+Nummer 21–27 får göras klara utan att vänta på svar. Uppdatera inte status här, det gör Claude. Är alla 27 gjorda görs inget mer förrän Joakim beställer.
