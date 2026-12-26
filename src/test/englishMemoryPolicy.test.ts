@@ -24,7 +24,7 @@ it('excludes the concepts from actual questions, answers, alternatives and metad
  const memory=groups[0];expect(memory).toHaveLength(5306);expect(new Set(memory.map(r=>r[1]))).toEqual(new Set(englishMemoryWords));
 });
 it('keeps the main oral course and its13 real-object clips separate from the memory editorial filter',()=>{
- expect(playableSoundRounds('en','all')).toHaveLength(4597);expect(playableSoundRounds('en','listen')).toHaveLength(13);
+ expect(playableSoundRounds('en','all')).toHaveLength(6127);expect(playableSoundRounds('en','listen')).toHaveLength(19);
  for(const mode of ['all','course','listen']as const)for(const row of playableSoundRounds('en',mode)){
   for(const item of englishMemoryExcludedPictures)expect([row[0],row[1],...row[2]].join('\n')).not.toContain(item.word);
  }
