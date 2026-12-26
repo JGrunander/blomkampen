@@ -156,11 +156,13 @@ function withReviewSuccessors(plan,files){
   const {entries:old,...oldMeta}=a,{entries:next,...newMeta}=b;
   if(!isDeepStrictEqual(oldMeta,newMeta)||next.length<=old.length||
       !isDeepStrictEqual(old,next.slice(0,old.length)))return full('historic review successor data changed');
-  const ids=new Set(next.map(e=>e?.entryId));
-  if(ids.size!==next.length)return full('duplicate review successor ID');
   const selected=new Set(plan.entries.map(e=>e.id));
   const sha=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
   const added=next.slice(old.length);
+  // An entry changed before may get one new row per package. It must keep the same
+  // original review; check-workstream-content.cjs verifies the exact new text.
+  if(new Set(added.map(e=>e?.entryId)).size!==added.length)return full('duplicate review successor ID');
+  const latest=new Map(old.map(e=>[e.entryId,e]));
   for(const row of added){
     if(!row||!selected.has(row.entryId)||
        !isDeepStrictEqual(Object.keys(row).sort(),['current','decision','entryId','historicalComparisonSignature','previous'])||
@@ -170,6 +172,9 @@ function withReviewSuccessors(plan,files){
        !Object.keys(row.previous).length||
        !Object.entries(row.previous).every(([k,v])=>['reviewedEntrySignatures','secondReviewSignatures','entrySignatures','grammarReviewSignatures'].includes(k)&&sha(v)))
       return full('unverified review successor entry '+row?.entryId);
+    const earlier=latest.get(row.entryId);
+    if(earlier&&(!isDeepStrictEqual(earlier.previous,row.previous)||earlier.current!==row.historicalComparisonSignature||earlier.current===row.current))
+      return full('review successor does not continue the latest approved version '+row.entryId);
   }
   return {...plan,reason:plan.reason+'; exact append-only review signature companion',successors:added.map(e=>e.entryId)};
 }
