@@ -24,29 +24,24 @@ export default function ShareCategories({language, support, ids, label, disabled
  language: ContentLanguage; support: ContentLanguage; ids: string[]; label: string; disabled?: boolean; destinationPath?: string; signDefaults?: SharedSignSettings;
 }) {
  const [signSettings, setSignSettings] = useState(signDefaults);
- const settings = signDefaults ? signSettings ?? signDefaults : undefined;
+ const chosen = signDefaults ? signSettings ?? signDefaults : undefined;
+ // One lock: a player who may not change the settings may not change the mistakes either.
+ const settings = chosen && {...chosen, locked: !chosen.allowDifficultyChange};
  const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids, destinationPath, settings) : '';
  const sv = language === 'sv';
  return <>
   {settings && <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
    <legend className="px-1 font-semibold">{sv ? 'Inställningar som följer med vid delning' : 'Settings included when sharing'}</legend>
-   <label className="flex items-center gap-2">
-    <input type="checkbox" checked={settings.withoutFailure}
-      onChange={event => setSignSettings({...settings, withoutFailure: event.target.checked})} />
-    {sv ? 'Spela utan att kunna få fel' : 'Play without counting mistakes'}
-   </label>
-   {settings.withoutFailure ? (
-    <p className="text-muted-foreground">{sv ? 'Blomman behåller alla sex blad.' : 'The flower keeps all six petals.'}</p>
-   ) : <label className="flex items-center justify-between gap-2">
+   {/* Two choices (owner decision 26 December): mistakes, and whether the player may change anything. */}
+   <label className="flex items-center justify-between gap-2">
     {sv ? 'Antal tillåtna fel' : 'Allowed mistakes'}
-    <select className="rounded-md border bg-background px-2 py-1" value={settings.maxWrong} disabled={settings.withoutFailure}
-      onChange={event => setSignSettings({...settings, maxWrong: Number(event.target.value)})}>
+    <select className="rounded-md border bg-background px-2 py-1" value={settings.withoutFailure ? 'none' : settings.maxWrong}
+      onChange={event => setSignSettings(event.target.value === 'none'
+        ? {...settings, withoutFailure: true}
+        : {...settings, withoutFailure: false, maxWrong: Number(event.target.value)})}>
+     <option value="none">{sv ? 'Räkna inte fel' : 'Do not count'}</option>
      {Array.from({length: 12}, (_, index) => index + 1).map(count => <option key={count} value={count}>{count}</option>)}
     </select>
-   </label>}
-   <label className="flex items-center gap-2">
-    <input type="checkbox" checked={!!settings.locked} onChange={event => setSignSettings({...settings, locked: event.target.checked})} />
-    {sv ? 'Lås felläget för den som spelar' : 'Lock mistake settings for the player'}
    </label>
    <label className="flex items-center gap-2">
     <input type="checkbox" checked={!!settings.allowDifficultyChange}
