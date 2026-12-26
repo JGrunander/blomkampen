@@ -47,7 +47,7 @@ Allt här är beslutat av Joakim. Inget annat tillverkas.
 | 1 | Klart: de 12 engelska ledtrådarna är sparade | 12 texter | KLART 26/12 kl. 13 |
 | 2 | Bilderna 11–20 i BILDLISTA.md | 10 bilder | **KLAR 26/12.** Alla 10 är granskade och godkända |
 | 3 | Jämför svenska och engelska ord på betydelse (`conceptId`), inte på stavning | Svenska 1 357, engelska 1 085 | **KLAR 26/12.** Listan är sparad |
-| 4 | Skriv de engelska orden i listan, med direkt och vag ledtråd | Hela listan, 50 per paket | Granskat. 121 ord testas i #841. Gör inte om |
+| 4 | Skriv de engelska orden i listan, med direkt och vag ledtråd | Hela listan, 50 per paket | **KLAR 26/12.** 121 ord i spelet (#841) |
 | 5 | Engelska: Ta bort en del av ordet | Från 18 mot 181 | **KLAR 26/12.** I spelet kl. 16.43 |
 | 6 | Engelska: Börjar annorlunda | Från 16 mot 113 | **KLAR 26/12.** I spelet kl. 16.43 |
 | 7 | Engelska: Räkna ord i meningen | Från 132 mot 632 | **KLAR 26/12.** I spelet kl. 16.43 |
@@ -154,7 +154,7 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 Alla lägen ska gå att dela, inte bara Blomkampen. Bilder visas för Joakim innan något går in.
 
 - [ ] Blomkampen: språk, kategorier och svårighetsgrad (kategorier går redan)
-- [ ] Språklekar: övning, språk och nivå. Regel i rutan: "Lås till den här övningen" (Joakims ja kl. 17.28). Äldre arbete i #759, läs det först
+- [x] I SPELET 26/12 kl. 19.04 (#846). Språklekar: övning och språk. Regel i rutan: "Lås till den här övningen" (Joakims ja kl. 17.28). Äldre arbete i #759, läs det först
 - [ ] Teckenspråk: handalfabetet, vanliga tecken eller båda
 - [ ] **Två val i rutan (Joakim kl. 17.29):** hela läget, till exempel hela Språklekar, eller en eller flera kategorier. Inte hela spelet på en gång
 - [ ] **Samma väg som i Alla ord (Joakim kl. 17.27):** man klickar på en kategori och får upp delningsrutan, där man ställer in reglerna för det man delar. Ingen egen delaknapp på andra ställen.
@@ -170,10 +170,10 @@ Räknas om vid vridning, byte av övning eller språk och helskärm. Egen zoom g
 
 ## Design, beslut 26 december kl. 17.26
 
-- [ ] Texten "Röst för språket saknas på enheten …" ska aldrig visas för barnen.
-- [ ] Språklekar: zoom är steg 1, så stort som får plats. Finns tomrum kvar fördelas det lika mellan raderna (steg 2). Mobil: jämna ut luften ovanför blomman.
-- [ ] Litet kryss på ledtrådsknappen i Språklekar.
-- [ ] Handalfabetet, dra och släpp (Joakim kl. 17.38–17.46): ingen liten hand. Bokstaven man tar blir stor och följer fingret till ringen med ?. Godkänd i #847, testas.
+- [x] I SPELET 26/12 (#849). Texten "Röst för språket saknas på enheten …" ska aldrig visas för barnen.
+- [ ] Språklekar: zoom är steg 1, så stort som får plats. Finns tomrum kvar fördelas det lika mellan raderna (steg 2). Mobilen är mätt och jämn, inget ändras.
+- [x] I SPELET 26/12 (#849). Litet kryss på ledtrådsknappen i Språklekar.
+- [x] I SPELET 26/12 (#847). Handalfabetet, dra och släpp: ingen liten hand. Bokstaven man tar blir stor och följer fingret till ringen med ?. Ringen är 15 % större.
 - Teckenrutan på mobil och de små menyvalen i Blomkampen ändras inte utan nytt beslut.
 
 ## Filmer och förklaringar (Joakim 26 december kl. 16.07)
