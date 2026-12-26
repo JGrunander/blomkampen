@@ -1,6 +1,6 @@
 # Blomkampen – navet
 
-Senast uppdaterad: 26 december 2026, kl. 13.12. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 26 december 2026, kl. 13.30. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
 
 **Mål:** svenska och engelska blir helt klara först. Sedan får alla språk samma utbud, ett i taget.
 
@@ -43,7 +43,7 @@ Allt här är beslutat av Joakim. Inget annat tillverkas.
 | 9 | Engelska: Rim och Slutljud | Från 1 024 mot 1 089, från 1 096 mot 1 146 | Samma |
 | 10 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | Piloten är sparad |
 | 11 | ElevenLabs: de 17 ljud som är kvar på 100-listan | 17 ljud, inom Starter-planens krediter | Filer och manifest ligger i det privata arkivet |
-| 12 | Azure: svenska ljud enligt `docs/ljud/azure-sv-001.json` | 556 ljud | **Starta inte förrän Claude har skrivit KLAR här. Kostnadsspärren byggs** |
+| 12 | Azure: svenska ljud enligt `docs/ljud/azure-sv-001.json` | 556 ljud | **Startad av Claude 26/12 kl. 13.22. Starta den inte igen** |
 
 Svenskans antal är riktmärken, inte krav. En engelsk övning ska fungera på engelska och får inte vara en översättning av ett svenskt ljud, rim eller en svensk stavelse. Hellre färre och rätt.
 
@@ -143,6 +143,14 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 - **Azure:** texterna är färdiga i `docs/ljud/azure-sv-001.json` och ändras inte. Svenska: Sofie, 10 % långsammare. Brygga: Mattias. Engelska: Sonia, 35 % långsammare. De gamla ljuden från gratisnivån läggs inte in.
 - **Vem gör vad:** ChatGPT startar och följer upp ljuden. Claude bygger spärren och kopplingen till spelet, kontrollerar filerna och lägger in dem.
 - **Kostnadstak:** högst 300 kr i månaden för Azure (Joakim 26/12). Azure används bara genom den körning som räknar tecken före tillverkning och vägrar över taket. De äldre Azure-körningarna startas inte. Inga köp av fler krediter hos ElevenLabs.
+- **Regler för effektljud (Joakim 11 december, bekräftade 26 december).** Gäller redan i beställningstexten, inte bara vid efterkontroll:
+  - Barnvänligt och mjukt. Inga höga smällar, plötsliga toppar eller skräniga, metalliska och högfrekventa toner.
+  - Tydligt motiv som ett litet barn lätt känner igen och kan skilja från de andra ljuden. Ren bakgrund, ingen musik, inga röster.
+  - Ungefär 3 sekunder som används hela vägen, utan onödig tystnad. Rytmiska ljud har flera tydliga händelser, till exempel 5–7 mjuka trumslag.
+  - Jämn nivå, varken svagt eller starkt. Teknisk kontroll: −20 LUFS (godkänt −23 till −18), topp högst −4 dBTP, mjuk början och mjukt slut.
+  - Förebilder: biet och motorcykeln. Telefon, klocka och trumma har underkänts förut och måste vara mjuka och naturliga.
+  - Ett fel som går att rätta i filen rättar Claude: nivå, klippning, början och slut. Går det inte görs ett nytt ljud. Originalet sparas alltid.
+  - Joakim behöver inte lyssna på varje ljud. Kända underkända ljud läggs aldrig in oförändrade.
 - Tio ljud görs först. Är något fel stannar beställningen där.
 - Ljudfiler läggs aldrig i det öppna arkivet.
 
