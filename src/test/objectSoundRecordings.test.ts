@@ -15,18 +15,21 @@ beforeAll(async () => { play = await import("../content/objectSoundPlay"); });
 const alike = [
   ["bird", "duck", "goose", "hen", "rooster", "pigeon", "owl", "crow", "cuckoo", "seagull"], ["sheep", "goat", "cow"],
   ["engine", "bus", "train", "airplane", "helicopter", "siren"], ["waves", "shower", "toilet", "water-drops", "drinking", "rain", "washing-hands", "kettle", "coffee-maker", "pouring-milk"],
-  ["violin", "guitar", "piano", "accordion", "trumpet", "xylophone", "harmonica", "ukulele"], ["bicycle-bell", "doorbell", "phone", "clock"], ["vacuum", "hairdryer", "tractor", "wind"], ["pencil-writing", "chalkboard", "toothbrush", "book-pages"],
+  ["violin", "guitar", "piano", "accordion", "trumpet", "xylophone", "harmonica", "ukulele", "saxophone"], ["bicycle-bell", "doorbell", "phone", "clock", "church-bell"], ["wolf", "dog"], ["car-horn", "car-pass", "truck", "siren"], ["baby-crying", "cat"], ["vacuum", "hairdryer", "tractor", "wind"], ["pencil-writing", "chalkboard", "toothbrush", "book-pages"],
 ];
+
+// Ordered in docs/BILDLISTA.md; the game shows a symbol until the picture is in the bank.
+const symbolUntilPicture = ["saxophone", "sneeze", "snoring", "baby-crying", "church-bell"];
 
 describe("sounds from the private archive", () => {
   for (const language of ["sv", "en"] as ContentLanguage[]) it(`${language}: every recording has a name, a picture and distinct answers`, () => {
     const names = play.objectSoundRounds(language).map(round => round[1]);
-    expect(names).toHaveLength(72);
-    expect(new Set(names).size).toBe(72);
+    expect(names).toHaveLength(81);
+    expect(new Set(names).size).toBe(81);
     const clips = new Set(play.objectSoundRounds(language).map(round => round[3]?.clip));
     for (const effect of effects) {
       expect(clips.has(effect), effect).toBe(true);
-      expect(existsSync(`src/assets/bornholmslek/bildbank/spraklekar-${effect}.webp`), effect).toBe(true);
+      if (!symbolUntilPicture.includes(effect)) expect(existsSync(`src/assets/bornholmslek/bildbank/spraklekar-${effect}.webp`), effect).toBe(true);
     }
     for (const hard of ["fridge", "kettle", "cutlery", "pencil-writing"]) expect(clips.has(hard as never), hard).toBe(false);
     let seed = 41;
