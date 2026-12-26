@@ -19,6 +19,15 @@ Joakim 27 december kl. 00.37: ChatGPT gör hela partiet redo. Vänta inte på sv
 
 Lämna varje steg så fort det är klart, så att inget försvinner. Är något oklart: välj det som stämmer bäst med det publicerade spelet, skriv upp valet och fortsätt. Räcker inte ett arbetspass fortsätter nästa där det förra slutade.
 
+## Språk: först svenska och engelska, sedan två i taget
+
+Det här partiet är bara svenska och engelska. Gör inget på andra språk nu. När båda är godkända och inne i spelet beställs nästa två språk, och så vidare. Förbered för det redan nu:
+
+- Lämna varje film i två versioner: en med text i bild och en ren utan text (`-ren.mp4`). Texten ligger dessutom i `scener.json`.
+- Spara inspelningen så att den kan göras om med ett annat språk: exakta klick, ord, väntetider och zoomlägen per scen, och skriptet om ett används.
+- Välj scener som fungerar på alla språk. Rim och ljudexempel byts per språk, men scenens längd och upplägg är desamma.
+- Lämna minst 25 procent luft i textplattor och mellan replikerna, eftersom andra språk ofta blir längre.
+
 ## Kvalitetsnivå: det här skiljer bra från godkänt
 
 Målet är att en förälder eller lärare som aldrig har sett spelet kan använda det direkt efteråt, och vill göra det. Att allt är rätt räcker inte. Det ska också vara lätt, varmt och konkret.
@@ -247,6 +256,7 @@ På engelska byter film 4 riktning: svenska elever är inte målgruppen, så anv
 - `blomkampen-<namn>-<sv|en>.mp4` (namn: `spela`, `spraklekar`, `lararlage`, `glosor`)
 - `blomkampen-<namn>-<sv|en>.vtt` med undertexter i rätt tid
 - `blomkampen-<namn>-<sv|en>.webp`, en startbild i 1280 × 720
+- `blomkampen-<namn>-<sv|en>-ren.mp4`, samma film utan text i bild
 - `scener.json` med de faktiska tiderna, `narration` och `caption`
 - `manifest.json` med filnamn, storlek, längd, sha256, inspelningsdatum och värdet `commit` från https://bkse.pages.dev/build-info.json
 
