@@ -1,0 +1,96 @@
+{
+  "packageId": "clue-en-rewrite-20261226-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "3f1f945b65528c3f5903d4b45cf8d96c9ba1f728",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "bae018d2f79c25a41b1bff51dcb61b55e2e9b119",
+    "reviewEvidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749",
+    "navBlob": "74c5cb21ea59dc874b73fcc47d70dbadb68dc912"
+  },
+  "target": "content/source/existing-review/en.json",
+  "changes": [
+    {
+      "entryId": "legacy.en.0043",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A sea fish with rows of sharp teeth.",
+      "next": "A sea fish that often hunts other fish and has several rows of teeth.",
+      "reason": "Use simple familiar vocabulary; avoid cartilage and gill slits."
+    },
+    {
+      "entryId": "legacy.en.0304",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Parent's brother.",
+      "next": "A man who is a brother to one of your parents.",
+      "reason": "Consistent with existing vague clue about parental sibling."
+    },
+    {
+      "entryId": "legacy.en.0305",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Parent's sister.",
+      "next": "A woman who is a sister to one of your parents.",
+      "reason": "Consistent with existing vague clue about parental sibling."
+    },
+    {
+      "entryId": "legacy.en.0471",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Throw ball into the goal with your hand",
+      "next": "A team sport played on a court where players pass to each other and try to score by throwing past a goalkeeper.",
+      "reason": "Avoid answer components hand and ball."
+    },
+    {
+      "entryId": "legacy.en.0474",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Hit the ball with a bat and run",
+      "next": "A team sport in which players hit a small thrown object with a bat and run around four marked spots to score.",
+      "reason": "Avoid answer components ball and base."
+    },
+    {
+      "entryId": "legacy.en.0515",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Soft garment worn at home after shower",
+      "next": "A loose, soft garment tied with a belt, often worn after a shower.",
+      "reason": "Avoid answer component bath."
+    },
+    {
+      "entryId": "legacy.en.0520",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Grows crops on fields as a job.",
+      "next": "A person who grows crops or raises animals for a living.",
+      "reason": "Avoid farm stem."
+    },
+    {
+      "entryId": "legacy.en.0563",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "The room where you shower.",
+      "next": "A place at home where you wash, brush your teeth or take a shower.",
+      "reason": "Avoid bath and room."
+    },
+    {
+      "entryId": "legacy.en.0575",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Furniture for storing books.",
+      "next": "A piece of furniture where novels and other reading material can stand in rows.",
+      "reason": "Avoid book and shelf. Correct original draft legacy.en.0575, not the other BOOKSHELF ID."
+    },
+    {
+      "entryId": "shared.expression.meanwhile.en",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "One person cooks dinner. ___, another sets the table.",
+      "next": "One person is painting a picture. ___, someone else is making lunch.",
+      "reason": "Do not reveal the while stem; preserve gap exercise."
+    }
+  ]
+}
