@@ -35,7 +35,7 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 
 ## Så går det till
 
-1. Varje körning gör högst fem bilder, uppifrån i listan.
+1. En timkörning gör högst fem bilder. Ett arbetspass får göra alla som är kvar.
 2. ChatGPT visar en översiktsbild med namnen under.
 3. Fortsätt med nästa fem utan att vänta. Joakim säger ja eller vad som ska göras om. Bara ändrade bilder görs om.
 4. Efter ja: en ZIP med WebP-filerna och ett manifest med filnamn och sha256.

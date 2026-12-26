@@ -1,6 +1,6 @@
 # Blomkampen – navet
 
-Senast uppdaterad: 26 december 2026, kl. 12.25. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 26 december 2026, kl. 12.50. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
 
 **Mål:** svenska och engelska blir helt klara först. Sedan får alla språk samma utbud, ett i taget.
 
@@ -21,26 +21,45 @@ Räkna inte de här som väntande. Gör inte om dem.
 | Paket | Läge |
 |---|---|
 | 25 svenska omskrivna ledtrådar | Granskade av Claude. Väntar på Joakims ja |
-| 12 engelska omskrivna ledtrådar | Granskade av Claude från förhandsvisningen. Väntar på Joakims ja |
+| 12 engelska omskrivna ledtrådar | Texterna är granskade och ska inte skrivas om. De ska sparas som paket, se nr 1 nedan |
 | 100 engelska Nybörjarövningar (50 Medel, 50 Svår) | Hittade. Claude granskar och kopplar in dem från #750 och kandidatgrenen |
 | 10 nya bilder | Väntar på Joakims ja |
 | 111 stavelseord, Hastighet och Ångra-pil | Claudes arbete. Räknas aldrig mot ChatGPT:s gräns |
 
 ## ChatGPT tillverkar, i den här ordningen
 
-| Nr | Vad | Antal | Körning |
-|---:|---|---:|---|
-| 1 | De 10 bilder som är kvar i BILDLISTA.md | 10 | :00 |
-| 2 | Lista över svenska ord som saknas på engelska. Jämför betydelsen, inte bara id | räknas | :16 |
-| 3 | Skriv de engelska orden, med direkt och vag ledtråd | högst 50 per paket | :16 |
-| 4 | Engelska: Ta bort en del av ordet, från 18 mot 181 | högst 50 per paket | :46 |
-| 5 | Engelska: Börjar annorlunda, från 16 mot 113 | högst 50 per paket | :46 |
-| 6 | Engelska: Räkna ord och Räkna stavelser | högst 50 per paket | :46 |
-| 7 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | :46 |
+Allt här är beslutat av Joakim. Inget annat tillverkas.
 
-Finns färdigt material i en äldre gren används det först. Spara det som ett nytt paket och ange källan.
+| Nr | Vad | Omfattning | Klart när |
+|---:|---|---|---|
+| 1 | Spara de 12 engelska omskrivna ledtrådarna som paket. PEN i ett eget paket | 12 texter | Paketen finns på GitHub |
+| 2 | Bilderna 11–20 i BILDLISTA.md | 10 bilder | Översiktsbilden är visad för Joakim |
+| 3 | Jämför svenska och engelska ord på betydelse (`conceptId`), inte på stavning | Svenska 1 357, engelska 1 085 | Listan över saknade engelska ord är sparad |
+| 4 | Skriv de engelska orden i listan, med direkt och vag ledtråd | Hela listan, 50 per paket | Varje ord har ett paket eller ett skäl till varför det hoppas över |
+| 5 | Engelska: Ta bort en del av ordet | Från 18 mot 181 | Så många bra som språket ger |
+| 6 | Engelska: Börjar annorlunda | Från 16 mot 113 | Samma |
+| 7 | Engelska: Räkna ord i meningen | Från 132 mot 632 | Samma |
+| 8 | Engelska: Räkna stavelser | Från 140 mot 635 | Samma |
+| 9 | Engelska: Rim och Slutljud | Från 1 024 mot 1 089, från 1 096 mot 1 146 | Samma |
+| 10 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | Piloten är sparad |
+
+Svenskans antal är riktmärken, inte krav. En engelsk övning ska fungera på engelska och får inte vara en översättning av ett svenskt ljud, rim eller en svensk stavelse. Hellre färre och rätt.
+
+Finns färdigt material i en äldre gren används det först, till exempel `drafts/sound-play/en/`. Spara det som ett nytt paket och ange källan.
 
 Gör inte: sortera ledtrådsgrenar (klart), föreslå nytt till de 42 ledtrådar som behåller sin text, beställa ljud, eller arbeta med andra språk än svenska och engelska.
+
+### Arbetspass: flera paket i rad
+
+När Joakim skriver **"Kör arbetspass"** tar ChatGPT nästa rad i listan, sparar ett paket, kontrollerar att det finns på GitHub och går direkt vidare till nästa. Fråga inte mellan paketen. Sluta bara när listan är klar, utrymmet i chatten är slut eller GitHub inte går att spara till. Avsluta med vilket nummer och vilken rad nästa pass börjar på.
+
+### Format som mottagarna ska kunna läsa
+
+En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-receiver"` och `activationApproved: false`.
+
+- **Ledtrådar:** gren `drafts/clues/en/<paketnamn>`, fil `docs/content-review/drafts/clues/en/<paketnamn>.json`, lista `changes`. Varje rad har `entryId`, `field` (`hint` eller `vagueHint`), `operation: "replace"`, `previous`, `next` och `reason`.
+- **Nya ord:** gren `drafts/vocabulary/en/<paketnamn>`, fil `docs/content-review/drafts/vocabulary/en/<paketnamn>.json`, lista `entries`. Varje rad har `conceptId` (samma som det svenska ordet), `svEntryId`, `language`, `displayWord`, `acceptedAnswers`, `categoryIds`, `partOfSpeech`, `difficulty`, `hint` och `vagueHint`. Claude sätter `entryId`.
+- **Övningar:** gren `drafts/sound-play/en/<paketnamn>`, fil `docs/content-review/drafts/sound-play/en/<paketnamn>.json`, lista `exercises`. Varje rad har `operation: "add"`, `mode`, fråga, alla svarsalternativ, rätt svar, förklaring och kontroll av uttal. Använd samma fältnamn som motsvarande engelska övning har i spelet i dag.
 
 ## Så lämnar ChatGPT
 
@@ -57,13 +76,13 @@ Gör inte: sortera ledtrådsgrenar (klart), föreslå nytt till de 42 ledtrådar
 |---|---|
 | :16 huvudspelet | jämna timmar |
 | :46 Språklekar | udda timmar |
-| :00 bilder, högst fem per körning, bara från BILDLISTA.md | udda timmar |
+| :00 bilder, högst fem per timkörning, bara från BILDLISTA.md | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
 
 Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta med: klart, kvar, behöver Joakims ja.
 
-**Gräns:** högst tio egna paket som väntar på svar. Bara paket som ChatGPT själv har sparat i en `drafts`-gren räknas, inte Claudes arbete och inte det som står som mottaget här ovanför. Är du osäker på antalet, fortsätt arbeta och skriv det i rapporten. Stanna inte.
+**Gräns:** ingen gräns för antal paket som väntar på svar. Listan ovan är gränsen. Samma sak görs aldrig två gånger, så kontrollera GitHub före varje paket.
 
 ## Claude lägger in, i den här ordningen
 
@@ -73,8 +92,8 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 | 2 | Teckenspråkets nya ruta (#819) | I SPELET sedan 26/12 kl. 12.15 |
 | 3 | 190 ledtrådar: 125 svenska, 65 engelska (#823) | Märkta, testas |
 | 4 | Bildkvittot rättas (#822), sedan snabbare tester (#821) | Godkända av Joakim |
-| 5 | Hastighet, Ångra-pil och 111 ord med stavelsefärger | Byggt, väntar på Joakims ja |
-| 6 | Flödet: en ledtråd ska kunna bytas mer än en gång | Ska byggas. Stoppar 4 ledtrådar idag |
+| 5 | Hastighet och Ångra-pil (#824), sedan svenska och engelska delen | Godkända av Joakim, testas |
+| 6 | Flödet: en ledtråd ska kunna bytas mer än en gång | Byggt, väntar på testkön |
 | 7 | Ljudkoppling mot det privata arkivet | Ska byggas |
 | 8 | 10 bättre effektljud: bi, fågel, ko, anka, motor, häst, får, hund, katt, siren | Godkända |
 | 9 | 45 nya effektljud som har bild, och 26 av bilderna till dem | Godkända utan lyssning, efter automatisk kontroll |
@@ -85,10 +104,10 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 
 ## Joakim
 
-- [ ] Säga ja eller nej till Hastighet, Ångra-pilen och de 111 stavelseorden
+- [ ] Säga ja eller nej till de 111 stavelseorden
 - [ ] Säga ja eller nej till de 37 omskrivna ledtrådarna
 - [ ] Titta på de 10 första bilderna
-- [ ] Azure: uppgradera till betala per användning och byt till S0, före nyår
+- [x] Azure: uppgraderat och bytt till S0, 26 december
 - [ ] Lägga in en läsnyckel i Cloudflare för ljudarkivet, när Claude säger till
 
 ## Läget i siffror
@@ -112,6 +131,7 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 
 - **ElevenLabs:** listan har 100 ljud. 19 finns i spelet, 64 är gjorda och 17 är kvar. De får användas enligt Starter-planen, men hämtas från det privata arkivet.
 - **Azure:** de 458 svenska med Sofie, de 96 till Börjar annorlunda och brygga med Mattias gjordes på gratisnivån och läggs inte in. De görs om på S0 med samma texter. Först 5–10 prov, sedan resten efter Joakims ja.
+- **Kostnadstak:** högst 300 kr i månaden för Azure (Joakim 26/12). Alla ljud går genom en enda körning som räknar tecken före tillverkning och stannar i god tid före taket. ChatGPT beställer aldrig ljud.
 - Inget annat nytt ljud görs.
 
 ## Efter svenska och engelska
