@@ -16,19 +16,44 @@ export const recordedEffect = (id: string) => own(recordings.effects, id);
 export const recordedSpeech = (text: string, language: string, list = recordings) =>
   own(own(list.speech, language), text.normalize("NFC").trim().toLocaleLowerCase("sv"));
 
-/** Plays a recorded text at the chosen speed. "failed" means that nothing was heard. */
-export function playRecordedSpeech(url: string, volume = 1): { done: Promise<"spoken" | "failed" | "blocked">; stop: () => void } {
-  const audio = new Audio(url);
-  audio.preservesPitch = true;
-  audio.playbackRate = speechSpeedFactor();
-  audio.volume = volume;
+/**
+ * The recordings of a text, in order. "Vilket rimmar? … katt" may be one recording or
+ * one for each part, so every question and word is recorded only once. If any part is
+ * missing the device voice reads everything: two voices are never mixed in one text.
+ */
+export function recordedParts(text: string, language: string, list = recordings): string[] | undefined {
+  const whole = recordedSpeech(text, language, list);
+  if (whole) return [whole];
+  const parts = text.split("…").map(part => part.trim()).filter(Boolean).map(part => recordedSpeech(part, language, list));
+  return parts.length > 1 && parts.every((url): url is string => !!url) ? parts : undefined;
+}
+
+export const PART_PAUSE = 450;
+
+/** Plays recordings at the chosen speed. "failed" means that something could not be heard. */
+export function playRecordedSpeech(urls: readonly string[], volume = 1): { done: Promise<"spoken" | "failed" | "blocked">; stop: () => void } {
+  // One player for all parts: a phone lets it continue without a new tap.
+  const audio = new Audio(urls[0]);
   let stopped = false;
+  let pause: ReturnType<typeof setTimeout> | undefined;
   const done = new Promise<"spoken" | "failed" | "blocked">(resolve => {
-    audio.onended = () => resolve("spoken");
-    audio.onerror = () => resolve("failed");
-    audio.play().catch((error: unknown) => {
-      if (!stopped) resolve((error as { name?: string })?.name === "NotAllowedError" ? "blocked" : "failed");
-    });
+    const play = (index: number) => {
+      if (index) audio.src = urls[index];
+      const speed = speechSpeedFactor();
+      audio.preservesPitch = true;
+      audio.defaultPlaybackRate = speed;
+      audio.playbackRate = speed;
+      audio.volume = volume;
+      audio.onended = () => {
+        if (index + 1 === urls.length) resolve("spoken");
+        else pause = setTimeout(() => play(index + 1), PART_PAUSE / speed);
+      };
+      audio.onerror = () => resolve("failed");
+      audio.play().catch((error: unknown) => {
+        if (!stopped) resolve((error as { name?: string })?.name === "NotAllowedError" ? "blocked" : "failed");
+      });
+    };
+    play(0);
   });
-  return { done, stop: () => { stopped = true; audio.onended = null; audio.onerror = null; audio.pause(); } };
+  return { done, stop: () => { stopped = true; clearTimeout(pause); audio.onended = null; audio.onerror = null; audio.pause(); } };
 }

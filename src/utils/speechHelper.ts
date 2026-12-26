@@ -1,4 +1,4 @@
-import { playRecordedSpeech, recordedSpeech } from "./privateAudio";
+import { playRecordedSpeech, recordedParts } from "./privateAudio";
 import { speechSpeedFactor } from "./speechSpeed";
 /**
  * Helper to find the best available TTS voice for a given language.
@@ -143,7 +143,7 @@ export async function speakText(
 ): Promise<SpeechResult> {
   if (typeof window === "undefined") return "unavailable";
   text = text.normalize("NFC").trim();
-  const recording = recordedSpeech(text, language);
+  const recording = recordedParts(text, language);
   if (!recording && !("speechSynthesis" in window)) return "unavailable";
   if (!text) return "cancelled";
 
