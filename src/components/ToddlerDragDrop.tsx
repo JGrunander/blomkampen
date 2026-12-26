@@ -3,7 +3,7 @@ import KeyboardLayoutToggle from './KeyboardLayoutToggle';
 import type { ReactNode } from 'react';
 import { createPortal } from "react-dom";
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Pointer } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import CircularArrowsSvg from "./CircularArrowsSvg";
 import { Language } from "./LanguageSelector";
@@ -27,12 +27,15 @@ interface ToddlerDragDropProps {
   showSignToggle?: boolean;
   onSignToggle?: () => void;
   onBackToModePicker?: () => void;
+  /** Heading kept together with the answer box when it is not in the tablet host. */
+  answerHeading?: React.ReactNode;
 }
 
 interface DragState {
   letter: string;
   x: number;
   y: number;
+  fontSize?: number;
 }
 
 // All keyboard layouts (identical to Keyboard.tsx)
@@ -60,11 +63,12 @@ const sizeClasses = {
   5: { button: "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24", text: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl", buttonQwerty: "w-[46px] h-[54px] sm:w-14 sm:h-16 md:w-18 md:h-18 lg:w-24 lg:h-24", textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl", ghost: "w-24 h-24 text-6xl", slot: "w-20 h-22 sm:w-24 sm:h-26", slotText: "text-5xl sm:text-6xl" },
 };
 
-const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
+const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, answerHeading, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [dragState, setDragState] = useState<DragState | null>(null);
   const ghostRef = useRef<HTMLDivElement>(null);
   const activePointer = useRef<number | null>(null);
+  const [overSlot, setOverSlot] = useState(false);
   const [filledSlots, setFilledSlots] = useState<Set<number>>(new Set());
   const [shakeLetters, setShakeLetters] = useState<Set<string>>(new Set());
   const slotRefs = useRef<Map<number, HTMLDivElement>>(new Map());
@@ -83,6 +87,8 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
     });
     if (newFilled.size !== filledSlots.size) setFilledSlots(newFilled);
   }, [guessedLetters, word]);
+
+  useEffect(() => { if (!dragState) setOverSlot(false); }, [dragState]);
 
   const hideWrongKeys = alphabetRound || showSignToggle;
   const allSlotsFilled = word.split("").every((_, i) => filledSlots.has(i));
@@ -138,6 +144,11 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
         ghostRef.current.style.left = `${e.clientX}px`;
         ghostRef.current.style.top = `${e.clientY}px`;
       }
+      // Same edges as the release below, so the target lights up exactly where a drop counts.
+      if (alphabetRound) setOverSlot([...slotRefs.current.values()].some(el => {
+        const r = el.getBoundingClientRect();
+        return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      }));
     };
     const handleUp = (e: PointerEvent) => {
       if (e.pointerId !== activePointer.current) return;
@@ -187,7 +198,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
       window.removeEventListener("pointerup", handleUp);
       window.removeEventListener("pointercancel", handleCancel);
     };
-  }, [dragState, word, filledSlots, onGuess, onWrongDrop, gameOver, playCorrectSound, hideWrongKeys]);
+  }, [dragState, word, filledSlots, onGuess, onWrongDrop, gameOver, playCorrectSound, hideWrongKeys, alphabetRound]);
 
   const handlePointerDown = useCallback((e: React.PointerEvent, letter: string) => {
     if (gameOver || activePointer.current !== null || !e.isPrimary || e.button !== 0) return;
@@ -197,8 +208,13 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
     e.stopPropagation();
     activePointer.current = e.pointerId;
     e.currentTarget.setPointerCapture?.(e.pointerId);
-    setDragState({ letter, x: e.clientX, y: e.clientY });
-  }, [gameOver, word, filledSlots, guessedLetters]);
+    if (!alphabetRound) { setDragState({ letter, x: e.clientX, y: e.clientY }); return; }
+    // Pick up the letter a little larger than it looks on the key, including the game's zoom.
+    const key = e.currentTarget as HTMLElement;
+    const scale = key.offsetWidth > 0 ? key.getBoundingClientRect().width / key.offsetWidth : 1;
+    const size = Number.parseFloat(getComputedStyle(key).fontSize) || 24;
+    setDragState({ letter, x: e.clientX, y: e.clientY, fontSize: Math.max(40, size * scale * 1.25) });
+  }, [gameOver, word, filledSlots, guessedLetters, alphabetRound]);
 
   const getButtonStyle = (letter: string) => {
     const hasUnfilled = word.split("").some((ch, i) => ch === letter && !filledSlots.has(i));
@@ -211,6 +227,8 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
     if (allFilled) {
       return "bg-gradient-to-br from-success via-success/90 to-emerald-400 text-white shadow-lg shadow-success/30 border border-success/50 ring-2 ring-success/20";
     }
+    // Only the letter follows the finger; its key stays, empty, until the letter is released.
+    if (alphabetRound && dragState?.letter === letter) return "bg-white/90 !text-transparent border border-primary/20 shadow-lg";
     if (dragState?.letter === letter) {
       return "bg-primary/20 text-primary/40 border border-primary/30";
     }
@@ -235,9 +253,10 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
               data-sign-drop-slot={alphabetRound || undefined}
               data-filled={isFilled || undefined}
               data-highlighted={isHighlighted || undefined}
+              data-over={(alphabetRound && isHighlighted && overSlot) || undefined}
               data-revealed={isRevealed || undefined}
               ref={(el) => { if (el) slotRefs.current.set(index, el); else slotRefs.current.delete(index); }}
-              className={`
+              className={alphabetRound ? "sign-drop-target" : `
                 w-10 h-12 sm:w-12 sm:h-14 md:w-14 md:h-16
                 flex items-center justify-center
                 rounded-xl sm:rounded-2xl border-3 sm:border-4
@@ -266,7 +285,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
                   </motion.span>
                 )}
               </AnimatePresence>
-              {answerTarget && !isFilled && !isRevealed && <span aria-hidden="true" className="sign-drop-placeholder">?</span>}
+              {alphabetRound && !isFilled && !isRevealed && <span aria-hidden="true" className="sign-drop-placeholder">?</span>}
             </motion.div>
           );
         })}
@@ -275,7 +294,8 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
   return (
     <div data-drag-keyboard="" data-letter-size={letterSize} className={`relative flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
          style={dragState ? { cursor: 'none' } : undefined}>
-      {answerTarget ? createPortal(wordSlots,answerTarget) : wordSlots}
+      {answerTarget ? createPortal(wordSlots,answerTarget)
+        : answerHeading ? <div className="sign-answer-group">{answerHeading}{wordSlots}</div> : wordSlots}
 
       {/* Keyboard - identical layout to Keyboard.tsx */}
       {(!allSlotsFilled || newWordControl) && (
@@ -383,9 +403,11 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
           className="fixed pointer-events-none z-[9999]"
           style={{ left: dragState.x, top: dragState.y, transform: "translate(-50%, -50%)", cursor: "none" }}
         >
-          <div className={`${sizes.ghost} rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold flex items-center justify-center shadow-2xl border-2 border-primary scale-110`}>
+          {alphabetRound ? <span data-sign-dragged-letter="" className="sign-dragged-letter"
+            style={{ fontSize: dragState.fontSize }}>{dragState.letter}<Pointer aria-hidden="true" className="sign-dragging-hand" /></span>
+          : <div className={`${sizes.ghost} rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold flex items-center justify-center shadow-2xl border-2 border-primary scale-110`}>
             {dragState.letter}
-          </div>
+          </div>}
         </div>, document.fullscreenElement || (document as Document & { webkitFullscreenElement?: Element }).webkitFullscreenElement || document.body
       )}
     </div>
