@@ -139,6 +139,13 @@ const reviewedSupportRevisions = new Map([
   reviewed: "En rem med spänne som träs genom hällorna och håller byxorna uppe.",
  }],
 ]);
+// A clue that was reviewed and replaced later no longer matches the older
+// reference text above. Its review successor is the record of that decision.
+const reviewSuccessors = new Set(require('../content/source/sync-review-successors.json').entries.map(row => row.entryId));
+function referenceWasReviewed(bank, reference, locale) {
+ return bank.entries.some(entry => entry.conceptId === reference.conceptId
+  && entry.language === locale && reviewSuccessors.has(entry.entryId));
+}
 function compile(source,bank){
  assert.equal(source.stage,'ordinary-source-candidate-not-runtime');
  assert.equal(source.wordLanguage,'is');assert.equal(source.locale,'is-IS');
@@ -200,7 +207,7 @@ function compile(source,bank){
      const savedText = formatHintText(saved[field], locale);
      if (revision) {
       assert.equal(reference.entryId, revision.referenceId, key);
-      assert.equal(referenceText, revision.reference, key + ' reference changed');
+      if (!referenceWasReviewed(bank, reference, locale)) assert.equal(referenceText, revision.reference, key + ' reference changed');
       assert.equal(savedText, revision.reviewed, key + ' reviewed clue changed');
      } else {
       assert.equal(referenceText, savedText, key);
