@@ -213,7 +213,9 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
     const key = e.currentTarget as HTMLElement;
     const scale = key.offsetWidth > 0 ? key.getBoundingClientRect().width / key.offsetWidth : 1;
     const size = Number.parseFloat(getComputedStyle(key).fontSize) || 24;
-    setDragState({ letter, x: e.clientX, y: e.clientY, fontSize: Math.min(158, Math.max(99, size * scale * 2.81)) });
+    // A finger covers much of the letter, a mouse pointer does not (owner decision 26 December).
+    const share = e.pointerType === "mouse" ? 0.75 : 1;
+    setDragState({ letter, x: e.clientX, y: e.clientY, fontSize: Math.min(158, Math.max(99, size * scale * 2.81)) * share });
   }, [gameOver, word, filledSlots, guessedLetters, alphabetRound]);
 
   const getButtonStyle = (letter: string) => {
