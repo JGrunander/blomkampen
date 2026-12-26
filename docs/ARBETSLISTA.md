@@ -156,7 +156,7 @@ Alla lägen ska gå att dela, inte bara Blomkampen. Bilder visas för Joakim inn
 - [ ] Blomkampen: språk, kategorier och svårighetsgrad (kategorier går redan)
 - [ ] Språklekar: övning, språk och nivå. Regel i rutan: "Lås till den här övningen" (Joakims ja kl. 17.28). Äldre arbete i #759, läs det först
 - [ ] Teckenspråk: handalfabetet, vanliga tecken eller båda
-- [ ] **Allt ska gå att dela (Joakim kl. 17.29):** hela spelet, ett helt läge, eller en eller flera kategorier.
+- [ ] **Två val i rutan (Joakim kl. 17.29):** hela läget, till exempel hela Språklekar, eller en eller flera kategorier. Inte hela spelet på en gång
 - [ ] **Samma väg som i Alla ord (Joakim kl. 17.27):** man klickar på en kategori och får upp delningsrutan, där man ställer in reglerna för det man delar. Ingen egen delaknapp på andra ställen.
 
 ## Design, beslut 26 december kl. 17.26
