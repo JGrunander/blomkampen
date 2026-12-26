@@ -64,7 +64,9 @@ export default defineConfig(({ mode }) => ({
         display: "standalone",
         orientation: "portrait",
         scope: "/",
-        start_url: "/",
+        // Keep id "/" so apps already on a home screen are updated, not duplicated.
+        id: "/",
+        start_url: "/dela/svenska/engelska",
         icons: [
           {
             src: "/favicon.ico",

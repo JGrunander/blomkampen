@@ -38,6 +38,7 @@ import {
   findTeacherWords,
   teacherCatalogEntries,
 } from "@/utils/teacherCatalog";
+import { teacherReturnPath } from "@/utils/launchEdition";
 import { normalizeLetter } from "@/utils/letterInput";
 function initialLanguage(): ContentLanguage {
   const q = new URLSearchParams(window.location.search).get("lang");
@@ -340,7 +341,7 @@ export default function Larare() {
             <p className="mt-2 text-sm text-muted-foreground">{t("intro")}</p>
           </div>
           <Button asChild variant="outline" className="h-auto min-h-12 rounded-2xl border-2 px-5 py-3 text-base font-extrabold shadow-sm">
-            <Link to={`/?lang=${ui}`} className="gap-2.5">
+            <Link to={teacherReturnPath(ui, window.location.search)} className="gap-2.5">
               <ArrowLeft className="h-6 w-6 shrink-0" strokeWidth={3} aria-hidden="true" />
               {t("back")}
             </Link>
