@@ -1,0 +1,3728 @@
+{
+  "packageId": "sv-rhyme-20261226-01",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+  "sourceRuntime": {
+    "path": "src/content/swedishRhymeReviewed.ts",
+    "blob": "12de9a42d103a226859bbd4c6c2a0d1e71be0e0e",
+    "field": "reviewedSwedishRhymeRounds"
+  },
+  "pictureBank": {
+    "path": "src/content/swedishListeningPictures.json",
+    "blob": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "allowedWordsRef": "nav/arbetslista",
+    "allowedWordsPath": "docs/spraklekar/ord-med-bild-sv.json",
+    "allowedWordsBlob": "976fe1210552422442d000f36cf24280233eb3da"
+  },
+  "sourceInventory": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+    "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff"
+  },
+  "notes": [
+    "LILLA LISTAN rad 3. Äldre rimutkast jämfört med aktiva par; återanvänt det tydliga form–orm-paret. Övriga oinförda äldre rim med osäker betoning, slutljud eller sammansättningar tillförs inte på chans. Tre verkliga bildord, exakt ett facit enligt fonetiska rimfamiljer. Claude kontrollerar faktisk Sofie/TTS och visuella bildfacit före inläggning."
+  ],
+  "exercises": [
+    {
+      "id": "sv-rhyme-nav-20261226-001",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "väver",
+        "answer": "bäver",
+        "distractors": [
+          "glass",
+          "elefant"
+        ],
+        "oralRimeEditorial": "ɛːvɛr",
+        "wrongRimes": [
+          "asː",
+          "anːt"
+        ]
+      },
+      "question": "Vad rimmar på väver?",
+      "cue": "väver",
+      "answer": "bäver",
+      "options": [
+        "bäver",
+        "glass",
+        "elefant"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "väver och bäver rimmar från den betonade vokalen: /ɛːvɛr/. glass och elefant har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på väver?",
+      "round": [
+        "Vad rimmar på väver?",
+        "bäver",
+        [
+          "bäver",
+          "glass",
+          "elefant"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "väver",
+        "answer": "bäver",
+        "distractors": [
+          "glass",
+          "elefant"
+        ],
+        "oralRimeEditorial": "ɛːvɛr",
+        "wrongRimes": [
+          "asː",
+          "anːt"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɛːvɛr/ från betonad vokal; de två distraktorerna har rim /asː/ respektive /anːt/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-002",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "ting",
+        "answer": "ring",
+        "distractors": [
+          "orm",
+          "tomat"
+        ],
+        "oralRimeEditorial": "ɪŋː",
+        "wrongRimes": [
+          "ɔrːm",
+          "ɑːt"
+        ]
+      },
+      "question": "Vad rimmar på ting?",
+      "cue": "ting",
+      "answer": "ring",
+      "options": [
+        "orm",
+        "ring",
+        "tomat"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "ting och ring rimmar från den betonade vokalen: /ɪŋː/. orm och tomat har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på ting?",
+      "round": [
+        "Vad rimmar på ting?",
+        "ring",
+        [
+          "orm",
+          "ring",
+          "tomat"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "ting",
+        "answer": "ring",
+        "distractors": [
+          "orm",
+          "tomat"
+        ],
+        "oralRimeEditorial": "ɪŋː",
+        "wrongRimes": [
+          "ɔrːm",
+          "ɑːt"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɪŋː/ från betonad vokal; de två distraktorerna har rim /ɔrːm/ respektive /ɑːt/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-003",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "skalle",
+        "answer": "nalle",
+        "distractors": [
+          "get",
+          "krona"
+        ],
+        "oralRimeEditorial": "alːɛ",
+        "wrongRimes": [
+          "eːt",
+          "uːna"
+        ]
+      },
+      "question": "Vad rimmar på skalle?",
+      "cue": "skalle",
+      "answer": "nalle",
+      "options": [
+        "get",
+        "krona",
+        "nalle"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "skalle och nalle rimmar från den betonade vokalen: /alːɛ/. get och krona har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på skalle?",
+      "round": [
+        "Vad rimmar på skalle?",
+        "nalle",
+        [
+          "get",
+          "krona",
+          "nalle"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "skalle",
+        "answer": "nalle",
+        "distractors": [
+          "get",
+          "krona"
+        ],
+        "oralRimeEditorial": "alːɛ",
+        "wrongRimes": [
+          "eːt",
+          "uːna"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /alːɛ/ från betonad vokal; de två distraktorerna har rim /eːt/ respektive /uːna/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-004",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "kök",
+        "answer": "lök",
+        "distractors": [
+          "fot",
+          "kanin"
+        ],
+        "oralRimeEditorial": "øːk",
+        "wrongRimes": [
+          "uːt",
+          "iːn"
+        ]
+      },
+      "question": "Vad rimmar på kök?",
+      "cue": "kök",
+      "answer": "lök",
+      "options": [
+        "lök",
+        "fot",
+        "kanin"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kök och lök rimmar från den betonade vokalen: /øːk/. fot och kanin har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på kök?",
+      "round": [
+        "Vad rimmar på kök?",
+        "lök",
+        [
+          "lök",
+          "fot",
+          "kanin"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "kök",
+        "answer": "lök",
+        "distractors": [
+          "fot",
+          "kanin"
+        ],
+        "oralRimeEditorial": "øːk",
+        "wrongRimes": [
+          "uːt",
+          "iːn"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /øːk/ från betonad vokal; de två distraktorerna har rim /uːt/ respektive /iːn/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-005",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "fil",
+        "answer": "bil",
+        "distractors": [
+          "hund",
+          "val"
+        ],
+        "oralRimeEditorial": "iːl",
+        "wrongRimes": [
+          "ɵnːd",
+          "ɑːl"
+        ]
+      },
+      "question": "Vad rimmar på fil?",
+      "cue": "fil",
+      "answer": "bil",
+      "options": [
+        "hund",
+        "bil",
+        "val"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "fil och bil rimmar från den betonade vokalen: /iːl/. hund och val har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på fil?",
+      "round": [
+        "Vad rimmar på fil?",
+        "bil",
+        [
+          "hund",
+          "bil",
+          "val"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "fil",
+        "answer": "bil",
+        "distractors": [
+          "hund",
+          "val"
+        ],
+        "oralRimeEditorial": "iːl",
+        "wrongRimes": [
+          "ɵnːd",
+          "ɑːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /iːl/ från betonad vokal; de två distraktorerna har rim /ɵnːd/ respektive /ɑːl/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-006",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "drabba",
+        "answer": "krabba",
+        "distractors": [
+          "bäver",
+          "häst"
+        ],
+        "oralRimeEditorial": "abːa",
+        "wrongRimes": [
+          "ɛːvɛr",
+          "ɛsːt"
+        ]
+      },
+      "question": "Vad rimmar på drabba?",
+      "cue": "drabba",
+      "answer": "krabba",
+      "options": [
+        "bäver",
+        "häst",
+        "krabba"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "drabba och krabba rimmar från den betonade vokalen: /abːa/. bäver och häst har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på drabba?",
+      "round": [
+        "Vad rimmar på drabba?",
+        "krabba",
+        [
+          "bäver",
+          "häst",
+          "krabba"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "drabba",
+        "answer": "krabba",
+        "distractors": [
+          "bäver",
+          "häst"
+        ],
+        "oralRimeEditorial": "abːa",
+        "wrongRimes": [
+          "ɛːvɛr",
+          "ɛsːt"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /abːa/ från betonad vokal; de två distraktorerna har rim /ɛːvɛr/ respektive /ɛsːt/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-007",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "skägg",
+        "answer": "ägg",
+        "distractors": [
+          "mygga",
+          "ros"
+        ],
+        "oralRimeEditorial": "ɛɡː",
+        "wrongRimes": [
+          "ʏɡːa",
+          "uːs"
+        ]
+      },
+      "question": "Vad rimmar på skägg?",
+      "cue": "skägg",
+      "answer": "ägg",
+      "options": [
+        "ägg",
+        "mygga",
+        "ros"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "skägg och ägg rimmar från den betonade vokalen: /ɛɡː/. mygga och ros har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på skägg?",
+      "round": [
+        "Vad rimmar på skägg?",
+        "ägg",
+        [
+          "ägg",
+          "mygga",
+          "ros"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "skägg",
+        "answer": "ägg",
+        "distractors": [
+          "mygga",
+          "ros"
+        ],
+        "oralRimeEditorial": "ɛɡː",
+        "wrongRimes": [
+          "ʏɡːa",
+          "uːs"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɛɡː/ från betonad vokal; de två distraktorerna har rim /ʏɡːa/ respektive /uːs/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-008",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "stäng",
+        "answer": "säng",
+        "distractors": [
+          "penna",
+          "mask"
+        ],
+        "oralRimeEditorial": "ɛŋː",
+        "wrongRimes": [
+          "ɛnːa",
+          "asːk"
+        ]
+      },
+      "question": "Vad rimmar på stäng?",
+      "cue": "stäng",
+      "answer": "säng",
+      "options": [
+        "penna",
+        "säng",
+        "mask"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "stäng och säng rimmar från den betonade vokalen: /ɛŋː/. penna och mask har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på stäng?",
+      "round": [
+        "Vad rimmar på stäng?",
+        "säng",
+        [
+          "penna",
+          "säng",
+          "mask"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "stäng",
+        "answer": "säng",
+        "distractors": [
+          "penna",
+          "mask"
+        ],
+        "oralRimeEditorial": "ɛŋː",
+        "wrongRimes": [
+          "ɛnːa",
+          "asːk"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɛŋː/ från betonad vokal; de två distraktorerna har rim /ɛnːa/ respektive /asːk/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-009",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "ås",
+        "answer": "gås",
+        "distractors": [
+          "boll",
+          "orm"
+        ],
+        "oralRimeEditorial": "oːs",
+        "wrongRimes": [
+          "ɔlː",
+          "ɔrːm"
+        ]
+      },
+      "question": "Vad rimmar på ås?",
+      "cue": "ås",
+      "answer": "gås",
+      "options": [
+        "boll",
+        "orm",
+        "gås"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "ås och gås rimmar från den betonade vokalen: /oːs/. boll och orm har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på ås?",
+      "round": [
+        "Vad rimmar på ås?",
+        "gås",
+        [
+          "boll",
+          "orm",
+          "gås"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "ås",
+        "answer": "gås",
+        "distractors": [
+          "boll",
+          "orm"
+        ],
+        "oralRimeEditorial": "oːs",
+        "wrongRimes": [
+          "ɔlː",
+          "ɔrːm"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /oːs/ från betonad vokal; de två distraktorerna har rim /ɔlː/ respektive /ɔrːm/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-010",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "snygga",
+        "answer": "mygga",
+        "distractors": [
+          "tårta",
+          "krabba"
+        ],
+        "oralRimeEditorial": "ʏɡːa",
+        "wrongRimes": [
+          "oːʈa",
+          "abːa"
+        ]
+      },
+      "question": "Vad rimmar på snygga?",
+      "cue": "snygga",
+      "answer": "mygga",
+      "options": [
+        "mygga",
+        "tårta",
+        "krabba"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "snygga och mygga rimmar från den betonade vokalen: /ʏɡːa/. tårta och krabba har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på snygga?",
+      "round": [
+        "Vad rimmar på snygga?",
+        "mygga",
+        [
+          "mygga",
+          "tårta",
+          "krabba"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "snygga",
+        "answer": "mygga",
+        "distractors": [
+          "tårta",
+          "krabba"
+        ],
+        "oralRimeEditorial": "ʏɡːa",
+        "wrongRimes": [
+          "oːʈa",
+          "abːa"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ʏɡːa/ från betonad vokal; de två distraktorerna har rim /oːʈa/ respektive /abːa/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-011",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "smält",
+        "answer": "tält",
+        "distractors": [
+          "myra",
+          "krok"
+        ],
+        "oralRimeEditorial": "ɛlːt",
+        "wrongRimes": [
+          "yːra",
+          "uːk"
+        ]
+      },
+      "question": "Vad rimmar på smält?",
+      "cue": "smält",
+      "answer": "tält",
+      "options": [
+        "myra",
+        "tält",
+        "krok"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "smält och tält rimmar från den betonade vokalen: /ɛlːt/. myra och krok har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på smält?",
+      "round": [
+        "Vad rimmar på smält?",
+        "tält",
+        [
+          "myra",
+          "tält",
+          "krok"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "smält",
+        "answer": "tält",
+        "distractors": [
+          "myra",
+          "krok"
+        ],
+        "oralRimeEditorial": "ɛlːt",
+        "wrongRimes": [
+          "yːra",
+          "uːk"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɛlːt/ från betonad vokal; de två distraktorerna har rim /yːra/ respektive /uːk/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-012",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "slöja",
+        "answer": "tröja",
+        "distractors": [
+          "delfin",
+          "ris"
+        ],
+        "oralRimeEditorial": "œjːa",
+        "wrongRimes": [
+          "iːn",
+          "iːs"
+        ]
+      },
+      "question": "Vad rimmar på slöja?",
+      "cue": "slöja",
+      "answer": "tröja",
+      "options": [
+        "delfin",
+        "ris",
+        "tröja"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "slöja och tröja rimmar från den betonade vokalen: /œjːa/. delfin och ris har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på slöja?",
+      "round": [
+        "Vad rimmar på slöja?",
+        "tröja",
+        [
+          "delfin",
+          "ris",
+          "tröja"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "slöja",
+        "answer": "tröja",
+        "distractors": [
+          "delfin",
+          "ris"
+        ],
+        "oralRimeEditorial": "œjːa",
+        "wrongRimes": [
+          "iːn",
+          "iːs"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /œjːa/ från betonad vokal; de två distraktorerna har rim /iːn/ respektive /iːs/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-013",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "står",
+        "answer": "får",
+        "distractors": [
+          "höna",
+          "ris"
+        ],
+        "oralRimeEditorial": "oːr",
+        "wrongRimes": [
+          "øːna",
+          "iːs"
+        ]
+      },
+      "question": "Vad rimmar på står?",
+      "cue": "står",
+      "answer": "får",
+      "options": [
+        "får",
+        "höna",
+        "ris"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "står och får rimmar från den betonade vokalen: /oːr/. höna och ris har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på står?",
+      "round": [
+        "Vad rimmar på står?",
+        "får",
+        [
+          "får",
+          "höna",
+          "ris"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "står",
+        "answer": "får",
+        "distractors": [
+          "höna",
+          "ris"
+        ],
+        "oralRimeEditorial": "oːr",
+        "wrongRimes": [
+          "øːna",
+          "iːs"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /oːr/ från betonad vokal; de två distraktorerna har rim /øːna/ respektive /iːs/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-014",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "päls",
+        "answer": "räls",
+        "distractors": [
+          "hand",
+          "våg"
+        ],
+        "oralRimeEditorial": "ɛlːs",
+        "wrongRimes": [
+          "anːd",
+          "oːɡ"
+        ]
+      },
+      "question": "Vad rimmar på päls?",
+      "cue": "päls",
+      "answer": "räls",
+      "options": [
+        "hand",
+        "räls",
+        "våg"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "päls och räls rimmar från den betonade vokalen: /ɛlːs/. hand och våg har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på päls?",
+      "round": [
+        "Vad rimmar på päls?",
+        "räls",
+        [
+          "hand",
+          "räls",
+          "våg"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "päls",
+        "answer": "räls",
+        "distractors": [
+          "hand",
+          "våg"
+        ],
+        "oralRimeEditorial": "ɛlːs",
+        "wrongRimes": [
+          "anːd",
+          "oːɡ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɛlːs/ från betonad vokal; de två distraktorerna har rim /anːd/ respektive /oːɡ/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-015",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "din",
+        "answer": "pingvin",
+        "distractors": [
+          "hatt",
+          "duva"
+        ],
+        "oralRimeEditorial": "iːn",
+        "wrongRimes": [
+          "atː",
+          "ʉːva"
+        ]
+      },
+      "question": "Vad rimmar på din?",
+      "cue": "din",
+      "answer": "pingvin",
+      "options": [
+        "hatt",
+        "duva",
+        "pingvin"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "din och pingvin rimmar från den betonade vokalen: /iːn/. hatt och duva har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på din?",
+      "round": [
+        "Vad rimmar på din?",
+        "pingvin",
+        [
+          "hatt",
+          "duva",
+          "pingvin"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "din",
+        "answer": "pingvin",
+        "distractors": [
+          "hatt",
+          "duva"
+        ],
+        "oralRimeEditorial": "iːn",
+        "wrongRimes": [
+          "atː",
+          "ʉːva"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /iːn/ från betonad vokal; de två distraktorerna har rim /atː/ respektive /ʉːva/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-016",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "räcka",
+        "answer": "snäcka",
+        "distractors": [
+          "hatt",
+          "bok"
+        ],
+        "oralRimeEditorial": "ɛkːa",
+        "wrongRimes": [
+          "atː",
+          "uːk"
+        ]
+      },
+      "question": "Vad rimmar på räcka?",
+      "cue": "räcka",
+      "answer": "snäcka",
+      "options": [
+        "snäcka",
+        "hatt",
+        "bok"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "räcka och snäcka rimmar från den betonade vokalen: /ɛkːa/. hatt och bok har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på räcka?",
+      "round": [
+        "Vad rimmar på räcka?",
+        "snäcka",
+        [
+          "snäcka",
+          "hatt",
+          "bok"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "räcka",
+        "answer": "snäcka",
+        "distractors": [
+          "hatt",
+          "bok"
+        ],
+        "oralRimeEditorial": "ɛkːa",
+        "wrongRimes": [
+          "atː",
+          "uːk"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɛkːa/ från betonad vokal; de två distraktorerna har rim /atː/ respektive /uːk/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-017",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "skål",
+        "answer": "tvål",
+        "distractors": [
+          "snö",
+          "svan"
+        ],
+        "oralRimeEditorial": "oːl",
+        "wrongRimes": [
+          "øː",
+          "ɑːn"
+        ]
+      },
+      "question": "Vad rimmar på skål?",
+      "cue": "skål",
+      "answer": "tvål",
+      "options": [
+        "snö",
+        "tvål",
+        "svan"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "skål och tvål rimmar från den betonade vokalen: /oːl/. snö och svan har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på skål?",
+      "round": [
+        "Vad rimmar på skål?",
+        "tvål",
+        [
+          "snö",
+          "tvål",
+          "svan"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "skål",
+        "answer": "tvål",
+        "distractors": [
+          "snö",
+          "svan"
+        ],
+        "oralRimeEditorial": "oːl",
+        "wrongRimes": [
+          "øː",
+          "ɑːn"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /oːl/ från betonad vokal; de två distraktorerna har rim /øː/ respektive /ɑːn/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-018",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "sköna",
+        "answer": "höna",
+        "distractors": [
+          "skola",
+          "apelsin"
+        ],
+        "oralRimeEditorial": "øːna",
+        "wrongRimes": [
+          "uːla",
+          "iːn"
+        ]
+      },
+      "question": "Vad rimmar på sköna?",
+      "cue": "sköna",
+      "answer": "höna",
+      "options": [
+        "skola",
+        "apelsin",
+        "höna"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "sköna och höna rimmar från den betonade vokalen: /øːna/. skola och apelsin har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på sköna?",
+      "round": [
+        "Vad rimmar på sköna?",
+        "höna",
+        [
+          "skola",
+          "apelsin",
+          "höna"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "sköna",
+        "answer": "höna",
+        "distractors": [
+          "skola",
+          "apelsin"
+        ],
+        "oralRimeEditorial": "øːna",
+        "wrongRimes": [
+          "uːla",
+          "iːn"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /øːna/ från betonad vokal; de två distraktorerna har rim /uːla/ respektive /iːn/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-019",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "toppa",
+        "answer": "soppa",
+        "distractors": [
+          "melon",
+          "fluga"
+        ],
+        "oralRimeEditorial": "ɔpːa",
+        "wrongRimes": [
+          "uːn",
+          "ʉːɡa"
+        ]
+      },
+      "question": "Vad rimmar på toppa?",
+      "cue": "toppa",
+      "answer": "soppa",
+      "options": [
+        "soppa",
+        "melon",
+        "fluga"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "toppa och soppa rimmar från den betonade vokalen: /ɔpːa/. melon och fluga har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på toppa?",
+      "round": [
+        "Vad rimmar på toppa?",
+        "soppa",
+        [
+          "soppa",
+          "melon",
+          "fluga"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "toppa",
+        "answer": "soppa",
+        "distractors": [
+          "melon",
+          "fluga"
+        ],
+        "oralRimeEditorial": "ɔpːa",
+        "wrongRimes": [
+          "uːn",
+          "ʉːɡa"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɔpːa/ från betonad vokal; de två distraktorerna har rim /uːn/ respektive /ʉːɡa/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-020",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "örn",
+        "answer": "björn",
+        "distractors": [
+          "krona",
+          "duva"
+        ],
+        "oralRimeEditorial": "œːɳ",
+        "wrongRimes": [
+          "uːna",
+          "ʉːva"
+        ]
+      },
+      "question": "Vad rimmar på örn?",
+      "cue": "örn",
+      "answer": "björn",
+      "options": [
+        "krona",
+        "björn",
+        "duva"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "örn och björn rimmar från den betonade vokalen: /œːɳ/. krona och duva har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på örn?",
+      "round": [
+        "Vad rimmar på örn?",
+        "björn",
+        [
+          "krona",
+          "björn",
+          "duva"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "örn",
+        "answer": "björn",
+        "distractors": [
+          "krona",
+          "duva"
+        ],
+        "oralRimeEditorial": "œːɳ",
+        "wrongRimes": [
+          "uːna",
+          "ʉːva"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /œːɳ/ från betonad vokal; de två distraktorerna har rim /uːna/ respektive /ʉːva/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-021",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "stampa",
+        "answer": "lampa",
+        "distractors": [
+          "tåg",
+          "buss"
+        ],
+        "oralRimeEditorial": "amːpa",
+        "wrongRimes": [
+          "oːɡ",
+          "ɵsː"
+        ]
+      },
+      "question": "Vad rimmar på stampa?",
+      "cue": "stampa",
+      "answer": "lampa",
+      "options": [
+        "tåg",
+        "buss",
+        "lampa"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "stampa och lampa rimmar från den betonade vokalen: /amːpa/. tåg och buss har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på stampa?",
+      "round": [
+        "Vad rimmar på stampa?",
+        "lampa",
+        [
+          "tåg",
+          "buss",
+          "lampa"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "stampa",
+        "answer": "lampa",
+        "distractors": [
+          "tåg",
+          "buss"
+        ],
+        "oralRimeEditorial": "amːpa",
+        "wrongRimes": [
+          "oːɡ",
+          "ɵsː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /amːpa/ från betonad vokal; de två distraktorerna har rim /oːɡ/ respektive /ɵsː/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-022",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "rest",
+        "answer": "häst",
+        "distractors": [
+          "bil",
+          "korg"
+        ],
+        "oralRimeEditorial": "ɛsːt",
+        "wrongRimes": [
+          "iːl",
+          "ɔrj"
+        ]
+      },
+      "question": "Vad rimmar på rest?",
+      "cue": "rest",
+      "answer": "häst",
+      "options": [
+        "häst",
+        "bil",
+        "korg"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "rest och häst rimmar från den betonade vokalen: /ɛsːt/. bil och korg har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på rest?",
+      "round": [
+        "Vad rimmar på rest?",
+        "häst",
+        [
+          "häst",
+          "bil",
+          "korg"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "rest",
+        "answer": "häst",
+        "distractors": [
+          "bil",
+          "korg"
+        ],
+        "oralRimeEditorial": "ɛsːt",
+        "wrongRimes": [
+          "iːl",
+          "ɔrj"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɛsːt/ från betonad vokal; de två distraktorerna har rim /iːl/ respektive /ɔrj/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-023",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "skona",
+        "answer": "krona",
+        "distractors": [
+          "kanin",
+          "stol"
+        ],
+        "oralRimeEditorial": "uːna",
+        "wrongRimes": [
+          "iːn",
+          "uːl"
+        ]
+      },
+      "question": "Vad rimmar på skona?",
+      "cue": "skona",
+      "answer": "krona",
+      "options": [
+        "kanin",
+        "krona",
+        "stol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "skona och krona rimmar från den betonade vokalen: /uːna/. kanin och stol har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på skona?",
+      "round": [
+        "Vad rimmar på skona?",
+        "krona",
+        [
+          "kanin",
+          "krona",
+          "stol"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "skona",
+        "answer": "krona",
+        "distractors": [
+          "kanin",
+          "stol"
+        ],
+        "oralRimeEditorial": "uːna",
+        "wrongRimes": [
+          "iːn",
+          "uːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːna/ från betonad vokal; de två distraktorerna har rim /iːn/ respektive /uːl/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-024",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "form",
+        "answer": "orm",
+        "distractors": [
+          "sol",
+          "flaska"
+        ],
+        "oralRimeEditorial": "ɔrːm",
+        "wrongRimes": [
+          "uːl",
+          "asːka"
+        ]
+      },
+      "question": "Vad rimmar på form?",
+      "cue": "form",
+      "answer": "orm",
+      "options": [
+        "sol",
+        "flaska",
+        "orm"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "form och orm rimmar från den betonade vokalen: /ɔrːm/. sol och flaska har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på form?",
+      "round": [
+        "Vad rimmar på form?",
+        "orm",
+        [
+          "sol",
+          "flaska",
+          "orm"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "form",
+        "answer": "orm",
+        "distractors": [
+          "sol",
+          "flaska"
+        ],
+        "oralRimeEditorial": "ɔrːm",
+        "wrongRimes": [
+          "uːl",
+          "asːka"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɔrːm/ från betonad vokal; de två distraktorerna har rim /uːl/ respektive /asːka/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+        "path": "src/content/soundPlay/sv-rhyme-20261123-draft.json",
+        "blob": "cac635eb2cce7f04c07d18a6cc0acfd9f8308ace",
+        "id": "sv-rhyme-20261123-016",
+        "sourceOnly": true
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-025",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "tåg",
+        "answer": "våg",
+        "distractors": [
+          "korg",
+          "pingvin"
+        ],
+        "oralRimeEditorial": "oːɡ",
+        "wrongRimes": [
+          "ɔrj",
+          "iːn"
+        ]
+      },
+      "question": "Vad rimmar på tåg?",
+      "cue": "tåg",
+      "answer": "våg",
+      "options": [
+        "våg",
+        "korg",
+        "pingvin"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tåg och våg rimmar från den betonade vokalen: /oːɡ/. korg och pingvin har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på tåg?",
+      "round": [
+        "Vad rimmar på tåg?",
+        "våg",
+        [
+          "våg",
+          "korg",
+          "pingvin"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "tåg",
+        "answer": "våg",
+        "distractors": [
+          "korg",
+          "pingvin"
+        ],
+        "oralRimeEditorial": "oːɡ",
+        "wrongRimes": [
+          "ɔrj",
+          "iːn"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /oːɡ/ från betonad vokal; de två distraktorerna har rim /ɔrj/ respektive /iːn/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-026",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "hö",
+        "answer": "snö",
+        "distractors": [
+          "lampa",
+          "tält"
+        ],
+        "oralRimeEditorial": "øː",
+        "wrongRimes": [
+          "amːpa",
+          "ɛlːt"
+        ]
+      },
+      "question": "Vad rimmar på hö?",
+      "cue": "hö",
+      "answer": "snö",
+      "options": [
+        "lampa",
+        "snö",
+        "tält"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "hö och snö rimmar från den betonade vokalen: /øː/. lampa och tält har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på hö?",
+      "round": [
+        "Vad rimmar på hö?",
+        "snö",
+        [
+          "lampa",
+          "snö",
+          "tält"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "hö",
+        "answer": "snö",
+        "distractors": [
+          "lampa",
+          "tält"
+        ],
+        "oralRimeEditorial": "øː",
+        "wrongRimes": [
+          "amːpa",
+          "ɛlːt"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /øː/ från betonad vokal; de två distraktorerna har rim /amːpa/ respektive /ɛlːt/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-027",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "kanon",
+        "answer": "citron",
+        "distractors": [
+          "kniv",
+          "krokodil"
+        ],
+        "oralRimeEditorial": "uːn",
+        "wrongRimes": [
+          "iːv",
+          "iːl"
+        ]
+      },
+      "question": "Vad rimmar på kanon?",
+      "cue": "kanon",
+      "answer": "citron",
+      "options": [
+        "kniv",
+        "krokodil",
+        "citron"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "kanon och citron rimmar från den betonade vokalen: /uːn/. kniv och krokodil har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på kanon?",
+      "round": [
+        "Vad rimmar på kanon?",
+        "citron",
+        [
+          "kniv",
+          "krokodil",
+          "citron"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "kanon",
+        "answer": "citron",
+        "distractors": [
+          "kniv",
+          "krokodil"
+        ],
+        "oralRimeEditorial": "uːn",
+        "wrongRimes": [
+          "iːv",
+          "iːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːn/ från betonad vokal; de två distraktorerna har rim /iːv/ respektive /iːl/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-028",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "vi",
+        "answer": "bi",
+        "distractors": [
+          "vatten",
+          "gorilla"
+        ],
+        "oralRimeEditorial": "iː",
+        "wrongRimes": [
+          "atːɛn",
+          "ɪlːa"
+        ]
+      },
+      "question": "Vad rimmar på vi?",
+      "cue": "vi",
+      "answer": "bi",
+      "options": [
+        "bi",
+        "vatten",
+        "gorilla"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "vi och bi rimmar från den betonade vokalen: /iː/. vatten och gorilla har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på vi?",
+      "round": [
+        "Vad rimmar på vi?",
+        "bi",
+        [
+          "bi",
+          "vatten",
+          "gorilla"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "vi",
+        "answer": "bi",
+        "distractors": [
+          "vatten",
+          "gorilla"
+        ],
+        "oralRimeEditorial": "iː",
+        "wrongRimes": [
+          "atːɛn",
+          "ɪlːa"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /iː/ från betonad vokal; de två distraktorerna har rim /atːɛn/ respektive /ɪlːa/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-029",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "rocka",
+        "answer": "docka",
+        "distractors": [
+          "krona",
+          "kaka"
+        ],
+        "oralRimeEditorial": "ɔkːa",
+        "wrongRimes": [
+          "uːna",
+          "ɑːka"
+        ]
+      },
+      "question": "Vad rimmar på rocka?",
+      "cue": "rocka",
+      "answer": "docka",
+      "options": [
+        "krona",
+        "docka",
+        "kaka"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "rocka och docka rimmar från den betonade vokalen: /ɔkːa/. krona och kaka har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på rocka?",
+      "round": [
+        "Vad rimmar på rocka?",
+        "docka",
+        [
+          "krona",
+          "docka",
+          "kaka"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "rocka",
+        "answer": "docka",
+        "distractors": [
+          "krona",
+          "kaka"
+        ],
+        "oralRimeEditorial": "ɔkːa",
+        "wrongRimes": [
+          "uːna",
+          "ɑːka"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɔkːa/ från betonad vokal; de två distraktorerna har rim /uːna/ respektive /ɑːka/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-030",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "riv",
+        "answer": "kniv",
+        "distractors": [
+          "skål",
+          "paket"
+        ],
+        "oralRimeEditorial": "iːv",
+        "wrongRimes": [
+          "oːl",
+          "eːt"
+        ]
+      },
+      "question": "Vad rimmar på riv?",
+      "cue": "riv",
+      "answer": "kniv",
+      "options": [
+        "skål",
+        "paket",
+        "kniv"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "riv och kniv rimmar från den betonade vokalen: /iːv/. skål och paket har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på riv?",
+      "round": [
+        "Vad rimmar på riv?",
+        "kniv",
+        [
+          "skål",
+          "paket",
+          "kniv"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "riv",
+        "answer": "kniv",
+        "distractors": [
+          "skål",
+          "paket"
+        ],
+        "oralRimeEditorial": "iːv",
+        "wrongRimes": [
+          "oːl",
+          "eːt"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /iːv/ från betonad vokal; de två distraktorerna har rim /oːl/ respektive /eːt/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-031",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "baka",
+        "answer": "kaka",
+        "distractors": [
+          "bro",
+          "bäver"
+        ],
+        "oralRimeEditorial": "ɑːka",
+        "wrongRimes": [
+          "uː",
+          "ɛːvɛr"
+        ]
+      },
+      "question": "Vad rimmar på baka?",
+      "cue": "baka",
+      "answer": "kaka",
+      "options": [
+        "kaka",
+        "bro",
+        "bäver"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "baka och kaka rimmar från den betonade vokalen: /ɑːka/. bro och bäver har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på baka?",
+      "round": [
+        "Vad rimmar på baka?",
+        "kaka",
+        [
+          "kaka",
+          "bro",
+          "bäver"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "baka",
+        "answer": "kaka",
+        "distractors": [
+          "bro",
+          "bäver"
+        ],
+        "oralRimeEditorial": "ɑːka",
+        "wrongRimes": [
+          "uː",
+          "ɛːvɛr"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɑːka/ från betonad vokal; de två distraktorerna har rim /uː/ respektive /ɛːvɛr/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-032",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "roll",
+        "answer": "troll",
+        "distractors": [
+          "snäcka",
+          "duva"
+        ],
+        "oralRimeEditorial": "ɔlː",
+        "wrongRimes": [
+          "ɛkːa",
+          "ʉːva"
+        ]
+      },
+      "question": "Vad rimmar på roll?",
+      "cue": "roll",
+      "answer": "troll",
+      "options": [
+        "snäcka",
+        "troll",
+        "duva"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "roll och troll rimmar från den betonade vokalen: /ɔlː/. snäcka och duva har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på roll?",
+      "round": [
+        "Vad rimmar på roll?",
+        "troll",
+        [
+          "snäcka",
+          "troll",
+          "duva"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "roll",
+        "answer": "troll",
+        "distractors": [
+          "snäcka",
+          "duva"
+        ],
+        "oralRimeEditorial": "ɔlː",
+        "wrongRimes": [
+          "ɛkːa",
+          "ʉːva"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɔlː/ från betonad vokal; de två distraktorerna har rim /ɛkːa/ respektive /ʉːva/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-033",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "brand",
+        "answer": "strand",
+        "distractors": [
+          "fot",
+          "hatt"
+        ],
+        "oralRimeEditorial": "anːd",
+        "wrongRimes": [
+          "uːt",
+          "atː"
+        ]
+      },
+      "question": "Vad rimmar på brand?",
+      "cue": "brand",
+      "answer": "strand",
+      "options": [
+        "fot",
+        "hatt",
+        "strand"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "brand och strand rimmar från den betonade vokalen: /anːd/. fot och hatt har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på brand?",
+      "round": [
+        "Vad rimmar på brand?",
+        "strand",
+        [
+          "fot",
+          "hatt",
+          "strand"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "brand",
+        "answer": "strand",
+        "distractors": [
+          "fot",
+          "hatt"
+        ],
+        "oralRimeEditorial": "anːd",
+        "wrongRimes": [
+          "uːt",
+          "atː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /anːd/ från betonad vokal; de två distraktorerna har rim /uːt/ respektive /atː/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-034",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "brumma",
+        "answer": "trumma",
+        "distractors": [
+          "krokodil",
+          "snö"
+        ],
+        "oralRimeEditorial": "ɵmːa",
+        "wrongRimes": [
+          "iːl",
+          "øː"
+        ]
+      },
+      "question": "Vad rimmar på brumma?",
+      "cue": "brumma",
+      "answer": "trumma",
+      "options": [
+        "trumma",
+        "krokodil",
+        "snö"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "brumma och trumma rimmar från den betonade vokalen: /ɵmːa/. krokodil och snö har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på brumma?",
+      "round": [
+        "Vad rimmar på brumma?",
+        "trumma",
+        [
+          "trumma",
+          "krokodil",
+          "snö"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "brumma",
+        "answer": "trumma",
+        "distractors": [
+          "krokodil",
+          "snö"
+        ],
+        "oralRimeEditorial": "ɵmːa",
+        "wrongRimes": [
+          "iːl",
+          "øː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɵmːa/ från betonad vokal; de två distraktorerna har rim /iːl/ respektive /øː/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-035",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "pant",
+        "answer": "elefant",
+        "distractors": [
+          "strand",
+          "kniv"
+        ],
+        "oralRimeEditorial": "anːt",
+        "wrongRimes": [
+          "anːd",
+          "iːv"
+        ]
+      },
+      "question": "Vad rimmar på pant?",
+      "cue": "pant",
+      "answer": "elefant",
+      "options": [
+        "strand",
+        "elefant",
+        "kniv"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "pant och elefant rimmar från den betonade vokalen: /anːt/. strand och kniv har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på pant?",
+      "round": [
+        "Vad rimmar på pant?",
+        "elefant",
+        [
+          "strand",
+          "elefant",
+          "kniv"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "pant",
+        "answer": "elefant",
+        "distractors": [
+          "strand",
+          "kniv"
+        ],
+        "oralRimeEditorial": "anːt",
+        "wrongRimes": [
+          "anːd",
+          "iːv"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /anːt/ från betonad vokal; de två distraktorerna har rim /anːd/ respektive /iːv/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-036",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "pool",
+        "answer": "sol",
+        "distractors": [
+          "kanin",
+          "bro"
+        ],
+        "oralRimeEditorial": "uːl",
+        "wrongRimes": [
+          "iːn",
+          "uː"
+        ]
+      },
+      "question": "Vad rimmar på pool?",
+      "cue": "pool",
+      "answer": "sol",
+      "options": [
+        "kanin",
+        "bro",
+        "sol"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "pool och sol rimmar från den betonade vokalen: /uːl/. kanin och bro har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på pool?",
+      "round": [
+        "Vad rimmar på pool?",
+        "sol",
+        [
+          "kanin",
+          "bro",
+          "sol"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "pool",
+        "answer": "sol",
+        "distractors": [
+          "kanin",
+          "bro"
+        ],
+        "oralRimeEditorial": "uːl",
+        "wrongRimes": [
+          "iːn",
+          "uː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːl/ från betonad vokal; de två distraktorerna har rim /iːn/ respektive /uː/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-037",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "natten",
+        "answer": "vatten",
+        "distractors": [
+          "haj",
+          "tupp"
+        ],
+        "oralRimeEditorial": "atːɛn",
+        "wrongRimes": [
+          "ajː",
+          "ɵpː"
+        ]
+      },
+      "question": "Vad rimmar på natten?",
+      "cue": "natten",
+      "answer": "vatten",
+      "options": [
+        "vatten",
+        "haj",
+        "tupp"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "natten och vatten rimmar från den betonade vokalen: /atːɛn/. haj och tupp har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på natten?",
+      "round": [
+        "Vad rimmar på natten?",
+        "vatten",
+        [
+          "vatten",
+          "haj",
+          "tupp"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "natten",
+        "answer": "vatten",
+        "distractors": [
+          "haj",
+          "tupp"
+        ],
+        "oralRimeEditorial": "atːɛn",
+        "wrongRimes": [
+          "ajː",
+          "ɵpː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /atːɛn/ från betonad vokal; de två distraktorerna har rim /ajː/ respektive /ɵpː/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-038",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "trott",
+        "answer": "slott",
+        "distractors": [
+          "hand",
+          "sol"
+        ],
+        "oralRimeEditorial": "ɔtː",
+        "wrongRimes": [
+          "anːd",
+          "uːl"
+        ]
+      },
+      "question": "Vad rimmar på trott?",
+      "cue": "trott",
+      "answer": "slott",
+      "options": [
+        "hand",
+        "slott",
+        "sol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "trott och slott rimmar från den betonade vokalen: /ɔtː/. hand och sol har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på trott?",
+      "round": [
+        "Vad rimmar på trott?",
+        "slott",
+        [
+          "hand",
+          "slott",
+          "sol"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "trott",
+        "answer": "slott",
+        "distractors": [
+          "hand",
+          "sol"
+        ],
+        "oralRimeEditorial": "ɔtː",
+        "wrongRimes": [
+          "anːd",
+          "uːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɔtː/ från betonad vokal; de två distraktorerna har rim /anːd/ respektive /uːl/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-039",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "välj",
+        "answer": "älg",
+        "distractors": [
+          "boll",
+          "paket"
+        ],
+        "oralRimeEditorial": "ɛlːj",
+        "wrongRimes": [
+          "ɔlː",
+          "eːt"
+        ]
+      },
+      "question": "Vad rimmar på välj?",
+      "cue": "välj",
+      "answer": "älg",
+      "options": [
+        "boll",
+        "paket",
+        "älg"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "välj och älg rimmar från den betonade vokalen: /ɛlːj/. boll och paket har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på välj?",
+      "round": [
+        "Vad rimmar på välj?",
+        "älg",
+        [
+          "boll",
+          "paket",
+          "älg"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "välj",
+        "answer": "älg",
+        "distractors": [
+          "boll",
+          "paket"
+        ],
+        "oralRimeEditorial": "ɛlːj",
+        "wrongRimes": [
+          "ɔlː",
+          "eːt"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɛlːj/ från betonad vokal; de två distraktorerna har rim /ɔlː/ respektive /eːt/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-040",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "stranda",
+        "answer": "panda",
+        "distractors": [
+          "skål",
+          "gorilla"
+        ],
+        "oralRimeEditorial": "anːda",
+        "wrongRimes": [
+          "oːl",
+          "ɪlːa"
+        ]
+      },
+      "question": "Vad rimmar på stranda?",
+      "cue": "stranda",
+      "answer": "panda",
+      "options": [
+        "panda",
+        "skål",
+        "gorilla"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "stranda och panda rimmar från den betonade vokalen: /anːda/. skål och gorilla har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på stranda?",
+      "round": [
+        "Vad rimmar på stranda?",
+        "panda",
+        [
+          "panda",
+          "skål",
+          "gorilla"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "stranda",
+        "answer": "panda",
+        "distractors": [
+          "skål",
+          "gorilla"
+        ],
+        "oralRimeEditorial": "anːda",
+        "wrongRimes": [
+          "oːl",
+          "ɪlːa"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /anːda/ från betonad vokal; de två distraktorerna har rim /oːl/ respektive /ɪlːa/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-041",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "brunn",
+        "answer": "mun",
+        "distractors": [
+          "kniv",
+          "tunga"
+        ],
+        "oralRimeEditorial": "ɵnː",
+        "wrongRimes": [
+          "iːv",
+          "ɵŋːa"
+        ]
+      },
+      "question": "Vad rimmar på brunn?",
+      "cue": "brunn",
+      "answer": "mun",
+      "options": [
+        "kniv",
+        "mun",
+        "tunga"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "brunn och mun rimmar från den betonade vokalen: /ɵnː/. kniv och tunga har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på brunn?",
+      "round": [
+        "Vad rimmar på brunn?",
+        "mun",
+        [
+          "kniv",
+          "mun",
+          "tunga"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "brunn",
+        "answer": "mun",
+        "distractors": [
+          "kniv",
+          "tunga"
+        ],
+        "oralRimeEditorial": "ɵnː",
+        "wrongRimes": [
+          "iːv",
+          "ɵŋːa"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɵnː/ från betonad vokal; de två distraktorerna har rim /iːv/ respektive /ɵŋːa/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-042",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "väv",
+        "answer": "räv",
+        "distractors": [
+          "tvål",
+          "björn"
+        ],
+        "oralRimeEditorial": "ɛːv",
+        "wrongRimes": [
+          "oːl",
+          "œːɳ"
+        ]
+      },
+      "question": "Vad rimmar på väv?",
+      "cue": "väv",
+      "answer": "räv",
+      "options": [
+        "tvål",
+        "björn",
+        "räv"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "väv och räv rimmar från den betonade vokalen: /ɛːv/. tvål och björn har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på väv?",
+      "round": [
+        "Vad rimmar på väv?",
+        "räv",
+        [
+          "tvål",
+          "björn",
+          "räv"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "väv",
+        "answer": "räv",
+        "distractors": [
+          "tvål",
+          "björn"
+        ],
+        "oralRimeEditorial": "ɛːv",
+        "wrongRimes": [
+          "oːl",
+          "œːɳ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɛːv/ från betonad vokal; de två distraktorerna har rim /oːl/ respektive /œːɳ/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-043",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "maj",
+        "answer": "paj",
+        "distractors": [
+          "ö",
+          "mun"
+        ],
+        "oralRimeEditorial": "ajː",
+        "wrongRimes": [
+          "øː",
+          "ɵnː"
+        ]
+      },
+      "question": "Vad rimmar på maj?",
+      "cue": "maj",
+      "answer": "paj",
+      "options": [
+        "paj",
+        "ö",
+        "mun"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "maj och paj rimmar från den betonade vokalen: /ajː/. ö och mun har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på maj?",
+      "round": [
+        "Vad rimmar på maj?",
+        "paj",
+        [
+          "paj",
+          "ö",
+          "mun"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "maj",
+        "answer": "paj",
+        "distractors": [
+          "ö",
+          "mun"
+        ],
+        "oralRimeEditorial": "ajː",
+        "wrongRimes": [
+          "øː",
+          "ɵnː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ajː/ från betonad vokal; de två distraktorerna har rim /øː/ respektive /ɵnː/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-044",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "flis",
+        "answer": "ris",
+        "distractors": [
+          "katt",
+          "trumma"
+        ],
+        "oralRimeEditorial": "iːs",
+        "wrongRimes": [
+          "atː",
+          "ɵmːa"
+        ]
+      },
+      "question": "Vad rimmar på flis?",
+      "cue": "flis",
+      "answer": "ris",
+      "options": [
+        "katt",
+        "ris",
+        "trumma"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "flis och ris rimmar från den betonade vokalen: /iːs/. katt och trumma har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på flis?",
+      "round": [
+        "Vad rimmar på flis?",
+        "ris",
+        [
+          "katt",
+          "ris",
+          "trumma"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "flis",
+        "answer": "ris",
+        "distractors": [
+          "katt",
+          "trumma"
+        ],
+        "oralRimeEditorial": "iːs",
+        "wrongRimes": [
+          "atː",
+          "ɵmːa"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /iːs/ från betonad vokal; de två distraktorerna har rim /atː/ respektive /ɵmːa/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-045",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "suga",
+        "answer": "fluga",
+        "distractors": [
+          "gris",
+          "ö"
+        ],
+        "oralRimeEditorial": "ʉːɡa",
+        "wrongRimes": [
+          "iːs",
+          "øː"
+        ]
+      },
+      "question": "Vad rimmar på suga?",
+      "cue": "suga",
+      "answer": "fluga",
+      "options": [
+        "gris",
+        "ö",
+        "fluga"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "suga och fluga rimmar från den betonade vokalen: /ʉːɡa/. gris och ö har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på suga?",
+      "round": [
+        "Vad rimmar på suga?",
+        "fluga",
+        [
+          "gris",
+          "ö",
+          "fluga"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "suga",
+        "answer": "fluga",
+        "distractors": [
+          "gris",
+          "ö"
+        ],
+        "oralRimeEditorial": "ʉːɡa",
+        "wrongRimes": [
+          "iːs",
+          "øː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ʉːɡa/ från betonad vokal; de två distraktorerna har rim /iːs/ respektive /øː/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-046",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "förr",
+        "answer": "dörr",
+        "distractors": [
+          "björn",
+          "trumma"
+        ],
+        "oralRimeEditorial": "œrː",
+        "wrongRimes": [
+          "œːɳ",
+          "ɵmːa"
+        ]
+      },
+      "question": "Vad rimmar på förr?",
+      "cue": "förr",
+      "answer": "dörr",
+      "options": [
+        "dörr",
+        "björn",
+        "trumma"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "förr och dörr rimmar från den betonade vokalen: /œrː/. björn och trumma har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på förr?",
+      "round": [
+        "Vad rimmar på förr?",
+        "dörr",
+        [
+          "dörr",
+          "björn",
+          "trumma"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "förr",
+        "answer": "dörr",
+        "distractors": [
+          "björn",
+          "trumma"
+        ],
+        "oralRimeEditorial": "œrː",
+        "wrongRimes": [
+          "œːɳ",
+          "ɵmːa"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /œrː/ från betonad vokal; de två distraktorerna har rim /œːɳ/ respektive /ɵmːa/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-047",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "bal",
+        "answer": "val",
+        "distractors": [
+          "docka",
+          "glass"
+        ],
+        "oralRimeEditorial": "ɑːl",
+        "wrongRimes": [
+          "ɔkːa",
+          "asː"
+        ]
+      },
+      "question": "Vad rimmar på bal?",
+      "cue": "bal",
+      "answer": "val",
+      "options": [
+        "docka",
+        "val",
+        "glass"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "bal och val rimmar från den betonade vokalen: /ɑːl/. docka och glass har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på bal?",
+      "round": [
+        "Vad rimmar på bal?",
+        "val",
+        [
+          "docka",
+          "val",
+          "glass"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "bal",
+        "answer": "val",
+        "distractors": [
+          "docka",
+          "glass"
+        ],
+        "oralRimeEditorial": "ɑːl",
+        "wrongRimes": [
+          "ɔkːa",
+          "asː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɑːl/ från betonad vokal; de två distraktorerna har rim /ɔkːa/ respektive /asː/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-048",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "våt",
+        "answer": "båt",
+        "distractors": [
+          "raket",
+          "mask"
+        ],
+        "oralRimeEditorial": "oːt",
+        "wrongRimes": [
+          "eːt",
+          "asːk"
+        ]
+      },
+      "question": "Vad rimmar på våt?",
+      "cue": "våt",
+      "answer": "båt",
+      "options": [
+        "raket",
+        "mask",
+        "båt"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "våt och båt rimmar från den betonade vokalen: /oːt/. raket och mask har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på våt?",
+      "round": [
+        "Vad rimmar på våt?",
+        "båt",
+        [
+          "raket",
+          "mask",
+          "båt"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "våt",
+        "answer": "båt",
+        "distractors": [
+          "raket",
+          "mask"
+        ],
+        "oralRimeEditorial": "oːt",
+        "wrongRimes": [
+          "eːt",
+          "asːk"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /oːt/ från betonad vokal; de två distraktorerna har rim /eːt/ respektive /asːk/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-049",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "ratt",
+        "answer": "hatt",
+        "distractors": [
+          "krok",
+          "sten"
+        ],
+        "oralRimeEditorial": "atː",
+        "wrongRimes": [
+          "uːk",
+          "eːn"
+        ]
+      },
+      "question": "Vad rimmar på ratt?",
+      "cue": "ratt",
+      "answer": "hatt",
+      "options": [
+        "hatt",
+        "krok",
+        "sten"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ratt och hatt rimmar från den betonade vokalen: /atː/. krok och sten har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på ratt?",
+      "round": [
+        "Vad rimmar på ratt?",
+        "hatt",
+        [
+          "hatt",
+          "krok",
+          "sten"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "ratt",
+        "answer": "hatt",
+        "distractors": [
+          "krok",
+          "sten"
+        ],
+        "oralRimeEditorial": "atː",
+        "wrongRimes": [
+          "uːk",
+          "eːn"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /atː/ från betonad vokal; de två distraktorerna har rim /uːk/ respektive /eːn/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-050",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "pass",
+        "answer": "glass",
+        "distractors": [
+          "krabba",
+          "krona"
+        ],
+        "oralRimeEditorial": "asː",
+        "wrongRimes": [
+          "abːa",
+          "uːna"
+        ]
+      },
+      "question": "Vad rimmar på pass?",
+      "cue": "pass",
+      "answer": "glass",
+      "options": [
+        "krabba",
+        "glass",
+        "krona"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "pass och glass rimmar från den betonade vokalen: /asː/. krabba och krona har andra rimljud.",
+      "spokenPrompt": "Vad rimmar på pass?",
+      "round": [
+        "Vad rimmar på pass?",
+        "glass",
+        [
+          "krabba",
+          "glass",
+          "krona"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "pass",
+        "answer": "glass",
+        "distractors": [
+          "krabba",
+          "krona"
+        ],
+        "oralRimeEditorial": "asː",
+        "wrongRimes": [
+          "abːa",
+          "uːna"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /asː/ från betonad vokal; de två distraktorerna har rim /abːa/ respektive /uːna/. Bedömt efter uttal, inte skrivna slutbokstäver.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk rimuppgift från språkbedömd ljudfamilj."
+      },
+      "reason": "Unik fråga och unik oordnad cue–facit-kombination. Högst tre facitförekomster per övning inklusive befintliga.",
+      "status": "UTKAST"
+    }
+  ]
+}
