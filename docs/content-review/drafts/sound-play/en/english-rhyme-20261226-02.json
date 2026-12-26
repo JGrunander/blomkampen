@@ -1,0 +1,816 @@
+{
+  "packageId": "english-rhyme-20261226-02",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+  "sourceRuntime": {
+    "path": "src/content/englishSoundPlay.ts",
+    "blob": "8152aca1bcae5dd5ea20abdc72858318594afe3d",
+    "field": "prompts.rhyme"
+  },
+  "pictureBank": {
+    "path": "src/content/englishSoundPlayPictures.json",
+    "blob": "658193b306c0b690234961d9b123e5994ac80183"
+  },
+  "notes": [
+    "Recovered existing English contrasts, UK pronunciation editorially checked. The base prompt array currently assumes equal lengths across rhyme, onset and blend, so Claude must use an adapter preserving these explicit options instead of blindly changing the array length; no runtime edit."
+  ],
+  "exercises": [
+    {
+      "id": "en-rhyme-nav-20261226-051",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "well",
+        "shell"
+      ],
+      "question": "What rhymes with well?",
+      "cue": "well",
+      "answer": "shell",
+      "options": [
+        "shell",
+        "pie",
+        "fish"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "well and shell rhyme: their stressed endings share /ɛl/.",
+      "spokenPrompt": "What rhymes with well?",
+      "round": [
+        "What rhymes with well?",
+        "shell",
+        [
+          "shell",
+          "pie",
+          "fish"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "well",
+        "shell"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /ɛl/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.160",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-052",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "tell",
+        "bell"
+      ],
+      "question": "What rhymes with tell?",
+      "cue": "tell",
+      "answer": "bell",
+      "options": [
+        "drum",
+        "bell",
+        "goat"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "tell and bell rhyme: their stressed endings share /ɛl/.",
+      "spokenPrompt": "What rhymes with tell?",
+      "round": [
+        "What rhymes with tell?",
+        "bell",
+        [
+          "drum",
+          "bell",
+          "goat"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "tell",
+        "bell"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /ɛl/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.161",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-053",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "yell",
+        "shell"
+      ],
+      "question": "What rhymes with yell?",
+      "cue": "yell",
+      "answer": "shell",
+      "options": [
+        "frog",
+        "leaf",
+        "shell"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "yell and shell rhyme: their stressed endings share /ɛl/.",
+      "spokenPrompt": "What rhymes with yell?",
+      "round": [
+        "What rhymes with yell?",
+        "shell",
+        [
+          "frog",
+          "leaf",
+          "shell"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "yell",
+        "shell"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /ɛl/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.162",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-054",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "note",
+        "boat"
+      ],
+      "question": "What rhymes with note?",
+      "cue": "note",
+      "answer": "boat",
+      "options": [
+        "boat",
+        "bell",
+        "train"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "note and boat rhyme: their stressed endings share /əʊt/.",
+      "spokenPrompt": "What rhymes with note?",
+      "round": [
+        "What rhymes with note?",
+        "boat",
+        [
+          "boat",
+          "bell",
+          "train"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "note",
+        "boat"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /əʊt/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.163",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-055",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "wrote",
+        "coat"
+      ],
+      "question": "What rhymes with wrote?",
+      "cue": "wrote",
+      "answer": "coat",
+      "options": [
+        "cat",
+        "coat",
+        "rock"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "wrote and coat rhyme: their stressed endings share /əʊt/.",
+      "spokenPrompt": "What rhymes with wrote?",
+      "round": [
+        "What rhymes with wrote?",
+        "coat",
+        [
+          "cat",
+          "coat",
+          "rock"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "wrote",
+        "coat"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /əʊt/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.164",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-056",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "swing",
+        "ring"
+      ],
+      "question": "What rhymes with swing?",
+      "cue": "swing",
+      "answer": "ring",
+      "options": [
+        "cat",
+        "rock",
+        "ring"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "swing and ring rhyme: their stressed endings share /ɪŋ/.",
+      "spokenPrompt": "What rhymes with swing?",
+      "round": [
+        "What rhymes with swing?",
+        "ring",
+        [
+          "cat",
+          "rock",
+          "ring"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "swing",
+        "ring"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /ɪŋ/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.165",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-057",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "spring",
+        "wing"
+      ],
+      "question": "What rhymes with spring?",
+      "cue": "spring",
+      "answer": "wing",
+      "options": [
+        "wing",
+        "fish",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "spring and wing rhyme: their stressed endings share /ɪŋ/.",
+      "spokenPrompt": "What rhymes with spring?",
+      "round": [
+        "What rhymes with spring?",
+        "wing",
+        [
+          "wing",
+          "fish",
+          "moon"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "spring",
+        "wing"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /ɪŋ/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.166",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-058",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "thing",
+        "ring"
+      ],
+      "question": "What rhymes with thing?",
+      "cue": "thing",
+      "answer": "ring",
+      "options": [
+        "goat",
+        "ring",
+        "pen"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "thing and ring rhyme: their stressed endings share /ɪŋ/.",
+      "spokenPrompt": "What rhymes with thing?",
+      "round": [
+        "What rhymes with thing?",
+        "ring",
+        [
+          "goat",
+          "ring",
+          "pen"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "thing",
+        "ring"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /ɪŋ/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.167",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-059",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "stuck",
+        "duck"
+      ],
+      "question": "What rhymes with stuck?",
+      "cue": "stuck",
+      "answer": "duck",
+      "options": [
+        "leaf",
+        "bus",
+        "duck"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "stuck and duck rhyme: their stressed endings share /ʌk/.",
+      "spokenPrompt": "What rhymes with stuck?",
+      "round": [
+        "What rhymes with stuck?",
+        "duck",
+        [
+          "leaf",
+          "bus",
+          "duck"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "stuck",
+        "duck"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /ʌk/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.168",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-060",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "tuck",
+        "duck"
+      ],
+      "question": "What rhymes with tuck?",
+      "cue": "tuck",
+      "answer": "duck",
+      "options": [
+        "cat",
+        "duck",
+        "rock"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "tuck and duck rhyme: their stressed endings share /ʌk/.",
+      "spokenPrompt": "What rhymes with tuck?",
+      "round": [
+        "What rhymes with tuck?",
+        "duck",
+        [
+          "cat",
+          "duck",
+          "rock"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "tuck",
+        "duck"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /ʌk/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.170",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-061",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "wish",
+        "fish"
+      ],
+      "question": "What rhymes with wish?",
+      "cue": "wish",
+      "answer": "fish",
+      "options": [
+        "frog",
+        "leaf",
+        "fish"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "wish and fish rhyme: their stressed endings share /ɪʃ/.",
+      "spokenPrompt": "What rhymes with wish?",
+      "round": [
+        "What rhymes with wish?",
+        "fish",
+        [
+          "frog",
+          "leaf",
+          "fish"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "wish",
+        "fish"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /ɪʃ/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.171",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-062",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "swish",
+        "fish"
+      ],
+      "question": "What rhymes with swish?",
+      "cue": "swish",
+      "answer": "fish",
+      "options": [
+        "fish",
+        "house",
+        "bell"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "swish and fish rhyme: their stressed endings share /ɪʃ/.",
+      "spokenPrompt": "What rhymes with swish?",
+      "round": [
+        "What rhymes with swish?",
+        "fish",
+        [
+          "fish",
+          "house",
+          "bell"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "swish",
+        "fish"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /ɪʃ/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.172",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-063",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "see",
+        "bee"
+      ],
+      "question": "What rhymes with see?",
+      "cue": "see",
+      "answer": "bee",
+      "options": [
+        "bell",
+        "train",
+        "bee"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "see and bee rhyme: their stressed endings share /iː/.",
+      "spokenPrompt": "What rhymes with see?",
+      "round": [
+        "What rhymes with see?",
+        "bee",
+        [
+          "bell",
+          "train",
+          "bee"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "see",
+        "bee"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /iː/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.174",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-064",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "three",
+        "bee"
+      ],
+      "question": "What rhymes with three?",
+      "cue": "three",
+      "answer": "bee",
+      "options": [
+        "bee",
+        "cat",
+        "rock"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "three and bee rhyme: their stressed endings share /iː/.",
+      "spokenPrompt": "What rhymes with three?",
+      "round": [
+        "What rhymes with three?",
+        "bee",
+        [
+          "bee",
+          "cat",
+          "rock"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "three",
+        "bee"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /iː/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.175",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-nav-20261226-065",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlay.ts",
+      "field": "prompts.rhyme",
+      "previous": null,
+      "next": [
+        "pea",
+        "bee"
+      ],
+      "question": "What rhymes with pea?",
+      "cue": "pea",
+      "answer": "bee",
+      "options": [
+        "fish",
+        "bee",
+        "moon"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "pea and bee rhyme: their stressed endings share /iː/.",
+      "spokenPrompt": "What rhymes with pea?",
+      "round": [
+        "What rhymes with pea?",
+        "bee",
+        [
+          "fish",
+          "bee",
+          "moon"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "pea",
+        "bee"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English stressed rime is /iː/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blob": "c66a87db5a028c61baedd2919f5c46ceec186313",
+        "id": "soundplay.en-AU.rhyme.source.176",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    }
+  ]
+}
