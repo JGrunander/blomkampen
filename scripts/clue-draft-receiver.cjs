@@ -159,9 +159,15 @@ function selectClues({ drafts, catalog, reviews, launch, approvals, reservations
       }
       open.push(current);
     }
-    // Never let the newest date decide between different wordings.
-    if (new Set(open.map(row => row.next)).size > 1) { open.forEach(row => hold(row, 'conflicting-alternatives')); continue; }
-    const judged = open.map(row => ({ row, problem: approvalProblem(row, approvals) }));
+    // Never let the newest date decide between different wordings. Only a complete
+    // approval of exactly one of them does; two approved wordings hold them all.
+    let judged = open.map(row => ({ row, problem: approvalProblem(row, approvals) }));
+    if (new Set(open.map(row => row.next)).size > 1) {
+      const chosen = new Set(judged.filter(item => !item.problem).map(item => item.row.next));
+      if (chosen.size !== 1) { open.forEach(row => hold(row, 'conflicting-alternatives')); continue; }
+      judged.filter(item => !chosen.has(item.row.next)).forEach(item => hold(item.row, 'another-wording-approved'));
+      judged = judged.filter(item => chosen.has(item.row.next));
+    }
     const accepted = judged.find(item => !item.problem);
     if (accepted) {
       ready.push(accepted.row);

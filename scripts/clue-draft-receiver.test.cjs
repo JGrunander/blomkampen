@@ -118,6 +118,15 @@ test('a text already on main is counted as done, not published again', () => {
   assert.equal(result.ready.length + result.held.length, 0);
 });
 
+test('one complete approval settles which of several wordings is used', () => {
+  const first = draft([change(1)]), second = draft([change(1, { next: 'Annan ny text' })], { name: 'senare', blob: blobB });
+  const input = { ...world(), drafts: [first, second], approvals: [approve(first, change(1))] };
+  const result = r.selectClues(input);
+  assert.deepEqual(result.ready.map(row => row.next), ['Ny direkt 1']);
+  assert.deepEqual(reasons(result), ['another-wording-approved']);
+  input.approvals[0].approved = false;
+  assert.deepEqual(reasons(r.selectClues(input)), ['conflicting-alternatives', 'conflicting-alternatives']);
+});
 test('conflicting alternatives are all held, never the newest', () => {
   const first = draft([change(1)]), second = draft([change(1, { next: 'Annan ny text' })], { name: 'senare', blob: blobB });
   const input = { ...world(), drafts: [first, second], approvals: [approve(first, change(1)), approve(second, change(1, { next: 'Annan ny text' }))] };
