@@ -1,4 +1,5 @@
 'use strict';
+const { serializeQueue } = require('./central-queue-format.cjs');
 // Move only an exact, approved image delta onto a verified newer main. No
 // force push, no write to main, no preservation of stale QA. The two-parent
 // commit keeps the prior candidate as an ancestor so the ref is fast-forward.
@@ -9,7 +10,7 @@ const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const fence = /```json\n([\s\S]*?)\n```/;
 const branchPattern = /^material-intake\/(asset-intake-[a-f0-9]{32})$/;
 const need = (ok, message) => { if (!ok) throw new InvalidImagePackage(message); };
-const jsonBody = (body, value) => body.replace(fence, () => '```json\n'+JSON.stringify(value,null,2)+'\n```');
+const jsonBody = (body, value) => body.replace(fence, () => '```json\n'+(Array.isArray(value.packages) ? serializeQueue(value) : JSON.stringify(value, null, 2))+'\n```');
 const stable = ['id','owner','pr','contentIds','dependsOn','integrationManifest','materialEvidence'];
 const sameItem = (left,right) => stable.every(key=>isDeepStrictEqual(left[key],right[key]));
 function candidatePull(pull, manifest) {

@@ -343,6 +343,22 @@ async function refreshPullRequest({ plan, pull, request }) {
 }
 
 // request(path, method, body, allowMissing) talks to the repository API.
+// Preparing a package takes many minutes. If main moved meanwhile, the package is
+// still valid when nothing it was read from or checked with has changed. It then
+// starts from the new main; the pull request goes through the full QA as always.
+// Everything else, and every answer that is not clearly complete, starts over.
+const PACKAGE_INPUTS = /^(content|src\/content|scripts|docs\/content-review)\/|^(package|package-lock)\.json$/;
+const COMPARE_LIMIT = 300;
+async function currentBase({ plan, main, request }) {
+  if (main === plan.base) return plan;
+  const moved = await request('/compare/' + plan.base + '...' + main);
+  const files = moved?.files;
+  if (moved?.status !== 'ahead' || !Array.isArray(files) || !files.length || files.length >= COMPARE_LIMIT) return null;
+  const names = files.flatMap(file => [file.filename, ...(file.previous_filename ? [file.previous_filename] : [])]);
+  if (!names.every(name => typeof name === 'string' && !PACKAGE_INPUTS.test(name) && !Object.hasOwn(plan.files, name))) return null;
+  return { ...plan, base: main };
+}
+
 async function openPullRequest({ plan, request, owner = 'JGrunander' }) {
   validatePlan(plan);
   const open = [];
@@ -362,7 +378,10 @@ async function openPullRequest({ plan, request, owner = 'JGrunander' }) {
   const earlier = await request('/pulls?state=all&head=' + encodeURIComponent(owner + ':' + branch));
   if (earlier.length) return { state: earlier[0].merged_at ? 'already-merged' : 'closed-pr-needs-decision', pr: earlier[0].number, wrote: false };
   const readMain = async () => (await request('/git/ref/heads/main')).object.sha;
-  if (await readMain() !== plan.base) return { state: 'main-moved', wrote: false };
+  const main = await readMain();
+  demand(sha(main), 'Main revision not readable');
+  plan = await currentBase({ plan, main, request });
+  if (!plan) return { state: 'main-moved', wrote: false };
   const baseCommit = await request('/git/commits/' + plan.base);
   const tree = await request('/git/trees', 'POST', {
     base_tree: baseCommit.tree.sha,

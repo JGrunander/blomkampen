@@ -233,15 +233,16 @@ function preparedPlan() {
   const input = world();
   return r.buildPlan({ base, language: 'sv', rows: r.selectClues(input).ready, files: { [r.reviewPath('sv')]: 'nytt' } });
 }
-function github({ main = base, open = [], earlier = [], branch = null, commits = {}, moveAfterCommit = false } = {}) {
+function github({ main = base, open = [], earlier = [], branch = null, commits = {}, moveAfterCommit = false, compare = {} } = {}) {
   const calls = [];
   const request = async (route, method = 'GET', body) => {
     calls.push([method, route, body]);
     if (route.startsWith('/pulls?state=open')) return open;
     if (route.startsWith('/pulls?state=all')) return earlier;
     if (route === '/git/ref/heads/main') return { object: { sha: moveAfterCommit && calls.some(c => c[1] === '/git/commits') ? 'd'.repeat(40) : main } };
+    if (route.startsWith('/compare/')) return compare;
     if (route.startsWith('/git/ref/heads/clue-intake/')) return branch;
-    if (route === '/git/commits/' + base) return { tree: { sha: '1'.repeat(40) } };
+    if (route === '/git/commits/' + base || route === '/git/commits/' + main) return { tree: { sha: '1'.repeat(40) } };
     if (route.startsWith('/git/commits/')) return commits[route.split('/').at(-1)];
     if (route === '/git/trees') return { sha: '2'.repeat(40) };
     if (route === '/git/commits') return { sha: '3'.repeat(40) };
@@ -278,6 +279,32 @@ test('nothing is written when a PR exists, was closed or merged, or main moved',
   const moving = github({ moveAfterCommit: true });
   assert.equal((await r.openPullRequest({ plan, request: moving.request })).state, 'main-moved');
   assert.ok(!moving.writes().includes('POST /git/refs') && !moving.writes().includes('POST /pulls'));
+});
+
+test('a package survives an unrelated change on main and starts from the new revision', async () => {
+  const main = 'd'.repeat(40), files = [{ filename: 'src/components/HintCard.tsx' }, { filename: 'src/index.css' }];
+  const api = github({ main, compare: { status: 'ahead', files } });
+  const result = await r.openPullRequest({ plan: preparedPlan(), request: api.request });
+  assert.equal(result.state, 'draft-pr-opened');
+  assert.equal(api.calls.filter(c => c[1] === '/compare/' + base + '...' + main).length, 1);
+  assert.deepEqual(api.calls.find(c => c[0] === 'POST' && c[1] === '/git/commits')[2].parents, [main]);
+  const body = api.calls.find(c => c[0] === 'POST' && c[1] === '/pulls')[2].body;
+  assert(body.includes(main) && !body.includes(base));
+});
+for (const [name, compare] of [
+  ['the same clue file', { status: 'ahead', files: [{ filename: r.reviewPath('sv') }] }],
+  ['the word bank', { status: 'ahead', files: [{ filename: 'src/index.css' }, { filename: 'src/content/catalog/entries-00.json' }] }],
+  ['the approvals', { status: 'ahead', files: [{ filename: r.APPROVALS }] }],
+  ['a check', { status: 'ahead', files: [{ filename: 'scripts/build-content.cjs' }] }],
+  ['a file moved from the word bank', { status: 'ahead', files: [{ filename: 'docs/x.json', previous_filename: 'content/source/x.json' }] }],
+  ['the dependencies', { status: 'ahead', files: [{ filename: 'package-lock.json' }] }],
+  ['another history', { status: 'diverged', files: [{ filename: 'src/index.css' }] }],
+  ['too many files to be listed', { status: 'ahead', files: Array.from({ length: 300 }, (_, i) => ({ filename: 'src/' + i })) }],
+  ['an unreadable answer', {}],
+]) test('a package starts over when main moved with ' + name, async () => {
+  const api = github({ main: 'd'.repeat(40), compare });
+  assert.equal((await r.openPullRequest({ plan: preparedPlan(), request: api.request })).state, 'main-moved');
+  assert.deepEqual(api.writes(), []);
 });
 
 test('a retry reuses the exact interrupted branch and refuses a different one', async () => {

@@ -1,4 +1,5 @@
 'use strict';
+const { serializeQueue } = require('./central-queue-format.cjs');
 
 const { createHash } = require('node:crypto');
 const { compareFileTrees, nextPackage, imagePullIdentity } = require('./central-publication.cjs');
@@ -126,7 +127,7 @@ async function adoptImagePackage({ read, readQueue, readMain, writeQueue, reposi
           throw new InvalidImagePackage('conflicting-publication-identity');
         }
         const body = note.body.replace(jsonBlock, () =>
-          '```json\n' + JSON.stringify(updatedQueue, null, 2) + '\n```');
+          '```json\n' + serializeQueue(updatedQueue) + '\n```');
         check(Buffer.byteLength(body) <= 65536, 'publication-queue-size-limit');
         const [latestNote, latestMain, latestPull] = await Promise.all([
           readQueue(), readMain(), read('/pulls/' + item.pr),
