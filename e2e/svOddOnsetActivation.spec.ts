@@ -22,7 +22,7 @@ const norm=(s:string)=>s.normalize("NFC").toLocaleLowerCase("sv").trim().replace
 type Spoken={text:string;lang:string};
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
  test("Reviewed Swedish odd onset: "+route,async({page})=>{
-  test.setTimeout(65000);
+  test.setTimeout(180000);
   await page.addInitScript(()=>{
    localStorage.setItem("blomkampen.audioIntroSeen","1");
    localStorage.setItem("blomkampen.audioMuted","0");
@@ -47,7 +47,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Välj träning",exact:true}).click();
   await page.getByRole("dialog").locator('[data-practice-mode="oddOnset"]').click();
   await expect(sound).toHaveAttribute("lang","sv");
-  await expect(sound).toHaveAttribute("data-round-count","113");
+  await expect(sound).toHaveAttribute("data-round-count","482");
   const liveIds=(await sound.getAttribute("data-oral-task-ids") ?? "").split(/\s+/u).filter(Boolean);
   const expectedIds=new Set(selection.ids);
   expect(liveIds.filter(id=>expectedIds.has(id)).sort()).toEqual([...expectedIds].sort());
@@ -57,7 +57,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   const next=sound.getByRole("button",{name:"Nästa",exact:true});
   const cards=sound.locator(".sound-play-picture-card"),replays=sound.locator(".sound-play-picture-replay");
   let row:typeof rows[number]|undefined,words:string[]=[];
-  for(let i=0;i<20;i++){
+  for(let i=0,all=Number(await sound.getAttribute("data-round-count"));i<all;i++){
    const before=(await calls()).length;
    await hear.click();
    await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);

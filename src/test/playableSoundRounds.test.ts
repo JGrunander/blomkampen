@@ -1,4 +1,5 @@
 import { isEnglishAddedRound } from "@/content/englishSoundPlayAdditions";
+import { isSwedishAddedRound } from "@/content/swedishSoundPlayAdditions";
 import { APPROVED_OBJECT_SOUND_CLIPS } from "./approvedObjectSoundClips";
 import {objectSound} from "../content/objectSoundPlay";
 import { describe, expect, it } from "vitest";
@@ -24,7 +25,7 @@ describe("the playable sound game", () => {
       for (const mode of ["rhyme", "onset", "blend", "first", "middle", "last"] as const) {
         const base = code === "sv" ? [...soundPlayRounds.filter(round => soundPlayRoundMode(round[0]) === mode), ...(mode === "rhyme" ? reviewedSwedishRhymeRounds() : mode === "first" || mode === "middle" || mode === "last" ? reviewedSwedishMemoryRounds(mode) : [])]
           : code === "en" ? englishRounds(mode) : localRounds(code, mode);
-        const rounds = playableSoundRounds(code, mode).filter(round => !isEnglishAddedRound(round));
+        const rounds = playableSoundRounds(code, mode).filter(round => !isEnglishAddedRound(round) && !isSwedishAddedRound(round));
         const keys = rounds.map(key);
         const distinct = new Set(keys);
         const previous = new Set(base.map(key));
@@ -36,10 +37,11 @@ describe("the playable sound game", () => {
           && options.every(word => Boolean(pictures[word])))).toBe(true);
       }
       if (code === "sv") {
-        const path = playableSoundRounds(code, "all");
+        const earlier = (mode: Parameters<typeof playableSoundRounds>[1]) => playableSoundRounds(code, mode).filter(round => !isSwedishAddedRound(round));
+        const path = earlier("all");
         const stages = ["listen", "rhyme", "sentence", "syllables", "compounds", "removePart", "onset", "oddOnset", "ending", "phonemes"] as const;
         for (const [index, stage] of stages.entries()) {
-          const bank = playableSoundRounds(code, stage);
+          const bank = earlier(stage);
           const course = playableSoundRounds(code, "course");
           expect(course.slice(index * 3, index * 3 + 3)).toEqual(bank.slice(0, 3));
           if (stage === "sentence" || stage === "syllables") {

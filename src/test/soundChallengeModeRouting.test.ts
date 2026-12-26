@@ -1,3 +1,4 @@
+import { addedSwedishRounds } from "@/content/swedishSoundPlayAdditions";
 import { addedEnglishRounds } from "@/content/englishSoundPlayAdditions";
 import { APPROVED_OBJECT_SOUND_CLIPS, EXCLUDED_OBJECT_SOUND_CLIPS } from "./approvedObjectSoundClips";
 import { describe, expect, it } from "vitest";
@@ -22,7 +23,7 @@ import { koreanOddOnsetRounds, koreanRemovePartRounds } from "../content/koreanO
 // The former Finnish fallback assertion predates FiChallenge01 and was false.
 // All twelve supported locales now have authored, active challenge routes.
 const integrated: ReadonlyArray<{ language: ContentLanguage; odd: SoundPlayRound[]; removal: SoundPlayRound[] }> = [
-  { language: "sv", odd: swedishOddOnsetRounds, removal: swedishRemovePartRounds },
+  { language: "sv", odd: [...swedishOddOnsetRounds, ...addedSwedishRounds("oddOnset")], removal: [...swedishRemovePartRounds, ...addedSwedishRounds("removePart")] },
   { language: "en", odd: [...englishOddOnsetRounds, ...addedEnglishRounds("oddOnset")], removal: [...englishRemovePartRounds, ...addedEnglishRounds("removePart")] },
   { language: "fi", odd: finnishOddOnsetRounds, removal: finnishRemovePartRounds },
   { language: "nb", odd: norwegianOddOnsetRounds, removal: norwegianRemovePartRounds },
