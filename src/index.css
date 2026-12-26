@@ -2691,10 +2691,12 @@ button.round-graphite:hover { background: #373841; color: white; }
 }
 /* Dragging has its own round target, centred on the same point. */
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer:has([data-sign-drop-slot]) {
-  --sign-answer-width:var(--sign-answer-height);
+  --sign-answer-ring:calc(var(--sign-answer-height) * 1.15);
+  flex-basis:var(--sign-answer-ring);
+  width:var(--sign-answer-ring); height:var(--sign-answer-ring);
 }
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .sign-drop-target {
-  width:var(--sign-answer-height); height:var(--sign-answer-height);
+  width:var(--sign-answer-ring); height:var(--sign-answer-ring);
 }
 .word-game-shell[data-sign-tablet-layout] .game-area.game-area { margin-top:0; gap:4px; }
 .word-game-shell[data-sign-tablet-layout] .word-game-play-area { width:100%; max-width:100%; }
@@ -2759,8 +2761,8 @@ button.round-graphite:hover { background: #373841; color: white; }
   display:grid;
   place-items:center;
   box-sizing:border-box;
-  width:3rem;
-  height:3rem;
+  width:3.45rem;
+  height:3.45rem;
   border:3px dashed #c49321;
   border-radius:50%;
   background:radial-gradient(circle at 50% 62%,#fffef4 0%,#fff0bd 48%,#fdf3d6 78%);
@@ -2768,7 +2770,7 @@ button.round-graphite:hover { background: #373841; color: white; }
   transition:border-color .15s,background .15s,box-shadow .15s;
 }
 .sign-drop-target > span,
-.sign-drop-target > span.text-success { font-size:1.625rem; line-height:1; font-weight:700; color:#43205d; }
+.sign-drop-target > span.text-success { font-size:1.87rem; line-height:1; font-weight:700; color:#43205d; }
 .sign-drop-target > .sign-drop-placeholder.sign-drop-placeholder {
   color:transparent;
   -webkit-text-fill-color:transparent;
@@ -2787,19 +2789,6 @@ button.round-graphite:hover { background: #373841; color: white; }
   font-weight:800;
   color:#43205d;
   text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff,0 5px 8px #94641466;
-}
-/* A hand shows that the letter is held; it sits below the letter, never on it. */
-.sign-dragged-letter { position:relative; }
-.sign-dragging-hand {
-  position:absolute;
-  left:68%;
-  top:66%;
-  width:2.25rem;
-  height:2.25rem;
-  fill:#fff;
-  stroke:#43205d;
-  stroke-width:1.8;
-  filter:drop-shadow(0 2px 3px #43205d33);
 }
 @media (prefers-reduced-motion: reduce) { .sign-drop-target { transition:none; } }
 

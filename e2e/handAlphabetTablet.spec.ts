@@ -25,15 +25,16 @@ for(const viewport of [{width:768,height:1024},{width:1024,height:768}]){
    const target=host.locator(mode==='drag'?'[data-sign-drop-slot]':'.word-letter-well');
    await expect(target).toHaveCount(1);
    await expect(target).toHaveText('?');
-   await expect(target).toHaveCSS('width',mode==='drag'?'48px':'42px');
-   await expect(target).toHaveCSS('height','48px');
+   await expect(target).toHaveCSS('width',mode==='drag'?'55.1875px':'42px');
+   await expect(target).toHaveCSS('height',mode==='drag'?'55.1875px':'48px');
    const slotSize=await target.evaluate(element=>{
      const style=getComputedStyle(element);
      return {width:Number.parseFloat(style.width),height:Number.parseFloat(style.height)};
    });
    // Typing keeps 75% of the earlier slot; dragging has a round target of the same height.
    expect(slotSize.width).toBe(mode==='drag'?slotSize.height:56*.75);
-   expect(slotSize.height/64).toBe(0.75);
+   // The round drag target is 15 % larger than the typing box (owner decision 26 December).
+   expect(slotSize.height/64).toBeCloseTo(mode==='drag'?0.75*1.15:0.75,2);
    const before=await target.boundingBox();
    const img=page.locator('.sign-character');
    const letter=await page.getByTestId('hand-alphabet-letter').getAttribute('data-letter');
@@ -70,8 +71,8 @@ for(const viewport of [{width:768,height:1024},{width:1024,height:768}]){
    }
    await expect(host.locator('[data-sign-round-answer]')).toContainText(letter!);
    await expect(target).toHaveText(letter!);
-   await expect(target).toHaveCSS('width',mode==='drag'?'48px':'42px');
-   await expect(target).toHaveCSS('height','48px');
+   await expect(target).toHaveCSS('width',mode==='drag'?'55.1875px':'42px');
+   await expect(target).toHaveCSS('height',mode==='drag'?'55.1875px':'48px');
    const after=await target.boundingBox();
    expect(before).not.toBeNull(); expect(after).not.toBeNull();
    for(const axis of ['x','y','width','height'] as const) expect(Math.abs(after![axis]-before![axis])).toBeLessThanOrEqual(2);
@@ -128,8 +129,8 @@ async function verifyDesktopRound(page: Page, mode: 'keyboard' | 'drag', sizeMod
   const target = host.locator(mode==='drag'?'[data-sign-drop-slot]':'.word-letter-well');
   await expect(target).toHaveCount(1);
   await expect(target).toHaveText('?');
-  await expect(target).toHaveCSS('width',mode==='drag'?'48px':'42px');
-  await expect(target).toHaveCSS('height','48px');
+  await expect(target).toHaveCSS('width',mode==='drag'?'55.1875px':'42px');
+  await expect(target).toHaveCSS('height',mode==='drag'?'55.1875px':'48px');
 
   const image = page.locator('.sign-character');
   const letter = await page.getByTestId('hand-alphabet-letter').getAttribute('data-letter');
