@@ -1,0 +1,706 @@
+{
+  "packageId": "sv-compound-picture-inventory-20261226",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "row": 7
+  },
+  "purpose": "Inventering av saknade bildnycklar för sammansatta ord. Inte en bildbeställning eller övningsleverans.",
+  "sourceMain": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+  "count": 97,
+  "comparison": {
+    "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+    "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+    "activeExerciseInventory": "docs/spraklekar/uppgifter-som-finns-sv.json",
+    "activeBlob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+    "method": "Bildnyckel normaliserad vad gäller mellanslag och bindestreck; kontrollerad mot tidigare svenska svar och nyframtaget paket. Möjliga synonymer eller redan befintliga bildfiler behöver granskas före beställning."
+  },
+  "notes": [
+    "Bara inventering, inte ändringsrader, bilder eller färdiga övningar. Inga bilder har skapats.",
+    "Claude kontrollerar möjliga samordningar och redan befintliga motiv, även mellan språk, innan produktion."
+  ],
+  "missingPictures": [
+    {
+      "word": "hundvalp",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "hundvalp"
+    },
+    {
+      "word": "fågelbo",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "fågelbo"
+    },
+    {
+      "word": "hundkoja",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "hundkoja"
+    },
+    {
+      "word": "kaninbur",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "kaninbur"
+    },
+    {
+      "word": "hästsko",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "hästsko"
+    },
+    {
+      "word": "snöboll",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "snöboll"
+    },
+    {
+      "word": "isberg",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "isberg"
+    },
+    {
+      "word": "regnrock",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "regnrock"
+    },
+    {
+      "word": "regndroppe",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "regndroppe"
+    },
+    {
+      "word": "granris",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "granris"
+    },
+    {
+      "word": "tallskog",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "tallskog"
+    },
+    {
+      "word": "trädstam",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "trädstam"
+    },
+    {
+      "word": "trädkoja",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "trädkoja"
+    },
+    {
+      "word": "sandstrand",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "sandstrand"
+    },
+    {
+      "word": "vattenflaska",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "vattenflaska"
+    },
+    {
+      "word": "vattenhjul",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "vattenhjul"
+    },
+    {
+      "word": "badring",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "badring"
+    },
+    {
+      "word": "matskål",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "matskål"
+    },
+    {
+      "word": "matkniv",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "matkniv"
+    },
+    {
+      "word": "smörkniv",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "smörkniv"
+    },
+    {
+      "word": "osthyvel",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "osthyvel"
+    },
+    {
+      "word": "ostmacka",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "ostmacka"
+    },
+    {
+      "word": "ostsmörgås",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "ostsmörgås"
+    },
+    {
+      "word": "tomatsås",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "tomatsås"
+    },
+    {
+      "word": "chokladsås",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "chokladsås"
+    },
+    {
+      "word": "bananskal",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "bananskal"
+    },
+    {
+      "word": "apelsinskal",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "apelsinskal"
+    },
+    {
+      "word": "citronskal",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "citronskal"
+    },
+    {
+      "word": "citronsaft",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "citronsaft"
+    },
+    {
+      "word": "äggskal",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "äggskal"
+    },
+    {
+      "word": "äggkopp",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "äggkopp"
+    },
+    {
+      "word": "mjölkpaket",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "mjölkpaket"
+    },
+    {
+      "word": "mjölkglas",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "mjölkglas"
+    },
+    {
+      "word": "kaffekopp",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "kaffekopp"
+    },
+    {
+      "word": "kaffesked",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "kaffesked"
+    },
+    {
+      "word": "glasflaska",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "glasflaska"
+    },
+    {
+      "word": "tandkräm",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "tandkräm"
+    },
+    {
+      "word": "tandläkare",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "tandläkare"
+    },
+    {
+      "word": "tandtråd",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "tandtråd"
+    },
+    {
+      "word": "handduk",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "handduk"
+    },
+    {
+      "word": "handväska",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "handväska"
+    },
+    {
+      "word": "handtvål",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "handtvål"
+    },
+    {
+      "word": "fotled",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "fotled"
+    },
+    {
+      "word": "fotsteg",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "fotsteg"
+    },
+    {
+      "word": "nagelsax",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "nagelsax"
+    },
+    {
+      "word": "ögonfrans",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "ögonfrans"
+    },
+    {
+      "word": "ögonbryn",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "ögonbryn"
+    },
+    {
+      "word": "benskydd",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "benskydd"
+    },
+    {
+      "word": "sommarhatt",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "sommarhatt"
+    },
+    {
+      "word": "julljus",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "julljus"
+    },
+    {
+      "word": "julgodis",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "julgodis"
+    },
+    {
+      "word": "godispåse",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "godispåse"
+    },
+    {
+      "word": "godisskål",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "godisskål"
+    },
+    {
+      "word": "popcornskål",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "popcornskål"
+    },
+    {
+      "word": "paketsnöre",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "paketsnöre"
+    },
+    {
+      "word": "presentpapper",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "presentpapper"
+    },
+    {
+      "word": "presentkort",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "presentkort"
+    },
+    {
+      "word": "presentpåse",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "presentpåse"
+    },
+    {
+      "word": "färgkrita",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "färgkrita"
+    },
+    {
+      "word": "kulpenna",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "kulpenna"
+    },
+    {
+      "word": "läsglasögon",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "läsglasögon"
+    },
+    {
+      "word": "läslampa",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "läslampa"
+    },
+    {
+      "word": "ljusstake",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "ljusstake"
+    },
+    {
+      "word": "ljusslinga",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "ljusslinga"
+    },
+    {
+      "word": "väggklocka",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "väggklocka"
+    },
+    {
+      "word": "fönsterbräda",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "fönsterbräda"
+    },
+    {
+      "word": "fönsterglas",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "fönsterglas"
+    },
+    {
+      "word": "fönsterputs",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "fönsterputs"
+    },
+    {
+      "word": "dörrnyckel",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "dörrnyckel"
+    },
+    {
+      "word": "husnyckel",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "husnyckel"
+    },
+    {
+      "word": "bilhjul",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "bilhjul"
+    },
+    {
+      "word": "cykelhjul",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "cykelhjul"
+    },
+    {
+      "word": "tågräls",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "tågräls"
+    },
+    {
+      "word": "tågbiljett",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "tågbiljett"
+    },
+    {
+      "word": "bussbiljett",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "bussbiljett"
+    },
+    {
+      "word": "flygbiljett",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "flygbiljett"
+    },
+    {
+      "word": "rymdraket",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "rymdraket"
+    },
+    {
+      "word": "rymdskepp",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "rymdskepp"
+    },
+    {
+      "word": "raketmotor",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "raketmotor"
+    },
+    {
+      "word": "polisstation",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "polisstation"
+    },
+    {
+      "word": "polishund",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "polishund"
+    },
+    {
+      "word": "postpaket",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "postpaket"
+    },
+    {
+      "word": "sopkvast",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "sopkvast"
+    },
+    {
+      "word": "lektält",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "lektält"
+    },
+    {
+      "word": "pusselbit",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "pusselbit"
+    },
+    {
+      "word": "badmintonracket",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "badmintonracket"
+    },
+    {
+      "word": "golfklubba",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "golfklubba"
+    },
+    {
+      "word": "hockeyklubba",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "hockeyklubba"
+    },
+    {
+      "word": "simglasögon",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "simglasögon"
+    },
+    {
+      "word": "skateboardramp",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "skateboardramp"
+    },
+    {
+      "word": "örnbo",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "örnbo"
+    },
+    {
+      "word": "nyckelring",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "nyckelring"
+    },
+    {
+      "word": "trollkarl",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "trollkarl"
+    },
+    {
+      "word": "trollstav",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "trollstav"
+    },
+    {
+      "word": "guldkrona",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "guldkrona"
+    },
+    {
+      "word": "påfågelfjäder",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "påfågelfjäder"
+    },
+    {
+      "word": "ballongsnöre",
+      "language": "sv",
+      "status": "cannot-find-picture-key",
+      "source": "Sammansättning i svensk redaktionell kandidatinventering; ingen ny uppgift skapad.",
+      "motif": "ballongsnöre"
+    }
+  ]
+}
