@@ -27,6 +27,7 @@ import {swedishOddOnsetRounds,swedishRemovePartRounds} from "./swedishOralChalle
 import {swedishProgressiveBlendRounds} from "./soundPlayAdaptive";
 import {englishOddOnsetRounds,englishRemovePartRounds} from "./englishOralChallenges";
 import {addedEnglishRounds} from "./englishSoundPlayAdditions";
+import {addedSwedishRounds} from "./swedishSoundPlayAdditions";
 import {finnishOddOnsetRounds,finnishRemovePartRounds} from "./finnishOralChallenges";
 import {norwegianOddOnsetRounds,norwegianRemovePartRounds} from "./norwegianOralChallenges";
 import {danishOddOnsetRounds,danishRemovePartRounds} from "./danishOralChallenges";
@@ -334,7 +335,7 @@ function existingSoundPlayRounds(language: ContentLanguage, mode: PracticeMode):
 export function playableSoundRounds(language:ContentLanguage,mode:PracticeMode,categoryId?:string):SoundPlayRound[]{
   // English: every exercise with its reviewed additions, in the same order in mixed practice.
   const english = (kind: PracticeMode) => [...existingSoundPlayRounds("en",kind),...addedEnglishRounds(kind)];
-  const rounds = language !== "en" ? existingSoundPlayRounds(language,mode) : mode === "all" || mode === "course"
+  const rounds = language === "sv" ? [...existingSoundPlayRounds("sv",mode),...addedSwedishRounds(mode)] : language !== "en" ? existingSoundPlayRounds(language,mode) : mode === "all" || mode === "course"
     ? (["listen","rhyme","sentence","syllables","compounds","removePart","onset","oddOnset","ending"] as const).flatMap(english) : english(mode);
   return mergeApprovedCountRounds(rounds,approvedSoundPlayBankEntries,language,mode,categoryId);
 }
