@@ -2694,7 +2694,7 @@ button.round-graphite:hover { background: #373841; color: white; }
   --sign-answer-width:var(--sign-answer-height);
 }
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .sign-drop-target {
-  width:var(--sign-answer-height); height:var(--sign-answer-height);
+  width:calc(var(--sign-answer-height) * 1.15); height:calc(var(--sign-answer-height) * 1.15);
 }
 .word-game-shell[data-sign-tablet-layout] .game-area.game-area { margin-top:0; gap:4px; }
 .word-game-shell[data-sign-tablet-layout] .word-game-play-area { width:100%; max-width:100%; }
@@ -2759,8 +2759,8 @@ button.round-graphite:hover { background: #373841; color: white; }
   display:grid;
   place-items:center;
   box-sizing:border-box;
-  width:3rem;
-  height:3rem;
+  width:3.45rem;
+  height:3.45rem;
   border:3px dashed #c49321;
   border-radius:50%;
   background:radial-gradient(circle at 50% 62%,#fffef4 0%,#fff0bd 48%,#fdf3d6 78%);
@@ -2768,7 +2768,7 @@ button.round-graphite:hover { background: #373841; color: white; }
   transition:border-color .15s,background .15s,box-shadow .15s;
 }
 .sign-drop-target > span,
-.sign-drop-target > span.text-success { font-size:1.625rem; line-height:1; font-weight:700; color:#43205d; }
+.sign-drop-target > span.text-success { font-size:1.87rem; line-height:1; font-weight:700; color:#43205d; }
 .sign-drop-target > .sign-drop-placeholder.sign-drop-placeholder {
   color:transparent;
   -webkit-text-fill-color:transparent;
