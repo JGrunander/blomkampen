@@ -19,7 +19,7 @@ ChatGPT slår inte ihop något, öppnar inga PR:er, ändrar inte kod, flöden el
 | Nr | Vad | Antal | Körning |
 |---:|---|---:|---|
 | 1 | Skriv om de underkända ledtrådarna i LEDTRADSGRANSKNING.md | 37 | :16 |
-| 2 | Bilder: 18 till nya ljud, plus Boll och Kniv | 20 | på beställning |
+| 2 | Bilder: 18 till nya ljud, plus Boll och Kniv | 20 | :00, se BILDLISTA.md |
 | 3 | Engelska Nybörjare, från 50 till 150 | 100 | :46 |
 | 4 | Lista över svenska ord som saknas på engelska. Jämför betydelsen, inte bara id | räknas | :16 |
 | 5 | Skriv de engelska orden, med direkt och vag ledtråd | högst 50 per paket | :16 |
@@ -43,8 +43,9 @@ Gör inte: sortera ledtrådsgrenar (klart), föreslå nytt till de 42 ledtrådar
 |---|---|
 | :16 huvudspelet | jämna timmar |
 | :46 Språklekar | udda timmar |
+| :00 bilder, högst fem per körning, bara från BILDLISTA.md | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
-| :30, :00 bilder, :09, :25, :06 | pausade |
+| :30, :09, :25, :06 | pausade |
 
 Varje körning läser den här listan, tar ett paket och gör klart det. Väntar redan tre paket på Joakim skapas inget nytt. Avsluta med: klart, kvar, behöver Joakims ja.
 
