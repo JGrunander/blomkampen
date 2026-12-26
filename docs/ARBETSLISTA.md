@@ -30,11 +30,12 @@ Ta alltid första raden med ditt namn som inte är klar. En rad har **en** ägar
 | 6 | Språklekar | Svenska Sista ljudet: 40 nya | **ChatGPT :46** | |
 | 7 | Språklekar | Lista på bilder som saknas för fler sammansatta ord, svenska och engelska. Bara listan, inga bilder | **ChatGPT :46** | |
 | 8 | Språklekar | Svenska övningar från 250 till 500, samma ordning som 1–6 | **ChatGPT :46** | |
-| 21 | Blomkampen | Gå igenom `docs/blomkampen/ord-utan-par.json` (87 svenska, 135 engelska). Skriv vilka som är samma ord på båda språken, till exempel SPRANG och RAN | **ChatGPT :16** | Börja här |
-| 22 | Blomkampen | Skriv ordet på det andra språket för dem som verkligen saknar par, med direkt och vag ledtråd | **ChatGPT :16** | |
-| 23 | Nybörjare | Jämför de 150 svenska och 150 engelska orden (50 engelska i spelet, 100 i #750). Lista fel, för svåra ord och ledtrådar som avslöjar svaret | **ChatGPT :16** | |
-| 24 | Blomkampen | Läs alla engelska ledtrådar, 50 ord per paket. Föreslå bara ändring där ledtråden är fel, för svår eller avslöjar svaret | **ChatGPT :16** | |
-| 25 | Blomkampen | Samma sak för de svenska | **ChatGPT :16** | |
+| 21 | Blomkampen | Ledtrådar som maskinen har flaggat, `docs/blomkampen/ledtradar-att-titta-pa.json`: rätta dem som avslöjar svaret, är för korta eller för långa | **ChatGPT :16** | Börja här |
+| 22 | Blomkampen | Läs **alla** svenska ledtrådar, direkt och vag, 50 ord per paket. Följ "Så ska en ledtråd vara" | **ChatGPT :16** | 1 058 ord |
+| 23 | Blomkampen | Samma sak för alla engelska | **ChatGPT :16** | 1 106 ord |
+| 24 | Nybörjare | Jämför de 150 svenska och 150 engelska orden (50 engelska i spelet, 100 i #750). Rätta fel, för svåra ord och svaga ledtrådar | **ChatGPT :16** | |
+| 25 | Blomkampen | Gå igenom `docs/blomkampen/ord-utan-par.json`: vilka är samma ord på båda språken, till exempel SPRANG och RAN? Skriv ordet på det andra språket för resten | **ChatGPT :16** | |
+| 26 | Alla | Slutkontroll: läsa stickprov ur varje paket, provspela och bocka av mot stora listan | **Claude** | Löpande |
 | 11 | Språklekar | Engelska äldre utkast: granska och lägga in (upp till cirka 1 800) | **Claude** | Näst på tur |
 | 12 | Språklekar | 77 svenska äldre utkast: granska och lägga in | **Claude** | |
 | 13 | Nybörjare | 100 engelska övningar: granska och lägga in | **Claude** | |
@@ -44,6 +45,21 @@ Ta alltid första raden med ditt namn som inte är klar. En rad har **en** ägar
 | 18 | Språklekar | Svenska Ljuda ihop: bestämma hur ljuden ska läsas. Sedan skriver ChatGPT 236 | **Claude** | |
 
 **ChatGPT:s två körningar behålls (Joakim 26 december kl. 19.40):** :16 arbetar med Blomkampen och Nybörjare, :46 med Språklekar. Båda arbetar **bara med svenska och engelska** tills de är helt klara. Inget arbete på andra språk, inte ens utkast.
+
+### Så ska en ledtråd vara (Joakim 26 december kl. 19.42: hög nivå, så att barnen förstår)
+
+| | Direkt (lätt) | Vag (svårare) |
+|---|---|---|
+| **Uppgift** | Säger rakt ut vad det är eller gör | Ger en annan väg till svaret, som man kan tänka ut |
+| **Exempel, HUND** | Ett djur som skäller och viftar på svansen. | Den vill gärna följa med ut och nosa på allt. |
+
+- Ett barn på 7–9 år ska förstå varje ord i ledtråden. Är ledtråden svårare än svaret är den fel.
+- En mening, ungefär 5–14 ord. Inga poetiska gåtor och ingen faktakunskap som barn inte har.
+- Ledtråden får inte innehålla svaret, en del av det eller ett ord med samma stam.
+- Den ska peka på **ett** ord. Passar ledtråden lika bra på ett annat vanligt ord är den fel.
+- Direkt och vag ska säga olika saker. Den vaga ska gå att lösa med några bokstäver på plats.
+- Sakligt rätt, naturligt språk, och samma betydelse på svenska och engelska.
+- Ändra bara det som blir tydligt bättre. En bra ledtråd ska stå kvar.
 
 Reglerna för nya uppgifter står under "Vägen till 500".
 
