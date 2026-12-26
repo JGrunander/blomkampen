@@ -3,7 +3,7 @@ import KeyboardLayoutToggle from './KeyboardLayoutToggle';
 import type { ReactNode } from 'react';
 import { createPortal } from "react-dom";
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
-import { ArrowLeft, Pointer } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import CircularArrowsSvg from "./CircularArrowsSvg";
 import { Language } from "./LanguageSelector";
@@ -209,11 +209,11 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
     activePointer.current = e.pointerId;
     e.currentTarget.setPointerCapture?.(e.pointerId);
     if (!alphabetRound) { setDragState({ letter, x: e.clientX, y: e.clientY }); return; }
-    // Pick up the letter a little larger than it looks on the key, including the game's zoom.
+    // Pick up the letter much larger than on the key, so a finger does not hide it.
     const key = e.currentTarget as HTMLElement;
     const scale = key.offsetWidth > 0 ? key.getBoundingClientRect().width / key.offsetWidth : 1;
     const size = Number.parseFloat(getComputedStyle(key).fontSize) || 24;
-    setDragState({ letter, x: e.clientX, y: e.clientY, fontSize: Math.max(40, size * scale * 1.25) });
+    setDragState({ letter, x: e.clientX, y: e.clientY, fontSize: Math.min(140, Math.max(88, size * scale * 2.5)) });
   }, [gameOver, word, filledSlots, guessedLetters, alphabetRound]);
 
   const getButtonStyle = (letter: string) => {
@@ -404,7 +404,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
           style={{ left: dragState.x, top: dragState.y, transform: "translate(-50%, -50%)", cursor: "none" }}
         >
           {alphabetRound ? <span data-sign-dragged-letter="" className="sign-dragged-letter"
-            style={{ fontSize: dragState.fontSize }}>{dragState.letter}<Pointer aria-hidden="true" className="sign-dragging-hand" /></span>
+            style={{ fontSize: dragState.fontSize }}>{dragState.letter}</span>
           : <div className={`${sizes.ghost} rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold flex items-center justify-center shadow-2xl border-2 border-primary scale-110`}>
             {dragState.letter}
           </div>}

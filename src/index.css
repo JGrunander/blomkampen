@@ -2788,19 +2788,6 @@ button.round-graphite:hover { background: #373841; color: white; }
   color:#43205d;
   text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff,0 5px 8px #94641466;
 }
-/* A hand shows that the letter is held; it sits below the letter, never on it. */
-.sign-dragged-letter { position:relative; }
-.sign-dragging-hand {
-  position:absolute;
-  left:68%;
-  top:66%;
-  width:2.25rem;
-  height:2.25rem;
-  fill:#fff;
-  stroke:#43205d;
-  stroke-width:1.8;
-  filter:drop-shadow(0 2px 3px #43205d33);
-}
 @media (prefers-reduced-motion: reduce) { .sign-drop-target { transition:none; } }
 
 /* Språklekar (A29, owner decisions 19 and 25 December): the exercise comes first
