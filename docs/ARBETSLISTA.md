@@ -416,7 +416,7 @@ Räknas om vid vridning, byte av övning eller språk och helskärm. Egen zoom g
 
 ## Filmer och förklaringar (Joakim 26 december kl. 16.07)
 
-**BESTÄLLT 27/12 kl. 00.29 (Joakim):** hela beställningen ligger i `docs/blomkampen/paket/F01-filmer-och-om-spelet.md`. Det är ett eget arbete vid sidan av :16, :46 och :00. Ordning: T01 texter, F00 manus (stopp), F01 (stopp), F02–F04. Texter, bilder och manus visas för Joakim innan något byts.
+**BESTÄLLT 27/12 kl. 00.29 (Joakim):** hela beställningen ligger i `docs/blomkampen/paket/F01-filmer-och-om-spelet.md`. Det är ett eget arbete vid sidan av :16, :46 och :00. Allt görs klart utan stopp (Joakim kl. 00.37): T01 texter, F00 manus, F01–F05 filmer. Joakim tittar innan något byts i spelet. Texter, bilder och manus visas för Joakim innan något byts.
 
 - [ ] Gå igenom de tre filmerna som finns: Blomkampen, Språklekar och Lärarläge (`public/*-demo.mp4`). De visar äldre utseende.
 - [ ] Gå igenom förklaringarna i spelet: Om spelet (`aboutGame.ts`), Om lärarläget (`aboutTeacher.ts`) och hjälpen i Språklekar (`soundPlayHelpCopy.ts`).

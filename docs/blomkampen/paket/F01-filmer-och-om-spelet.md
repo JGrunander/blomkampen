@@ -4,14 +4,20 @@ Beställd av Joakim 27 december 2026. Svenska och engelska. Detta är ett eget a
 
 **Varför:** dagens texter är korta och delvis gamla. Dagens filmer är 30 sekunder, tysta, tecknade och 768 × 432 med fem bilder i sekunden. De visar inte det riktiga spelet, och en av dem kallar Språklekar för "Bornholmslek". De nya ska vara utförliga, visa spelet som det är nu och hålla hög kvalitet.
 
-## Ordning och stopp
+## Ordning: allt görs klart utan stopp
 
-| Steg | Vad | Sedan |
-|---|---|---|
-| 1 | **T01** Alla texter, svenska och engelska | Lämna in och fortsätt direkt med steg 2 |
-| 2 | **F00** Manus och bildmanus till alla fyra filmerna, svenska och engelska | **STOPP.** Joakim läser och säger ja |
-| 3 | **F01** Filmen om Blomkampen, bara svenska | **STOPP.** Joakim tittar och säger ja till stilen |
-| 4 | **F02–F04** De andra tre på svenska, sedan alla fyra på engelska | Joakim tittar före publicering |
+Joakim 27 december kl. 00.37: ChatGPT gör hela partiet redo. Vänta inte på svar mellan stegen.
+
+| Steg | Vad |
+|---|---|
+| 1 | **T01** Alla sex texter, svenska och engelska |
+| 2 | **F00** Manus och bildmanus till alla fyra filmerna, svenska och engelska |
+| 3 | **F01** Filmen om Blomkampen på svenska. Gå igenom den mot kontrollistan och rätta. Den blir mall för resten |
+| 4 | **F02–F04** De andra tre på svenska |
+| 5 | **F05** Alla fyra på engelska |
+| 6 | **Slutleverans** Allt samlat, med en kort sammanfattning |
+
+Lämna varje steg så fort det är klart, så att inget försvinner. Är något oklart: välj det som stämmer bäst med det publicerade spelet, skriv upp valet och fortsätt. Räcker inte ett arbetspass fortsätter nästa där det förra slutade.
 
 ## Fakta: så här fungerar spelet
 
@@ -136,9 +142,9 @@ På engelska byter film 4 riktning: svenska elever är inte målgruppen, så anv
 - Svenska och engelska skrivs var för sig.
 - Skriv den så att den kan läsas av en talsyntes: inga förkortningar, inga tecken som måste tolkas.
 
-**Lämnas:** gren `drafts/films/F00-20261227`, fil `docs/content-review/drafts/films/F00-20261227.md` och samma scener i `F00-20261227.json` med fälten `film`, `language`, `scene`, `start`, `end`, `screen`, `action`, `narration`, `caption`. Skriv också manuset direkt till Joakim i chatten.
+**Lämnas:** gren `drafts/films/F00-20261227`, fil `docs/content-review/drafts/films/F00-20261227.md` och samma scener i `F00-20261227.json` med fälten `film`, `language`, `scene`, `start`, `end`, `screen`, `action`, `narration`, `caption`. Fortsätt sedan direkt med filmerna.
 
-## F01–F04 – Filmerna
+## F01–F05 – Filmerna
 
 **Bild**
 - Riktig skärminspelning av https://bkse.pages.dev. Inga tecknade kopior och inga AI-bilder av spelet.
@@ -165,7 +171,7 @@ På engelska byter film 4 riktning: svenska elever är inte målgruppen, så anv
 - `scener.json` med de faktiska tiderna, `narration` och `caption`
 - `manifest.json` med filnamn, storlek, längd, sha256, inspelningsdatum och värdet `commit` från https://bkse.pages.dev/build-info.json
 
-Kan du inte spela in skärmen i den kvaliteten: säg det direkt i steg 2. Lämna då bara manus och bildmanus, så spelar Claude in. Lämna inte en sämre ersättning.
+Prova inspelningen med tio sekunder före steg 2. Går det inte att spela in i den kvaliteten: skriv det i leveransen, gör T01 och F00 helt klara och lägg till exakta klick, ord och väntetider i bildmanuset, så att Claude kan spela in direkt efter det. Lämna inte en sämre ersättning.
 
 ## Egen kontroll före varje leverans
 
