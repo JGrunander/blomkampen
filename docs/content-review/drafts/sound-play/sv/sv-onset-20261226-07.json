@@ -1,0 +1,3985 @@
+{
+  "packageId": "sv-onset-20261226-07",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+  "sourceRuntime": {
+    "path": "src/content/swedishSoundPlayWords.ts",
+    "blob": "015d126ed4cb04888f382e2377e314333d293ad5",
+    "field": "onset"
+  },
+  "pictureBank": {
+    "path": "src/content/swedishListeningPictures.json",
+    "blob": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "allowedWordsRef": "nav/arbetslista",
+    "allowedWordsPath": "docs/spraklekar/ord-med-bild-sv.json",
+    "allowedWordsBlob": "976fe1210552422442d000f36cf24280233eb3da"
+  },
+  "sourceInventory": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+    "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff"
+  },
+  "notes": [
+    "Rad 8, etapp 250–500, Första ljudet. Materialet bygger vidare på 56 befintliga och 194 tidigare sparade uppgifter. Inga nya engelska övningar, ljud eller kodändringar. Uttal redaktionellt granskat, inte provlyssnat på TTS."
+  ],
+  "exercises": [
+    {
+      "id": "sv-onset-nav-20261226-295",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "sjuk",
+        "answer": "choklad",
+        "initialSound": "ɧ",
+        "distractors": [
+          {
+            "word": "kamel",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /ɧ/."
+          },
+          {
+            "word": "fiol",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /ɧ/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som sjuk?",
+      "cue": "sjuk",
+      "answer": "choklad",
+      "options": [
+        "choklad",
+        "kamel",
+        "fiol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "sjuk och choklad börjar båda med /ɧ/. kamel börjar med /k/ och fiol med /f/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som sjuk?",
+      "round": [
+        "Vilket ord börjar med samma ljud som sjuk?",
+        "choklad",
+        [
+          "choklad",
+          "kamel",
+          "fiol"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "sjuk",
+        "answer": "choklad",
+        "initialSound": "ɧ",
+        "distractors": [
+          {
+            "word": "kamel",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /ɧ/."
+          },
+          {
+            "word": "fiol",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /ɧ/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /ɧ/ i frågeord och facit. De andra alternativen börjar med /k/ och /f/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-296",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "tjur",
+        "answer": "köttbit",
+        "initialSound": "ɕ",
+        "distractors": [
+          {
+            "word": "ris",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /ɕ/."
+          },
+          {
+            "word": "noshörning",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /ɕ/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som tjur?",
+      "cue": "tjur",
+      "answer": "köttbit",
+      "options": [
+        "ris",
+        "noshörning",
+        "köttbit"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "tjur och köttbit börjar båda med /ɕ/. ris börjar med /r/ och noshörning med /n/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som tjur?",
+      "round": [
+        "Vilket ord börjar med samma ljud som tjur?",
+        "köttbit",
+        [
+          "ris",
+          "noshörning",
+          "köttbit"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "tjur",
+        "answer": "köttbit",
+        "initialSound": "ɕ",
+        "distractors": [
+          {
+            "word": "ris",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /ɕ/."
+          },
+          {
+            "word": "noshörning",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /ɕ/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /ɕ/ i frågeord och facit. De andra alternativen börjar med /r/ och /n/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-297",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "blåbär",
+        "answer": "boll",
+        "initialSound": "b",
+        "distractors": [
+          {
+            "word": "dator",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /b/."
+          },
+          {
+            "word": "flöjt",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /b/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som blåbär?",
+      "cue": "blåbär",
+      "answer": "boll",
+      "options": [
+        "flöjt",
+        "boll",
+        "dator"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "blåbär och boll börjar båda med /b/. dator börjar med /d/ och flöjt med /f/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som blåbär?",
+      "round": [
+        "Vilket ord börjar med samma ljud som blåbär?",
+        "boll",
+        [
+          "flöjt",
+          "boll",
+          "dator"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "blåbär",
+        "answer": "boll",
+        "initialSound": "b",
+        "distractors": [
+          {
+            "word": "dator",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /b/."
+          },
+          {
+            "word": "flöjt",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /b/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /b/ i frågeord och facit. De andra alternativen börjar med /d/ och /f/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-298",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "däck",
+        "answer": "drake",
+        "initialSound": "d",
+        "distractors": [
+          {
+            "word": "klubba",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /d/."
+          },
+          {
+            "word": "mjölk",
+            "initialSound": "m",
+            "whyWrong": "/m/ är inte /d/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som däck?",
+      "cue": "däck",
+      "answer": "drake",
+      "options": [
+        "drake",
+        "klubba",
+        "mjölk"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "däck och drake börjar båda med /d/. klubba börjar med /k/ och mjölk med /m/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som däck?",
+      "round": [
+        "Vilket ord börjar med samma ljud som däck?",
+        "drake",
+        [
+          "drake",
+          "klubba",
+          "mjölk"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "däck",
+        "answer": "drake",
+        "initialSound": "d",
+        "distractors": [
+          {
+            "word": "klubba",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /d/."
+          },
+          {
+            "word": "mjölk",
+            "initialSound": "m",
+            "whyWrong": "/m/ är inte /d/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /d/ i frågeord och facit. De andra alternativen börjar med /k/ och /m/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-299",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "fakta",
+        "answer": "fiol",
+        "initialSound": "f",
+        "distractors": [
+          {
+            "word": "regn",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /f/."
+          },
+          {
+            "word": "skepp",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /f/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som fakta?",
+      "cue": "fakta",
+      "answer": "fiol",
+      "options": [
+        "regn",
+        "skepp",
+        "fiol"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "fakta och fiol börjar båda med /f/. regn börjar med /r/ och skepp med /ɧ/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som fakta?",
+      "round": [
+        "Vilket ord börjar med samma ljud som fakta?",
+        "fiol",
+        [
+          "regn",
+          "skepp",
+          "fiol"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "fakta",
+        "answer": "fiol",
+        "initialSound": "f",
+        "distractors": [
+          {
+            "word": "regn",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /f/."
+          },
+          {
+            "word": "skepp",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /f/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /f/ i frågeord och facit. De andra alternativen börjar med /r/ och /ɧ/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-300",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "gåva",
+        "answer": "gris",
+        "initialSound": "g",
+        "distractors": [
+          {
+            "word": "kärleksbrev",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /g/."
+          },
+          {
+            "word": "kuvert",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /g/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som gåva?",
+      "cue": "gåva",
+      "answer": "gris",
+      "options": [
+        "kuvert",
+        "gris",
+        "kärleksbrev"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "gåva och gris börjar båda med /g/. kärleksbrev börjar med /ɕ/ och kuvert med /k/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som gåva?",
+      "round": [
+        "Vilket ord börjar med samma ljud som gåva?",
+        "gris",
+        [
+          "kuvert",
+          "gris",
+          "kärleksbrev"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "gåva",
+        "answer": "gris",
+        "initialSound": "g",
+        "distractors": [
+          {
+            "word": "kärleksbrev",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /g/."
+          },
+          {
+            "word": "kuvert",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /g/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /g/ i frågeord och facit. De andra alternativen börjar med /ɕ/ och /k/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-301",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "halv",
+        "answer": "handske",
+        "initialSound": "h",
+        "distractors": [
+          {
+            "word": "hjul",
+            "initialSound": "j",
+            "whyWrong": "/j/ är inte /h/."
+          },
+          {
+            "word": "tekanna",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /h/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som halv?",
+      "cue": "halv",
+      "answer": "handske",
+      "options": [
+        "handske",
+        "hjul",
+        "tekanna"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "halv och handske börjar båda med /h/. hjul börjar med /j/ och tekanna med /t/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som halv?",
+      "round": [
+        "Vilket ord börjar med samma ljud som halv?",
+        "handske",
+        [
+          "handske",
+          "hjul",
+          "tekanna"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "halv",
+        "answer": "handske",
+        "initialSound": "h",
+        "distractors": [
+          {
+            "word": "hjul",
+            "initialSound": "j",
+            "whyWrong": "/j/ är inte /h/."
+          },
+          {
+            "word": "tekanna",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /h/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /h/ i frågeord och facit. De andra alternativen börjar med /j/ och /t/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-302",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "jul",
+        "answer": "jordgubbe",
+        "initialSound": "j",
+        "distractors": [
+          {
+            "word": "potatis",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /j/."
+          },
+          {
+            "word": "glass",
+            "initialSound": "g",
+            "whyWrong": "/g/ är inte /j/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som jul?",
+      "cue": "jul",
+      "answer": "jordgubbe",
+      "options": [
+        "potatis",
+        "glass",
+        "jordgubbe"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "jul och jordgubbe börjar båda med /j/. potatis börjar med /p/ och glass med /g/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som jul?",
+      "round": [
+        "Vilket ord börjar med samma ljud som jul?",
+        "jordgubbe",
+        [
+          "potatis",
+          "glass",
+          "jordgubbe"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "jul",
+        "answer": "jordgubbe",
+        "initialSound": "j",
+        "distractors": [
+          {
+            "word": "potatis",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /j/."
+          },
+          {
+            "word": "glass",
+            "initialSound": "g",
+            "whyWrong": "/g/ är inte /j/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /j/ i frågeord och facit. De andra alternativen börjar med /p/ och /g/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-303",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "klänning",
+        "answer": "kastrull",
+        "initialSound": "k",
+        "distractors": [
+          {
+            "word": "skidor",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /k/."
+          },
+          {
+            "word": "rosett",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /k/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som klänning?",
+      "cue": "klänning",
+      "answer": "kastrull",
+      "options": [
+        "rosett",
+        "kastrull",
+        "skidor"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "klänning och kastrull börjar båda med /k/. skidor börjar med /ɧ/ och rosett med /r/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som klänning?",
+      "round": [
+        "Vilket ord börjar med samma ljud som klänning?",
+        "kastrull",
+        [
+          "rosett",
+          "kastrull",
+          "skidor"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "klänning",
+        "answer": "kastrull",
+        "initialSound": "k",
+        "distractors": [
+          {
+            "word": "skidor",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /k/."
+          },
+          {
+            "word": "rosett",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /k/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /k/ i frågeord och facit. De andra alternativen börjar med /ɧ/ och /r/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-304",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "lammunge",
+        "answer": "linjal",
+        "initialSound": "l",
+        "distractors": [
+          {
+            "word": "godis",
+            "initialSound": "g",
+            "whyWrong": "/g/ är inte /l/."
+          },
+          {
+            "word": "drake",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /l/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som lammunge?",
+      "cue": "lammunge",
+      "answer": "linjal",
+      "options": [
+        "linjal",
+        "godis",
+        "drake"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "lammunge och linjal börjar båda med /l/. godis börjar med /g/ och drake med /d/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som lammunge?",
+      "round": [
+        "Vilket ord börjar med samma ljud som lammunge?",
+        "linjal",
+        [
+          "linjal",
+          "godis",
+          "drake"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "lammunge",
+        "answer": "linjal",
+        "initialSound": "l",
+        "distractors": [
+          {
+            "word": "godis",
+            "initialSound": "g",
+            "whyWrong": "/g/ är inte /l/."
+          },
+          {
+            "word": "drake",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /l/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /l/ i frågeord och facit. De andra alternativen börjar med /g/ och /d/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-305",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "mus",
+        "answer": "majs",
+        "initialSound": "m",
+        "distractors": [
+          {
+            "word": "noshörning",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /m/."
+          },
+          {
+            "word": "piano",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /m/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som mus?",
+      "cue": "mus",
+      "answer": "majs",
+      "options": [
+        "noshörning",
+        "piano",
+        "majs"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "mus och majs börjar båda med /m/. noshörning börjar med /n/ och piano med /p/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som mus?",
+      "round": [
+        "Vilket ord börjar med samma ljud som mus?",
+        "majs",
+        [
+          "noshörning",
+          "piano",
+          "majs"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "mus",
+        "answer": "majs",
+        "initialSound": "m",
+        "distractors": [
+          {
+            "word": "noshörning",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /m/."
+          },
+          {
+            "word": "piano",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /m/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /m/ i frågeord och facit. De andra alternativen börjar med /n/ och /p/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-306",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "nappflaska",
+        "answer": "nagellack",
+        "initialSound": "n",
+        "distractors": [
+          {
+            "word": "våg",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /n/."
+          },
+          {
+            "word": "kedjor",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /n/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som nappflaska?",
+      "cue": "nappflaska",
+      "answer": "nagellack",
+      "options": [
+        "kedjor",
+        "nagellack",
+        "våg"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "nappflaska och nagellack börjar båda med /n/. våg börjar med /v/ och kedjor med /ɕ/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som nappflaska?",
+      "round": [
+        "Vilket ord börjar med samma ljud som nappflaska?",
+        "nagellack",
+        [
+          "kedjor",
+          "nagellack",
+          "våg"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "nappflaska",
+        "answer": "nagellack",
+        "initialSound": "n",
+        "distractors": [
+          {
+            "word": "våg",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /n/."
+          },
+          {
+            "word": "kedjor",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /n/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /n/ i frågeord och facit. De andra alternativen börjar med /v/ och /ɕ/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-307",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "pilbåge",
+        "answer": "pilot",
+        "initialSound": "p",
+        "distractors": [
+          {
+            "word": "får",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /p/."
+          },
+          {
+            "word": "kaffe",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /p/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som pilbåge?",
+      "cue": "pilbåge",
+      "answer": "pilot",
+      "options": [
+        "pilot",
+        "får",
+        "kaffe"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "pilbåge och pilot börjar båda med /p/. får börjar med /f/ och kaffe med /k/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som pilbåge?",
+      "round": [
+        "Vilket ord börjar med samma ljud som pilbåge?",
+        "pilot",
+        [
+          "pilot",
+          "får",
+          "kaffe"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "pilbåge",
+        "answer": "pilot",
+        "initialSound": "p",
+        "distractors": [
+          {
+            "word": "får",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /p/."
+          },
+          {
+            "word": "kaffe",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /p/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /p/ i frågeord och facit. De andra alternativen börjar med /f/ och /k/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-308",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "ram",
+        "answer": "ros",
+        "initialSound": "r",
+        "distractors": [
+          {
+            "word": "leopard",
+            "initialSound": "l",
+            "whyWrong": "/l/ är inte /r/."
+          },
+          {
+            "word": "vindruva",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /r/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som ram?",
+      "cue": "ram",
+      "answer": "ros",
+      "options": [
+        "leopard",
+        "vindruva",
+        "ros"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "ram och ros börjar båda med /r/. leopard börjar med /l/ och vindruva med /v/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som ram?",
+      "round": [
+        "Vilket ord börjar med samma ljud som ram?",
+        "ros",
+        [
+          "leopard",
+          "vindruva",
+          "ros"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "ram",
+        "answer": "ros",
+        "initialSound": "r",
+        "distractors": [
+          {
+            "word": "leopard",
+            "initialSound": "l",
+            "whyWrong": "/l/ är inte /r/."
+          },
+          {
+            "word": "vindruva",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /r/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /r/ i frågeord och facit. De andra alternativen börjar med /l/ och /v/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-309",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "sko",
+        "answer": "simbyxor",
+        "initialSound": "s",
+        "distractors": [
+          {
+            "word": "tvättbjörn",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /s/."
+          },
+          {
+            "word": "hund",
+            "initialSound": "h",
+            "whyWrong": "/h/ är inte /s/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som sko?",
+      "cue": "sko",
+      "answer": "simbyxor",
+      "options": [
+        "hund",
+        "simbyxor",
+        "tvättbjörn"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "sko och simbyxor börjar båda med /s/. tvättbjörn börjar med /t/ och hund med /h/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som sko?",
+      "round": [
+        "Vilket ord börjar med samma ljud som sko?",
+        "simbyxor",
+        [
+          "hund",
+          "simbyxor",
+          "tvättbjörn"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "sko",
+        "answer": "simbyxor",
+        "initialSound": "s",
+        "distractors": [
+          {
+            "word": "tvättbjörn",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /s/."
+          },
+          {
+            "word": "hund",
+            "initialSound": "h",
+            "whyWrong": "/h/ är inte /s/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /s/ i frågeord och facit. De andra alternativen börjar med /t/ och /h/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-310",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "termometer",
+        "answer": "telefon",
+        "initialSound": "t",
+        "distractors": [
+          {
+            "word": "dragspel",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /t/."
+          },
+          {
+            "word": "ren",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /t/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som termometer?",
+      "cue": "termometer",
+      "answer": "telefon",
+      "options": [
+        "telefon",
+        "dragspel",
+        "ren"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "termometer och telefon börjar båda med /t/. dragspel börjar med /d/ och ren med /r/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som termometer?",
+      "round": [
+        "Vilket ord börjar med samma ljud som termometer?",
+        "telefon",
+        [
+          "telefon",
+          "dragspel",
+          "ren"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "termometer",
+        "answer": "telefon",
+        "initialSound": "t",
+        "distractors": [
+          {
+            "word": "dragspel",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /t/."
+          },
+          {
+            "word": "ren",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /t/ i frågeord och facit. De andra alternativen börjar med /d/ och /r/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-311",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "valhaj",
+        "answer": "vindruva",
+        "initialSound": "v",
+        "distractors": [
+          {
+            "word": "kock",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /v/."
+          },
+          {
+            "word": "fiol",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /v/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som valhaj?",
+      "cue": "valhaj",
+      "answer": "vindruva",
+      "options": [
+        "kock",
+        "fiol",
+        "vindruva"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "valhaj och vindruva börjar båda med /v/. kock börjar med /k/ och fiol med /f/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som valhaj?",
+      "round": [
+        "Vilket ord börjar med samma ljud som valhaj?",
+        "vindruva",
+        [
+          "kock",
+          "fiol",
+          "vindruva"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "valhaj",
+        "answer": "vindruva",
+        "initialSound": "v",
+        "distractors": [
+          {
+            "word": "kock",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /v/."
+          },
+          {
+            "word": "fiol",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /v/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /v/ i frågeord och facit. De andra alternativen börjar med /k/ och /f/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-312",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "sjuka",
+        "answer": "sjukhus",
+        "initialSound": "ɧ",
+        "distractors": [
+          {
+            "word": "regn",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /ɧ/."
+          },
+          {
+            "word": "nyckelpiga",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /ɧ/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som sjuka?",
+      "cue": "sjuka",
+      "answer": "sjukhus",
+      "options": [
+        "nyckelpiga",
+        "sjukhus",
+        "regn"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "sjuka och sjukhus börjar båda med /ɧ/. regn börjar med /r/ och nyckelpiga med /n/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som sjuka?",
+      "round": [
+        "Vilket ord börjar med samma ljud som sjuka?",
+        "sjukhus",
+        [
+          "nyckelpiga",
+          "sjukhus",
+          "regn"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "sjuka",
+        "answer": "sjukhus",
+        "initialSound": "ɧ",
+        "distractors": [
+          {
+            "word": "regn",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /ɧ/."
+          },
+          {
+            "word": "nyckelpiga",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /ɧ/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /ɧ/ i frågeord och facit. De andra alternativen börjar med /r/ och /n/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-313",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "tjära",
+        "answer": "kedjor",
+        "initialSound": "ɕ",
+        "distractors": [
+          {
+            "word": "broccoli",
+            "initialSound": "b",
+            "whyWrong": "/b/ är inte /ɕ/."
+          },
+          {
+            "word": "dusch",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /ɕ/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som tjära?",
+      "cue": "tjära",
+      "answer": "kedjor",
+      "options": [
+        "kedjor",
+        "broccoli",
+        "dusch"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tjära och kedjor börjar båda med /ɕ/. broccoli börjar med /b/ och dusch med /d/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som tjära?",
+      "round": [
+        "Vilket ord börjar med samma ljud som tjära?",
+        "kedjor",
+        [
+          "kedjor",
+          "broccoli",
+          "dusch"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "tjära",
+        "answer": "kedjor",
+        "initialSound": "ɕ",
+        "distractors": [
+          {
+            "word": "broccoli",
+            "initialSound": "b",
+            "whyWrong": "/b/ är inte /ɕ/."
+          },
+          {
+            "word": "dusch",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /ɕ/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /ɕ/ i frågeord och facit. De andra alternativen börjar med /b/ och /d/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-314",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "bok",
+        "answer": "bro",
+        "initialSound": "b",
+        "distractors": [
+          {
+            "word": "krona",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /b/."
+          },
+          {
+            "word": "mammut",
+            "initialSound": "m",
+            "whyWrong": "/m/ är inte /b/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som bok?",
+      "cue": "bok",
+      "answer": "bro",
+      "options": [
+        "krona",
+        "mammut",
+        "bro"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "bok och bro börjar båda med /b/. krona börjar med /k/ och mammut med /m/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som bok?",
+      "round": [
+        "Vilket ord börjar med samma ljud som bok?",
+        "bro",
+        [
+          "krona",
+          "mammut",
+          "bro"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "bok",
+        "answer": "bro",
+        "initialSound": "b",
+        "distractors": [
+          {
+            "word": "krona",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /b/."
+          },
+          {
+            "word": "mammut",
+            "initialSound": "m",
+            "whyWrong": "/m/ är inte /b/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /b/ i frågeord och facit. De andra alternativen börjar med /k/ och /m/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-315",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "damm",
+        "answer": "dusch",
+        "initialSound": "d",
+        "distractors": [
+          {
+            "word": "räv",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /d/."
+          },
+          {
+            "word": "stjärna",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /d/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som damm?",
+      "cue": "damm",
+      "answer": "dusch",
+      "options": [
+        "stjärna",
+        "dusch",
+        "räv"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "damm och dusch börjar båda med /d/. räv börjar med /r/ och stjärna med /ɧ/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som damm?",
+      "round": [
+        "Vilket ord börjar med samma ljud som damm?",
+        "dusch",
+        [
+          "stjärna",
+          "dusch",
+          "räv"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "damm",
+        "answer": "dusch",
+        "initialSound": "d",
+        "distractors": [
+          {
+            "word": "räv",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /d/."
+          },
+          {
+            "word": "stjärna",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /d/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /d/ i frågeord och facit. De andra alternativen börjar med /r/ och /ɧ/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-316",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "falla",
+        "answer": "fisk",
+        "initialSound": "f",
+        "distractors": [
+          {
+            "word": "kärleksbrev",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /f/."
+          },
+          {
+            "word": "keps",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /f/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som falla?",
+      "cue": "falla",
+      "answer": "fisk",
+      "options": [
+        "fisk",
+        "kärleksbrev",
+        "keps"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "falla och fisk börjar båda med /f/. kärleksbrev börjar med /ɕ/ och keps med /k/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som falla?",
+      "round": [
+        "Vilket ord börjar med samma ljud som falla?",
+        "fisk",
+        [
+          "fisk",
+          "kärleksbrev",
+          "keps"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "falla",
+        "answer": "fisk",
+        "initialSound": "f",
+        "distractors": [
+          {
+            "word": "kärleksbrev",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /f/."
+          },
+          {
+            "word": "keps",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /f/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /f/ i frågeord och facit. De andra alternativen börjar med /ɕ/ och /k/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-317",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "gå",
+        "answer": "groda",
+        "initialSound": "g",
+        "distractors": [
+          {
+            "word": "hjul",
+            "initialSound": "j",
+            "whyWrong": "/j/ är inte /g/."
+          },
+          {
+            "word": "torn",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /g/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som gå?",
+      "cue": "gå",
+      "answer": "groda",
+      "options": [
+        "hjul",
+        "torn",
+        "groda"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "gå och groda börjar båda med /g/. hjul börjar med /j/ och torn med /t/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som gå?",
+      "round": [
+        "Vilket ord börjar med samma ljud som gå?",
+        "groda",
+        [
+          "hjul",
+          "torn",
+          "groda"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "gå",
+        "answer": "groda",
+        "initialSound": "g",
+        "distractors": [
+          {
+            "word": "hjul",
+            "initialSound": "j",
+            "whyWrong": "/j/ är inte /g/."
+          },
+          {
+            "word": "torn",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /g/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /g/ i frågeord och facit. De andra alternativen börjar med /j/ och /t/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-318",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "halvfull",
+        "answer": "hatt",
+        "initialSound": "h",
+        "distractors": [
+          {
+            "word": "piano",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /h/."
+          },
+          {
+            "word": "gorilla",
+            "initialSound": "g",
+            "whyWrong": "/g/ är inte /h/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som halvfull?",
+      "cue": "halvfull",
+      "answer": "hatt",
+      "options": [
+        "gorilla",
+        "hatt",
+        "piano"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "halvfull och hatt börjar båda med /h/. piano börjar med /p/ och gorilla med /g/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som halvfull?",
+      "round": [
+        "Vilket ord börjar med samma ljud som halvfull?",
+        "hatt",
+        [
+          "gorilla",
+          "hatt",
+          "piano"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "halvfull",
+        "answer": "hatt",
+        "initialSound": "h",
+        "distractors": [
+          {
+            "word": "piano",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /h/."
+          },
+          {
+            "word": "gorilla",
+            "initialSound": "g",
+            "whyWrong": "/g/ är inte /h/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /h/ i frågeord och facit. De andra alternativen börjar med /p/ och /g/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-319",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "julklapp",
+        "answer": "jordnöt",
+        "initialSound": "j",
+        "distractors": [
+          {
+            "word": "skepp",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /j/."
+          },
+          {
+            "word": "räka",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /j/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som julklapp?",
+      "cue": "julklapp",
+      "answer": "jordnöt",
+      "options": [
+        "jordnöt",
+        "skepp",
+        "räka"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "julklapp och jordnöt börjar båda med /j/. skepp börjar med /ɧ/ och räka med /r/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som julklapp?",
+      "round": [
+        "Vilket ord börjar med samma ljud som julklapp?",
+        "jordnöt",
+        [
+          "jordnöt",
+          "skepp",
+          "räka"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "julklapp",
+        "answer": "jordnöt",
+        "initialSound": "j",
+        "distractors": [
+          {
+            "word": "skepp",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /j/."
+          },
+          {
+            "word": "räka",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /j/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /j/ i frågeord och facit. De andra alternativen börjar med /ɧ/ och /r/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-320",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "knut",
+        "answer": "katt",
+        "initialSound": "k",
+        "distractors": [
+          {
+            "word": "gaffel",
+            "initialSound": "g",
+            "whyWrong": "/g/ är inte /k/."
+          },
+          {
+            "word": "dörr",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /k/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som knut?",
+      "cue": "knut",
+      "answer": "katt",
+      "options": [
+        "gaffel",
+        "dörr",
+        "katt"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "knut och katt börjar båda med /k/. gaffel börjar med /g/ och dörr med /d/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som knut?",
+      "round": [
+        "Vilket ord börjar med samma ljud som knut?",
+        "katt",
+        [
+          "gaffel",
+          "dörr",
+          "katt"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "knut",
+        "answer": "katt",
+        "initialSound": "k",
+        "distractors": [
+          {
+            "word": "gaffel",
+            "initialSound": "g",
+            "whyWrong": "/g/ är inte /k/."
+          },
+          {
+            "word": "dörr",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /k/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /k/ i frågeord och facit. De andra alternativen börjar med /g/ och /d/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-321",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "land",
+        "answer": "livboj",
+        "initialSound": "l",
+        "distractors": [
+          {
+            "word": "noshörning",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /l/."
+          },
+          {
+            "word": "paket",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /l/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som land?",
+      "cue": "land",
+      "answer": "livboj",
+      "options": [
+        "paket",
+        "livboj",
+        "noshörning"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "land och livboj börjar båda med /l/. noshörning börjar med /n/ och paket med /p/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som land?",
+      "round": [
+        "Vilket ord börjar med samma ljud som land?",
+        "livboj",
+        [
+          "paket",
+          "livboj",
+          "noshörning"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "land",
+        "answer": "livboj",
+        "initialSound": "l",
+        "distractors": [
+          {
+            "word": "noshörning",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /l/."
+          },
+          {
+            "word": "paket",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /l/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /l/ i frågeord och facit. De andra alternativen börjar med /n/ och /p/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-322",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "mynt",
+        "answer": "mammut",
+        "initialSound": "m",
+        "distractors": [
+          {
+            "word": "vildsvin",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /m/."
+          },
+          {
+            "word": "kyckling",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /m/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som mynt?",
+      "cue": "mynt",
+      "answer": "mammut",
+      "options": [
+        "mammut",
+        "vildsvin",
+        "kyckling"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "mynt och mammut börjar båda med /m/. vildsvin börjar med /v/ och kyckling med /ɕ/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som mynt?",
+      "round": [
+        "Vilket ord börjar med samma ljud som mynt?",
+        "mammut",
+        [
+          "mammut",
+          "vildsvin",
+          "kyckling"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "mynt",
+        "answer": "mammut",
+        "initialSound": "m",
+        "distractors": [
+          {
+            "word": "vildsvin",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /m/."
+          },
+          {
+            "word": "kyckling",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /m/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /m/ i frågeord och facit. De andra alternativen börjar med /v/ och /ɕ/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-323",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "natt",
+        "answer": "nalle",
+        "initialSound": "n",
+        "distractors": [
+          {
+            "word": "flaska",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /n/."
+          },
+          {
+            "word": "klubba",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /n/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som natt?",
+      "cue": "natt",
+      "answer": "nalle",
+      "options": [
+        "flaska",
+        "klubba",
+        "nalle"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "natt och nalle börjar båda med /n/. flaska börjar med /f/ och klubba med /k/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som natt?",
+      "round": [
+        "Vilket ord börjar med samma ljud som natt?",
+        "nalle",
+        [
+          "flaska",
+          "klubba",
+          "nalle"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "natt",
+        "answer": "nalle",
+        "initialSound": "n",
+        "distractors": [
+          {
+            "word": "flaska",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /n/."
+          },
+          {
+            "word": "klubba",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /n/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /n/ i frågeord och facit. De andra alternativen börjar med /f/ och /k/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-324",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "pilot",
+        "answer": "pingvin",
+        "initialSound": "p",
+        "distractors": [
+          {
+            "word": "leopard",
+            "initialSound": "l",
+            "whyWrong": "/l/ är inte /p/."
+          },
+          {
+            "word": "vatten",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /p/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som pilot?",
+      "cue": "pilot",
+      "answer": "pingvin",
+      "options": [
+        "vatten",
+        "pingvin",
+        "leopard"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "pilot och pingvin börjar båda med /p/. leopard börjar med /l/ och vatten med /v/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som pilot?",
+      "round": [
+        "Vilket ord börjar med samma ljud som pilot?",
+        "pingvin",
+        [
+          "vatten",
+          "pingvin",
+          "leopard"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "pilot",
+        "answer": "pingvin",
+        "initialSound": "p",
+        "distractors": [
+          {
+            "word": "leopard",
+            "initialSound": "l",
+            "whyWrong": "/l/ är inte /p/."
+          },
+          {
+            "word": "vatten",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /p/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /p/ i frågeord och facit. De andra alternativen börjar med /l/ och /v/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-325",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "ramar",
+        "answer": "rutschbana",
+        "initialSound": "r",
+        "distractors": [
+          {
+            "word": "tekopp",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /r/."
+          },
+          {
+            "word": "hammare",
+            "initialSound": "h",
+            "whyWrong": "/h/ är inte /r/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som ramar?",
+      "cue": "ramar",
+      "answer": "rutschbana",
+      "options": [
+        "rutschbana",
+        "tekopp",
+        "hammare"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ramar och rutschbana börjar båda med /r/. tekopp börjar med /t/ och hammare med /h/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som ramar?",
+      "round": [
+        "Vilket ord börjar med samma ljud som ramar?",
+        "rutschbana",
+        [
+          "rutschbana",
+          "tekopp",
+          "hammare"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "ramar",
+        "answer": "rutschbana",
+        "initialSound": "r",
+        "distractors": [
+          {
+            "word": "tekopp",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /r/."
+          },
+          {
+            "word": "hammare",
+            "initialSound": "h",
+            "whyWrong": "/h/ är inte /r/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /r/ i frågeord och facit. De andra alternativen börjar med /t/ och /h/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-326",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "skog",
+        "answer": "citron",
+        "initialSound": "s",
+        "distractors": [
+          {
+            "word": "dörr",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /s/."
+          },
+          {
+            "word": "ris",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /s/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som skog?",
+      "cue": "skog",
+      "answer": "citron",
+      "options": [
+        "dörr",
+        "ris",
+        "citron"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "skog och citron börjar båda med /s/. dörr börjar med /d/ och ris med /r/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som skog?",
+      "round": [
+        "Vilket ord börjar med samma ljud som skog?",
+        "citron",
+        [
+          "dörr",
+          "ris",
+          "citron"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "skog",
+        "answer": "citron",
+        "initialSound": "s",
+        "distractors": [
+          {
+            "word": "dörr",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /s/."
+          },
+          {
+            "word": "ris",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /s/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /s/ i frågeord och facit. De andra alternativen börjar med /d/ och /r/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-327",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "tiger",
+        "answer": "tennisboll",
+        "initialSound": "t",
+        "distractors": [
+          {
+            "word": "kaktus",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /t/."
+          },
+          {
+            "word": "fiol",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /t/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som tiger?",
+      "cue": "tiger",
+      "answer": "tennisboll",
+      "options": [
+        "fiol",
+        "tennisboll",
+        "kaktus"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "tiger och tennisboll börjar båda med /t/. kaktus börjar med /k/ och fiol med /f/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som tiger?",
+      "round": [
+        "Vilket ord börjar med samma ljud som tiger?",
+        "tennisboll",
+        [
+          "fiol",
+          "tennisboll",
+          "kaktus"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "tiger",
+        "answer": "tennisboll",
+        "initialSound": "t",
+        "distractors": [
+          {
+            "word": "kaktus",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /t/."
+          },
+          {
+            "word": "fiol",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /t/ i frågeord och facit. De andra alternativen börjar med /k/ och /f/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-328",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "valross",
+        "answer": "vinge",
+        "initialSound": "v",
+        "distractors": [
+          {
+            "word": "räv",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /v/."
+          },
+          {
+            "word": "nagellack",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /v/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som valross?",
+      "cue": "valross",
+      "answer": "vinge",
+      "options": [
+        "vinge",
+        "räv",
+        "nagellack"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "valross och vinge börjar båda med /v/. räv börjar med /r/ och nagellack med /n/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som valross?",
+      "round": [
+        "Vilket ord börjar med samma ljud som valross?",
+        "vinge",
+        [
+          "vinge",
+          "räv",
+          "nagellack"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "valross",
+        "answer": "vinge",
+        "initialSound": "v",
+        "distractors": [
+          {
+            "word": "räv",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /v/."
+          },
+          {
+            "word": "nagellack",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /v/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /v/ i frågeord och facit. De andra alternativen börjar med /r/ och /n/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-329",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "sjuksköterska",
+        "answer": "sked",
+        "initialSound": "ɧ",
+        "distractors": [
+          {
+            "word": "blus",
+            "initialSound": "b",
+            "whyWrong": "/b/ är inte /ɧ/."
+          },
+          {
+            "word": "dator",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /ɧ/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som sjuksköterska?",
+      "cue": "sjuksköterska",
+      "answer": "sked",
+      "options": [
+        "blus",
+        "dator",
+        "sked"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "sjuksköterska och sked börjar båda med /ɧ/. blus börjar med /b/ och dator med /d/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som sjuksköterska?",
+      "round": [
+        "Vilket ord börjar med samma ljud som sjuksköterska?",
+        "sked",
+        [
+          "blus",
+          "dator",
+          "sked"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "sjuksköterska",
+        "answer": "sked",
+        "initialSound": "ɧ",
+        "distractors": [
+          {
+            "word": "blus",
+            "initialSound": "b",
+            "whyWrong": "/b/ är inte /ɧ/."
+          },
+          {
+            "word": "dator",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /ɧ/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /ɧ/ i frågeord och facit. De andra alternativen börjar med /b/ och /d/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-330",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "tjäder",
+        "answer": "kyckling",
+        "initialSound": "ɕ",
+        "distractors": [
+          {
+            "word": "ljus",
+            "initialSound": "j",
+            "whyWrong": "/j/ är inte /ɕ/."
+          },
+          {
+            "word": "lejon",
+            "initialSound": "l",
+            "whyWrong": "/l/ är inte /ɕ/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som tjäder?",
+      "cue": "tjäder",
+      "answer": "kyckling",
+      "options": [
+        "lejon",
+        "kyckling",
+        "ljus"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "tjäder och kyckling börjar båda med /ɕ/. ljus börjar med /j/ och lejon med /l/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som tjäder?",
+      "round": [
+        "Vilket ord börjar med samma ljud som tjäder?",
+        "kyckling",
+        [
+          "lejon",
+          "kyckling",
+          "ljus"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "tjäder",
+        "answer": "kyckling",
+        "initialSound": "ɕ",
+        "distractors": [
+          {
+            "word": "ljus",
+            "initialSound": "j",
+            "whyWrong": "/j/ är inte /ɕ/."
+          },
+          {
+            "word": "lejon",
+            "initialSound": "l",
+            "whyWrong": "/l/ är inte /ɕ/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /ɕ/ i frågeord och facit. De andra alternativen börjar med /j/ och /l/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-331",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "brandman",
+        "answer": "broccoli",
+        "initialSound": "b",
+        "distractors": [
+          {
+            "word": "ros",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /b/."
+          },
+          {
+            "word": "sked",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /b/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som brandman?",
+      "cue": "brandman",
+      "answer": "broccoli",
+      "options": [
+        "broccoli",
+        "ros",
+        "sked"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "brandman och broccoli börjar båda med /b/. ros börjar med /r/ och sked med /ɧ/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som brandman?",
+      "round": [
+        "Vilket ord börjar med samma ljud som brandman?",
+        "broccoli",
+        [
+          "broccoli",
+          "ros",
+          "sked"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "brandman",
+        "answer": "broccoli",
+        "initialSound": "b",
+        "distractors": [
+          {
+            "word": "ros",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /b/."
+          },
+          {
+            "word": "sked",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /b/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /b/ i frågeord och facit. De andra alternativen börjar med /r/ och /ɧ/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-332",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "dammsugare",
+        "answer": "duva",
+        "initialSound": "d",
+        "distractors": [
+          {
+            "word": "kärleksbrev",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /d/."
+          },
+          {
+            "word": "krabba",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /d/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som dammsugare?",
+      "cue": "dammsugare",
+      "answer": "duva",
+      "options": [
+        "kärleksbrev",
+        "krabba",
+        "duva"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "dammsugare och duva börjar båda med /d/. kärleksbrev börjar med /ɕ/ och krabba med /k/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som dammsugare?",
+      "round": [
+        "Vilket ord börjar med samma ljud som dammsugare?",
+        "duva",
+        [
+          "kärleksbrev",
+          "krabba",
+          "duva"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "dammsugare",
+        "answer": "duva",
+        "initialSound": "d",
+        "distractors": [
+          {
+            "word": "kärleksbrev",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /d/."
+          },
+          {
+            "word": "krabba",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /d/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /d/ i frågeord och facit. De andra alternativen börjar med /ɕ/ och /k/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-333",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "falsk",
+        "answer": "fiskespö",
+        "initialSound": "f",
+        "distractors": [
+          {
+            "word": "hjul",
+            "initialSound": "j",
+            "whyWrong": "/j/ är inte /f/."
+          },
+          {
+            "word": "tunga",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /f/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som falsk?",
+      "cue": "falsk",
+      "answer": "fiskespö",
+      "options": [
+        "tunga",
+        "fiskespö",
+        "hjul"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "falsk och fiskespö börjar båda med /f/. hjul börjar med /j/ och tunga med /t/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som falsk?",
+      "round": [
+        "Vilket ord börjar med samma ljud som falsk?",
+        "fiskespö",
+        [
+          "tunga",
+          "fiskespö",
+          "hjul"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "falsk",
+        "answer": "fiskespö",
+        "initialSound": "f",
+        "distractors": [
+          {
+            "word": "hjul",
+            "initialSound": "j",
+            "whyWrong": "/j/ är inte /f/."
+          },
+          {
+            "word": "tunga",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /f/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /f/ i frågeord och facit. De andra alternativen börjar med /j/ och /t/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-334",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "gunga",
+        "answer": "grävling",
+        "initialSound": "g",
+        "distractors": [
+          {
+            "word": "påfågel",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /g/."
+          },
+          {
+            "word": "hummer",
+            "initialSound": "h",
+            "whyWrong": "/h/ är inte /g/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som gunga?",
+      "cue": "gunga",
+      "answer": "grävling",
+      "options": [
+        "grävling",
+        "påfågel",
+        "hummer"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "gunga och grävling börjar båda med /g/. påfågel börjar med /p/ och hummer med /h/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som gunga?",
+      "round": [
+        "Vilket ord börjar med samma ljud som gunga?",
+        "grävling",
+        [
+          "grävling",
+          "påfågel",
+          "hummer"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "gunga",
+        "answer": "grävling",
+        "initialSound": "g",
+        "distractors": [
+          {
+            "word": "påfågel",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /g/."
+          },
+          {
+            "word": "hummer",
+            "initialSound": "h",
+            "whyWrong": "/h/ är inte /g/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /g/ i frågeord och facit. De andra alternativen börjar med /p/ och /h/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-335",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "halvmåne",
+        "answer": "helikopter",
+        "initialSound": "h",
+        "distractors": [
+          {
+            "word": "sked",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /h/."
+          },
+          {
+            "word": "råtta",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /h/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som halvmåne?",
+      "cue": "halvmåne",
+      "answer": "helikopter",
+      "options": [
+        "sked",
+        "råtta",
+        "helikopter"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "halvmåne och helikopter börjar båda med /h/. sked börjar med /ɧ/ och råtta med /r/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som halvmåne?",
+      "round": [
+        "Vilket ord börjar med samma ljud som halvmåne?",
+        "helikopter",
+        [
+          "sked",
+          "råtta",
+          "helikopter"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "halvmåne",
+        "answer": "helikopter",
+        "initialSound": "h",
+        "distractors": [
+          {
+            "word": "sked",
+            "initialSound": "ɧ",
+            "whyWrong": "/ɧ/ är inte /h/."
+          },
+          {
+            "word": "råtta",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /h/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /h/ i frågeord och facit. De andra alternativen börjar med /ɧ/ och /r/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-336",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "julkula",
+        "answer": "julgran",
+        "initialSound": "j",
+        "distractors": [
+          {
+            "word": "grävling",
+            "initialSound": "g",
+            "whyWrong": "/g/ är inte /j/."
+          },
+          {
+            "word": "dimma",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /j/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som julkula?",
+      "cue": "julkula",
+      "answer": "julgran",
+      "options": [
+        "dimma",
+        "julgran",
+        "grävling"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "julkula och julgran börjar båda med /j/. grävling börjar med /g/ och dimma med /d/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som julkula?",
+      "round": [
+        "Vilket ord börjar med samma ljud som julkula?",
+        "julgran",
+        [
+          "dimma",
+          "julgran",
+          "grävling"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "julkula",
+        "answer": "julgran",
+        "initialSound": "j",
+        "distractors": [
+          {
+            "word": "grävling",
+            "initialSound": "g",
+            "whyWrong": "/g/ är inte /j/."
+          },
+          {
+            "word": "dimma",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /j/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /j/ i frågeord och facit. De andra alternativen börjar med /g/ och /d/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-337",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "ko",
+        "answer": "knut",
+        "initialSound": "k",
+        "distractors": [
+          {
+            "word": "noshörning",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /k/."
+          },
+          {
+            "word": "popcorn",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /k/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som ko?",
+      "cue": "ko",
+      "answer": "knut",
+      "options": [
+        "knut",
+        "noshörning",
+        "popcorn"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ko och knut börjar båda med /k/. noshörning börjar med /n/ och popcorn med /p/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som ko?",
+      "round": [
+        "Vilket ord börjar med samma ljud som ko?",
+        "knut",
+        [
+          "knut",
+          "noshörning",
+          "popcorn"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "ko",
+        "answer": "knut",
+        "initialSound": "k",
+        "distractors": [
+          {
+            "word": "noshörning",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /k/."
+          },
+          {
+            "word": "popcorn",
+            "initialSound": "p",
+            "whyWrong": "/p/ är inte /k/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /k/ i frågeord och facit. De andra alternativen börjar med /n/ och /p/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-338",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "landskap",
+        "answer": "läkare",
+        "initialSound": "l",
+        "distractors": [
+          {
+            "word": "väska",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /l/."
+          },
+          {
+            "word": "körsbär",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /l/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som landskap?",
+      "cue": "landskap",
+      "answer": "läkare",
+      "options": [
+        "väska",
+        "körsbär",
+        "läkare"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "landskap och läkare börjar båda med /l/. väska börjar med /v/ och körsbär med /ɕ/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som landskap?",
+      "round": [
+        "Vilket ord börjar med samma ljud som landskap?",
+        "läkare",
+        [
+          "väska",
+          "körsbär",
+          "läkare"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "landskap",
+        "answer": "läkare",
+        "initialSound": "l",
+        "distractors": [
+          {
+            "word": "väska",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /l/."
+          },
+          {
+            "word": "körsbär",
+            "initialSound": "ɕ",
+            "whyWrong": "/ɕ/ är inte /l/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /l/ i frågeord och facit. De andra alternativen börjar med /v/ och /ɕ/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-339",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "myra",
+        "answer": "man",
+        "initialSound": "m",
+        "distractors": [
+          {
+            "word": "fotboll",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /m/."
+          },
+          {
+            "word": "krokodil",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /m/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som myra?",
+      "cue": "myra",
+      "answer": "man",
+      "options": [
+        "krokodil",
+        "man",
+        "fotboll"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "myra och man börjar båda med /m/. fotboll börjar med /f/ och krokodil med /k/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som myra?",
+      "round": [
+        "Vilket ord börjar med samma ljud som myra?",
+        "man",
+        [
+          "krokodil",
+          "man",
+          "fotboll"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "myra",
+        "answer": "man",
+        "initialSound": "m",
+        "distractors": [
+          {
+            "word": "fotboll",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /m/."
+          },
+          {
+            "word": "krokodil",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /m/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /m/ i frågeord och facit. De andra alternativen börjar med /f/ och /k/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-340",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "nattlampa",
+        "answer": "noshörning",
+        "initialSound": "n",
+        "distractors": [
+          {
+            "word": "leopard",
+            "initialSound": "l",
+            "whyWrong": "/l/ är inte /n/."
+          },
+          {
+            "word": "våffla",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /n/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som nattlampa?",
+      "cue": "nattlampa",
+      "answer": "noshörning",
+      "options": [
+        "noshörning",
+        "leopard",
+        "våffla"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "nattlampa och noshörning börjar båda med /n/. leopard börjar med /l/ och våffla med /v/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som nattlampa?",
+      "round": [
+        "Vilket ord börjar med samma ljud som nattlampa?",
+        "noshörning",
+        [
+          "noshörning",
+          "leopard",
+          "våffla"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "nattlampa",
+        "answer": "noshörning",
+        "initialSound": "n",
+        "distractors": [
+          {
+            "word": "leopard",
+            "initialSound": "l",
+            "whyWrong": "/l/ är inte /n/."
+          },
+          {
+            "word": "våffla",
+            "initialSound": "v",
+            "whyWrong": "/v/ är inte /n/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /n/ i frågeord och facit. De andra alternativen börjar med /l/ och /v/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-341",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "plåster",
+        "answer": "pizza",
+        "initialSound": "p",
+        "distractors": [
+          {
+            "word": "trumma",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /p/."
+          },
+          {
+            "word": "hotell",
+            "initialSound": "h",
+            "whyWrong": "/h/ är inte /p/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som plåster?",
+      "cue": "plåster",
+      "answer": "pizza",
+      "options": [
+        "trumma",
+        "hotell",
+        "pizza"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "plåster och pizza börjar båda med /p/. trumma börjar med /t/ och hotell med /h/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som plåster?",
+      "round": [
+        "Vilket ord börjar med samma ljud som plåster?",
+        "pizza",
+        [
+          "trumma",
+          "hotell",
+          "pizza"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "plåster",
+        "answer": "pizza",
+        "initialSound": "p",
+        "distractors": [
+          {
+            "word": "trumma",
+            "initialSound": "t",
+            "whyWrong": "/t/ är inte /p/."
+          },
+          {
+            "word": "hotell",
+            "initialSound": "h",
+            "whyWrong": "/h/ är inte /p/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /p/ i frågeord och facit. De andra alternativen börjar med /t/ och /h/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-342",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "rand",
+        "answer": "råtta",
+        "initialSound": "r",
+        "distractors": [
+          {
+            "word": "dinosaurie",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /r/."
+          },
+          {
+            "word": "snäcka",
+            "initialSound": "s",
+            "whyWrong": "/s/ är inte /r/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som rand?",
+      "cue": "rand",
+      "answer": "råtta",
+      "options": [
+        "snäcka",
+        "råtta",
+        "dinosaurie"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "rand och råtta börjar båda med /r/. dinosaurie börjar med /d/ och snäcka med /s/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som rand?",
+      "round": [
+        "Vilket ord börjar med samma ljud som rand?",
+        "råtta",
+        [
+          "snäcka",
+          "råtta",
+          "dinosaurie"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "rand",
+        "answer": "råtta",
+        "initialSound": "r",
+        "distractors": [
+          {
+            "word": "dinosaurie",
+            "initialSound": "d",
+            "whyWrong": "/d/ är inte /r/."
+          },
+          {
+            "word": "snäcka",
+            "initialSound": "s",
+            "whyWrong": "/s/ är inte /r/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /r/ i frågeord och facit. De andra alternativen börjar med /d/ och /s/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-343",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "skolväska",
+        "answer": "skola",
+        "initialSound": "s",
+        "distractors": [
+          {
+            "word": "knut",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /s/."
+          },
+          {
+            "word": "fiol",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /s/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som skolväska?",
+      "cue": "skolväska",
+      "answer": "skola",
+      "options": [
+        "skola",
+        "knut",
+        "fiol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "skolväska och skola börjar båda med /s/. knut börjar med /k/ och fiol med /f/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som skolväska?",
+      "round": [
+        "Vilket ord börjar med samma ljud som skolväska?",
+        "skola",
+        [
+          "skola",
+          "knut",
+          "fiol"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "skolväska",
+        "answer": "skola",
+        "initialSound": "s",
+        "distractors": [
+          {
+            "word": "knut",
+            "initialSound": "k",
+            "whyWrong": "/k/ är inte /s/."
+          },
+          {
+            "word": "fiol",
+            "initialSound": "f",
+            "whyWrong": "/f/ är inte /s/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /s/ i frågeord och facit. De andra alternativen börjar med /k/ och /f/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-onset-nav-20261226-344",
+      "operation": "add",
+      "mode": "onset",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayWords.ts",
+      "field": "onset",
+      "previous": null,
+      "next": {
+        "cue": "toalett",
+        "answer": "teve",
+        "initialSound": "t",
+        "distractors": [
+          {
+            "word": "ros",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /t/."
+          },
+          {
+            "word": "noshörning",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /t/."
+          }
+        ]
+      },
+      "question": "Vilket ord börjar med samma ljud som toalett?",
+      "cue": "toalett",
+      "answer": "teve",
+      "options": [
+        "ros",
+        "noshörning",
+        "teve"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "toalett och teve börjar båda med /t/. ros börjar med /r/ och noshörning med /n/.",
+      "spokenPrompt": "Vilket ord börjar med samma ljud som toalett?",
+      "round": [
+        "Vilket ord börjar med samma ljud som toalett?",
+        "teve",
+        [
+          "ros",
+          "noshörning",
+          "teve"
+        ]
+      ],
+      "runtimeSourceRow": {
+        "cue": "toalett",
+        "answer": "teve",
+        "initialSound": "t",
+        "distractors": [
+          {
+            "word": "ros",
+            "initialSound": "r",
+            "whyWrong": "/r/ är inte /t/."
+          },
+          {
+            "word": "noshörning",
+            "initialSound": "n",
+            "whyWrong": "/n/ är inte /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt initialfonem /t/ i frågeord och facit. De andra alternativen börjar med /r/ och /n/; faktiskt tal ska provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk uppgift, ljudgrupper språkbedömda, ej tidigare par."
+      },
+      "reason": "Ny unik cue–facit-kombination (omkastat par kontrollerat mot nav och samtliga rad 1-utkast); tre separata bildmotiv; max tre facit inklusive tidigare uppgifter.",
+      "status": "UTKAST"
+    }
+  ],
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "row": 8,
+    "modeOrder": 1
+  }
+}
