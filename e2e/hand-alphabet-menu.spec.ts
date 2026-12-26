@@ -221,3 +221,20 @@ for (const viewport of [
     return bounds.left >= 0 && bounds.top >= 0 && bounds.right <= innerWidth && bounds.bottom <= innerHeight;
   })).toBe(true);
 });
+
+test('the hand alphabet magnifier is small and in the corner on standing phones only', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen', '1'));
+  const measure = async (width: number, height: number, route: string) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(route);
+    const icon = page.getByRole('button', { name: 'Förstora teckenbild', exact: true }).locator('[data-sign-zoom-icon]');
+    await expect(icon).toBeVisible();
+    return icon.evaluate(el => {
+      const style = getComputedStyle(el);
+      return { width: parseFloat(style.width), right: parseFloat(style.right), bottom: parseFloat(style.bottom) };
+    });
+  };
+  expect(await measure(390, 844, '/dela/teckensprak/alfabet?lang=sv')).toEqual({ width: 24, right: 1, bottom: 1 });
+  expect(await measure(1024, 768, '/dela/teckensprak/alfabet?lang=sv')).toEqual({ width: 32, right: 4, bottom: 4 });
+  expect((await measure(390, 844, '/dela/teckensprak/vanliga-tecken?lang=sv')).right).not.toBe(1);
+});
