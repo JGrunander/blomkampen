@@ -145,6 +145,31 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 - En ny övning läser hela meningen första gången i en kategori ("Vad är det som låter?" och ljudet). Sedan spelas bara ljudet eller orden, tills kategorin byts.
 - **Hör-knappen läser alltid hela meningen och ljudet.** Så är det i spelet. Ändra det inte. Grenen `design/hor-kort-20261226` används inte.
 
+## Målet i Språklekar: 500 olika uppgifter per övning och språk (Joakim, bekräftat 26 december kl. 19.26)
+
+Först 250, sedan 500. Bara olika uppgifter räknas, inte samma uppgift med andra svarsbilder. Rätt innehåll går före antal.
+
+| Övning | Svenska | Engelska |
+|---|---:|---:|
+| Räkna ord | 632 | 632 |
+| Klappa stavelser | 635 | 635 |
+| Lyssningsminne | 5 559 | 5 306 |
+| Ljuda ihop | 14 | 5 682 |
+| Ta bort en del | 181 | 181 |
+| Sista ljudet | 146 | 146 |
+| Börjar annorlunda | 113 | 113 |
+| Första ljudet | 56 | 263 |
+| Hitta rim | 86 | 89 |
+| Sätt ihop ord | 66 | 48 |
+| Vad är det som låter | 65 när alla ljud är inne | 65 |
+
+Äldre utkast finns i `docs/content-review/` (sv-*, en-au-*) och ska granskas och återanvändas innan något nytt skrivs. "Vad är det som låter" kan inte nå 500, eftersom varje uppgift kräver ett eget ljud.
+
+## Slumpen (Joakim 26 december kl. 19.23)
+
+- Allt visas en gång innan något upprepas (blandad kortlek). Alla 29 tecken i handalfabetet är provade två varv.
+- Blanda övningar: varje sorts övning lika ofta, aldrig samma sort eller samma svar två gånger i rad när det finns annat.
+
 ## Svarsrutorna i Språklekar (Joakim 26 december kl. 16.39)
 
 - Rutorna "Rätt!" och "Försök igen!" bredvid Hör tas bort (#842). Blomman visar glad eller ledsen min. Den tryckta bilden blir grön vid rätt svar och gul vid fel.
