@@ -1,0 +1,1329 @@
+{
+  "packageId": "sv-remove-part-20261226-02",
+  "language": "sv",
+  "mode": "removePart",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "row": 5
+  },
+  "notes": [
+    "Ingen aktivering. Claude granskar före inläggning. Textuell uttalskontroll; inget nytt talljud har tillverkats eller verifierats."
+  ],
+  "exercises": [
+    {
+      "id": "sv-remove-part-nav-20261226-051",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "mjölkglas",
+        "removedPart": "glas",
+        "answer": "mjölk",
+        "choices": [
+          "tåg",
+          "mjölk",
+          "kamera"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "mjölkglas",
+      "removedPart": "glas",
+      "answer": "mjölk",
+      "options": [
+        "tåg",
+        "mjölk",
+        "kamera"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "mjölkglas utan glas blir mjölk.",
+      "spokenPrompt": "Säg mjölkglas. Ta bort glas. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "mjölk",
+        [
+          "tåg",
+          "mjölk",
+          "kamera"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "mjölkglas",
+          "removedPart": "glas",
+          "answerExplanation": "mjölkglas utan glas blir mjölk."
+        }
+      ],
+      "runtimeSourceRow": [
+        "mjölkglas",
+        "glas",
+        "mjölk",
+        "kamera",
+        "tåg"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-052",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "kaffekopp",
+        "removedPart": "kopp",
+        "answer": "kaffe",
+        "choices": [
+          "kaffe",
+          "sko",
+          "kanin"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "kaffekopp",
+      "removedPart": "kopp",
+      "answer": "kaffe",
+      "options": [
+        "kaffe",
+        "sko",
+        "kanin"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kaffekopp utan kopp blir kaffe.",
+      "spokenPrompt": "Säg kaffekopp. Ta bort kopp. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "kaffe",
+        [
+          "kaffe",
+          "sko",
+          "kanin"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "kaffekopp",
+          "removedPart": "kopp",
+          "answerExplanation": "kaffekopp utan kopp blir kaffe."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kaffekopp",
+        "kopp",
+        "kaffe",
+        "sko",
+        "kanin"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-053",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "glasögon",
+        "removedPart": "glas",
+        "answer": "ögon",
+        "choices": [
+          "sko",
+          "kanin",
+          "ögon"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "glasögon",
+      "removedPart": "glas",
+      "answer": "ögon",
+      "options": [
+        "sko",
+        "kanin",
+        "ögon"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "glasögon utan glas blir ögon.",
+      "spokenPrompt": "Säg glasögon. Ta bort glas. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "ögon",
+        [
+          "sko",
+          "kanin",
+          "ögon"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "glasögon",
+          "removedPart": "glas",
+          "answerExplanation": "glasögon utan glas blir ögon."
+        }
+      ],
+      "runtimeSourceRow": [
+        "glasögon",
+        "glas",
+        "ögon",
+        "sko",
+        "kanin"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-054",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "glasflaska",
+        "removedPart": "glas",
+        "answer": "flaska",
+        "choices": [
+          "fågel",
+          "flaska",
+          "lampa"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "glasflaska",
+      "removedPart": "glas",
+      "answer": "flaska",
+      "options": [
+        "fågel",
+        "flaska",
+        "lampa"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "glasflaska utan glas blir flaska.",
+      "spokenPrompt": "Säg glasflaska. Ta bort glas. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "flaska",
+        [
+          "fågel",
+          "flaska",
+          "lampa"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "glasflaska",
+          "removedPart": "glas",
+          "answerExplanation": "glasflaska utan glas blir flaska."
+        }
+      ],
+      "runtimeSourceRow": [
+        "glasflaska",
+        "glas",
+        "flaska",
+        "lampa",
+        "fågel"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-055",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "tandkräm",
+        "removedPart": "kräm",
+        "answer": "tand",
+        "choices": [
+          "tand",
+          "lampa",
+          "katt"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "tandkräm",
+      "removedPart": "kräm",
+      "answer": "tand",
+      "options": [
+        "tand",
+        "lampa",
+        "katt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tandkräm utan kräm blir tand.",
+      "spokenPrompt": "Säg tandkräm. Ta bort kräm. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "tand",
+        [
+          "tand",
+          "lampa",
+          "katt"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "tandkräm",
+          "removedPart": "kräm",
+          "answerExplanation": "tandkräm utan kräm blir tand."
+        }
+      ],
+      "runtimeSourceRow": [
+        "tandkräm",
+        "kräm",
+        "tand",
+        "lampa",
+        "katt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-056",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "tandläkare",
+        "removedPart": "tand",
+        "answer": "läkare",
+        "choices": [
+          "hjul",
+          "måne",
+          "läkare"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "tandläkare",
+      "removedPart": "tand",
+      "answer": "läkare",
+      "options": [
+        "hjul",
+        "måne",
+        "läkare"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "tandläkare utan tand blir läkare.",
+      "spokenPrompt": "Säg tandläkare. Ta bort tand. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "läkare",
+        [
+          "hjul",
+          "måne",
+          "läkare"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "tandläkare",
+          "removedPart": "tand",
+          "answerExplanation": "tandläkare utan tand blir läkare."
+        }
+      ],
+      "runtimeSourceRow": [
+        "tandläkare",
+        "tand",
+        "läkare",
+        "hjul",
+        "måne"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-057",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "tandtråd",
+        "removedPart": "tand",
+        "answer": "tråd",
+        "choices": [
+          "svamp",
+          "tråd",
+          "häst"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "tandtråd",
+      "removedPart": "tand",
+      "answer": "tråd",
+      "options": [
+        "svamp",
+        "tråd",
+        "häst"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "tandtråd utan tand blir tråd.",
+      "spokenPrompt": "Säg tandtråd. Ta bort tand. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "tråd",
+        [
+          "svamp",
+          "tråd",
+          "häst"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "tandtråd",
+          "removedPart": "tand",
+          "answerExplanation": "tandtråd utan tand blir tråd."
+        }
+      ],
+      "runtimeSourceRow": [
+        "tandtråd",
+        "tand",
+        "tråd",
+        "häst",
+        "svamp"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-058",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "handväska",
+        "removedPart": "hand",
+        "answer": "väska",
+        "choices": [
+          "väska",
+          "fågel",
+          "kamera"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "handväska",
+      "removedPart": "hand",
+      "answer": "väska",
+      "options": [
+        "väska",
+        "fågel",
+        "kamera"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "handväska utan hand blir väska.",
+      "spokenPrompt": "Säg handväska. Ta bort hand. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "väska",
+        [
+          "väska",
+          "fågel",
+          "kamera"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "handväska",
+          "removedPart": "hand",
+          "answerExplanation": "handväska utan hand blir väska."
+        }
+      ],
+      "runtimeSourceRow": [
+        "handväska",
+        "hand",
+        "väska",
+        "fågel",
+        "kamera"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-059",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "handtvål",
+        "removedPart": "hand",
+        "answer": "tvål",
+        "choices": [
+          "katt",
+          "hatt",
+          "tvål"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "handtvål",
+      "removedPart": "hand",
+      "answer": "tvål",
+      "options": [
+        "katt",
+        "hatt",
+        "tvål"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "handtvål utan hand blir tvål.",
+      "spokenPrompt": "Säg handtvål. Ta bort hand. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "tvål",
+        [
+          "katt",
+          "hatt",
+          "tvål"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "handtvål",
+          "removedPart": "hand",
+          "answerExplanation": "handtvål utan hand blir tvål."
+        }
+      ],
+      "runtimeSourceRow": [
+        "handtvål",
+        "hand",
+        "tvål",
+        "katt",
+        "hatt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-060",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "fotled",
+        "removedPart": "led",
+        "answer": "fot",
+        "choices": [
+          "banan",
+          "fot",
+          "tåg"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "fotled",
+      "removedPart": "led",
+      "answer": "fot",
+      "options": [
+        "banan",
+        "fot",
+        "tåg"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "fotled utan led blir fot.",
+      "spokenPrompt": "Säg fotled. Ta bort led. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "fot",
+        [
+          "banan",
+          "fot",
+          "tåg"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "fotled",
+          "removedPart": "led",
+          "answerExplanation": "fotled utan led blir fot."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fotled",
+        "led",
+        "fot",
+        "tåg",
+        "banan"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-061",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "nagelsax",
+        "removedPart": "nagel",
+        "answer": "sax",
+        "choices": [
+          "sax",
+          "svamp",
+          "mus"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "nagelsax",
+      "removedPart": "nagel",
+      "answer": "sax",
+      "options": [
+        "sax",
+        "svamp",
+        "mus"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "nagelsax utan nagel blir sax.",
+      "spokenPrompt": "Säg nagelsax. Ta bort nagel. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "sax",
+        [
+          "sax",
+          "svamp",
+          "mus"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "nagelsax",
+          "removedPart": "nagel",
+          "answerExplanation": "nagelsax utan nagel blir sax."
+        }
+      ],
+      "runtimeSourceRow": [
+        "nagelsax",
+        "nagel",
+        "sax",
+        "svamp",
+        "mus"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-062",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "ögonfrans",
+        "removedPart": "frans",
+        "answer": "ögon",
+        "choices": [
+          "snö",
+          "bröd",
+          "ögon"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "ögonfrans",
+      "removedPart": "frans",
+      "answer": "ögon",
+      "options": [
+        "snö",
+        "bröd",
+        "ögon"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "ögonfrans utan frans blir ögon.",
+      "spokenPrompt": "Säg ögonfrans. Ta bort frans. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "ögon",
+        [
+          "snö",
+          "bröd",
+          "ögon"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "ögonfrans",
+          "removedPart": "frans",
+          "answerExplanation": "ögonfrans utan frans blir ögon."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ögonfrans",
+        "frans",
+        "ögon",
+        "snö",
+        "bröd"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-063",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "benskydd",
+        "removedPart": "skydd",
+        "answer": "ben",
+        "choices": [
+          "häst",
+          "ben",
+          "mus"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "benskydd",
+      "removedPart": "skydd",
+      "answer": "ben",
+      "options": [
+        "häst",
+        "ben",
+        "mus"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "benskydd utan skydd blir ben.",
+      "spokenPrompt": "Säg benskydd. Ta bort skydd. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "ben",
+        [
+          "häst",
+          "ben",
+          "mus"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "benskydd",
+          "removedPart": "skydd",
+          "answerExplanation": "benskydd utan skydd blir ben."
+        }
+      ],
+      "runtimeSourceRow": [
+        "benskydd",
+        "skydd",
+        "ben",
+        "mus",
+        "häst"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-064",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "julljus",
+        "removedPart": "jul",
+        "answer": "ljus",
+        "choices": [
+          "ljus",
+          "sten",
+          "tiger"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "julljus",
+      "removedPart": "jul",
+      "answer": "ljus",
+      "options": [
+        "ljus",
+        "sten",
+        "tiger"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "julljus utan jul blir ljus.",
+      "spokenPrompt": "Säg julljus. Ta bort jul. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "ljus",
+        [
+          "ljus",
+          "sten",
+          "tiger"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "julljus",
+          "removedPart": "jul",
+          "answerExplanation": "julljus utan jul blir ljus."
+        }
+      ],
+      "runtimeSourceRow": [
+        "julljus",
+        "jul",
+        "ljus",
+        "sten",
+        "tiger"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-065",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "julgodis",
+        "removedPart": "jul",
+        "answer": "godis",
+        "choices": [
+          "anka",
+          "stol",
+          "godis"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "julgodis",
+      "removedPart": "jul",
+      "answer": "godis",
+      "options": [
+        "anka",
+        "stol",
+        "godis"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "julgodis utan jul blir godis.",
+      "spokenPrompt": "Säg julgodis. Ta bort jul. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "godis",
+        [
+          "anka",
+          "stol",
+          "godis"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "julgodis",
+          "removedPart": "jul",
+          "answerExplanation": "julgodis utan jul blir godis."
+        }
+      ],
+      "runtimeSourceRow": [
+        "julgodis",
+        "jul",
+        "godis",
+        "anka",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-066",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "popcornskål",
+        "removedPart": "skål",
+        "answer": "popcorn",
+        "choices": [
+          "ros",
+          "popcorn",
+          "lejon"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "popcornskål",
+      "removedPart": "skål",
+      "answer": "popcorn",
+      "options": [
+        "ros",
+        "popcorn",
+        "lejon"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "popcornskål utan skål blir popcorn.",
+      "spokenPrompt": "Säg popcornskål. Ta bort skål. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "popcorn",
+        [
+          "ros",
+          "popcorn",
+          "lejon"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "popcornskål",
+          "removedPart": "skål",
+          "answerExplanation": "popcornskål utan skål blir popcorn."
+        }
+      ],
+      "runtimeSourceRow": [
+        "popcornskål",
+        "skål",
+        "popcorn",
+        "lejon",
+        "ros"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-067",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "presentpapper",
+        "removedPart": "papper",
+        "answer": "present",
+        "choices": [
+          "present",
+          "bil",
+          "hjul"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "presentpapper",
+      "removedPart": "papper",
+      "answer": "present",
+      "options": [
+        "present",
+        "bil",
+        "hjul"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "presentpapper utan papper blir present.",
+      "spokenPrompt": "Säg presentpapper. Ta bort papper. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "present",
+        [
+          "present",
+          "bil",
+          "hjul"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "presentpapper",
+          "removedPart": "papper",
+          "answerExplanation": "presentpapper utan papper blir present."
+        }
+      ],
+      "runtimeSourceRow": [
+        "presentpapper",
+        "papper",
+        "present",
+        "bil",
+        "hjul"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-068",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "färgkrita",
+        "removedPart": "färg",
+        "answer": "krita",
+        "choices": [
+          "hus",
+          "elefant",
+          "krita"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "färgkrita",
+      "removedPart": "färg",
+      "answer": "krita",
+      "options": [
+        "hus",
+        "elefant",
+        "krita"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "färgkrita utan färg blir krita.",
+      "spokenPrompt": "Säg färgkrita. Ta bort färg. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "krita",
+        [
+          "hus",
+          "elefant",
+          "krita"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "färgkrita",
+          "removedPart": "färg",
+          "answerExplanation": "färgkrita utan färg blir krita."
+        }
+      ],
+      "runtimeSourceRow": [
+        "färgkrita",
+        "färg",
+        "krita",
+        "hus",
+        "elefant"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261226-069",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "väggklocka",
+        "removedPart": "vägg",
+        "answer": "klocka",
+        "choices": [
+          "penna",
+          "klocka",
+          "kanin"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "väggklocka",
+      "removedPart": "vägg",
+      "answer": "klocka",
+      "options": [
+        "penna",
+        "klocka",
+        "kanin"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "väggklocka utan vägg blir klocka.",
+      "spokenPrompt": "Säg väggklocka. Ta bort vägg. Vad blir kvar?",
+      "round": [
+        "Ta bort en del",
+        "klocka",
+        [
+          "penna",
+          "klocka",
+          "kanin"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "väggklocka",
+          "removedPart": "vägg",
+          "answerExplanation": "väggklocka utan vägg blir klocka."
+        }
+      ],
+      "runtimeSourceRow": [
+        "väggklocka",
+        "vägg",
+        "klocka",
+        "kanin",
+        "penna"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Delarna är hela svenska ord vid en tydlig sammansättningsgräns; den kvarvarande delen är entydig. Vanligt uttal och fog kontrollerade redaktionellt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning."
+      },
+      "reason": "Unik sammansättning och borttagen del; samtliga tre svar finns i bildlistan; kontroll mot aktiva svar och högst tre nya/aktiva förekomster per facit.",
+      "status": "UTKAST"
+    }
+  ]
+}
