@@ -13,9 +13,9 @@ beforeAll(async () => { play = await import("../content/objectSoundPlay"); });
 
 // Sounds a child could mistake for each other never share a question.
 const alike = [
-  ["bird", "duck", "goose", "hen", "rooster", "pigeon", "owl"], ["sheep", "goat", "cow"],
+  ["bird", "duck", "goose", "hen", "rooster", "pigeon", "owl", "crow", "cuckoo", "seagull"], ["sheep", "goat", "cow"],
   ["engine", "bus", "train", "airplane", "helicopter", "siren"], ["waves", "shower", "toilet", "water-drops", "drinking", "rain", "washing-hands", "kettle", "coffee-maker", "pouring-milk"],
-  ["violin", "guitar", "piano"], ["pencil-writing", "chalkboard", "toothbrush", "book-pages"],
+  ["violin", "guitar", "piano", "accordion", "trumpet"], ["bicycle-bell", "doorbell", "phone", "clock"], ["vacuum", "hairdryer", "tractor", "wind"], ["pencil-writing", "chalkboard", "toothbrush", "book-pages"],
 ];
 
 describe("sounds from the private archive", () => {
@@ -28,6 +28,7 @@ describe("sounds from the private archive", () => {
       expect(clips.has(effect), effect).toBe(true);
       expect(existsSync(`src/assets/bornholmslek/bildbank/spraklekar-${effect}.webp`), effect).toBe(true);
     }
+    for (const hard of ["fridge", "kettle", "cutlery", "pencil-writing"]) expect(clips.has(hard as never), hard).toBe(false);
     let seed = 41;
     const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     for (const rounds of [play.objectSoundRounds(language), ...Array.from({ length: 40 }, () => play.objectSoundRounds(language, random))]) {
