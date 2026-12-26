@@ -1,0 +1,652 @@
+{
+  "packageId": "english-missing-concepts-20261226-supplement",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "kind": "read-only-concept-inventory-supplement",
+  "sourceMain": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+  "priorInventory": {
+    "branch": "drafts/vocabulary/en/english-missing-concepts-20261226",
+    "blob": "302bca8790ed081fd2bb00673f774963fa1718c9"
+  },
+  "comparisonRule": "Published vocabulary matched by exact conceptId; include 37 Swedish runtime peers appended by addReviewedSwedishPeerEntries in scripts/icelandic-ordinary-pilot-runtime.cjs. Existing audit covers remaining 473 unmatched raw catalogue concepts.",
+  "counts": {
+    "swedishPublishedVocab": 1357,
+    "englishPublishedVocab": 1085,
+    "sharedExactConceptIds": 851,
+    "unmatchedSwedishConceptIds": 506,
+    "priorInventoryCandidates": 473,
+    "additionalCandidates": 33,
+    "skipEquivalentExistingAdditional": 2,
+    "writeEnglishDraftAdditional": 31
+  },
+  "candidateConcepts": [
+    {
+      "conceptId": "subject.clothing.finger-gloves",
+      "svEntryId": "subject.clothing.finger-gloves.sv",
+      "swedishWord": "HANDSKAR",
+      "swedishMeaning": "Plagg för händerna med ett eget fack för varje finger.",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.07.17"
+      },
+      "disposition": "skip-equivalent-existing",
+      "reason": "Existing GLOVES (legacy.en.0495, subject.clothing.gloves) covers the same wearable item; narrower finger-glove concept should be linked by Claude rather than duplicated.",
+      "existingEnglishEntryId": "legacy.en.0495"
+    },
+    {
+      "conceptId": "subject.clothing.long-necktie",
+      "svEntryId": "subject.clothing.long-necktie.sv",
+      "swedishWord": "SLIPS",
+      "swedishMeaning": "En lång, smal tygremsa med knut under skjortkragen som hänger ned framför bröstet.",
+      "categoryIds": [
+        "legacy-4b6cc3a4646572"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "easy",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.19.12"
+      },
+      "disposition": "skip-equivalent-existing",
+      "reason": "Existing NECKTIE (legacy.en.0507, subject.clothing.necktie) covers the same garment; link rather than duplicate.",
+      "existingEnglishEntryId": "legacy.en.0507"
+    },
+    {
+      "conceptId": "subject.school.graphite-pencil",
+      "svEntryId": "subject.school.graphite-pencil.sv",
+      "swedishWord": "BLYERTSPENNA",
+      "swedishMeaning": "Ett skrivredskap med ett stift som gör ett grått streck som kan suddas bort.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.02.20"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "PENCIL"
+    },
+    {
+      "conceptId": "subject.school.paper-material",
+      "svEntryId": "subject.school.paper-material.sv",
+      "swedishWord": "PAPPER",
+      "swedishMeaning": "Ett tunt material av fibrer som du skriver eller ritar på.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "easy",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.02.22"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "PAPER"
+    },
+    {
+      "conceptId": "subject.food.orange-fruit",
+      "svEntryId": "subject.food.orange-fruit.sv",
+      "swedishWord": "APELSIN",
+      "swedishMeaning": "En rund, saftig citrusfrukt som ofta pressas till juice. Den är större än en clementin.",
+      "categoryIds": [
+        "food"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "easy",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.02.26"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "ORANGE"
+    },
+    {
+      "conceptId": "subject.food.sugar",
+      "svEntryId": "subject.food.sugar.sv",
+      "swedishWord": "SOCKER",
+      "swedishMeaning": "Ett sött ämne som används för att söta bakverk och drycker.",
+      "categoryIds": [
+        "food"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "easy",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.02.29"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "SUGAR"
+    },
+    {
+      "conceptId": "school.technology.keyboard",
+      "svEntryId": "school.technology.keyboard.sv",
+      "swedishWord": "TANGENTBORD",
+      "swedishMeaning": "En uppsättning tangenter för att skriva bokstäver och siffror på datorn.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.01"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "KEYBOARD"
+    },
+    {
+      "conceptId": "school.technology.screen",
+      "svEntryId": "school.technology.screen.sv",
+      "swedishWord": "SKÄRM",
+      "swedishMeaning": "En bildyta på en dator, telefon eller annan apparat.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "easy",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.02"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "SCREEN"
+    },
+    {
+      "conceptId": "school.technology.printer",
+      "svEntryId": "school.technology.printer.sv",
+      "swedishWord": "SKRIVARE",
+      "swedishMeaning": "En apparat som för över text eller bilder från en dator till papper.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.03"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "PRINTER"
+    },
+    {
+      "conceptId": "school.technology.headphones",
+      "svEntryId": "school.technology.headphones.sv",
+      "swedishWord": "HÖRLURAR",
+      "swedishMeaning": "Utrustning som sitter på eller i öronen när man lyssnar.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.04"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "HEADPHONES"
+    },
+    {
+      "conceptId": "ordinary.common.home-door-letter-slot",
+      "svEntryId": "ordinary.common.home-door-letter-slot.sv",
+      "swedishWord": "BREVINKAST",
+      "swedishMeaning": "En smal öppning i en ytterdörr där post kan lämnas.",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.294.01"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "LETTER SLOT"
+    },
+    {
+      "conceptId": "ordinary.common.home-entrance-two-way-intercom",
+      "svEntryId": "ordinary.common.home-entrance-two-way-intercom.sv",
+      "swedishWord": "PORTTELEFON",
+      "swedishMeaning": "En apparat vid husets entré som låter besökaren och den boende tala med varandra.",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.294.02"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "INTERCOM"
+    },
+    {
+      "conceptId": "ordinary.food.plum-fruit",
+      "svEntryId": "ordinary.food.plum-fruit.sv",
+      "swedishWord": "PLOMMON",
+      "swedishMeaning": "En liten frukt som ofta är lila och har en hård kärna i mitten.",
+      "categoryIds": [
+        "food"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.food-plum"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "PLUM"
+    },
+    {
+      "conceptId": "ordinary.food.garlic-bulb",
+      "svEntryId": "ordinary.food.garlic-bulb.sv",
+      "swedishWord": "VITLÖK",
+      "swedishMeaning": "En lök med flera små klyftor och kraftig smak.",
+      "categoryIds": [
+        "food"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "easy",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.food-garlic"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "GARLIC"
+    },
+    {
+      "conceptId": "school.technology.tablet",
+      "svEntryId": "school.technology.tablet.sv",
+      "swedishWord": "SURFPLATTA",
+      "swedishMeaning": "En platt, bärbar dator som du styr direkt på skärmen och som brukar vara större än en mobil.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.05"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "TABLET"
+    },
+    {
+      "conceptId": "school.technology.smartphone",
+      "svEntryId": "school.technology.smartphone.sv",
+      "swedishWord": "SMARTMOBIL",
+      "swedishMeaning": "En telefon som du kan bära med dig och använda för att öppna appar och surfa på nätet.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.06"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "SMARTPHONE"
+    },
+    {
+      "conceptId": "school.technology.charger",
+      "svEntryId": "school.technology.charger.sv",
+      "swedishWord": "LADDARE",
+      "swedishMeaning": "En apparat som ger ett nästan tomt batteri ny energi.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.07"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "CHARGER"
+    },
+    {
+      "conceptId": "school.technology.battery",
+      "svEntryId": "school.technology.battery.sv",
+      "swedishWord": "BATTERI",
+      "swedishMeaning": "En del som lagrar energi och ger en apparat ström.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "easy",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.08"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "BATTERY"
+    },
+    {
+      "conceptId": "school.technology.computer-mouse",
+      "svEntryId": "school.technology.computer-mouse.sv",
+      "swedishWord": "DATORMUS",
+      "swedishMeaning": "Ett litet redskap som du flyttar med handen för att styra pilen på datorskärmen.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.09"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "MOUSE"
+    },
+    {
+      "conceptId": "school.technology.webcam",
+      "svEntryId": "school.technology.webcam.sv",
+      "swedishWord": "WEBBKAMERA",
+      "swedishMeaning": "En kamera som visar dig på skärmen hos den du pratar med i ett videosamtal.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.10"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "WEBCAM"
+    },
+    {
+      "conceptId": "school.technology.router",
+      "svEntryId": "school.technology.router.sv",
+      "swedishWord": "ROUTER",
+      "swedishMeaning": "En apparat som skickar information mellan olika datornätverk.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.11"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "ROUTER"
+    },
+    {
+      "conceptId": "school.technology.usb-memory",
+      "svEntryId": "school.technology.usb-memory.sv",
+      "swedishWord": "USB-MINNE",
+      "swedishMeaning": "En liten pryl som du sätter i datorns USB-uttag för att spara och flytta filer.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.12"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "USB DRIVE"
+    },
+    {
+      "conceptId": "school.technology.loudspeaker",
+      "svEntryId": "school.technology.loudspeaker.sv",
+      "swedishWord": "HÖGTALARE",
+      "swedishMeaning": "En apparat som spelar upp ljud så att flera kan höra.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.13"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "SPEAKER"
+    },
+    {
+      "conceptId": "school.technology.program",
+      "svEntryId": "school.technology.program.sv",
+      "swedishWord": "PROGRAM",
+      "swedishMeaning": "Instruktioner som låter en dator utföra en uppgift, till exempel visa en bild eller räkna.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.14"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "PROGRAM"
+    },
+    {
+      "conceptId": "school.technology.web-page",
+      "svEntryId": "school.technology.web-page.sv",
+      "swedishWord": "WEBBSIDA",
+      "swedishMeaning": "En enskild sida med text eller bilder som du öppnar i en webbläsare.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.15"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "WEB PAGE"
+    },
+    {
+      "conceptId": "school.technology.touchscreen",
+      "svEntryId": "school.technology.touchscreen.sv",
+      "swedishWord": "PEKSKÄRM",
+      "swedishMeaning": "En skärm som går att styra genom att trycka med fingret direkt på den.",
+      "categoryIds": [
+        "legacy-536b6f6c61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.23.16"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "TOUCHSCREEN"
+    },
+    {
+      "conceptId": "ordinary.common.home-entrance-doorbell",
+      "svEntryId": "ordinary.common.home-entrance-doorbell.sv",
+      "swedishWord": "DÖRRKLOCKA",
+      "swedishMeaning": "Det som låter inne i huset när någon trycker på knappen vid ytterdörren.",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.291.01"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "DOORBELL"
+    },
+    {
+      "conceptId": "ordinary.common.home-round-turning-doorknob",
+      "svEntryId": "ordinary.common.home-round-turning-doorknob.sv",
+      "swedishWord": "DÖRRKNOPP",
+      "swedishMeaning": "Ett runt handtag som du vrider för att öppna dörren.",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.291.02"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "DOORKNOB"
+    },
+    {
+      "conceptId": "ordinary.common.home-light-switch",
+      "svEntryId": "ordinary.common.home-light-switch.sv",
+      "swedishWord": "LJUSKNAPP",
+      "swedishMeaning": "En knapp på väggen som tänder och släcker lampan i rummet.",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.291.03"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "LIGHT SWITCH"
+    },
+    {
+      "conceptId": "ordinary.common.home-doorstop-floor-wedge",
+      "svEntryId": "ordinary.common.home-doorstop-floor-wedge.sv",
+      "swedishWord": "DÖRRKIL",
+      "swedishMeaning": "En liten bit som är tjockare i ena änden. Skjut in den under en öppen dörr så att den står kvar.",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.295.01"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "DOORSTOP"
+    },
+    {
+      "conceptId": "ordinary.common.home-moving-door-leaf",
+      "svEntryId": "ordinary.common.home-moving-door-leaf.sv",
+      "swedishWord": "DÖRRBLAD",
+      "swedishMeaning": "Den platta, rörliga delen av en dörr som svänger på gångjärnen.",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.295.02"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "DOOR LEAF"
+    },
+    {
+      "conceptId": "ordinary.common.home-storage-shoe-rack",
+      "svEntryId": "ordinary.common.home-storage-shoe-rack.sv",
+      "swedishWord": "SKOHYLLA",
+      "swedishMeaning": "En hylla med flera öppna plan där du ställer skorna.",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.300.01"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "SHOE RACK"
+    },
+    {
+      "conceptId": "ordinary.common.home-storage-open-coat-rack",
+      "svEntryId": "ordinary.common.home-storage-open-coat-rack.sv",
+      "swedishWord": "KLÄDSTÄLLNING",
+      "swedishMeaning": "En öppen ställning som du hänger jackor och andra kläder på.",
+      "categoryIds": [
+        "legacy-48656d6d61"
+      ],
+      "partOfSpeech": "noun",
+      "difficulty": "hard",
+      "source": {
+        "ref": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "reviewedLinkSourceId": "is.ordinary.302.01"
+      },
+      "disposition": "write-english-draft",
+      "reason": "Published English vocabulary has no exact conceptId or reviewed same-meaning match; reuse reviewed English clue translation with leakage check.",
+      "proposedEnglishWord": "COAT RACK"
+    }
+  ]
+}
