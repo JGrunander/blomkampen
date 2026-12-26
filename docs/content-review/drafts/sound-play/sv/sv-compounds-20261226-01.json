@@ -1,0 +1,3040 @@
+{
+  "packageId": "sv-compounds-20261226-01",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "cfb0d8282d7d2f64250af9909d9af6cabedfbabb",
+  "sourceRuntime": {
+    "path": "src/content/swedishListeningPath.ts",
+    "blob": "76874d1e40fab261a9dfeef524a4a6ddfa142d43"
+  },
+  "pictureBank": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/ord-med-bild-sv.json",
+    "blob": "976fe1210552422442d000f36cf24280233eb3da"
+  },
+  "sourceInventory": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+    "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff"
+  },
+  "olderReviewedSource": {
+    "ref": "cfb0d8282d7d2f64250af9909d9af6cabedfbabb",
+    "path": "docs/content-review/sound-play-sv-02.json",
+    "blob": "b7d9b69ff195a3549e6a3ee0cc896e099dd61d3c",
+    "existingTasks": 48
+  },
+  "nav": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "blob": "025eeb6c3fd46bb36e2832008b5524ccd0fdbd4b",
+    "row": 2
+  },
+  "notes": [
+    "Rad 1 har fyra sparade paket med sammanlagt 194 nya kandidater; rad 2 påbörjas utan att upprepa dem.",
+    "Befintliga 66 uppgifter enligt navet, äldre 48 granskade sammansättningsuppgifter motsvarar redan befintliga uppgifter. Inga nya ljud eller bilder.",
+    "Ett unikt facit per uppgift. Tre olika bildord från navets lista. Faktiska bildpixlar, röst och runtime ej provade."
+  ],
+  "exercises": [
+    {
+      "id": "sv-compounds-nav-20261226-001",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av is och björn?",
+        "isbjörn",
+        "banan",
+        "piano"
+      ],
+      "question": "Vilket ord får du av is och björn?",
+      "parts": [
+        "is",
+        "björn"
+      ],
+      "answer": "isbjörn",
+      "options": [
+        "isbjörn",
+        "banan",
+        "piano"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "is och björn bildar isbjörn. banan och piano är andra ord.",
+      "spokenPrompt": "Vilket ord får du av is och björn?",
+      "round": [
+        "Vilket ord får du av is och björn?",
+        "isbjörn",
+        [
+          "isbjörn",
+          "banan",
+          "piano"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av is och björn?",
+        "isbjörn",
+        "banan",
+        "piano"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-002",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av is och bit?",
+        "isbit",
+        "morot",
+        "stol"
+      ],
+      "question": "Vilket ord får du av is och bit?",
+      "parts": [
+        "is",
+        "bit"
+      ],
+      "answer": "isbit",
+      "options": [
+        "morot",
+        "isbit",
+        "stol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "is och bit bildar isbit. morot och stol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av is och bit?",
+      "round": [
+        "Vilket ord får du av is och bit?",
+        "isbit",
+        [
+          "morot",
+          "isbit",
+          "stol"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av is och bit?",
+        "isbit",
+        "morot",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-003",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av bok och märke?",
+        "bokmärke",
+        "trumma",
+        "äpple"
+      ],
+      "question": "Vilket ord får du av bok och märke?",
+      "parts": [
+        "bok",
+        "märke"
+      ],
+      "answer": "bokmärke",
+      "options": [
+        "trumma",
+        "äpple",
+        "bokmärke"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "bok och märke bildar bokmärke. trumma och äpple är andra ord.",
+      "spokenPrompt": "Vilket ord får du av bok och märke?",
+      "round": [
+        "Vilket ord får du av bok och märke?",
+        "bokmärke",
+        [
+          "trumma",
+          "äpple",
+          "bokmärke"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av bok och märke?",
+        "bokmärke",
+        "trumma",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-004",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av berg och bana?",
+        "bergbana",
+        "fisk",
+        "sko"
+      ],
+      "question": "Vilket ord får du av berg och bana?",
+      "parts": [
+        "berg",
+        "bana"
+      ],
+      "answer": "bergbana",
+      "options": [
+        "bergbana",
+        "fisk",
+        "sko"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "berg och bana bildar bergbana. fisk och sko är andra ord.",
+      "spokenPrompt": "Vilket ord får du av berg och bana?",
+      "round": [
+        "Vilket ord får du av berg och bana?",
+        "bergbana",
+        [
+          "bergbana",
+          "fisk",
+          "sko"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av berg och bana?",
+        "bergbana",
+        "fisk",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-005",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av bord och tennis?",
+        "bordtennis",
+        "päron",
+        "gitarr"
+      ],
+      "question": "Vilket ord får du av bord och tennis?",
+      "parts": [
+        "bord",
+        "tennis"
+      ],
+      "answer": "bordtennis",
+      "options": [
+        "päron",
+        "bordtennis",
+        "gitarr"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "bord och tennis bildar bordtennis. päron och gitarr är andra ord.",
+      "spokenPrompt": "Vilket ord får du av bord och tennis?",
+      "round": [
+        "Vilket ord får du av bord och tennis?",
+        "bordtennis",
+        [
+          "päron",
+          "bordtennis",
+          "gitarr"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av bord och tennis?",
+        "bordtennis",
+        "päron",
+        "gitarr"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-006",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av brand och man?",
+        "brandman",
+        "citron",
+        "säng"
+      ],
+      "question": "Vilket ord får du av brand och man?",
+      "parts": [
+        "brand",
+        "man"
+      ],
+      "answer": "brandman",
+      "options": [
+        "citron",
+        "säng",
+        "brandman"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "brand och man bildar brandman. citron och säng är andra ord.",
+      "spokenPrompt": "Vilket ord får du av brand och man?",
+      "round": [
+        "Vilket ord får du av brand och man?",
+        "brandman",
+        [
+          "citron",
+          "säng",
+          "brandman"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av brand och man?",
+        "brandman",
+        "citron",
+        "säng"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-007",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av brand och släckare?",
+        "brandsläckare",
+        "gurka",
+        "fiol"
+      ],
+      "question": "Vilket ord får du av brand och släckare?",
+      "parts": [
+        "brand",
+        "släckare"
+      ],
+      "answer": "brandsläckare",
+      "options": [
+        "brandsläckare",
+        "gurka",
+        "fiol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "brand och släckare bildar brandsläckare. gurka och fiol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av brand och släckare?",
+      "round": [
+        "Vilket ord får du av brand och släckare?",
+        "brandsläckare",
+        [
+          "brandsläckare",
+          "gurka",
+          "fiol"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av brand och släckare?",
+        "brandsläckare",
+        "gurka",
+        "fiol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-008",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av buss och hållplats?",
+        "busshållplats",
+        "tårta",
+        "cykel"
+      ],
+      "question": "Vilket ord får du av buss och hållplats?",
+      "parts": [
+        "buss",
+        "hållplats"
+      ],
+      "answer": "busshållplats",
+      "options": [
+        "tårta",
+        "busshållplats",
+        "cykel"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "buss och hållplats bildar busshållplats. tårta och cykel är andra ord.",
+      "spokenPrompt": "Vilket ord får du av buss och hållplats?",
+      "round": [
+        "Vilket ord får du av buss och hållplats?",
+        "busshållplats",
+        [
+          "tårta",
+          "busshållplats",
+          "cykel"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av buss och hållplats?",
+        "busshållplats",
+        "tårta",
+        "cykel"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-009",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av dam och hatt?",
+        "damhatt",
+        "banan",
+        "piano"
+      ],
+      "question": "Vilket ord får du av dam och hatt?",
+      "parts": [
+        "dam",
+        "hatt"
+      ],
+      "answer": "damhatt",
+      "options": [
+        "banan",
+        "piano",
+        "damhatt"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "dam och hatt bildar damhatt. banan och piano är andra ord.",
+      "spokenPrompt": "Vilket ord får du av dam och hatt?",
+      "round": [
+        "Vilket ord får du av dam och hatt?",
+        "damhatt",
+        [
+          "banan",
+          "piano",
+          "damhatt"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av dam och hatt?",
+        "damhatt",
+        "banan",
+        "piano"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-010",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av dam och sandal?",
+        "damsandal",
+        "morot",
+        "stol"
+      ],
+      "question": "Vilket ord får du av dam och sandal?",
+      "parts": [
+        "dam",
+        "sandal"
+      ],
+      "answer": "damsandal",
+      "options": [
+        "damsandal",
+        "morot",
+        "stol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "dam och sandal bildar damsandal. morot och stol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av dam och sandal?",
+      "round": [
+        "Vilket ord får du av dam och sandal?",
+        "damsandal",
+        [
+          "damsandal",
+          "morot",
+          "stol"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av dam och sandal?",
+        "damsandal",
+        "morot",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-011",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av disco och kula?",
+        "discokula",
+        "trumma",
+        "äpple"
+      ],
+      "question": "Vilket ord får du av disco och kula?",
+      "parts": [
+        "disco",
+        "kula"
+      ],
+      "answer": "discokula",
+      "options": [
+        "trumma",
+        "discokula",
+        "äpple"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "disco och kula bildar discokula. trumma och äpple är andra ord.",
+      "spokenPrompt": "Vilket ord får du av disco och kula?",
+      "round": [
+        "Vilket ord får du av disco och kula?",
+        "discokula",
+        [
+          "trumma",
+          "discokula",
+          "äpple"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av disco och kula?",
+        "discokula",
+        "trumma",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-012",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av drag och spel?",
+        "dragspel",
+        "fisk",
+        "sko"
+      ],
+      "question": "Vilket ord får du av drag och spel?",
+      "parts": [
+        "drag",
+        "spel"
+      ],
+      "answer": "dragspel",
+      "options": [
+        "fisk",
+        "sko",
+        "dragspel"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "drag och spel bildar dragspel. fisk och sko är andra ord.",
+      "spokenPrompt": "Vilket ord får du av drag och spel?",
+      "round": [
+        "Vilket ord får du av drag och spel?",
+        "dragspel",
+        [
+          "fisk",
+          "sko",
+          "dragspel"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av drag och spel?",
+        "dragspel",
+        "fisk",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-013",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av film och projektor?",
+        "filmprojektor",
+        "päron",
+        "gitarr"
+      ],
+      "question": "Vilket ord får du av film och projektor?",
+      "parts": [
+        "film",
+        "projektor"
+      ],
+      "answer": "filmprojektor",
+      "options": [
+        "filmprojektor",
+        "päron",
+        "gitarr"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "film och projektor bildar filmprojektor. päron och gitarr är andra ord.",
+      "spokenPrompt": "Vilket ord får du av film och projektor?",
+      "round": [
+        "Vilket ord får du av film och projektor?",
+        "filmprojektor",
+        [
+          "filmprojektor",
+          "päron",
+          "gitarr"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av film och projektor?",
+        "filmprojektor",
+        "päron",
+        "gitarr"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-014",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av film och remsa?",
+        "filmremsa",
+        "citron",
+        "säng"
+      ],
+      "question": "Vilket ord får du av film och remsa?",
+      "parts": [
+        "film",
+        "remsa"
+      ],
+      "answer": "filmremsa",
+      "options": [
+        "citron",
+        "filmremsa",
+        "säng"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "film och remsa bildar filmremsa. citron och säng är andra ord.",
+      "spokenPrompt": "Vilket ord får du av film och remsa?",
+      "round": [
+        "Vilket ord får du av film och remsa?",
+        "filmremsa",
+        [
+          "citron",
+          "filmremsa",
+          "säng"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av film och remsa?",
+        "filmremsa",
+        "citron",
+        "säng"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-015",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av fiske och spö?",
+        "fiskespö",
+        "gurka",
+        "fiol"
+      ],
+      "question": "Vilket ord får du av fiske och spö?",
+      "parts": [
+        "fiske",
+        "spö"
+      ],
+      "answer": "fiskespö",
+      "options": [
+        "gurka",
+        "fiol",
+        "fiskespö"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "fiske och spö bildar fiskespö. gurka och fiol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av fiske och spö?",
+      "round": [
+        "Vilket ord får du av fiske och spö?",
+        "fiskespö",
+        [
+          "gurka",
+          "fiol",
+          "fiskespö"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av fiske och spö?",
+        "fiskespö",
+        "gurka",
+        "fiol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-016",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av full och måne?",
+        "fullmåne",
+        "tårta",
+        "cykel"
+      ],
+      "question": "Vilket ord får du av full och måne?",
+      "parts": [
+        "full",
+        "måne"
+      ],
+      "answer": "fullmåne",
+      "options": [
+        "fullmåne",
+        "tårta",
+        "cykel"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "full och måne bildar fullmåne. tårta och cykel är andra ord.",
+      "spokenPrompt": "Vilket ord får du av full och måne?",
+      "round": [
+        "Vilket ord får du av full och måne?",
+        "fullmåne",
+        [
+          "fullmåne",
+          "tårta",
+          "cykel"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av full och måne?",
+        "fullmåne",
+        "tårta",
+        "cykel"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-017",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av färg och palett?",
+        "färgpalett",
+        "banan",
+        "piano"
+      ],
+      "question": "Vilket ord får du av färg och palett?",
+      "parts": [
+        "färg",
+        "palett"
+      ],
+      "answer": "färgpalett",
+      "options": [
+        "banan",
+        "färgpalett",
+        "piano"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "färg och palett bildar färgpalett. banan och piano är andra ord.",
+      "spokenPrompt": "Vilket ord får du av färg och palett?",
+      "round": [
+        "Vilket ord får du av färg och palett?",
+        "färgpalett",
+        [
+          "banan",
+          "färgpalett",
+          "piano"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av färg och palett?",
+        "färgpalett",
+        "banan",
+        "piano"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-018",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av glas och burk?",
+        "glasburk",
+        "morot",
+        "stol"
+      ],
+      "question": "Vilket ord får du av glas och burk?",
+      "parts": [
+        "glas",
+        "burk"
+      ],
+      "answer": "glasburk",
+      "options": [
+        "morot",
+        "stol",
+        "glasburk"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "glas och burk bildar glasburk. morot och stol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av glas och burk?",
+      "round": [
+        "Vilket ord får du av glas och burk?",
+        "glasburk",
+        [
+          "morot",
+          "stol",
+          "glasburk"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av glas och burk?",
+        "glasburk",
+        "morot",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-019",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av gris och tryne?",
+        "gristryne",
+        "trumma",
+        "äpple"
+      ],
+      "question": "Vilket ord får du av gris och tryne?",
+      "parts": [
+        "gris",
+        "tryne"
+      ],
+      "answer": "gristryne",
+      "options": [
+        "gristryne",
+        "trumma",
+        "äpple"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "gris och tryne bildar gristryne. trumma och äpple är andra ord.",
+      "spokenPrompt": "Vilket ord får du av gris och tryne?",
+      "round": [
+        "Vilket ord får du av gris och tryne?",
+        "gristryne",
+        [
+          "gristryne",
+          "trumma",
+          "äpple"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av gris och tryne?",
+        "gristryne",
+        "trumma",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-020",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av hand och hjärta?",
+        "handhjärta",
+        "fisk",
+        "sko"
+      ],
+      "question": "Vilket ord får du av hand och hjärta?",
+      "parts": [
+        "hand",
+        "hjärta"
+      ],
+      "answer": "handhjärta",
+      "options": [
+        "fisk",
+        "handhjärta",
+        "sko"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "hand och hjärta bildar handhjärta. fisk och sko är andra ord.",
+      "spokenPrompt": "Vilket ord får du av hand och hjärta?",
+      "round": [
+        "Vilket ord får du av hand och hjärta?",
+        "handhjärta",
+        [
+          "fisk",
+          "handhjärta",
+          "sko"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av hand och hjärta?",
+        "handhjärta",
+        "fisk",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-021",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av hand och skakning?",
+        "handskakning",
+        "päron",
+        "gitarr"
+      ],
+      "question": "Vilket ord får du av hand och skakning?",
+      "parts": [
+        "hand",
+        "skakning"
+      ],
+      "answer": "handskakning",
+      "options": [
+        "päron",
+        "gitarr",
+        "handskakning"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "hand och skakning bildar handskakning. päron och gitarr är andra ord.",
+      "spokenPrompt": "Vilket ord får du av hand och skakning?",
+      "round": [
+        "Vilket ord får du av hand och skakning?",
+        "handskakning",
+        [
+          "päron",
+          "gitarr",
+          "handskakning"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av hand och skakning?",
+        "handskakning",
+        "päron",
+        "gitarr"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-022",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av hund och ansikte?",
+        "hundansikte",
+        "citron",
+        "säng"
+      ],
+      "question": "Vilket ord får du av hund och ansikte?",
+      "parts": [
+        "hund",
+        "ansikte"
+      ],
+      "answer": "hundansikte",
+      "options": [
+        "hundansikte",
+        "citron",
+        "säng"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "hund och ansikte bildar hundansikte. citron och säng är andra ord.",
+      "spokenPrompt": "Vilket ord får du av hund och ansikte?",
+      "round": [
+        "Vilket ord får du av hund och ansikte?",
+        "hundansikte",
+        [
+          "hundansikte",
+          "citron",
+          "säng"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av hund och ansikte?",
+        "hundansikte",
+        "citron",
+        "säng"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-023",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av igel och kott?",
+        "igelkott",
+        "gurka",
+        "fiol"
+      ],
+      "question": "Vilket ord får du av igel och kott?",
+      "parts": [
+        "igel",
+        "kott"
+      ],
+      "answer": "igelkott",
+      "options": [
+        "gurka",
+        "igelkott",
+        "fiol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "igel och kott bildar igelkott. gurka och fiol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av igel och kott?",
+      "round": [
+        "Vilket ord får du av igel och kott?",
+        "igelkott",
+        [
+          "gurka",
+          "igelkott",
+          "fiol"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av igel och kott?",
+        "igelkott",
+        "gurka",
+        "fiol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-024",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av jul och tomte?",
+        "jultomte",
+        "tårta",
+        "cykel"
+      ],
+      "question": "Vilket ord får du av jul och tomte?",
+      "parts": [
+        "jul",
+        "tomte"
+      ],
+      "answer": "jultomte",
+      "options": [
+        "tårta",
+        "cykel",
+        "jultomte"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "jul och tomte bildar jultomte. tårta och cykel är andra ord.",
+      "spokenPrompt": "Vilket ord får du av jul och tomte?",
+      "round": [
+        "Vilket ord får du av jul och tomte?",
+        "jultomte",
+        [
+          "tårta",
+          "cykel",
+          "jultomte"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av jul och tomte?",
+        "jultomte",
+        "tårta",
+        "cykel"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-025",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av karusell och häst?",
+        "karusellhäst",
+        "banan",
+        "piano"
+      ],
+      "question": "Vilket ord får du av karusell och häst?",
+      "parts": [
+        "karusell",
+        "häst"
+      ],
+      "answer": "karusellhäst",
+      "options": [
+        "karusellhäst",
+        "banan",
+        "piano"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "karusell och häst bildar karusellhäst. banan och piano är andra ord.",
+      "spokenPrompt": "Vilket ord får du av karusell och häst?",
+      "round": [
+        "Vilket ord får du av karusell och häst?",
+        "karusellhäst",
+        [
+          "karusellhäst",
+          "banan",
+          "piano"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av karusell och häst?",
+        "karusellhäst",
+        "banan",
+        "piano"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-026",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av katt och ansikte?",
+        "kattansikte",
+        "morot",
+        "stol"
+      ],
+      "question": "Vilket ord får du av katt och ansikte?",
+      "parts": [
+        "katt",
+        "ansikte"
+      ],
+      "answer": "kattansikte",
+      "options": [
+        "morot",
+        "kattansikte",
+        "stol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "katt och ansikte bildar kattansikte. morot och stol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av katt och ansikte?",
+      "round": [
+        "Vilket ord får du av katt och ansikte?",
+        "kattansikte",
+        [
+          "morot",
+          "kattansikte",
+          "stol"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av katt och ansikte?",
+        "kattansikte",
+        "morot",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-027",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av ko och ansikte?",
+        "koansikte",
+        "trumma",
+        "äpple"
+      ],
+      "question": "Vilket ord får du av ko och ansikte?",
+      "parts": [
+        "ko",
+        "ansikte"
+      ],
+      "answer": "koansikte",
+      "options": [
+        "trumma",
+        "äpple",
+        "koansikte"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "ko och ansikte bildar koansikte. trumma och äpple är andra ord.",
+      "spokenPrompt": "Vilket ord får du av ko och ansikte?",
+      "round": [
+        "Vilket ord får du av ko och ansikte?",
+        "koansikte",
+        [
+          "trumma",
+          "äpple",
+          "koansikte"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av ko och ansikte?",
+        "koansikte",
+        "trumma",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-028",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av kött och ben?",
+        "köttben",
+        "fisk",
+        "sko"
+      ],
+      "question": "Vilket ord får du av kött och ben?",
+      "parts": [
+        "kött",
+        "ben"
+      ],
+      "answer": "köttben",
+      "options": [
+        "köttben",
+        "fisk",
+        "sko"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kött och ben bildar köttben. fisk och sko är andra ord.",
+      "spokenPrompt": "Vilket ord får du av kött och ben?",
+      "round": [
+        "Vilket ord får du av kött och ben?",
+        "köttben",
+        [
+          "köttben",
+          "fisk",
+          "sko"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av kött och ben?",
+        "köttben",
+        "fisk",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-029",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av kött och bit?",
+        "köttbit",
+        "päron",
+        "gitarr"
+      ],
+      "question": "Vilket ord får du av kött och bit?",
+      "parts": [
+        "kött",
+        "bit"
+      ],
+      "answer": "köttbit",
+      "options": [
+        "päron",
+        "köttbit",
+        "gitarr"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "kött och bit bildar köttbit. päron och gitarr är andra ord.",
+      "spokenPrompt": "Vilket ord får du av kött och bit?",
+      "round": [
+        "Vilket ord får du av kött och bit?",
+        "köttbit",
+        [
+          "päron",
+          "köttbit",
+          "gitarr"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av kött och bit?",
+        "köttbit",
+        "päron",
+        "gitarr"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-030",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av liv och boj?",
+        "livboj",
+        "citron",
+        "säng"
+      ],
+      "question": "Vilket ord får du av liv och boj?",
+      "parts": [
+        "liv",
+        "boj"
+      ],
+      "answer": "livboj",
+      "options": [
+        "citron",
+        "säng",
+        "livboj"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "liv och boj bildar livboj. citron och säng är andra ord.",
+      "spokenPrompt": "Vilket ord får du av liv och boj?",
+      "round": [
+        "Vilket ord får du av liv och boj?",
+        "livboj",
+        [
+          "citron",
+          "säng",
+          "livboj"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av liv och boj?",
+        "livboj",
+        "citron",
+        "säng"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-031",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av läpp och stift?",
+        "läppstift",
+        "gurka",
+        "fiol"
+      ],
+      "question": "Vilket ord får du av läpp och stift?",
+      "parts": [
+        "läpp",
+        "stift"
+      ],
+      "answer": "läppstift",
+      "options": [
+        "läppstift",
+        "gurka",
+        "fiol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "läpp och stift bildar läppstift. gurka och fiol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av läpp och stift?",
+      "round": [
+        "Vilket ord får du av läpp och stift?",
+        "läppstift",
+        [
+          "läppstift",
+          "gurka",
+          "fiol"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av läpp och stift?",
+        "läppstift",
+        "gurka",
+        "fiol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-032",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av mobil och telefon?",
+        "mobiltelefon",
+        "tårta",
+        "cykel"
+      ],
+      "question": "Vilket ord får du av mobil och telefon?",
+      "parts": [
+        "mobil",
+        "telefon"
+      ],
+      "answer": "mobiltelefon",
+      "options": [
+        "tårta",
+        "mobiltelefon",
+        "cykel"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "mobil och telefon bildar mobiltelefon. tårta och cykel är andra ord.",
+      "spokenPrompt": "Vilket ord får du av mobil och telefon?",
+      "round": [
+        "Vilket ord får du av mobil och telefon?",
+        "mobiltelefon",
+        [
+          "tårta",
+          "mobiltelefon",
+          "cykel"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av mobil och telefon?",
+        "mobiltelefon",
+        "tårta",
+        "cykel"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-033",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av motor och båt?",
+        "motorbåt",
+        "banan",
+        "piano"
+      ],
+      "question": "Vilket ord får du av motor och båt?",
+      "parts": [
+        "motor",
+        "båt"
+      ],
+      "answer": "motorbåt",
+      "options": [
+        "banan",
+        "piano",
+        "motorbåt"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "motor och båt bildar motorbåt. banan och piano är andra ord.",
+      "spokenPrompt": "Vilket ord får du av motor och båt?",
+      "round": [
+        "Vilket ord får du av motor och båt?",
+        "motorbåt",
+        [
+          "banan",
+          "piano",
+          "motorbåt"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av motor och båt?",
+        "motorbåt",
+        "banan",
+        "piano"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-034",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av motor och väg?",
+        "motorväg",
+        "morot",
+        "stol"
+      ],
+      "question": "Vilket ord får du av motor och väg?",
+      "parts": [
+        "motor",
+        "väg"
+      ],
+      "answer": "motorväg",
+      "options": [
+        "motorväg",
+        "morot",
+        "stol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "motor och väg bildar motorväg. morot och stol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av motor och väg?",
+      "round": [
+        "Vilket ord får du av motor och väg?",
+        "motorväg",
+        [
+          "motorväg",
+          "morot",
+          "stol"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av motor och väg?",
+        "motorväg",
+        "morot",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-035",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av mus och fälla?",
+        "musfälla",
+        "trumma",
+        "äpple"
+      ],
+      "question": "Vilket ord får du av mus och fälla?",
+      "parts": [
+        "mus",
+        "fälla"
+      ],
+      "answer": "musfälla",
+      "options": [
+        "trumma",
+        "musfälla",
+        "äpple"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "mus och fälla bildar musfälla. trumma och äpple är andra ord.",
+      "spokenPrompt": "Vilket ord får du av mus och fälla?",
+      "round": [
+        "Vilket ord får du av mus och fälla?",
+        "musfälla",
+        [
+          "trumma",
+          "musfälla",
+          "äpple"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av mus och fälla?",
+        "musfälla",
+        "trumma",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-036",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av musik och not?",
+        "musiknot",
+        "fisk",
+        "sko"
+      ],
+      "question": "Vilket ord får du av musik och not?",
+      "parts": [
+        "musik",
+        "not"
+      ],
+      "answer": "musiknot",
+      "options": [
+        "fisk",
+        "sko",
+        "musiknot"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "musik och not bildar musiknot. fisk och sko är andra ord.",
+      "spokenPrompt": "Vilket ord får du av musik och not?",
+      "round": [
+        "Vilket ord får du av musik och not?",
+        "musiknot",
+        [
+          "fisk",
+          "sko",
+          "musiknot"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av musik och not?",
+        "musiknot",
+        "fisk",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-037",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av mål och nät?",
+        "målnät",
+        "päron",
+        "gitarr"
+      ],
+      "question": "Vilket ord får du av mål och nät?",
+      "parts": [
+        "mål",
+        "nät"
+      ],
+      "answer": "målnät",
+      "options": [
+        "målnät",
+        "päron",
+        "gitarr"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "mål och nät bildar målnät. päron och gitarr är andra ord.",
+      "spokenPrompt": "Vilket ord får du av mål och nät?",
+      "round": [
+        "Vilket ord får du av mål och nät?",
+        "målnät",
+        [
+          "målnät",
+          "päron",
+          "gitarr"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av mål och nät?",
+        "målnät",
+        "päron",
+        "gitarr"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-038",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av post och kontor?",
+        "postkontor",
+        "citron",
+        "säng"
+      ],
+      "question": "Vilket ord får du av post och kontor?",
+      "parts": [
+        "post",
+        "kontor"
+      ],
+      "answer": "postkontor",
+      "options": [
+        "citron",
+        "postkontor",
+        "säng"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "post och kontor bildar postkontor. citron och säng är andra ord.",
+      "spokenPrompt": "Vilket ord får du av post och kontor?",
+      "round": [
+        "Vilket ord får du av post och kontor?",
+        "postkontor",
+        [
+          "citron",
+          "postkontor",
+          "säng"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av post och kontor?",
+        "postkontor",
+        "citron",
+        "säng"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-039",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av post och horn?",
+        "posthorn",
+        "gurka",
+        "fiol"
+      ],
+      "question": "Vilket ord får du av post och horn?",
+      "parts": [
+        "post",
+        "horn"
+      ],
+      "answer": "posthorn",
+      "options": [
+        "gurka",
+        "fiol",
+        "posthorn"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "post och horn bildar posthorn. gurka och fiol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av post och horn?",
+      "round": [
+        "Vilket ord får du av post och horn?",
+        "posthorn",
+        [
+          "gurka",
+          "fiol",
+          "posthorn"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av post och horn?",
+        "posthorn",
+        "gurka",
+        "fiol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-040",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av prov och rör?",
+        "provrör",
+        "tårta",
+        "cykel"
+      ],
+      "question": "Vilket ord får du av prov och rör?",
+      "parts": [
+        "prov",
+        "rör"
+      ],
+      "answer": "provrör",
+      "options": [
+        "provrör",
+        "tårta",
+        "cykel"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "prov och rör bildar provrör. tårta och cykel är andra ord.",
+      "spokenPrompt": "Vilket ord får du av prov och rör?",
+      "round": [
+        "Vilket ord får du av prov och rör?",
+        "provrör",
+        [
+          "provrör",
+          "tårta",
+          "cykel"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av prov och rör?",
+        "provrör",
+        "tårta",
+        "cykel"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-041",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av ring och klocka?",
+        "ringklocka",
+        "banan",
+        "piano"
+      ],
+      "question": "Vilket ord får du av ring och klocka?",
+      "parts": [
+        "ring",
+        "klocka"
+      ],
+      "answer": "ringklocka",
+      "options": [
+        "banan",
+        "ringklocka",
+        "piano"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "ring och klocka bildar ringklocka. banan och piano är andra ord.",
+      "spokenPrompt": "Vilket ord får du av ring och klocka?",
+      "round": [
+        "Vilket ord får du av ring och klocka?",
+        "ringklocka",
+        [
+          "banan",
+          "ringklocka",
+          "piano"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av ring och klocka?",
+        "ringklocka",
+        "banan",
+        "piano"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-042",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av ris och boll?",
+        "risboll",
+        "morot",
+        "stol"
+      ],
+      "question": "Vilket ord får du av ris och boll?",
+      "parts": [
+        "ris",
+        "boll"
+      ],
+      "answer": "risboll",
+      "options": [
+        "morot",
+        "stol",
+        "risboll"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "ris och boll bildar risboll. morot och stol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av ris och boll?",
+      "round": [
+        "Vilket ord får du av ris och boll?",
+        "risboll",
+        [
+          "morot",
+          "stol",
+          "risboll"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av ris och boll?",
+        "risboll",
+        "morot",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-043",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av ris och kaka?",
+        "riskaka",
+        "trumma",
+        "äpple"
+      ],
+      "question": "Vilket ord får du av ris och kaka?",
+      "parts": [
+        "ris",
+        "kaka"
+      ],
+      "answer": "riskaka",
+      "options": [
+        "riskaka",
+        "trumma",
+        "äpple"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ris och kaka bildar riskaka. trumma och äpple är andra ord.",
+      "spokenPrompt": "Vilket ord får du av ris och kaka?",
+      "round": [
+        "Vilket ord får du av ris och kaka?",
+        "riskaka",
+        [
+          "riskaka",
+          "trumma",
+          "äpple"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av ris och kaka?",
+        "riskaka",
+        "trumma",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-044",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av snabb och tåg?",
+        "snabbtåg",
+        "fisk",
+        "sko"
+      ],
+      "question": "Vilket ord får du av snabb och tåg?",
+      "parts": [
+        "snabb",
+        "tåg"
+      ],
+      "answer": "snabbtåg",
+      "options": [
+        "fisk",
+        "snabbtåg",
+        "sko"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "snabb och tåg bildar snabbtåg. fisk och sko är andra ord.",
+      "spokenPrompt": "Vilket ord får du av snabb och tåg?",
+      "round": [
+        "Vilket ord får du av snabb och tåg?",
+        "snabbtåg",
+        [
+          "fisk",
+          "snabbtåg",
+          "sko"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av snabb och tåg?",
+        "snabbtåg",
+        "fisk",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-045",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av sol och fjäder?",
+        "solfjäder",
+        "päron",
+        "gitarr"
+      ],
+      "question": "Vilket ord får du av sol och fjäder?",
+      "parts": [
+        "sol",
+        "fjäder"
+      ],
+      "answer": "solfjäder",
+      "options": [
+        "päron",
+        "gitarr",
+        "solfjäder"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "sol och fjäder bildar solfjäder. päron och gitarr är andra ord.",
+      "spokenPrompt": "Vilket ord får du av sol och fjäder?",
+      "round": [
+        "Vilket ord får du av sol och fjäder?",
+        "solfjäder",
+        [
+          "päron",
+          "gitarr",
+          "solfjäder"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av sol och fjäder?",
+        "solfjäder",
+        "päron",
+        "gitarr"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-046",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av sol och nedgång?",
+        "solnedgång",
+        "citron",
+        "säng"
+      ],
+      "question": "Vilket ord får du av sol och nedgång?",
+      "parts": [
+        "sol",
+        "nedgång"
+      ],
+      "answer": "solnedgång",
+      "options": [
+        "solnedgång",
+        "citron",
+        "säng"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "sol och nedgång bildar solnedgång. citron och säng är andra ord.",
+      "spokenPrompt": "Vilket ord får du av sol och nedgång?",
+      "round": [
+        "Vilket ord får du av sol och nedgång?",
+        "solnedgång",
+        [
+          "solnedgång",
+          "citron",
+          "säng"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av sol och nedgång?",
+        "solnedgång",
+        "citron",
+        "säng"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-047",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av sol och uppgång?",
+        "soluppgång",
+        "gurka",
+        "fiol"
+      ],
+      "question": "Vilket ord får du av sol och uppgång?",
+      "parts": [
+        "sol",
+        "uppgång"
+      ],
+      "answer": "soluppgång",
+      "options": [
+        "gurka",
+        "soluppgång",
+        "fiol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "sol och uppgång bildar soluppgång. gurka och fiol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av sol och uppgång?",
+      "round": [
+        "Vilket ord får du av sol och uppgång?",
+        "soluppgång",
+        [
+          "gurka",
+          "soluppgång",
+          "fiol"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av sol och uppgång?",
+        "soluppgång",
+        "gurka",
+        "fiol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-048",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av spindel och nät?",
+        "spindelnät",
+        "tårta",
+        "cykel"
+      ],
+      "question": "Vilket ord får du av spindel och nät?",
+      "parts": [
+        "spindel",
+        "nät"
+      ],
+      "answer": "spindelnät",
+      "options": [
+        "tårta",
+        "cykel",
+        "spindelnät"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "spindel och nät bildar spindelnät. tårta och cykel är andra ord.",
+      "spokenPrompt": "Vilket ord får du av spindel och nät?",
+      "round": [
+        "Vilket ord får du av spindel och nät?",
+        "spindelnät",
+        [
+          "tårta",
+          "cykel",
+          "spindelnät"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av spindel och nät?",
+        "spindelnät",
+        "tårta",
+        "cykel"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-049",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av spår och vagn?",
+        "spårvagn",
+        "banan",
+        "piano"
+      ],
+      "question": "Vilket ord får du av spår och vagn?",
+      "parts": [
+        "spår",
+        "vagn"
+      ],
+      "answer": "spårvagn",
+      "options": [
+        "spårvagn",
+        "banan",
+        "piano"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "spår och vagn bildar spårvagn. banan och piano är andra ord.",
+      "spokenPrompt": "Vilket ord får du av spår och vagn?",
+      "round": [
+        "Vilket ord får du av spår och vagn?",
+        "spårvagn",
+        [
+          "spårvagn",
+          "banan",
+          "piano"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av spår och vagn?",
+        "spårvagn",
+        "banan",
+        "piano"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-nav-20261226-050",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av stopp och skylt?",
+        "stoppskylt",
+        "morot",
+        "stol"
+      ],
+      "question": "Vilket ord får du av stopp och skylt?",
+      "parts": [
+        "stopp",
+        "skylt"
+      ],
+      "answer": "stoppskylt",
+      "options": [
+        "morot",
+        "stoppskylt",
+        "stol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "stopp och skylt bildar stoppskylt. morot och stol är andra ord.",
+      "spokenPrompt": "Vilket ord får du av stopp och skylt?",
+      "round": [
+        "Vilket ord får du av stopp och skylt?",
+        "stoppskylt",
+        [
+          "morot",
+          "stoppskylt",
+          "stol"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av stopp och skylt?",
+        "stoppskylt",
+        "morot",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två svenska talade ord sätts ihop i angiven ordning till ett etablerat sammansatt ord. Ingen enskild bokstav ljudas. Uttalet och betydelsen har bedömts språkligt; sammansättningsaccent och röst behöver provlyssnas.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk sammansättningsuppgift efter jämförelse med befintliga och äldre granskade uppgifter."
+      },
+      "reason": "Ny sammansättning med två tydliga delar, tre olika bildord, ett korrekt svar.",
+      "status": "UTKAST"
+    }
+  ]
+}
