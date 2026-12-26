@@ -3,7 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const {readFileSync}=require('node:fs');
-const {publishOnce,verifierContext,fetchWithContext}=require('./central-publication-live.cjs');
+const {publishOnce,verifierContext,fetchWithContext,supersededRevision}=require('./central-publication-live.cjs');
 const base='a'.repeat(40),head='b'.repeat(40),mergeSha='c'.repeat(40),tree='d'.repeat(40);
 function fixture(){
   const item={id:'pictures-1',owner:':46',pr:100,base,head,state:'queued',dependsOn:[],contentIds:['one']};
@@ -94,4 +94,13 @@ test('main-push QA starts a production-only job without the merge secret',()=>{
   assert.match(verification,/BLOMKAMPEN_QA_SHA:/);
   assert.doesNotMatch(verification,/BLOMKAMPEN_PUBLICATION_TOKEN/);
   assert.match(workflow.split('  verify-production:\n')[0],/BLOMKAMPEN_PUBLICATION_TOKEN/);
+});
+
+test('an older successful revision ends quietly, everything else is still checked',()=>{
+  const event={BLOMKAMPEN_VERIFY_ONLY:'true',GITHUB_EVENT_NAME:'workflow_run',BLOMKAMPEN_QA_SHA:head};
+  assert.equal(supersededRevision(event,base),true);
+  assert.equal(supersededRevision(event,head),false);
+  assert.equal(supersededRevision(event,undefined),false);
+  assert.equal(supersededRevision({...event,BLOMKAMPEN_VERIFY_ONLY:undefined},base),false);
+  assert.equal(supersededRevision({...event,BLOMKAMPEN_QA_SHA:'x'},base),false);
 });

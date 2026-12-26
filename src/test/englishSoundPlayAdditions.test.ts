@@ -8,8 +8,8 @@ import { hasExactPartRemovalBoundary } from "@/content/soundPartRemoval";
 const key = (round: readonly unknown[]) => JSON.stringify(round.slice(0, 2)).toLowerCase();
 
 describe("English exercises added 2026-12-26", () => {
-  it.each([["removePart", 181], ["oddOnset", 113], ["sentence", 632], ["syllables", 635], ["rhyme", 1089], ["ending", 1146]] as const)(
-    "%s is playable", (mode, count) => expect(playableSoundRounds("en", mode)).toHaveLength(count));
+  it.each([["removePart", 18, additions.removePart], ["oddOnset", 16, additions.oddOnset], ["sentence", 132, additions.sentences], ["syllables", 140, additions.syllables], ["rhyme", 1024, additions.rhyme], ["ending", 1096, additions.ending]] as const)(
+    "%s is playable", (mode, earlier, added) => expect(playableSoundRounds("en", mode)).toHaveLength(earlier + added.length));
 
   it("counts exactly the parts that are listed", () => {
     for (const [text, parts] of additions.sentences as [string, string[]][]) expect(parts, text).toEqual(text.split(" "));
