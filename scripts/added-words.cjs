@@ -27,6 +27,10 @@ function apply(bank, rows = require(path.join(__dirname, '../content/source/adde
       difficulty: row.level === 'hard' ? 'hard' : 'easy', exerciseType: 'vocabulary', reviewStatus: 'published',
       inputAlphabetId: row.language, partOfSpeech: peer.partOfSpeech,
     };
+    // Reuse the peer's reviewed clues in the other languages, so the word can be
+    // played with every clue language. The peer supplies its own language itself.
+    const { [row.language]: _own, ...translations } = peer.hintTranslations ?? {};
+    if (Object.keys(translations).length) entry.hintTranslations = structuredClone(translations);
     bank.entries.push(entry); byId.set(entry.entryId, entry);
   }
   return bank;
