@@ -34,6 +34,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
           BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED: ${{ vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED }}
+      # Reviewed content packages (exercises, pictures, clue approvals). The same
+      # tests and the same merge as before; nobody has to wait for them any more.
+      - name: Merge at most one reviewed content package
+        if: ${{ !cancelled() }}
+        run: |
+          node --test scripts/content-publication.test.cjs
+          node scripts/content-publication-live.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
+          BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED: ${{ vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED }}
       # Reviewed clue packages (#794 step 3). Off until the owner's transition:
       # without BLOMKAMPEN_CLUE_RECEIVER_ENABLED every step below is skipped.
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020

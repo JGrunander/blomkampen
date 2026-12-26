@@ -38,6 +38,13 @@ function plannedRequest(plan) {
   }
 }
 
+// Several deliveries in a row are normal. A newer main has its own verification,
+// so the older one is finished, not failed.
+function supersededRevision(env, main) {
+  return env.BLOMKAMPEN_VERIFY_ONLY === 'true' && env.GITHUB_EVENT_NAME === 'workflow_run' &&
+    sha(env.BLOMKAMPEN_QA_SHA) && sha(main) && main !== env.BLOMKAMPEN_QA_SHA;
+}
+
 async function publishOnce({plan, enabled, readQueue, readMain, readPr, readLive, readCommit, merge}) {
   if (!enabled) return {state:'disabled',wroteMain:false};
   const proposed = plannedRequest(plan);
@@ -104,6 +111,12 @@ async function main(env=process.env) {
       env.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED !== 'true') {
     console.log(JSON.stringify({state:'disabled',wroteMain:false})); return;
   }
+  const superseded = main => {
+    if (!supersededRevision(env, main)) return false;
+    console.log(JSON.stringify({state:'superseded-by-newer-main',commit:env.BLOMKAMPEN_QA_SHA,main,wroteMain:false}));
+    return true;
+  };
+  if (superseded(env.GITHUB_SHA)) return;
   const { verifyOnly } = verifierContext(env);
   requireProof(env.GH_TOKEN && (verifyOnly || env.BLOMKAMPEN_PUBLICATION_TOKEN),
     'Missing BLOMKAMPEN_PUBLICATION_TOKEN; no merge attempted');
@@ -126,8 +139,7 @@ async function main(env=process.env) {
   const readMain = () => get('/git/ref/heads/main').then(ref=>ref.object.sha);
   const readLive = async()=>{const r=await fetchWithContext('Production build-info',liveBuild,{cache:'no-store',signal:AbortSignal.timeout(15000)});
     requireProof(r.ok,'Live build-info unavailable'); return (await r.json()).commit;};
-  if (verifyOnly) requireProof(await readMain() === env.BLOMKAMPEN_QA_SHA,
-    'Main changed since successful QA; production verification stopped');
+  if (verifyOnly && superseded(await readMain())) return;
   const historical = await reconcileHistoricalDela({read:get,readQueue,readMain,readLive,
     writeQueue:body=>get('/issues/comments/'+queueComment,'PATCH',{body})});
   console.log(JSON.stringify(historical));
@@ -193,4 +205,4 @@ async function fetchWithContext(label,url,options,request=fetch) {
   }
 }
 if (require.main===module) main().catch(error=>{console.error(error.message);process.exitCode=1;});
-module.exports={plannedRequest,publishOnce,verifierContext,fetchWithContext};
+module.exports={plannedRequest,publishOnce,verifierContext,fetchWithContext,supersededRevision};

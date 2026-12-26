@@ -1,6 +1,8 @@
 import {test,expect} from "@playwright/test";
 import {readFileSync} from "node:fs";
 import {deckSeedStorageKey,identityDeckSeed,reachExactSoundTask} from "./soundDeckTarget";
+// Exercises added later by scripts/exercise-intake.cjs.
+const added=JSON.parse(readFileSync("src/content/swedishSoundPlayAdditions.json","utf8")) as Record<string,unknown[]>;
 type Row={id:string;compoundWord:string;removedPart:string;answer:string;options:string[];answerExplanation:string};
 type Spoken={text:string;lang:string};
 const selection=JSON.parse(readFileSync("src/content/soundPlay/sv-remove-part-reviewed-selection.json","utf8")) as {ids:string[];rows:Row[]};
@@ -37,7 +39,7 @@ for(const target of ["sv-remove-part-020","sv-remove-part-next50c-20261122-001",
   await open();
   const next=sound.getByRole("button",{name:"Nästa",exact:true}),hear=sound.getByRole("button",{name:"Hör orden",exact:true});
   await expect(sound).toHaveAttribute("data-answer-kind","pictures");
-  await expect(sound).toHaveAttribute("data-round-count","419");
+  await expect(sound).toHaveAttribute("data-round-count",String(181+added.removePart.length));
   const live=(await sound.getAttribute("data-oral-task-ids")??"").split(/\s+/u).filter(Boolean);
   expect(live.filter(id=>!id.includes("-added-")).sort()).toEqual([...legacy,...selection.ids].sort());
   await reachExactSoundTask(page,sound,open,target,next);

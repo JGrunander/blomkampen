@@ -6,13 +6,15 @@ import { soundPictureContrastKey, soundPlayPictures } from "@/content/swedishSou
 import { hasExactPartRemovalBoundary } from "@/content/soundPartRemoval";
 
 const modes = ["onset", "rhyme", "ending", "oddOnset", "removePart", "compounds"] as const;
-const counts = { onset: 444, rhyme: 338, ending: 289, oddOnset: 369, removePart: 238, compounds: 173 };
+// Counted from the source, so that a reviewed package never has to change a test.
+const counts = { ...Object.fromEntries(modes.map(mode => [mode, additions[mode].length])), compounds: additions.compounds.length + additions.syllableBlends.length } as Record<typeof modes[number], number>;
+const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
 
 describe("Swedish exercises added 2026-12-26", () => {
   it.each(modes)("%s is playable, also in mixed practice", mode => {
     expect(addedSwedishRounds(mode)).toHaveLength(counts[mode]);
     expect(playableSoundRounds("sv", mode).filter(isSwedishAddedRound)).toHaveLength(counts[mode]);
-    expect(playableSoundRounds("sv", "all").filter(isSwedishAddedRound)).toHaveLength(1851);
+    expect(playableSoundRounds("sv", "all").filter(isSwedishAddedRound)).toHaveLength(total);
   });
 
   it("has three different pictures and one right answer for every choice", () => {

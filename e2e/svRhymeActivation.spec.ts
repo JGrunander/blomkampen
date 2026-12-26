@@ -1,6 +1,8 @@
 import {test,expect} from "@playwright/test";
 import {readFileSync} from "node:fs";
 import {deckSeedStorageKey,identityDeckSeed,reachExactSoundTask} from "./soundDeckTarget";
+// Exercises added later by scripts/exercise-intake.cjs.
+const added=JSON.parse(readFileSync("src/content/swedishSoundPlayAdditions.json","utf8")) as Record<string,unknown[]>;
 type Row={id:string;cueWord:string;spokenPrompt:string;answer:string;choices:string[]};
 type Spoken={text:string;lang:string};
 const selected=new Set<string>(JSON.parse(readFileSync("src/content/soundPlay/sv-rhyme-reviewed-selection.json","utf8")).ids);
@@ -44,7 +46,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       };
       await open();
       if(target)await reachExactSoundTask(page,sound,open,target,sound.getByRole("button",{name:"Nästa",exact:true}));
-      await expect(sound).toHaveAttribute("data-round-count","424");
+      await expect(sound).toHaveAttribute("data-round-count",String(86+added.rhyme.length));
       const liveIds=(await sound.getAttribute("data-oral-task-ids")??"").split(/\s+/u).filter(Boolean);
       expect(liveIds.sort()).toEqual([...selected].sort());
       console.log("Actual rhyme deck on "+route+": 86 unique rounds, "+selected.size+" reviewed IDs");

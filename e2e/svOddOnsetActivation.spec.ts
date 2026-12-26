@@ -1,5 +1,7 @@
 import {test,expect} from "@playwright/test";
 import {readFileSync} from "node:fs";
+// Exercises added later by scripts/exercise-intake.cjs.
+const added=JSON.parse(readFileSync("src/content/swedishSoundPlayAdditions.json","utf8")) as Record<string,unknown[]>;
 // Read the authored source independently of the bundled app, as in the rhyme E2E.
 // Node's ESM loader must not evaluate the app's Vite JSON imports.
 const read=(name:string)=>JSON.parse(readFileSync("src/content/soundPlay/"+name+".json","utf8"));
@@ -47,7 +49,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Välj träning",exact:true}).click();
   await page.getByRole("dialog").locator('[data-practice-mode="oddOnset"]').click();
   await expect(sound).toHaveAttribute("lang","sv");
-  await expect(sound).toHaveAttribute("data-round-count","482");
+  await expect(sound).toHaveAttribute("data-round-count",String(113+added.oddOnset.length));
   const liveIds=(await sound.getAttribute("data-oral-task-ids") ?? "").split(/\s+/u).filter(Boolean);
   const expectedIds=new Set(selection.ids);
   expect(liveIds.filter(id=>expectedIds.has(id)).sort()).toEqual([...expectedIds].sort());
