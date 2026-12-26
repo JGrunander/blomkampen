@@ -1,0 +1,1191 @@
+{
+  "packageId": "L01-20261226",
+  "language": "shared",
+  "languages": [
+    "sv",
+    "en"
+  ],
+  "status": "hold-F-receiver",
+  "kind": "sound-proposals-only",
+  "activationApproved": false,
+  "productionApproved": false,
+  "creditPurchaseApproved": false,
+  "notes": [
+    "Joakims order 26 december: förslagslista, inga ljud ska tillverkas före uttryckligt ja. Ingen kredit får köpas.",
+    "Förslagen är jämförda med det privata tidigare 100-ljudsregistret (alla 100 ljud, inklusive de borttagna); specifika nya ljudhändelser på befintligt fordon/instrument får endast gå vidare om lyssningsprov visar tydlig skillnad från tidigare ljud. Detta är inte en produktionsorder, PR, publiceringskö eller beställning till ElevenLabs.",
+    "Först 10 pilotförslag; stoppa efter piloten för kontroll. Ingen tillverkning av något ljud före Joakims godkännande. Uppläst tal hanteras separat av Claude i Azure.",
+    "Vid granskning: barnets direktigenkänning går före antalet; stryk förslag som inte går att skilja från andra ljud. Inga köksmaskiner, tvättljud eller svaga skrap- eller prasselljud.",
+    "Välj befintlig lämplig bild först, och skapa inga bilder för L01 förrän separat beställning."
+  ],
+  "sourceRefs": [
+    {
+      "repository": "JGrunander/blomkampen",
+      "ref": "nav/arbetslista",
+      "path": "docs/ARBETSLISTA.md",
+      "blobSha": "62a0b75ed5938ff4d9d41ea053a623661e1d71b2"
+    },
+    {
+      "repository": "JGrunander/blomkampen-audio",
+      "ref": "main",
+      "path": "docs/content-review/audio-worklist-index-20261215.json",
+      "blobSha": "5abf77d2f42299ca291c2517107c111a3231b6f2"
+    }
+  ],
+  "entries": [
+    {
+      "id": "L01-01",
+      "soundId": "wolf",
+      "operation": "propose",
+      "category": "djur",
+      "sv": "Varg",
+      "en": "Wolf",
+      "stage": "pilot-10",
+      "orderText": "A wolf producing two gentle recognisable long howls, smoothly sustained and separated by a very brief pause; natural low-mid vocal tone. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En varg med huvudet lyft som ylar.",
+        "existingCandidate": {
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-wolf.webp",
+          "gitBlobSha": "7093a1b1b9e1c877f92370a883bdcf0d8093c09c",
+          "verifiedPresent": true,
+          "visualMatchRequiresReview": true
+        },
+        "action": "review-and-reuse-existing-image"
+      },
+      "existingSoundComparison": [],
+      "reviewNote": "Kontrollera att motivet är lätt att uppfatta och bildens innebörd överensstämmer.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-02",
+      "soundId": "monkey",
+      "operation": "propose",
+      "category": "djur",
+      "sv": "Apa",
+      "en": "Monkey",
+      "stage": "pilot-10",
+      "orderText": "A monkey making a recognizable sequence of soft lively oo-oo-ah-ah calls, natural and clear without piercing shrieks. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En apa med öppen mun.",
+        "existingCandidate": {
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-monkey.webp",
+          "gitBlobSha": "803b49da80dfd482de0056537c9c8014b70828ae",
+          "verifiedPresent": true,
+          "visualMatchRequiresReview": true
+        },
+        "action": "review-and-reuse-existing-image"
+      },
+      "existingSoundComparison": [],
+      "reviewNote": "Kontrollera att motivet är lätt att uppfatta och bildens innebörd överensstämmer.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-03",
+      "soundId": "turkey",
+      "operation": "propose",
+      "category": "djur",
+      "sv": "Kalkon",
+      "en": "Turkey",
+      "stage": "pilot-10",
+      "orderText": "A turkey making two or three distinctive rolling gobble calls in a soft natural voice. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En kalkon med utbredd stjärt.",
+        "existingCandidate": {
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-turkey.webp",
+          "gitBlobSha": "e52ed8cd6c039400df26ce179743045e53dd78c7",
+          "verifiedPresent": true,
+          "visualMatchRequiresReview": true
+        },
+        "action": "review-and-reuse-existing-image"
+      },
+      "existingSoundComparison": [],
+      "reviewNote": "Kontrollera att motivet är lätt att uppfatta och bildens innebörd överensstämmer.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-04",
+      "soundId": "saxophone",
+      "operation": "propose",
+      "category": "instrument",
+      "sv": "Saxofon",
+      "en": "Saxophone",
+      "stage": "pilot-10",
+      "orderText": "A warm mellow saxophone playing a few separate sustained single notes, clearly reedy and breathy, no tune, no backing. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En gyllene saxofon.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "trumpet"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-05",
+      "soundId": "harp",
+      "operation": "propose",
+      "category": "instrument",
+      "sv": "Harpa",
+      "en": "Harp",
+      "stage": "pilot-10",
+      "orderText": "A harp being gently plucked in two short rising glissandi, clear natural string resonance without a recognizable melody. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En harpa med synliga strängar.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [],
+      "reviewNote": "Kontrollera att motivet är lätt att uppfatta och bildens innebörd överensstämmer.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-06",
+      "soundId": "car-horn",
+      "operation": "propose",
+      "category": "fordon",
+      "sv": "Biltuta",
+      "en": "Car horn",
+      "stage": "pilot-10",
+      "orderText": "Two or three soft rounded familiar car horn toots, well spaced and not startling; no engine or traffic sounds. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En bil med små ljudstreck vid fronten.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "car_pass",
+        "siren"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-07",
+      "soundId": "sneeze",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Nysning",
+      "en": "Sneezing",
+      "stage": "pilot-10",
+      "orderText": "Two natural gentle human sneezes with a soft audible inhale, like an unforced achoo; no speech or shouting. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Ett barn som nyser i armvecket.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [],
+      "reviewNote": "Kontrollera att motivet är lätt att uppfatta och bildens innebörd överensstämmer.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-08",
+      "soundId": "snoring",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Snarkning",
+      "en": "Snoring",
+      "stage": "pilot-10",
+      "orderText": "Two or three rhythmic unmistakable soft nasal snoring breaths from a sleeping person, natural and even. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En sovande person på en kudde.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [],
+      "reviewNote": "Kontrollera att motivet är lätt att uppfatta och bildens innebörd överensstämmer.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-09",
+      "soundId": "baby-crying",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Gråtande bebis",
+      "en": "Baby crying",
+      "stage": "pilot-10",
+      "orderText": "A brief mild baby cry with repeated soft little waahs, not distressed, piercing or shrieking. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En bebis som gråter milt.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [],
+      "reviewNote": "Kontrollera att motivet är lätt att uppfatta och bildens innebörd överensstämmer.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-10",
+      "soundId": "waterfall",
+      "operation": "propose",
+      "category": "natur",
+      "sv": "Vattenfall",
+      "en": "Waterfall",
+      "stage": "pilot-10",
+      "orderText": "The steady rounded broad rush of a waterfall, larger and fuller than a little stream, close enough to recognize; no splattery peaks. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Ett vattenfall som faller över en klippkant.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "stream",
+        "waves"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-11",
+      "soundId": "bear",
+      "operation": "propose",
+      "category": "djur",
+      "sv": "Björn",
+      "en": "Bear",
+      "stage": "review-before-any-production",
+      "orderText": "A bear making a gentle low throaty huff and two rounded grumbling vocalizations, clearly a heavy animal and not a lion roar. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En brunbjörn med halvöppen mun.",
+        "existingCandidate": {
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-bear.webp",
+          "gitBlobSha": "9958e0c27c3117ab748eb37d182a989c6e4745a1",
+          "verifiedPresent": true,
+          "visualMatchRequiresReview": true
+        },
+        "action": "review-and-reuse-existing-image"
+      },
+      "existingSoundComparison": [
+        "lion"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-12",
+      "soundId": "seal",
+      "operation": "propose",
+      "category": "djur",
+      "sv": "Säl",
+      "en": "Seal",
+      "stage": "review-before-any-production",
+      "orderText": "A seal making two or three distinct low husky rounded barking calls with a watery nasal quality, no other animal calls. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En säl med huvudet uppåt.",
+        "existingCandidate": {
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-seal.webp",
+          "gitBlobSha": "79ebee8fec89aa0d961f8f24a64ec0ab4edcd748",
+          "verifiedPresent": true,
+          "visualMatchRequiresReview": true
+        },
+        "action": "review-and-reuse-existing-image"
+      },
+      "existingSoundComparison": [
+        "dog"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-13",
+      "soundId": "dolphin",
+      "operation": "propose",
+      "category": "djur",
+      "sv": "Delfin",
+      "en": "Dolphin",
+      "stage": "review-before-any-production",
+      "orderText": "A dolphin making familiar soft, rounded chirps and short bubbly click phrases, audible in a comfortable midrange, no shrill whistles. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En delfin som hoppar ovanför vattenytan.",
+        "existingCandidate": {
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-dolphin.webp",
+          "gitBlobSha": "0e44f30174da90f4c0c781fae52ea9d52f7eda34",
+          "verifiedPresent": true,
+          "visualMatchRequiresReview": true
+        },
+        "action": "review-and-reuse-existing-image"
+      },
+      "existingSoundComparison": [
+        "bird"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-14",
+      "soundId": "parrot",
+      "operation": "propose",
+      "category": "djur",
+      "sv": "Papegoja",
+      "en": "Parrot",
+      "stage": "review-before-any-production",
+      "orderText": "A parrot making two or three distinctive mellow squawks with a slightly croaky voice; no human words, no generic birdsong, no piercing shriek. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En färgglad papegoja på en gren.",
+        "existingCandidate": {
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-parrot.webp",
+          "gitBlobSha": "83ec459d5172e4a98496104511cab3745043a5a6",
+          "verifiedPresent": true,
+          "visualMatchRequiresReview": true
+        },
+        "action": "review-and-reuse-existing-image"
+      },
+      "existingSoundComparison": [
+        "bird",
+        "crow"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-15",
+      "soundId": "snake",
+      "operation": "propose",
+      "category": "djur",
+      "sv": "Orm",
+      "en": "Snake",
+      "stage": "review-before-any-production",
+      "orderText": "A snake making two clearly audible sustained natural hisses, soft and low rather than sharp or frightening; no rattling or background rustle. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En orm som lyfter huvudet med kluven tunga.",
+        "existingCandidate": {
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-snake.webp",
+          "gitBlobSha": "60acea3ee17e87a0c1e3378245adff0ee6649649",
+          "verifiedPresent": true,
+          "visualMatchRequiresReview": true
+        },
+        "action": "review-and-reuse-existing-image"
+      },
+      "existingSoundComparison": [
+        "wind"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-16",
+      "soundId": "hyena",
+      "operation": "propose",
+      "category": "djur",
+      "sv": "Hyena",
+      "en": "Hyena",
+      "stage": "review-before-any-production",
+      "orderText": "A hyena making two distinctive rolling animal cackle calls, natural rounded voiced sound, never frightening or loud; no humans laughing. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En hyena med tydliga fläckar.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "children_laughing"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-17",
+      "soundId": "trombone",
+      "operation": "propose",
+      "category": "instrument",
+      "sv": "Trombon",
+      "en": "Trombone",
+      "stage": "review-before-any-production",
+      "orderText": "A warm trombone making two gentle rounded slide-glissando tones in its lower-middle range, no recognizable melody or backing. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En trombon med synlig dragbygel.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "trumpet"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-18",
+      "soundId": "cello",
+      "operation": "propose",
+      "category": "instrument",
+      "sv": "Cello",
+      "en": "Cello",
+      "stage": "review-before-any-production",
+      "orderText": "A cello bowing two warm low resonant sustained single notes, woody sound without squeaks or melody. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En cello med stråke.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "violin"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-19",
+      "soundId": "pipe-organ",
+      "operation": "propose",
+      "category": "instrument",
+      "sv": "Kyrkorgel",
+      "en": "Pipe organ",
+      "stage": "review-before-any-production",
+      "orderText": "A pipe organ holding two soft deep rounded pipe tones one after the other, clear gentle pipe resonance; no hymn, chord progression or backing. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En piporgel med pipor och klaviatur.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "piano"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-20",
+      "soundId": "tuba",
+      "operation": "propose",
+      "category": "instrument",
+      "sv": "Tuba",
+      "en": "Tuba",
+      "stage": "review-before-any-production",
+      "orderText": "A tuba playing three unmistakably deep rounded 'oom' single notes, mellow, no blaring or identifiable melody. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En stor tuba.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "trumpet",
+        "trombone"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-21",
+      "soundId": "clarinet",
+      "operation": "propose",
+      "category": "instrument",
+      "sv": "Klarinett",
+      "en": "Clarinet",
+      "stage": "review-before-any-production",
+      "orderText": "A clarinet producing three gently articulated woody rounded single tones in its middle register, no squeaks or melody. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En svart klarinett med silverklaffar.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "flute",
+        "saxophone"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-22",
+      "soundId": "bagpipes",
+      "operation": "propose",
+      "category": "instrument",
+      "sv": "Säckpipa",
+      "en": "Bagpipes",
+      "stage": "review-before-any-production",
+      "orderText": "A gentle continuous low bagpipe drone with one stable soft reed tone, no marching tune or piercing upper-register notes. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En säckpipa med säck och pipor.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "accordion"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-23",
+      "soundId": "banjo",
+      "operation": "propose",
+      "category": "instrument",
+      "sv": "Banjo",
+      "en": "Banjo",
+      "stage": "review-before-any-production",
+      "orderText": "A banjo producing several clean, gently spaced twangy single plucks, recognizable banjo resonance, no song or backing. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En banjo med rund kropp.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "guitar",
+        "ukulele"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-24",
+      "soundId": "electric-guitar",
+      "operation": "propose",
+      "category": "instrument",
+      "sv": "Elgitarr",
+      "en": "Electric guitar",
+      "stage": "review-before-any-production",
+      "orderText": "A clean softly amplified electric guitar playing a few widely spaced, warm sustained electric single notes with subtle vibrato, no riff, distortion or music. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En elgitarr med kabel eller liten förstärkare.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "guitar"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-25",
+      "soundId": "ship-horn",
+      "operation": "propose",
+      "category": "fordon",
+      "sv": "Fartygstuta",
+      "en": "Ship horn",
+      "stage": "review-before-any-production",
+      "orderText": "A vessel sounding two low, rounded foghorn calls with gentle attacks and releases, unmistakable deep resonant horn without other boat machinery. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Ett stort fartyg med ljudstreck vid skorstenen.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "boat",
+        "car-horn"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-26",
+      "soundId": "steam-train-whistle",
+      "operation": "propose",
+      "category": "fordon",
+      "sv": "Ånglokets vissla",
+      "en": "Steam train whistle",
+      "stage": "review-before-any-production",
+      "orderText": "A traditional steam locomotive gives two warm mellow steam whistle calls, softened and low in pitch, no loud engine or high squeals. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Ett ånglok med ånga vid visslan.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "train",
+        "human-whistle"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-27",
+      "soundId": "rocket-launch",
+      "operation": "propose",
+      "category": "fordon",
+      "sv": "Raket som lyfter",
+      "en": "Rocket launch",
+      "stage": "review-before-any-production",
+      "orderText": "A soft, steady, recognizable rocket launch rumble increasing smoothly and remaining even; no explosions or sudden impacts. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En rymdraket på väg upp med mjuk flamstråle.",
+        "existingCandidate": {
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-rocket.webp",
+          "gitBlobSha": "ef13ffc661dad606116fcda8c08d944800d483fc",
+          "verifiedPresent": true,
+          "visualMatchRequiresReview": true
+        },
+        "action": "review-and-reuse-existing-image"
+      },
+      "existingSoundComparison": [
+        "airplane",
+        "engine",
+        "thunder"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-28",
+      "soundId": "tram",
+      "operation": "propose",
+      "category": "fordon",
+      "sv": "Spårvagn",
+      "en": "Tram",
+      "stage": "review-before-any-production",
+      "orderText": "A city tram moves past with a smooth electric rolling hum and a single pair of soft low tram chimes, no traffic or voices. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En spårvagn på räls utan text.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "train",
+        "bicycle_bell"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-29",
+      "soundId": "skateboard",
+      "operation": "propose",
+      "category": "fordon",
+      "sv": "Skateboard",
+      "en": "Skateboard",
+      "stage": "review-before-any-production",
+      "orderText": "A skateboard rolling steadily on smooth pavement with a few gentle wheel clacks; no rough scraping, falls or collisions. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En skateboard med fyra hjul.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "footsteps"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-30",
+      "soundId": "truck-reversing-signal",
+      "operation": "propose",
+      "category": "fordon",
+      "sv": "Backsignal",
+      "en": "Reversing signal",
+      "stage": "review-before-any-production",
+      "orderText": "A familiar reversing vehicle making three or four soft rounded regularly spaced low-pitched warning beeps; no engine or piercing alarm. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En lastbil som backar med ljudstreck bakom.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "truck",
+        "doorbell",
+        "clock"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-31",
+      "soundId": "excavator",
+      "operation": "propose",
+      "category": "fordon",
+      "sv": "Grävmaskin",
+      "en": "Excavator",
+      "stage": "review-before-any-production",
+      "orderText": "A small excavator working with a low steady engine and two recognizable smooth hydraulic lift movements, no grinding or crashing. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En grävmaskin med skopa upplyft.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "tractor",
+        "engine"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-32",
+      "soundId": "hail",
+      "operation": "propose",
+      "category": "natur",
+      "sv": "Hagel",
+      "en": "Hail",
+      "stage": "review-before-any-production",
+      "orderText": "A short steady shower of small hailstones gently pattering on an outdoor window, distinct rounded irregular taps, with no thunder or sharp metallic peaks. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Hagelkorn utanför ett fönster, inga åskmoln.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "rain"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-33",
+      "soundId": "cough",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Hostning",
+      "en": "Coughing",
+      "stage": "review-before-any-production",
+      "orderText": "Two or three natural gentle human coughs, clearly audible but restrained, no harsh throat sounds or speech. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Ett barn som hostar i armvecket.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [],
+      "reviewNote": "Kontrollera att motivet är lätt att uppfatta och bildens innebörd överensstämmer.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-34",
+      "soundId": "hiccup",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Hicka",
+      "en": "Hiccups",
+      "stage": "review-before-any-production",
+      "orderText": "A few natural soft recognizable little human hiccups in an even rhythm, no added vocal words or background. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Ett barn som håller handen på bröstet.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [],
+      "reviewNote": "Kontrollera att motivet är lätt att uppfatta och bildens innebörd överensstämmer.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-35",
+      "soundId": "human-whistle",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Vissling",
+      "en": "Whistling",
+      "stage": "review-before-any-production",
+      "orderText": "A person making two gentle rounded mouth-whistled notes in a comfortable midrange, no melody or high shrill tone. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Ett barn med läpparna formade för att vissla.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "flute",
+        "steam-train-whistle"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-36",
+      "soundId": "yawning",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Gäspning",
+      "en": "Yawning",
+      "stage": "review-before-any-production",
+      "orderText": "A recognisable slow soft human yawn followed by a small relaxed exhale, not spoken or theatrical; sustain natural breathing across the clip. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Ett trött barn som gäspar.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [],
+      "reviewNote": "Kontrollera att motivet är lätt att uppfatta och bildens innebörd överensstämmer.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-37",
+      "soundId": "cheering",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Jubel",
+      "en": "Cheering",
+      "stage": "review-before-any-production",
+      "orderText": "A small group of children making a short happy wordless collective cheer, audible and gentle, no screaming, spoken words or applause. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Tre glada barn med armarna i luften.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "children_laughing",
+        "clap"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-38",
+      "soundId": "apple-bite",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Bita i äpple",
+      "en": "Biting an apple",
+      "stage": "review-before-any-production",
+      "orderText": "Two or three clear crisp apple bites with a rounded crunchy sound, natural and soft, no exaggerated chewing or slurping. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En hand som håller ett äpple med en tugga ur.",
+        "existingCandidate": {
+          "path": "src/assets/bornholmslek/bildbank/spraklekar-apple.webp",
+          "gitBlobSha": "9fdf2f3815957ad2a98f189d6e8af9e667c0820c",
+          "verifiedPresent": true,
+          "visualMatchRequiresReview": true
+        },
+        "action": "review-and-reuse-existing-image"
+      },
+      "existingSoundComparison": [
+        "drinking"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-39",
+      "soundId": "church-bell",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Kyrkklocka",
+      "en": "Church bell",
+      "stage": "review-before-any-production",
+      "orderText": "A large church bell gives two soft low resonant tolls with gentle onset and no sharp metallic crash; the natural resonance fills the clip. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En stor kyrkklocka i ett klocktorn.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "doorbell",
+        "bicycle_bell",
+        "clock"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-40",
+      "soundId": "rubber-duck-squeak",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Badanka som piper",
+      "en": "Squeaky rubber duck",
+      "stage": "review-before-any-production",
+      "orderText": "A rubber bath duck is squeezed three times, each producing a playful soft rounded low squeak, not piercing or sharp. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En gul badanka som kläms försiktigt.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "duck"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-41",
+      "soundId": "balloon-air",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Ballong som släpper ut luft",
+      "en": "Balloon releasing air",
+      "stage": "review-before-any-production",
+      "orderText": "A slightly fluttering familiar gentle balloon air-release sound lasting most of the clip, low and rounded, never a pop or high squeal. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En ballong som släpper ut luft från öppningen.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "snake"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-42",
+      "soundId": "bowling",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Bowling",
+      "en": "Bowling",
+      "stage": "review-before-any-production",
+      "orderText": "The recognisable smooth roll of a bowling ball followed by a small cluster of soft wooden pin contacts; no loud collision or crash. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Ett bowlingklot på väg mot käglor.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "bouncing_ball",
+        "blocks"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-43",
+      "soundId": "table-tennis",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Pingis",
+      "en": "Table tennis",
+      "stage": "review-before-any-production",
+      "orderText": "Five or six distinct hollow plastic table-tennis ball taps alternating between paddles and a table, soft and rhythmic without hard clicks. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Två pingisracketar och en pingisboll.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "bouncing_ball"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-44",
+      "soundId": "water-splash",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Vattenplask",
+      "en": "Water splash",
+      "stage": "review-before-any-production",
+      "orderText": "Two or three distinct gentle rounded splashes as something lands in water, natural short watery plops, not a stream or rain. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En liten boll som plaskar i vatten.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "pouring_water",
+        "water_drops",
+        "stream"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-45",
+      "soundId": "lawn-mower",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Gräsklippare",
+      "en": "Lawn mower",
+      "stage": "review-before-any-production",
+      "orderText": "A recognisable low steady outdoor lawnmower hum with soft continuous movement; no startup bang or sharp revving. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En gräsklippare på en liten gräsplätt.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "vacuum",
+        "engine"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-46",
+      "soundId": "garden-sprinkler",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Vattenspridare",
+      "en": "Garden sprinkler",
+      "stage": "review-before-any-production",
+      "orderText": "A garden sprinkler makes several clear repeated gentle rhythmic water pulses, recognizable and distinct from a running tap or rain. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En vattenspridare med mjuka vattenstrålar.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "water_tap",
+        "rain"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-47",
+      "soundId": "hammering",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Hamra",
+      "en": "Hammering",
+      "stage": "review-before-any-production",
+      "orderText": "Five or six soft rounded taps of a hammer on a nail in wood, clearly spaced and recognizable, never sharp, metallic or startling. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En hammare som slår på en spik i en träbit.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "knock",
+        "woodpecker"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-48",
+      "soundId": "trampoline",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Studsmatta",
+      "en": "Trampoline",
+      "stage": "review-before-any-production",
+      "orderText": "Two or three gentle recognisable bouncy trampoline spring boings and soft fabric rebounds, no footsteps or squeaky scraping. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En rund studsmatta med mjuk kant och skyddsnät.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "bouncing_ball"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-49",
+      "soundId": "straw-bubbles",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Bubbla med sugrör",
+      "en": "Blowing bubbles through a straw",
+      "stage": "review-before-any-production",
+      "orderText": "A child gently blows through a straw into water, producing clearly audible rounded bubbling in two sustained bursts, no speech or slurping. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "Ett glas med vatten och sugrör där bubblor syns.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "drinking",
+        "stream"
+      ],
+      "reviewNote": "Kontrollera att barn hör skillnad mot jämförelseljuden; stryk hellre än att godkänna ett otydligt eller förväxlingsbart ljud.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    },
+    {
+      "id": "L01-50",
+      "soundId": "fart",
+      "operation": "propose",
+      "category": "vardag",
+      "sv": "Prutt",
+      "en": "Fart",
+      "stage": "review-before-any-production",
+      "orderText": "One or two playful short soft low rounded raspberry-like digestive sounds, natural and not exaggerated, with no speech or laughter. Child-friendly, soft and natural. Approximately 3 seconds, the recognisable sound lasts throughout the clip without unnecessary silence. Smooth onset and ending, no sudden peaks, hard bangs, shrill metallic or high-frequency tones. Even moderate loudness, target -20 LUFS (acceptable -23 to -18 LUFS), true peak at most -4 dBTP; verify after render. Isolate the source on a clean quiet background. No music, recognizable melodies, lyrics, speech or added effects; only the named sound. For rhythmic events, repeat gently throughout the clip.",
+      "image": {
+        "motifSv": "En enkel barnvänlig illustration av ett barn med en diskret liten luftmolnssymbol; ingen kroppsnärbild.",
+        "existingCandidate": null,
+        "action": "search-complete-image-bank-before-ordering; if no matching image, propose image after approval"
+      },
+      "existingSoundComparison": [
+        "balloon-air"
+      ],
+      "reviewNote": "Valfritt lekfullt vardagsljud; utgå om Joakim/Claude bedömer att det inte passar i undervisningen.",
+      "status": "proposal-only",
+      "productionApproved": false,
+      "activationApproved": false
+    }
+  ]
+}
