@@ -416,6 +416,8 @@ Räknas om vid vridning, byte av övning eller språk och helskärm. Egen zoom g
 
 ## Filmer och förklaringar (Joakim 26 december kl. 16.07)
 
+**Nytt utseende för Om spelet, Joakims ja 27/12 kl. 00.48** till bilden `docs/blomkampen/bilder/om-spelet-forslag-20261227.png`. Claude bygger på svenska och engelska: 1) kort med startbild, Se filmen och Läs, uppdelat i Visa för elever och För pedagoger, 2) steg med bilder ur spelet och Prova nu, 3) Visa på storbild, ett steg i taget. Övriga språk behåller dagens vy tills deras texter finns. Den färdiga versionen visas för Joakim innan den går in.
+
 **BESTÄLLT 27/12 kl. 00.29 (Joakim):** hela beställningen ligger i `docs/blomkampen/paket/F01-filmer-och-om-spelet.md`. Det är ett eget arbete vid sidan av :16, :46 och :00. Allt görs klart utan stopp (Joakim kl. 00.37): T01 texter, F00 manus, F01–F05 filmer. Joakim tittar innan något byts i spelet. Texter, bilder och manus visas för Joakim innan något byts.
 
 - [ ] Gå igenom de tre filmerna som finns: Blomkampen, Språklekar och Lärarläge (`public/*-demo.mp4`). De visar äldre utseende.

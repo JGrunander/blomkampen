@@ -4,6 +4,8 @@ Beställd av Joakim 27 december 2026. Svenska och engelska. Detta är ett eget a
 
 **Varför:** dagens texter är korta och delvis gamla. Dagens filmer är 30 sekunder, tysta, tecknade och 768 × 432 med fem bilder i sekunden. De visar inte det riktiga spelet, och en av dem kallar Språklekar för "Bornholmslek". De nya ska vara utförliga, visa spelet som det är nu och hålla hög kvalitet.
 
+**Så här ska det se ut i spelet:** `docs/blomkampen/bilder/om-spelet-forslag-20261227.png` (Joakims ja 27 december kl. 00.48). Claude bygger det. Texterna, stegen och startbilderna ska passa in där.
+
 ## Syftet styr allt (Joakim 27 december kl. 00.41)
 
 Vi ska helt enkelt ge folk något de kan läsa och visa, så att spelet blir begripligt snabbt.
