@@ -31,6 +31,13 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 25 | spraklekar-coffee-maker | Kaffebryggare där kaffet rinner ner i kannan | SKA GÖRAS, beställd 26/12. Ljudet är godkänt och väntar på bilden |
 | 26 | spraklekar-kettle | Vattenkokare med lite ånga ur pipen | SKA GÖRAS, beställd 26/12. Ljudet är godkänt och väntar på bilden |
 | 27 | spraklekar-whisk | Visp i en skål med vispad smet | SKA GÖRAS, beställd 26/12. Ljudet är godkänt och väntar på bilden |
+| 28 | spraklekar-chopping | Kniv med rundad spets som hackar en morot på skärbräda, handen på säkert avstånd | SKA GÖRAS, beställd 26/12. Ljudet finns och väntar på bilden |
+| 29 | spraklekar-cutlery | Gaffel, kniv och sked tillsammans | SKA GÖRAS, beställd 26/12. Ljudet finns och väntar på bilden |
+| 30 | spraklekar-fridge | Kylskåp med öppen dörr | SKA GÖRAS, beställd 26/12. Ljudet finns och väntar på bilden |
+| 31 | spraklekar-opening-can | Läskburk som öppnas, utan märke eller text | SKA GÖRAS, beställd 26/12. Ljudet finns och väntar på bilden |
+| 32 | spraklekar-popcorn | Popcorn som poppar i en skål | SKA GÖRAS, beställd 26/12. Ljudet finns och väntar på bilden |
+| 33 | spraklekar-pouring-milk | Mjölk som hälls ur en tillbringare i ett glas | SKA GÖRAS, beställd 26/12. Ljudet finns och väntar på bilden |
+| 34 | spraklekar-toaster | Brödrost med två skivor bröd som hoppar upp | SKA GÖRAS, beställd 26/12. Ljudet finns och väntar på bilden |
 
 ## Krav
 
@@ -48,4 +55,4 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. Efter ja: en ZIP med WebP-filerna och ett manifest med filnamn och sha256.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-Nummer 21–27 får göras klara utan att vänta på svar. Uppdatera inte status här, det gör Claude. Är alla 27 gjorda görs inget mer förrän Joakim beställer.
+Nummer 21–34 får göras klara utan att vänta på svar. Uppdatera inte status här, det gör Claude. Är alla 34 gjorda görs inget mer förrän Joakim beställer.
