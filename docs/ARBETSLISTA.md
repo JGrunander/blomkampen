@@ -54,10 +54,10 @@ Allt här är beslutat av Joakim. Inget annat tillverkas.
 | 8 | Engelska: Räkna stavelser | Från 140 mot 635 | Sparat 26/12, granskas av Claude. Gör inte om |
 | 9 | Engelska: Rim och Slutljud | Från 1 024 mot 1 089, från 1 096 mot 1 146 | Sparat 26/12, granskas av Claude. Gör inte om |
 | 10 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | **KLAR 26/12.** Piloten är sparad, granskas av Claude |
-| 11 | ElevenLabs: de 17 ljud som är kvar på 100-listan | 17 ljud, inom Starter-planens krediter | Filer och manifest ligger i det privata arkivet |
+| 11 | ElevenLabs: de 17 ljud som är kvar på 100-listan | 17 ljud, inom Starter-planens krediter | De 10 första är sparade. Claude har rättat vattenkokare, visp, kaffebryggare, knackning och dörr ur originalen, utan nya krediter. **De 7 sista: påbörja inte förrän Joakim har godkänt alla 10** |
 | 12 | Azure: 556 svenska ljud enligt `docs/ljud/azure-sv-001.json` | 556 ljud | **KLAR 26/12 kl. 13.29.** Alla 556 finns och är kontrollerade. 107 528 av 1 000 000 tecken använda i december |
-| 13 | Azure: resten av svenska och engelska | Språklekar: 2 554 svenska och 1 794 engelska delar, beställda i fem delar. Sedan Blomkampen | Claude tar fram beställningarna ur spelets texter. **ChatGPT gör inget här och väntar inte på den** |
-| 14 | Uttalslista till Azure. Läs beställningarna `content/audio-orders/azure-sv-002`, `-003`, `-004` och `azure-en-001`, `-002` på grenen `audio/bestallningar-20261226`. Lista bara texter som en datorröst kan läsa fel: ord med två uttal (till exempel bow, lead, tear), lånord, förkortningar och namn. Skriv rätt uttal i IPA. Skriv också IPA för de lösa stavelserna i Sätt ihop ord, som ka-nin och ba-nan | 4 348 texter, bara de osäkra | `drafts/audio/shared/uttal-20261226`, en JSON-fil med `language`, `text`, `ipa`, `reason` |
+| 13 | Azure: resten av svenska och engelska | Språklekar: 2 554 svenska och 1 794 engelska delar, beställda i fem delar. Sedan Blomkampen | **Görs av Claude, inte av ChatGPT.** Svenska 002 och 003 klara (2 000), 004 pågår, engelska 001 i kö, 002 efter det. Uttalsrättelser i `azure-sv-005` |
+| 14 | Uttalslista till Azure. Läs beställningarna `content/audio-orders/azure-sv-002`, `-003`, `-004` och `azure-en-001`, `-002` på grenen `audio/bestallningar-20261226`. Lista bara texter som en datorröst kan läsa fel: ord med två uttal (till exempel bow, lead, tear), lånord, förkortningar och namn. Skriv rätt uttal i IPA. Skriv också IPA för de lösa stavelserna i Sätt ihop ord, som ka-nin och ba-nan | 4 348 texter, bara de osäkra | **KLAR 26/12.** 289 poster granskade av Claude. 38 lösa stavelser och 22 ord med fel- eller dubbeluttal beställs med IPA. Övriga läser Azure som vanligt. Gör inte om |
 
 Svenskans antal är riktmärken, inte krav. En engelsk övning ska fungera på engelska och får inte vara en översättning av ett svenskt ljud, rim eller en svensk stavelse. Hellre färre och rätt.
 
@@ -135,8 +135,9 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 | 11 | Mottagare för Språklekars övningar och för nya ord | Ska byggas |
 | 12 | Mottagare för fler språk | Efter svenska och engelska |
 | 13 | Resten av designlistan | Löpande |
-| 14 | 1 370 engelska övningar från ChatGPT (#836) och 121 engelska ord | Granskade, testas |
-| 15 | Ljuden hämtas som ett paket (#837) | Byggt, väntar på Joakims ja |
+| 14 | 1 370 engelska övningar från ChatGPT (#836) och 121 engelska ord | Granskade, testas. Gör inte om |
+| 14b | 2 000 nya svenska talljud (#839) | Testas |
+| 15 | Ljuden hämtas som ett paket (#837) | KLART 26/12 kl. 16.24 |
 | 16 | **Filmer och förklaringar, stora förbättringar** (se eget avsnitt) | Efter allt beslutat material och när utbyggnaden har börjat. **Får inte glömmas** |
 
 ## Filmer och förklaringar (Joakim 26 december kl. 16.07)
