@@ -1,6 +1,6 @@
 # Blomkampen – navet
 
-Senast uppdaterad: 26 december 2026, kl. 12.50. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 26 december 2026, kl. 13.02. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
 
 **Mål:** svenska och engelska blir helt klara först. Sedan får alla språk samma utbud, ett i taget.
 
@@ -42,12 +42,14 @@ Allt här är beslutat av Joakim. Inget annat tillverkas.
 | 8 | Engelska: Räkna stavelser | Från 140 mot 635 | Samma |
 | 9 | Engelska: Rim och Slutljud | Från 1 024 mot 1 089, från 1 096 mot 1 146 | Samma |
 | 10 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | Piloten är sparad |
+| 11 | ElevenLabs: de 17 ljud som är kvar på 100-listan | 17 ljud, inom Starter-planens krediter | Filer och manifest ligger i det privata arkivet |
+| 12 | Azure: svenska ljud enligt `docs/ljud/azure-sv-001.json` | 556 ljud | **Starta inte förrän Claude har skrivit KLAR här. Kostnadsspärren byggs** |
 
 Svenskans antal är riktmärken, inte krav. En engelsk övning ska fungera på engelska och får inte vara en översättning av ett svenskt ljud, rim eller en svensk stavelse. Hellre färre och rätt.
 
 Finns färdigt material i en äldre gren används det först, till exempel `drafts/sound-play/en/`. Spara det som ett nytt paket och ange källan.
 
-Gör inte: sortera ledtrådsgrenar (klart), föreslå nytt till de 42 ledtrådar som behåller sin text, beställa ljud, eller arbeta med andra språk än svenska och engelska.
+Gör inte: sortera ledtrådsgrenar (klart), föreslå nytt till de 42 ledtrådar som behåller sin text, göra ljud utanför nr 11 och 12, eller arbeta med andra språk än svenska och engelska.
 
 ### Arbetspass: flera paket i rad
 
@@ -69,6 +71,14 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 - Stämmer inte nuvarande text längre görs jämförelsen om. Senaste beslutet gäller.
 - Ett godkänt paket ändras aldrig. Gör ett nytt och skriv vad det ersätter.
 - **Status:** UTKAST → KONTROLLERAD → GODKÄND AV JOAKIM → I FLÖDET → I SPELET.
+
+## Så hålls listan i synk
+
+1. Den här sidan är den enda listan. ChatGPT läser den på nytt i början av varje pass och varje körning, aldrig ur minnet eller en äldre kopia.
+2. Ett paket räknas som gjort när det ligger på GitHub. Det som bara står i chatten räknas inte.
+3. Bara Claude ändrar listan. Claude läser GitHub, bockar av, granskar och fyller på.
+4. ChatGPT avslutar med gren, filnamn och antal för varje paket, så att de går att hitta.
+5. Säger listan och GitHub olika saker gäller GitHub. Finns paketet redan görs det inte om.
 
 ## Körningar i ChatGPT
 
@@ -130,9 +140,11 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 ## Ljud
 
 - **ElevenLabs:** listan har 100 ljud. 19 finns i spelet, 64 är gjorda och 17 är kvar. De får användas enligt Starter-planen, men hämtas från det privata arkivet.
-- **Azure:** de 458 svenska med Sofie, de 96 till Börjar annorlunda och brygga med Mattias gjordes på gratisnivån och läggs inte in. De görs om på S0 med samma texter. Först 5–10 prov, sedan resten efter Joakims ja.
-- **Kostnadstak:** högst 300 kr i månaden för Azure (Joakim 26/12). Alla ljud går genom en enda körning som räknar tecken före tillverkning och stannar i god tid före taket. ChatGPT beställer aldrig ljud.
-- Inget annat nytt ljud görs.
+- **Azure:** texterna är färdiga i `docs/ljud/azure-sv-001.json` och ändras inte. Svenska: Sofie, 10 % långsammare. Brygga: Mattias. Engelska: Sonia, 35 % långsammare. De gamla ljuden från gratisnivån läggs inte in.
+- **Vem gör vad:** ChatGPT startar och följer upp ljuden. Claude bygger spärren och kopplingen till spelet, kontrollerar filerna och lägger in dem.
+- **Kostnadstak:** högst 300 kr i månaden för Azure (Joakim 26/12). Azure används bara genom den körning som räknar tecken före tillverkning och vägrar över taket. De äldre Azure-körningarna startas inte. Inga köp av fler krediter hos ElevenLabs.
+- Tio ljud görs först. Är något fel stannar beställningen där.
+- Ljudfiler läggs aldrig i det öppna arkivet.
 
 ## Efter svenska och engelska
 
