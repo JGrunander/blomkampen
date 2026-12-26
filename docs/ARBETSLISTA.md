@@ -45,15 +45,15 @@ Allt här är beslutat av Joakim. Inget annat tillverkas.
 | Nr | Vad | Omfattning | Klart när |
 |---:|---|---|---|
 | 1 | Klart: de 12 engelska ledtrådarna är sparade | 12 texter | KLART 26/12 kl. 13 |
-| 2 | Bilderna 11–20 i BILDLISTA.md | 10 bilder | Översiktsbilden är visad för Joakim |
-| 3 | Jämför svenska och engelska ord på betydelse (`conceptId`), inte på stavning | Svenska 1 357, engelska 1 085 | Listan över saknade engelska ord är sparad |
-| 4 | Skriv de engelska orden i listan, med direkt och vag ledtråd | Hela listan, 50 per paket | Varje ord har ett paket eller ett skäl till varför det hoppas över |
-| 5 | Engelska: Ta bort en del av ordet | Från 18 mot 181 | Så många bra som språket ger |
-| 6 | Engelska: Börjar annorlunda | Från 16 mot 113 | Samma |
-| 7 | Engelska: Räkna ord i meningen | Från 132 mot 632 | Samma |
-| 8 | Engelska: Räkna stavelser | Från 140 mot 635 | Samma |
-| 9 | Engelska: Rim och Slutljud | Från 1 024 mot 1 089, från 1 096 mot 1 146 | Samma |
-| 10 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | Piloten är sparad |
+| 2 | Bilderna 11–20 i BILDLISTA.md | 10 bilder | **KLAR 26/12.** Alla 10 är granskade och godkända |
+| 3 | Jämför svenska och engelska ord på betydelse (`conceptId`), inte på stavning | Svenska 1 357, engelska 1 085 | **KLAR 26/12.** Listan är sparad |
+| 4 | Skriv de engelska orden i listan, med direkt och vag ledtråd | Hela listan, 50 per paket | Sparat 26/12, granskas av Claude. Gör inte om |
+| 5 | Engelska: Ta bort en del av ordet | Från 18 mot 181 | Sparat 26/12, granskas av Claude. Gör inte om |
+| 6 | Engelska: Börjar annorlunda | Från 16 mot 113 | Sparat 26/12, granskas av Claude. Gör inte om |
+| 7 | Engelska: Räkna ord i meningen | Från 132 mot 632 | Sparat 26/12, granskas av Claude. Gör inte om |
+| 8 | Engelska: Räkna stavelser | Från 140 mot 635 | Sparat 26/12, granskas av Claude. Gör inte om |
+| 9 | Engelska: Rim och Slutljud | Från 1 024 mot 1 089, från 1 096 mot 1 146 | Sparat 26/12, granskas av Claude. Gör inte om |
+| 10 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | **KLAR 26/12.** Piloten är sparad, granskas av Claude |
 | 11 | ElevenLabs: de 17 ljud som är kvar på 100-listan | 17 ljud, inom Starter-planens krediter | Filer och manifest ligger i det privata arkivet |
 | 12 | Azure: 556 svenska ljud enligt `docs/ljud/azure-sv-001.json` | 556 ljud | **KLAR 26/12 kl. 13.29.** Alla 556 finns och är kontrollerade. 107 528 av 1 000 000 tecken använda i december |
 | 13 | Azure: resten av svenska och engelska | Språklekar: 2 554 svenska och 1 794 engelska delar, beställda i fem delar. Sedan Blomkampen | Claude tar fram beställningarna ur spelets texter. **ChatGPT gör inget här och väntar inte på den** |

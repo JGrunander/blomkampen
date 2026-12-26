@@ -14,16 +14,16 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 8 | spraklekar-car-pass | Bil som kör förbi, med fartstreck | gjord enligt ChatGPT, väntar på Joakims ja |
 | 9 | spraklekar-fire | Liten lägereld med ved | gjord enligt ChatGPT, väntar på Joakims ja |
 | 10 | spraklekar-swing | Gunga på ställning | gjord enligt ChatGPT, väntar på Joakims ja |
-| 11 | spraklekar-children-laughing | Två barn som skrattar | att göra |
-| 12 | spraklekar-drinking | Barn som dricker ur ett glas | att göra |
-| 13 | spraklekar-football-kick | Fot som sparkar en fotboll | att göra |
-| 14 | spraklekar-snow-footsteps | Stövlar som går i snö, med fotspår | att göra |
-| 15 | spraklekar-pencil-writing | Hand som skriver med penna på papper | att göra |
-| 16 | spraklekar-chalkboard | Hand som skriver med krita på tavla, utan läsbar text | att göra |
-| 17 | spraklekar-keyboard-mouse | Tangentbord och datormus | att göra |
-| 18 | spraklekar-book-pages | Öppen bok där en sida vänds | att göra |
-| 19 | spraklekar-water-drops | Vattendroppar som droppar från en kran | att göra |
-| 20 | spraklekar-blocks | Träklossar som staplas | att göra |
+| 11 | spraklekar-children-laughing | Två barn som skrattar | GODKÄND 26/12, kopplas in med sitt ljud |
+| 12 | spraklekar-drinking | Barn som dricker ur ett glas | GODKÄND 26/12, kopplas in med sitt ljud |
+| 13 | spraklekar-football-kick | Fot som sparkar en fotboll | GODKÄND 26/12, kopplas in med sitt ljud |
+| 14 | spraklekar-snow-footsteps | Stövlar som går i snö, med fotspår | GODKÄND 26/12, kopplas in med sitt ljud |
+| 15 | spraklekar-pencil-writing | Hand som skriver med penna på papper | GODKÄND 26/12, kopplas in med sitt ljud |
+| 16 | spraklekar-chalkboard | Hand som skriver med krita på tavla, utan läsbar text | GODKÄND 26/12, kopplas in med sitt ljud |
+| 17 | spraklekar-keyboard-mouse | Tangentbord och datormus | GODKÄND 26/12, kopplas in med sitt ljud |
+| 18 | spraklekar-book-pages | Öppen bok där en sida vänds | GODKÄND 26/12, kopplas in med sitt ljud |
+| 19 | spraklekar-water-drops | Vattendroppar som droppar från en kran | GODKÄND 26/12, kopplas in med sitt ljud |
+| 20 | spraklekar-blocks | Träklossar som staplas | GODKÄND 26/12, kopplas in med sitt ljud |
 
 ## Krav
 
