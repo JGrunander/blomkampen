@@ -1,0 +1,92 @@
+name: L01 ten pilot effects (private, one shot)
+on:
+  push:
+    branches: [audio/l01-pilot-10-20261226]
+permissions:
+  contents: read
+jobs:
+  eleven:
+    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL SFX L01 PILOT 10 20261226'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ELEVEN_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
+    steps:
+      - name: Reserved eleven items, one private checkpoint per attempt
+        shell: bash
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, re, hashlib, base64
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def request(url,headers,label,obj=None):
+              data=None if obj is None else json.dumps(obj).encode()
+              req=urllib.request.Request(url,data=data,headers=headers,method='GET' if obj is None else 'POST')
+              try:
+                  with opener.open(req,timeout=25) as res:
+                      result=json.load(res)
+                      print(label,'HTTP',res.status,flush=True)
+                      return result
+              except urllib.error.HTTPError as e:
+                  print(label,'HTTP',e.code,flush=True)
+              except Exception:
+                  print(label,'request failed',flush=True)
+              raise SystemExit(label+'_FAILED_NO_RETRY')
+          token=os.environ.get('CHECKPOINT_TOKEN','')
+          if not token: raise SystemExit('CHECKPOINT_TOKEN_MISSING')
+          root='https://api.github.com/repos/JGrunander/blomkampen-audio'
+          h={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}
+          repo=request(root,h,'PRIVATE_REPO')
+          if repo.get('private') is not True: raise SystemExit('PRIVATE_REPO_NOT_VERIFIED')
+          parent=request(root+'/git/ref/heads/main',h,'PRIVATE_MAIN_REF')['object']['sha']
+          def ensure_absent(path):
+              try:
+                  with opener.open(urllib.request.Request(root+'/contents/'+path+'?ref=main',headers=h),timeout=18): raise SystemExit('DUPLICATE_EXISTS')
+              except urllib.error.HTTPError as e:
+                  if e.code!=404: raise SystemExit('DEDUP_CHECK_FAILED')
+          def checkpoint(row,raw,producer):
+              if not (1000<len(raw)<1000000 and (raw[:3]==b'ID3' or (raw[0]==255 and raw[1]&224==224))): raise SystemExit('INVALID_MP3_NO_RETRY')
+              sha=hashlib.sha256(raw).hexdigest()
+              a=request(root+'/git/blobs',h,'PRIVATE_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})['sha']
+              tree=request(root+'/git/trees',h,'PRIVATE_TREE',{'tree':[{'path':row['path'],'mode':'100644','type':'blob','sha':a}]})['sha']
+              commit=request(root+'/git/commits',h,'PRIVATE_COMMIT',{'message':'Manual reserved '+producer+' candidate '+row['id']+'; detached no ref','tree':tree,'parents':[parent]})['sha']
+              read=request(root+'/git/blobs/'+a,h,'PRIVATE_READBACK')
+              if base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH')
+              print('CANDIDATE_RECEIPT',json.dumps({'id':row['id'],'producer':producer,'path':row['path'],'commit':commit,'bytes':len(raw),'sha256':sha,'generation_calls':1,'private_readback':True}),flush=True)
+          def synth(req,id):
+              print('ATTEMPT_ID',id,flush=True)
+              try:
+                  with opener.open(req,timeout=60) as res:
+                      raw=res.read(1000001)
+                      print('SYNTHESIS_HTTP',id,res.status,flush=True)
+                      if res.status!=200: raise SystemExit('SYNTHESIS_NOT_200_NO_RETRY')
+                      return raw
+              except urllib.error.HTTPError as e:
+                  print('SYNTHESIS_HTTP',id,e.code,flush=True)
+                  raise SystemExit('SYNTHESIS_FAILED_NO_RETRY')
+              except Exception: raise SystemExit('SYNTHESIS_UNCERTAIN_NO_RETRY')
+          rows=json.loads("[{\"id\": \"wolf\", \"path\": \"elevenlabs/sv/wolf.mp3\", \"prompt\": \"A wolf howling: two long, smooth, recognisable howls with a very short pause between. Natural, authentic, clear to young children. Warm rounded tone, steady comfortable level all the way through about 3 seconds, clearly audible on small speakers. No startling peaks, harsh treble, background noise, music, melody or speech.\"}, {\"id\": \"monkey\", \"path\": \"elevenlabs/sv/monkey.mp3\", \"prompt\": \"A monkey calling a lively, clear sequence of oo-oo-ah-ah calls, no piercing shrieks. Natural, authentic, clear to young children. Warm rounded tone, steady comfortable level all the way through about 3 seconds, clearly audible on small speakers. No startling peaks, harsh treble, background noise, music, melody or speech.\"}, {\"id\": \"turkey\", \"path\": \"elevenlabs/sv/turkey.mp3\", \"prompt\": \"A turkey making two or three distinctive rolling gobble-gobble calls. Natural, authentic, clear to young children. Warm rounded tone, steady comfortable level all the way through about 3 seconds, clearly audible on small speakers. No startling peaks, harsh treble, background noise, music, melody or speech.\"}, {\"id\": \"saxophone\", \"path\": \"elevenlabs/sv/saxophone.mp3\", \"prompt\": \"A saxophone playing three separate sustained single notes, clearly reedy and breathy, not like a trumpet. Natural, authentic, clear to young children. Warm rounded tone, steady comfortable level all the way through about 3 seconds, clearly audible on small speakers. No startling peaks, harsh treble, background noise, music, melody or speech.\"}, {\"id\": \"harp\", \"path\": \"elevenlabs/sv/harp.mp3\", \"prompt\": \"A harp gently plucked in two short rising glissandi with clear natural string resonance. Natural, authentic, clear to young children. Warm rounded tone, steady comfortable level all the way through about 3 seconds, clearly audible on small speakers. No startling peaks, harsh treble, background noise, music, melody or speech.\"}, {\"id\": \"car-horn\", \"path\": \"elevenlabs/sv/car-horn.mp3\", \"prompt\": \"A familiar car horn tooting three times, well spaced, friendly beep-beep, no engine or traffic. Natural, authentic, clear to young children. Warm rounded tone, steady comfortable level all the way through about 3 seconds, clearly audible on small speakers. No startling peaks, harsh treble, background noise, music, melody or speech.\"}, {\"id\": \"sneeze\", \"path\": \"elevenlabs/sv/sneeze.mp3\", \"prompt\": \"A person sneezing twice, natural achoo with an audible inhale before each sneeze. Natural, authentic, clear to young children. Warm rounded tone, steady comfortable level all the way through about 3 seconds, clearly audible on small speakers. No startling peaks, harsh treble, background noise, music, melody or speech.\"}, {\"id\": \"snoring\", \"path\": \"elevenlabs/sv/snoring.mp3\", \"prompt\": \"A sleeping person snoring: three rhythmic, unmistakable nasal snoring breaths. Natural, authentic, clear to young children. Warm rounded tone, steady comfortable level all the way through about 3 seconds, clearly audible on small speakers. No startling peaks, harsh treble, background noise, music, melody or speech.\"}, {\"id\": \"baby-crying\", \"path\": \"elevenlabs/sv/baby-crying.mp3\", \"prompt\": \"A baby crying mildly with repeated soft little waah sounds, not distressed or shrieking. Natural, authentic, clear to young children. Warm rounded tone, steady comfortable level all the way through about 3 seconds, clearly audible on small speakers. No startling peaks, harsh treble, background noise, music, melody or speech.\"}, {\"id\": \"church-bell\", \"path\": \"elevenlabs/sv/church-bell.mp3\", \"prompt\": \"A large church bell tolling twice, deep and resonant, the ringing fills the whole clip. Natural, authentic, clear to young children. Warm rounded tone, steady comfortable level all the way through about 3 seconds, clearly audible on small speakers. No startling peaks, harsh treble, background noise, music, melody or speech.\"}]")
+          assert len(rows)==10 and len(set(x['id'] for x in rows))==len(rows) and all(len(x['prompt'])<=450 for x in rows)
+          key=os.environ.get('ELEVEN_KEY','')
+          if not key: raise SystemExit('ELEVEN_KEY_MISSING')
+          eh={'xi-api-key':key,'Accept':'application/json'}
+          first=None
+          for row in rows:
+              ensure_absent(row['path'])
+              s=request('https://api.elevenlabs.io/v1/user/subscription',eh,'ELEVEN_SUBSCRIPTION')
+              used=s.get('character_count'); limit=s.get('character_limit'); ext=s.get('max_credit_limit_extension',s.get('max_character_limit_extension')); over=str((s.get('current_overage') or {}).get('amount','unknown'))
+              if not (s.get('tier')=='starter' and s.get('status')=='active' and isinstance(used,int) and isinstance(limit,int) and limit-used>=1000 and ext==0 and over in ('0','0.0','0.00')): raise SystemExit('COST_GATE_CLOSED')
+              first=used if first is None else first
+              if used-first>=600: raise SystemExit('RUN_CREDIT_CAP_REACHED')
+              print('STARTER_GATE',row['id'],used,limit,flush=True)
+              data=json.dumps({'text':row['prompt'],'duration_seconds':3,'prompt_influence':0.3,'model_id':'eleven_text_to_sound_v3'}).encode()
+              req=urllib.request.Request('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128',data=data,headers={'xi-api-key':key,'Content-Type':'application/json','Accept':'audio/mpeg'},method='POST')
+              raw=synth(req,row['id'])
+              checkpoint(row,raw,'ElevenLabs')
+          s=request('https://api.elevenlabs.io/v1/user/subscription',eh,'ELEVEN_AFTER')
+          print('ELEVEN_FINAL_COUNT',s.get('character_count'),s.get('character_limit'),flush=True)
+          
+          PY
