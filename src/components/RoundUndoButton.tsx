@@ -19,7 +19,7 @@ export default function RoundUndoButton({ available, label, onClick, variant = "
       data-undo-glow={available || undefined}
       hidden={!available && variant === "word"}
       className={`round-undo-button ${colorClass} ${!available && variant === "word" ? "hidden" : "inline-flex"} shrink-0 items-center justify-center self-center rounded-full ${variant !== "word"
-        ? "border-2 border-white shadow-sm"
+        ? "shadow-sm"
         : "border border-white/50"}`}>
       <RotateCcw aria-hidden="true" className="h-[55%] w-[55%] shrink-0" strokeWidth={3} />
     </button>

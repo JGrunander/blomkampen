@@ -213,7 +213,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
     const key = e.currentTarget as HTMLElement;
     const scale = key.offsetWidth > 0 ? key.getBoundingClientRect().width / key.offsetWidth : 1;
     const size = Number.parseFloat(getComputedStyle(key).fontSize) || 24;
-    setDragState({ letter, x: e.clientX, y: e.clientY, fontSize: Math.min(137, Math.max(86, size * scale * 2.444)) });
+    setDragState({ letter, x: e.clientX, y: e.clientY, fontSize: Math.min(158, Math.max(99, size * scale * 2.81)) });
   }, [gameOver, word, filledSlots, guessedLetters, alphabetRound]);
 
   const getButtonStyle = (letter: string) => {
