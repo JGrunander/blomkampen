@@ -154,7 +154,7 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 Alla lägen ska gå att dela, inte bara Blomkampen. Bilder visas för Joakim innan något går in.
 
 - [ ] Blomkampen: språk, kategorier och svårighetsgrad (kategorier går redan)
-- [ ] Språklekar: övning, språk och nivå. Mottagaren kommer direkt till övningen. Äldre arbete finns i #759, läs det först
+- [ ] Språklekar: övning, språk och nivå. Regel i rutan: "Lås till den här övningen" (Joakims ja kl. 17.28). Äldre arbete i #759, läs det först
 - [ ] Teckenspråk: handalfabetet, vanliga tecken eller båda
 - [ ] **Samma väg som i Alla ord (Joakim kl. 17.27):** man klickar på en kategori och får upp delningsrutan, där man ställer in reglerna för det man delar. Ingen egen delaknapp på andra ställen.
 
