@@ -9,7 +9,8 @@ const atLeast:Record<string,number>={listen:40,rhyme:86+added.rhyme.length,sente
   onset:56+added.onset.length,oddOnset:113+added.oddOnset.length,ending:146+added.ending.length};
 
 test.describe("published recordings in Språklekar",()=>{
-  test.skip(!process.env.E2E_DEPLOYED_URL,"Recordings exist only in the published build");
+  // The ordinary QA serves its own build on 127.0.0.1, without the private recordings.
+  test.skip(!process.env.E2E_DEPLOYED_URL?.startsWith("https://"),"Recordings exist only in the published build");
   for(const [mode,minimum] of Object.entries(atLeast))test(mode+" opens and is heard",async({page,request})=>{
     test.setTimeout(60000);
     await page.addInitScript(()=>{
