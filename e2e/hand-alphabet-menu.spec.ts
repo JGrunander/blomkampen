@@ -228,6 +228,12 @@ test('the hand alphabet magnifier is small and in the corner on standing phones 
     await page.setViewportSize({ width, height });
     await page.goto(route);
     const icon = page.getByRole('button', { name: 'Förstora teckenbild', exact: true }).locator('[data-sign-zoom-icon]');
+    // The word is random, and signs with three steps have another button. Take the next word then.
+    for (let word = 0; word < 12; word += 1) {
+      await expect(icon.or(page.getByRole('button', { name: 'Förstora tecknet', exact: true })).first()).toBeVisible();
+      if (await icon.isVisible()) break;
+      await page.getByRole('button', { name: 'Nytt ord' }).click();
+    }
     await expect(icon).toBeVisible();
     return icon.evaluate(el => {
       const style = getComputedStyle(el);
