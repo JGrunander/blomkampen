@@ -2475,6 +2475,13 @@ button.round-graphite:hover { background: #373841; color: white; }
   height: .75rem;
 }
 
+/* Hand alphabet on standing phones: 25% smaller magnifier, close to the corner and
+   away from the hand (Joakim, 26 December 2026). The whole card stays the button. */
+@media (max-width: 480px) and (orientation: portrait) {
+  .word-game-shell button:not(.common-sign-card) > [data-sign-zoom-icon] { width: 1.5rem; height: 1.5rem; right: 1px; bottom: 1px; }
+  .word-game-shell button:not(.common-sign-card) > [data-sign-zoom-icon] svg { width: .94rem; height: .94rem; }
+}
+
 /* Size the card to the cropped TACK artwork and its magnifier gutter. */
 .word-game-shell .sign-flower-row.sign-flower-row:has(.common-sign-card-image--tack) {
   --tack-image-height: clamp(110px, 23dvh, 185px);
