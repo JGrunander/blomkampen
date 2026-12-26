@@ -23,7 +23,10 @@ export function seedsForPosition(count: number, original: number) {
     const seed=(k+0.5)/(count*4);
     found.push({seed,position:positionAfterShuffle(count,original,seed)});
   }
-  return found.sort((x,y)=>x.position-y.position);
+  // One constant per position: neighbours with the same position give nearly the same deck.
+  const seen=new Set<number>();
+  return found.sort((x,y)=>x.position-y.position)
+    .filter(({position})=>!seen.has(position)&&Boolean(seen.add(position)));
 }
 export const seedForPosition=(count: number, original: number)=>seedsForPosition(count,original)[0];
 async function positionOf(sound: Locator, id: string) {
@@ -42,8 +45,8 @@ export async function reachExactSoundTask(page: Page, sound: Locator, open: ()=>
   // The app also keeps equal answers apart, which can move a task after the shuffle.
   // Try the nearest constants until the task really is near the beginning.
   let position=original;
-  for(const {seed} of seedsForPosition(count,original).slice(0,8)) {
-    if(position<=12)break;
+  for(const {seed} of seedsForPosition(count,original).slice(0,16)) {
+    if(position<=40)break;
     await page.evaluate(({key,seed})=>{
       localStorage.clear();
       sessionStorage.clear();
