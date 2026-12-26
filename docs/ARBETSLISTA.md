@@ -1,8 +1,45 @@
 # Blomkampen – navet
 
-Senast uppdaterad: 26 december 2026, kl. 13.36. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 26 december 2026, kl. 19.45. Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
-**Mål:** svenska och engelska blir helt klara först. Sedan får alla språk samma utbud, ett i taget.
+**Mål (Joakim 26 december kl. 19.35):** all kraft på att göra svenska och engelska **helt klara** i Språklekar, Blomkampen och Blomkampen för nybörjare. Först när det är nått tas nya språk, **två i taget**.
+
+## STORA LISTAN: när är svenska och engelska klara?
+
+| Del | Klart när | Läge 26 december |
+|---|---|---|
+| **Språklekar** | 500 olika uppgifter per övning (250 är första etappen). Rätt röst till allt | 3 av 10 övningar klara på svenska, 4 på engelska. "Vad är det som låter" får 65 ljud |
+| **Blomkampen** | Samma ord och betydelser på båda språken. Alla godkända ledtrådar inne. Röst till ord och ledtrådar | Orden nästan lika många. 87 svenska och 135 engelska saknar koppling till det andra språket, många är samma ord i olika former |
+| **Blomkampen för nybörjare** | 150 ord per språk: 50 lätta, 50 medel, 50 svåra. Röst till alla | Svenska 150. Engelska 50, och 100 färdiga väntar på granskning |
+| **Teckenspråk** | Handalfabetet och Vanliga tecken provade | Alfabetet klart. Utökas inte nu |
+| **Gemensamt** | Filmer och förklaringar nya, egen film om glosor i Lärarläget | Efter innehållet |
+
+**Därefter:** två nya språk i taget. Joakim väljer vilka när målet är nått.
+
+## LILLA LISTAN: det här görs nu
+
+Ta alltid första raden med ditt namn som inte är klar. En rad har **en** ägare, så att inget görs dubbelt. Bara Claude ändrar läget.
+
+| Nr | Del | Vad | Ägare | Läge |
+|---:|---|---|---|---|
+| 1 | Språklekar | Svenska Första ljudet: 194 nya | **ChatGPT** | Börja här |
+| 2 | Språklekar | Svenska Sätt ihop ord: 184 nya | **ChatGPT** | |
+| 3 | Språklekar | Svenska Hitta rim: 164 nya | **ChatGPT** | |
+| 4 | Språklekar | Svenska Börjar annorlunda: 124 nya | **ChatGPT** | |
+| 5 | Språklekar | Svenska Ta bort en del: 69 nya | **ChatGPT** | |
+| 6 | Språklekar | Svenska Sista ljudet: 40 nya | **ChatGPT** | |
+| 7 | Språklekar | Lista på bilder som saknas för fler sammansatta ord, svenska och engelska. Bara listan, inga bilder | **ChatGPT** | |
+| 8 | Språklekar | Svenska övningar från 250 till 500, samma ordning som 1–6 | **ChatGPT** | |
+| 11 | Språklekar | Engelska äldre utkast: granska och lägga in (upp till cirka 1 800) | **Claude** | Näst på tur |
+| 12 | Språklekar | 77 svenska äldre utkast: granska och lägga in | **Claude** | |
+| 13 | Nybörjare | 100 engelska övningar: granska och lägga in | **Claude** | |
+| 14 | Blomkampen | Koppla ihop svenska och engelska ord som är samma ord, och lista det som verkligen saknas | **Claude** | |
+| 15 | Blomkampen | Resten av de godkända ledtrådarna, går in automatiskt | **Claude** | 144 inne |
+| 16 | Alla | Röst till nya övningar, ord och ledtrådar, högst 300 kr i månaden | **Claude** | Från 1 januari |
+| 17 | Alla | Automatisk mottagare för övningar och ord | **Claude** | |
+| 18 | Språklekar | Svenska Ljuda ihop: bestämma hur ljuden ska läsas. Sedan skriver ChatGPT 236 | **Claude** | |
+
+Reglerna för nya uppgifter står under "Vägen till 500".
 
 ## Vem gör vad
 
@@ -36,7 +73,9 @@ Räkna inte de här som väntande. Gör inte om dem.
 | 10 nya bilder | Joakim godkänner dem om de klarar Claudes granskning. Filerna saknas på GitHub och behöver lämnas |
 | 111 stavelseord, Hastighet och Ångra-pil | Claudes arbete. Räknas aldrig mot ChatGPT:s gräns |
 
-## ChatGPT tillverkar, i den här ordningen
+## Historik: beställningar som redan är klara
+
+**Arbeta inte efter den här tabellen.** Den visar bara vad som är gjort. Det som ska göras står i LILLA LISTAN överst.
 
 Allt här är beslutat av Joakim. Inget annat tillverkas.
 
@@ -179,26 +218,7 @@ Så mycket finns i de äldre utkasten från november, jämfört med spelet. Siff
 | Ta bort en del | 181, 69, 319 | 181, upp till 458 |
 | Ljuda ihop | 14, 236, 486 | klart |
 
-### Att göra, i ordning
-
-| Nr | Vad | Vem | Klart när |
-|---:|---|---|---|
-| U1 | Granska och lägga in engelska äldre utkast: Börjar annorlunda, Hitta rim, Sista ljudet, Första ljudet, Ta bort en del | Claude | Varje övning ligger nära 500 |
-| U2 | Granska och lägga in de 77 svenska äldre utkasten (Sista ljudet 64, Börjar annorlunda 13) | Claude | I spelet |
-| U3 | Svenska **Första ljudet**: 194 nya | ChatGPT | 250 i spelet |
-| U4 | Svenska **Sätt ihop ord**: 184 nya | ChatGPT | 250 |
-| U5 | Svenska **Hitta rim**: 164 nya | ChatGPT | 250 |
-| U6 | Svenska **Börjar annorlunda**: 124 nya, efter U2 | ChatGPT | 250 |
-| U7 | Svenska **Ta bort en del**: 69 nya | ChatGPT | 250 |
-| U8 | Svenska **Sista ljudet**: 40 nya, efter U2 | ChatGPT | 250 |
-| U9 | Svenska **Ljuda ihop**: 236 nya | ChatGPT, efter att Claude har bestämt hur ljuden ska läsas | 250 |
-| U10 | Lista på bilder som saknas för fler sammansatta ord, svenska och engelska. Bara listan | ChatGPT | Joakim väljer |
-| U11 | Bilderna från U10 | ChatGPT | Godkända och i spelet |
-| U12 | Svenska från 250 till 500, samma ordning som U3–U9 | ChatGPT skriver, Claude lägger in | 500, eller så många som håller måttet |
-| U13 | Röst till allt nytt, inom 300 kr i månaden. Från 1 januari | Claude | Inspelat |
-| U14 | 100 engelska övningar i Blomkampen för nybörjare | Claude | I spelet |
-| U15 | Automatisk mottagare för övningar och ord | Claude | Paket går in utan handpåläggning |
-| U16 | Övriga språk, efter svenska och engelska | Båda | |
+Vem som gör vad och i vilken ordning står i LILLA LISTAN överst.
 
 ### Regler för nya svenska uppgifter
 
