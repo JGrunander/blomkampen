@@ -189,6 +189,7 @@ for (const entry of bank.entries) {
 }
 // The Icelandic draft validator checks the historical vocabulary references.
 require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
+require('./added-words.cjs').apply(bank);
 const {applyPublishedClueRevisions} = require('./review-existing-content.cjs');
 const launchClueRevisions = require('../content/source/launch-sv-clue-revisions.json');
 const {equivalentEntry,sameExercise}=loadTS('src/content/exercises.ts');
