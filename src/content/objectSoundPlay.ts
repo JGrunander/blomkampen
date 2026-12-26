@@ -1,5 +1,6 @@
 import type {ContentLanguage} from "./validation";
 import type {SoundPlayRound} from "./swedishSoundPlayWords";
+import {recordedEffect} from "@/utils/privateAudio";
 
 // Stable concept order: names are localized explicitly, never inferred from pictures.
 const concepts = [
@@ -17,10 +18,47 @@ const concepts = [
   ["keys", "🔑"],
   ["clap", "👏"],
   ["bee", "🐝"],
+  // From here on: only in languages with names below, and only when the build has the
+  // recording (content/audio/private-audio.json), so a question can always be heard.
+  ["airplane", "✈️"],
+  ["bus", "🚌"],
+  ["cricket", "🦗"],
+  ["elephant", "🐘"],
+  ["frog", "🐸"],
+  ["goat", "🐐"],
+  ["goose", "🪿"],
+  ["helicopter", "🚁"],
+  ["hen", "🐔"],
+  ["lion", "🦁"],
+  ["owl", "🦉"],
+  ["pig", "🐖"],
+  ["pigeon", "🕊️"],
+  ["rooster", "🐓"],
+  ["toilet", "🚽"],
+  ["toothbrush", "🪥"],
+  ["train", "🚆"],
+  ["violin", "🎻"],
+  ["mouse-animal", "🐁"],
+  ["shower", "🚿"],
+  ["blocks", "🧱"],
+  ["book-pages", "📖"],
+  ["chalkboard", "🖍️"],
+  ["children-laughing", "😂"],
+  ["drinking", "🥤"],
+  ["football-kick", "⚽"],
+  ["keyboard-mouse", "⌨️"],
+  ["pencil-writing", "✏️"],
+  ["snow-footsteps", "👣"],
+  ["water-drops", "💧"],
 ] as const;
+const BUNDLED = concepts.findIndex(([clip]) => clip === "airplane");
+const available = (language: ContentLanguage, index: number) => index < labels[language].length
+  && !excludedListeningClips.has(concepts[index][0]) && (index < BUNDLED || !!recordedEffect(concepts[index][0]));
 const labels: Record<ContentLanguage, string[]> = {
-  sv: ["Dörr","Telefon","Piano","Trumma","Väckarklocka","Flöjt","Ambulans","Motorcykel","Regn","Gitarr","Klocka","Hund","Snöstorm","Katt", "Ko", "Får", "Häst", "Anka", "Fågel", "Hav", "Nycklar", "Handklappning", "Bi"],
-  en: ["Door","Telephone","Piano","Drum","Alarm clock","Flute","Ambulance","Motorcycle","Rain","Guitar","Clock","Dog","Snowstorm","Cat", "Cow", "Sheep", "Horse", "Duck", "Bird", "Sea", "Keys", "Clapping", "Bee"],
+  sv: ["Dörr","Telefon","Piano","Trumma","Väckarklocka","Flöjt","Ambulans","Motorcykel","Regn","Gitarr","Klocka","Hund","Snöstorm","Katt", "Ko", "Får", "Häst", "Anka", "Fågel", "Hav", "Nycklar", "Handklappning", "Bi",
+    "Flygplan", "Buss", "Syrsa", "Elefant", "Groda", "Get", "Gås", "Helikopter", "Höna", "Lejon", "Uggla", "Gris", "Duva", "Tupp", "Toalett", "Tandborste", "Tåg", "Fiol", "Mus", "Dusch", "Klossar", "Bok", "Krita", "Skratt", "Dricka", "Fotboll", "Tangentbord", "Penna", "Steg i snö", "Vattendroppar"],
+  en: ["Door","Telephone","Piano","Drum","Alarm clock","Flute","Ambulance","Motorcycle","Rain","Guitar","Clock","Dog","Snowstorm","Cat", "Cow", "Sheep", "Horse", "Duck", "Bird", "Sea", "Keys", "Clapping", "Bee",
+    "Airplane", "Bus", "Cricket", "Elephant", "Frog", "Goat", "Goose", "Helicopter", "Hen", "Lion", "Owl", "Pig", "Pigeon", "Rooster", "Toilet", "Toothbrush", "Train", "Violin", "Mouse", "Shower", "Blocks", "Book", "Chalk", "Laughter", "Drinking", "Football", "Keyboard", "Pencil", "Steps in snow", "Water drops"],
   fi: ["Ovi","Puhelin","Piano","Rumpu","Herätyskello","Huilu","Ambulanssi","Moottoripyörä","Sade","Kitara","Kello","Koira","Lumimyrsky","Kissa", "Lehmä", "Lammas", "Hevonen", "Ankka", "Lintu", "Meri", "Avaimet", "Taputus", "Mehiläinen"],
   nb: ["Dør","Telefon","Piano","Tromme","Vekkerklokke","Fløyte","Ambulanse","Motorsykkel","Regn","Gitar","Klokke","Hund","Snøstorm","Katt", "Ku", "Sau", "Hest", "And", "Fugl", "Hav", "Nøkler", "Klapping", "Bie"],
   da: ["Dør","Telefon","Klaver","Tromme","Vækkeur","Fløjte","Ambulance","Motorcykel","Regn","Guitar","Ur","Hund","Snestorm","Kat", "Ko", "Får", "Hest", "And", "Fugl", "Hav", "Nøgler", "Håndklap", "Bi"],
@@ -52,7 +90,7 @@ const excludedListeningClips = new Set<string>(["rain", "snowstorm", "ticking", 
 
 export function objectSound(language: ContentLanguage, word: string) {
   const index = labels[language].indexOf(word);
-  if (index < 0 || excludedListeningClips.has(concepts[index][0])) return undefined;
+  if (index < 0 || !available(language, index)) return undefined;
   return {clip: concepts[index][0], picture: concepts[index][1]};
 }
 // Children should not need to distinguish a telephone bell from an alarm or
@@ -79,11 +117,48 @@ const distractorClips: Record<string, readonly [string, string]> = {
   keys: ["dog", "guitar"],
   clap: ["dog", "guitar"],
   bee: ["dog", "guitar"],
+  airplane: ["cat", "violin"],
+  bus: ["owl", "toothbrush"],
+  cricket: ["drum", "train"],
+  elephant: ["guitar", "shower"],
+  frog: ["train", "violin"],
+  goat: ["piano", "helicopter"],
+  goose: ["engine", "drum"],
+  helicopter: ["cow", "piano"],
+  hen: ["violin", "bus"],
+  lion: ["keys", "flute"],
+  owl: ["train", "drum"],
+  pig: ["phone", "violin"],
+  pigeon: ["engine", "piano"],
+  rooster: ["drum", "waves"],
+  toilet: ["dog", "guitar"],
+  toothbrush: ["duck", "piano"],
+  train: ["frog", "clap"],
+  violin: ["horse", "bus"],
+  "mouse-animal": ["drum", "train"],
+  shower: ["sheep", "phone"],
+  blocks: ["cat", "flute"],
+  "book-pages": ["cow", "train"],
+  chalkboard: ["rooster", "engine"],
+  "children-laughing": ["piano", "bus"],
+  drinking: ["violin", "dog"],
+  "football-kick": ["sheep", "flute"],
+  "keyboard-mouse": ["lion", "violin"],
+  "pencil-writing": ["duck", "drum"],
+  "snow-footsteps": ["cat", "phone"],
+  "water-drops": ["guitar", "goat"],
 };
 // Apply exclusions between every pair, including the two wrong answers.
 const confusable = [
   ["phone", "clock", "siren"], ["engine", "bee"], ["clap", "drum"],
   ["flute", "bird"], ["guitar", "piano"], ["keys", "phone", "clock"],
+  ["bird", "duck", "goose", "hen", "rooster", "pigeon", "owl", "cricket", "mouse-animal", "frog"],
+  ["sheep", "goat", "cow"], ["lion", "pig", "elephant", "horse"], ["elephant", "goose"],
+  ["engine", "bee", "bus", "train", "airplane", "helicopter", "siren"],
+  ["waves", "shower", "toilet", "water-drops", "drinking", "airplane"],
+  ["violin", "guitar", "piano", "flute"],
+  ["pencil-writing", "chalkboard", "toothbrush", "book-pages", "snow-footsteps"],
+  ["clap", "drum", "football-kick", "blocks", "keyboard-mouse", "snow-footsteps", "keys"],
 ];
 function compatible(a: string, b: string) {
   return a !== b && !confusable.some(group => group.includes(a) && group.includes(b));
@@ -109,7 +184,7 @@ function shuffled<T>(items: readonly T[], random: () => number): T[] {
 export function objectSoundRounds(language: ContentLanguage, random?: () => number): SoundPlayRound[] {
   // Filter before choosing distractors: excluded sounds must never remain as answer options.
   const active = concepts.map(([clip], index) => ({clip, index}))
-    .filter(({clip}) => !excludedListeningClips.has(clip));
+    .filter(({index}) => available(language, index));
   const uses = new Map<string, number>();
   const pool = active.map(entry => entry.clip);
   return active.map(({clip, index}, position) => {
