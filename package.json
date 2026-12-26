@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/check-progress-history.cjs && node scripts/build-content.cjs && node scripts/export-wordlists.cjs && vite",
-    "build": "node scripts/check-progress-history.cjs && node scripts/build-content.cjs && node scripts/export-wordlists.cjs && vite build",
+    "build": "node scripts/check-progress-history.cjs && node scripts/build-content.cjs && node scripts/export-wordlists.cjs && node scripts/fetch-private-audio.cjs && vite build",
     "build:dev": "node scripts/check-progress-history.cjs && node scripts/build-content.cjs && node scripts/export-wordlists.cjs && vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",

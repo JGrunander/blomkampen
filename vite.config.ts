@@ -31,10 +31,16 @@ export default defineConfig(({ mode }) => ({
         maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
         // The editor dev panel is allowlist-gated and never used by players;
         // keep its large chunk out of the offline precache manifest.
-        globIgnores: ["**/DevPanel-*.js"],
+        // Recordings are cached when they are played, not all downloaded in advance.
+        globIgnores: ["**/DevPanel-*.js", "ljud/**"],
         globPatterns: ["**/*.{js,css,html,ico,png,svg,mp3,woff,woff2}", "assets/spraklekar-*.webp"],
         navigateFallbackDenylist: [/^\/~oauth/],
         runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/ljud/"),
+            handler: "CacheFirst",
+            options: { cacheName: "blomkampen-ljud", cacheableResponse: { statuses: [200] }, rangeRequests: true, expiration: { maxEntries: 800 } },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: "CacheFirst",

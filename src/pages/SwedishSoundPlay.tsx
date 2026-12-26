@@ -51,6 +51,7 @@ import {koreanChallengeSpokenPrompt,koreanChallengePictureOverrides} from "@/con
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
 import { isAudioMuted } from "@/utils/audioMute";
+import { recordedEffect } from "@/utils/privateAudio";
 import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { englishPictures } from "@/content/englishSoundPlay";
 import { swedishPictureOverrides } from "@/content/swedishPictureOverrides";
@@ -283,7 +284,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       setAudioIssue(objectSoundCopy[language].muted);
       return;
     }
-    const url = audioClips[`/src/assets/bornholmslek/ljud/${name}.mp3`]
+    const url = recordedEffect(name) ?? audioClips[`/src/assets/bornholmslek/ljud/${name}.mp3`]
       ?? stormClips[`/src/assets/bornholmslek/ljud/${name}.wav`];
     if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
     const clip = new Audio(url);
@@ -326,7 +327,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const generation = playbackGeneration.current;
       const startClip = () => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
-        const url = audioClips[`/src/assets/bornholmslek/ljud/${activity.clip}.mp3`]
+        const url = recordedEffect(activity.clip) ?? audioClips[`/src/assets/bornholmslek/ljud/${activity.clip}.mp3`]
           ?? stormClips[`/src/assets/bornholmslek/ljud/${activity.clip}.wav`];
         if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
         const clip = new Audio(url);

@@ -1,3 +1,4 @@
+import { playRecordedSpeech, recordedSpeech } from "./privateAudio";
 import { speechSpeedFactor } from "./speechSpeed";
 /**
  * Helper to find the best available TTS voice for a given language.
@@ -140,14 +141,33 @@ export async function speakText(
   language: GameLanguage,
   options?: { rate?: number; pitch?: number; volume?: number }
 ): Promise<SpeechResult> {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return "unavailable";
+  if (typeof window === "undefined") return "unavailable";
   text = text.normalize("NFC").trim();
+  const recording = recordedSpeech(text, language);
+  if (!recording && !("speechSynthesis" in window)) return "unavailable";
   if (!text) return "cancelled";
 
   cancelSpeech();
   const requestId = speechRequestId;
 
   if (isAudioMuted()) return "cancelled";
+
+  if (recording) {
+    const player = playRecordedSpeech(recording, options?.volume);
+    const result = await new Promise<SpeechResult | "failed">(resolve => {
+      const finish = (value: SpeechResult | "failed") => {
+        if (finishActiveSpeech === stop) finishActiveSpeech = undefined;
+        resolve(value);
+      };
+      const stop = (value: SpeechResult) => { player.stop(); finish(value); };
+      finishActiveSpeech = stop;
+      void player.done.then(value => finish(value === "blocked" ? "error" : value));
+    });
+    // A recording that could not be fetched, for example offline, is read by the device.
+    if (result !== "failed") return result;
+    if (requestId !== speechRequestId || isAudioMuted()) return "cancelled";
+    if (!("speechSynthesis" in window)) return "unavailable";
+  }
 
   // Ensure voices are loaded
   await loadVoices(language, text);
