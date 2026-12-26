@@ -1,6 +1,6 @@
 # Blomkampen – Svenska
 
-1895 publicerade poster. Källa: src/content/catalog/.
+1775 publicerade poster. Källa: src/content/catalog/.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -91,47 +91,47 @@
 | OLIVGRÖN | 🎨 Färger | hard | Grön som oliver | Den som vill smälta in bland dämpade blad väljer en diskret gulgrön jacka. |
 | OCKRA | 🎨 Färger | hard | En gulbrun jordfärg | En gammal grottmålning får sin varma ton från jord som malts till pigment. |
 | HIMMELSBLÅ | 🎨 Färger | hard | Ljusblå som en klar dag | Barnet lämnar molnen vita och målar mycket ljust blått runt dem. |
-| ÄPPLE | 🍎 Mat | easy | En rund frukt med kärnor, som växer på träd och kan vara röd, grön eller gul. | På hösten kan frukten hamna i en paj eller kokas till mos. |
+| ÄPPLE | 🍎 Mat | easy | En rund frukt med kärnor, som växer på träd och kan vara röd, grön eller gul. | Av denna frukt kan man göra mos eller fyllning till en paj. |
 | BANAN | 🍎 Mat | easy | En avlång, böjd frukt som ofta har gult skal när den är mogen. | Efter mellanmålet ligger ett tomt, flikigt skal kvar bredvid servetten. |
 | GLASS | 🍎 Mat | easy | En fryst, söt efterrätt som ofta serveras i strut eller bägare. | Kan skopas till kulor, men blir snart rinnande om den lämnas framme. |
 | PIZZA | 🍎 Mat | easy | En ugnsbakad degbotten, ofta med tomatsås och ost ovanpå. | Delas ofta i trekantiga bitar och kan levereras i en platt kartong. |
-| KORV | 🍎 Mat | easy | Köttfärs eller annan fyllning i ett långt, smalt skinn. | Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen. |
-| BRÖD | 🍎 Mat | easy | Något som bakas av deg och kan bli en limpa eller en fralla. | Det kan skäras i skivor och användas till smörgåsar. |
-| OST | 🍎 Mat | easy | Något som görs av mjölk och kan vara mjukt eller hårt. Många sorter går att hyvla. | Det kan läggas på smörgåsen eller smälta på en pizza. |
-| MJÖLK | 🍎 Mat | easy | En ljus dryck från till exempel kor. Kalven dricker den när den är liten. | Den kan hällas över frukostflingor eller användas när man gör ost. |
-| ÄGG | 🍎 Mat | easy | En höna lägger det. Det har skal och en gul del inuti. | Det kan kokas i sitt skal eller knäckas i en stekpanna. |
+| KORV | 🍎 Mat | easy | Kryddad färs som fyllts i ett avlångt skinn. | Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen. |
+| BRÖD | 🍎 Mat | easy | Ett livsmedel som görs av deg med mjöl och ofta bakas i ugn. | Det kan skäras i skivor och användas till smörgåsar. |
+| OST | 🍎 Mat | easy | Ett livsmedel som görs av mjölk och finns i många sorter. | Det kan läggas på smörgåsen eller smälta på en pizza. |
+| MJÖLK | 🍎 Mat | easy | En ljus vätska som däggdjur producerar för sina ungar och som också används som dryck. | Den kan hällas över frukostflingor eller användas när man gör ost. |
+| ÄGG | 🍎 Mat | easy | Något som en höna lägger, med skal och en gula och vita inuti. | Det kan kokas i sitt skal eller knäckas i en stekpanna. |
 | GODIS | 🍎 Mat | easy | Små sötsaker i många smaker, till exempel karameller och gelébitar. | Kan plockas från flera lådor och vägas tillsammans i en påse. |
-| JUICE | 🍎 Mat | easy | En dryck som görs genom att pressa frukt eller grönsaker. | Kartongen visar frukter, men innehållet går att hälla upp i ett glas. |
-| SOPPA | 🍎 Mat | easy | En maträtt med mycket vätska som man ofta äter med sked. | Barnet doppar brödet i den varma maten i skålen och äter resten med sked. |
-| RIS | 🍎 Mat | easy | Små korn från en växt. De kokas och äts ofta till en gryta. | Före tillagningen mäter kocken upp kornen och sköljer dem innan de hamnar i kastrullen. |
-| KAKA | 🍎 Mat | easy | Ett sött bakverk som kan vara litet och knaprigt eller mjukt och bakat i en form. | Till fikat står fatet framme. En bit går sönder i mjuka smulor när barnet tar den. |
-| SMÖR | 🍎 Mat | easy | Ett pålägg av grädde som kan bredas på bröd eller smältas i en stekpanna. | En klick smälter snabbt på varmt rostat bröd. |
+| JUICE | 🍎 Mat | easy | En dryck av vätskan från pressad frukt eller grönsaker. | Kartongen visar frukter, men innehållet går att hälla upp i ett glas. |
+| SOPPA | 🍎 Mat | easy | En flytande maträtt som ofta äts med sked och kan serveras varm eller kall. | I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked. |
+| RIS | 🍎 Mat | easy | Små korn från en sädessort som ofta kokas och äts till mat. | Före tillagningen mäter kocken upp kornen och sköljer dem innan de hamnar i kastrullen. |
+| KAKA | 🍎 Mat | easy | Ett sött bakverk som ofta görs av smet och gräddas i en form. | När sången är slut blåser födelsedagsbarnet ut ljusen på den. |
+| SMÖR | 🍎 Mat | easy | Ett bredbart mjölkfett som framställs genom att grädde kärnas. | En klick smälter snabbt på varmt rostat bröd. |
 | SYLT | 🍎 Mat | easy | En söt blandning av frukt eller bär som kokats med socker. | Finns ofta i en burk och kan läggas på pannkakor eller rostat bröd. |
-| KÖTT | 🍎 Mat | easy | Delar av ett djur, till exempel musklerna, som människor äter. | Kan skäras till biffar, malas till färs eller få koka länge i en gryta. |
-| PASTA | 🍎 Mat | easy | Mat som spaghetti och makaroner. Den kokas ofta i vatten. | Vid bordet snurrar någon långa trådar runt gaffeln och doppar dem i såsen. |
+| KÖTT | 🍎 Mat | easy | Ätliga delar av djur, framför allt muskler, som används till mat. | Kan skäras till biffar, malas till färs eller få koka länge i en gryta. |
+| PASTA | 🍎 Mat | easy | Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas. | På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås. |
 | PÄRON | 🍎 Mat | easy | Saftig frukt som ofta är rund nedtill och smalare vid skaftet. | Den växer på träd och kan ätas färsk eller kokas till kompott. |
 | DRUVA | 🍎 Mat | easy | En liten rund eller oval frukt som växer tillsammans med andra i klasar. | Kan ätas färsk eller torkas till russin. |
-| CHOKLAD | 🍎 Mat | hard | En sötsak som görs av kakao och ofta säljs som en platta med rutor. | En tunn ruta kan brytas loss ur en större platta och smälta i munnen. |
-| HONUNG | 🍎 Mat | easy | Något sött som bin gör och förvarar i små fack av vax. | Kan ringlas över yoghurt eller användas för att söta te. |
+| CHOKLAD | 🍎 Mat | hard | En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar. | En tunn ruta kan brytas loss ur en större platta och smälta i munnen. |
+| HONUNG | 🍎 Mat | easy | Ett sött livsmedel som bin framställer och lagrar i vaxkakor. | Kan ringlas över yoghurt eller användas för att söta te. |
 | KEX | 🍎 Mat | easy | Knaprigt och torrt bakverk | Smular lätt när man biter i det och kan serveras till en varm dryck. |
 | VATTEN | 🍎 Mat | easy | En genomskinlig vätska som människor, djur och växter behöver för att leva. | Fryser till is när det blir tillräckligt kallt och faller från molnen som regn. |
 | TE | 🍎 Mat | easy | En dryck som görs genom att låta blad dra i varmt vatten. | En liten påse kan få dra i koppen innan man lyfter upp den med ett snöre. |
-| SKINKA | 🍎 Mat | easy | Kött från grisens bakben, som ofta äts i tunna skivor. | Under osten på smörgåsen ligger en tunn, rosa skiva. |
+| SKINKA | 🍎 Mat | easy | Kött från grisens bakben, som ofta äts i tunna skivor. | I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under. |
 | BULLE | 🍎 Mat | easy | Ett litet, mjukt och sött bröd, ibland smaksatt med kanel. | På bageriets plåt ligger små snurror som ska följa med till fikabordet. |
-| YOGHURT | 🍎 Mat | hard | En mjölkprodukt som blir tjockare och syrlig när bakterier får verka i mjölken. | Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är. |
+| YOGHURT | 🍎 Mat | hard | Mjölkprodukt som får en syrlig smak genom jäsning. | Kan ätas med müsli eller drickas ur ett glas, beroende på hur tjock den är. |
 | VALNÖT | 🍎 Mat | easy | En nöt med hårt, skrynkligt skal och en veckad kärna inuti. | Barnet sätter en liten mast i en tom skalhalva och gör den till en leksaksbåt. |
-| MANDEL | 🍎 Mat | easy | En avlång kärna som går att äta. Den har brunt skal och ljus insida. | Kan malas med socker till marsipan eller skivas tunt över bakverk. |
+| MANDEL | 🍎 Mat | easy | Avlång ätlig kärna med brunt skal och ljus insida. | Kan malas med socker till marsipan eller skivas tunt över bakverk. |
 | MOROT | 🍎 Mat | easy | En rotfrukt som ofta är orange och växer under jorden. | Kan rivas till råkost eller skäras i slantar till en gryta. |
-| POTATIS | 🍎 Mat | easy | En knöl som växer under jorden. Man kan till exempel koka eller steka den. | Den används bland annat till mos och pommes frites. |
+| POTATIS | 🍎 Mat | easy | En ätlig knöl som växer under jord och kan kokas eller stekas. | Den används bland annat till mos och pommes frites. |
 | GURKA | 🍎 Mat | easy | Lång och grön grönsak | Skärs ofta i tunna gröna skivor till en sallad eller smörgås. |
 | TOMAT | 🍎 Mat | easy | En saftig frukt som används som grönsak och ofta är röd när den är mogen. | Kan kokas till en röd sås som passar till pasta. |
-| BROCCOLI | 🍎 Mat | hard | En grön grönsak med tjock stjälk och täta smala grenar med små knoppar. | På tallriken ser bitarna ut som små gröna träd. |
-| SALLAD | 🍎 Mat | easy | En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar. | När man biter i hamburgaren kan ett grönt blad sticka ut och knastra. |
+| BROCCOLI | 🍎 Mat | hard | En grön grönsak med tjock stjälk och täta buketter av små blomknoppar. | Delas ofta i små trädliknande bitar innan den ångkokas. |
+| SALLAD | 🍎 Mat | easy | En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar. | Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare. |
 | PANNKAKA | 🍎 Mat | easy | En tunn, platt maträtt som gräddas av smet i en panna. | Kocken rycker till med pannan så att den tunna middagen flyger upp och vänds i luften. |
 | KÖTTBULLAR | 🍎 Mat | hard | Små bollar av kryddad köttfärs som steks eller kokas. | I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln. |
 | SMÖRGÅS | 🍎 Mat | hard | En brödskiva med pålägg, till exempel ost eller skinka. | Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor. |
 | JORDGUBBE | 🍎 Mat | hard | Ett ofta rött bär med små fröliknande prickar på ytan. | På kalaset får den röda frukten en plats ovanpå den vita grädden. |
-| HALLON | 🍎 Mat | easy | Ett oftast rött bär som består av många små, mjuka kulor som sitter ihop. | När bäret plockas blir det ofta ihåligt där det satt på plantan. |
+| HALLON | 🍎 Mat | easy | En liten frukt som ofta är röd och består av många små delar. | När bäret plockas blir det ofta ihåligt där det satt på plantan. |
 | BLÅBÄR | 🍎 Mat | easy | Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark. | Efter bärstunden kan barnets fingrar och tunga ha fått lila fläckar. |
 | VATTENMELON | 🍎 Mat | hard | Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött. | Barnet håller i en stor triangel och torkar söt saft från hakan. |
 | ANANAS | 🍎 Mat | easy | En tropisk frukt med grovt skal, gult fruktkött och spetsiga blad i toppen. | Kan skäras i ringar när den hårdare mitten har tagits bort. |
@@ -147,7 +147,7 @@
 | MANGO | 🍎 Mat | easy | En tropisk frukt med sött gult eller orange fruktkött och en stor, platt kärna. | I berättelsen mixar familjen en söt tropisk frukt till en gyllene smoothie. |
 | CITRON | 🍎 Mat | easy | En citrusfrukt med oftast gult skal och mycket sur saft. | En tunn skiva kan läggas i vatten, och saften kan pressas över fisk. |
 | SOL | 🌿 Natur | easy | Stjärnan som ger oss dagsljus | På barnets teckning får en rund figur strålar runt sig uppe i hörnet. |
-| MÅNE | 🌿 Natur | easy | Ett stort klot som kretsar runt jorden och syns på himlen. | Ibland ser du en tunn skära, ibland en halv skiva och ibland en hel rund skiva. |
+| MÅNE | 🌿 Natur | easy | En naturlig himlakropp som går runt jorden | Ser ut att ändra form på himlen |
 | TRÄD | 🌿 Natur | easy | En stor växt med vedartad stam och grenar. | En fågel kan bygga bo ovanför ditt huvud medan du vilar i skuggan nedanför. |
 | REGN | 🌿 Natur | easy | Vattendroppar som faller från moln. | På promenaden börjar det smattra mot paraplyets tyg. |
 | SNÖ | 🌿 Natur | easy | Nederbörd som faller som flingor av iskristaller. | Barnet rullar tre vita bollar och letar efter en morot till näsan. |
@@ -173,7 +173,7 @@
 | ÅSKA | 🌿 Natur | easy | Det mullrande ljud som hör ihop med blixtar. | Det mullrar; ljuset från samma händelse brukar nå oss först. |
 | BLIXT | 🌿 Natur | easy | Ett kort ljussken från en elektrisk urladdning i atmosfären. | Ett ögonblick blir de mörka molnen ljusa; mullret kan komma senare. |
 | REGNBÅGE | 🌿 Natur | hard | En färgad båge när ljus möter vattendroppar i luften. | När skuren drar bort spanar barnet åt det hållet, med solen bakom ryggen. |
-| STJÄRNA | 🌿 Natur | hard | Ett mycket stort, hett gasklot som lyser med eget ljus. Solen är en sådan. | Den ser liten ut på natthimlen men kan vara mycket större än jorden. |
+| STJÄRNA | 🌿 Natur | hard | En himlakropp som lyser med eget ljus, till exempel solen. | Glittrar i mörkret |
 | VULKAN | 🌿 Natur | easy | En öppning i jordskorpan där lava och gaser kan komma ut. | På fotot har berget en skålformad öppning upptill och gamla mörka stråk längs sidorna. |
 | ÖKEN | 🌿 Natur | easy | Ett mycket torrt område med liten nederbörd. | I berättelsen planerar resenären nästa vattenstopp långt ute i det torra landskapet. |
 | VATTENFALL | 🌿 Natur | hard | En plats där rinnande vatten störtar över en brant kant till en lägre nivå. | Vandraren hör dånet innan den vita slöjan syns mellan klipporna. |
@@ -250,10 +250,10 @@
 | KNÄ | 👋 Kroppen | easy | Leden där benet böjs mellan låret och underbenet. | När barnet kryper på alla fyra kan denna led vila mot golvet. |
 | ARMBÅGE | 👋 Kroppen | easy | Leden där armen böjs mellan överarmen och underarmen. | När du lutar dig över bordet kan den här leden få stöd mot bordsskivan. |
 | HALS | 👋 Kroppen | easy | Kroppsdelen som förbinder huvudet med bålen. | En halsduk kan värma den här kroppsdelen. |
-| AXEL | 👋 Kroppen | easy | Kroppsdelen där armen sitter fast vid överkroppen. | Här kan en ryggsäcksrem vila när du bär den. |
+| AXEL | 👋 Kroppen | easy | Området där armen möter överdelen av bålen. | Här kan remmen till en väska vila. |
 | TUMME | 👋 Kroppen | easy | Det korta, kraftiga fingret som kan föras mot de andra fyra. | Vid datorn kan det här fingret få ansvar för mellanslagstangenten. |
 | PANNA | 👋 Kroppen | easy | Del av ansiktet ovanför ögonbrynen | När luggen klipps kort kan mer av den här delen av ansiktet bli synlig. |
-| ÖGONBRYN | 👋 Kroppen | hard | Hårraderna som sitter som två bågar ovanför ögonen. | De kan höjas när du blir förvånad och rynkas när du funderar. |
+| ÖGONBRYN | 👋 Kroppen | hard | Hår ovanför ögonen | Kan höjas för att visa förvåning. |
 | ÖGONFRANS | 👋 Kroppen | hard | Ett litet hårstrå längs kanten av ett ögonlock. | Efter att du gnuggat dig vid ögat kan ett av dessa små strån ligga på kinden. |
 | HANDLED | 👋 Kroppen | hard | Leden mellan handen och underarmen. | Här brukar en klocka spännas fast. |
 | HÄL | 👋 Kroppen | easy | Bakre delen av foten | Skons bakkant kan skava mot den här delen när du promenerar. |
@@ -270,7 +270,7 @@
 | LÄRARE | 🏫 Skola | easy | Person som lär oss i skolan | När många händer räcks upp väntar eleverna på att den här personen ska ge dem ordet. |
 | SKOLBÄNK | 🏫 Skola | easy | Bord i klassrummet där eleven sitter och arbetar. | Under arbetsytan finns plats för benen. |
 | TAVLA | 🏫 Skola | easy | Stor yta längst fram i klassrummet som läraren skriver på. | Det som skrivs här kan hela klassen se. |
-| KRITA | 🏫 Skola | easy | En vit eller färgad pinne som du kan skriva eller rita med på en tavla. | När den dras över tavlan blir ett pudrigt streck kvar och små smulor kan falla. |
+| KRITA | 🏫 Skola | easy | En mjuk vit eller färgad pinne att skriva på tavlan med. | Smular av sig |
 | HÄFTE | 🏫 Skola | easy | Pappersblad som sitter ihop och används för att skriva eller rita. | Bläddrar du tillbaka kan du se hur din handstil har förändrats under terminen. |
 | PENNSKRIN | 🏫 Skola | easy | Vi förvarar pennor och sudd i det | När väskan skakas kan små saker skramla bakom dragkedjan. |
 | LINJAL | 🏫 Skola | easy | Vi använder den för att rita raka linjer | Du jämför måttet med hyllans bredd innan du köper något som ska stå där. |
@@ -283,7 +283,7 @@
 | LEKTION | 🏫 Skola | easy | Undervisningstillfälle då elever arbetar med ett ämne. | Du tittar på schemat för att se när nästa stund med matte börjar. |
 | SIFFRA | 🏫 Skola | easy | Ett enda tecken, till exempel 0 eller 7, som används för att skriva tal. | Du behöver två sådana tecken för att skriva tio. |
 | BOKSTAV | 🏫 Skola | easy | A, B, C... vi lär oss dem i skolan | På tangentbordet letar du efter tecknet som ditt namn börjar med. |
-| SÅNG | 🏫 Skola | easy | Musik med både melodi och ord som sjungs med rösten. | Den kan ha verser och en refräng som många lär sig att sjunga med i. |
+| SÅNG | 🏫 Skola | easy | Ett musikstycke med ord som framförs med rösten. | Melodi och text |
 | TECKNING | 🏫 Skola | easy | En bild gjord med linjer, till exempel med blyertspenna. | Du kan sätta upp den på kylskåpet när du har lagt ifrån dig pennorna. |
 | IDROTT | 🏫 Skola | easy | Skolämne där vi övar rörelse, lekar och olika sporter. | På det här ämnet behöver du ofta gymnastikskor. |
 | LÄXA | 🏫 Skola | easy | En skoluppgift som ska göras utanför lektionen. | När du packar väskan på kvällen kommer du på att läraren väntar på något i morgon. |
@@ -291,7 +291,7 @@
 | KLASSBOK | 🏫 Skola | hard | Bok där läraren antecknar uppgifter om eleverna i en klass. | När läraren ropar upp namnen kan den ligga uppslagen på skrivbordet. |
 | LÄROBOK | 🏫 Skola | easy | En bok som förklarar innehållet i ett skolämne. | Läraren säger ett sidnummer och flera elever öppnar likadana böcker. |
 | ORDBOK | 🏫 Skola | easy | Bok för att hitta betydelsen av ord | Du har fastnat på ett svårt uttryck i berättelsen och tar hjälp av en annan bok. |
-| ATLAS | 🏫 Skola | hard | En bok med kartor över länder, världsdelar och andra platser. | Du bläddrar mellan kartor för att hitta var ett land, ett hav eller en stad ligger. |
+| ATLAS | 🏫 Skola | hard | Bok med geografiska kartor | Visar världen |
 | KAPITEL | 🏫 Skola | hard | En större del av en bok, ofta med en egen rubrik. | Du lovar att släcka lampan efter nästa del, men berättelsen är så spännande. |
 | PROV | 🏫 Skola | easy | En uppgift eller flera frågor som används för att kontrollera vad du har lärt dig. | Du repeterar kvällen före och hoppas att minnet räcker när frågorna kommer. |
 | DIKTAMEN | 🏫 Skola | hard | En skrivövning där du skriver ner det någon läser högt. | När rösten tystnar hörs pennorna mot papperet; nästa mening kommer snart. |
@@ -466,79 +466,79 @@
 | BRODER | 🎵 Barnvisor | easy | Ett äldre eller högtidligt ord för bror, också en benämning inom klosterlivet. | Jakob behöver vakna i en välkänd sång där klockorna snart ska ringa. |
 | PIPPI | 🎵 Barnvisor | easy | Astrid Lindgrens rödhåriga huvudperson som bor i Villa Villekulla. | Den som bär sin häst behöver knappast hjälp med tunga matkassar. |
 | FOTBOLL | 🏅 Sport | easy | Lagsport där man främst sparkar en boll mot motståndarnas mål. | Hörnan slås in framför mål. En spelare nickar, och publiken jublar. |
-| ISHOCKEY | 🏅 Sport | easy | En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål. | Skridskor, klubbor och en svart skiva hör till utrustningen. |
+| ISHOCKEY | 🏅 Sport | easy | Sport på is med klubba och puck | Skridskor, klubbor och en svart skiva hör till utrustningen. |
 | BASKET | 🏅 Sport | easy | Lagsport där man kastar en boll genom en högt placerad ring med nät. | Spelarna studsar bollen när de förflyttar sig och siktar mot en hög ring. |
-| TENNIS | 🏅 Sport | easy | En sport där spelarna slår en boll med racket över ett nät. | En filtklädd boll slås med racket mellan två planhalvor. |
+| TENNIS | 🏅 Sport | easy | Sport med racket och boll över nät | En filtklädd boll slås med racket mellan två planhalvor. |
 | SIMNING | 🏅 Sport | easy | Att ta sig fram i vatten genom att röra armar och ben. | Bröst, rygg och crawl är olika sätt att ta sig fram i bassängen. |
 | GYMNASTIK | 🏅 Sport | easy | Övningar som tränar kroppskontroll, balans och smidighet. | En kullerbytta följs av ett handstående, sedan landar du kontrollerat på mattan. |
 | SKIDÅKNING | 🏅 Sport | easy | Att glida över snö med två långa brädor under fötterna. | Det går att åka både i preparerade spår och nedför backar. |
 | SKRIDSKOÅKNING | 🏅 Sport | hard | Att glida på is med smala metallblad under fötterna. | Smala stålblad lämnar spår när man glider över den frusna ytan. |
 | LÖPNING | 🏅 Sport | easy | Att ta sig fram till fots med steg där båda fötterna lämnar marken en kort stund. | Stegen kan bli korta och snabba i en sprint eller hålla på länge över längre sträckor. |
-| KARATE | 🏅 Sport | easy | En kampsport där man tränar kontrollerade slag, sparkar och försvar. | Tomma händer, kontrollerade sparkar och inövade rörelsemönster hör till träningen. |
-| HANDBOLL | 🏅 Sport | easy | En lagsport där spelarna passar till varandra och försöker göra mål genom att kasta förbi en målvakt. | Du hoppar in mot målet och kastar medan du ännu är i luften, innan du landar innanför målgårdslinjen. |
+| KARATE | 🏅 Sport | easy | Kampsport med sparkar och slag | Tomma händer, kontrollerade sparkar och inövade rörelsemönster hör till träningen. |
+| HANDBOLL | 🏅 Sport | easy | Kasta bollen i mål med handen | Du hoppar in mot målet och kastar medan du ännu är i luften, innan du landar innanför målgårdslinjen. |
 | DANS | 🏅 Sport | easy | Att röra kroppen rytmiskt, ofta till musik. | Steg, rytm och kroppsrörelser kan kombineras ensam eller tillsammans med andra. |
-| RIDNING | 🏅 Sport | easy | Att sitta på en häst och styra den med tyglar, kropp och ben. | En sadel och tyglar kan hjälpa samarbetet mellan människa och häst. |
-| INNEBANDY | 🏅 Sport | easy | Lagsport i en hall med klubbor och en lätt plastboll med hål. | Den håliga plastbollen far snabbt mellan klubborna längs golvet i en idrottshall. |
+| RIDNING | 🏅 Sport | easy | Sitta på en häst och styra | En sadel och tyglar kan hjälpa samarbetet mellan människa och häst. |
+| INNEBANDY | 🏅 Sport | easy | Lagsport i en hall med klubbor och en lätt plastboll med hål. | Den lätta håliga plastbollen spelas med klubbor i en idrottshall. |
 | BOWLING | 🏅 Sport | easy | Rulla ett tungt klot längs en bana för att välta käglor. | Efter kastet hörs en smäll, och spelaren hoppas slippa ett enda föremål som står kvar. |
-| BADMINTON | 🏅 Sport | hard | Racketsport där man slår en lätt boll med fjädrar eller plastkjol över ett nät. | Den fjäderklädda bollen bromsar i luften och kan flyga högt över nätet. |
-| FÄKTNING | 🏅 Sport | hard | En idrott där två personer försöker träffa varandra med särskilda, smala svärd. | En skyddsmask och ett smalt vapen används när två motståndare försöker få träff. |
+| BADMINTON | 🏅 Sport | hard | Racketsport där man slår en lätt boll med fjädrar eller plastkjol över ett nät. | Det man slår över nätet har en lätt kjol av fjädrar eller plast. |
+| FÄKTNING | 🏅 Sport | hard | Kamp med tunna svärd | En skyddsmask och ett smalt vapen används när två motståndare försöker få träff. |
 | KLÄTTRING | 🏅 Sport | easy | Att ta sig uppför en vägg eller klippa med händer och fötter. | Nästa grepp sitter strax ovanför handen. Du flyttar foten till ett litet utsprång och når högre. |
-| BROTTNING | 🏅 Sport | easy | En kampsport där man använder grepp och balans för att få kontroll över en motståndare på en matta. | På mattan försöker en deltagare få den andres båda skuldror mot underlaget. |
-| SEGLING | 🏅 Sport | easy | Att styra en båt som drivs framåt av vinden i seglen. | Vinden fyller stora tygstycken och hjälper båten framåt. |
-| BORDTENNIS | 🏅 Sport | hard | Racketsport där en liten boll slås över ett lågt nät på ett bord. | Den lilla lätta bollen studsar snabbt fram och tillbaka över ett lågt nät. Spelarna slår med små racketar. |
-| FRIIDROTT | 🏅 Sport | hard | Tävlingar i löpning, hopp och kast, ofta på en arena. | På samma tävling kan en deltagare springa hundra meter, en annan hoppa över en ribba och en tredje stöta kula. |
-| BOXNING | 🏅 Sport | easy | En kampsport där två personer använder vadderade handskar och tävlar i en ring. | En rond börjar när klockan ringer och mellan ronderna vilar deltagarna i varsitt hörn. |
-| SURFING | 🏅 Sport | easy | Att stå på en bräda och hålla balansen medan man glider på en våg. | En våg lyfter brädan medan personen försöker hålla sig upprätt hela vägen mot stranden. |
-| TRIATLON | 🏅 Sport | hard | En tävling där deltagarna först simmar, sedan cyklar och till sist springer. | Den tävlande lägger ifrån sig simglasögonen, tar cykeln och fortsätter till sist till fots. |
-| CURLING | 🏅 Sport | hard | En lagsport på is där spelarna låter tunga stenar glida mot ett markerat mål. | Lagkamrater sopar framför en glidande sten på den frusna banan. |
-| VATTENPOLO | 🏅 Sport | hard | Ett bollspel där två lag simmar och försöker kasta bollen i motståndarnas mål. | Lagkamrater passar och skjuter mot mål medan de håller sig flytande. |
+| BROTTNING | 🏅 Sport | easy | Kamp kropp mot kropp på matta | Grepp och balans används för att kontrollera motståndaren på mattan. |
+| SEGLING | 🏅 Sport | easy | Sport på vatten med segel | Vinden fyller stora tygstycken och hjälper båten framåt. |
+| BORDTENNIS | 🏅 Sport | hard | Racketsport där en liten boll slås över ett lågt nät på ett bord. | Små racketar slår en lätt boll över nätet mitt på en bordsskiva. |
+| FRIIDROTT | 🏅 Sport | hard | Löpning, hopp och kast på arena | Sprint, längdhopp och kulstötning hör till samma grupp av idrotter. |
+| BOXNING | 🏅 Sport | easy | Kamp med handskar i en ring | Vadderade handskar och en ring med rep kännetecknar sporten. |
+| SURFING | 🏅 Sport | easy | Stå på bräda och rida på vågor | Man balanserar på en bräda medan en våg bär den framåt. |
+| TRIATLON | 🏅 Sport | hard | Simma, cykla och springa i en tävling | Efter simningen kommer cykeln, och sista delen görs till fots. |
+| CURLING | 🏅 Sport | hard | Skjuta stenar på is mot mål | Lagkamrater sopar framför en glidande sten på den frusna banan. |
+| VATTENPOLO | 🏅 Sport | hard | Bollspel i vatten med mål | Lagkamrater passar och skjuter mot mål medan de håller sig flytande. |
 | RODD | 🏅 Sport | easy | Att driva en båt framåt med åror. | Årorna vilar i fästen på båten; utövaren sitter vanligen bakåtvänd. |
-| SKYTTE | 🏅 Sport | hard | En sport där man försöker träffa en måltavla så noggrant som möjligt. | Precision mot en måltavla avgör resultatet i denna sport med tävlingsvapen. |
-| LANDHOCKEY | 🏅 Sport | hard | En lagsport på gräs eller konstgräs där spelarna använder klubbor och en liten boll. | En böjd klubba för en liten boll över planen, utan skridskor eller puck. |
-| BYXOR | 👗 Kläder | easy | Ett klädesplagg som täcker båda benen var för sig, från midjan och nedåt. | När barnet går genom högt gräs skyddar tyget båda benen var för sig. |
-| TRÖJA | 👗 Kläder | easy | Ett plagg för överkroppen som ofta har ärmar och kan hålla dig varm. | Stickorna klickar medan en mjuk överdel växer fram till vintern. |
-| JACKA | 👗 Kläder | easy | Ett ytterplagg som skyddar överkroppen mot kyla, vind eller regn. | Vid dörren väljer du ett extra lager som kan öppnas när du blir varm. |
-| MÖSSA | 👗 Kläder | easy | Ett mjukt plagg som du har på huvudet för att hålla dig varm. | Före snöleken letar barnet efter något mjukt till hjässan och öronen. |
-| VANTAR | 👗 Kläder | easy | Mjuka plagg som håller händer och fingrar varma i kyla. | Innan snögubben byggs behöver tio fingrar få på sig ett extra lager. |
-| STRUMPOR | 👗 Kläder | easy | Mjuka plagg som bärs närmast fötterna, ofta inuti skor. | Efter tvätten har den ena mjuka fotvärmaren tappat bort sin partner. |
-| SKOR | 👗 Kläder | easy | Plagg som skyddar fötterna när man går eller springer. | Vid dörren väntar ett par som ska möta trottoaren i stället för dina bara fötter. |
+| SKYTTE | 🏅 Sport | hard | Skjuta mot en måltavla | Precision mot en måltavla avgör resultatet i denna sport med tävlingsvapen. |
+| LANDHOCKEY | 🏅 Sport | hard | Hockey på gräs med klubba och boll | En böjd klubba för en liten boll över planen, utan skridskor eller puck. |
+| BYXOR | 👗 Kläder | easy | Klädesplagg för benen | När barnet går genom högt gräs skyddar tyget båda benen var för sig. |
+| TRÖJA | 👗 Kläder | easy | Varm överdel av tyg | Stickorna klickar medan en mjuk överdel växer fram till vintern. |
+| JACKA | 👗 Kläder | easy | Ytterplagg mot kyla och regn | Vid dörren väljer du ett extra lager som kan öppnas när du blir varm. |
+| MÖSSA | 👗 Kläder | easy | Mjuk huvudbonad som värmer när det är kallt. | Före snöleken letar barnet efter något mjukt till hjässan och öronen. |
+| VANTAR | 👗 Kläder | easy | Värmer händerna i kylan | Innan snögubben byggs behöver tio fingrar få på sig ett extra lager. |
+| STRUMPOR | 👗 Kläder | easy | Mjuka plagg för fötterna | Efter tvätten har den ena mjuka fotvärmaren tappat bort sin partner. |
+| SKOR | 👗 Kläder | easy | Skyddar fötterna när man går | Vid dörren väntar ett par som ska möta trottoaren i stället för dina bara fötter. |
 | KLÄNNING | 👗 Kläder | easy | Ett plagg där överdelen och kjolen sitter ihop. | När gästen snurrar på dansgolvet kan tyget från midjan fladdra runt benen. |
-| SHORTS | 👗 Kläder | easy | Korta byxor som lämnar knäna och underbenen fria. | En varm dag vill barnet ha fria underben men ändå ett separat hål för varje ben. |
-| HALSDUK | 👗 Kläder | easy | En lång tygremsa som lindas runt halsen för att hålla värmen. | Före vinterpromenaden får en lång mjuk remsa vila under hakan. |
-| KEPS | 👗 Kläder | easy | En huvudbonad med skärm framtill som kan skydda ögonen mot solen. | När solen bländar tippar spelaren skärmen framtill lite längre ned. |
+| SHORTS | 👗 Kläder | easy | Korta byxor för sommar | En varm dag vill barnet ha fria underben men ändå ett separat hål för varje ben. |
+| HALSDUK | 👗 Kläder | easy | Lindas runt halsen för värme | Före vinterpromenaden får en lång mjuk remsa vila under hakan. |
+| KEPS | 👗 Kläder | easy | Skydd mot solen på huvudet | När solen bländar tippar spelaren skärmen framtill lite längre ned. |
 | STÖVLAR | 👗 Kläder | easy | Skor med skaft som når ovanför anklarna. | Vandraren väljer ett par med högre skaft till den steniga stigen. |
-| PYJAMAS | 👗 Kläder | easy | Mjuka kläder som man brukar sova i. | Efter kvällens tandborstning byts dagens kläder mot nattens mjuka ombyte. |
-| BADKLÄDER | 👗 Kläder | easy | Plagg som man har på sig när man simmar i en bassäng eller i havet. | I väskan till bassängen ligger ett litet ombyte bredvid handduken. |
+| PYJAMAS | 👗 Kläder | easy | Kläder man sover i | Efter kvällens tandborstning byts dagens kläder mot nattens mjuka ombyte. |
+| BADKLÄDER | 👗 Kläder | easy | Plagg för simning | I väskan till bassängen ligger ett litet ombyte bredvid handduken. |
 | OVERALL | 👗 Kläder | easy | Ett plagg där överdel och två byxben sitter ihop. | Barnet kryper ner i ett enda plagg innan det ska ut i snön. |
 | SMOKING | 👗 Kläder | hard | En formell kvällskostym som ofta bärs med fluga. | På kvällsfesten fångar de blanka slagen ljuset medan flugan sitter på plats. |
 | KRAVATT | 👗 Kläder | hard | En finare halsprydnad av tyg, som en äldre typ av slips. | Gästen rättar till tygknuten under kragen framför spegeln. |
-| BÄLTE | 👗 Kläder | easy | Sitter runt midjan och hjälper till att hålla byxorna uppe. | När midjan känns för vid kan ett spänne och en rad hål hjälpa. |
-| KAVAJ | 👗 Kläder | hard | En finare jacka som ofta bärs över en skjorta. | Till mötet väljs en mer uppklädd överdel med vikta slag över skjortan. |
-| VÄST | 👗 Kläder | easy | Ett ärmlöst plagg som kan bäras över en skjorta. | Skjortans ärmar syns hela vägen trots ett extra lager över bröstet. |
-| SANDALER | 👗 Kläder | easy | Öppna skor med remmar som ofta används på sommaren. | Under sommarpromenaden får tårna se dagsljus genom remmarna. |
-| PONCHO | 👗 Kläder | hard | Ett löst ytterplagg med öppning för huvudet men utan separata ärmar. | Ett stort tygstycke dras över huvudet och hänger löst runt kroppen. |
+| BÄLTE | 👗 Kläder | easy | Håller byxorna uppe | När midjan känns för vid kan ett spänne och en rad hål hjälpa. |
+| KAVAJ | 👗 Kläder | hard | Finare jacka till skjorta | Till mötet väljs en mer uppklädd överdel med vikta slag över skjortan. |
+| VÄST | 👗 Kläder | easy | Ärmlöst plagg över skjortan | Skjortans ärmar syns hela vägen trots ett extra lager över bröstet. |
+| SANDALER | 👗 Kläder | easy | Öppna skor för sommaren | Under sommarpromenaden får tårna se dagsljus genom remmarna. |
+| PONCHO | 👗 Kläder | hard | Ett löst ytterplagg med öppning för huvudet men utan separata ärmar. | Ett stort tygstycke faller fritt från axlarna när huvudet har hittat sin öppning. |
 | MANCHETTER | 👗 Kläder | hard | Ändarna på skjortärmarna, vid handlederna. | Före middagen fästs ett litet smycke vid skjortans ärmslut. |
-| REGNJACKA | 👗 Kläder | hard | Ett ytterplagg som håller överkroppen torr i blött väder. | När molnen tornar upp sig kan paraplyet få stanna hemma och ett vattentåligt lager följa med. |
+| REGNJACKA | 👗 Kläder | hard | Kort ytterplagg som skyddar överkroppen mot regn. | När molnen tornar upp sig kan paraplyet få stanna hemma och ett vattentåligt lager följa med. |
 | MORGONROCK | 👗 Kläder | hard | Mjukt plagg man har hemma efter duschen | Efter badet knyter gästen ett mjukt band om sig innan frukosten. |
-| LÄKARE | 💼 Yrken | easy | Undersöker och behandlar människor som är sjuka eller skadade. | Kan använda ett stetoskop när någon behöver bli undersökt. |
+| LÄKARE | 💼 Yrken | easy | Hjälper sjuka människor att bli friska | Kan använda ett stetoskop när någon behöver bli undersökt. |
 | BRANDMAN | 💼 Yrken | easy | Släcker bränder och räddar liv | En hjälm och en vattenslang kan behövas när rök fyller en byggnad. |
-| POLIS | 💼 Yrken | easy | Utreder brott och hjälper till att skydda människor. | Efter ett inbrott kan den här personen fråga grannarna vad de såg. |
+| POLIS | 💼 Yrken | easy | Utreder brott och hjälper till att skydda människor. | Kan samla vittnesuppgifter och söka efter den som har begått ett brott. |
 | BAGARE | 💼 Yrken | easy | Bakar bröd och kakor | Degen får jäsa innan limporna sätts in i ugnen. |
-| BONDE | 💼 Yrken | easy | Arbetar på en gård och kan odla mat eller ta hand om djur. | Före sådden tittar den här personen på vädret för att veta när fröna kan komma i jorden. |
-| PILOT | 💼 Yrken | easy | Styr ett flygplan och ser till att det kommer fram säkert. | I kabinen längst fram sitter någon framför många knappar och spakar. Den personen ser landningsbanan rakt fram. |
-| KOCK | 💼 Yrken | easy | Lagar mat, ofta i köket på en restaurang. | Smakar av såsen innan rätten läggs upp och skickas ut till gästen. |
+| BONDE | 💼 Yrken | easy | Odlar grödor på åkrar som yrke. | Inför arbetet på fälten kan den här personen följa väderprognosen extra noga och planera när fröna ska i jorden. |
+| PILOT | 💼 Yrken | easy | Flyger flygplan | I en cockpit används instrument för att lyfta, navigera och landa säkert. |
+| KOCK | 💼 Yrken | easy | Lagar mat i restaurang | Smakar av såsen innan rätten läggs upp och skickas ut till gästen. |
 | FRISÖR | 💼 Yrken | easy | Klipper och ordnar människors hår. | En kam, en sax och en spegel används när en ny frisyr tar form. |
-| TANDLÄKARE | 💼 Yrken | easy | Undersöker och lagar människors tänder. | Kan använda en liten spegel för att upptäcka ett hål i en kindtand. |
-| SJUKSKÖTERSKA | 💼 Yrken | hard | Tar hand om patienter, ger behandling och kontrollerar hur de mår. | Kan lägga förband och följa patientens temperatur under vårdtiden. |
+| TANDLÄKARE | 💼 Yrken | easy | Tar hand om tänderna | Kan använda en liten spegel för att upptäcka ett hål i en kindtand. |
+| SJUKSKÖTERSKA | 💼 Yrken | hard | En person som ger omvårdnad och följer hur patienter mår. | Kan lägga förband och följa patientens temperatur under vårdtiden. |
 | BUSSCHAUFFÖR | 💼 Yrken | hard | Kör ett stort fordon som tar upp passagerare vid hållplatser. | Resenärerna kliver på, dörrarna stängs och den här personen kör vidare till nästa hållplats. |
 | MÅLARE | 💼 Yrken | easy | Målar väggar och andra ytor i byggnader som yrke. | Täcker ofta golvet innan rollern ger väggen en ny kulör. |
-| SNICKARE | 💼 Yrken | easy | Bygger och reparerar saker av trä. | Mäter och sågar brädor innan delarna fogas ihop. |
+| SNICKARE | 💼 Yrken | easy | Bygger saker av trä | Mäter och sågar brädor innan delarna fogas ihop. |
 | BREVBÄRARE | 💼 Yrken | hard | Delar ut brev och andra försändelser till rätt mottagare. | En gång om dagen kanske den här personen lämnar en hög kuvert vid din dörr och går vidare till grannen. |
-| VETERINÄR | 💼 Yrken | easy | Undersöker och behandlar djur som är sjuka eller skadade. | Patienterna kan ha päls, fjädrar eller fjäll i stället för vanliga kläder. |
+| VETERINÄR | 💼 Yrken | easy | Läkare för djur | Patienterna kan ha päls, fjädrar eller fjäll i stället för vanliga kläder. |
 | ASTRONAUT | 💼 Yrken | hard | Reser till rymden | Kan sväva i tyngdlöshet under en vistelse på en station i omloppsbana. |
 | ARKEOLOG | 💼 Yrken | hard | Undersöker hur människor levde förr med hjälp av föremål och andra lämningar. | En skärva och spåren av en gammal husgrund kan berätta hur människor levde förr. |
 | JOURNALIST | 💼 Yrken | hard | Undersöker händelser och förmedlar nyheter i olika medier. | Två vittnen berättar olika saker; innan nyheten sänds försöker den här personen reda ut vad som stämmer. |
-| ARKITEKT | 💼 Yrken | hard | Ritar och planerar hus och andra byggnader innan de byggs. | På ritningen måste rum, dörrar och trappor passa ihop innan bygget börjar. |
+| ARKITEKT | 💼 Yrken | hard | Ritar och planerar byggnader | På ritningen måste rum, dörrar och trappor passa ihop innan bygget börjar. |
 | APOTEKARE | 💼 Yrken | hard | En yrkesperson som arbetar med läkemedel och ger råd om hur de används. | Kan kontrollera att förpackningens styrka stämmer med det som ordinerats. |
 | ELEKTRIKER | 💼 Yrken | hard | Arbetar med el och kablar | Kan montera ett vägguttag och kontrollera att anslutningarna är säkra. |
 | DIPLOMAT | 💼 Yrken | hard | Företräder sitt land i relationer med andra stater. | Kan delta i förhandlingar mellan stater eller arbeta på en ambassad. |
@@ -565,26 +565,26 @@
 | FRUSTRERAD | 😊 Känslor | hard | Känner irritation eller besvikelse när något hindrar det man vill göra. | Pusselbiten passar inte trots flera försök, och tålamodet börjar ta slut. |
 | NOSTALGISK | 😊 Känslor | hard | Minns en tidigare tid med värme och kanske lite saknad. | En gammal sång kan väcka varma minnen från när man var liten. |
 | INSPIRERAD | 😊 Känslor | hard | Har fått idéer eller lust att skapa eller göra något genom något man upplevt. | Efter att ha sett en fin målning får någon lust att själv börja måla. |
-| KÖK | 🏠 Hemma | easy | Ett rum där man lagar mat, ofta med spis, ugn och diskho. | Här möts ofta doften av mat, kastruller och en arbetsbänk. |
+| KÖK | 🏠 Hemma | easy | Rummet där man lagar mat | Här möts ofta doften av mat, kastruller och en arbetsbänk. |
 | SOVRUM | 🏠 Hemma | easy | Rummet där man sover | Hit går man ofta när det är dags att dra täcket över sig. |
-| BADRUM | 🏠 Hemma | easy | En plats i hemmet där man kan duscha, tvätta sig och borsta tänderna. | Här kan spegeln bli alldeles dimmig när varmt vatten rinner. |
+| BADRUM | 🏠 Hemma | easy | Rummet där man duschar | Här kan handdukar och tvål finnas nära en dusch. |
 | VARDAGSRUM | 🏠 Hemma | easy | Ett rum där man kan koppla av, ta emot gäster och umgås. | Här slår gästerna sig ofta ned när middagen är över och samtalet fortsätter. |
 | TRAPPA | 🏠 Hemma | easy | Man går uppför den till nästa våning | När hissen står stilla kan du ta den här vägen och bli lite andfådd på väg upp. |
-| FÖNSTER | 🏠 Hemma | easy | En öppning med glas i en vägg som släpper in ljus. | Från rummet kan du titta ut och se vad som händer på gatan. |
+| FÖNSTER | 🏠 Hemma | easy | En öppning med glas i en vägg som släpper in ljus. | Släpper in dagsljus men kan hålla regnet ute när det är stängt. |
 | TAK | 🏠 Hemma | easy | Den översta delen av huset som täcker det och skyddar mot regn. | Om det börjar läcka här kan regndroppar nå vinden trots att alla fönster är stängda. |
 | GOLV | 🏠 Hemma | easy | Man går på det inomhus | Om du tappar en penna inomhus hamnar den ofta här. |
 | SOFFA | 🏠 Hemma | easy | Mjuk möbel att sitta i | Här kan man sjunka ned bredvid någon under en filmkväll. |
 | KYLSKÅP | 🏠 Hemma | easy | Håller maten kall | Här ställer man ofta in mjölken för att den ska hålla sig längre. |
-| SPIS | 🏠 Hemma | easy | Något i köket med plattor som värmer kastruller och stekpannor. | På den kan flera kastruller puttra samtidigt medan du rör om i såsen. |
+| SPIS | 🏠 Hemma | easy | Man lagar mat på den | På den kan flera kastruller puttra samtidigt medan du rör om i såsen. |
 | DISKHO | 🏠 Hemma | easy | Ho i köket där man sköljer och diskar. | Efter maten hamnar glasen ofta här och vattnet försvinner genom ett silförsett hål. |
 | GARDEROB | 🏠 Hemma | easy | Skåp där kläder kan hängas eller läggas. | Bakom dess dörrar kan skjortor hänga på galgar. |
-| MATTA | 🏠 Hemma | easy | Ett stycke tyg eller annat mjukt material som läggs på golvet. | Ett mjukt lager som kan göra ett kallt golv skönare att gå på. |
+| MATTA | 🏠 Hemma | easy | Vävd eller knuten textil som läggs på golvet. | Ett mjukt lager som kan göra ett kallt golv skönare att gå på. |
 | BOKHYLLA | 🏠 Hemma | easy | Möbel för att ställa böcker i | För att hitta nästa berättelse låter du blicken vandra längs ryggarna som står tätt tillsammans. |
 | BALKONG | 🏠 Hemma | hard | En plattform med räcke utanför en byggnad, vanligen på en övre våning. | Du kan se gatan nedanför utan att lämna din våning, men räcket får du hålla dig innanför. |
-| KÄLLARE | 🏠 Hemma | easy | Ett rum eller en våning som ligger helt eller delvis under marken. | På vägen ned till förrådet hamnar du lägre än gräsmattan utanför huset. |
+| KÄLLARE | 🏠 Hemma | easy | Rum under marknivå i huset | På vägen ned till förrådet hamnar du lägre än gräsmattan utanför huset. |
 | VIND | 🏠 Hemma | easy | Utrymme högst upp under taket | De gamla lådorna står högst upp i huset och du får kanske ducka för snedtaket. |
 | VERANDA | 🏠 Hemma | hard | Uteplats med tak längs husets vägg. | Regnet faller i trädgården, men vid husväggen kan du sitta kvar under ett skyddande tak. |
-| SKORSTEN | 🏠 Hemma | hard | Ett rör eller en kanal där rök från en eldstad kan gå ut ovanför huset. | Sotaren gör rent inuti den ovanför eldstaden. |
+| SKORSTEN | 🏠 Hemma | hard | Rök går ut genom den | Sotaren gör rent inuti den ovanför eldstaden. |
 | BREVLÅDA | 🏠 Hemma | hard | Där posten landar | Hit kan brevbäraren lägga sådant som har adress och frimärke. |
 | GARAGEDÖRR | 🏠 Hemma | hard | Stor dörr till ett rum där bilen parkeras. | Måste öppnas för att bilen ska kunna köras in under tak. |
 | TVÄTTSTUGA | 🏠 Hemma | hard | Rum med utrustning för att tvätta kläder. | Du bär hit korgen med använda tröjor och kommer senare tillbaka när maskinen är klar. |
@@ -1769,126 +1769,6 @@
 | PÅSE | 🎯 Saker | easy | En mjuk behållare av papper, tyg eller plast. | Du kan bära hem frukt i den från affären. |
 | PAKET | 🎯 Saker | easy | Något som är inslaget för att skickas eller ges bort. | Pappret döljer vad mottagaren ska få. |
 | KRAM | 😊 Känslor | easy | När man håller armarna om någon för att visa omtanke. | Den kan kännas varm när två vänner möts igen. |
-| EIFFELTORNET | Kända byggnader | easy | I Paris finns ett järntorn med fyra böjda ben. | Ett järntorn med fyra böjda ben. |
-| BIG BEN | Kända byggnader | easy | I London finns ett klocktorn med spetsigt tak. | Ett klocktorn med spetsigt tak. |
-| TAJ MAHAL | Kända byggnader | easy | I Agra finns ett mausoleum med en stor kupol och fyra minareter. | Ett mausoleum med en stor kupol och fyra minareter. |
-| OPERAHUSET I SYDNEY | Kända byggnader | hard | I Sydney finns ett operahus med tak som liknar segel. | Ett operahus med tak som liknar segel. |
-| COLOSSEUM | Kända byggnader | hard | I Rom finns en antik arena med rader av valvbågar. | En antik arena med rader av valvbågar. |
-| LUTANDE TORNET I PISA | Kända byggnader | hard | I Pisa finns ett lutande torn med rader av valv. | Ett lutande torn med rader av valv. |
-| STOCKHOLMS STADSHUS | Kända byggnader | hard | I Stockholm finns ett stadshus med tre kronor högst upp på tornet. | Ett stadshus med tre kronor högst upp på tornet. |
-| TURNING TORSO | Kända byggnader | hard | I Malmö finns ett höghus där våningarna vrider sig uppåt. | Ett höghus där våningarna vrider sig uppåt. |
-| SAGRADA FAMILIA | Kända byggnader | hard | I Barcelona finns en basilika med många smala, spetsiga torn. | En basilika med många smala, spetsiga torn. |
-| BURJ KHALIFA | Kända byggnader | hard | I Dubai finns en skyskrapa med flera avsatser och en mycket smal spets. | En skyskrapa med flera avsatser och en mycket smal spets. |
-| EMPIRE STATE BUILDING | Kända byggnader | hard | I New York finns en skyskrapa med trappstegsformad topp och en antenn. | En skyskrapa med trappstegsformad topp och en antenn. |
-| CHRYSLER BUILDING | Kända byggnader | hard | I New York finns en skyskrapa med en spets ovanför flera välvda nivåer. | En skyskrapa med en spets ovanför flera välvda nivåer. |
-| FLATIRON BUILDING | Kända byggnader | hard | I New York finns ett höghus vars smala hörn påminner om ett strykjärn. | Ett höghus vars smala hörn påminner om ett strykjärn. |
-| ONE WORLD TRADE CENTER | Kända byggnader | hard | I New York finns en fasetterad skyskrapa med en lång mast. | En fasetterad skyskrapa med en lång mast. |
-| PETRONASTORNEN | Kända byggnader | hard | I Kuala Lumpur finns två likadana torn som binds ihop av en gångbro. | Två likadana torn som binds ihop av en gångbro. |
-| RYUGYONGHOTELLET | Kända byggnader | hard | I Pyongyang finns ett pyramidformat hotell med tre sluttande flyglar. | Ett pyramidformat hotell med tre sluttande flyglar. |
-| SHANGHAI TOWER | Kända byggnader | hard | I Shanghai finns ett högt torn med mjukt vriden fasad. | Ett högt torn med mjukt vriden fasad. |
-| CANTON TOWER | Kända byggnader | hard | I Guangzhou finns ett utsiktstorn med en smal midja. | Ett utsiktstorn med en smal midja. |
-| TOKYO TOWER | Kända byggnader | hard | I Tokyo finns ett fackverkstorn med två utsiktsnivåer. | Ett fackverkstorn med två utsiktsnivåer. |
-| TOKYO SKYTREE | Kända byggnader | hard | I Tokyo finns ett smalt utsiktstorn med två ovala plattformar. | Ett smalt utsiktstorn med två ovala plattformar. |
-| BRANDENBURGER TOR | Kända byggnader | hard | I Berlin finns en stadsport med pelare och en hästgrupp på taket. | En stadsport med pelare och en hästgrupp på taket. |
-| TRIUMFBÅGEN | Kända byggnader | hard | I Paris finns en bred triumfbåge med en stor rundad öppning. | En bred triumfbåge med en stor rundad öppning. |
-| LOUVREPYRAMIDEN | Kända byggnader | hard | I Paris finns en glaspyramid på en museigård. | En glaspyramid på en museigård. |
-| NOTRE-DAME | Kända byggnader | hard | I Paris finns en katedral med två fyrkantiga torn och ett runt fönster. | En katedral med två fyrkantiga torn och ett runt fönster. |
-| KÖLNERDOMEN | Kända byggnader | hard | I Köln finns en gotisk katedral med två mycket höga spetsiga torn. | En gotisk katedral med två mycket höga spetsiga torn. |
-| VASILIJKATEDRALEN | Kända byggnader | hard | I Moskva finns en katedral med flera lökformade kupoler. | En katedral med flera lökformade kupoler. |
-| PETERSKYRKAN | Kända byggnader | hard | I Vatikanstaten finns en basilika med en hög kupol bakom en bred fasad. | En basilika med en hög kupol bakom en bred fasad. |
-| PANTHEON | Kända byggnader | hard | I Rom finns ett antikt tempel med triangelfront och rund kupol bakom. | Ett antikt tempel med triangelfront och rund kupol bakom. |
-| FLORENS DOMKYRKA | Kända byggnader | hard | I Florens finns en domkyrka med en stor åttakantig kupol. | En domkyrka med en stor åttakantig kupol. |
-| MILANOS DOMKYRKA | Kända byggnader | hard | I Milano finns en katedral med en tät rad av små spetsiga spiror. | En katedral med en tät rad av små spetsiga spiror. |
-| WESTMINSTER ABBEY | Kända byggnader | hard | I London finns en klosterkyrka med två fyrkantiga västtorn. | En klosterkyrka med två fyrkantiga västtorn. |
-| TOWERN | Kända byggnader | hard | I London finns en borg med fyra hörntorn och krenelerade murar. | En borg med fyra hörntorn och krenelerade murar. |
-| WESTMINSTERPALATSET | Kända byggnader | hard | I London finns ett parlamentspalats med lång fasad och ett högt klocktorn. | Ett parlamentspalats med lång fasad och ett högt klocktorn. |
-| VITA HUSET | Kända byggnader | easy | I Washington finns en presidentbostad med en pelarveranda. | En presidentbostad med en pelarveranda. |
-| KAPITOLIUM | Kända byggnader | hard | I Washington finns ett parlament med en stor kupol ovanför mittpartiet. | Ett parlament med en stor kupol ovanför mittpartiet. |
-| PENTAGON | Kända byggnader | easy | I Arlington finns en byggnad vars plan har fem sidor. | En byggnad vars plan har fem sidor. |
-| GUGGENHEIMMUSEET I NEW YORK | Kända byggnader | hard | I New York finns ett museum med rundade våningar som breddas uppåt. | Ett museum med rundade våningar som breddas uppåt. |
-| SPACE NEEDLE | Kända byggnader | hard | I Seattle finns ett utsiktstorn med en rund plattform som liknar ett tefat. | Ett utsiktstorn med en rund plattform som liknar ett tefat. |
-| CN TOWER | Kända byggnader | hard | I Toronto finns ett smalt torn med en rund utsiktsdel långt upp. | Ett smalt torn med en rund utsiktsdel långt upp. |
-| HIMEJIBORGEN | Kända byggnader | hard | I Himeji finns en japansk borg med flera böjda taknivåer. | En japansk borg med flera böjda taknivåer. |
-| ANGKOR WAT | Kända byggnader | hard | I Siem Reap finns ett tempel med torn som liknar lotusknoppar. | Ett tempel med torn som liknar lotusknoppar. |
-| POTALAPALATSET | Kända byggnader | hard | I Lhasa finns ett palats med stora trappstegsformade fasader på en kulle. | Ett palats med stora trappstegsformade fasader på en kulle. |
-| FÖRBJUDNA STADEN | Kända byggnader | hard | I Peking finns ett kejsarpalats med breda tak och uppåtböjda hörn. | Ett kejsarpalats med breda tak och uppåtböjda hörn. |
-| HIMMELENS TEMPEL | Kända byggnader | hard | I Peking finns ett runt tempel med tre konformade tak. | Ett runt tempel med tre konformade tak. |
-| LOTUSTEMPLET | Kända byggnader | hard | I New Delhi finns ett tempel byggt som en utslagen lotusblomma. | Ett tempel byggt som en utslagen lotusblomma. |
-| BURJ AL ARAB | Kända byggnader | hard | I Dubai finns ett hotell vars form liknar ett stort segel. | Ett hotell vars form liknar ett stort segel. |
-| MARINA BAY SANDS | Kända byggnader | hard | I Singapore finns tre höghus med en båtlika takplattform. | Tre höghus med en båtlika takplattform. |
-| CHEOPSPYRAMIDEN | Kända byggnader | hard | I Giza finns en stor pyramid med släta triangelformade sidor. | En stor pyramid med släta triangelformade sidor. |
-| EL CASTILLO | Kända byggnader | hard | I Chichen Itza finns en mayapyramid med bred trappa och ett litet tempel högst upp. | En mayapyramid med bred trappa och ett litet tempel högst upp. |
-| SACRE COEUR | Kända byggnader | hard | I Paris finns en basilika med en hög rundad kupol och flera mindre kupoler. | En basilika med en hög rundad kupol och flera mindre kupoler. |
-| TRETTIO | Tiotal | hard | Skriv talet 30 med bokstäver. | 3 grupper med tio i varje. |
-| FYRTIO | Tiotal | hard | Skriv talet 40 med bokstäver. | 4 grupper med tio i varje. |
-| FEMTIO | Tiotal | hard | Skriv talet 50 med bokstäver. | 5 grupper med tio i varje. |
-| SEXTIO | Tiotal | hard | Skriv talet 60 med bokstäver. | 6 grupper med tio i varje. |
-| SJUTTIO | Tiotal | hard | Skriv talet 70 med bokstäver. | 7 grupper med tio i varje. |
-| ÅTTIO | Tiotal | hard | Skriv talet 80 med bokstäver. | 8 grupper med tio i varje. |
-| NITTIO | Tiotal | hard | Skriv talet 90 med bokstäver. | 9 grupper med tio i varje. |
-| SANKT GÖRANS KYRKA | Kända byggnader | hard | En korsformad kyrka uthuggen ur berget i Lalibela, Etiopien. | Takformen liknar ett kors. |
-| BRASILIAS KATEDRAL | Kända byggnader | hard | Brasiliens huvudstad har en katedral med vita, böjda betongpelare. | Vita pelare böjer sig uppåt. |
-| OBELISKEN I BUENOS AIRES | Kända byggnader | hard | Ett smalt vitt monument med spetsig topp mitt i Buenos Aires, Argentina. | En hög, vit spets reser sig över ett torg. |
-| SKY TOWER I AUCKLAND | Kända byggnader | hard | Ett högt utsiktstorn med rund plattform i Auckland, Nya Zeeland. | Högt upp finns en rund utsiktsplats. |
-| KINESISKA MUREN | Kända byggnader | easy | En lång mur med vakttorn följer bergskammarna i norra Kina. | Vakttorn står på rad över bergen. |
-| HUNDRA | Hundra, tusen och en miljon | hard | Skriv talet 100 med bokstäver. | Ett mer än 99. |
-| TUSEN | Hundra, tusen och en miljon | hard | Skriv talet 1000 med bokstäver. | Ett mer än 999. |
-| FÖRSTA | Ordningstal | easy | Skriv ordningstalet för plats 1 med bokstäver. | Platsen längst fram i kön. |
-| ANDRA | Ordningstal | easy | Skriv ordningstalet för plats 2 med bokstäver. | Platsen direkt efter nummer 1 i kön. |
-| TREDJE | Ordningstal | easy | Skriv ordningstalet för plats 3 med bokstäver. | Platsen direkt efter nummer 2 i kön. |
-| FJÄRDE | Ordningstal | easy | Skriv ordningstalet för plats 4 med bokstäver. | Platsen direkt efter nummer 3 i kön. |
-| FEMTE | Ordningstal | easy | Skriv ordningstalet för plats 5 med bokstäver. | Platsen direkt efter nummer 4 i kön. |
-| SJÄTTE | Ordningstal | easy | Skriv ordningstalet för plats 6 med bokstäver. | Platsen direkt efter nummer 5 i kön. |
-| SJUNDE | Ordningstal | hard | Skriv ordningstalet för plats 7 med bokstäver. | Platsen direkt efter nummer 6 i kön. |
-| ÅTTONDE | Ordningstal | hard | Skriv ordningstalet för plats 8 med bokstäver. | Platsen direkt efter nummer 7 i kön. |
-| NIONDE | Ordningstal | hard | Skriv ordningstalet för plats 9 med bokstäver. | Platsen direkt efter nummer 8 i kön. |
-| TIONDE | Ordningstal | hard | Skriv ordningstalet för plats 10 med bokstäver. | Platsen direkt efter nummer 9 i kön. |
-| ELFTE | Ordningstal | hard | Skriv ordningstalet för plats 11 med bokstäver. | Platsen direkt efter nummer 10 i kön. |
-| TOLFTE | Ordningstal | hard | Skriv ordningstalet för plats 12 med bokstäver. | Platsen direkt efter nummer 11 i kön. |
-| TJUGONDE | Ordningstal | hard | Skriv ordningstalet för plats 20 med bokstäver. | Platsen direkt efter nummer 19 i kön. |
-| HUNDRADE | Ordningstal | hard | Skriv ordningstalet för plats 100 med bokstäver. | Platsen direkt efter nummer 99 i kön. |
-| TUSENDE | Ordningstal | hard | Skriv ordningstalet för plats 1000 med bokstäver. | Platsen direkt efter nummer 999 i kön. |
-| EN MILJON | Hundra, tusen och en miljon | hard | Skriv talet 1 000 000 med bokstäver. | Tusen gånger tusen. |
-| ENCANTO | Film | hard | Vilken film handlar om Mirabel och familjen Madrigal som bor i ett magiskt hus? | Ett hus fullt av hemligheter i Colombias berg. |
-| COCO | Film | easy | I vilken film hamnar gitarrspelande Miguel i de dödas värld? | En gitarr och en väg av orange blommor. |
-| SHREK | Film | easy | Vad heter filmen där ett grönt träsktroll ger sig av med en pratande åsna? | Ett träsk och två långa åsneöron. |
-| HITTA NEMO | Film | easy | Vad heter filmen där clownfisken Marvin letar efter sin son? | En randig fisk, ett korallrev och en lång resa. |
-| VAIANA | Film | easy | Vilken film? En ung öbo seglar ut med halvguden Maui. | Segel och en grön sten. |
-| INSIDAN UT | Film | easy | Vilken film? Rileys känslor försöker hjälpa henne efter en flytt. | Färgade minnen och en kontrollpanel. |
-| PADDINGTON | Film | easy | Vilken film? En björn från Peru kommer till London och älskar marmelad. | En resväska och en burk apelsinmarmelad. |
-| SUPER MARIO BROS FILMEN | Film | hard | Vilken film? Två rörmokarbröder hamnar i ett rike fullt av svampar. | Ett rör och två rörmokarverktyg. |
-| MIN GRANNE TOTORO | Film | hard | Vilken film? Två systrar möter en vänlig skogsande på den japanska landsbygden. | Ett paraply vid en busshållplats i regnet. |
-| SPIRITED AWAY | Film | easy | Vilken film? Chihiro arbetar i ett badhus där andeväsen är gäster. | Lyktor vid ett badhus i skymningen. |
-| LEGO MASTERS | Tv-program | easy | Vilket program låter lag tävla om att bygga de mest fantasifulla modellerna av plastklossar? | Två byggare delar på mängder av små bitar och jobbar mot klockan. |
-| MASKED SINGER | Tv-program | easy | Vad heter sångtävlingen där en panel försöker lista ut vilka kändisar som döljer sig bakom stora masker? | En förklädd artist sjunger, och publiken får ledtrådar om vem det kan vara. |
-| TALANG | Tv-program | easy | Vilket program låter sångare, magiker, dansare och andra artister visa vad de kan för en jury? | Samma scen kan rymma både trolleri och akrobatik. En knapp kan avbryta numret. |
-| IDOL | Tv-program | easy | Vad heter tävlingen där blivande sångartister börjar med att provsjunga för en jury och sedan kan gå vidare till veckofinaler? | De tävlande sjunger, och tv-tittarna kan rösta fram sin favorit. |
-| WILD KIDS | Tv-program | easy | Vilket program låter barn tävla lagvis med utmaningar ute i naturen? | Lägerliv, samarbete och tävlingar i det fria. |
-| FÅNGARNA PÅ FORTET | Tv-program | hard | Vad heter programmet där lag löser gåtor och samlar nycklar i Fort Boyard? | Nycklarna behövs för att få komma in i skattkammaren. |
-| BÄST I TEST | Tv-program | easy | Vad heter programmet där en panel försöker klara märkliga uppdrag och får poäng för hur de lyckas? | Ett kuvert öppnas och en ovanlig uppgift ska lösas, ibland på tid. |
-| HELA SVERIGE BAKAR | Tv-program | hard | I vilket program tävlar svenska hemmabagare om vem som lyckas bäst med exempelvis bröd, kakor och tårtor? | En jury granskar både smaken och hur bakverken ser ut. |
-| MELODIFESTIVALEN | Tv-program | hard | Vad heter den svenska tävling vars vinnare får representera Sverige i Eurovision Song Contest? | Flera deltävlingar leder fram till en svensk final. |
-| EUROVISION SONG CONTEST | Tv-program | hard | Vad heter den internationella sångtävling där Sverige bland annat har vunnit med ABBA och Loreen? | Länder skickar låtar och delar ut poäng till varandra. |
-| BLUEY | Tv-serier | easy | Vilken tv-serie? Två hundsyskon leker med sin familj i Australien. Lillasystern heter Bingo. | En lekfull hundfamilj. |
-| POKÉMON | Tv-serier | hard | Vilken tv-serie? Pikachu reser med tränare som vill fånga och träna små varelser. | Tränare och varelser med olika krafter. |
-| SVAMPBOB FYRKANT | Tv-serier | hard | Vilken tv-serie? En gul tvättsvamp bor i en ananas under havet och steker hamburgare. | En ananas och en stekspade under vattnet. |
-| GRETA GRIS | Tv-serier | hard | Vilken tv-serie? En liten gris hoppar i vattenpölar med sin lillebror Georg. | Gummistövlar och en lerpöl. |
-| MUMINTROLLEN | Tv-serier | hard | Vilken tv-serie? En vit trollfamilj bor i en dal där Snusmumriken ofta hälsar på. | Ett blått tornhus i en dal. |
-| MASHA OCH BJÖRNEN | Tv-serier | hard | Vilken tv-serie? En busig flicka hälsar på en björn som helst vill ha lugn och ro. | En stuga i skogen och ett stort björnspår. |
-| MIRACULOUS | Tv-serier | hard | Vilken tv-serie? Marinette och Adrien blir superhjältar och försvarar Paris. | En nyckelpiga och en svart katt i Paris. |
-| SONIC PRIME | Tv-serier | hard | Vilken tv-serie? En snabb igelkott slår sönder en kristall och hamnar i olika världar. | Kristallskärvor och parallella världar. |
-| AVATAR LEGENDEN OM AANG | Tv-serier | hard | Vilken tv-serie? Aang måste lära sig bemästra fyra element för att stoppa Eldnationen. | Luft, vatten, jord och eld. |
-| ASTERIX OCH OBELIX HÖVDINGARNAS KAMP | Tv-serier | hard | Vilken tv-serie? En gallisk by måste klara en hövdingaduell när druiden glömmer receptet på trolldrycken. | En kittel och en duell om en by. |
-| ABBA | Musik – artister | easy | Vem framför låten ”Dancing Queen”? | En annan låt av samma artist är ”Mamma Mia”. |
-| AVICII | Musik – artister | hard | Vem framför låten ”Wake Me Up”? | En annan låt av samma artist är ”Levels”. |
-| ZARA LARSSON | Musik – artister | hard | Vem framför låten ”Lush Life”? | En annan låt av samma artist är ”Never Forget You”. |
-| TAYLOR SWIFT | Musik – artister | hard | Vem framför låten ”Shake It Off”? | En annan låt av samma artist är ”Blank Space”. |
-| BILLIE EILISH | Musik – artister | hard | Vem framför låten ”Bad Guy”? | En annan låt av samma artist är ”Ocean Eyes”. |
-| BTS | Musik – artister | easy | Vem framför låten ”Dynamite”? | En annan låt av samma artist är ”Butter”. |
-| BLACKPINK | Musik – artister | hard | Vem framför låten ”How You Like That”? | En annan låt av samma artist är ”Pink Venom”. |
-| SHAKIRA | Musik – artister | hard | Vem framför låten ”Hips Don’t Lie”? | En annan låt av samma artist är ”Whenever, Wherever”. |
-| ED SHEERAN | Musik – artister | hard | Vem framför låten ”Shape of You”? | En annan låt av samma artist är ”Castle on the Hill”. |
-| THE BEATLES | Musik – artister | hard | Vem framför låten ”Hey Jude”? | En annan låt av samma artist är ”Here Comes the Sun”. |
 | JAG | Ordklasser i meningar | easy | Den som talar om sig själv. ___ heter Maja. | Tänk på ordet som inleder en presentation av dig själv. ___ heter Maja. |
 | DU | Ordklasser i meningar | easy | Personen som talaren vänder sig till. Vad heter ___? | Vänd dig till en vän och ställ en fråga. Vad heter ___? |
 | HAN | Ordklasser i meningar | hard | En manlig person som redan nämnts. Oskar läser. ___ håller i en bok. | Byt ut pojkens namn mot ett kort ord. Oskar läser. ___ håller i en bok. |
