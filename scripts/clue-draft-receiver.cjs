@@ -3,6 +3,7 @@
 // request. It never writes main, never merges, never registers a publication
 // and never treats a producer's own draft as approved.
 const { createHash } = require('node:crypto');
+const { isDeepStrictEqual } = require('node:util');
 
 const DRAFT_PREFIX = 'docs/content-review/drafts/clues/';
 const REF_PREFIX = 'drafts/clues/';
@@ -105,7 +106,21 @@ function approvalProblem(row, approvals) {
 }
 
 // reservations: [{ entryId, pr }] for entries already changed in open PRs.
-function selectClues({ drafts, catalog, reviews, launch, successors, approvals, reservations = [] }) {
+// An approved text may later be replaced by another approved text. Every approval
+// stays in the file, so A->B and B->A would otherwise publish each other forever:
+// hold a replacement that leads back to the text it replaces.
+function leadsBack(row, approvals) {
+  const steps = approvals.filter(item => item.approved === true && item.entryId === row.entryId && item.field === row.field);
+  const seen = new Set([row.next]), queue = [row.next];
+  while (queue.length) {
+    const text = queue.pop();
+    if (text === row.previous) return true;
+    for (const step of steps) if (step.previous === text && !seen.has(step.next)) { seen.add(step.next); queue.push(step.next); }
+  }
+  return false;
+}
+
+function selectClues({ drafts, catalog, reviews, launch, approvals, reservations = [] }) {
   const inspected = drafts.map(inspectDraft);
   const held = inspected.flatMap(result => result.held), ready = [], done = [];
   const entries = new Map(catalog.map(entry => [entry.entryId, entry]));
@@ -116,7 +131,6 @@ function selectClues({ drafts, catalog, reviews, launch, successors, approvals, 
     return [language, rows];
   }));
   const launched = new Set(launch.map(row => row.entryId));
-  const succeeded = new Set(successors.entries.map(row => row.entryId));
   const groups = new Map();
   for (const row of inspected.flatMap(result => result.rows)) {
     if (!groups.has(row.id)) groups.set(row.id, []);
@@ -137,7 +151,7 @@ function selectClues({ drafts, catalog, reviews, launch, successors, approvals, 
       if (source[row.field] === row.next) { done.push(current); continue; }
       if (source[row.field] !== row.previous) { hold(current, 'stale-previous-text'); continue; }
       if (launched.has(row.entryId)) { hold(current, 'later-launch-override'); continue; }
-      if (succeeded.has(row.entryId)) { hold(current, 'already-revised-after-review'); continue; }
+      if (leadsBack(row, approvals)) { hold(current, 'replacement-leads-back'); continue; }
       // The same narrow contract as qa-impact-plan.cjs: ordinary native words only.
       if (entry.exerciseType !== 'vocabulary' || entry.reviewStatus !== 'published' || entry.requiredMediaId || entry.supportClueKey ||
           entry.exercisePrompt || entry.acceptedAnswers?.length !== 1 || !/^[A-ZÅÄÖ]+$/.test(entry.acceptedAnswers[0])) {
@@ -224,11 +238,13 @@ function isolate(rows, probe) {
 }
 
 // The word-bank QA keeps original review signatures. Record an append-only
-// successor for each previously reviewed entry that this package changes.
+// successor for each previously reviewed entry that this package changes. An entry
+// changed before gets one more row: it must start from exactly the version the
+// latest row approved, and the latest row is the one that applies.
 function appendSuccessors({ text, rows, before, after, baseline, expansion, approvals, signature }) {
   const ledger = JSON.parse(text);
   demand(serialize(ledger) === text, 'Unexpected successor ledger format');
-  const known = new Set(ledger.entries.map(row => row.entryId));
+  const latest = new Map(ledger.entries.map(row => [row.entryId, row]));
   const added = [];
   for (const entryId of [...new Set(rows.map(row => row.entryId))].sort()) {
     const old = before.get(entryId), next = after.get(entryId);
@@ -238,7 +254,10 @@ function appendSuccessors({ text, rows, before, after, baseline, expansion, appr
     if (expansion.entrySignatures?.[entryId]) previous.entrySignatures = expansion.entrySignatures[entryId];
     if (!Object.keys(previous).length) continue;
     const original = signature(old), current = signature(next);
-    demand(!known.has(entryId) && current !== original && Object.values(previous).every(value => value === original),
+    const earlier = latest.get(entryId);
+    const continues = earlier ? earlier.current === original && isDeepStrictEqual(earlier.previous, previous)
+      : Object.values(previous).every(value => value === original);
+    demand(continues && current !== original,
       'Reviewed signature needs manual reconciliation: ' + entryId);
     const decisions = rows.filter(row => row.entryId === entryId).map(row => approvals.find(item =>
       item.draftBlob === row.blob && item.draftRef === row.ref && item.entryId === row.entryId && item.field === row.field).decision);

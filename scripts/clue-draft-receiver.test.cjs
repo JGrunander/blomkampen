@@ -80,7 +80,6 @@ for (const [name, edit, reason] of [
   ['the catalogue entry is missing', input => { input.catalog.shift(); }, 'missing-catalogue-entry'],
   ['there is no editorial source', input => { input.reviews.sv.shift(); }, 'no-editorial-source'],
   ['a launch revision overrides it', input => { input.launch.push({ entryId: 'legacy.sv.1' }); }, 'later-launch-override'],
-  ['it was already revised after review', input => { input.successors.entries.push({ entryId: 'legacy.sv.1' }); }, 'already-revised-after-review'],
   ['the word is a picture exercise', input => { input.catalog[0].requiredMediaId = 'bild'; }, 'outside-native-clue-contract'],
   ['the entry is another language', input => { input.catalog[0].language = 'en'; }, 'language-mismatch'],
   ['the identity differs', input => { input.reviews.sv[0].conceptId = 'annat'; }, 'identity-mismatch'],
@@ -90,6 +89,25 @@ for (const [name, edit, reason] of [
   const result = r.selectClues(input);
   assert.deepEqual(reasons(result), [reason]);
   assert.deepEqual(result.ready.map(row => row.entryId), ['legacy.sv.2'], 'the independent row must continue');
+});
+
+test('a clue changed before can be changed again, but never in a circle', () => {
+  const row = (previous, next) => change(1, { previous, next });
+  const first = row('Gammal direkt 1', 'Text B'), second = row('Text B', 'Text C'), back = row('Text C', 'Gammal direkt 1');
+  const state = (text, ...changes) => {
+    const drafts = changes.map((item, index) => draft([item], { name: 'paket-' + index, blob: String(index + 1).repeat(40) }));
+    const input = { ...world(), drafts, approvals: changes.map((item, index) => approve(drafts[index], item)) };
+    input.reviews.sv[0].hint = text;
+    return r.selectClues(input);
+  };
+  assert.deepEqual(state('Gammal direkt 1', first, second).ready.map(item => item.next), ['Text B']);
+  assert.deepEqual(state('Text B', first, second).ready.map(item => item.next), ['Text C']);
+  assert.equal(state('Text C', first, second).ready.length, 0);
+  for (const text of ['Gammal direkt 1', 'Text B', 'Text C']) {
+    const result = state(text, first, second, back);
+    assert.equal(result.ready.length, 0);
+    assert(reasons(result).includes('replacement-leads-back'));
+  }
 });
 
 test('a text already on main is counted as done, not published again', () => {
@@ -191,6 +209,14 @@ test('successor signatures are appended only when history matches', () => {
   assert.deepEqual(JSON.parse(r.appendSuccessors(options)).entries, [{ entryId: 'legacy.sv.1', previous: { reviewedEntrySignatures: digit(1) },
     current: digit(2), historicalComparisonSignature: digit(1), decision: 'Tydligare och barnvänlig.' }]);
   assert.equal(r.appendSuccessors({ ...options, baseline: {} }), null);
+  const once = r.appendSuccessors(options);
+  const again = { ...options, text: once, before: new Map([['legacy.sv.1', 2]]), after: new Map([['legacy.sv.1', 3]]) };
+  const ledger = JSON.parse(r.appendSuccessors(again)).entries;
+  assert.deepEqual(ledger[0], JSON.parse(once).entries[0], 'history is kept');
+  assert.deepEqual([ledger.length, ledger[1].previous, ledger[1].current, ledger[1].historicalComparisonSignature],
+    [2, { reviewedEntrySignatures: digit(1) }, digit(3), digit(2)]);
+  assert.throws(() => r.appendSuccessors({ ...again, before: new Map([['legacy.sv.1', 4]]) }), /manual/);
+  assert.throws(() => r.appendSuccessors({ ...again, baseline: { reviewedEntrySignatures: { 'legacy.sv.1': digit(5) } } }), /manual/);
   assert.throws(() => r.appendSuccessors({ ...options, baseline: { reviewedEntrySignatures: { 'legacy.sv.1': digit(9) } } }), /manual/);
 });
 
