@@ -22,22 +22,28 @@ Ta alltid första raden med ditt namn som inte är klar. En rad har **en** ägar
 
 | Nr | Del | Vad | Ägare | Läge |
 |---:|---|---|---|---|
-| 1 | Språklekar | Svenska Första ljudet: 194 nya | **ChatGPT** | Börja här |
-| 2 | Språklekar | Svenska Sätt ihop ord: 184 nya | **ChatGPT** | |
-| 3 | Språklekar | Svenska Hitta rim: 164 nya | **ChatGPT** | |
-| 4 | Språklekar | Svenska Börjar annorlunda: 124 nya | **ChatGPT** | |
-| 5 | Språklekar | Svenska Ta bort en del: 69 nya | **ChatGPT** | |
-| 6 | Språklekar | Svenska Sista ljudet: 40 nya | **ChatGPT** | |
-| 7 | Språklekar | Lista på bilder som saknas för fler sammansatta ord, svenska och engelska. Bara listan, inga bilder | **ChatGPT** | |
-| 8 | Språklekar | Svenska övningar från 250 till 500, samma ordning som 1–6 | **ChatGPT** | |
+| 1 | Språklekar | Svenska Första ljudet: 194 nya | **ChatGPT :46** | Börja här |
+| 2 | Språklekar | Svenska Sätt ihop ord: 184 nya | **ChatGPT :46** | |
+| 3 | Språklekar | Svenska Hitta rim: 164 nya | **ChatGPT :46** | |
+| 4 | Språklekar | Svenska Börjar annorlunda: 124 nya | **ChatGPT :46** | |
+| 5 | Språklekar | Svenska Ta bort en del: 69 nya | **ChatGPT :46** | |
+| 6 | Språklekar | Svenska Sista ljudet: 40 nya | **ChatGPT :46** | |
+| 7 | Språklekar | Lista på bilder som saknas för fler sammansatta ord, svenska och engelska. Bara listan, inga bilder | **ChatGPT :46** | |
+| 8 | Språklekar | Svenska övningar från 250 till 500, samma ordning som 1–6 | **ChatGPT :46** | |
+| 21 | Blomkampen | Gå igenom `docs/blomkampen/ord-utan-par.json` (87 svenska, 135 engelska). Skriv vilka som är samma ord på båda språken, till exempel SPRANG och RAN | **ChatGPT :16** | Börja här |
+| 22 | Blomkampen | Skriv ordet på det andra språket för dem som verkligen saknar par, med direkt och vag ledtråd | **ChatGPT :16** | |
+| 23 | Nybörjare | Jämför de 150 svenska och 150 engelska orden (50 engelska i spelet, 100 i #750). Lista fel, för svåra ord och ledtrådar som avslöjar svaret | **ChatGPT :16** | |
+| 24 | Blomkampen | Läs alla engelska ledtrådar, 50 ord per paket. Föreslå bara ändring där ledtråden är fel, för svår eller avslöjar svaret | **ChatGPT :16** | |
+| 25 | Blomkampen | Samma sak för de svenska | **ChatGPT :16** | |
 | 11 | Språklekar | Engelska äldre utkast: granska och lägga in (upp till cirka 1 800) | **Claude** | Näst på tur |
 | 12 | Språklekar | 77 svenska äldre utkast: granska och lägga in | **Claude** | |
 | 13 | Nybörjare | 100 engelska övningar: granska och lägga in | **Claude** | |
-| 14 | Blomkampen | Koppla ihop svenska och engelska ord som är samma ord, och lista det som verkligen saknas | **Claude** | |
 | 15 | Blomkampen | Resten av de godkända ledtrådarna, går in automatiskt | **Claude** | 144 inne |
 | 16 | Alla | Röst till nya övningar, ord och ledtrådar, högst 300 kr i månaden | **Claude** | Från 1 januari |
 | 17 | Alla | Automatisk mottagare för övningar och ord | **Claude** | |
 | 18 | Språklekar | Svenska Ljuda ihop: bestämma hur ljuden ska läsas. Sedan skriver ChatGPT 236 | **Claude** | |
+
+**ChatGPT:s två körningar behålls (Joakim 26 december kl. 19.40):** :16 arbetar med Blomkampen och Nybörjare, :46 med Språklekar. Båda arbetar **bara med svenska och engelska** tills de är helt klara. Inget arbete på andra språk, inte ens utkast.
 
 Reglerna för nya uppgifter står under "Vägen till 500".
 
@@ -147,8 +153,8 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 
 | Körning | Tid |
 |---|---|
-| :16 huvudspelet | jämna timmar |
-| :46 Språklekar | udda timmar |
+| :16 Blomkampen och Nybörjare, rad 21–25, bara svenska och engelska | jämna timmar |
+| :46 Språklekar, rad 1–8, bara svenska och engelska | udda timmar |
 | :00 bilder, högst fem per timkörning, bara från BILDLISTA.md | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
