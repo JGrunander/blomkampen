@@ -156,7 +156,14 @@ Alla lägen ska gå att dela, inte bara Blomkampen. Bilder visas för Joakim inn
 - [ ] Blomkampen: språk, kategorier och svårighetsgrad (kategorier går redan)
 - [ ] Språklekar: övning, språk och nivå. Mottagaren kommer direkt till övningen. Äldre arbete finns i #759, läs det först
 - [ ] Teckenspråk: handalfabetet, vanliga tecken eller båda
-- [ ] Samma delaknapp på alla ställen
+- [ ] **Samma väg som i Alla ord (Joakim kl. 17.27):** man klickar på en kategori och får upp delningsrutan, där man ställer in reglerna för det man delar. Ingen egen delaknapp på andra ställen.
+
+## Design, beslut 26 december kl. 17.26
+
+- [ ] Texten "Röst för språket saknas på enheten …" ska aldrig visas för barnen.
+- [ ] Språklekar: zoom är steg 1, så stort som får plats. Finns tomrum kvar fördelas det lika mellan raderna (steg 2). Mobil: jämna ut luften ovanför blomman.
+- [ ] Litet kryss på ledtrådsknappen i Språklekar.
+- Teckenrutan på mobil och de små menyvalen i Blomkampen ändras inte utan nytt beslut.
 
 ## Filmer och förklaringar (Joakim 26 december kl. 16.07)
 
