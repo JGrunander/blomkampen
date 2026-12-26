@@ -22,12 +22,21 @@ export function soundLabelParts(language: ContentLanguage, text: string): string
   return syllables.length > 1 || !at ? syllables : [text.slice(0, at), text.slice(at)];
 }
 
+/** A compound is divided only between its words (Hand-klappning), also when its syllables are coloured. */
+export function soundLabelBreak(language: ContentLanguage, text: string): number | undefined {
+  const at = breaks[language]?.[text];
+  if (!at) return undefined;
+  let length = 0;
+  const index = soundLabelParts(language, text).findIndex(part => (length += part.length) === at);
+  return index < 0 ? undefined : index + 1;
+}
+
 interface Fit { scale: number; breakAt: number }
 const FULL: Fit = { scale: 1, breakAt: 0 };
 
 /** Chooses one line, or the most even break between two parts. Widths are in the same unit as box. */
 export function fitSoundLabel(widths: readonly number[], box: number, gap: number, hyphen: number,
-  smallest = SMALLEST_ONE_LINE): Fit {
+  smallest = SMALLEST_ONE_LINE, only?: number): Fit {
   const width = (from: number, to: number) => widths.slice(from, to).reduce((sum, part) => sum + part, 0) + gap * (to - from - 1);
   const scaleFor = (size: number) => size > box ? Math.floor(box / size * 990) / 1000 : 1;
   const one: Fit = { scale: scaleFor(width(0, widths.length)), breakAt: 0 };
@@ -35,6 +44,7 @@ export function fitSoundLabel(widths: readonly number[], box: number, gap: numbe
   let best = one;
   let shortest = Infinity;
   for (let at = 1; at < widths.length; at += 1) {
+    if (only !== undefined && at !== only) continue;
     const longest = Math.max(width(0, at) + hyphen, width(at, widths.length));
     if (longest < shortest) { shortest = longest; best = { scale: scaleFor(longest), breakAt: at }; }
   }
@@ -52,6 +62,7 @@ export function SoundPictureLabel({ text, language }: { text: string; language: 
   const plain = /\s/u.test(text.trim()) || ["ja", "ko", "zh-Hans"].includes(language);
   const colored = syllables.length > 1;
   const key = parts.join("|");
+  const only = soundLabelBreak(language, text);
 
   useEffect(() => {
     const box = label.current;
@@ -64,7 +75,7 @@ export function SoundPictureLabel({ text, language }: { text: string; language: 
       const size = Number.parseFloat(style.fontSize) || 0;
       const smallest = Number.parseFloat(style.getPropertyValue("--sound-label-one-line")) || SMALLEST_ONE_LINE;
       const next = box.offsetWidth > 0
-        ? fitSoundLabel(widths, box.offsetWidth, colored ? size * SYLLABLE_GAP : 0, plain ? 0 : size * HYPHEN, smallest) : FULL;
+        ? fitSoundLabel(widths, box.offsetWidth, colored ? size * SYLLABLE_GAP : 0, plain ? 0 : size * HYPHEN, smallest, only) : FULL;
       setFit(now => now.scale === next.scale && now.breakAt === next.breakAt ? now : next);
     };
     update();
@@ -73,7 +84,7 @@ export function SoundPictureLabel({ text, language }: { text: string; language: 
     observer.observe(box);
     observer.observe(ruler);
     return () => observer.disconnect();
-  }, [key, colored, plain]);
+  }, [key, colored, plain, only]);
 
   const breakAt = sentence || fit.breakAt >= parts.length ? 0 : fit.breakAt;
   const shown = breakAt ? parts : syllables;

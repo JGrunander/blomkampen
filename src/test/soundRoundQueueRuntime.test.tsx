@@ -27,13 +27,16 @@ it('explains the actual compound after the child solves the skola task', async (
   const view=render(<SwedishSoundPlay trainingMode="compounds"/>);
   await flush();
   // Adaptive compounds intentionally conceal the answer names until solved.
-  expect(screen.queryByText('Skolväska')).toBeNull();
+  // The label may be divided into coloured syllables, so read the whole word.
+  const label=() => [...view.container.querySelectorAll('.sound-picture-label-text')].find(node => node.textContent==='Skolväska');
+  expect(label()).toBeUndefined();
+  expect(view.container).not.toHaveTextContent('Skolväska');
   expect(cards(view.container)).toHaveLength(expected[2].length);
   expect(positions(view.container)).toEqual(expected[2].map((_,i)=>'Bild '+(i+1)));
   const calls=vi.mocked(speakText).mock.calls.length;
   fireEvent.click(cards(view.container)[expected[2].indexOf(task[1])]);
   expect(screen.getByRole('status')).toHaveTextContent(/Skola och väska blir skolväska\./i);
-  expect(screen.getByText('Skolväska')).toBeVisible();
+  expect(label()).toBeVisible();
   expect(speakText).toHaveBeenCalledTimes(calls);
 });
 
