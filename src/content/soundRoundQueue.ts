@@ -31,6 +31,46 @@ export function soundRoundStage(round: SoundPlayRound) {
   return 'memory';
 }
 
+/** Mixed practice: every kind of exercise comes once per turn, in a new order each
+ * turn and never twice in a row, however many tasks each kind has. */
+function mixedByStage(rounds: readonly SoundPlayRound[], random: () => number) {
+  const piles = new Map<string, SoundPlayRound[]>();
+  for (const round of shuffled(rounds, random)) {
+    const stage = soundRoundStage(round);
+    piles.set(stage, [...(piles.get(stage) ?? []), round]);
+  }
+  const deck: SoundPlayRound[] = [];
+  let last: string | undefined;
+  while (piles.size) {
+    const turn = shuffled([...piles.keys()], random);
+    if (turn.length > 1 && turn[0] === last) turn.push(turn.shift()!);
+    for (const stage of turn) {
+      const pile = piles.get(stage)!;
+      deck.push(pile.pop()!);
+      if (!pile.length) piles.delete(stage);
+      last = stage;
+    }
+  }
+  return deck;
+}
+
+/** Two questions in a row should not have the same picture as their answer. Only tasks of
+ * the same kind change places, so the order of the exercises is kept. */
+function separateAnswers(deck: SoundPlayRound[]) {
+  const same = (a?: SoundPlayRound, b?: SoundPlayRound) => !!a && !!b && !a[3]?.taps && !b[3]?.taps && a[1] === b[1];
+  for (let i = 1; i < deck.length; i++) {
+    if (!same(deck[i - 1], deck[i])) continue;
+    const stage = soundRoundStage(deck[i]);
+    const fits = (j: number) => soundRoundStage(deck[j]) === stage && !same(deck[i - 1], deck[j]) && !same(deck[j], deck[i + 1])
+      && !same(deck[j - 1], deck[i]) && !same(deck[i], deck[j + 1]);
+    let j = i + 1;
+    while (j < deck.length && !fits(j)) j++;
+    if (j >= deck.length) { j = i - 2; while (j >= 0 && !fits(j)) j--; }
+    if (j >= 0) [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
+
 /** Select a variant once, then exhaust distinct tasks before building a new deck. */
 export function createSoundPlayDeck(
   rounds: readonly SoundPlayRound[], mode: string, random: () => number = Math.random,
@@ -48,7 +88,7 @@ export function createSoundPlayDeck(
     return [round[0], round[1], shuffled(round[2], random), round[3]] as SoundPlayRound;
   });
   const stages = ['listen', 'rhyme', 'sentence', 'syllables', 'quantity', 'compounds', 'removePart', 'onset', 'oddOnset', 'ending', 'phonemes', 'memory'];
-  const deck = mode !== 'course' ? shuffled(chosen, random) : stages.flatMap(stage => {
+  const deck = separateAnswers(mode === 'all' ? mixedByStage(chosen, random) : mode !== 'course' ? shuffled(chosen, random) : stages.flatMap(stage => {
     const tasks = shuffled(chosen.filter(round => soundRoundStage(round) === stage), random);
     // In the course, progress from shorter spoken examples to longer ones.
     // Mixed practice deliberately keeps all lengths shuffled together.
@@ -56,7 +96,7 @@ export function createSoundPlayDeck(
       tasks.sort((a, b) => a[3]!.taps! - b[3]!.taps!);
     }
     return tasks;
-  });
+  }));
   // A deck rebuild must not immediately repeat the task the child just played.
   // Only reorder existing distinct tasks; never count a distractor shuffle as a new task.
   if (avoidFirstIdentity !== null && deck.length > 1 &&
