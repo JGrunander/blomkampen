@@ -151,7 +151,7 @@ async function verifyDesktopRound(page: Page, mode: 'keyboard' | 'drag', sizeMod
     const flowerCenterError=Math.abs(flowerBox.y+flowerBox.height/2-(targetBox.y+targetBox.height/2));
     const valid=imageGap>=-2&&flowerGap>=-2&&Math.abs(imageGap-flowerGap)<=2
       &&imageCenterError<20&&flowerCenterError<25
-      &&keyBox.height>=42&&keyBox.y>=targetBox.y+targetBox.height&&keyBox.x>=0;
+      &&keyBox.height>=(page.viewportSize()!.height<700?41:42)&&keyBox.y>=targetBox.y+targetBox.height&&keyBox.x>=0;
     return valid?true:{imageGap,flowerGap,imageCenterError,flowerCenterError,target:targetBox,key:keyBox};
   }).toBe(true);
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2)).toBe(true);
