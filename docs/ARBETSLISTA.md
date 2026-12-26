@@ -70,10 +70,11 @@ Varje paket är en färdig fil i `docs/blomkampen/paket/`, till exempel `B001-dj
 | B055–058 | Europa | 90 | 90 | 11 | 0 | 0 | ☐ | ☐ |
 | B059–060 | Afrika | 40 | 40 | 5 | 0 | 0 | ☐ | ☐ |
 | B061–062 | Övriga världsdelar | 29 | 29 | 1 | 0 | 0 | ☐ | ☐ |
-| B063–066 | Figurer och byggnader (bilder) | 98 | 98 | – | 0 | 0 | ☐ | ☐ |
-| B067–086 | Ordklasser och grammatik: 50 meningar per paket | 444 | 547 | – | – | – | ☐ | ☐ |
+| B063–066 | Figurer och byggnader (bilder) | 98 | 98 | – | 1 | 1 | ☐ | ☐ |
+| B067–075 | Ordklasser och grammatik, svenska: 50 meningar per paket | 444 | – | – | – | – | ☐ | ☐ |
+| B076–086 | Ordklasser och grammatik, engelska: 50 meningar per paket | – | 547 | – | – | – | ☐ | ☐ |
 
-B063–086 har ännu ingen paketfil. Claude lägger dit dem innan :16 kommer dit. Särskrivningar och Sammansatta ord är olika övningar på svenska och engelska och ska inte paras ihop. Högskoleprovet och SAT ingår inte.
+I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar passar och att ledtråden hjälper. Särskrivningar och Sammansatta ord är olika övningar på svenska och engelska och ska inte paras ihop. Högskoleprovet och SAT ingår inte.
 
 ### Så ska en ledtråd vara (hög nivå, så att barnen förstår)
 
@@ -103,7 +104,7 @@ B063–086 har ännu ingen paketfil. Claude lägger dit dem innan :16 kommer dit
 | N05 | Svår, 50 ord | Svenska | ☐ | ☐ |
 | N06 | Svår, 50 ord (ur #750) | Engelska | ☐ | ☐ |
 
-Granska: rätt nivå för nybörjare, vanliga ord, enkel ledtråd, och att de tre nivåerna verkligen blir svårare. Föreslå ersättning för ord som inte passar.
+Paketfilerna N01–N06 ligger också i `docs/blomkampen/paket/`. Granska: rätt nivå för nybörjare, vanliga ord, enkel ledtråd, och att de tre nivåerna verkligen blir svårare. Föreslå ersättning för ord som inte passar.
 
 ### Språklekar: en att göra-lista för varje övning (:46)
 
@@ -164,7 +165,7 @@ Reglerna för nya uppgifter står under "Vägen till 500". 500 är målet, men *
 | C2 | Engelska äldre utkast i Språklekar, upp till cirka 1 800 | Näst på tur |
 | C3 | 77 svenska äldre utkast i Språklekar | ☐ |
 | C4 | 100 engelska Nybörjarord ur #750 | ☐ |
-| C5 | Paketfiler för B063–086 och de sex Nybörjarpaketen | ☐ |
+| C5 | Paketfiler för B001–086 och N01–N06 | KLART 26/12 |
 | C6 | Bestämma hur svenska Ljuda ihop ska läsas | ☐ |
 | C7 | Automatisk mottagare för övningar och ord | ☐ |
 | C8 | Röst till allt nytt, högst 300 kr i månaden | Från 1 januari, ungefär två månader |
