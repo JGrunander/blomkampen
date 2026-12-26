@@ -1,6 +1,6 @@
 # Blomkampen – navet
 
-Senast uppdaterad: 26 december 2026, kl. 02.00. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 26 december 2026, kl. 12.25. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
 
 **Mål:** svenska och engelska blir helt klara först. Sedan får alla språk samma utbud, ett i taget.
 
@@ -14,17 +14,31 @@ Senast uppdaterad: 26 december 2026, kl. 02.00. Claude håller listan aktuell. D
 
 ChatGPT slår inte ihop något, öppnar inga PR:er, ändrar inte kod, flöden eller hemligheter, och sätter aldrig `approved: true`.
 
+## Mottaget och klart hos ChatGPT
+
+Räkna inte de här som väntande. Gör inte om dem.
+
+| Paket | Läge |
+|---|---|
+| 25 svenska omskrivna ledtrådar | Granskade av Claude. Väntar på Joakims ja |
+| 12 engelska omskrivna ledtrådar | Granskade av Claude från förhandsvisningen. Väntar på Joakims ja |
+| 100 engelska Nybörjarövningar (50 Medel, 50 Svår) | Hittade. Claude granskar och kopplar in dem från #750 och kandidatgrenen |
+| 10 nya bilder | Väntar på Joakims ja |
+| 111 stavelseord, Hastighet och Ångra-pil | Claudes arbete. Räknas aldrig mot ChatGPT:s gräns |
+
 ## ChatGPT tillverkar, i den här ordningen
 
 | Nr | Vad | Antal | Körning |
 |---:|---|---:|---|
-| 1 | Skriv om de underkända ledtrådarna i LEDTRADSGRANSKNING.md | 37 | :16 |
-| 2 | Bilder: 18 till nya ljud, plus Boll och Kniv | 20 | :00, se BILDLISTA.md |
-| 3 | Engelska Nybörjare, från 50 till 150 | 100 | :46 |
-| 4 | Lista över svenska ord som saknas på engelska. Jämför betydelsen, inte bara id | räknas | :16 |
-| 5 | Skriv de engelska orden, med direkt och vag ledtråd | högst 50 per paket | :16 |
-| 6 | Engelska: Ta bort en del, Börjar annorlunda, Räkna ord, Räkna stavelser | högst 50 per paket | :46 |
+| 1 | De 10 bilder som är kvar i BILDLISTA.md | 10 | :00 |
+| 2 | Lista över svenska ord som saknas på engelska. Jämför betydelsen, inte bara id | räknas | :16 |
+| 3 | Skriv de engelska orden, med direkt och vag ledtråd | högst 50 per paket | :16 |
+| 4 | Engelska: Ta bort en del av ordet, från 18 mot 181 | högst 50 per paket | :46 |
+| 5 | Engelska: Börjar annorlunda, från 16 mot 113 | högst 50 per paket | :46 |
+| 6 | Engelska: Räkna ord och Räkna stavelser | högst 50 per paket | :46 |
 | 7 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | :46 |
+
+Finns färdigt material i en äldre gren används det först. Spara det som ett nytt paket och ange källan.
 
 Gör inte: sortera ledtrådsgrenar (klart), föreslå nytt till de 42 ledtrådar som behåller sin text, beställa ljud, eller arbeta med andra språk än svenska och engelska.
 
@@ -47,29 +61,33 @@ Gör inte: sortera ledtrådsgrenar (klart), föreslå nytt till de 42 ledtrådar
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
 
-Varje körning läser den här listan, tar ett paket och gör klart det. Väntar redan tre paket på Joakim skapas inget nytt. Avsluta med: klart, kvar, behöver Joakims ja.
+Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta med: klart, kvar, behöver Joakims ja.
+
+**Gräns:** högst tio egna paket som väntar på svar. Bara paket som ChatGPT själv har sparat i en `drafts`-gren räknas, inte Claudes arbete och inte det som står som mottaget här ovanför. Är du osäker på antalet, fortsätt arbeta och skriv det i rapporten. Stanna inte.
 
 ## Claude lägger in, i den här ordningen
 
 | Nr | Vad | Läge |
 |---:|---|---|
-| 1 | 54 bättre bilder (#820) | Testas, nästan klart |
-| 2 | Teckenspråkets nya ruta (#819) | Grön och godkänd |
-| 3 | 190 ledtrådar: 125 svenska, 65 engelska | Godkända och märkta |
-| 4 | Snabbare tester | Byggda, ska provköras |
+| 1 | 54 bättre bilder (#820) | I SPELET sedan 26/12 kl. 02.16 |
+| 2 | Teckenspråkets nya ruta (#819) | I SPELET sedan 26/12 kl. 12.15 |
+| 3 | 190 ledtrådar: 125 svenska, 65 engelska (#823) | Märkta, testas |
+| 4 | Bildkvittot rättas (#822), sedan snabbare tester (#821) | Godkända av Joakim |
 | 5 | Hastighet, Ångra-pil och 111 ord med stavelsefärger | Byggt, väntar på Joakims ja |
 | 6 | Flödet: en ledtråd ska kunna bytas mer än en gång | Ska byggas. Stoppar 4 ledtrådar idag |
 | 7 | Ljudkoppling mot det privata arkivet | Ska byggas |
 | 8 | 10 bättre effektljud: bi, fågel, ko, anka, motor, häst, får, hund, katt, siren | Godkända |
 | 9 | 45 nya effektljud som har bild, och 26 av bilderna till dem | Godkända utan lyssning, efter automatisk kontroll |
-| 10 | Mottagare för Språklekars övningar och för nya ord | Ska byggas |
-| 11 | Mottagare för fler språk | Efter svenska och engelska |
-| 12 | Resten av designlistan | Löpande |
+| 10 | 100 engelska Nybörjarövningar | Ska granskas och kopplas in |
+| 11 | Mottagare för Språklekars övningar och för nya ord | Ska byggas |
+| 12 | Mottagare för fler språk | Efter svenska och engelska |
+| 13 | Resten av designlistan | Löpande |
 
 ## Joakim
 
 - [ ] Säga ja eller nej till Hastighet, Ångra-pilen och de 111 stavelseorden
-- [ ] Titta på ChatGPT:s 37 ledtrådar och 20 bilder
+- [ ] Säga ja eller nej till de 37 omskrivna ledtrådarna
+- [ ] Titta på de 10 första bilderna
 - [ ] Azure: uppgradera till betala per användning och byt till S0, före nyår
 - [ ] Lägga in en läsnyckel i Cloudflare för ljudarkivet, när Claude säger till
 

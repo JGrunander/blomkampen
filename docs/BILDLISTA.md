@@ -4,16 +4,16 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 
 | Nr | Filnamn | Motiv | Status |
 |---:|---|---|---|
-| 1 | spraklekar-ball | Boll, enkel och färgglad, inte fotboll eller badboll | att göra |
-| 2 | spraklekar-knife | Bordskniv med rundad spets, inget vasst | att göra |
-| 3 | spraklekar-xylophone | Xylofon med två klubbor | att göra |
-| 4 | spraklekar-harmonica | Munspel | att göra |
-| 5 | spraklekar-tambourine | Tamburin | att göra |
-| 6 | spraklekar-ukulele | Ukulele, liten, fyra strängar, tydligt olik gitarren | att göra |
-| 7 | spraklekar-truck | Lastbil | att göra |
-| 8 | spraklekar-car-pass | Bil som kör förbi, med fartstreck | att göra |
-| 9 | spraklekar-fire | Liten lägereld med ved | att göra |
-| 10 | spraklekar-swing | Gunga på ställning | att göra |
+| 1 | spraklekar-ball | Boll, enkel och färgglad, inte fotboll eller badboll | gjord enligt ChatGPT, väntar på Joakims ja |
+| 2 | spraklekar-knife | Bordskniv med rundad spets, inget vasst | gjord enligt ChatGPT, väntar på Joakims ja |
+| 3 | spraklekar-xylophone | Xylofon med två klubbor | gjord enligt ChatGPT, väntar på Joakims ja |
+| 4 | spraklekar-harmonica | Munspel | gjord enligt ChatGPT, väntar på Joakims ja |
+| 5 | spraklekar-tambourine | Tamburin | gjord enligt ChatGPT, väntar på Joakims ja |
+| 6 | spraklekar-ukulele | Ukulele, liten, fyra strängar, tydligt olik gitarren | gjord enligt ChatGPT, väntar på Joakims ja |
+| 7 | spraklekar-truck | Lastbil | gjord enligt ChatGPT, väntar på Joakims ja |
+| 8 | spraklekar-car-pass | Bil som kör förbi, med fartstreck | gjord enligt ChatGPT, väntar på Joakims ja |
+| 9 | spraklekar-fire | Liten lägereld med ved | gjord enligt ChatGPT, väntar på Joakims ja |
+| 10 | spraklekar-swing | Gunga på ställning | gjord enligt ChatGPT, väntar på Joakims ja |
 | 11 | spraklekar-children-laughing | Två barn som skrattar | att göra |
 | 12 | spraklekar-drinking | Barn som dricker ur ett glas | att göra |
 | 13 | spraklekar-football-kick | Fot som sparkar en fotboll | att göra |
@@ -37,8 +37,8 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 
 1. Varje körning gör högst fem bilder, uppifrån i listan.
 2. ChatGPT visar en översiktsbild med namnen under.
-3. Joakim säger ja eller vad som ska göras om. Bara ändrade bilder görs om.
+3. Fortsätt med nästa fem utan att vänta. Joakim säger ja eller vad som ska göras om. Bara ändrade bilder görs om.
 4. Efter ja: en ZIP med WebP-filerna och ett manifest med filnamn och sha256.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-Väntar tio bilder på svar görs inga nya. Är listan tom görs inget alls.
+Alla 20 får göras klara utan att vänta på svar. Uppdatera inte status här, det gör Claude. Är alla 20 gjorda görs inget mer förrän Joakim beställer.
