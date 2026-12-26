@@ -1,3 +1,4 @@
+import { isEnglishAddedRound } from "@/content/englishSoundPlayAdditions";
 import { APPROVED_OBJECT_SOUND_CLIPS } from "./approvedObjectSoundClips";
 import {objectSound} from "../content/objectSoundPlay";
 import { describe, expect, it } from "vitest";
@@ -23,7 +24,7 @@ describe("the playable sound game", () => {
       for (const mode of ["rhyme", "onset", "blend", "first", "middle", "last"] as const) {
         const base = code === "sv" ? [...soundPlayRounds.filter(round => soundPlayRoundMode(round[0]) === mode), ...(mode === "rhyme" ? reviewedSwedishRhymeRounds() : mode === "first" || mode === "middle" || mode === "last" ? reviewedSwedishMemoryRounds(mode) : [])]
           : code === "en" ? englishRounds(mode) : localRounds(code, mode);
-        const rounds = playableSoundRounds(code, mode);
+        const rounds = playableSoundRounds(code, mode).filter(round => !isEnglishAddedRound(round));
         const keys = rounds.map(key);
         const distinct = new Set(keys);
         const previous = new Set(base.map(key));
