@@ -37,3 +37,7 @@ dist-ssr
 
 # Generated and gated Icelandic pilot data.
 src/content/icelandic-ordinary-pilot.json
+
+# Private recordings, fetched by scripts/fetch-private-audio.cjs. Never commit them.
+/public/ljud/
+/src/content/private-audio.generated.json
