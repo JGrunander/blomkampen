@@ -94,6 +94,8 @@ const desktopViewports = [
   { width: 1280, height: 800 },
   { width: 1366, height: 768 },
   { width: 1920, height: 1080 },
+  // An ordinary laptop window: tabs, address bar and taskbar take their share.
+  {width:1366,height:625},
 ];
 
 async function openSharedAlphabet(page: Page, mode: 'keyboard' | 'drag', route = signShareRoute) {
@@ -203,11 +205,11 @@ for (const viewport of desktopViewports) {
     test.use({viewport,hasTouch:false,isMobile:false});
     for (const mode of ['keyboard','drag'] as const) {
       test(`uses the stable shared answer target in ${mode} mode`,async({page})=>{
-        const route = viewport.width===1366
+        const route = viewport.width===1366 && viewport.height===768
           ? `${signShareRoute}&support=en`
           : signShareRoute;
         await openSharedAlphabet(page,mode,route);
-        if(viewport.width===1366) {
+        if(viewport.width===1366 && viewport.height===768) {
           await expect(page.locator('html')).toHaveAttribute('lang','sv');
           await expect(page.getByRole('button',{name:'Ledtråd på: English',exact:true})).toBeVisible();
         }
@@ -218,7 +220,7 @@ for (const viewport of desktopViewports) {
 }
 
 for (const viewport of [
-  {width:1024,height:600,hasTouch:false,isMobile:false},
+  {width:1024,height:480,hasTouch:false,isMobile:false},
   {width:390,height:844,hasTouch:true,isMobile:true},
   {width:844,height:390,hasTouch:true,isMobile:true},
 ]) {
@@ -244,7 +246,7 @@ test.describe('desktop resize and manual zoom',()=>{
     await openSharedAlphabet(page,'keyboard');
     const shell=page.locator('.word-game-shell');
     await expect(shell).toHaveAttribute('data-sign-tablet-layout','true');
-    await page.setViewportSize({width:1024,height:600});
+    await page.setViewportSize({width:1024,height:480});
     await expect(shell).not.toHaveAttribute('data-sign-tablet-layout','true');
     await expect(page.locator('[data-sign-tablet-answer-host]')).toHaveCount(0);
     await expect(page.locator('[data-sign-round-answer]')).toHaveCount(1);

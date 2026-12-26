@@ -1912,7 +1912,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   width: min(100%, 36rem);
   margin-inline: auto;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: clamp(4px, 1vw, 10px);
+  --row-gap: clamp(4px, 1vw, 10px);
+  gap: var(--row-gap);
 }
 .sound-play-compact-actions > button,
 .sound-play-hear-group > button:first-child {
@@ -2976,7 +2977,7 @@ button.round-graphite:hover { background: #373841; color: white; }
    the right, so it is enlarged a little less. */
 @media (max-width: 767px) and (orientation: portrait) {
   .word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > .sound-play-compact-actions { zoom: 1; }
-  .game-content.game-content [data-sound-play][data-answer-kind] > .sound-play-compact-actions { column-gap: 4px; --next-width: 62px; }
+  .game-content.game-content [data-sound-play][data-answer-kind] > .sound-play-compact-actions { --row-gap: 4px; --next-width: 62px; }
   .sound-play-hear-group > button:first-child { padding-inline: 10px; }
   .sound-play-hear-group > button:first-child > span { overflow-wrap: break-word; }
 }
@@ -2993,6 +2994,8 @@ button.round-graphite:hover { background: #373841; color: white; }
 }
 /* No white edge in Språklekar and the hand alphabet, not even while it glows. */
 .round-undo-button:not(.round-graphite)[data-undo-glow="true"]::after { box-shadow:0 0 12px 3px rgb(139 139 155 / .4); }
+/* Same distance to Ångra as after Nytt ord in the main game (owner decision 26 December). */
+.sound-play-next-pair > .round-undo-button.round-undo-button.round-undo-button { margin-inline-start:calc(3.3px - var(--row-gap)); }
 .round-undo-button::before { content:""; position:absolute; inset:-6px; border-radius:50%; }
 .main-keyboard-controls > .round-word-actions > .round-undo-button.round-undo-button { height:calc(var(--control-height) * .8); min-width:0; padding:0; }
 .main-keyboard-controls .round-undo-button::before { inset:-9px; }
