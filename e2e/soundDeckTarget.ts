@@ -14,17 +14,18 @@ export function positionAfterShuffle(count: number, position: number, seed: numb
   }
   return position;
 }
-export function seedForPosition(count: number, original: number) {
+// Every constant that moves the position near the beginning, nearest first.
+export function seedsForPosition(count: number, original: number) {
   if(!Number.isInteger(count)||count<=0||!Number.isInteger(original)||original<0||original>=count)
     throw new Error("Invalid real deck position");
-  let best={seed:identityDeckSeed,position:original};
-  for(let k=0;k<count*4&&best.position>8;k++) {
+  const found=[{seed:identityDeckSeed,position:original}];
+  for(let k=0;k<count*4;k++) {
     const seed=(k+0.5)/(count*4);
-    const position=positionAfterShuffle(count,original,seed);
-    if(position<best.position)best={seed,position};
+    found.push({seed,position:positionAfterShuffle(count,original,seed)});
   }
-  return best;
+  return found.sort((x,y)=>x.position-y.position);
 }
+export const seedForPosition=(count: number, original: number)=>seedsForPosition(count,original)[0];
 async function positionOf(sound: Locator, id: string) {
   const positions=JSON.parse(await sound.getAttribute("data-oral-task-positions")??"{}") as Record<string,number>;
   const pos=positions[id];
@@ -38,23 +39,26 @@ async function positionOf(sound: Locator, id: string) {
 export async function reachExactSoundTask(page: Page, sound: Locator, open: ()=>Promise<void>, target: string, next: Locator) {
   const count=Number(await sound.getAttribute("data-round-count"));
   const original=await positionOf(sound,target);
-  const chosen=seedForPosition(count,original);
-  expect(chosen.position,"deterministic near-start position for "+target).toBeLessThan(128);
-  if(chosen.seed!==identityDeckSeed) {
+  // The app also keeps equal answers apart, which can move a task after the shuffle.
+  // Try the nearest constants until the task really is near the beginning.
+  let position=original;
+  for(const {seed} of seedsForPosition(count,original).slice(0,8)) {
+    if(position<=12)break;
     await page.evaluate(({key,seed})=>{
       localStorage.clear();
       sessionStorage.clear();
       sessionStorage.setItem(key,String(seed));
-    },{key:deckSeedStorageKey,seed:chosen.seed});
+    },{key:deckSeedStorageKey,seed});
     await open();
+    await expect(sound).toHaveAttribute("data-round-count",String(count));
+    position=await positionOf(sound,target);
   }
-  await expect(sound).toHaveAttribute("data-round-count",String(count));
-  expect(await positionOf(sound,target),"actual Fisher–Yates position for "+target).toBe(chosen.position);
+  expect(position,"near-start position for "+target).toBeLessThan(128);
   await expect(sound).toHaveAttribute("data-round-index","0");
-  for(let i=0;i<chosen.position;i++) {
+  for(let i=0;i<position;i++) {
     await next.click();
     await expect(sound).toHaveAttribute("data-round-index",String(i+1));
   }
   await expect(sound).toHaveAttribute("data-current-oral-task-id",target);
-  console.log("Exact source ID "+target+" reached at real deck position "+chosen.position+" / "+count);
+  console.log("Exact source ID "+target+" reached at real deck position "+position+" / "+count);
 }

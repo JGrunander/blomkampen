@@ -46,7 +46,7 @@ function mixedByStage(rounds: readonly SoundPlayRound[], random: () => number) {
     if (turn.length > 1 && turn[0] === last) turn.push(turn.shift()!);
     for (const stage of turn) {
       const pile = piles.get(stage)!;
-      deck.push(pile.pop()!);
+      deck.push(pile.shift()!);
       if (!pile.length) piles.delete(stage);
       last = stage;
     }
