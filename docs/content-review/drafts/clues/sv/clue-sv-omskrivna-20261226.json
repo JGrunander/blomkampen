@@ -1,0 +1,1264 @@
+{
+  "schemaVersion": 1,
+  "packageId": "CLUE-SV-OMSKRIVNA-20261226",
+  "type": "clues",
+  "language": "sv",
+  "role": ":16",
+  "status": "UTKAST",
+  "base": {
+    "ref": "main",
+    "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3"
+  },
+  "purpose": "Paket 1 enligt navet 26/12: exakt svenska delmängden av de 37 underkända fälten, återanvänder förhandsvisningens redan producerade 25 fält. Ingen ny sakproduktion i detta pass.",
+  "authority": {
+    "ref": "nav/arbetslista",
+    "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+    "worklistBlob": "55679f7051acaf92efb93e498677089eccbff4db",
+    "imageListBlob": "0128b60838f0f41edda9f4351f770be83042ee66",
+    "reviewPath": "docs/LEDTRADSGRANSKNING.md",
+    "reviewBlob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067"
+  },
+  "target": {
+    "path": "content/source/existing-review/sv.json",
+    "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+  },
+  "counts": {
+    "fields": 25,
+    "uniqueEntryIds": 24,
+    "alreadyAuthoredFieldsReused": 25,
+    "newlyAuthoredFields": 0,
+    "newEntries": 0,
+    "approvedFields": 0,
+    "publishedFields": 0,
+    "remainingEnglishFieldsFromReview": 12
+  },
+  "statusNote": "Avsett endast som beständigt textunderlag för Claude. Originalref/-blobbar förkastade texter bevaras oförändrade. Inget faktiskt gransknings-, märknings-, test- eller publiceringsbeslut.",
+  "handoff": {
+    "recipient": "Claude",
+    "required": "Granska exakt föreslagna texter, bevara andra godkända fält, samordna konkurrerande originalalternativ och eventuella gamla PR-reservationer. Aktuell mottagare håller olika next för samma ID/fält som conflicting-alternatives; den operativa lösningen och eventuell bygglåsning ägs av Claude. Be om Joakims exakta innehållsja före märkning. Ingen automatiseringsaktivering från detta utkast.",
+    "approvalRegister": {
+      "mainBlob": "6e9a52ea6e8c6def6637eff0b0463b4e6b40154c",
+      "plannedRef": "innehall/godkanda-ledtradar-232-20261226",
+      "plannedHead": "4396826354721ac05b9028d8aae7fcc10c430ce2",
+      "plannedBlob": "4cf417dd57bc29e6ae188d55d51975e3fdf1d2af",
+      "overlappingTargetFields": 0,
+      "approvedCounterpartFields": 7
+    }
+  },
+  "changes": [
+    {
+      "id": "legacy.sv.0095:hint",
+      "entryId": "legacy.sv.0095",
+      "conceptId": "core.egg",
+      "displayWord": "ÄGG",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Något som en höna lägger, med skal och en gula och vita inuti.",
+      "next": "Det som en höna lägger har skal och en gul del inuti.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "Det hönan lägger har ett skal. Inuti finns en gul del och en klar del som blir vit när den värms.",
+        "originalSources": [
+          {
+            "alias": "D39",
+            "ref": "drafts/clues/sv/clue-sv-food-recovery-20261222-0916",
+            "head": "4bd558a7e15a42a3af848f36facd3e45f5493ee4",
+            "blob": "68b20843cb8491acf088f4bdf7db9a0a381b3082",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-food-recovery-20261222-0916.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: Lång och krånglig för ett lätt ord. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Det kan kokas i sitt skal eller knäckas i en stekpanna."
+      }
+    },
+    {
+      "id": "legacy.sv.0098:vagueHint",
+      "entryId": "legacy.sv.0098",
+      "conceptId": "core.soup",
+      "displayWord": "SOPPA",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "vagueHint",
+      "previous": "I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked.",
+      "next": "Barnet doppar brödet i den varma maten i skålen och äter resten med sked.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "I skålen flyter brödbiten upp. Barnet fångar den med skeden.",
+        "originalSources": [
+          {
+            "alias": "D39",
+            "ref": "drafts/clues/sv/clue-sv-food-recovery-20261222-0916",
+            "head": "4bd558a7e15a42a3af848f36facd3e45f5493ee4",
+            "blob": "68b20843cb8491acf088f4bdf7db9a0a381b3082",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-food-recovery-20261222-0916.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: Oklar: \"I skålen flyter brödbiten upp\". Behöver skrivas om. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "hint",
+        "current": "En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.",
+        "pendingApprovedAlternative": {
+          "ref": "innehall/godkanda-ledtradar-232-20261226",
+          "head": "4396826354721ac05b9028d8aae7fcc10c430ce2",
+          "registryBlob": "4cf417dd57bc29e6ae188d55d51975e3fdf1d2af",
+          "previous": "En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.",
+          "next": "En maträtt med mycket vätska som man ofta äter med sked."
+        }
+      }
+    },
+    {
+      "id": "legacy.sv.0443:hint",
+      "entryId": "legacy.sv.0443",
+      "conceptId": "legacy.sv.0443",
+      "displayWord": "SNÖGUBBE",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Olaf är en sådan",
+      "next": "En vit figur som byggs ute på vintern, ofta med en morot som näsa.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En figur som byggs av snö, ofta med en morot som näsa och pinnar som armar.",
+        "originalSources": [
+          {
+            "alias": "D45",
+            "ref": "drafts/clues/sv/clue-sv-pop-culture-34-20261223",
+            "head": "da7e56b094048fd55d9531594cf4d899fdec1acb",
+            "blob": "0922e103ee64ec710086aaa1fd484b869834c94c",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-pop-culture-34-20261223.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"snö\" avslöjar första delen av ordet. Den gamla gör inte det. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Efter snöfallet kan en morot få en helt ny uppgift mitt i trädgården."
+      },
+      "reviewNote": "Det andra, ej beställda vaga fältet innehåller fortfarande ordledet snö; ändras inte här."
+    },
+    {
+      "id": "legacy.sv.0471:hint",
+      "entryId": "legacy.sv.0471",
+      "conceptId": "legacy.sv.0471",
+      "displayWord": "HANDBOLL",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Kasta bollen i mål med handen",
+      "next": "En lagsport där spelarna passar till varandra och försöker göra mål genom att kasta förbi en målvakt.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En lagsport där spelarna passar med händerna och försöker kasta bollen i mål.",
+        "originalSources": [
+          {
+            "alias": "D35",
+            "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+            "head": "573f4ed9630ed33d2333fd7962f25b32cd824853",
+            "blob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json"
+          },
+          {
+            "alias": "D49",
+            "ref": "drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+            "head": "24c83ca275e7d8838168987007848b8d7b97ef5a",
+            "blob": "44da30c24a92605dc38cac9257fe7c8133ea41bf",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"händerna\" och \"bollen\" avslöjar nästan hela ordet. Samma brist i den gamla. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Du hoppar in mot målet och kastar medan du ännu är i luften, innan du landar innanför målgårdslinjen."
+      }
+    },
+    {
+      "id": "legacy.sv.0481:vagueHint",
+      "entryId": "legacy.sv.0481",
+      "conceptId": "legacy.sv.0481",
+      "displayWord": "BORDTENNIS",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "vagueHint",
+      "previous": "Små racketar slår en lätt boll över nätet mitt på en bordsskiva.",
+      "next": "Den lilla lätta bollen studsar snabbt fram och tillbaka över ett lågt nät. Spelarna slår med små racketar.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "Den lilla bollen studsar snabbt på bordet på varsin sida om det låga nätet.",
+        "originalSources": [
+          {
+            "alias": "D35",
+            "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+            "head": "573f4ed9630ed33d2333fd7962f25b32cd824853",
+            "blob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json"
+          },
+          {
+            "alias": "D49",
+            "ref": "drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+            "head": "24c83ca275e7d8838168987007848b8d7b97ef5a",
+            "blob": "44da30c24a92605dc38cac9257fe7c8133ea41bf",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"bordet\" avslöjar första delen av ordet. Den gamla har \"bordsskiva\", samma brist. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "hint",
+        "current": "Racketsport där en liten boll slås över ett lågt nät på ett bord."
+      },
+      "reviewNote": "Det andra, ej beställda direktfältet innehåller fortfarande ordledet bord; ändras inte här."
+    },
+    {
+      "id": "legacy.sv.0482:hint",
+      "entryId": "legacy.sv.0482",
+      "conceptId": "legacy.sv.0482",
+      "displayWord": "FRIIDROTT",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Löpning, hopp och kast på arena",
+      "next": "Tävlingar i löpning, hopp och kast, ofta på en arena.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En grupp idrotter med grenar som löpning, hopp och kast.",
+        "originalSources": [
+          {
+            "alias": "D35",
+            "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+            "head": "573f4ed9630ed33d2333fd7962f25b32cd824853",
+            "blob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json"
+          },
+          {
+            "alias": "D49",
+            "ref": "drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+            "head": "24c83ca275e7d8838168987007848b8d7b97ef5a",
+            "blob": "44da30c24a92605dc38cac9257fe7c8133ea41bf",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"idrotter\" avslöjar andra delen av ordet. Den gamla gör inte det. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Sprint, längdhopp och kulstötning hör till samma grupp av idrotter.",
+        "proposedInSamePackage": "På samma tävling kan en deltagare springa hundra meter, en annan hoppa över en ribba och en tredje stöta kula."
+      }
+    },
+    {
+      "id": "legacy.sv.0482:vagueHint",
+      "entryId": "legacy.sv.0482",
+      "conceptId": "legacy.sv.0482",
+      "displayWord": "FRIIDROTT",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "vagueHint",
+      "previous": "Sprint, längdhopp och kulstötning hör till samma grupp av idrotter.",
+      "next": "På samma tävling kan en deltagare springa hundra meter, en annan hoppa över en ribba och en tredje stöta kula.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "På samma tävling kan någon sprinta hundra meter medan en annan hoppar över en ribba eller kastar en kula.",
+        "originalSources": [
+          {
+            "alias": "D35",
+            "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+            "head": "573f4ed9630ed33d2333fd7962f25b32cd824853",
+            "blob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json"
+          },
+          {
+            "alias": "D49",
+            "ref": "drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+            "head": "24c83ca275e7d8838168987007848b8d7b97ef5a",
+            "blob": "44da30c24a92605dc38cac9257fe7c8133ea41bf",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: Kula stöts, den kastas inte. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "hint",
+        "current": "Löpning, hopp och kast på arena",
+        "proposedInSamePackage": "Tävlingar i löpning, hopp och kast, ofta på en arena."
+      }
+    },
+    {
+      "id": "legacy.sv.0485:vagueHint",
+      "entryId": "legacy.sv.0485",
+      "conceptId": "legacy.sv.0485",
+      "displayWord": "TRIATLON",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "vagueHint",
+      "previous": "Efter simningen kommer cykeln, och sista delen görs till fots.",
+      "next": "Den tävlande lägger ifrån sig simglasögonen, tar cykeln och fortsätter till sist till fots.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "Efter målgången har deltagaren hunnit bli både blöt, cykla långt och springa.",
+        "originalSources": [
+          {
+            "alias": "D35",
+            "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+            "head": "573f4ed9630ed33d2333fd7962f25b32cd824853",
+            "blob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json"
+          },
+          {
+            "alias": "D49",
+            "ref": "drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916",
+            "head": "24c83ca275e7d8838168987007848b8d7b97ef5a",
+            "blob": "44da30c24a92605dc38cac9257fe7c8133ea41bf",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-sports-0466-0485-20261221-1916.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: Språkfel: \"hunnit bli både blöt, cykla långt och springa\". Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "hint",
+        "current": "Simma, cykla och springa i en tävling",
+        "pendingApprovedAlternative": {
+          "ref": "innehall/godkanda-ledtradar-232-20261226",
+          "head": "4396826354721ac05b9028d8aae7fcc10c430ce2",
+          "registryBlob": "4cf417dd57bc29e6ae188d55d51975e3fdf1d2af",
+          "previous": "Simma, cykla och springa i en tävling",
+          "next": "En tävling där deltagarna först simmar, sedan cyklar och till sist springer."
+        }
+      }
+    },
+    {
+      "id": "legacy.sv.0491:hint",
+      "entryId": "legacy.sv.0491",
+      "conceptId": "subject.clothing.trousers",
+      "displayWord": "BYXOR",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Klädesplagg för benen",
+      "next": "Ett klädesplagg som täcker båda benen var för sig, från midjan och nedåt.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "Ett plagg som täcker benen och har två separata byxben.",
+        "originalSources": [
+          {
+            "alias": "D35",
+            "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+            "head": "573f4ed9630ed33d2333fd7962f25b32cd824853",
+            "blob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"byxben\" avslöjar ordet. Den gamla gör inte det. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "När barnet går genom högt gräs skyddar tyget båda benen var för sig."
+      }
+    },
+    {
+      "id": "legacy.sv.0504:hint",
+      "entryId": "legacy.sv.0504",
+      "conceptId": "subject.clothing.swimwear",
+      "displayWord": "BADKLÄDER",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Plagg för simning",
+      "next": "Kläder som man har på sig när man simmar i en bassäng eller i havet.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "Plagg som används när man badar eller simmar.",
+        "originalSources": [
+          {
+            "alias": "D35",
+            "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+            "head": "573f4ed9630ed33d2333fd7962f25b32cd824853",
+            "blob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"badar\" avslöjar första delen av ordet. Den gamla gör inte det. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "I väskan till bassängen ligger ett litet ombyte bredvid handduken."
+      }
+    },
+    {
+      "id": "legacy.sv.0514:hint",
+      "entryId": "legacy.sv.0514",
+      "conceptId": "subject.clothing.rain-jacket",
+      "displayWord": "REGNJACKA",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Kort ytterplagg som skyddar överkroppen mot regn.",
+      "next": "Ett ytterplagg som håller överkroppen torr i blött väder.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En jacka som håller överkroppen torr när det regnar.",
+        "originalSources": [
+          {
+            "alias": "D35",
+            "ref": "drafts/clues/sv/clue-sv-b22-20261221",
+            "head": "573f4ed9630ed33d2333fd7962f25b32cd824853",
+            "blob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-b22-20261221.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: Avslöjar båda orddelarna: \"jacka\" och \"regnar\". Den gamla är bättre. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "När molnen tornar upp sig kan paraplyet få stanna hemma och ett vattentåligt lager följa med."
+      }
+    },
+    {
+      "id": "legacy.sv.0563:hint",
+      "entryId": "legacy.sv.0563",
+      "conceptId": "subject.home.bathroom",
+      "displayWord": "BADRUM",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Rummet där man duschar",
+      "next": "En plats i hemmet där man kan duscha, tvätta sig och borsta tänderna.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "Ett rum där man kan duscha, bada och tvätta sig.",
+        "originalSources": [
+          {
+            "alias": "D47",
+            "ref": "drafts/clues/sv/clue-sv-pre-38-20261221-1116",
+            "head": "59237ed8cf5b8c1058660af24ee28a5bacd8257a",
+            "blob": "c2252a22719ef10d0b0e4f1b9a3ab2126dcaf294",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-pre-38-20261221-1116.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"rum\" och \"bada\" avslöjar hela ordet. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Här kan handdukar och tvål finnas nära en dusch.",
+        "pendingApprovedAlternative": {
+          "ref": "innehall/godkanda-ledtradar-232-20261226",
+          "head": "4396826354721ac05b9028d8aae7fcc10c430ce2",
+          "registryBlob": "4cf417dd57bc29e6ae188d55d51975e3fdf1d2af",
+          "previous": "Här kan handdukar och tvål finnas nära en dusch.",
+          "next": "Här kan spegeln bli alldeles dimmig när varmt vatten rinner."
+        }
+      }
+    },
+    {
+      "id": "legacy.sv.0570:hint",
+      "entryId": "legacy.sv.0570",
+      "conceptId": "subject.home.fridge",
+      "displayWord": "KYLSKÅP",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Håller maten kall",
+      "next": "En apparat som håller mat och dryck kalla så att de håller längre.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "Ett kallt skåp där mat förvaras så att den håller längre.",
+        "originalSources": [
+          {
+            "alias": "D34",
+            "ref": "drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316",
+            "head": "a2d2816b6b887454223d47403aa8fcaf1bc23971",
+            "blob": "66f1ee1c16bf6694fc4127b0b3296823fe003586",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"skåp\" avslöjar andra delen av ordet. Den gamla gör inte det. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Här ställer man ofta in mjölken för att den ska hålla sig längre."
+      }
+    },
+    {
+      "id": "legacy.sv.0572:hint",
+      "entryId": "legacy.sv.0572",
+      "conceptId": "subject.home.kitchen-sink",
+      "displayWord": "DISKHO",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Ho i köket där man sköljer och diskar.",
+      "next": "En nedsänkt del av köksbänken med kran och avlopp, där man sköljer av tallrikar och glas.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En skål av metall eller annat hårt material som sitter i köksbänken. Där kan man diska.",
+        "originalSources": [
+          {
+            "alias": "D34",
+            "ref": "drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316",
+            "head": "a2d2816b6b887454223d47403aa8fcaf1bc23971",
+            "blob": "66f1ee1c16bf6694fc4127b0b3296823fe003586",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"En skål\" i köksbänken leder tanken fel. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Efter maten hamnar glasen ofta här och vattnet försvinner genom ett silförsett hål.",
+        "pendingApprovedAlternative": {
+          "ref": "innehall/godkanda-ledtradar-232-20261226",
+          "head": "4396826354721ac05b9028d8aae7fcc10c430ce2",
+          "registryBlob": "4cf417dd57bc29e6ae188d55d51975e3fdf1d2af",
+          "previous": "Efter maten hamnar glasen ofta här och vattnet försvinner genom ett silförsett hål.",
+          "next": "Efter maten hamnar glasen här och vattnet rinner ned genom hålet i botten."
+        }
+      }
+    },
+    {
+      "id": "legacy.sv.0581:hint",
+      "entryId": "legacy.sv.0581",
+      "conceptId": "subject.home.mailbox",
+      "displayWord": "BREVLÅDA",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Där posten landar",
+      "next": "En behållare med en öppning där posten lämnas.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En låda med en öppning där någon kan lämna post till den som bor i huset.",
+        "originalSources": [
+          {
+            "alias": "D34",
+            "ref": "drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316",
+            "head": "a2d2816b6b887454223d47403aa8fcaf1bc23971",
+            "blob": "66f1ee1c16bf6694fc4127b0b3296823fe003586",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-home-0566-0585-20261221-1316.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"En låda\" avslöjar andra delen av ordet. Den gamla gör inte det. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Hit kan brevbäraren lägga sådant som har adress och frimärke."
+      }
+    },
+    {
+      "id": "legacy.sv.0598:hint",
+      "entryId": "legacy.sv.0598",
+      "conceptId": "legacy.variant.legacy.sv.0598",
+      "displayWord": "FLYGPLAN",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Ett luftfartyg med fasta vingar som kan transportera människor eller gods.",
+      "next": "Ett fordon med vingar som färdas genom luften och kan ta passagerare långa sträckor.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "Ett stort fordon med vingar som flyger och kan ta människor eller saker långt bort.",
+        "originalSources": [
+          {
+            "alias": "D37",
+            "ref": "drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516",
+            "head": "113a83e4ef3bb31326720a22789d56e1ec27276f",
+            "blob": "f4392904e11d8d820d5f2baaed221f9dd9efc86a",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"flyger\" avslöjar första delen av ordet. Den gamla gör inte det. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Passagerarna spänner fast sig innan starten från banan."
+      }
+    },
+    {
+      "id": "legacy.sv.0599:hint",
+      "entryId": "legacy.sv.0599",
+      "conceptId": "legacy.variant.legacy.sv.0599",
+      "displayWord": "SKOLVÄSKA",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "En väska för böcker och andra saker till undervisningen.",
+      "next": "Något som en elev bär till lektionerna med plats för böcker, pennor och annat man behöver.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En väska där man kan bära böcker, pennor och andra saker till skolan.",
+        "originalSources": [
+          {
+            "alias": "D37",
+            "ref": "drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516",
+            "head": "113a83e4ef3bb31326720a22789d56e1ec27276f",
+            "blob": "f4392904e11d8d820d5f2baaed221f9dd9efc86a",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-daily-life-0586-0605-20261221-1516.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: Avslöjar båda orddelarna: \"väska\" och \"skolan\". Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Efter sista lektionen kan läxan få följa med hem i den."
+      }
+    },
+    {
+      "id": "legacy.sv.0607:hint",
+      "entryId": "legacy.sv.0607",
+      "conceptId": "legacy.variant.legacy.sv.0607",
+      "displayWord": "KAFFEKOPP",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Ett mindre dryckeskärl för kaffe, ofta med öra.",
+      "next": "Ett litet dryckeskärl, ofta med öra, för den varma dryck som bryggs av rostade bönor.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En liten kopp för kaffe, ofta med ett handtag.",
+        "originalSources": [
+          {
+            "alias": "D36",
+            "ref": "drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716",
+            "head": "6630e79b584886d51c3c95b36716da3c9db91f75",
+            "blob": "be99769d306e45dd7b460220bbc06fb10d7f05e4",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: Avslöjar båda orddelarna: \"kopp för kaffe\". Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Doften av rostade bönor kan stiga från den på fikabordet.",
+        "pendingApprovedAlternative": {
+          "ref": "innehall/godkanda-ledtradar-232-20261226",
+          "head": "4396826354721ac05b9028d8aae7fcc10c430ce2",
+          "registryBlob": "4cf417dd57bc29e6ae188d55d51975e3fdf1d2af",
+          "previous": "Doften av rostade bönor kan stiga från den på fikabordet.",
+          "next": "På fatet efter fikat står något med handtag. I botten syns en brun ring."
+        }
+      }
+    },
+    {
+      "id": "legacy.sv.0611:hint",
+      "entryId": "legacy.sv.0611",
+      "conceptId": "legacy.variant.legacy.sv.0611",
+      "displayWord": "SOLSKYDD",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Sådant som minskar hudens exponering för solens strålning, till exempel kläder, skugga och kräm.",
+      "next": "Kläder, skugga eller kräm som minskar mängden starka strålar som når huden.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "Kläder, skugga eller kräm som gör att huden får mindre av solens starka strålar.",
+        "originalSources": [
+          {
+            "alias": "D36",
+            "ref": "drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716",
+            "head": "6630e79b584886d51c3c95b36716da3c9db91f75",
+            "blob": "be99769d306e45dd7b460220bbc06fb10d7f05e4",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"solens\" avslöjar första delen av ordet. Samma brist i den gamla. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Det kan behövas under en klar dag även när luften känns sval."
+      }
+    },
+    {
+      "id": "legacy.sv.0612:hint",
+      "entryId": "legacy.sv.0612",
+      "conceptId": "legacy.variant.legacy.sv.0612",
+      "displayWord": "VATTENPISTOL",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "En leksak som sprutar vatten när man trycker på en avtryckare.",
+      "next": "En leksak med en behållare för vätska som sprutar en stråle när du trycker på avtryckaren.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En leksak som skjuter ut en tunn stråle vatten när du trycker på en knapp.",
+        "originalSources": [
+          {
+            "alias": "D36",
+            "ref": "drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716",
+            "head": "6630e79b584886d51c3c95b36716da3c9db91f75",
+            "blob": "be99769d306e45dd7b460220bbc06fb10d7f05e4",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: En vattenpistol har avtryckare, inte knapp. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Den träffade lekkompisen behöver kanske en handduk.",
+        "pendingApprovedAlternative": {
+          "ref": "innehall/godkanda-ledtradar-232-20261226",
+          "head": "4396826354721ac05b9028d8aae7fcc10c430ce2",
+          "registryBlob": "4cf417dd57bc29e6ae188d55d51975e3fdf1d2af",
+          "previous": "Den träffade lekkompisen behöver kanske en handduk.",
+          "next": "Du fyller den vid kranen. Ute på gården kan du sikta på en tom hink och få den att skvätta."
+        }
+      }
+    },
+    {
+      "id": "legacy.sv.0614:hint",
+      "entryId": "legacy.sv.0614",
+      "conceptId": "legacy.variant.legacy.sv.0614",
+      "displayWord": "DISKMASKIN",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "En apparat som rengör tallrikar, glas och bestick automatiskt.",
+      "next": "En apparat som rengör smutsiga tallrikar, glas och bestick när du har stängt luckan.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "Maskin som diskar tallrikar, koppar och bestick.",
+        "originalSources": [
+          {
+            "alias": "D36",
+            "ref": "drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716",
+            "head": "6630e79b584886d51c3c95b36716da3c9db91f75",
+            "blob": "be99769d306e45dd7b460220bbc06fb10d7f05e4",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-compounds-signs-0606-0625-20261221-1716.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: Avslöjar båda orddelarna: \"Maskin som diskar\". Den gamla är bättre. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Efter middagen kan de smutsiga tallrikarna få åka in i korgar.",
+        "pendingApprovedAlternative": {
+          "ref": "innehall/godkanda-ledtradar-232-20261226",
+          "head": "4396826354721ac05b9028d8aae7fcc10c430ce2",
+          "registryBlob": "4cf417dd57bc29e6ae188d55d51975e3fdf1d2af",
+          "previous": "Efter middagen kan de smutsiga tallrikarna få åka in i korgar.",
+          "next": "Efter middagen ställer du tallrikarna i en korg. När luckan stängs sprutar vatten på dem."
+        }
+      }
+    },
+    {
+      "id": "shared.expression.childbook.sv:hint",
+      "entryId": "shared.expression.childbook.sv",
+      "conceptId": "shared.expression.childbook",
+      "displayWord": "BARNBOK",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Läsning som skrivits särskilt för unga läsare.",
+      "next": "En samling sidor med berättelser, bilder eller fakta som är anpassade för unga läsare.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En bok med berättelser, bilder eller fakta som är gjord för unga läsare.",
+        "originalSources": [
+          {
+            "alias": "D46",
+            "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+            "head": "eef0b798f2082540cce7d998bf38db0aed7f38ba",
+            "blob": "2dbd9286216729afeb2ff635081f39c65f55bb33",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-school-coordinated-20261222-1316.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"En bok\" avslöjar andra delen av ordet. Den gamla gör inte det. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Kan bli en berättelse som en vuxen läser vid läggdags."
+      }
+    },
+    {
+      "id": "shared.expression.high-school.sv:hint",
+      "entryId": "shared.expression.high-school.sv",
+      "conceptId": "shared.expression.high-school",
+      "displayWord": "SEKUNDÄRSKOLA",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "En skola på utbildningsnivån efter den första skolutbildningen; åldrarna varierar mellan länder.",
+      "next": "En plats där äldre elever fortsätter sin utbildning efter de första åren. Åldrarna varierar mellan länder.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En skola för äldre elever som kommer efter de första skolåren. När den börjar kan skilja sig mellan länder.",
+        "originalSources": [
+          {
+            "alias": "D42",
+            "ref": "drafts/clues/sv/clue-sv-school-recovery-20261222-0716",
+            "head": "7e22936aa84d482babc509ac041f414d0b447532",
+            "blob": "205644b629c3981906f7e5a934c709b9e26d0801",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-school-recovery-20261222-0716.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"En skola\" avslöjar andra delen av ordet. Samma brist i den gamla. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "När eleverna blir äldre får de ofta fler ämneslärare och börjar fundera på utbildning och yrken."
+      }
+    },
+    {
+      "id": "shared.expression.notebook.sv:hint",
+      "entryId": "shared.expression.notebook.sv",
+      "conceptId": "shared.expression.notebook",
+      "displayWord": "ANTECKNINGSBOK",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Sammanbundna tomma sidor där man kan skriva.",
+      "next": "Sammanbundna tomma eller linjerade sidor där man skriver egna tankar och sådant man vill minnas.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En bok med tomma eller linjerade sidor där man själv skriver sådant man vill komma ihåg.",
+        "originalSources": [
+          {
+            "alias": "D46",
+            "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+            "head": "eef0b798f2082540cce7d998bf38db0aed7f38ba",
+            "blob": "2dbd9286216729afeb2ff635081f39c65f55bb33",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-school-coordinated-20261222-1316.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"En bok\" avslöjar andra delen av ordet. Den gamla gör inte det. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Här skriver du ner egna tankar innan du glömmer dem."
+      },
+      "reviewNote": "Direkt/vag bör jämföras: båda handlar om att skriva ned egna tankar för att minnas. Behåll förhandsvisningen ordagrant för Claudes sakgranskning."
+    },
+    {
+      "id": "shared.expression.schoolbag.sv:hint",
+      "entryId": "shared.expression.schoolbag.sv",
+      "conceptId": "shared.expression.schoolbag",
+      "displayWord": "SKOLVÄSKA",
+      "language": "sv",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "field": "hint",
+      "previous": "Behållare som elever tar med läroböcker och pennor i.",
+      "next": "Något som elever bär på ryggen eller i handen med plats för läroböcker, pennor och annat till lektionen.",
+      "source": {
+        "current": {
+          "commit": "7a6c02a57e068812d69b4f60fce2d6286e6387b3",
+          "path": "content/source/existing-review/sv.json",
+          "blob": "aecf12902b4ae8ef64eca9685ffea5cd1240b4ec"
+        },
+        "review": {
+          "ref": "nav/arbetslista",
+          "commit": "24617be8b771d8a6d8024238a72b837c18735315",
+          "path": "docs/LEDTRADSGRANSKNING.md",
+          "blob": "f8787fb2ed1898bbe4cf91eea4b4f44d0951c067",
+          "section": "Skriv om"
+        },
+        "preview": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749"
+      },
+      "replacesRejectedProposal": {
+        "previousProposedText": "En väska som elever kan bära böcker, pennor och annat till lektionen i.",
+        "originalSources": [
+          {
+            "alias": "D46",
+            "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+            "head": "eef0b798f2082540cce7d998bf38db0aed7f38ba",
+            "blob": "2dbd9286216729afeb2ff635081f39c65f55bb33",
+            "path": "docs/content-review/drafts/clues/sv/clue-sv-school-coordinated-20261222-1316.json"
+          }
+        ]
+      },
+      "reason": "Claudes omskrivningsorder: \"En väska\" avslöjar andra delen av ordet. Den gamla gör inte det. Återanvänder ordagrant den redan framtagna nya texten i förhandsvisning 8080416749.",
+      "status": "UTKAST",
+      "otherClue": {
+        "field": "vagueHint",
+        "current": "Den känns tyngre på vägen hem när du måste ta med flera böcker."
+      }
+    }
+  ]
+}
