@@ -46,6 +46,13 @@ function matchesImageSource(src,image,expectedOrigin=origin){
       new RegExp('/spraklekar-'+image.id+'(?:-[^./]+)?\\.webp$').test(url.pathname);
   }catch{return false}
 }
+// Some pictures are only wrong alternatives, or belong to words without a
+// Swedish round. The exact published bytes are proven in every case.
+function validUse({visible,answeredCorrectly,shownAs}){
+  if(shownAs===undefined||shownAs==='correct-answer')return visible===true&&answeredCorrectly===true;
+  if(shownAs==='alternative')return visible===true&&answeredCorrectly===false;
+  return shownAs==='published-file'&&visible===false&&answeredCorrectly===false;
+}
 function validImageReceipt(item){
   const p=item.production;
   const images=imageEvidence(item);
@@ -66,7 +73,7 @@ function validImageReceipt(item){
     const image=images.find(row=>row.id===probe.id);
     const key=probe.route+'\0'+probe.id;
     if(!image||!expected.has(key)||probe.commit!==served||probe.target!==image.target||
-      probe.sha256!==image.sha256||probe.visible!==true||probe.answeredCorrectly!==true||
+      probe.sha256!==image.sha256||!validUse(probe)||
       !matchesImageSource(probe.src,image))return false;
     expected.delete(key);
   }
