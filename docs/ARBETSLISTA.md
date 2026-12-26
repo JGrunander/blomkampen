@@ -24,7 +24,7 @@ Skriven 26 december på Joakims uppdrag. Ett paket har **ett** nummer och **en**
 |---|---|---:|---|
 | **:16, jämna timmar** (12 per dygn) | Blomkampen och Nybörjare: B001–B086, N01–N06 | 92 | Cirka 8 dygn |
 | **:46, udda timmar** (12 per dygn) | Språklekar: S01–S59, E01–E11 | 70 | Cirka 6 dygn |
-| **:00, udda timmar** (12 per dygn) | Bilder, fem per körning: 58–190 i BILDLISTA.md | 29 | Cirka 3 dygn |
+| **:00, udda timmar** (12 per dygn) | Bilder, fem per körning: först 191–197, sedan 58–190 i BILDLISTA.md | 29 | Cirka 3 dygn |
 | **07:55** | Dagsrapport, högst en skärmsida: klart, kvar, stopp | | Varje dag |
 
 Tiderna gäller om varje körning blir klar med ett paket. Kvalitet går före fart: blir ett paket inte bra på en körning fortsätter nästa körning med samma paket. Alla arbetar **bara med svenska och engelska**.
@@ -295,7 +295,7 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 |---|---|
 | :16 Blomkampen och Nybörjare, paket B och N, bara svenska och engelska | jämna timmar |
 | :46 Språklekar, paket S och E, bara svenska och engelska | udda timmar |
-| :00 bilder, fem per körning, bara från BILDLISTA.md. Paket P01–P04 och L01 | udda timmar |
+| :00 bilder, fem per körning, bara från BILDLISTA.md. Först 191–197, sedan P03 (58–190). L01 är klar | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
 
