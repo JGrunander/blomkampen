@@ -1,5 +1,23 @@
 # Blomkampen – navet
 
+## Vad som går in automatiskt (Joakim 27 december kl. 00.53, gäller före äldre regler)
+
+- **Design:** kommer från Joakim med tydliga premisser. När han har beställt den och sagt ja till bilden kan han lämna den. Claude bygger, testar och lägger in den när allt är grönt, och visar bilder efteråt. Inget andra ja behövs om det färdiga stämmer med bilden. Avviker något frågar Claude först.
+- **Spelinnehåll av en sort som redan finns** och uppfyller kraven går in automatiskt, utan att Joakim tillfrågas.
+- **Flöden, behörigheter, kostnader och helt nya sorters innehåll** kräver fortfarande Joakims ja.
+
+| Sort | Läge 27/12 | Kvar |
+|---|---|---|
+| Ledtrådar, svenska och engelska | AUTOMATISKT. Svenska bevisat (#866) | Engelska på tur |
+| Övningar i Språklekar | AUTOMATISKT. Svenska bevisat (#865) | Engelska genom samma väg |
+| Bilder | Spärren släpper igenom dem, men ZIP och inkoppling görs för hand | Mottagare för `drafts/pictures/`, först i tur |
+| Nya ord och Nybörjare | För hand | Mottagare för `drafts/vocabulary/` |
+| Effektljud | För hand (#864) | Mottagare för ljud som Joakim har godkänt i listan |
+| Uppläst röst | Tillverkas i körningen med kostnadstak, läggs in för hand | Automatisk beställning av det som saknar röst, högst 300 kr i månaden |
+| Texter i Om spelet och filmer | För hand | Efter det nya utseendet |
+
+**Ordning:** flödet för bilder, ord, ljud och röst byggs före det nya Om spelet.
+
 **ChatGPT-abonnemanget förnyas 5 januari 2027.** Före dess görs i ChatGPT, i den här ordningen: 1) alla bilder (191–197, 58–190), 2) T01 och F00, 3) ledtrådar B002–086 och N01–06, 4) övningar S/E. Allt lämnas senast 3 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
 
 Senast uppdaterad: 26 december 2026, kl. 20.30. Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
