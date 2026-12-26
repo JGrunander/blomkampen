@@ -1,4 +1,5 @@
 'use strict';
+const { serializeQueue } = require('./central-queue-format.cjs');
 const { browserCommand } = require('./central-browser-command.cjs');
 const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const demand = (ok, message) => { if (!ok) throw new Error(message); };
@@ -68,7 +69,7 @@ async function reconcileGeneralProduction({ read, readQueue, readMain, readLive,
   demand(validGeneralReceipt(published), 'Incomplete general browser production receipt');
   const updated = { ...queue, packages: queue.packages.map(row => row === item ? published : row) };
   nextPackage(updated);
-  const body = note.body.replace(fence, () => '```json\n' + JSON.stringify(updated, null, 2) + '\n```');
+  const body = note.body.replace(fence, () => '```json\n' + serializeQueue(updated) + '\n```');
   demand(Buffer.byteLength(body) <= 65536, 'Queue size limit reached');
   const [freshNote, freshMain, freshLive] = await Promise.all([readQueue(), readMain(), readLive()]);
   demand(freshNote.body === note.body && freshNote.updated_at === note.updated_at &&

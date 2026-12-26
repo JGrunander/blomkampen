@@ -1,4 +1,5 @@
 'use strict';
+const { serializeQueue } = require('./central-queue-format.cjs');
 // One-time migration of a release made before the central writer existed.
 // No historical QA is promoted to current QA; no PR is reopened or remerged.
 const {isDeepStrictEqual}=require('node:util');
@@ -69,7 +70,7 @@ async function reconcileHistoricalDela({read,readQueue,readMain,readLive,writeQu
       'Historical Dela changed since the verified receipt');
   const updated={...queue,packages:queue.packages.map(row=>row===item?{...row,state:'published',production:productionReceipt(main)}:row)};
   nextPackage(updated);
-  const body=note.body.replace(fence,()=>'```json\n'+JSON.stringify(updated,null,2)+'\n```');
+  const body=note.body.replace(fence,()=>'```json\n'+serializeQueue(updated)+'\n```');
   demand(Buffer.byteLength(body)<=65536,'Queue size limit reached');
   const [freshNote,freshMain,freshLive]=await Promise.all([readQueue(),readMain(),readLive()]);
   demand(freshNote.body===note.body&&freshNote.updated_at===note.updated_at&&freshMain===main&&freshLive===main,'Historical Dela reconciliation race');
