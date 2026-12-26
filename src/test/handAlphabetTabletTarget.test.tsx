@@ -75,3 +75,18 @@ it('lights up the same way for right and wrong letters, only over the target, an
  }
  expect(onGuess).not.toHaveBeenCalled();
 });
+
+it('shows the dragged letter at 75 % with a mouse and in full size with a finger',()=>{
+ const {container}=render(<ToddlerDragDrop word="A" guessedLetters={new Set()} onGuess={vi.fn()} language="sv" gameOver={false} letterSize={1} rowCount={3} onRowCountChange={()=>{}} userSetRowCount alphabetRound/>);
+ const size=(pointerType: string)=>{
+  const key=[...container.querySelectorAll('[data-drag-keys] > div > div')].find(el=>el.textContent==='B')!;
+  const event=pointer('pointerdown',30,400);Object.defineProperty(event,'pointerType',{value:pointerType});
+  fireEvent(key,event);
+  const px=Number.parseFloat(document.querySelector<HTMLElement>('[data-sign-dragged-letter]')!.style.fontSize);
+  fireEvent(window,pointer('pointerup',30,300));
+  return px;
+ };
+ const finger=size('touch');
+ expect(finger).toBeGreaterThan(0);
+ expect(size('mouse')).toBeCloseTo(finger*.75,3);
+});
