@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { expect, it } from "vitest";
-import { fitSoundLabel, soundLabelParts, SoundPictureLabel } from "@/components/SoundPictureLabel";
+import { fitSoundLabel, soundLabelParts, soundLabelBreak, SoundPictureLabel } from "@/components/SoundPictureLabel";
 import soundLabelBreaks from "@/content/soundLabelBreaks.json";
 import { soundPictureSyllables } from "@/content/soundPictureSyllables";
 import type { ContentLanguage } from "@/content/validation";
@@ -36,7 +36,7 @@ it.each<[ContentLanguage, string, string[]]>([
 
 it("keeps unknown boundaries and single syllables in one part", () => {
   expect(soundPictureSyllables("sv", "Hund")).toEqual(["Hund"]);
-  expect(soundPictureSyllables("sv", "Sköldpadda")).toEqual(["Sköldpadda"]);
+  expect(soundPictureSyllables("sv", "Okäntord")).toEqual(["Okäntord"]);
 });
 
 it("keeps a word on one line until it would be smaller than before", () => {
@@ -51,8 +51,8 @@ it("breaks a long word into the two most even parts", () => {
 });
 
 it.each<[ContentLanguage, string, string[]]>([
-  ["sv", "Väckarklocka", ["Väckar", "klocka"]],
-  ["sv", "Handklappning", ["Hand", "klappning"]],
+  ["sv", "Väckarklocka", ["Väc", "kar", "kloc", "ka"]],
+  ["sv", "Handklappning", ["Hand", "klapp", "ning"]],
   ["sv", "Motorcykel", ["Mo", "tor", "cy", "kel"]],
   ["sv", "Vit bil", ["Vit ", "bil"]],
   ["de", "Krankenwagen", ["Kranken", "wagen"]],
@@ -61,12 +61,23 @@ it.each<[ContentLanguage, string, string[]]>([
   expect(soundLabelParts(language, word)).toEqual(parts);
 });
 
+it("divides a coloured compound only between its words", () => {
+  expect(soundLabelBreak("sv", "Väckarklocka")).toBe(2);
+  expect(soundLabelBreak("sv", "Handklappning")).toBe(1);
+  expect(soundLabelBreak("de", "Krankenwagen")).toBe(1);
+  expect(soundLabelBreak("sv", "Motorcykel")).toBeUndefined();
+  // Without the rule the even split would be Handklapp-ning.
+  expect(fitSoundLabel([20, 50, 60], 90, 0, 0).breakAt).toBe(2);
+  expect(fitSoundLabel([20, 50, 60], 90, 0, 0, undefined, 1).breakAt).toBe(1);
+});
+
 it("keeps every stored break inside its word", () => {
   for (const [language, words] of Object.entries(soundLabelBreaks)) {
     for (const [word, at] of Object.entries(words)) {
       expect(at, `${language} ${word}`).toBeGreaterThan(0);
       expect(at, `${language} ${word}`).toBeLessThan(word.length);
       expect(soundLabelParts(language as ContentLanguage, word).join("")).toBe(word);
+      expect(soundLabelBreak(language as ContentLanguage, word), `${language} ${word}: the break must be between two syllables`).toBeDefined();
     }
   }
 });

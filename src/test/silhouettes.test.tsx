@@ -37,9 +37,9 @@ function guess(letters: string) { for (const key of letters) fireEvent.keyDown(w
 it('offers last help only at one mistake left, reveals on consent, and clears it on a new round', () => {
   startElephant();
   guess('BCDG');
-  expect(screen.queryByRole('button', { name: 'Visa en siluett?' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Visa en siluett av ordet' })).toBeNull();
   guess('H');
-  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett?' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett av ordet' }));
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toHaveAttribute('src', '/silhouettes/s01.png');
   guess('E');
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeTruthy();
@@ -49,7 +49,7 @@ it('offers last help only at one mistake left, reveals on consent, and clears it
 
 it('dismisses the offer after an ordinary correct guess and does not reopen it', () => {
   startElephant(); guess('BCDGH');
-  expect(screen.getByRole('button', { name: 'Visa en siluett?' })).toBeTruthy();
+  expect(screen.getByRole('button', { name: 'Visa en siluett av ordet' })).toBeTruthy();
   guess('E');
   expect(screen.queryByTestId('silhouette-help')).toBeNull();
   guess('L');
@@ -58,9 +58,30 @@ it('dismisses the offer after an ordinary correct guess and does not reopen it',
 
 it('still offers a silhouette with one empty field and hides it when the round ends', () => {
   startElephant(); guess('ELEFAN'); guess('BCDGH');
-  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett?' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett av ordet' }));
   expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeTruthy();
   guess('T');
+  expect(screen.queryByTestId('silhouette-help')).toBeNull();
+});
+
+it.each(Object.entries(silhouetteLabels))('has its own close button in %s that neither accepts nor reveals', (language, labels) => {
+  const accept = vi.fn(), dismiss = vi.fn();
+  render(<SilhouetteHelp id="s01" language={language as keyof typeof silhouetteLabels} revealed={false} onAccept={accept} onUnavailable={vi.fn()} onDismiss={dismiss} />);
+  expect(screen.getByRole('button', { name: labels.offer })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: labels.dismiss }));
+  expect(dismiss).toHaveBeenCalledOnce();
+  expect(accept).not.toHaveBeenCalled();
+  expect(screen.queryByRole('img', { name: labels.image })).toBeNull();
+});
+
+it('closes the offer in the game without costing a guess or offering it again for the word', () => {
+  startElephant(); guess('BCDGH');
+  const mistakes = () => screen.getByRole('img', { name: 'Fel: 5 / 6' });
+  expect(mistakes()).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Stäng siluettledtråden' }));
+  expect(screen.queryByTestId('silhouette-help')).toBeNull();
+  expect(mistakes()).toBeInTheDocument();
+  guess('E');
   expect(screen.queryByTestId('silhouette-help')).toBeNull();
 });
 
@@ -73,7 +94,7 @@ it('never enables silhouette help in teacher lists', () => {
 
 it('provides a safe fallback for broken assets without exposing the answer', () => {
   const unavailable = vi.fn();
-  render(<SilhouetteHelp id="s01" language="sv" revealed onAccept={vi.fn()} onUnavailable={unavailable} />);
+  render(<SilhouetteHelp id="s01" language="sv" revealed onAccept={vi.fn()} onUnavailable={unavailable} onDismiss={vi.fn()} />);
   const img = screen.getByRole('img');
   expect(img.getAttribute('alt')).not.toMatch(/elefant/i);
   fireEvent.error(img);

@@ -1,6 +1,8 @@
 'use strict';
 const {isDeepStrictEqual}=require('node:util');
+const {createHash}=require('node:crypto');
 const {browserCommand}=require('./central-browser-command.cjs');
+const {serializeQueue}=require('./central-queue-format.cjs');
 const origin='https://blomkampen.joakimgrunander.workers.dev';
 const routes=['/','/dela/spraklekar'];
 const fence=/```json\n([\s\S]*?)\n```/;
@@ -53,7 +55,55 @@ function validUse({visible,answeredCorrectly,shownAs}){
   if(shownAs==='alternative')return visible===true&&answeredCorrectly===false;
   return shownAs==='published-file'&&visible===false&&answeredCorrectly===false;
 }
+// Every picture is proven on every route. Written out in full, 54 pictures need
+// about 60 kB and do not fit in the queue. Format 2 stores what was measured once:
+// the published file name and how it was shown. All other fields are copies of the
+// package itself, and a fingerprint of the complete receipt detects any difference.
+const USES={'correct-answer':'c','alternative':'a','published-file':'f'};
+const fingerprint=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const canonical=p=>[p.kind,p.pr,p.head,p.merge,p.successor?[p.successor.commit,p.successor.ancestor,p.successor.qaRun,
+  p.successor.files.map(f=>[f.path,f.sha])]:null,p.servedBefore,p.servedAfter,p.contentIds,p.images.map(i=>[i.id,i.target,i.sha256]),p.runId,
+  p.probes.map(b=>[b.route,b.commit,b.id,b.target,b.sha256,b.src,b.visible,b.answeredCorrectly,b.shownAs??'correct-answer'])
+    .sort((a,b)=>a[0]+a[2]<b[0]+b[2]?-1:1)];
+function compactImageReceipt(item){
+  demand(validImageReceipt(item)&&item.production.format===undefined,'Incomplete image browser production receipt');
+  const {images,contentIds,probes,successor,...rest}=item.production,shown={};
+  for(const route of routes)shown[route]=Object.fromEntries(images.map(({id})=>{
+    const probe=probes.find(row=>row.route===route&&row.id===id);
+    return [id,USES[probe.shownAs??'correct-answer']+new URL(probe.src).pathname.slice(('/assets/spraklekar-'+id).length,-'.webp'.length)];
+  }));
+  const compact={...item,production:{...rest,format:2,
+    ...(successor?{successor:{commit:successor.commit,ancestor:successor.ancestor,qaRun:successor.qaRun}}:{}),
+    shown,fingerprint:fingerprint(canonical(item.production))}};
+  demand(validImageReceipt(compact),'Shortened receipt differs from the complete one');
+  return compact;
+}
+function expandImageReceipt(item){
+  const images=imageEvidence(item),{format,shown,fingerprint:expected,successor,...rest}=item.production;
+  if(!images||format!==2||!shown||!isDeepStrictEqual(Object.keys(shown).sort(),[...routes].sort()))return null;
+  // No field may both be stored and derived: a contradicting copy is refused.
+  const keys=value=>Object.keys(value).sort().join();
+  if(keys(rest)!=='head,kind,merge,pr,runId,servedAfter,servedBefore'||
+    successor!==undefined&&(!successor||keys(successor)!=='ancestor,commit,qaRun'))return null;
+  const served=successor?.commit??rest.merge,probes=[];
+  for(const route of routes){
+    if(!isDeepStrictEqual(Object.keys(shown[route]).sort(),images.map(i=>i.id).sort()))return null;
+    for(const {id,target,sha256} of images){
+      const value=shown[route][id],shownAs=Object.keys(USES).find(use=>USES[use]===value?.[0]);
+      if(typeof value!=='string'||!shownAs||!/^[acf](-[A-Za-z0-9_-]+)?$/.test(value))return null;
+      probes.push({route,commit:served,id,target,sha256,src:origin+'/assets/spraklekar-'+id+value.slice(1)+'.webp',
+        visible:shownAs!=='published-file',answeredCorrectly:shownAs==='correct-answer',shownAs});
+    }
+  }
+  const production={...rest,...(successor?{successor:{...successor,files:item.integrationManifest.files.map(({path,after})=>({path,sha:after}))}}:{}),
+    contentIds:item.contentIds,images,probes};
+  return fingerprint(canonical(production))===expected?{...item,production}:null;
+}
 function validImageReceipt(item){
+  if(item.production?.format!==undefined){
+    const complete=expandImageReceipt(item);
+    return complete!==null&&validImageReceipt(complete);
+  }
   const p=item.production;
   const images=imageEvidence(item);
   const served=p?.successor?.commit??p?.merge;
@@ -141,13 +191,13 @@ async function reconcileImageProduction({read,readQueue,readMain,readLive,writeQ
   const served=main;
   demand(Number.isSafeInteger(runId)&&runId>0,'Missing actual Actions run ID');
   const proofs=await probe({merge:served,images});
-  const published={...item,state:'published',production:{kind:'image-browser-production',pr:item.pr,head:item.head,
+  const published=compactImageReceipt({...item,state:'published',production:{kind:'image-browser-production',pr:item.pr,head:item.head,
     merge,...(successor?{successor}:{}),servedBefore:proofs.servedBefore,servedAfter:proofs.servedAfter,contentIds:item.contentIds,
-    images,runId,probes:proofs.probes}};
+    images,runId,probes:proofs.probes}});
   demand(validImageReceipt(published),'Incomplete image browser production receipt');
   const updated={...queue,packages:queue.packages.map(row=>row===item?published:row)};
   nextPackage(updated);
-  const body=note.body.replace(fence,()=>'```json\n'+JSON.stringify(updated,null,2)+'\n```');
+  const body=note.body.replace(fence,()=>'```json\n'+serializeQueue(updated)+'\n```');
   demand(Buffer.byteLength(body)<=65536,'Queue size limit reached');
   const [freshNote,freshMain,freshLive]=await Promise.all([readQueue(),readMain(),readLive()]);
   demand(freshNote.body===note.body&&freshNote.updated_at===note.updated_at&&freshMain===served&&freshLive===served,
@@ -165,4 +215,4 @@ async function runBrowserProbe(args){
   await browserCommand('npx',['--no-install','playwright','install','chromium'],options);
   return JSON.parse(await browserCommand(process.execPath,[require.resolve('./central-image-browser.cjs'),JSON.stringify(args)],options));
 }
-module.exports={imageEvidence,hasImageProbe,matchesImageSource,validImageReceipt,reconcileImageProduction,runBrowserProbe,origin,routes};
+module.exports={compactImageReceipt,expandImageReceipt,imageEvidence,hasImageProbe,matchesImageSource,validImageReceipt,reconcileImageProduction,runBrowserProbe,origin,routes};

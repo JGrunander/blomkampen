@@ -65,6 +65,17 @@ for(const [name,change] of [
  ['unknown metadata',companion({...ledger,entries:[{...signed,override:true}]})],
  ['deleted ledger',{...companion(),status:'D'}]
 ])test('successor '+name+' escalates',()=>assert.equal(withReviewSuccessors(launchPlan,[launchFile,change]).scope,'full'));
+const third='c'.repeat(64),before={...ledger,entries:[signed]};
+const again={...signed,current:third,historicalComparisonSignature:nextDigest};
+test('an entry changed before may get one new successor that continues the latest',()=>{
+ assert.equal(withReviewSuccessors(launchPlan,[launchFile,companion({...ledger,entries:[signed,again]},before)]).scope,'review-pending');
+});
+for(const [name,rows] of [
+ ['skips the latest version',[{...again,historicalComparisonSignature:digest}]],
+ ['changes the original review',[{...again,previous:{reviewedEntrySignatures:third}}]],
+ ['repeats the same version',[{...again,current:nextDigest}]],
+ ['appears twice in one package',[again,{...again,current:'d'.repeat(64),historicalComparisonSignature:third}]]
+])test('a second successor that '+name+' escalates',()=>assert.equal(withReviewSuccessors(launchPlan,[launchFile,companion({...ledger,entries:[signed,...rows]},before)]).scope,'full'));
 test('real git diff of launch revision and matching signature ledger selects review-pending',()=>{
  const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{execFileSync}=require('node:child_process');
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'qa-successor-'));

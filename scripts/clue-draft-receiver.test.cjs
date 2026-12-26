@@ -80,7 +80,6 @@ for (const [name, edit, reason] of [
   ['the catalogue entry is missing', input => { input.catalog.shift(); }, 'missing-catalogue-entry'],
   ['there is no editorial source', input => { input.reviews.sv.shift(); }, 'no-editorial-source'],
   ['a launch revision overrides it', input => { input.launch.push({ entryId: 'legacy.sv.1' }); }, 'later-launch-override'],
-  ['it was already revised after review', input => { input.successors.entries.push({ entryId: 'legacy.sv.1' }); }, 'already-revised-after-review'],
   ['the word is a picture exercise', input => { input.catalog[0].requiredMediaId = 'bild'; }, 'outside-native-clue-contract'],
   ['the entry is another language', input => { input.catalog[0].language = 'en'; }, 'language-mismatch'],
   ['the identity differs', input => { input.reviews.sv[0].conceptId = 'annat'; }, 'identity-mismatch'],
@@ -92,6 +91,25 @@ for (const [name, edit, reason] of [
   assert.deepEqual(result.ready.map(row => row.entryId), ['legacy.sv.2'], 'the independent row must continue');
 });
 
+test('a clue changed before can be changed again, but never in a circle', () => {
+  const row = (previous, next) => change(1, { previous, next });
+  const first = row('Gammal direkt 1', 'Text B'), second = row('Text B', 'Text C'), back = row('Text C', 'Gammal direkt 1');
+  const state = (text, ...changes) => {
+    const drafts = changes.map((item, index) => draft([item], { name: 'paket-' + index, blob: String(index + 1).repeat(40) }));
+    const input = { ...world(), drafts, approvals: changes.map((item, index) => approve(drafts[index], item)) };
+    input.reviews.sv[0].hint = text;
+    return r.selectClues(input);
+  };
+  assert.deepEqual(state('Gammal direkt 1', first, second).ready.map(item => item.next), ['Text B']);
+  assert.deepEqual(state('Text B', first, second).ready.map(item => item.next), ['Text C']);
+  assert.equal(state('Text C', first, second).ready.length, 0);
+  for (const text of ['Gammal direkt 1', 'Text B', 'Text C']) {
+    const result = state(text, first, second, back);
+    assert.equal(result.ready.length, 0);
+    assert(reasons(result).includes('replacement-leads-back'));
+  }
+});
+
 test('a text already on main is counted as done, not published again', () => {
   const input = world();
   input.reviews.sv[0].hint = 'Ny direkt 1';
@@ -100,6 +118,15 @@ test('a text already on main is counted as done, not published again', () => {
   assert.equal(result.ready.length + result.held.length, 0);
 });
 
+test('one complete approval settles which of several wordings is used', () => {
+  const first = draft([change(1)]), second = draft([change(1, { next: 'Annan ny text' })], { name: 'senare', blob: blobB });
+  const input = { ...world(), drafts: [first, second], approvals: [approve(first, change(1))] };
+  const result = r.selectClues(input);
+  assert.deepEqual(result.ready.map(row => row.next), ['Ny direkt 1']);
+  assert.deepEqual(reasons(result), ['another-wording-approved']);
+  input.approvals[0].approved = false;
+  assert.deepEqual(reasons(r.selectClues(input)), ['conflicting-alternatives', 'conflicting-alternatives']);
+});
 test('conflicting alternatives are all held, never the newest', () => {
   const first = draft([change(1)]), second = draft([change(1, { next: 'Annan ny text' })], { name: 'senare', blob: blobB });
   const input = { ...world(), drafts: [first, second], approvals: [approve(first, change(1)), approve(second, change(1, { next: 'Annan ny text' }))] };
@@ -191,6 +218,14 @@ test('successor signatures are appended only when history matches', () => {
   assert.deepEqual(JSON.parse(r.appendSuccessors(options)).entries, [{ entryId: 'legacy.sv.1', previous: { reviewedEntrySignatures: digit(1) },
     current: digit(2), historicalComparisonSignature: digit(1), decision: 'Tydligare och barnvänlig.' }]);
   assert.equal(r.appendSuccessors({ ...options, baseline: {} }), null);
+  const once = r.appendSuccessors(options);
+  const again = { ...options, text: once, before: new Map([['legacy.sv.1', 2]]), after: new Map([['legacy.sv.1', 3]]) };
+  const ledger = JSON.parse(r.appendSuccessors(again)).entries;
+  assert.deepEqual(ledger[0], JSON.parse(once).entries[0], 'history is kept');
+  assert.deepEqual([ledger.length, ledger[1].previous, ledger[1].current, ledger[1].historicalComparisonSignature],
+    [2, { reviewedEntrySignatures: digit(1) }, digit(3), digit(2)]);
+  assert.throws(() => r.appendSuccessors({ ...again, before: new Map([['legacy.sv.1', 4]]) }), /manual/);
+  assert.throws(() => r.appendSuccessors({ ...again, baseline: { reviewedEntrySignatures: { 'legacy.sv.1': digit(5) } } }), /manual/);
   assert.throws(() => r.appendSuccessors({ ...options, baseline: { reviewedEntrySignatures: { 'legacy.sv.1': digit(9) } } }), /manual/);
 });
 
@@ -198,15 +233,16 @@ function preparedPlan() {
   const input = world();
   return r.buildPlan({ base, language: 'sv', rows: r.selectClues(input).ready, files: { [r.reviewPath('sv')]: 'nytt' } });
 }
-function github({ main = base, open = [], earlier = [], branch = null, commits = {}, moveAfterCommit = false } = {}) {
+function github({ main = base, open = [], earlier = [], branch = null, commits = {}, moveAfterCommit = false, compare = {} } = {}) {
   const calls = [];
   const request = async (route, method = 'GET', body) => {
     calls.push([method, route, body]);
     if (route.startsWith('/pulls?state=open')) return open;
     if (route.startsWith('/pulls?state=all')) return earlier;
     if (route === '/git/ref/heads/main') return { object: { sha: moveAfterCommit && calls.some(c => c[1] === '/git/commits') ? 'd'.repeat(40) : main } };
+    if (route.startsWith('/compare/')) return compare;
     if (route.startsWith('/git/ref/heads/clue-intake/')) return branch;
-    if (route === '/git/commits/' + base) return { tree: { sha: '1'.repeat(40) } };
+    if (route === '/git/commits/' + base || route === '/git/commits/' + main) return { tree: { sha: '1'.repeat(40) } };
     if (route.startsWith('/git/commits/')) return commits[route.split('/').at(-1)];
     if (route === '/git/trees') return { sha: '2'.repeat(40) };
     if (route === '/git/commits') return { sha: '3'.repeat(40) };
@@ -243,6 +279,32 @@ test('nothing is written when a PR exists, was closed or merged, or main moved',
   const moving = github({ moveAfterCommit: true });
   assert.equal((await r.openPullRequest({ plan, request: moving.request })).state, 'main-moved');
   assert.ok(!moving.writes().includes('POST /git/refs') && !moving.writes().includes('POST /pulls'));
+});
+
+test('a package survives an unrelated change on main and starts from the new revision', async () => {
+  const main = 'd'.repeat(40), files = [{ filename: 'src/components/HintCard.tsx' }, { filename: 'src/index.css' }];
+  const api = github({ main, compare: { status: 'ahead', files } });
+  const result = await r.openPullRequest({ plan: preparedPlan(), request: api.request });
+  assert.equal(result.state, 'draft-pr-opened');
+  assert.equal(api.calls.filter(c => c[1] === '/compare/' + base + '...' + main).length, 1);
+  assert.deepEqual(api.calls.find(c => c[0] === 'POST' && c[1] === '/git/commits')[2].parents, [main]);
+  const body = api.calls.find(c => c[0] === 'POST' && c[1] === '/pulls')[2].body;
+  assert(body.includes(main) && !body.includes(base));
+});
+for (const [name, compare] of [
+  ['the same clue file', { status: 'ahead', files: [{ filename: r.reviewPath('sv') }] }],
+  ['the word bank', { status: 'ahead', files: [{ filename: 'src/index.css' }, { filename: 'src/content/catalog/entries-00.json' }] }],
+  ['the approvals', { status: 'ahead', files: [{ filename: r.APPROVALS }] }],
+  ['a check', { status: 'ahead', files: [{ filename: 'scripts/build-content.cjs' }] }],
+  ['a file moved from the word bank', { status: 'ahead', files: [{ filename: 'docs/x.json', previous_filename: 'content/source/x.json' }] }],
+  ['the dependencies', { status: 'ahead', files: [{ filename: 'package-lock.json' }] }],
+  ['another history', { status: 'diverged', files: [{ filename: 'src/index.css' }] }],
+  ['too many files to be listed', { status: 'ahead', files: Array.from({ length: 300 }, (_, i) => ({ filename: 'src/' + i })) }],
+  ['an unreadable answer', {}],
+]) test('a package starts over when main moved with ' + name, async () => {
+  const api = github({ main: 'd'.repeat(40), compare });
+  assert.equal((await r.openPullRequest({ plan: preparedPlan(), request: api.request })).state, 'main-moved');
+  assert.deepEqual(api.writes(), []);
 });
 
 test('a retry reuses the exact interrupted branch and refuses a different one', async () => {
