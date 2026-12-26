@@ -1,3 +1,4 @@
+import { teacherPath } from '@/utils/launchEdition';
 import { useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "react-router-dom";
@@ -40,7 +41,8 @@ const guides = {
  "zh-Hans":["游戏介绍","初学者","选择字母或将其拖到正确的方框中，组成单词。","手语","观察手势。点按图片将其放大，然后选择对应的字母或单词。","游戏设置"]
 } satisfies Record<ContentLanguage | 'it' | 'is' | 'uk',string[]>;
 
-export default function GameTools({language, onActiveChange, zoom, canTeach}: {
+export default function GameTools({language, onActiveChange, zoom, canTeach, launchEdition}: {
+ launchEdition?: boolean;
  language:ContentLanguage; onActiveChange:(active:boolean)=>void; zoom:()=>void; canTeach:boolean;
 }) {
  const [about,read,video,size] = labels[language];
@@ -76,6 +78,6 @@ export default function GameTools({language, onActiveChange, zoom, canTeach}: {
    </div>)}
    {article!==null && rows[article]?.copy && <GameInfoDialog onCloseAutoFocus={event=>{event.preventDefault();opener.current?.focus()}} language={language} copy={rows[article].copy!}/>}
   </Dialog.Root>}}
-  teacher={canTeach?{label:title,content:<Link className="block p-3 underline" to={"/larare?lang="+language}>{teacher.open}</Link>}:undefined}
+  teacher={canTeach?{label:title,content:<Link className="block p-3 underline" to={teacherPath(language,launchEdition)}>{teacher.open}</Link>}:undefined}
   zoom={{label:size,content:<button className="w-full p-3 underline" type="button" onClick={zoom}>{size}</button>}}/>;
 }
