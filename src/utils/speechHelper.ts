@@ -5,7 +5,6 @@ import { speechSpeedFactor } from "./speechSpeed";
  * Prioritizes high-quality / natural voices when available.
  */
 
-import { toast } from "sonner";
 import { isAudioMuted } from "./audioMute";
 
 import type {ContentLanguage} from '@/content/validation';
@@ -57,22 +56,6 @@ function scoreVoice(voice: SpeechSynthesisVoice, langTags: readonly string[]): n
 let speechRequestId = 0;
 export type SpeechResult = "spoken" | "cancelled" | "unavailable" | "error";
 let finishActiveSpeech: ((result: SpeechResult) => void) | undefined;
-
-const MISSING_VOICE: Record<GameLanguage, string> = {
-  is: "Engin íslensk rödd er tiltæk í tækinu. Prófaðu annan vafra eða settu upp íslenska talgervilsrödd.",
-  sv: "Röst för språket saknas på enheten. Prova en annan webbläsare eller installera språkets talsyntesröst.",
-  fi: "Tälle kielelle ei ole puheääntä laitteessa. Kokeile toista selainta tai asenna kielen puheääni.",
-  da: "Der er ingen stemme til dette sprog på enheden. Prøv en anden browser, eller installer en talesyntesestemme.",
-  nb: "En stemme for dette språket finnes ikke på enheten. Prøv en annen nettleser eller installer en talesyntesestemme.",
-  en: "No voice for this language is available. Try another browser or install a text-to-speech voice for the language.",
-  sr: "Глас за овај језик није доступан. Пробајте други прегледач или инсталирајте глас за овај језик.",
-  fr: "Aucune voix disponible pour cette langue. Essayez un autre navigateur ou installez une voix pour cette langue.",
-  de: "Keine Stimme für diese Sprache verfügbar. Versuche einen anderen Browser oder installiere eine passende Sprachstimme.",
-  es: "No hay una voz disponible para este idioma. Prueba otro navegador o instala una voz para este idioma.",
-  "zh-Hans": "此设备没有该语言的语音。请尝试其他浏览器或安装该语言的语音。",
-  ja: "この言語の音声がありません。別のブラウザーを試すか、この言語の音声をインストールしてください。",
-  ko: "이 언어의 음성이 없습니다. 다른 브라우저를 사용하거나 해당 언어의 음성을 설치해 주세요.",
-};
 
 export function cancelSpeech(): void {
   speechRequestId++;
@@ -177,10 +160,7 @@ export async function speakText(
   if (!voice) {
     // Inform about the missing voice without intercepting the game keyboard.
     // This passive notice has no action button; it remains visible and announced.
-    toast.info(MISSING_VOICE[language], {
-      id: "speech-voice-unavailable",
-      style: { pointerEvents: "none" },
-    });
+    // Never shown to the child: the missing voice belongs to the device, not to the exercise.
     return "unavailable";
   }
 
