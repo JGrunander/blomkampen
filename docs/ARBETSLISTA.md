@@ -47,16 +47,16 @@ Allt här är beslutat av Joakim. Inget annat tillverkas.
 | 1 | Klart: de 12 engelska ledtrådarna är sparade | 12 texter | KLART 26/12 kl. 13 |
 | 2 | Bilderna 11–20 i BILDLISTA.md | 10 bilder | **KLAR 26/12.** Alla 10 är granskade och godkända |
 | 3 | Jämför svenska och engelska ord på betydelse (`conceptId`), inte på stavning | Svenska 1 357, engelska 1 085 | **KLAR 26/12.** Listan är sparad |
-| 4 | Skriv de engelska orden i listan, med direkt och vag ledtråd | Hela listan, 50 per paket | Sparat 26/12, granskas av Claude. Gör inte om |
-| 5 | Engelska: Ta bort en del av ordet | Från 18 mot 181 | Sparat 26/12, granskas av Claude. Gör inte om |
-| 6 | Engelska: Börjar annorlunda | Från 16 mot 113 | Sparat 26/12, granskas av Claude. Gör inte om |
-| 7 | Engelska: Räkna ord i meningen | Från 132 mot 632 | Sparat 26/12, granskas av Claude. Gör inte om |
-| 8 | Engelska: Räkna stavelser | Från 140 mot 635 | Sparat 26/12, granskas av Claude. Gör inte om |
-| 9 | Engelska: Rim och Slutljud | Från 1 024 mot 1 089, från 1 096 mot 1 146 | Sparat 26/12, granskas av Claude. Gör inte om |
+| 4 | Skriv de engelska orden i listan, med direkt och vag ledtråd | Hela listan, 50 per paket | Granskat. 121 ord testas i #841. Gör inte om |
+| 5 | Engelska: Ta bort en del av ordet | Från 18 mot 181 | **KLAR 26/12.** I spelet kl. 16.43 |
+| 6 | Engelska: Börjar annorlunda | Från 16 mot 113 | **KLAR 26/12.** I spelet kl. 16.43 |
+| 7 | Engelska: Räkna ord i meningen | Från 132 mot 632 | **KLAR 26/12.** I spelet kl. 16.43 |
+| 8 | Engelska: Räkna stavelser | Från 140 mot 635 | **KLAR 26/12.** I spelet kl. 16.43 |
+| 9 | Engelska: Rim och Slutljud | Från 1 024 mot 1 089, från 1 096 mot 1 146 | **KLAR 26/12.** I spelet kl. 16.43 |
 | 10 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | **KLAR 26/12.** Piloten är sparad, granskas av Claude |
 | 11 | ElevenLabs: de 17 ljud som är kvar på 100-listan | 17 ljud, inom Starter-planens krediter | De 10 första är sparade. Claude har rättat vattenkokare, visp, kaffebryggare, knackning och dörr ur originalen, utan nya krediter. **De 7 sista: påbörja inte förrän Joakim har godkänt alla 10** |
 | 12 | Azure: 556 svenska ljud enligt `docs/ljud/azure-sv-001.json` | 556 ljud | **KLAR 26/12 kl. 13.29.** Alla 556 finns och är kontrollerade. 107 528 av 1 000 000 tecken använda i december |
-| 13 | Azure: resten av svenska och engelska | Språklekar: 2 554 svenska och 1 794 engelska delar, beställda i fem delar. Sedan Blomkampen | **Görs av Claude, inte av ChatGPT.** Svenska 002 och 003 klara (2 000), 004 pågår, engelska 001 i kö, 002 efter det. Uttalsrättelser i `azure-sv-005` |
+| 13 | Azure: resten av svenska och engelska | Språklekar: 2 554 svenska och 1 794 engelska delar, beställda i fem delar. Sedan Blomkampen | **Görs av Claude, inte av ChatGPT.** **Alla fem är tillverkade 26/12.** 2 556 svenska är i spelet, resten (554 svenska och 1 794 engelska) testas i #841. 862 027 av 1 000 000 tecken använda i december. Uttalsrättelser i `azure-sv-005` |
 | 14 | Uttalslista till Azure. Läs beställningarna `content/audio-orders/azure-sv-002`, `-003`, `-004` och `azure-en-001`, `-002` på grenen `audio/bestallningar-20261226`. Lista bara texter som en datorröst kan läsa fel: ord med två uttal (till exempel bow, lead, tear), lånord, förkortningar och namn. Skriv rätt uttal i IPA. Skriv också IPA för de lösa stavelserna i Sätt ihop ord, som ka-nin och ba-nan | 4 348 texter, bara de osäkra | **KLAR 26/12.** 289 poster granskade av Claude. 38 lösa stavelser och 22 ord med fel- eller dubbeluttal beställs med IPA. Övriga läser Azure som vanligt. Gör inte om |
 
 Svenskans antal är riktmärken, inte krav. En engelsk övning ska fungera på engelska och får inte vara en översättning av ett svenskt ljud, rim eller en svensk stavelse. Hellre färre och rätt.
@@ -145,6 +145,19 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 - En ny övning läser hela meningen första gången i en kategori ("Vad är det som låter?" och ljudet). Sedan spelas bara ljudet eller orden, tills kategorin byts.
 - **Hör-knappen läser alltid hela meningen och ljudet.** Så är det i spelet. Ändra det inte. Grenen `design/hor-kort-20261226` används inte.
 
+## Svarsrutorna i Språklekar (Joakim 26 december kl. 16.39)
+
+- Rutorna "Rätt!" och "Försök igen!" bredvid Hör tas bort (#842). Blomman visar glad eller ledsen min. Den tryckta bilden blir grön vid rätt svar och gul vid fel.
+
+## Dela med länk och QR-kod (Joakim 26 december kl. 16.43)
+
+Alla lägen ska gå att dela, inte bara Blomkampen. Bilder visas för Joakim innan något går in.
+
+- [ ] Blomkampen: språk, kategorier och svårighetsgrad (kategorier går redan)
+- [ ] Språklekar: övning, språk och nivå. Mottagaren kommer direkt till övningen. Äldre arbete finns i #759, läs det först
+- [ ] Teckenspråk: handalfabetet, vanliga tecken eller båda
+- [ ] Samma delaknapp på alla ställen
+
 ## Filmer och förklaringar (Joakim 26 december kl. 16.07)
 
 Ska göras när allt annat beslutat material är inne och den bestämda utbyggnaden har börjat. Texter, bilder och manus visas för Joakim innan något byts.
@@ -169,10 +182,10 @@ Ska göras när allt annat beslutat material är inne och den bestämda utbyggna
 |---|---:|---:|
 | Vanliga ord | 1 357 | 1 085 |
 | Nybörjare | 150 | 50 |
-| Börjar annorlunda | 113 | 16 |
-| Ta bort en del av ordet | 181 | 18 |
-| Räkna ord i meningen | 632 | 132 |
-| Räkna stavelser | 635 | 140 |
+| Börjar annorlunda | 113 | 113 |
+| Ta bort en del av ordet | 181 | 181 |
+| Räkna ord i meningen | 632 | 632 |
+| Räkna stavelser | 635 | 635 |
 | Rim | 1 089 | 1 024 |
 | Slutljud | 1 146 | 1 096 |
 | Vad är det som låter | 19 | 19 |
