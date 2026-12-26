@@ -84,6 +84,8 @@ describe("approved recordings", () => {
   it("finds only the exact text in the right language", () => {
     const list = { effects: {}, speech: { sv: { "vad rimmar på? … brygga": "/ljud/b.mp3" } } };
     expect(recordedSpeech(" Vad rimmar på? … Brygga", "sv", list)).toBe("/ljud/b.mp3");
+    expect(recordedSpeech("Vad rimmar på? … Brygga", "sv", { effects: {}, speech: { sv: {} } })).toBeUndefined();
+    expect(recordedSpeech("Banan.", "sv", { effects: {}, speech: { sv: { banan: "/ljud/banan.mp3" } } })).toBe("/ljud/banan.mp3");
     expect(recordedSpeech("brygga", "sv", list)).toBeUndefined();
     expect(recordedSpeech("Vad rimmar på? … brygga", "en", list)).toBeUndefined();
     expect(recordedSpeech("constructor", "sv", list)).toBeUndefined();
