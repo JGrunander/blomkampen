@@ -28,7 +28,7 @@ it('retains explicit positions and distinct alternatives in all5306 memory seque
 it('keeps corrected boat names in the shared contrast family and unrelated objects independent',()=>{
  for(const who of ['man','woman','person'])expect(englishPictureContrastKey(who+' rowing a boat')).toBe(englishPictureContrastKey('boat'));
  expect(englishPictureContrastKey('computer mouse')).not.toBe(englishPictureContrastKey('mouse'));
- const main=playableSoundRounds('en','all');expect(main).toHaveLength(4597);
+ const main=playableSoundRounds('en','all');expect(main).toHaveLength(6127);
  for(const r of main)if(r[2].length)expect(new Set(r[2].map(englishPictureContrastKey)).size).toBe(3);
- expect(playableSoundRounds('en','listen')).toHaveLength(13);
+ expect(playableSoundRounds('en','listen')).toHaveLength(19);
 });

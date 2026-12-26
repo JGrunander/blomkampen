@@ -19,5 +19,7 @@ it('retains all explicit memory positions after replacing multiword image names'
 });
 it('keeps the expanded English course and separate13-sound activity available',()=>{
  const main=playableSoundRounds('en','all'),listen=playableSoundRounds('en','listen');
- expect(main).toHaveLength(4597);expect(listen).toHaveLength(13);expect(listen.some(r=>r[3]?.clip==='snowstorm')).toBe(true);
+ expect(main).toHaveLength(6127);expect(listen).toHaveLength(19);
+ // The owner removed the unclear snowstorm sound.
+ expect(listen.some(r=>r[3]?.clip==='snowstorm')).toBe(false);
 });

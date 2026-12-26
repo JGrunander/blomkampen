@@ -1,3 +1,4 @@
+import {isEnglishAddedRound} from '@/content/englishSoundPlayAdditions';
 import {describe, expect, it} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {englishCountSource as source} from '@/content/englishListeningPath';
@@ -41,7 +42,7 @@ it('keeps every compound grounded in two explicit spoken parts and a distinct im
 });
 
 it('tests spoken endings rather than final letters across the entire generated bank',()=>{
-  const bank=playableSoundRounds('en','ending'), finals:Record<string,string>=source.finalSounds;
+  const bank=playableSoundRounds('en','ending').filter(round=>!isEnglishAddedRound(round)), finals:Record<string,string>=source.finalSounds;
   expect(source.ending).toHaveLength(96);expect(bank).toHaveLength(1096);
   for(const round of bank) {
     const cue=round[0].match(/as (.+)\?$/)![1];
@@ -71,8 +72,8 @@ it('separates English memory and preserves explicit sequence positions',()=>{
   for(const [,answer,choices,activity] of memory){expect(activity?.sequence).toHaveLength(3);expect(activity!.sequence![activity!.position!]).toBe(answer);expect(choices).toContain(answer);}
   const main=playableSoundRounds('en','all');
   expect(main.every(r=>!r[3]?.sequence)).toBe(true);
-  expect(new Set(main.map(soundRoundIdentity)).size).toBe(716);
-  expect(createSoundPlayDeck(main,'all',()=>0)).toHaveLength(716);
+  expect(new Set(main.map(soundRoundIdentity)).size).toBe(2126);
+  expect(createSoundPlayDeck(main,'all',()=>0)).toHaveLength(2126);
   expect(new Set(englishModes.map(m=>m.value))).toContain('memory');
 });
 
@@ -83,6 +84,6 @@ it('exhausts English base identities once and orders the course by oral counts',
     expect(deck.length).toBe(new Set(bank.map(soundRoundIdentity)).size);
   }
   const course=createSoundPlayDeck(playableSoundRounds('en','course'),'course',()=>0.37);
-  expect(course.map(soundRoundStage).filter((s,i,a)=>!i||s!==a[i-1])).toEqual(['listen','rhyme','sentence','syllables','compounds','onset','ending']);
+  expect(course.map(soundRoundStage).filter((s,i,a)=>!i||s!==a[i-1])).toEqual(['listen','rhyme','sentence','syllables','compounds','removePart','onset','oddOnset','ending']);
   for(const unit of ['words','syllables']) {const counts=course.filter(r=>r[3]?.unit===unit).map(r=>r[3]!.taps!);expect(counts).toEqual([...counts].sort((a,b)=>a-b));}
 });
