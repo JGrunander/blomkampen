@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const test=require('node:test');
 const {spawnSync}=require('node:child_process');
-const {hasImageProbe,imageEvidence,matchesImageSource,validImageReceipt,reconcileImageProduction,origin,routes}=require('./central-image-production.cjs');
+const {compactImageReceipt,expandImageReceipt,hasImageProbe,imageEvidence,matchesImageSource,validImageReceipt,reconcileImageProduction,origin,routes}=require('./central-image-production.cjs');
 const {findPublishedSource,isExactSource,validateImages}=require('./central-image-browser.cjs');
 const {nextPackage}=require('./central-publication.cjs');
 const fixed=c=>c.repeat(40),main=fixed('a'),base=fixed('b'),head=fixed('c'),tree=fixed('d');
@@ -59,8 +59,9 @@ test('multi-image receipt records each hash, mapping and game answer on both rou
   const f=fixture();assert.equal((await reconcileImageProduction(f)).state,'image-production-verified');
   assert.equal(f.writes(),1);assert.equal(f.probes(),1);
   const q=JSON.parse((await f.readQueue()).body.match(/```json\n([\s\S]*?)\n```/)[1]);
-  assert.equal(q.packages[0].production.images.length,images.length);
-  assert.equal(q.packages[0].production.probes.length,images.length*routes.length);
+  const complete=expandImageReceipt(q.packages[0]).production;
+  assert.equal(complete.images.length,images.length);
+  assert.equal(complete.probes.length,images.length*routes.length);
   assert.equal(validImageReceipt(q.packages[0]),true);assert.equal(nextPackage(q),undefined);
   assert.equal((await reconcileImageProduction(f)).state,'image-production-no-pending-merge');
   assert.equal(f.writes(),1);
@@ -164,4 +165,50 @@ test('a picture is never confused with another picture whose name starts the sam
   assert.equal(findPublishedSource([code],mouse,origin),origin+'/assets/spraklekar-mouse-Q1w2E3r4.webp');
   assert.throws(()=>findPublishedSource([code,'spraklekar-mouse-00000000.webp'],mouse,origin),/exactly once/);
   assert.throws(()=>findPublishedSource([''],mouse,origin),/exactly once/);
+});
+
+const {LIMIT,serializeQueue}=require('./central-queue-format.cjs');
+test('the queue text is read back exactly, one package per line',()=>{
+  for(const queue of [{schemaVersion:1,packages:[{id:'a',text:'rad\nrad'},{id:'b'}]},{packages:[]}])assert.deepEqual(JSON.parse(serializeQueue(queue)),queue);
+  assert.equal(serializeQueue({schemaVersion:1,packages:[{id:'a'},{id:'b'}]}).split('\n').length,4);
+});
+function receipt(count,uses=['correct-answer','alternative','published-file']){
+  const rows=Array.from({length:count},(_,i)=>({id:'picture-name-'+i,kind:'images',scope:'shared',
+    target:`src/assets/bornholmslek/bildbank/spraklekar-picture-name-${i}.webp`,sha256:String(i%10).repeat(64)}));
+  const files=rows.map((row,i)=>({path:row.target,before:null,after:fixed(String(i%10))}));
+  const contentIds=rows.map(row=>'images:shared:'+row.id),served=fixed('e');
+  return {id:'asset-intake-x',pr:820,head,state:'published',contentIds,materialEvidence:rows,integrationManifest:{kind:'file-delta',files},
+    production:{kind:'image-browser-production',pr:820,head,merge:main,successor:{commit:served,ancestor:main,qaRun:9,files:files.map(f=>({path:f.path,sha:f.after}))},
+      servedBefore:served,servedAfter:served,contentIds,images:rows.map(({id,target,sha256})=>({id,target,sha256})),runId:7,
+      probes:routes.flatMap(route=>rows.map((row,i)=>{const shownAs=uses[i%uses.length];return {route,commit:served,id:row.id,target:row.target,sha256:row.sha256,
+        src:origin+`/assets/spraklekar-${row.id}-A_b-${i}xyz.webp`,visible:shownAs!=='published-file',answeredCorrectly:shownAs==='correct-answer',shownAs}}))}};
+}
+test('a short receipt keeps every fact of the complete one, and the largest package fits beside the history',()=>{
+  const complete=receipt(75),short=compactImageReceipt(complete);
+  assert(validImageReceipt(complete)&&validImageReceipt(short));
+  assert.deepEqual(expandImageReceipt(short).production,complete.production);
+  const added=JSON.stringify(short.production).length;
+  assert(added<7000,String(added));
+  assert(JSON.stringify(complete.production).length>LIMIT);
+});
+test('a short receipt is refused after any change',()=>{
+  const change=edit=>{const item=structuredClone(compactImageReceipt(receipt(4)));edit(item);return validImageReceipt(item)};
+  assert.equal(change(()=>{}),true);
+  for(const [name,edit] of Object.entries({
+    'another published file':i=>{i.production.shown['/']['picture-name-0']='c-other'},
+    'another way it was shown':i=>{i.production.shown['/']['picture-name-0']=i.production.shown['/']['picture-name-0'].replace('c','a')},
+    'a missing picture':i=>{delete i.production.shown['/']['picture-name-1']},
+    'an extra picture':i=>{i.production.shown['/'].extra='c-abc'},
+    'a missing route':i=>{delete i.production.shown['/dela/spraklekar']},
+    'another picture hash':i=>{i.materialEvidence[0].sha256='f'.repeat(64)},
+    'another file':i=>{i.integrationManifest.files[0].after=fixed('f')},
+    'another merge':i=>{i.production.merge=fixed('f')},
+    'another run':i=>{i.production.runId=8},
+    'another served version':i=>{i.production.servedAfter=fixed('f')},
+    'another pull request':i=>{i.pr=821},
+    'no fingerprint':i=>{delete i.production.fingerprint},
+    'a contradicting copy':i=>{i.production.images=[]},
+    'an unknown format':i=>{i.production.format=3},
+    'an unsafe name':i=>{i.production.shown['/']['picture-name-0']='c/../x'},
+  }))assert.equal(change(edit),false,name);
 });
