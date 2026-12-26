@@ -87,7 +87,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       }
       expect(task,"a real selected source cue in the actual game queue").toBeTruthy();
       const row=task!;
-      await expect.poll(async()=>normal((await calls()).at(-1)?.text??"")).toBe(normal('Vilket slutar med samma ljud? … '+row.cueWord));
+      await expect.poll(async()=>normal((await calls()).at(-1)?.text??"")).toBe(normal(row.cueWord));
       const cards=sound.locator(".sound-play-picture-card");
       const labels=async()=>cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-label")));
       const beforeLabels=await labels();

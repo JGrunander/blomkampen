@@ -80,7 +80,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
     const replayStart=(await calls()).length;
     await hear.click();
     await expect.poll(async()=> (await calls()).length).toBeGreaterThan(replayStart);
-    expect((await calls()).at(-1)!.text).toBe(row.visibleQuestion+" … "+row.spokenSequence.join(" … "));
+    expect((await calls()).at(-1)!.text).toBe(row.spokenSequence.join(" … "));
     await expect(cards).toHaveCount(3);
     const labels=await cards.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-label")||""));
     const names=labels.map(norm);

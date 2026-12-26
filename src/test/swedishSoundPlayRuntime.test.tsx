@@ -160,7 +160,7 @@ it("announces a new rhyme while keeping its target word out of the heading", asy
   const target = initial.slice(intro.length);
   expect(target).toMatch(/\S/u);
   hear("sv","rhyme");
-  await waitFor(() => expect(vi.mocked(speakText).mock.lastCall?.[0]).toBe(initial));
+  await waitFor(() => expect(vi.mocked(speakText).mock.lastCall?.[0]).toBe(target));
   const calls = vi.mocked(speakText).mock.calls.length;
   fireEvent.click(screen.getByRole("button", { name: "Nästa" }));
   await waitFor(() => expect(vi.mocked(speakText).mock.calls.length).toBeGreaterThan(calls));

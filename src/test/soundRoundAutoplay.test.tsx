@@ -116,14 +116,15 @@ it('ignores a late failure of an introduction after the child has advanced',asyn
  expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([shortSoundPrompt(rounds[1],'sv'),'sv']);
 });
 
-for(const language of languages)it(language+': manual Hör replays the full instruction, while Next remains short',async()=>{
+for(const language of languages)it(language+': after the first question both Hör and Next play only the words',async()=>{
  const rounds=playableSoundRounds(language,'rhyme');
  render(<SwedishSoundPlay language={language} trainingMode="rhyme"/>);
  await act(async()=>{});next(language);await act(async()=>{});
  const cue=shortSoundPrompt(rounds[1],language);
  expect(cue).toBeTruthy();expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([cue,language]);
  fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound(language,rounds[1],'rhyme')}));await act(async()=>{});
- expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([questionForSoundRound(language,rounds[1],'rhyme')+' … '+cue,language]);
+ expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([cue,language]);
+ expect(vi.mocked(speakText).mock.calls.filter(([text])=>text.startsWith(questionForSoundRound(language,rounds[1],'rhyme')))).toHaveLength(1);
 });
 it('uses only selected category decks and keeps consecutive tasks short',async()=>{
  const selection=[{mode:'rhyme' as const},{mode:'onset' as const}];
