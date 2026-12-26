@@ -1,0 +1,2456 @@
+{
+  "packageId": "sv-compounds-20261226-04",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+  "sourceRuntime": {
+    "path": "src/content/swedishListeningPath.ts",
+    "blob": "76874d1e40fab261a9dfeef524a4a6ddfa142d43",
+    "field": "examples.compounds"
+  },
+  "additionalRuntime": {
+    "path": "src/content/soundPlayAdaptive.ts",
+    "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+    "field": "syllableTasks"
+  },
+  "pictureBank": {
+    "path": "src/content/swedishListeningPictures.json",
+    "blob": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "allowedWordsRef": "nav/arbetslista",
+    "allowedWordsPath": "docs/spraklekar/ord-med-bild-sv.json",
+    "allowedWordsBlob": "976fe1210552422442d000f36cf24280233eb3da"
+  },
+  "sourceInventory": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+    "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff"
+  },
+  "notes": [
+    "LILLA LISTAN rad 2; 50 uppgifter redan på sv-compounds-20261226-01 från en annan :46-körning. Detta paket innehåller bara nya målord, inte dessa 50 eller befintliga 66. Claude bör särskilt granska igelkott i paket 01 (igel + kott är inte två vanliga fria ord; överväg att stoppa den). Mode compounds i svenska spelet omfattar sammansättningar och uttryckliga stavelseuppgifter. Kontroll på redaktionell nivå, ingen syntes/ljudprov. Claude granskar lösa stavelser och faktiska bildfacit före import."
+  ],
+  "exercises": [
+    {
+      "id": "sv-compounds-nav-20261226-151",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "ballong",
+        "bal|long",
+        "regn",
+        "penna"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "bal + long",
+      "answer": "ballong",
+      "options": [
+        "ballong",
+        "regn",
+        "penna"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "bal och long bildar ballong.",
+      "spokenPrompt": "Sätt ihop stavelserna. bal … long",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "ballong",
+        [
+          "ballong",
+          "regn",
+          "penna"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "bal och long bildar ballong.",
+          "spokenSegments": [
+            "bal",
+            "long"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "ballong",
+        "bal|long",
+        "regn",
+        "penna"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "bal",
+        "long"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-152",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av te och kanna?",
+        "tekanna",
+        "gås",
+        "haj"
+      ],
+      "question": "Vilket ord får du av te och kanna?",
+      "cue": "te + kanna",
+      "answer": "tekanna",
+      "options": [
+        "gås",
+        "tekanna",
+        "haj"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "te och kanna bildar tekanna.",
+      "spokenPrompt": "Vilket ord får du av te och kanna?",
+      "round": [
+        "Vilket ord får du av te och kanna?",
+        "tekanna",
+        [
+          "gås",
+          "tekanna",
+          "haj"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "te och kanna bildar tekanna."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av te och kanna?",
+        "tekanna",
+        "gås",
+        "haj"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "te",
+        "kanna"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-153",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "present",
+        "pre|sent",
+        "hus",
+        "glasögon"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "pre + sent",
+      "answer": "present",
+      "options": [
+        "hus",
+        "glasögon",
+        "present"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "pre och sent bildar present.",
+      "spokenPrompt": "Sätt ihop stavelserna. pre … sent",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "present",
+        [
+          "hus",
+          "glasögon",
+          "present"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "pre och sent bildar present.",
+          "spokenSegments": [
+            "pre",
+            "sent"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "present",
+        "pre|sent",
+        "hus",
+        "glasögon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "pre",
+        "sent"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-154",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av tegel och sten?",
+        "tegelsten",
+        "bok",
+        "hus"
+      ],
+      "question": "Vilket ord får du av tegel och sten?",
+      "cue": "tegel + sten",
+      "answer": "tegelsten",
+      "options": [
+        "tegelsten",
+        "bok",
+        "hus"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tegel och sten bildar tegelsten.",
+      "spokenPrompt": "Vilket ord får du av tegel och sten?",
+      "round": [
+        "Vilket ord får du av tegel och sten?",
+        "tegelsten",
+        [
+          "tegelsten",
+          "bok",
+          "hus"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "tegel och sten bildar tegelsten."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av tegel och sten?",
+        "tegelsten",
+        "bok",
+        "hus"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "tegel",
+        "sten"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-155",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "hard",
+        "helikopter",
+        "he|li|kop|ter",
+        "hus",
+        "groda"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "he + li + kop + ter",
+      "answer": "helikopter",
+      "options": [
+        "hus",
+        "helikopter",
+        "groda"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "he och li och kop och ter bildar helikopter.",
+      "spokenPrompt": "Sätt ihop stavelserna. he … li … kop … ter",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "helikopter",
+        [
+          "hus",
+          "helikopter",
+          "groda"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "hard",
+          "answerExplanation": "he och li och kop och ter bildar helikopter.",
+          "spokenSegments": [
+            "he",
+            "li",
+            "kop",
+            "ter"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "hard",
+        "helikopter",
+        "he|li|kop|ter",
+        "hus",
+        "groda"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "he",
+        "li",
+        "kop",
+        "ter"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-156",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av tomte och mor?",
+        "tomtemor",
+        "lampa",
+        "sax"
+      ],
+      "question": "Vilket ord får du av tomte och mor?",
+      "cue": "tomte + mor",
+      "answer": "tomtemor",
+      "options": [
+        "lampa",
+        "sax",
+        "tomtemor"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "tomte och mor bildar tomtemor.",
+      "spokenPrompt": "Vilket ord får du av tomte och mor?",
+      "round": [
+        "Vilket ord får du av tomte och mor?",
+        "tomtemor",
+        [
+          "lampa",
+          "sax",
+          "tomtemor"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "tomte och mor bildar tomtemor."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av tomte och mor?",
+        "tomtemor",
+        "lampa",
+        "sax"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "tomte",
+        "mor"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-157",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "traktor",
+        "trak|tor",
+        "nyckel",
+        "tiger"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "trak + tor",
+      "answer": "traktor",
+      "options": [
+        "traktor",
+        "nyckel",
+        "tiger"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "trak och tor bildar traktor.",
+      "spokenPrompt": "Sätt ihop stavelserna. trak … tor",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "traktor",
+        [
+          "traktor",
+          "nyckel",
+          "tiger"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "trak och tor bildar traktor.",
+          "spokenSegments": [
+            "trak",
+            "tor"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "traktor",
+        "trak|tor",
+        "nyckel",
+        "tiger"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "trak",
+        "tor"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-158",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av tråd och buss?",
+        "trådbuss",
+        "elefant",
+        "sko"
+      ],
+      "question": "Vilket ord får du av tråd och buss?",
+      "cue": "tråd + buss",
+      "answer": "trådbuss",
+      "options": [
+        "elefant",
+        "trådbuss",
+        "sko"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "tråd och buss bildar trådbuss.",
+      "spokenPrompt": "Vilket ord får du av tråd och buss?",
+      "round": [
+        "Vilket ord får du av tråd och buss?",
+        "trådbuss",
+        [
+          "elefant",
+          "trådbuss",
+          "sko"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "tråd och buss bildar trådbuss."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av tråd och buss?",
+        "trådbuss",
+        "elefant",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "tråd",
+        "buss"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-159",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "hard",
+        "ambulans",
+        "am|bu|lans",
+        "banan",
+        "haj"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "am + bu + lans",
+      "answer": "ambulans",
+      "options": [
+        "banan",
+        "haj",
+        "ambulans"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "am och bu och lans bildar ambulans.",
+      "spokenPrompt": "Sätt ihop stavelserna. am … bu … lans",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "ambulans",
+        [
+          "banan",
+          "haj",
+          "ambulans"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "hard",
+          "answerExplanation": "am och bu och lans bildar ambulans.",
+          "spokenSegments": [
+            "am",
+            "bu",
+            "lans"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "hard",
+        "ambulans",
+        "am|bu|lans",
+        "banan",
+        "haj"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "am",
+        "bu",
+        "lans"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-160",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av troll och spö?",
+        "trollspö",
+        "trumma",
+        "nyckel"
+      ],
+      "question": "Vilket ord får du av troll och spö?",
+      "cue": "troll + spö",
+      "answer": "trollspö",
+      "options": [
+        "trollspö",
+        "trumma",
+        "nyckel"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "troll och spö bildar trollspö.",
+      "spokenPrompt": "Vilket ord får du av troll och spö?",
+      "round": [
+        "Vilket ord får du av troll och spö?",
+        "trollspö",
+        [
+          "trollspö",
+          "trumma",
+          "nyckel"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "troll och spö bildar trollspö."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av troll och spö?",
+        "trollspö",
+        "trumma",
+        "nyckel"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "troll",
+        "spö"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-161",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "släde",
+        "slä|de",
+        "räv",
+        "sol"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "slä + de",
+      "answer": "släde",
+      "options": [
+        "räv",
+        "släde",
+        "sol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "slä och de bildar släde.",
+      "spokenPrompt": "Sätt ihop stavelserna. slä … de",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "släde",
+        [
+          "räv",
+          "släde",
+          "sol"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "slä och de bildar släde.",
+          "spokenSegments": [
+            "slä",
+            "de"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "släde",
+        "slä|de",
+        "räv",
+        "sol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "slä",
+        "de"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-162",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av trä och stock?",
+        "trästock",
+        "sax",
+        "cykel"
+      ],
+      "question": "Vilket ord får du av trä och stock?",
+      "cue": "trä + stock",
+      "answer": "trästock",
+      "options": [
+        "sax",
+        "cykel",
+        "trästock"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "trä och stock bildar trästock.",
+      "spokenPrompt": "Vilket ord får du av trä och stock?",
+      "round": [
+        "Vilket ord får du av trä och stock?",
+        "trästock",
+        [
+          "sax",
+          "cykel",
+          "trästock"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "trä och stock bildar trästock."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av trä och stock?",
+        "trästock",
+        "sax",
+        "cykel"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "trä",
+        "stock"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-163",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "kanot",
+        "ka|not",
+        "väska",
+        "lampa"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "ka + not",
+      "answer": "kanot",
+      "options": [
+        "kanot",
+        "väska",
+        "lampa"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ka och not bildar kanot.",
+      "spokenPrompt": "Sätt ihop stavelserna. ka … not",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "kanot",
+        [
+          "kanot",
+          "väska",
+          "lampa"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "ka och not bildar kanot.",
+          "spokenSegments": [
+            "ka",
+            "not"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "kanot",
+        "ka|not",
+        "väska",
+        "lampa"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "ka",
+        "not"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-164",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av tre och klöver?",
+        "treklöver",
+        "katt",
+        "gås"
+      ],
+      "question": "Vilket ord får du av tre och klöver?",
+      "cue": "tre + klöver",
+      "answer": "treklöver",
+      "options": [
+        "katt",
+        "treklöver",
+        "gås"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "tre och klöver bildar treklöver.",
+      "spokenPrompt": "Vilket ord får du av tre och klöver?",
+      "round": [
+        "Vilket ord får du av tre och klöver?",
+        "treklöver",
+        [
+          "katt",
+          "treklöver",
+          "gås"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "tre och klöver bildar treklöver."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av tre och klöver?",
+        "treklöver",
+        "katt",
+        "gås"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "tre",
+        "klöver"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-165",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "färja",
+        "fär|ja",
+        "päron",
+        "sko"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "fär + ja",
+      "answer": "färja",
+      "options": [
+        "päron",
+        "sko",
+        "färja"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "fär och ja bildar färja.",
+      "spokenPrompt": "Sätt ihop stavelserna. fär … ja",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "färja",
+        [
+          "päron",
+          "sko",
+          "färja"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "fär och ja bildar färja.",
+          "spokenSegments": [
+            "fär",
+            "ja"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "färja",
+        "fär|ja",
+        "päron",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "fär",
+        "ja"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-166",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av tunn och bröd?",
+        "tunnbröd",
+        "flygplan",
+        "räv"
+      ],
+      "question": "Vilket ord får du av tunn och bröd?",
+      "cue": "tunn + bröd",
+      "answer": "tunnbröd",
+      "options": [
+        "tunnbröd",
+        "flygplan",
+        "räv"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tunn och bröd bildar tunnbröd.",
+      "spokenPrompt": "Vilket ord får du av tunn och bröd?",
+      "round": [
+        "Vilket ord får du av tunn och bröd?",
+        "tunnbröd",
+        [
+          "tunnbröd",
+          "flygplan",
+          "räv"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "tunn och bröd bildar tunnbröd."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av tunn och bröd?",
+        "tunnbröd",
+        "flygplan",
+        "räv"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "tunn",
+        "bröd"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-167",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "hard",
+        "ankare",
+        "an|ka|re",
+        "ko",
+        "tiger"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "an + ka + re",
+      "answer": "ankare",
+      "options": [
+        "ko",
+        "ankare",
+        "tiger"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "an och ka och re bildar ankare.",
+      "spokenPrompt": "Sätt ihop stavelserna. an … ka … re",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "ankare",
+        [
+          "ko",
+          "ankare",
+          "tiger"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "hard",
+          "answerExplanation": "an och ka och re bildar ankare.",
+          "spokenSegments": [
+            "an",
+            "ka",
+            "re"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "hard",
+        "ankare",
+        "an|ka|re",
+        "ko",
+        "tiger"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "an",
+        "ka",
+        "re"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-168",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av tunnel och bana?",
+        "tunnelbana",
+        "boll",
+        "hund"
+      ],
+      "question": "Vilket ord får du av tunnel och bana?",
+      "cue": "tunnel + bana",
+      "answer": "tunnelbana",
+      "options": [
+        "boll",
+        "hund",
+        "tunnelbana"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "tunnel och bana bildar tunnelbana.",
+      "spokenPrompt": "Vilket ord får du av tunnel och bana?",
+      "round": [
+        "Vilket ord får du av tunnel och bana?",
+        "tunnelbana",
+        [
+          "boll",
+          "hund",
+          "tunnelbana"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "tunnel och bana bildar tunnelbana."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av tunnel och bana?",
+        "tunnelbana",
+        "boll",
+        "hund"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "tunnel",
+        "bana"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-169",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "kyrka",
+        "kyr|ka",
+        "smör",
+        "trumma"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "kyr + ka",
+      "answer": "kyrka",
+      "options": [
+        "kyrka",
+        "smör",
+        "trumma"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kyr och ka bildar kyrka.",
+      "spokenPrompt": "Sätt ihop stavelserna. kyr … ka",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "kyrka",
+        [
+          "kyrka",
+          "smör",
+          "trumma"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "kyr och ka bildar kyrka.",
+          "spokenSegments": [
+            "kyr",
+            "ka"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "kyrka",
+        "kyr|ka",
+        "smör",
+        "trumma"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "kyr",
+        "ka"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-170",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av tvätt och svamp?",
+        "tvättsvamp",
+        "sol",
+        "lampa"
+      ],
+      "question": "Vilket ord får du av tvätt och svamp?",
+      "cue": "tvätt + svamp",
+      "answer": "tvättsvamp",
+      "options": [
+        "sol",
+        "tvättsvamp",
+        "lampa"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "tvätt och svamp bildar tvättsvamp.",
+      "spokenPrompt": "Vilket ord får du av tvätt och svamp?",
+      "round": [
+        "Vilket ord får du av tvätt och svamp?",
+        "tvättsvamp",
+        [
+          "sol",
+          "tvättsvamp",
+          "lampa"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "tvätt och svamp bildar tvättsvamp."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av tvätt och svamp?",
+        "tvättsvamp",
+        "sol",
+        "lampa"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "tvätt",
+        "svamp"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-171",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "skola",
+        "sko|la",
+        "regn",
+        "flygplan"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "sko + la",
+      "answer": "skola",
+      "options": [
+        "regn",
+        "flygplan",
+        "skola"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "sko och la bildar skola.",
+      "spokenPrompt": "Sätt ihop stavelserna. sko … la",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "skola",
+        [
+          "regn",
+          "flygplan",
+          "skola"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "sko och la bildar skola.",
+          "spokenSegments": [
+            "sko",
+            "la"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "skola",
+        "sko|la",
+        "regn",
+        "flygplan"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "sko",
+        "la"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-172",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av tåg och station?",
+        "tågstation",
+        "banan",
+        "båt"
+      ],
+      "question": "Vilket ord får du av tåg och station?",
+      "cue": "tåg + station",
+      "answer": "tågstation",
+      "options": [
+        "tågstation",
+        "banan",
+        "båt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tåg och station bildar tågstation.",
+      "spokenPrompt": "Vilket ord får du av tåg och station?",
+      "round": [
+        "Vilket ord får du av tåg och station?",
+        "tågstation",
+        [
+          "tågstation",
+          "banan",
+          "båt"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "tåg och station bildar tågstation."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av tåg och station?",
+        "tågstation",
+        "banan",
+        "båt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "tåg",
+        "station"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-173",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "fabrik",
+        "fa|brik",
+        "tomat",
+        "fågel"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "fa + brik",
+      "answer": "fabrik",
+      "options": [
+        "tomat",
+        "fabrik",
+        "fågel"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "fa och brik bildar fabrik.",
+      "spokenPrompt": "Sätt ihop stavelserna. fa … brik",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "fabrik",
+        [
+          "tomat",
+          "fabrik",
+          "fågel"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "fa och brik bildar fabrik.",
+          "spokenSegments": [
+            "fa",
+            "brik"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "fabrik",
+        "fa|brik",
+        "tomat",
+        "fågel"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "fa",
+        "brik"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-174",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av tåg och vagn?",
+        "tågvagn",
+        "haj",
+        "elefant"
+      ],
+      "question": "Vilket ord får du av tåg och vagn?",
+      "cue": "tåg + vagn",
+      "answer": "tågvagn",
+      "options": [
+        "haj",
+        "elefant",
+        "tågvagn"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "tåg och vagn bildar tågvagn.",
+      "spokenPrompt": "Vilket ord får du av tåg och vagn?",
+      "round": [
+        "Vilket ord får du av tåg och vagn?",
+        "tågvagn",
+        [
+          "haj",
+          "elefant",
+          "tågvagn"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "tåg och vagn bildar tågvagn."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av tåg och vagn?",
+        "tågvagn",
+        "haj",
+        "elefant"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "tåg",
+        "vagn"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-175",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "vulkan",
+        "vul|kan",
+        "tiger",
+        "katt"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "vul + kan",
+      "answer": "vulkan",
+      "options": [
+        "vulkan",
+        "tiger",
+        "katt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "vul och kan bildar vulkan.",
+      "spokenPrompt": "Sätt ihop stavelserna. vul … kan",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "vulkan",
+        [
+          "vulkan",
+          "tiger",
+          "katt"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "vul och kan bildar vulkan.",
+          "spokenSegments": [
+            "vul",
+            "kan"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "vulkan",
+        "vul|kan",
+        "tiger",
+        "katt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "vul",
+        "kan"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-176",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av vatten och buffel?",
+        "vattenbuffel",
+        "fisk",
+        "trumma"
+      ],
+      "question": "Vilket ord får du av vatten och buffel?",
+      "cue": "vatten + buffel",
+      "answer": "vattenbuffel",
+      "options": [
+        "fisk",
+        "vattenbuffel",
+        "trumma"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "vatten och buffel bildar vattenbuffel.",
+      "spokenPrompt": "Vilket ord får du av vatten och buffel?",
+      "round": [
+        "Vilket ord får du av vatten och buffel?",
+        "vattenbuffel",
+        [
+          "fisk",
+          "vattenbuffel",
+          "trumma"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "vatten och buffel bildar vattenbuffel."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av vatten och buffel?",
+        "vattenbuffel",
+        "fisk",
+        "trumma"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "vatten",
+        "buffel"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-177",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "kaktus",
+        "kak|tus",
+        "stol",
+        "tomat"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "kak + tus",
+      "answer": "kaktus",
+      "options": [
+        "stol",
+        "tomat",
+        "kaktus"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "kak och tus bildar kaktus.",
+      "spokenPrompt": "Sätt ihop stavelserna. kak … tus",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "kaktus",
+        [
+          "stol",
+          "tomat",
+          "kaktus"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "kak och tus bildar kaktus.",
+          "spokenSegments": [
+            "kak",
+            "tus"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "kaktus",
+        "kak|tus",
+        "stol",
+        "tomat"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "kak",
+        "tus"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-178",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av video och kamera?",
+        "videokamera",
+        "groda",
+        "glass"
+      ],
+      "question": "Vilket ord får du av video och kamera?",
+      "cue": "video + kamera",
+      "answer": "videokamera",
+      "options": [
+        "videokamera",
+        "groda",
+        "glass"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "video och kamera bildar videokamera.",
+      "spokenPrompt": "Vilket ord får du av video och kamera?",
+      "round": [
+        "Vilket ord får du av video och kamera?",
+        "videokamera",
+        [
+          "videokamera",
+          "groda",
+          "glass"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "video och kamera bildar videokamera."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av video och kamera?",
+        "videokamera",
+        "groda",
+        "glass"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "video",
+        "kamera"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-179",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "blomma",
+        "blom|ma",
+        "tvål",
+        "banan"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "blom + ma",
+      "answer": "blomma",
+      "options": [
+        "tvål",
+        "blomma",
+        "banan"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "blom och ma bildar blomma.",
+      "spokenPrompt": "Sätt ihop stavelserna. blom … ma",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "blomma",
+        [
+          "tvål",
+          "blomma",
+          "banan"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "blom och ma bildar blomma.",
+          "spokenSegments": [
+            "blom",
+            "ma"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "blomma",
+        "blom|ma",
+        "tvål",
+        "banan"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "blom",
+        "ma"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-180",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av vild och svin?",
+        "vildsvin",
+        "glasögon",
+        "båt"
+      ],
+      "question": "Vilket ord får du av vild och svin?",
+      "cue": "vild + svin",
+      "answer": "vildsvin",
+      "options": [
+        "glasögon",
+        "båt",
+        "vildsvin"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "vild och svin bildar vildsvin.",
+      "spokenPrompt": "Vilket ord får du av vild och svin?",
+      "round": [
+        "Vilket ord får du av vild och svin?",
+        "vildsvin",
+        [
+          "glasögon",
+          "båt",
+          "vildsvin"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "vild och svin bildar vildsvin."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av vild och svin?",
+        "vildsvin",
+        "glasögon",
+        "båt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "vild",
+        "svin"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-181",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "tulpan",
+        "tul|pan",
+        "bil",
+        "boll"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "tul + pan",
+      "answer": "tulpan",
+      "options": [
+        "tulpan",
+        "bil",
+        "boll"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tul och pan bildar tulpan.",
+      "spokenPrompt": "Sätt ihop stavelserna. tul … pan",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "tulpan",
+        [
+          "tulpan",
+          "bil",
+          "boll"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "tul och pan bildar tulpan.",
+          "spokenSegments": [
+            "tul",
+            "pan"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "tulpan",
+        "tul|pan",
+        "bil",
+        "boll"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "tul",
+        "pan"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-182",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av vind och spel?",
+        "vindspel",
+        "äpple",
+        "bil"
+      ],
+      "question": "Vilket ord får du av vind och spel?",
+      "cue": "vind + spel",
+      "answer": "vindspel",
+      "options": [
+        "äpple",
+        "vindspel",
+        "bil"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "vind och spel bildar vindspel.",
+      "spokenPrompt": "Vilket ord får du av vind och spel?",
+      "round": [
+        "Vilket ord får du av vind och spel?",
+        "vindspel",
+        [
+          "äpple",
+          "vindspel",
+          "bil"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "vind och spel bildar vindspel."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av vind och spel?",
+        "vindspel",
+        "äpple",
+        "bil"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "vind",
+        "spel"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-183",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/soundPlayAdaptive.ts",
+      "field": "syllableTasks",
+      "previous": null,
+      "next": [
+        "medium",
+        "måne",
+        "må|ne",
+        "cykel",
+        "bok"
+      ],
+      "question": "Sätt ihop stavelserna.",
+      "cue": "må + ne",
+      "answer": "måne",
+      "options": [
+        "cykel",
+        "bok",
+        "måne"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "må och ne bildar måne.",
+      "spokenPrompt": "Sätt ihop stavelserna. må … ne",
+      "round": [
+        "Sätt ihop stavelserna.",
+        "måne",
+        [
+          "cykel",
+          "bok",
+          "måne"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "medium",
+          "answerExplanation": "må och ne bildar måne.",
+          "spokenSegments": [
+            "må",
+            "ne"
+          ]
+        }
+      ],
+      "runtimeSourceRow": [
+        "medium",
+        "måne",
+        "må|ne",
+        "cykel",
+        "bok"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Stavelserna överensstämmer med den befintliga uttryckliga svenska ljuddelningen i soundPlayWords; antal och ordmatch kontrollerade. Separata delar måste provlyssnas så att de behåller målordets uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "segmentSource": {
+          "ref": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+          "path": "src/content/swedishSoundPlayWords.ts",
+          "blob": "015d126ed4cb04888f382e2377e314333d293ad5"
+        }
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "må",
+        "ne"
+      ]
+    },
+    {
+      "id": "sv-compounds-nav-20261226-184",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av ät och pinnar?",
+        "ätpinnar",
+        "haj",
+        "morot"
+      ],
+      "question": "Vilket ord får du av ät och pinnar?",
+      "cue": "ät + pinnar",
+      "answer": "ätpinnar",
+      "options": [
+        "ätpinnar",
+        "haj",
+        "morot"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ät och pinnar bildar ätpinnar.",
+      "spokenPrompt": "Vilket ord får du av ät och pinnar?",
+      "round": [
+        "Vilket ord får du av ät och pinnar?",
+        "ätpinnar",
+        [
+          "ätpinnar",
+          "haj",
+          "morot"
+        ],
+        {
+          "stage": "compounds",
+          "blendLevel": "easy",
+          "answerExplanation": "ät och pinnar bildar ätpinnar."
+        }
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av ät och pinnar?",
+        "ätpinnar",
+        "haj",
+        "morot"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara fulla ord bildar ett etablerat sammansatt ord utan omkastning; sammanfogningen är entydig mot alternativen.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny svenska sammansättningsuppgift"
+      },
+      "reason": "Ny unik målord- och frågeidentitet i Sätt ihop ord, tre distinkta bildalternativ och ett entydigt facit.",
+      "status": "UTKAST",
+      "parts": [
+        "ät",
+        "pinnar"
+      ]
+    }
+  ]
+}
