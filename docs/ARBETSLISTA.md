@@ -56,7 +56,7 @@ Allt här är beslutat av Joakim. Inget annat tillverkas.
 | 10 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | Piloten är sparad |
 | 11 | ElevenLabs: de 17 ljud som är kvar på 100-listan | 17 ljud, inom Starter-planens krediter | Filer och manifest ligger i det privata arkivet |
 | 12 | Azure: 556 svenska ljud enligt `docs/ljud/azure-sv-001.json` | 556 ljud | **KLAR 26/12 kl. 13.29.** Alla 556 finns och är kontrollerade. 107 528 av 1 000 000 tecken använda i december |
-| 13 | Azure: resten av svenska och engelska | Ungefär 5 000 korta delar till Språklekar, sedan Blomkampen | Claude tar fram beställningarna ur spelets texter. **ChatGPT gör inget här och väntar inte på den** |
+| 13 | Azure: resten av svenska och engelska | Språklekar: 2 554 svenska och 1 794 engelska delar, beställda i fem delar. Sedan Blomkampen | Claude tar fram beställningarna ur spelets texter. **ChatGPT gör inget här och väntar inte på den** |
 
 Svenskans antal är riktmärken, inte krav. En engelsk övning ska fungera på engelska och får inte vara en översättning av ett svenskt ljud, rim eller en svensk stavelse. Hellre färre och rätt.
 
