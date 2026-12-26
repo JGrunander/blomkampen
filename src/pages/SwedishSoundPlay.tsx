@@ -652,7 +652,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         )}
         <div className="sound-play-count-hint-offer col-start-3 row-start-1 ml-2 min-w-0 max-w-full justify-self-start sm:ml-3">
           <HintOffer show={canShowCountHint && !countHintOpen} type="revealLetter" language={language}
-            buttonLabel={countHintButton[language]} onAccept={() => setCountHintOpen("picture")} />
+            buttonLabel={countHintButton[language]} onAccept={() => setCountHintOpen("picture")}
+            onDismiss={() => setWrongChecks(0) /* offered again after two new wrong checks */} />
         </div>
       </div>
       <>
