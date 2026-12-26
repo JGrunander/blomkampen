@@ -1,0 +1,747 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B003-en",
+  "planPackage": "B003",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+  "source": {
+    "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+    "path": "content/source/existing-review/en.json",
+    "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+  },
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "0496bd67fa9714bd7441cc38e60056864426e519",
+    "path": "docs/blomkampen/paket/B003-djur.json",
+    "blob": "3d2d7a41bc770f4061850ee54874312d30285bd7",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "b4fdc6faf44b5b46343a51d66ab151ac88ee1228"
+  },
+  "baselineCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "reviewSummary": {
+    "entries": 20,
+    "fields": 40,
+    "changedFields": 16,
+    "unchangedFields": 24,
+    "missingWords": 0,
+    "newWords": 0,
+    "exactPriorReuses": 0,
+    "adaptedPriorCandidates": 0,
+    "reviewedFieldsAndMeaning": "20 betydelser, ord, kategori, stavning och båda ledtrådarna per språk. Samtliga previous kommer exakt ur navets paketfil och matchar aktuell redaktionell källa. Inga nya ord behövs.",
+    "olderPr": "#810:s fem direktfält bevarade; tidigare utkast inventerade. Ingen aktiv PR eller publicering här."
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.en.0040",
+      "conceptId": "subject.animal.eagle",
+      "displayWord": "EAGLE",
+      "pairedEntryId": "legacy.sv.0040",
+      "pairedWord": "ÖRN",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0041",
+      "conceptId": "subject.animal.seal",
+      "displayWord": "SEAL",
+      "pairedEntryId": "legacy.sv.0041",
+      "pairedWord": "SÄL",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0042",
+      "conceptId": "subject.animal.whale",
+      "displayWord": "WHALE",
+      "pairedEntryId": "legacy.sv.0042",
+      "pairedWord": "VAL",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0043",
+      "conceptId": "subject.animal.shark",
+      "displayWord": "SHARK",
+      "pairedEntryId": "legacy.sv.0043",
+      "pairedWord": "HAJ",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "hint: befintligt värde kvar; äldre kandidat(er) kontrollerade."
+    },
+    {
+      "entryId": "legacy.en.0044",
+      "conceptId": "subject.animal.penguin",
+      "displayWord": "PENGUIN",
+      "pairedEntryId": "legacy.sv.0044",
+      "pairedWord": "PINGVIN",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0045",
+      "conceptId": "subject.animal.dolphin",
+      "displayWord": "DOLPHIN",
+      "pairedEntryId": "legacy.sv.0045",
+      "pairedWord": "DELFIN",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0046",
+      "conceptId": "subject.animal.crocodile",
+      "displayWord": "CROCODILE",
+      "pairedEntryId": "legacy.sv.0046",
+      "pairedWord": "KROKODIL",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "hint: befintligt värde kvar; äldre kandidat(er) kontrollerade. Direkt ledtråd bevarad; exakt äldre godkännandeförslag i PR #810 matchar nuvarande text."
+    },
+    {
+      "entryId": "legacy.en.0047",
+      "conceptId": "subject.animal.turtle",
+      "displayWord": "TURTLE",
+      "pairedEntryId": "legacy.sv.0047",
+      "pairedWord": "SKÖLDPADDA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0048",
+      "conceptId": "subject.animal.hippo",
+      "displayWord": "HIPPO",
+      "pairedEntryId": "legacy.sv.0048",
+      "pairedWord": "FLODHÄST",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0049",
+      "conceptId": "subject.animal.rhino",
+      "displayWord": "RHINO",
+      "pairedEntryId": "legacy.sv.0049",
+      "pairedWord": "NOSHÖRNING",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0050",
+      "conceptId": "subject.animal.hedgehog",
+      "displayWord": "HEDGEHOG",
+      "pairedEntryId": "legacy.sv.0050",
+      "pairedWord": "IGELKOTT",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "hint: befintligt värde kvar; äldre kandidat(er) kontrollerade. Direkt ledtråd bevarad; exakt äldre godkännandeförslag i PR #810 matchar nuvarande text."
+    },
+    {
+      "entryId": "legacy.en.0051",
+      "conceptId": "subject.animal.squirrel",
+      "displayWord": "SQUIRREL",
+      "pairedEntryId": "legacy.sv.0051",
+      "pairedWord": "EKORRE",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "hint: befintligt värde kvar; äldre kandidat(er) kontrollerade. Direkt ledtråd bevarad; exakt äldre godkännandeförslag i PR #810 matchar nuvarande text."
+    },
+    {
+      "entryId": "legacy.en.0052",
+      "conceptId": "subject.animal.beaver",
+      "displayWord": "BEAVER",
+      "pairedEntryId": "legacy.sv.0052",
+      "pairedWord": "BÄVER",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "hint: befintligt värde kvar; äldre kandidat(er) kontrollerade. Direkt ledtråd bevarad; exakt äldre godkännandeförslag i PR #810 matchar nuvarande text."
+    },
+    {
+      "entryId": "legacy.en.0053",
+      "conceptId": "subject.animal.flamingo",
+      "displayWord": "FLAMINGO",
+      "pairedEntryId": "legacy.sv.0053",
+      "pairedWord": "FLAMINGO",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0054",
+      "conceptId": "subject.animal.panther",
+      "displayWord": "PANTHER",
+      "pairedEntryId": "legacy.sv.0054",
+      "pairedWord": "PANTER",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Panter/panther avser här svart leopard eller jaguar, inte alla betydelser av engelska panther."
+    },
+    {
+      "entryId": "legacy.en.0055",
+      "conceptId": "subject.animal.leopard",
+      "displayWord": "LEOPARD",
+      "pairedEntryId": "legacy.sv.0055",
+      "pairedWord": "LEOPARD",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0056",
+      "conceptId": "subject.animal.cheetah",
+      "displayWord": "CHEETAH",
+      "pairedEntryId": "legacy.sv.0056",
+      "pairedWord": "GEPARD",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.en.0057",
+      "conceptId": "subject.animal.camel",
+      "displayWord": "CAMEL",
+      "pairedEntryId": "legacy.sv.0057",
+      "pairedWord": "KAMEL",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "KAMEL används här i bred betydelse, samma som CAMEL (en eller två pucklar). I svensk vardagsanvändning skiljs dromedar ofta ut."
+    },
+    {
+      "entryId": "legacy.en.0058",
+      "conceptId": "subject.animal.kangaroo",
+      "displayWord": "KANGAROO",
+      "pairedEntryId": "legacy.sv.0058",
+      "pairedWord": "KÄNGURU",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "hint: befintligt värde kvar; äldre kandidat(er) kontrollerade. Direkt ledtråd bevarad; exakt äldre godkännandeförslag i PR #810 matchar nuvarande text."
+    },
+    {
+      "entryId": "legacy.en.0059",
+      "conceptId": "subject.animal.koala",
+      "displayWord": "KOALA",
+      "pairedEntryId": "legacy.sv.0059",
+      "pairedWord": "KOALA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    }
+  ],
+  "changes": [
+    {
+      "id": "legacy.en.0040:vague",
+      "contentId": "legacy.en.0040:vague",
+      "entryId": "legacy.en.0040",
+      "conceptId": "subject.animal.eagle",
+      "displayWord": "EAGLE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A fish near the surface may be spotted by a hunter soaring high above the lake.",
+      "next": "It can spot a fish in the lake from high above.",
+      "reason": "Replaces long passive wording with an accessible image.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0043:vague",
+      "contentId": "legacy.en.0043:vague",
+      "entryId": "legacy.en.0043",
+      "conceptId": "subject.animal.shark",
+      "displayWord": "SHARK",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A pointed fin rises above the waves in a sea adventure.",
+      "next": "A triangular fin often sticks up when it swims near the surface.",
+      "reason": "Removes film-dependent narrative and gives a visible feature.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0044:vague",
+      "contentId": "legacy.en.0044:vague",
+      "entryId": "legacy.en.0044",
+      "conceptId": "subject.animal.penguin",
+      "displayWord": "PENGUIN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Its steps look awkward on the beach, but underwater it moves smoothly.",
+      "next": "It waddles on land and many have black and white feathers.",
+      "reason": "Adds a different clue route from swimming and flight.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0045:direct",
+      "contentId": "legacy.en.0045:direct",
+      "entryId": "legacy.en.0045",
+      "conceptId": "subject.animal.dolphin",
+      "displayWord": "DOLPHIN",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A streamlined sea mammal that often swims in groups and uses clicking sounds.",
+      "next": "A grey sea animal with a long snout that often swims in groups.",
+      "reason": "Simpler than streamlined and clicking sounds; distinct from leaping.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "olderDraftCandidates": [
+        {
+          "ref": "drafts/clues/en/clue-en-b09-20261221",
+          "head": "d4dda16e8c303e32b5a36f35da68235936365708",
+          "path": "docs/content-review/drafts/clues/en/clue-en-b09-20261221.json",
+          "blob": "12b5c1b86e1bcdb57e902f6cb394baaffdf60145",
+          "previous": "Smart and playful in the ocean",
+          "next": "A streamlined sea mammal that often swims in groups and uses clicking sounds."
+        }
+      ],
+      "reconciliationNote": "Äldre fältförslag är inventerade och har annat tidigare värde; aktuell navtext är exakt previous. Claude samordnar och undviker att återinföra gamla alternativ."
+    },
+    {
+      "id": "legacy.en.0045:vague",
+      "contentId": "legacy.en.0045:vague",
+      "entryId": "legacy.en.0045",
+      "conceptId": "subject.animal.dolphin",
+      "displayWord": "DOLPHIN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Beside a boat, a sea-going relative of whales may suddenly leap into the air.",
+      "next": "It may leap out of the water while swimming alongside a boat.",
+      "reason": "Removes technical kinship and simplifies the setting.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0046:vague",
+      "contentId": "legacy.en.0046:vague",
+      "entryId": "legacy.en.0046",
+      "conceptId": "subject.animal.crocodile",
+      "displayWord": "CROCODILE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A log by the river may turn out to have eyes and a long row of teeth.",
+      "next": "It can lie still in the water with only its eyes showing.",
+      "reason": "Replaces the log metaphor and repeated teeth with a hunting behaviour.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0047:vague",
+      "contentId": "legacy.en.0047:vague",
+      "entryId": "legacy.en.0047",
+      "conceptId": "subject.animal.turtle",
+      "displayWord": "TURTLE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "In many species, the head can be pulled behind the protective shell when the animal is frightened.",
+      "next": "Many can pull their heads in when they feel in danger.",
+      "reason": "Shorter and avoids repeating shell; note earlier alternative must not be reintroduced.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "olderDraftCandidates": [
+        {
+          "ref": "drafts/clues/en/clue-en-b09-20261221",
+          "head": "d4dda16e8c303e32b5a36f35da68235936365708",
+          "path": "docs/content-review/drafts/clues/en/clue-en-b09-20261221.json",
+          "blob": "12b5c1b86e1bcdb57e902f6cb394baaffdf60145",
+          "previous": "Its head can hide behind a built-in shield.",
+          "next": "In many species, the head can be pulled behind the protective shell when the animal is frightened."
+        }
+      ],
+      "reconciliationNote": "Äldre fältförslag är inventerade och har annat tidigare värde; aktuell navtext är exakt previous. Claude samordnar och undviker att återinföra gamla alternativ."
+    },
+    {
+      "id": "legacy.en.0049:vague",
+      "contentId": "legacy.en.0049:vague",
+      "entryId": "legacy.en.0049",
+      "conceptId": "subject.animal.rhino",
+      "displayWord": "RHINO",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A horn on its nose makes the heavy plant-eater look like a storybook creature.",
+      "next": "It has thick skin, eats plants and can run surprisingly fast.",
+      "reason": "Removes storybook comparison and repeated horn.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0050:vague",
+      "contentId": "legacy.en.0050:vague",
+      "entryId": "legacy.en.0050",
+      "conceptId": "subject.animal.hedgehog",
+      "displayWord": "HEDGEHOG",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A little rustling ball under the leaves is no toy to pick up with bare hands.",
+      "next": "It rolls into a tight ball when it feels scared.",
+      "reason": "Concrete defence instead of poetic comparison.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0052:vague",
+      "contentId": "legacy.en.0052:vague",
+      "entryId": "legacy.en.0052",
+      "conceptId": "subject.animal.beaver",
+      "displayWord": "BEAVER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A felled tree may become the start of a new dam in a stream.",
+      "next": "It can chew through tree trunks with its large front teeth.",
+      "reason": "Gives a different route from dams and tails.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0053:vague",
+      "contentId": "legacy.en.0053:vague",
+      "entryId": "legacy.en.0053",
+      "conceptId": "subject.animal.flamingo",
+      "displayWord": "FLAMINGO",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "This shallow-water diner looks as though it might need extra-long boots.",
+      "next": "It often stands in shallow water on just one leg.",
+      "reason": "Replaces a difficult metaphor with a visible behaviour.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0054:vague",
+      "contentId": "legacy.en.0054:vague",
+      "entryId": "legacy.en.0054",
+      "conceptId": "subject.animal.panther",
+      "displayWord": "PANTHER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "In a jungle story, a dark big cat helps a boy who grew up among wolves.",
+      "next": "It can slip through dark forests and climb high into trees.",
+      "reason": "Replaces reliance on a particular jungle story.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0055:direct",
+      "contentId": "legacy.en.0055:direct",
+      "entryId": "legacy.en.0055",
+      "conceptId": "subject.animal.leopard",
+      "displayWord": "LEOPARD",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Wild cat with spots on its fur",
+      "next": "A large wild cat with dark ring-shaped spots on its fur.",
+      "reason": "More distinctive than simply having spots.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0056:vague",
+      "contentId": "legacy.en.0056:vague",
+      "entryId": "legacy.en.0056",
+      "conceptId": "subject.animal.cheetah",
+      "displayWord": "CHEETAH",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "The hunter has dark lines running from its eyes, like tears painted on its cheeks.",
+      "next": "It has dark lines running from its eyes towards its mouth.",
+      "reason": "Removes poetic imagery while keeping a distinctive feature.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0058:vague",
+      "contentId": "legacy.en.0058:vague",
+      "entryId": "legacy.en.0058",
+      "conceptId": "subject.animal.kangaroo",
+      "displayWord": "KANGAROO",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A little youngster may peek from its mother’s living suitcase on her belly.",
+      "next": "Its baby rides along in a pouch on its mother's belly.",
+      "reason": "Replaces living suitcase metaphor and preserves the approved direct clue.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.en.0059:vague",
+      "contentId": "legacy.en.0059:vague",
+      "entryId": "legacy.en.0059",
+      "conceptId": "subject.animal.koala",
+      "displayWord": "KOALA",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "This sleepy tree-dweller eats eucalyptus leaves.",
+      "next": "It sleeps a lot and eats eucalyptus leaves.",
+      "reason": "Removes harder tree-dweller compound while retaining key fact.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    }
+  ]
+}
