@@ -3,7 +3,7 @@
   "language": "shared",
   "status": "hold-F-receiver",
   "activationApproved": false,
-  "scope": "Delpaket för navets punkt 14: uttalsunderlag, ingen ljudsyntes. Svensk central standardsvenska (bred IPA utan tonaccent), brittisk engelska för Sonia. Claude granskar före användning. Inte komplett punkt 14.",
+  "scope": "Punkt 14: riskbaserat uttalsunderlag för fem Azure-beställningar samt explicita lösa stavelser i Sätt ihop ord. Endast text och IPA, ingen syntes eller aktivering. Central standardsvenska (bred IPA utan tonaccent) och brittisk engelska för Sonia.",
   "base": "eebe3995f4452685575e71504d6e6ffeb6f78041",
   "navBlob": "fbfec46ec0a037e363a0036bbbae1b37ad58111d",
   "sourceOrders": [
@@ -58,6 +58,22 @@
     },
     {
       "language": "en",
+      "text": "We read a book.",
+      "ipa": "wiː riːd ə bʊk",
+      "reason": "Presens som pedagogisk grundform; utan tidsankare även preteritum.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0071"
+      },
+      "reviewRequired": true,
+      "alternativeIpa": [
+        "wiː red ə bʊk"
+      ]
+    },
+    {
+      "language": "en",
       "text": "The wind whistles.",
       "ipa": "ðə wɪnd ˈwɪsəlz",
       "reason": "Wind = luftström; t i whistles är stumt.",
@@ -66,6 +82,30 @@
         "path": "content/audio-orders/azure-en-001.json",
         "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
         "clipId": "en-del-0080"
+      }
+    },
+    {
+      "language": "en",
+      "text": "Our teacher reads stories.",
+      "ipa": "aʊə ˈtiːtʃə riːdz ˈstɔːriz",
+      "reason": "Reads är presens, inte /redz/.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0088"
+      }
+    },
+    {
+      "language": "en",
+      "text": "My dad reads a funny story.",
+      "ipa": "maɪ dæd riːdz ə ˈfʌni ˈstɔːri",
+      "reason": "Reads är presens.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0102"
       }
     },
     {
@@ -82,6 +122,30 @@
     },
     {
       "language": "en",
+      "text": "zebra",
+      "ipa": "ˈzebrə",
+      "reason": "Brittiskt kort e, inte amerikanskt långt i.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0163"
+      }
+    },
+    {
+      "language": "en",
+      "text": "tomato",
+      "ipa": "təˈmɑːtəʊ",
+      "reason": "Brittisk vokal i tomato.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0198"
+      }
+    },
+    {
+      "language": "en",
       "text": "bow",
       "ipa": "bəʊ",
       "reason": "Ordbyggnad rain + bow → rainbow, se englishSoundPlay.ts på angiven main.",
@@ -90,6 +154,146 @@
         "path": "content/audio-orders/azure-en-001.json",
         "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
         "clipId": "en-del-0282"
+      }
+    },
+    {
+      "language": "en",
+      "text": "roof",
+      "ipa": "ruːf",
+      "reason": "Variantval, brittiskt vanligt långt u.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0356"
+      }
+    },
+    {
+      "language": "en",
+      "text": "mall",
+      "ipa": "mɔːl",
+      "reason": "Mall, inte /mæl/.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0425"
+      }
+    },
+    {
+      "language": "en",
+      "text": "pasta",
+      "ipa": "ˈpæstə",
+      "reason": "Brittisk vokal i italienskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0546"
+      }
+    },
+    {
+      "language": "en",
+      "text": "lead",
+      "ipa": "liːd",
+      "reason": "Förslag för verbet leda, men ordets betydelse saknas; /led/ för metallen.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0585"
+      },
+      "reviewRequired": true,
+      "alternativeIpa": [
+        "led"
+      ]
+    },
+    {
+      "language": "en",
+      "text": "read",
+      "ipa": "riːd",
+      "reason": "Presens av read; /red/ för dåtid; ankaret ring avgör inte tempus.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0624"
+      },
+      "reviewRequired": true,
+      "alternativeIpa": [
+        "red"
+      ]
+    },
+    {
+      "language": "en",
+      "text": "rebel",
+      "ipa": "ˈrebəl",
+      "reason": "Förslag för substantiv; verb har annan betoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0628"
+      },
+      "reviewRequired": true,
+      "alternativeIpa": [
+        "rɪˈbel"
+      ]
+    },
+    {
+      "language": "en",
+      "text": "recall",
+      "ipa": "rɪˈkɔːl",
+      "reason": "Förslag för verb; substantiv kan ha initial huvudbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0629"
+      },
+      "reviewRequired": true,
+      "alternativeIpa": [
+        "ˈriːkɔːl"
+      ]
+    },
+    {
+      "language": "en",
+      "text": "recess",
+      "ipa": "rɪˈses",
+      "reason": "Skolans rast; brittisk betoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0630"
+      }
+    },
+    {
+      "language": "en",
+      "text": "relay",
+      "ipa": "ˈriːleɪ",
+      "reason": "Förslag för substantiv; verb kan ha slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0635"
+      },
+      "reviewRequired": true,
+      "alternativeIpa": [
+        "rɪˈleɪ"
+      ]
+    },
+    {
+      "language": "en",
+      "text": "house",
+      "ipa": "haʊs",
+      "reason": "Substantiv hus, inte verbets /haʊz/.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0640"
       }
     },
     {
@@ -118,6 +322,18 @@
     },
     {
       "language": "en",
+      "text": "yen banknote",
+      "ipa": "jen ˈbæŋknəʊt",
+      "reason": "Yen har initialt /j/.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0704"
+      }
+    },
+    {
+      "language": "en",
       "text": "person gesturing OK",
       "ipa": "ˈpɜːsən ˈdʒestʃərɪŋ ˌəʊˈkeɪ",
       "reason": "OK uttalas som bokstavsnamn.",
@@ -126,6 +342,115 @@
         "path": "content/audio-orders/azure-en-001.json",
         "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
         "clipId": "en-del-0717"
+      }
+    },
+    {
+      "language": "en",
+      "text": "llama",
+      "ipa": "ˈlɑːmə",
+      "reason": "Djur, spanskt lånord med stumt första l.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0728"
+      }
+    },
+    {
+      "language": "en",
+      "text": "selfie",
+      "ipa": "ˈselfi",
+      "reason": "Modernt lånord; sista i.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0742"
+      }
+    },
+    {
+      "language": "en",
+      "text": "Statue of Liberty",
+      "ipa": "ˌstætʃuː əv ˈlɪbəti",
+      "reason": "Etablerat egennamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0773"
+      }
+    },
+    {
+      "language": "en",
+      "text": "lacrosse",
+      "ipa": "ləˈkrɒs",
+      "reason": "Franskt lånord med slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0784"
+      }
+    },
+    {
+      "language": "en",
+      "text": "orangutan",
+      "ipa": "ɔːˌræŋuːˈtæn",
+      "reason": "Malajiskt lånord; alternativa brittiska inledningar.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0785"
+      }
+    },
+    {
+      "language": "en",
+      "text": "diya lamp",
+      "ipa": "ˈdiːjə læmp",
+      "reason": "Sydasiatiskt lånord; verifiera namnets lokala variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0790"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "en",
+      "text": "mage",
+      "ipa": "meɪdʒ",
+      "reason": "Mage i fantasy, hårt slutligt /dʒ/.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0797"
+      }
+    },
+    {
+      "language": "en",
+      "text": "woman getting a massage",
+      "ipa": "ˈwʊmən ˈɡetɪŋ ə ˈmæsɑːʒ",
+      "reason": "Franskt lånord massage.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0813"
+      }
+    },
+    {
+      "language": "en",
+      "text": "Japanese post office",
+      "ipa": "ˌdʒæpəˈniːz pəʊst ˈɒfɪs",
+      "reason": "Japanese har slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0826"
       }
     },
     {
@@ -142,6 +467,42 @@
     },
     {
       "language": "en",
+      "text": "globe showing Asia-Australia",
+      "ipa": "ɡləʊb ˈʃəʊɪŋ ˈeɪʒə ɒˈstreɪliə",
+      "reason": "Geografiska namn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0840"
+      }
+    },
+    {
+      "language": "en",
+      "text": "hibiscus",
+      "ipa": "hɪˈbɪskəs",
+      "reason": "Botaniskt lånord med mittbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0841"
+      }
+    },
+    {
+      "language": "en",
+      "text": "receipt",
+      "ipa": "rɪˈsiːt",
+      "reason": "Stumt p.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0842"
+      }
+    },
+    {
+      "language": "en",
       "text": "wind face",
       "ipa": "wɪnd feɪs",
       "reason": "Bildnamn för vind, inte verbet wind.",
@@ -150,6 +511,18 @@
         "path": "content/audio-orders/azure-en-001.json",
         "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
         "clipId": "en-del-0847"
+      }
+    },
+    {
+      "language": "en",
+      "text": "falafel",
+      "ipa": "fəˈlæfəl",
+      "reason": "Arabiskt lånord, mittbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0856"
       }
     },
     {
@@ -166,6 +539,66 @@
     },
     {
       "language": "en",
+      "text": "milky way",
+      "ipa": "ˈmɪlki weɪ",
+      "reason": "Astronomiskt egennamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0896"
+      }
+    },
+    {
+      "language": "en",
+      "text": "phoenix",
+      "ipa": "ˈfiːnɪks",
+      "reason": "Grekiskt lånord; ph=/f/, oe=/iː/.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0899"
+      }
+    },
+    {
+      "language": "en",
+      "text": "crossed swords",
+      "ipa": "krɒst sɔːdz",
+      "reason": "Stumt w i swords.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0912"
+      }
+    },
+    {
+      "language": "en",
+      "text": "person bowing",
+      "ipa": "ˈpɜːsən ˈbaʊɪŋ",
+      "reason": "Buga, inte pilbåge.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0914"
+      }
+    },
+    {
+      "language": "en",
+      "text": "x-ray",
+      "ipa": "ˈeks reɪ",
+      "reason": "X läses som bokstavsnamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0920"
+      }
+    },
+    {
+      "language": "en",
       "text": "wind chime",
       "ipa": "wɪnd tʃaɪm",
       "reason": "Vindspel; wind har kort /ɪ/.",
@@ -174,6 +607,43 @@
         "path": "content/audio-orders/azure-en-001.json",
         "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
         "clipId": "en-del-0924"
+      }
+    },
+    {
+      "language": "en",
+      "text": "koala",
+      "ipa": "kəʊˈɑːlə",
+      "reason": "Australiskt lånord; mittbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0959"
+      }
+    },
+    {
+      "language": "en",
+      "text": "moai",
+      "ipa": "ˈməʊaɪ",
+      "reason": "Rapa Nui-namn; verifiera etablerat brittiskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0973"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "en",
+      "text": "man mage",
+      "ipa": "mæn meɪdʒ",
+      "reason": "Mage som magiker.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0986"
       }
     },
     {
@@ -214,6 +684,30 @@
     },
     {
       "language": "en",
+      "text": "synagogue",
+      "ipa": "ˈsɪnəɡɒɡ",
+      "reason": "Grekiskt lånord, slut-g.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1033"
+      }
+    },
+    {
+      "language": "en",
+      "text": "auto rickshaw",
+      "ipa": "ˈɔːtəʊ ˈrɪkʃɔː",
+      "reason": "Rickshaw har /kʃ/.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1043"
+      }
+    },
+    {
+      "language": "en",
       "text": "OK hand",
       "ipa": "ˌəʊˈkeɪ hænd",
       "reason": "OK uttalas med bokstavsnamn.",
@@ -234,6 +728,103 @@
         "path": "content/audio-orders/azure-en-002.json",
         "blob": "473eded31c68c102693ef9ffe10461546d615bff",
         "clipId": "en-del-1090"
+      }
+    },
+    {
+      "language": "en",
+      "text": "bouquet",
+      "ipa": "buˈkeɪ",
+      "reason": "Franskt lånord, stumt t.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1099"
+      }
+    },
+    {
+      "language": "en",
+      "text": "vulcan salute",
+      "ipa": "ˈvʌlkən səˈluːt",
+      "reason": "Fiktivt egennamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1123"
+      }
+    },
+    {
+      "language": "en",
+      "text": "sewing needle",
+      "ipa": "ˈsəʊɪŋ ˈniːdəl",
+      "reason": "Sew uttalas /səʊ/, inte /suː/.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1129"
+      }
+    },
+    {
+      "language": "en",
+      "text": "kimono",
+      "ipa": "kɪˈməʊnəʊ",
+      "reason": "Japanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1159"
+      }
+    },
+    {
+      "language": "en",
+      "text": "sauropod",
+      "ipa": "ˈsɔːrəpɒd",
+      "reason": "Biologiskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1160"
+      }
+    },
+    {
+      "language": "en",
+      "text": "ninja",
+      "ipa": "ˈnɪndʒə",
+      "reason": "Japanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1168"
+      }
+    },
+    {
+      "language": "en",
+      "text": "nazar amulet",
+      "ipa": "ˈnɑːzɑː ˈæmjʊlət",
+      "reason": "Turkiskt/arabiskt namn, lokal variant behöver bekräftas.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1171"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "en",
+      "text": "piñata",
+      "ipa": "pɪnˈjɑːtə",
+      "reason": "Spanskt ñ; brittiskt uttal enligt Cambridge.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1172"
       }
     },
     {
@@ -262,6 +853,31 @@
     },
     {
       "language": "en",
+      "text": "baguette bread",
+      "ipa": "bæˈɡet bred",
+      "reason": "Franskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1192"
+      }
+    },
+    {
+      "language": "en",
+      "text": "tamale",
+      "ipa": "təˈmɑːli",
+      "reason": "Spanskt lånord; verifiera variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1214"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "en",
       "text": "ewe",
       "ipa": "juː",
       "reason": "Oregelbunden stavning; uttalas som you.",
@@ -270,6 +886,246 @@
         "path": "content/audio-orders/azure-en-002.json",
         "blob": "473eded31c68c102693ef9ffe10461546d615bff",
         "clipId": "en-del-1223"
+      }
+    },
+    {
+      "language": "en",
+      "text": "burrito",
+      "ipa": "bəˈriːtəʊ",
+      "reason": "Spanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1231"
+      }
+    },
+    {
+      "language": "en",
+      "text": "ferris wheel",
+      "ipa": "ˈferɪs wiːl",
+      "reason": "Egennamnet Ferris.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1235"
+      }
+    },
+    {
+      "language": "en",
+      "text": "envelope",
+      "ipa": "ˈenvələʊp",
+      "reason": "Ett etablerat brittiskt uttal, annan variant kan godtas.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1258"
+      }
+    },
+    {
+      "language": "en",
+      "text": "Mount Fuji",
+      "ipa": "maʊnt ˈfuːdʒi",
+      "reason": "Japanskt egennamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1283"
+      }
+    },
+    {
+      "language": "en",
+      "text": "waning gibbous moon",
+      "ipa": "ˈweɪnɪŋ ˈɡɪbəs muːn",
+      "reason": "Gibbous har hårt g enligt Cambridge.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1286"
+      }
+    },
+    {
+      "language": "en",
+      "text": "taco",
+      "ipa": "ˈtækəʊ",
+      "reason": "Spanskt lånord, brittiskt variantval.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1289"
+      }
+    },
+    {
+      "language": "en",
+      "text": "nauseated face",
+      "ipa": "ˈnɔːzieɪtɪd feɪs",
+      "reason": "Nauseated kan också ha /s/; ange brittisk variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1318"
+      }
+    },
+    {
+      "language": "en",
+      "text": "amphora",
+      "ipa": "ˈæmfərə",
+      "reason": "Grekiskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1326"
+      }
+    },
+    {
+      "language": "en",
+      "text": "face holding back tears",
+      "ipa": "feɪs ˈhəʊldɪŋ bæk tɪəz",
+      "reason": "Tears betyder tårar, inte revor.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1360"
+      }
+    },
+    {
+      "language": "en",
+      "text": "bento box",
+      "ipa": "ˈbentəʊ bɒks",
+      "reason": "Japanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1400"
+      }
+    },
+    {
+      "language": "en",
+      "text": "Santa Claus",
+      "ipa": "ˌsæntə ˈklɔːz",
+      "reason": "Egennamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1402"
+      }
+    },
+    {
+      "language": "en",
+      "text": "spaghetti",
+      "ipa": "spəˈɡeti",
+      "reason": "Italienskt lånord; gh är hårt g.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1424"
+      }
+    },
+    {
+      "language": "en",
+      "text": "man bowing",
+      "ipa": "mæn ˈbaʊɪŋ",
+      "reason": "Buga, inte pilbåge.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1425"
+      }
+    },
+    {
+      "language": "en",
+      "text": "shinto shrine",
+      "ipa": "ˈʃɪntəʊ ʃraɪn",
+      "reason": "Japanskt religiöst namn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1427"
+      }
+    },
+    {
+      "language": "en",
+      "text": "sari",
+      "ipa": "ˈsɑːri",
+      "reason": "Sydasiatiskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1441"
+      }
+    },
+    {
+      "language": "en",
+      "text": "hyacinth",
+      "ipa": "ˈhaɪəsɪnθ",
+      "reason": "Hyacinth, ovanlig bokstavskombination.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1465"
+      }
+    },
+    {
+      "language": "en",
+      "text": "maracas",
+      "ipa": "məˈrækəz",
+      "reason": "Spanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1470"
+      }
+    },
+    {
+      "language": "en",
+      "text": "hindu temple",
+      "ipa": "ˈhɪnduː ˈtempəl",
+      "reason": "Religiöst namn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1474"
+      }
+    },
+    {
+      "language": "en",
+      "text": "pizza",
+      "ipa": "ˈpiːtsə",
+      "reason": "Italienskt zz=/ts/.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1485"
+      }
+    },
+    {
+      "language": "en",
+      "text": "petri dish",
+      "ipa": "ˈpiːtri dɪʃ",
+      "reason": "Egennamnet Petri; etablerat brittiskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1490"
       }
     },
     {
@@ -286,6 +1142,30 @@
     },
     {
       "language": "en",
+      "text": "t-shirt",
+      "ipa": "ˈtiː ʃɜːt",
+      "reason": "T som engelskt bokstavsnamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1501"
+      }
+    },
+    {
+      "language": "en",
+      "text": "waxing gibbous moon",
+      "ipa": "ˈwæksɪŋ ˈɡɪbəs muːn",
+      "reason": "Gibbous, hårt g.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1510"
+      }
+    },
+    {
+      "language": "en",
       "text": "bow and arrow",
       "ipa": "bəʊ ənd ˈærəʊ",
       "reason": "Pilbåge; inte buga /baʊ/.",
@@ -298,6 +1178,79 @@
     },
     {
       "language": "en",
+      "text": "herb",
+      "ipa": "hɜːb",
+      "reason": "Brittiskt h uttalas.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1521"
+      }
+    },
+    {
+      "language": "en",
+      "text": "deciduous tree",
+      "ipa": "dɪˈsɪdʒuəs triː",
+      "reason": "Biologiskt adjektiv; mjukt c.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1522"
+      }
+    },
+    {
+      "language": "en",
+      "text": "woman mage",
+      "ipa": "ˈwʊmən meɪdʒ",
+      "reason": "Mage som magiker.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1533"
+      }
+    },
+    {
+      "language": "en",
+      "text": "Mx Claus",
+      "ipa": "mɪks klɔːz",
+      "reason": "Mx är könsneutralt tilltal, läses mix.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1556"
+      }
+    },
+    {
+      "language": "en",
+      "text": "kaaba",
+      "ipa": "ˈkɑːbə",
+      "reason": "Arabiskt egennamn; Cambridge brittiskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1580"
+      }
+    },
+    {
+      "language": "en",
+      "text": "tanabata tree",
+      "ipa": "ˌtɑːnɑːˈbɑːtɑː triː",
+      "reason": "Japanskt egennamn, ungefärligt; kontrollera lokal betoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1593"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "en",
       "text": "T-Rex",
       "ipa": "ˈtiː reks",
       "reason": "T är engelskt bokstavsnamn.",
@@ -307,6 +1260,31 @@
         "blob": "473eded31c68c102693ef9ffe10461546d615bff",
         "clipId": "en-del-1629"
       }
+    },
+    {
+      "language": "en",
+      "text": "Tokyo Tower",
+      "ipa": "ˈtəʊkiəʊ ˈtaʊə",
+      "reason": "Japanskt egennamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1648"
+      }
+    },
+    {
+      "language": "en",
+      "text": "dango",
+      "ipa": "ˈdæŋɡəʊ",
+      "reason": "Japanskt lånord; kontrollera anglicering.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1653"
+      },
+      "reviewRequired": true
     },
     {
       "language": "en",
@@ -334,6 +1312,19 @@
     },
     {
       "language": "en",
+      "text": "hamsa",
+      "ipa": "ˈhɑːmsə",
+      "reason": "Mellanösternlånord, kontrollera variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1679"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "en",
       "text": "busts in silhouette",
       "ipa": "bʌsts ɪn ˌsɪluˈet",
       "reason": "Franskt lånord; slutbetoning.",
@@ -342,6 +1333,42 @@
         "path": "content/audio-orders/azure-en-002.json",
         "blob": "473eded31c68c102693ef9ffe10461546d615bff",
         "clipId": "en-del-1691"
+      }
+    },
+    {
+      "language": "en",
+      "text": "bagel",
+      "ipa": "ˈbeɪɡəl",
+      "reason": "Jiddisch lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1698"
+      }
+    },
+    {
+      "language": "en",
+      "text": "alembic",
+      "ipa": "əˈlembɪk",
+      "reason": "Ovanligt historiskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1709"
+      }
+    },
+    {
+      "language": "en",
+      "text": "sloth",
+      "ipa": "sləʊθ",
+      "reason": "Brittiskt variantval; även kort vokal förekommer.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1731"
       }
     },
     {
@@ -369,6 +1396,442 @@
       }
     },
     {
+      "language": "en",
+      "text": "oden",
+      "ipa": "ˈəʊden",
+      "reason": "Japanskt maträttsnamn; kontrollera variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1784"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "en",
+      "text": "euro banknote",
+      "ipa": "ˈjʊərəʊ ˈbæŋknəʊt",
+      "reason": "Valutans namn, brittiskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-002.json",
+        "blob": "473eded31c68c102693ef9ffe10461546d615bff",
+        "clipId": "en-del-1791"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "rallybil",
+      "ipa": "ˈralːʏˌbiːl",
+      "reason": "Engelskt lånord i sammansättning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0036"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "rally",
+      "ipa": "ˈralːʏ",
+      "reason": "Engelskt lånord, svenskt etablerat uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0037"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "choklad",
+      "ipa": "ɧʊˈklɑːd",
+      "reason": "Franskt lånord, initialt sj-ljud.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0045"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "vanilj",
+      "ipa": "vaˈnɪlːj",
+      "reason": "Franskt lånord, slutet lj.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0047"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "recept",
+      "ipa": "rɛˈsɛpːt",
+      "reason": "C uttalas s.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0190"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "hybrid",
+      "ipa": "hʏˈbriːd",
+      "reason": "Lånord med slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0207"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "picknick",
+      "ipa": "ˈpɪkːnɪk",
+      "reason": "Engelskt lånord, svenskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0239"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "basket",
+      "ipa": "ˈbasːkɛt",
+      "reason": "Engelskt sportlånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0251"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "yoga",
+      "ipa": "ˈjuːɡa",
+      "reason": "Sanskritlånord, svenskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0275"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "ge",
+      "ipa": "jeː",
+      "reason": "Ge som verb, mjukt g.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0316"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "radio",
+      "ipa": "ˈrɑːdɪʊ",
+      "reason": "Lånord, inte engelskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0344"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "dinosaurie",
+      "ipa": "dɪnʊˈsau̯rɪɛ",
+      "reason": "Lånord med ovanlig vokalföljd; kontrollera variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0355"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "robot",
+      "ipa": "ˈrɔbːɔt",
+      "reason": "SO anger råb- med huvudbetoning på första stavelsen.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0367"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "ananas",
+      "ipa": "ˈanːanas",
+      "reason": "Lånord med flera accepterade betoningar.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0371"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "konfetti",
+      "ipa": "kɔnˈfɛtːɪ",
+      "reason": "Italienskt lånord, mittbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0435"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "Min syster spelar piano.",
+      "ipa": "min ˈsʏsːtɛr ˈspeːlar pɪˈɑːnʊ",
+      "reason": "Piano: etablerat svenskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0535"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "Maja ritar moln.",
+      "ipa": "ˈmɑːja ˈriːtar mɔlːn",
+      "reason": "Maja är svenskt förnamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0817"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "Olle diskar tallrikar.",
+      "ipa": "ˈɔlːɛ ˈdɪsːkar ˈtalːrɪkar",
+      "reason": "Olle är svenskt förnamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-002.json",
+        "blob": "67cf9a10884f43c33ed86d969e25335a4926baf2",
+        "clipId": "sv-del-0818"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "kiwi",
+      "ipa": "ˈkiːvɪ",
+      "reason": "Lånord, k hårt, v/w-variant förekommer.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1014"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "orangutang",
+      "ipa": "ʊraŋʊˈtaŋː",
+      "reason": "Malajiskt lånord, slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1016"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "chili",
+      "ipa": "ˈtɕɪlːɪ",
+      "reason": "Lånord; även sj-/tj-ljudsvariant förekommer.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1018"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "bagel",
+      "ipa": "ˈbɛjɡɛl",
+      "reason": "Jiddisch/engelskt lånord, kontrollera svenskt variantuttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1022"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "aubergine",
+      "ipa": "ɔbɛrˈʃiːn",
+      "reason": "Franskt lånord, SO anger ljust sj-ljud.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1026"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "ishockey",
+      "ipa": "ˈiːsˌhɔkːɛj",
+      "reason": "Engelskt lånord i sammansättning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1036"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "pommes",
+      "ipa": "ˈpɔmːɛs",
+      "reason": "Franskt lånord; svenskt variantval, kontrollera.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1039"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "zebra",
+      "ipa": "ˈseːbra",
+      "reason": "Z uttalas s i etablerat svenskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1045"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "spagetti",
+      "ipa": "spaˈɡɛtːɪ",
+      "reason": "Italienskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1052"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "kex",
+      "ipa": "kɛks",
+      "reason": "SO accepterar både hårt k och tj-ljud. Projektets uttalsvariant behöver väljas.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1119"
+      },
+      "reviewRequired": true,
+      "alternativeIpa": [
+        "ɕɛks"
+      ]
+    },
+    {
+      "language": "sv",
+      "text": "legobitar",
+      "ipa": "ˈleːɡʊˌbiːtar",
+      "reason": "Varumärkesnamnet Lego.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1151"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "planet",
+      "ipa": "plaˈneːt",
+      "reason": "Förslag för himlakropp; planet som bestämd form av plan har annat uttal. Betydelse måste bekräftas.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1406"
+      },
+      "reviewRequired": true,
+      "alternativeIpa": [
+        "ˈplɑːnɛt"
+      ]
+    },
+    {
+      "language": "sv",
+      "text": "marsipan",
+      "ipa": "maʂɪˈpɑːn",
+      "reason": "Lånord, slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1417"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "muffinsen",
+      "ipa": "ˈmafːɪnsɛn",
+      "reason": "Engelskt lånord med svensk bestämd ändelse; variant måste kontrolleras.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1527"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "Fuji",
+      "ipa": "ˈfuːdʒi",
+      "reason": "Japanskt egennamn, svenskt närmeuttal; verifiera.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1573"
+      },
+      "reviewRequired": true
+    },
+    {
       "language": "sv",
       "text": "dvd-skiva",
       "ipa": "deː veː deː ˈɧiːva",
@@ -382,14 +1845,161 @@
     },
     {
       "language": "sv",
+      "text": "bikini",
+      "ipa": "bɪˈkiːnɪ",
+      "reason": "Lånord från ortnamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1590"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "ansikte med cowboyhatt",
+      "ipa": "ˈanːsɪkːtɛ meːd ˈkaʊbɔjˌhatː",
+      "reason": "Engelskt cowboy med diftonger.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1592"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "bowling",
+      "ipa": "ˈbɔʊlɪŋ",
+      "reason": "Engelskt sportlånord; kontrollera svenskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1605"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "dumpling",
+      "ipa": "ˈdamːplɪŋ",
+      "reason": "Engelskt maträttslånord; variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1609"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "bacon",
+      "ipa": "ˈbɛjːkɔn",
+      "reason": "Engelskt lånord, etablerat svenskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1610"
+      }
+    },
+    {
+      "language": "sv",
       "text": "DNA",
-      "ipa": "deː enː ɑː",
-      "reason": "DNA läses med svenska bokstavsnamn.",
+      "ipa": "ˌdeː ɛn ˈɑː",
+      "reason": "Bokstavsnamnen D N A.",
       "source": {
         "ref": "audio/bestallningar-20261226",
         "path": "content/audio-orders/azure-sv-003.json",
         "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
         "clipId": "sv-del-1616"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "tamale",
+      "ipa": "taˈmɑːlɛ",
+      "reason": "Spanskt lånord; kontrollera lokal variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1630"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "flip-flops",
+      "ipa": "ˈflɪpˌflɔpːs",
+      "reason": "Engelskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1641"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "frisbee",
+      "ipa": "ˈfrɪsːbi",
+      "reason": "Varumärkesbaserat lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1654"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "teve",
+      "ipa": "ˈteːvɛ",
+      "reason": "Bokstavsnamn sammandragna till ord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1657"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "zombie",
+      "ipa": "ˈsɔmːbɪ",
+      "reason": "Lånord, z uttalas ofta s på svenska.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1668"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "skateboard",
+      "ipa": "ˈskɛjtˌbɔːɖ",
+      "reason": "Engelskt lånord, svensk retroflex slutkonsonant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1674"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "timer",
+      "ipa": "ˈtajmɛr",
+      "reason": "Engelskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1677"
       }
     },
     {
@@ -406,6 +2016,104 @@
     },
     {
       "language": "sv",
+      "text": "lotionflaska",
+      "ipa": "lʊˈɧuːnˌflasːka",
+      "reason": "Lotion med sj-ljud; kontrollera om svensk röst föredrar annan variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1684"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "selfie",
+      "ipa": "ˈsɛlːfɪ",
+      "reason": "Engelskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1689"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "man i smoking",
+      "ipa": "man iː ˈsmɔːkɪŋ",
+      "reason": "Smoking är ett klädesplagg; svensk låneform.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1690"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "person i smoking",
+      "ipa": "pɛˈʂuːn iː ˈsmɔːkɪŋ",
+      "reason": "Smoking är ett klädesplagg.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1698"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "orange bok",
+      "ipa": "ɔˈranːɧ buːk",
+      "reason": "Färgordet orange, inte engelskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1699"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "spänd biceps",
+      "ipa": "spɛnːd ˈbiːsɛps",
+      "reason": "Latinskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1700"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "kvinna i smoking",
+      "ipa": "ˈkvɪnːa iː ˈsmɔːkɪŋ",
+      "reason": "Smoking är ett klädesplagg.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1702"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "joker",
+      "ipa": "ˈjʊkːɛr",
+      "reason": "Lånord, kontrollera svensk variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1709"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
       "text": "T-rex",
       "ipa": "teː reks",
       "reason": "T läses som svensk bokstav, rex med /ks/.",
@@ -414,6 +2122,56 @@
         "path": "content/audio-orders/azure-sv-003.json",
         "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
         "clipId": "sv-del-1712"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "kakigōri",
+      "ipa": "kakɪɡoːrɪ",
+      "reason": "Japanskt lånord med lång o; kontrollera närmeuttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1713"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "brylépudding",
+      "ipa": "brʏˈleːˌpɵdːɪŋ",
+      "reason": "Franskt lånord; e med akut accent.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1721"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "muffin",
+      "ipa": "ˈmafːɪn",
+      "reason": "Engelskt lånord; kontrollera variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1736"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "yensedel",
+      "ipa": "ˈjɛnːˌseːdɛl",
+      "reason": "Japansk valuta.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1744"
       }
     },
     {
@@ -427,6 +2185,68 @@
         "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
         "clipId": "sv-del-1772"
       }
+    },
+    {
+      "language": "sv",
+      "text": "pickup",
+      "ipa": "ˈpɪkːɵp",
+      "reason": "Engelskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1785"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "lacrosse",
+      "ipa": "laˈkrɔsː",
+      "reason": "Franskt sportlånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1791"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "röd port vid en shintohelgedom",
+      "ipa": "røːd pɔʈː viːd ɛn ˈɧɪntɔˌhɛlɡɛˌdʊm",
+      "reason": "Japanskt religiöst namn; kontrollera shinto-variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1797"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "petriskål",
+      "ipa": "ˈpeːtrɪˌskɔːl",
+      "reason": "Egennamnet Petri.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1804"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "monorail",
+      "ipa": "ˈmɔnɔˌrɛjl",
+      "reason": "Engelskt lånord; kontrollera svensk variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1807"
+      },
+      "reviewRequired": true
     },
     {
       "language": "sv",
@@ -454,6 +2274,286 @@
     },
     {
       "language": "sv",
+      "text": "piñata",
+      "ipa": "pɪnˈjɑːta",
+      "reason": "Spanskt ñ=/nj/.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1828"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "portmonnä",
+      "ipa": "pɔʈmɔˈnɛː",
+      "reason": "Franskt lånord, slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1834"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "cricketslagträ och boll",
+      "ipa": "ˈkrɪkːɛtˌslɑːɡtrɛː ɔ bɔlː",
+      "reason": "Cricket är engelskt sportlånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1853"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "kaba",
+      "ipa": "ˈkɑːba",
+      "reason": "Arabiskt egennamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1856"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "flaggan för Bosnien och Hercegovina",
+      "ipa": "ˈflaɡːan fœr ˈbɔsːnɪɛn ɔ hɛrtseɡɔˈviːna",
+      "reason": "Geografiska namn; kontrollera svensk namnform.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1859"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "burrito",
+      "ipa": "bɵˈriːtʊ",
+      "reason": "Spanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1867"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "stigande diagram med yen",
+      "ipa": "ˈstiːɡandɛ dɪaˈɡramː meːd jɛnː",
+      "reason": "Japansk valuta.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1874"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "kimono",
+      "ipa": "kɪˈmoːnʊ",
+      "reason": "Japanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1878"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "flaggan för Anguilla",
+      "ipa": "ˈflaɡːan fœr aŋˈɡɪla",
+      "reason": "Geografiskt egennamn; kontrollera variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1896"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "flaggan för Schweiz",
+      "ipa": "ˈflaɡːan fœr ʃvɛjts",
+      "reason": "Geografiskt egennamn, svensk namnform.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1897"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "ninja",
+      "ipa": "ˈnɪnːja",
+      "reason": "Japanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1904"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "person i lotusposition",
+      "ipa": "pɛˈʂuːn iː ˈloːtɵsˌpɔsɪˈɧuːn",
+      "reason": "Lotus är lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1905"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "shoppingpåsar",
+      "ipa": "ˈɧɔpːɪŋˌpoːsar",
+      "reason": "Engelsk lånform, svenskt sj-ljud.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1911"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "ansikte med monokel",
+      "ipa": "ˈanːsɪkːtɛ meːd mʊnʊˈkɛlː",
+      "reason": "Franskt lånord, slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1928"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "juicepaket",
+      "ipa": "ˈjʉːsˌpakeːt",
+      "reason": "Engelskt lånord, svenskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1949"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "v-tecken",
+      "ipa": "veː ˈtɛkːɛn",
+      "reason": "V som svenskt bokstavsnamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1967"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "baguette",
+      "ipa": "baˈɡɛtː",
+      "reason": "Franskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1991"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "manlig zombie",
+      "ipa": "ˈmanːlɪɡ ˈsɔmːbɪ",
+      "reason": "Zombie som lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2009"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "snowboardåkare",
+      "ipa": "ˈsnoʊbɔːɖˌoːkarɛ",
+      "reason": "Engelskt sportlånord; kontrollera svensk variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2011"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "croissant",
+      "ipa": "krʊaˈsaŋ",
+      "reason": "Franskt lånord, svenskt ungefärligt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2023"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "dango",
+      "ipa": "ˈdaŋɡɔ",
+      "reason": "Japanskt lånord, kontrollera svensk variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2039"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "landhockey",
+      "ipa": "ˈlanːdˌhɔkːɛj",
+      "reason": "Hockey som engelskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2081"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "lime",
+      "ipa": "lajm",
+      "reason": "Engelskt lånord, diftong.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2083"
+      }
+    },
+    {
+      "language": "sv",
       "text": "ID-kort",
       "ipa": "iː deː kʊʈː",
       "reason": "ID läses med svenska bokstavsnamn.",
@@ -463,6 +2563,31 @@
         "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
         "clipId": "sv-del-2098"
       }
+    },
+    {
+      "language": "sv",
+      "text": "softboll",
+      "ipa": "ˈsɔfːtˌbɔlː",
+      "reason": "Engelskt sportlånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2104"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "joystick",
+      "ipa": "ˈdʒɔjˌstɪkː",
+      "reason": "Engelskt lånord; kontrollera svensk variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2113"
+      },
+      "reviewRequired": true
     },
     {
       "language": "sv",
@@ -478,6 +2603,248 @@
     },
     {
       "language": "sv",
+      "text": "rugbyboll",
+      "ipa": "ˈraɡːbʏˌbɔlː",
+      "reason": "Engelskt sportlånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2124"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "flaggan för Nya Zeeland",
+      "ipa": "ˈflaɡːan fœr ˈnyːa ˈseːland",
+      "reason": "Geografiskt egennamn, svensk form.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2126"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "fé",
+      "ipa": "feː",
+      "reason": "Accent; inte förkortningen Fe.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2151"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "jordglob Asien–Australien",
+      "ipa": "ˈjuːɖˌɡlɔbː ˈɑːsɪɛn aɵˈstrɑːlɪɛn",
+      "reason": "Geografiska egennamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2157"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "fenix",
+      "ipa": "ˈfeːnɪks",
+      "reason": "Grekiskt lånord svenskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2191"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "automatisk riksha",
+      "ipa": "aɵtʊˈmɑːtɪsk ˈrɪkːʃa",
+      "reason": "Asiatiskt lånord; kontrollera svensk variant.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2202"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "länkade gem",
+      "ipa": "ˈlɛŋːkadɛ jeːm",
+      "reason": "Gem, mjukt g när det betyder pappersklämma.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2218"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "bentolåda",
+      "ipa": "ˈbɛnːtʊˌloːda",
+      "reason": "Japanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2228"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "hindutempel",
+      "ipa": "ˈhɪnːdʉˌtɛmːpɛl",
+      "reason": "Religiöst lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2265"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "jojo",
+      "ipa": "ˈjɔjːɔ",
+      "reason": "Lånord, svenskt uttal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2296"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "banjo",
+      "ipa": "ˈbanːjɔ",
+      "reason": "Engelskt lånord, svenskt j-ljud.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2302"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "hyacint",
+      "ipa": "hʏaˈsɪnːt",
+      "reason": "Grekiskt lånord, slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2310"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "volleyboll",
+      "ipa": "ˈvɔlːɛjˌbɔlː",
+      "reason": "Engelskt sportlånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2312"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "badminton",
+      "ipa": "ˈbadːmɪnˌtɔn",
+      "reason": "Engelskt sportlånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2313"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "curlingsten",
+      "ipa": "ˈkɵrːlɪŋˌsteːn",
+      "reason": "Engelskt sportlånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2318"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "curry och ris",
+      "ipa": "ˈkɵrːʏ ɔ riːs",
+      "reason": "Curry med hårt k.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2321"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "sari",
+      "ipa": "ˈsɑːrɪ",
+      "reason": "Sydasiatiskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2322"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "moské",
+      "ipa": "mʊˈskeː",
+      "reason": "Arabiskt lånord, slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2326"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "gem",
+      "ipa": "jeːm",
+      "reason": "Mjukt g när det betyder pappersklämma.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2343"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "mahjong-bricka",
+      "ipa": "ˈmɑːjɔŋˌbrɪkːa",
+      "reason": "Kinesiskt spelnamn; kontrollera etablerad svensk form.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2355"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
       "text": "IT-tekniker",
       "ipa": "iː teː ˈtɛkːnɪkɛr",
       "reason": "IT läses med svenska bokstavsnamn.",
@@ -490,9 +2857,935 @@
     },
     {
       "language": "sv",
+      "text": "fondue",
+      "ipa": "fɔnˈdʉː",
+      "reason": "Franskt lånord; slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2389"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "maracas",
+      "ipa": "maˈrakːas",
+      "reason": "Spanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2392"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "kvinnlig fé",
+      "ipa": "ˈkvɪnːlɪɡ feː",
+      "reason": "Fé med lång e-vokal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2400"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "taco",
+      "ipa": "ˈtɑːkʊ",
+      "reason": "Spanskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2431"
+      }
+    },
+    {
+      "language": "sv",
       "text": "sushi",
       "ipa": "ˈsʉːɕɪ",
-      "reason": "Japanskt lånord; svenskt etablerat uttal.",
+      "reason": "Japanskt lånord; svensk uttalsvariant måste kontrolleras.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2442"
+      },
+      "reviewRequired": true,
+      "alternativeIpa": [
+        "ˈsɵʂːɪ"
+      ]
+    },
+    {
+      "language": "sv",
+      "text": "falafel",
+      "ipa": "falaˈfɛlː",
+      "reason": "Arabiskt lånord, svenskt slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2453"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "e-post",
+      "ipa": "ˈeːˌpɔsːt",
+      "reason": "E uttalas som bokstavsnamn.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2470"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "manlig fé",
+      "ipa": "ˈmanːlɪɡ feː",
+      "reason": "Fé med lång e-vokal.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2481"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "paella",
+      "ipa": "paˈɛlːja",
+      "reason": "Spanskt lånord; NE anger paɛʹlja.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2483"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "amfora",
+      "ipa": "ˈamːfɔra",
+      "reason": "Grekiskt lånord.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2525"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "eurosedel",
+      "ipa": "ˈɛvːrʊˌseːdɛl",
+      "reason": "Valutans namn; kontrollera svenskt variantval.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-004.json",
+        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
+        "clipId": "sv-del-2538"
+      },
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ba",
+      "ipa": "ba",
+      "reason": "Lös stavelse 1 av 2 i banan (ba|nan); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "banan",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ba|nan"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "nan",
+      "ipa": "ˈnɑːn",
+      "reason": "Lös stavelse 2 av 2 i banan (ba|nan); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "banan",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ba|nan"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "del",
+      "ipa": "dɛl",
+      "reason": "Lös stavelse 1 av 2 i delfin (del|fin); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "delfin",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "del|fin"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "fin",
+      "ipa": "ˈfiːn",
+      "reason": "Lös stavelse 2 av 2 i delfin (del|fin); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "delfin",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "del|fin"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "di",
+      "ipa": "dɪ",
+      "reason": "Lös stavelse 1 av 5 i dinosaurie (di|no|sau|ri|e); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "dinosaurie",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "di|no|sau|ri|e"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "no",
+      "ipa": "nʊ",
+      "reason": "Lös stavelse 2 av 5 i dinosaurie (di|no|sau|ri|e); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "dinosaurie",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "di|no|sau|ri|e"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "sau",
+      "ipa": "ˈsau̯",
+      "reason": "Lös stavelse 3 av 5 i dinosaurie (di|no|sau|ri|e); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "dinosaurie",
+      "segmentIndex": 3,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "di|no|sau|ri|e"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ri",
+      "ipa": "rɪ",
+      "reason": "Lös stavelse 4 av 5 i dinosaurie (di|no|sau|ri|e); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "dinosaurie",
+      "segmentIndex": 4,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "di|no|sau|ri|e"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "e",
+      "ipa": "ɛ",
+      "reason": "Lös stavelse 5 av 5 i dinosaurie (di|no|sau|ri|e); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "dinosaurie",
+      "segmentIndex": 5,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "di|no|sau|ri|e"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "e",
+      "ipa": "ˈeː",
+      "reason": "Lös stavelse 1 av 3 i ekorre (e|kor|re); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "ekorre",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "e|kor|re"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "kor",
+      "ipa": "kɔr",
+      "reason": "Lös stavelse 2 av 3 i ekorre (e|kor|re); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "ekorre",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "e|kor|re"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "re",
+      "ipa": "rɛ",
+      "reason": "Lös stavelse 3 av 3 i ekorre (e|kor|re); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "ekorre",
+      "segmentIndex": 3,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "e|kor|re"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "e",
+      "ipa": "ɛ",
+      "reason": "Lös stavelse 1 av 3 i elefant (e|le|fant); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "elefant",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "e|le|fant"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "le",
+      "ipa": "lɛ",
+      "reason": "Lös stavelse 2 av 3 i elefant (e|le|fant); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "elefant",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "e|le|fant"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "fant",
+      "ipa": "ˈfant",
+      "reason": "Lös stavelse 3 av 3 i elefant (e|le|fant); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "elefant",
+      "segmentIndex": 3,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "e|le|fant"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "gi",
+      "ipa": "jɪ",
+      "reason": "Lös stavelse 1 av 2 i giraff (gi|raff); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "giraff",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "gi|raff"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "raff",
+      "ipa": "ˈrafː",
+      "reason": "Lös stavelse 2 av 2 i giraff (gi|raff); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "giraff",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "gi|raff"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "go",
+      "ipa": "ɡʊ",
+      "reason": "Lös stavelse 1 av 3 i gorilla (go|ril|la); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "gorilla",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "go|ril|la"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ril",
+      "ipa": "ˈrɪl",
+      "reason": "Lös stavelse 2 av 3 i gorilla (go|ril|la); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "gorilla",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "go|ril|la"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "la",
+      "ipa": "la",
+      "reason": "Lös stavelse 3 av 3 i gorilla (go|ril|la); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "gorilla",
+      "segmentIndex": 3,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "go|ril|la"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ka",
+      "ipa": "ka",
+      "reason": "Lös stavelse 1 av 2 i kamel (ka|mel); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "kamel",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ka|mel"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "mel",
+      "ipa": "ˈmeːl",
+      "reason": "Lös stavelse 2 av 2 i kamel (ka|mel); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "kamel",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ka|mel"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ka",
+      "ipa": "ka",
+      "reason": "Lös stavelse 1 av 2 i kanin (ka|nin); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "kanin",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ka|nin"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "nin",
+      "ipa": "ˈniːn",
+      "reason": "Lös stavelse 2 av 2 i kanin (ka|nin); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "kanin",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ka|nin"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ko",
+      "ipa": "kʊ",
+      "reason": "Lös stavelse 1 av 3 i koala (ko|a|la); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "koala",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ko|a|la"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "a",
+      "ipa": "ˈɑː",
+      "reason": "Lös stavelse 2 av 3 i koala (ko|a|la); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "koala",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ko|a|la"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "la",
+      "ipa": "la",
+      "reason": "Lös stavelse 3 av 3 i koala (ko|a|la); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "koala",
+      "segmentIndex": 3,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ko|a|la"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "kro",
+      "ipa": "krʊ",
+      "reason": "Lös stavelse 1 av 3 i krokodil (kro|ko|dil); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "krokodil",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "kro|ko|dil"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ko",
+      "ipa": "kʊ",
+      "reason": "Lös stavelse 2 av 3 i krokodil (kro|ko|dil); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "krokodil",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "kro|ko|dil"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "dil",
+      "ipa": "ˈdiːl",
+      "reason": "Lös stavelse 3 av 3 i krokodil (kro|ko|dil); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "krokodil",
+      "segmentIndex": 3,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "kro|ko|dil"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "le",
+      "ipa": "ˈlɛ",
+      "reason": "Lös stavelse 1 av 2 i lejon (le|jon); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "lejon",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "le|jon"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "jon",
+      "ipa": "jːɔn",
+      "reason": "Lös stavelse 2 av 2 i lejon (le|jon); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "lejon",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "le|jon"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "o",
+      "ipa": "ʊ",
+      "reason": "Lös stavelse 1 av 4 i orangutang (o|rang|u|tang); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "orangutang",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "o|rang|u|tang"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "rang",
+      "ipa": "raŋ",
+      "reason": "Lös stavelse 2 av 4 i orangutang (o|rang|u|tang); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "orangutang",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "o|rang|u|tang"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "u",
+      "ipa": "ʊ",
+      "reason": "Lös stavelse 3 av 4 i orangutang (o|rang|u|tang); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "orangutang",
+      "segmentIndex": 3,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "o|rang|u|tang"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "tang",
+      "ipa": "ˈtaŋː",
+      "reason": "Lös stavelse 4 av 4 i orangutang (o|rang|u|tang); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "orangutang",
+      "segmentIndex": 4,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "o|rang|u|tang"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "pan",
+      "ipa": "ˈpan",
+      "reason": "Lös stavelse 1 av 2 i panda (pan|da); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "panda",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "pan|da"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "da",
+      "ipa": "da",
+      "reason": "Lös stavelse 2 av 2 i panda (pan|da); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "panda",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "pan|da"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "pa",
+      "ipa": "pa",
+      "reason": "Lös stavelse 1 av 4 i papegoja (pa|pe|go|ja); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "papegoja",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "pa|pe|go|ja"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "pe",
+      "ipa": "pɛ",
+      "reason": "Lös stavelse 2 av 4 i papegoja (pa|pe|go|ja); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "papegoja",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "pa|pe|go|ja"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "go",
+      "ipa": "ˈɡɔ",
+      "reason": "Lös stavelse 3 av 4 i papegoja (pa|pe|go|ja); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "papegoja",
+      "segmentIndex": 3,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "pa|pe|go|ja"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ja",
+      "ipa": "jːa",
+      "reason": "Lös stavelse 4 av 4 i papegoja (pa|pe|go|ja); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "papegoja",
+      "segmentIndex": 4,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "pa|pe|go|ja"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ra",
+      "ipa": "ra",
+      "reason": "Lös stavelse 1 av 2 i raket (ra|ket); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "raket",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ra|ket"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ket",
+      "ipa": "ˈkeːt",
+      "reason": "Lös stavelse 2 av 2 i raket (ra|ket); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "raket",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ra|ket"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "skor",
+      "ipa": "skɔr",
+      "reason": "Lös stavelse 1 av 3 i skorpion (skor|pi|on); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "skorpion",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "skor|pi|on"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "pi",
+      "ipa": "pɪ",
+      "reason": "Lös stavelse 2 av 3 i skorpion (skor|pi|on); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "skorpion",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "skor|pi|on"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "on",
+      "ipa": "ˈuːn",
+      "reason": "Lös stavelse 3 av 3 i skorpion (skor|pi|on); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "skorpion",
+      "segmentIndex": 3,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "skor|pi|on"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ti",
+      "ipa": "ˈtiː",
+      "reason": "Lös stavelse 1 av 2 i tiger (ti|ger); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "tiger",
+      "segmentIndex": 1,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ti|ger"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    },
+    {
+      "language": "sv",
+      "text": "ger",
+      "ipa": "ɡɛr",
+      "reason": "Lös stavelse 2 av 2 i tiger (ti|ger); bevara ordets konsonanter, vokallängd och betoning. Uttala inte isolerat som ett annat ord.",
+      "parentWord": "tiger",
+      "segmentIndex": 2,
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "src/content/soundPlayAdaptive.ts",
+        "blob": "f3632cd52b957366c0f861009a364b4af9b41495",
+        "segmentSequence": "ti|ger"
+      },
+      "requiresNewClip": true,
+      "reviewRequired": true
+    }
+  ],
+  "unresolved": [
+    {
+      "language": "sv",
+      "text": "sushi",
+      "ipa": "ˈsʉːɕɪ",
+      "alternativeIpa": [
+        "ˈsɵʂːɪ"
+      ],
+      "reason": "Japanskt lånord; svensk uttalsvariant måste kontrolleras.",
       "source": {
         "ref": "audio/bestallningar-20261226",
         "path": "content/audio-orders/azure-sv-004.json",
@@ -502,22 +3795,27 @@
     },
     {
       "language": "sv",
-      "text": "paella",
-      "ipa": "paˈɛlːa",
-      "reason": "Spanskt lånord, här ett svenskt anpassat uttal; Claude kontrollerar röstens variant.",
+      "text": "kex",
+      "ipa": "kɛks",
+      "alternativeIpa": [
+        "ɕɛks"
+      ],
+      "reason": "SO accepterar både hårt k och tj-ljud. Projektets uttalsvariant behöver väljas.",
       "source": {
         "ref": "audio/bestallningar-20261226",
-        "path": "content/audio-orders/azure-sv-004.json",
-        "blob": "d7f596f708bef237c9ca7c424d927ec9a901c20b",
-        "clipId": "sv-del-2483"
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1119"
       }
-    }
-  ],
-  "unresolved": [
+    },
     {
       "language": "en",
       "text": "lead",
-      "reason": "/liːd/ eller /led/; första-ljud-övningens ankare leaf avgör inte betydelsen.",
+      "ipa": "liːd",
+      "alternativeIpa": [
+        "led"
+      ],
+      "reason": "Förslag för verbet leda, men ordets betydelse saknas; /led/ för metallen.",
       "source": {
         "ref": "audio/bestallningar-20261226",
         "path": "content/audio-orders/azure-en-001.json",
@@ -528,7 +3826,11 @@
     {
       "language": "en",
       "text": "read",
-      "reason": "/riːd/ eller /red/; första-ljud-övningens ankare ring avgör inte tempus.",
+      "ipa": "riːd",
+      "alternativeIpa": [
+        "red"
+      ],
+      "reason": "Presens av read; /red/ för dåtid; ankaret ring avgör inte tempus.",
       "source": {
         "ref": "audio/bestallningar-20261226",
         "path": "content/audio-orders/azure-en-001.json",
@@ -539,7 +3841,11 @@
     {
       "language": "en",
       "text": "We read a book.",
-      "reason": "Presens /riːd/ eller preteritum /red/ utan uttryckligt tidsankare.",
+      "ipa": "wiː riːd ə bʊk",
+      "alternativeIpa": [
+        "wiː red ə bʊk"
+      ],
+      "reason": "Presens som pedagogisk grundform; utan tidsankare även preteritum.",
       "source": {
         "ref": "audio/bestallningar-20261226",
         "path": "content/audio-orders/azure-en-001.json",
@@ -550,19 +3856,82 @@
     {
       "language": "en",
       "text": "rebel",
-      "reason": "Substantiv /ˈrebəl/ eller verb /rɪˈbel/; första-ljud-övningen avgör inte ordklass.",
+      "ipa": "ˈrebəl",
+      "alternativeIpa": [
+        "rɪˈbel"
+      ],
+      "reason": "Förslag för substantiv; verb har annan betoning.",
       "source": {
         "ref": "audio/bestallningar-20261226",
         "path": "content/audio-orders/azure-en-001.json",
         "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
         "clipId": "en-del-0628"
       }
+    },
+    {
+      "language": "en",
+      "text": "recall",
+      "ipa": "rɪˈkɔːl",
+      "alternativeIpa": [
+        "ˈriːkɔːl"
+      ],
+      "reason": "Förslag för verb; substantiv kan ha initial huvudbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0629"
+      }
+    },
+    {
+      "language": "en",
+      "text": "relay",
+      "ipa": "ˈriːleɪ",
+      "alternativeIpa": [
+        "rɪˈleɪ"
+      ],
+      "reason": "Förslag för substantiv; verb kan ha slutbetoning.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-en-001.json",
+        "blob": "21893e051c9a300a05a57fb9d01e2cedaaf15439",
+        "clipId": "en-del-0635"
+      }
+    },
+    {
+      "language": "sv",
+      "text": "planet",
+      "ipa": "plaˈneːt",
+      "alternativeIpa": [
+        "ˈplɑːnɛt"
+      ],
+      "reason": "Förslag för himlakropp; planet som bestämd form av plan har annat uttal. Betydelse måste bekräftas.",
+      "source": {
+        "ref": "audio/bestallningar-20261226",
+        "path": "content/audio-orders/azure-sv-003.json",
+        "blob": "32c3b254af4ed04520387a36362671769f6bcf40",
+        "clipId": "sv-del-1406"
+      }
     }
   ],
   "notes": [
-    "4348 beställningsrader lästa maskinellt, kandidater valda genom riktad riskfiltrering; ingen fullständig manuell genomgång påstås.",
-    "De uttryckliga exempelstavelserna ka, nin, ba, nan och de bindestrecksformer som navet nämner saknas som exakta texter i dessa fem orderfiler. Hitta korrekt käll-ID för lösa stavelser innan komplettering; ingen fiktiv ljudkoppling.",
-    "IPA är förslag till Claude, inte verifierad Azure-SSML eller faktiskt lyssnade ljud. Inget runtime-delta.",
-    "Cambridge https://dictionary.cambridge.org/pronunciation/english/croissant (en croissant). Bow-kontekst: src/content/englishSoundPlay.ts blob 8152aca1bcae5dd5ea20abdc72858318594afe3d. Dove-kontekst: src/content/englishSoundPlayPictures.json blob 658193b306c0b690234961d9b123e5994ac80183."
-  ]
+    "Samtliga 4 348 beställningsrader lästa och riskutsatta ord, lånord, egennamn, förkortningar och homografer gallrade. Ingen definitiv garanti att varje verkligt TTS-fel fångas: röstprov efter Claude-granskning.",
+    "Bred IPA är uttalsförslag, inte färdig testad Azure-SSML; alla poster ska granskas innan syntes. Särskilt reviewRequired=true innehåller obestyrkt kontext eller variant, eller stavelse som behöver ny order. Ange inte alternativa uttal som en enda phoneme-sträng.",
+    "Lösa stavelser: 18 ord och samtliga explicita segment i src/content/soundPlayAdaptive.ts på ordergrenen. Dessa saknar motsvarande exakta beställnings-ID i de fem orderfilerna; parentWord och segmentIndex särskiljer återkommande stavelser. Mottagare behöver skapa nya klipp-ID och provlyssna; ingen fiktiv orderkoppling.",
+    "Svenska Akademiens SO: kex, robot, aubergine; NE: paella. Cambridge Dictionary: croissant, gibbous, kaaba, piñata. Övrig IPA är breda förslag och inte separata ordboksverifikationer.",
+    "Tidigare delpaket med 39 poster kombinerat med kompletteringar i samma fil; inga ljudfiler eller Azure-beställningar ändrade."
+  ],
+  "counts": {
+    "scannedOrderClips": 4348,
+    "orderCandidates": 240,
+    "syllableCandidates": 49,
+    "syllableWords": 18,
+    "total": 289,
+    "orderAmbiguous": 9,
+    "explicitReviewFlags": 90,
+    "language": {
+      "sv": 177,
+      "en": 112
+    }
+  }
 }
