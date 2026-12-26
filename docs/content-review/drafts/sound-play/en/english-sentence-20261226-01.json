@@ -1,0 +1,3640 @@
+{
+  "packageId": "english-sentence-20261226-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "b586659904c0ba0666998eeba2652e01f05919e4",
+  "sourceRuntime": {
+    "path": "src/content/englishListeningPath.json",
+    "blob": "687fdd900f262d31f368119ba7a7b5e02ea54189",
+    "field": "sentences",
+    "existingUnique": 132
+  },
+  "sourceExpansion": {
+    "path": "src/content/englishListeningExpansion20261112.ts",
+    "blob": "c3593a768d8ae8cc3489d04b1dbd2bc851ed1503"
+  },
+  "runtimeAdapter": {
+    "path": "src/content/englishListeningPath.ts",
+    "blob": "325def0c6a2f9c71ba34010c5c786b760c2b2378"
+  },
+  "revealAdapter": {
+    "path": "src/content/soundTapSegments.ts",
+    "blob": "8a6edd20e619a23ad6450e7dc50d396733d806cc"
+  },
+  "notes": [
+    "Recovered unchanged English-language sentence content from an older Australian English source; selected dialect-neutral sentences and checked explicit spoken units for standard British English. The current runtime uses tap counts, not answer-choice distractors. Append runtimeSourceRow to the existing sentences array only via Claude's receiver after fresh deduplication.",
+    "No audio, images, code, tests or runtime modified. Actual Sonia audio, native review and browser/device acceptance remain open. Zero live additions."
+  ],
+  "exercises": [
+    {
+      "id": "en-sentence-nav-20261226-001",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "A magpie sings",
+        3,
+        [
+          "A",
+          "magpie",
+          "sings"
+        ]
+      ],
+      "question": "A magpie sings.",
+      "answer": "3",
+      "options": [],
+      "stage": "sentence",
+      "taps": 3,
+      "unit": "words",
+      "spokenSegments": [
+        "A",
+        "magpie",
+        "sings"
+      ],
+      "spokenPrompt": "A magpie sings.",
+      "answerExplanation": "3 spoken words: A | magpie | sings.",
+      "round": [
+        "A magpie sings.",
+        "3",
+        [],
+        {
+          "taps": 3,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "A magpie sings",
+        3,
+        [
+          "A",
+          "magpie",
+          "sings"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-004",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-002",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The lizard rests",
+        3,
+        [
+          "The",
+          "lizard",
+          "rests"
+        ]
+      ],
+      "question": "The lizard rests.",
+      "answer": "3",
+      "options": [],
+      "stage": "sentence",
+      "taps": 3,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "lizard",
+        "rests"
+      ],
+      "spokenPrompt": "The lizard rests.",
+      "answerExplanation": "3 spoken words: The | lizard | rests.",
+      "round": [
+        "The lizard rests.",
+        "3",
+        [],
+        {
+          "taps": 3,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The lizard rests",
+        3,
+        [
+          "The",
+          "lizard",
+          "rests"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-008",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-003",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "My hat is blue",
+        4,
+        [
+          "My",
+          "hat",
+          "is",
+          "blue"
+        ]
+      ],
+      "question": "My hat is blue.",
+      "answer": "4",
+      "options": [],
+      "stage": "sentence",
+      "taps": 4,
+      "unit": "words",
+      "spokenSegments": [
+        "My",
+        "hat",
+        "is",
+        "blue"
+      ],
+      "spokenPrompt": "My hat is blue.",
+      "answerExplanation": "4 spoken words: My | hat | is | blue.",
+      "round": [
+        "My hat is blue.",
+        "4",
+        [],
+        {
+          "taps": 4,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "My hat is blue",
+        4,
+        [
+          "My",
+          "hat",
+          "is",
+          "blue"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-011",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-004",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The ball rolls away",
+        4,
+        [
+          "The",
+          "ball",
+          "rolls",
+          "away"
+        ]
+      ],
+      "question": "The ball rolls away.",
+      "answer": "4",
+      "options": [],
+      "stage": "sentence",
+      "taps": 4,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "ball",
+        "rolls",
+        "away"
+      ],
+      "spokenPrompt": "The ball rolls away.",
+      "answerExplanation": "4 spoken words: The | ball | rolls | away.",
+      "round": [
+        "The ball rolls away.",
+        "4",
+        [],
+        {
+          "taps": 4,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The ball rolls away",
+        4,
+        [
+          "The",
+          "ball",
+          "rolls",
+          "away"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-012",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-005",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "Mum packs my lunch",
+        4,
+        [
+          "Mum",
+          "packs",
+          "my",
+          "lunch"
+        ]
+      ],
+      "question": "Mum packs my lunch.",
+      "answer": "4",
+      "options": [],
+      "stage": "sentence",
+      "taps": 4,
+      "unit": "words",
+      "spokenSegments": [
+        "Mum",
+        "packs",
+        "my",
+        "lunch"
+      ],
+      "spokenPrompt": "Mum packs my lunch.",
+      "answerExplanation": "4 spoken words: Mum | packs | my | lunch.",
+      "round": [
+        "Mum packs my lunch.",
+        "4",
+        [],
+        {
+          "taps": 4,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "Mum packs my lunch",
+        4,
+        [
+          "Mum",
+          "packs",
+          "my",
+          "lunch"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-013",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-006",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "Dad fills the bottle",
+        4,
+        [
+          "Dad",
+          "fills",
+          "the",
+          "bottle"
+        ]
+      ],
+      "question": "Dad fills the bottle.",
+      "answer": "4",
+      "options": [],
+      "stage": "sentence",
+      "taps": 4,
+      "unit": "words",
+      "spokenSegments": [
+        "Dad",
+        "fills",
+        "the",
+        "bottle"
+      ],
+      "spokenPrompt": "Dad fills the bottle.",
+      "answerExplanation": "4 spoken words: Dad | fills | the | bottle.",
+      "round": [
+        "Dad fills the bottle.",
+        "4",
+        [],
+        {
+          "taps": 4,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "Dad fills the bottle",
+        4,
+        [
+          "Dad",
+          "fills",
+          "the",
+          "bottle"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-014",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-007",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "We walk to school",
+        4,
+        [
+          "We",
+          "walk",
+          "to",
+          "school"
+        ]
+      ],
+      "question": "We walk to school.",
+      "answer": "4",
+      "options": [],
+      "stage": "sentence",
+      "taps": 4,
+      "unit": "words",
+      "spokenSegments": [
+        "We",
+        "walk",
+        "to",
+        "school"
+      ],
+      "spokenPrompt": "We walk to school.",
+      "answerExplanation": "4 spoken words: We | walk | to | school.",
+      "round": [
+        "We walk to school.",
+        "4",
+        [],
+        {
+          "taps": 4,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "We walk to school",
+        4,
+        [
+          "We",
+          "walk",
+          "to",
+          "school"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-015",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-008",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The class reads together",
+        4,
+        [
+          "The",
+          "class",
+          "reads",
+          "together"
+        ]
+      ],
+      "question": "The class reads together.",
+      "answer": "4",
+      "options": [],
+      "stage": "sentence",
+      "taps": 4,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "class",
+        "reads",
+        "together"
+      ],
+      "spokenPrompt": "The class reads together.",
+      "answerExplanation": "4 spoken words: The | class | reads | together.",
+      "round": [
+        "The class reads together.",
+        "4",
+        [],
+        {
+          "taps": 4,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The class reads together",
+        4,
+        [
+          "The",
+          "class",
+          "reads",
+          "together"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-016",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-009",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "I sharpen my pencil",
+        4,
+        [
+          "I",
+          "sharpen",
+          "my",
+          "pencil"
+        ]
+      ],
+      "question": "I sharpen my pencil.",
+      "answer": "4",
+      "options": [],
+      "stage": "sentence",
+      "taps": 4,
+      "unit": "words",
+      "spokenSegments": [
+        "I",
+        "sharpen",
+        "my",
+        "pencil"
+      ],
+      "spokenPrompt": "I sharpen my pencil.",
+      "answerExplanation": "4 spoken words: I | sharpen | my | pencil.",
+      "round": [
+        "I sharpen my pencil.",
+        "4",
+        [],
+        {
+          "taps": 4,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "I sharpen my pencil",
+        4,
+        [
+          "I",
+          "sharpen",
+          "my",
+          "pencil"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-017",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-010",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "Our teacher smiles",
+        3,
+        [
+          "Our",
+          "teacher",
+          "smiles"
+        ]
+      ],
+      "question": "Our teacher smiles.",
+      "answer": "3",
+      "options": [],
+      "stage": "sentence",
+      "taps": 3,
+      "unit": "words",
+      "spokenSegments": [
+        "Our",
+        "teacher",
+        "smiles"
+      ],
+      "spokenPrompt": "Our teacher smiles.",
+      "answerExplanation": "3 spoken words: Our | teacher | smiles.",
+      "round": [
+        "Our teacher smiles.",
+        "3",
+        [],
+        {
+          "taps": 3,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "Our teacher smiles",
+        3,
+        [
+          "Our",
+          "teacher",
+          "smiles"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-018",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-011",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The bell rings twice",
+        4,
+        [
+          "The",
+          "bell",
+          "rings",
+          "twice"
+        ]
+      ],
+      "question": "The bell rings twice.",
+      "answer": "4",
+      "options": [],
+      "stage": "sentence",
+      "taps": 4,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "bell",
+        "rings",
+        "twice"
+      ],
+      "spokenPrompt": "The bell rings twice.",
+      "answerExplanation": "4 spoken words: The | bell | rings | twice.",
+      "round": [
+        "The bell rings twice.",
+        "4",
+        [],
+        {
+          "taps": 4,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The bell rings twice",
+        4,
+        [
+          "The",
+          "bell",
+          "rings",
+          "twice"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-019",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-012",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The children line up",
+        4,
+        [
+          "The",
+          "children",
+          "line",
+          "up"
+        ]
+      ],
+      "question": "The children line up.",
+      "answer": "4",
+      "options": [],
+      "stage": "sentence",
+      "taps": 4,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "children",
+        "line",
+        "up"
+      ],
+      "spokenPrompt": "The children line up.",
+      "answerExplanation": "4 spoken words: The | children | line | up.",
+      "round": [
+        "The children line up.",
+        "4",
+        [],
+        {
+          "taps": 4,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The children line up",
+        4,
+        [
+          "The",
+          "children",
+          "line",
+          "up"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-020",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-013",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The puppy sleeps on the mat",
+        6,
+        [
+          "The",
+          "puppy",
+          "sleeps",
+          "on",
+          "the",
+          "mat"
+        ]
+      ],
+      "question": "The puppy sleeps on the mat.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "puppy",
+        "sleeps",
+        "on",
+        "the",
+        "mat"
+      ],
+      "spokenPrompt": "The puppy sleeps on the mat.",
+      "answerExplanation": "6 spoken words: The | puppy | sleeps | on | the | mat.",
+      "round": [
+        "The puppy sleeps on the mat.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The puppy sleeps on the mat",
+        6,
+        [
+          "The",
+          "puppy",
+          "sleeps",
+          "on",
+          "the",
+          "mat"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-022",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-014",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "A small bird visits our garden",
+        6,
+        [
+          "A",
+          "small",
+          "bird",
+          "visits",
+          "our",
+          "garden"
+        ]
+      ],
+      "question": "A small bird visits our garden.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "A",
+        "small",
+        "bird",
+        "visits",
+        "our",
+        "garden"
+      ],
+      "spokenPrompt": "A small bird visits our garden.",
+      "answerExplanation": "6 spoken words: A | small | bird | visits | our | garden.",
+      "round": [
+        "A small bird visits our garden.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "A small bird visits our garden",
+        6,
+        [
+          "A",
+          "small",
+          "bird",
+          "visits",
+          "our",
+          "garden"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-023",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-015",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "My sister finds a shell",
+        5,
+        [
+          "My",
+          "sister",
+          "finds",
+          "a",
+          "shell"
+        ]
+      ],
+      "question": "My sister finds a shell.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "My",
+        "sister",
+        "finds",
+        "a",
+        "shell"
+      ],
+      "spokenPrompt": "My sister finds a shell.",
+      "answerExplanation": "5 spoken words: My | sister | finds | a | shell.",
+      "round": [
+        "My sister finds a shell.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "My sister finds a shell",
+        5,
+        [
+          "My",
+          "sister",
+          "finds",
+          "a",
+          "shell"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-024",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-016",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "We drink water after playing",
+        5,
+        [
+          "We",
+          "drink",
+          "water",
+          "after",
+          "playing"
+        ]
+      ],
+      "question": "We drink water after playing.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "We",
+        "drink",
+        "water",
+        "after",
+        "playing"
+      ],
+      "spokenPrompt": "We drink water after playing.",
+      "answerExplanation": "5 spoken words: We | drink | water | after | playing.",
+      "round": [
+        "We drink water after playing.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "We drink water after playing",
+        5,
+        [
+          "We",
+          "drink",
+          "water",
+          "after",
+          "playing"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-025",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-017",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The sun warms the sand",
+        5,
+        [
+          "The",
+          "sun",
+          "warms",
+          "the",
+          "sand"
+        ]
+      ],
+      "question": "The sun warms the sand.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "sun",
+        "warms",
+        "the",
+        "sand"
+      ],
+      "spokenPrompt": "The sun warms the sand.",
+      "answerExplanation": "5 spoken words: The | sun | warms | the | sand.",
+      "round": [
+        "The sun warms the sand.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The sun warms the sand",
+        5,
+        [
+          "The",
+          "sun",
+          "warms",
+          "the",
+          "sand"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-026",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-018",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "A crab hides under a rock",
+        6,
+        [
+          "A",
+          "crab",
+          "hides",
+          "under",
+          "a",
+          "rock"
+        ]
+      ],
+      "question": "A crab hides under a rock.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "A",
+        "crab",
+        "hides",
+        "under",
+        "a",
+        "rock"
+      ],
+      "spokenPrompt": "A crab hides under a rock.",
+      "answerExplanation": "6 spoken words: A | crab | hides | under | a | rock.",
+      "round": [
+        "A crab hides under a rock.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "A crab hides under a rock",
+        6,
+        [
+          "A",
+          "crab",
+          "hides",
+          "under",
+          "a",
+          "rock"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-027",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-019",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The waves reach the shore",
+        5,
+        [
+          "The",
+          "waves",
+          "reach",
+          "the",
+          "shore"
+        ]
+      ],
+      "question": "The waves reach the shore.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "waves",
+        "reach",
+        "the",
+        "shore"
+      ],
+      "spokenPrompt": "The waves reach the shore.",
+      "answerExplanation": "5 spoken words: The | waves | reach | the | shore.",
+      "round": [
+        "The waves reach the shore.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The waves reach the shore",
+        5,
+        [
+          "The",
+          "waves",
+          "reach",
+          "the",
+          "shore"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-028",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-020",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The family goes to the beach",
+        6,
+        [
+          "The",
+          "family",
+          "goes",
+          "to",
+          "the",
+          "beach"
+        ]
+      ],
+      "question": "The family goes to the beach.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "family",
+        "goes",
+        "to",
+        "the",
+        "beach"
+      ],
+      "spokenPrompt": "The family goes to the beach.",
+      "answerExplanation": "6 spoken words: The | family | goes | to | the | beach.",
+      "round": [
+        "The family goes to the beach.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The family goes to the beach",
+        6,
+        [
+          "The",
+          "family",
+          "goes",
+          "to",
+          "the",
+          "beach"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-030",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-021",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "My shoes are near the door",
+        6,
+        [
+          "My",
+          "shoes",
+          "are",
+          "near",
+          "the",
+          "door"
+        ]
+      ],
+      "question": "My shoes are near the door.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "My",
+        "shoes",
+        "are",
+        "near",
+        "the",
+        "door"
+      ],
+      "spokenPrompt": "My shoes are near the door.",
+      "answerExplanation": "6 spoken words: My | shoes | are | near | the | door.",
+      "round": [
+        "My shoes are near the door.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "My shoes are near the door",
+        6,
+        [
+          "My",
+          "shoes",
+          "are",
+          "near",
+          "the",
+          "door"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-031",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-022",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "Our dog waits by the gate",
+        6,
+        [
+          "Our",
+          "dog",
+          "waits",
+          "by",
+          "the",
+          "gate"
+        ]
+      ],
+      "question": "Our dog waits by the gate.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "Our",
+        "dog",
+        "waits",
+        "by",
+        "the",
+        "gate"
+      ],
+      "spokenPrompt": "Our dog waits by the gate.",
+      "answerExplanation": "6 spoken words: Our | dog | waits | by | the | gate.",
+      "round": [
+        "Our dog waits by the gate.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "Our dog waits by the gate",
+        6,
+        [
+          "Our",
+          "dog",
+          "waits",
+          "by",
+          "the",
+          "gate"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-032",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-023",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The bus stops near school",
+        5,
+        [
+          "The",
+          "bus",
+          "stops",
+          "near",
+          "school"
+        ]
+      ],
+      "question": "The bus stops near school.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "bus",
+        "stops",
+        "near",
+        "school"
+      ],
+      "spokenPrompt": "The bus stops near school.",
+      "answerExplanation": "5 spoken words: The | bus | stops | near | school.",
+      "round": [
+        "The bus stops near school.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The bus stops near school",
+        5,
+        [
+          "The",
+          "bus",
+          "stops",
+          "near",
+          "school"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-033",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-024",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "I put away my bag",
+        5,
+        [
+          "I",
+          "put",
+          "away",
+          "my",
+          "bag"
+        ]
+      ],
+      "question": "I put away my bag.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "I",
+        "put",
+        "away",
+        "my",
+        "bag"
+      ],
+      "spokenPrompt": "I put away my bag.",
+      "answerExplanation": "5 spoken words: I | put | away | my | bag.",
+      "round": [
+        "I put away my bag.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "I put away my bag",
+        5,
+        [
+          "I",
+          "put",
+          "away",
+          "my",
+          "bag"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-034",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-025",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "We paint a bright rainbow",
+        5,
+        [
+          "We",
+          "paint",
+          "a",
+          "bright",
+          "rainbow"
+        ]
+      ],
+      "question": "We paint a bright rainbow.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "We",
+        "paint",
+        "a",
+        "bright",
+        "rainbow"
+      ],
+      "spokenPrompt": "We paint a bright rainbow.",
+      "answerExplanation": "5 spoken words: We | paint | a | bright | rainbow.",
+      "round": [
+        "We paint a bright rainbow.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "We paint a bright rainbow",
+        5,
+        [
+          "We",
+          "paint",
+          "a",
+          "bright",
+          "rainbow"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-035",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-026",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The child draws a house",
+        5,
+        [
+          "The",
+          "child",
+          "draws",
+          "a",
+          "house"
+        ]
+      ],
+      "question": "The child draws a house.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "child",
+        "draws",
+        "a",
+        "house"
+      ],
+      "spokenPrompt": "The child draws a house.",
+      "answerExplanation": "5 spoken words: The | child | draws | a | house.",
+      "round": [
+        "The child draws a house.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The child draws a house",
+        5,
+        [
+          "The",
+          "child",
+          "draws",
+          "a",
+          "house"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-036",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-027",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "A butterfly lands on the flower",
+        6,
+        [
+          "A",
+          "butterfly",
+          "lands",
+          "on",
+          "the",
+          "flower"
+        ]
+      ],
+      "question": "A butterfly lands on the flower.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "A",
+        "butterfly",
+        "lands",
+        "on",
+        "the",
+        "flower"
+      ],
+      "spokenPrompt": "A butterfly lands on the flower.",
+      "answerExplanation": "6 spoken words: A | butterfly | lands | on | the | flower.",
+      "round": [
+        "A butterfly lands on the flower.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "A butterfly lands on the flower",
+        6,
+        [
+          "A",
+          "butterfly",
+          "lands",
+          "on",
+          "the",
+          "flower"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-037",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-028",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The bees visit the garden",
+        5,
+        [
+          "The",
+          "bees",
+          "visit",
+          "the",
+          "garden"
+        ]
+      ],
+      "question": "The bees visit the garden.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "bees",
+        "visit",
+        "the",
+        "garden"
+      ],
+      "spokenPrompt": "The bees visit the garden.",
+      "answerExplanation": "5 spoken words: The | bees | visit | the | garden.",
+      "round": [
+        "The bees visit the garden.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The bees visit the garden",
+        5,
+        [
+          "The",
+          "bees",
+          "visit",
+          "the",
+          "garden"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-038",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-029",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "A spider spins a web",
+        5,
+        [
+          "A",
+          "spider",
+          "spins",
+          "a",
+          "web"
+        ]
+      ],
+      "question": "A spider spins a web.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "A",
+        "spider",
+        "spins",
+        "a",
+        "web"
+      ],
+      "spokenPrompt": "A spider spins a web.",
+      "answerExplanation": "5 spoken words: A | spider | spins | a | web.",
+      "round": [
+        "A spider spins a web.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "A spider spins a web",
+        5,
+        [
+          "A",
+          "spider",
+          "spins",
+          "a",
+          "web"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-039",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-030",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The ant carries a crumb",
+        5,
+        [
+          "The",
+          "ant",
+          "carries",
+          "a",
+          "crumb"
+        ]
+      ],
+      "question": "The ant carries a crumb.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "ant",
+        "carries",
+        "a",
+        "crumb"
+      ],
+      "spokenPrompt": "The ant carries a crumb.",
+      "answerExplanation": "5 spoken words: The | ant | carries | a | crumb.",
+      "round": [
+        "The ant carries a crumb.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The ant carries a crumb",
+        5,
+        [
+          "The",
+          "ant",
+          "carries",
+          "a",
+          "crumb"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-040",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-031",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "We listen to the story",
+        5,
+        [
+          "We",
+          "listen",
+          "to",
+          "the",
+          "story"
+        ]
+      ],
+      "question": "We listen to the story.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "We",
+        "listen",
+        "to",
+        "the",
+        "story"
+      ],
+      "spokenPrompt": "We listen to the story.",
+      "answerExplanation": "5 spoken words: We | listen | to | the | story.",
+      "round": [
+        "We listen to the story.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "We listen to the story",
+        5,
+        [
+          "We",
+          "listen",
+          "to",
+          "the",
+          "story"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-041",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-032",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The book has colourful pictures",
+        5,
+        [
+          "The",
+          "book",
+          "has",
+          "colourful",
+          "pictures"
+        ]
+      ],
+      "question": "The book has colourful pictures.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "book",
+        "has",
+        "colourful",
+        "pictures"
+      ],
+      "spokenPrompt": "The book has colourful pictures.",
+      "answerExplanation": "5 spoken words: The | book | has | colourful | pictures.",
+      "round": [
+        "The book has colourful pictures.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The book has colourful pictures",
+        5,
+        [
+          "The",
+          "book",
+          "has",
+          "colourful",
+          "pictures"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-042",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-033",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "I count three red apples",
+        5,
+        [
+          "I",
+          "count",
+          "three",
+          "red",
+          "apples"
+        ]
+      ],
+      "question": "I count three red apples.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "I",
+        "count",
+        "three",
+        "red",
+        "apples"
+      ],
+      "spokenPrompt": "I count three red apples.",
+      "answerExplanation": "5 spoken words: I | count | three | red | apples.",
+      "round": [
+        "I count three red apples.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "I count three red apples",
+        5,
+        [
+          "I",
+          "count",
+          "three",
+          "red",
+          "apples"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-043",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-034",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "My friend shares a pear",
+        5,
+        [
+          "My",
+          "friend",
+          "shares",
+          "a",
+          "pear"
+        ]
+      ],
+      "question": "My friend shares a pear.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "My",
+        "friend",
+        "shares",
+        "a",
+        "pear"
+      ],
+      "spokenPrompt": "My friend shares a pear.",
+      "answerExplanation": "5 spoken words: My | friend | shares | a | pear.",
+      "round": [
+        "My friend shares a pear.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "My friend shares a pear",
+        5,
+        [
+          "My",
+          "friend",
+          "shares",
+          "a",
+          "pear"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-044",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-035",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "A sandwich sits on the plate",
+        6,
+        [
+          "A",
+          "sandwich",
+          "sits",
+          "on",
+          "the",
+          "plate"
+        ]
+      ],
+      "question": "A sandwich sits on the plate.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "A",
+        "sandwich",
+        "sits",
+        "on",
+        "the",
+        "plate"
+      ],
+      "spokenPrompt": "A sandwich sits on the plate.",
+      "answerExplanation": "6 spoken words: A | sandwich | sits | on | the | plate.",
+      "round": [
+        "A sandwich sits on the plate.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "A sandwich sits on the plate",
+        6,
+        [
+          "A",
+          "sandwich",
+          "sits",
+          "on",
+          "the",
+          "plate"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-045",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-036",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The kettle is on the bench",
+        6,
+        [
+          "The",
+          "kettle",
+          "is",
+          "on",
+          "the",
+          "bench"
+        ]
+      ],
+      "question": "The kettle is on the bench.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "kettle",
+        "is",
+        "on",
+        "the",
+        "bench"
+      ],
+      "spokenPrompt": "The kettle is on the bench.",
+      "answerExplanation": "6 spoken words: The | kettle | is | on | the | bench.",
+      "round": [
+        "The kettle is on the bench.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The kettle is on the bench",
+        6,
+        [
+          "The",
+          "kettle",
+          "is",
+          "on",
+          "the",
+          "bench"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-046",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-037",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The baby laughs at the puppy",
+        6,
+        [
+          "The",
+          "baby",
+          "laughs",
+          "at",
+          "the",
+          "puppy"
+        ]
+      ],
+      "question": "The baby laughs at the puppy.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "baby",
+        "laughs",
+        "at",
+        "the",
+        "puppy"
+      ],
+      "spokenPrompt": "The baby laughs at the puppy.",
+      "answerExplanation": "6 spoken words: The | baby | laughs | at | the | puppy.",
+      "round": [
+        "The baby laughs at the puppy.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The baby laughs at the puppy",
+        6,
+        [
+          "The",
+          "baby",
+          "laughs",
+          "at",
+          "the",
+          "puppy"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-047",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-038",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "A train passes the station",
+        5,
+        [
+          "A",
+          "train",
+          "passes",
+          "the",
+          "station"
+        ]
+      ],
+      "question": "A train passes the station.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "A",
+        "train",
+        "passes",
+        "the",
+        "station"
+      ],
+      "spokenPrompt": "A train passes the station.",
+      "answerExplanation": "5 spoken words: A | train | passes | the | station.",
+      "round": [
+        "A train passes the station.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "A train passes the station",
+        5,
+        [
+          "A",
+          "train",
+          "passes",
+          "the",
+          "station"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-048",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-039",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The bike leans against the fence",
+        6,
+        [
+          "The",
+          "bike",
+          "leans",
+          "against",
+          "the",
+          "fence"
+        ]
+      ],
+      "question": "The bike leans against the fence.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "bike",
+        "leans",
+        "against",
+        "the",
+        "fence"
+      ],
+      "spokenPrompt": "The bike leans against the fence.",
+      "answerExplanation": "6 spoken words: The | bike | leans | against | the | fence.",
+      "round": [
+        "The bike leans against the fence.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The bike leans against the fence",
+        6,
+        [
+          "The",
+          "bike",
+          "leans",
+          "against",
+          "the",
+          "fence"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-049",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-040",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "We play under the big tree",
+        6,
+        [
+          "We",
+          "play",
+          "under",
+          "the",
+          "big",
+          "tree"
+        ]
+      ],
+      "question": "We play under the big tree.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "We",
+        "play",
+        "under",
+        "the",
+        "big",
+        "tree"
+      ],
+      "spokenPrompt": "We play under the big tree.",
+      "answerExplanation": "6 spoken words: We | play | under | the | big | tree.",
+      "round": [
+        "We play under the big tree.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "We play under the big tree",
+        6,
+        [
+          "We",
+          "play",
+          "under",
+          "the",
+          "big",
+          "tree"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-050",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-041",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The rain taps on the roof",
+        6,
+        [
+          "The",
+          "rain",
+          "taps",
+          "on",
+          "the",
+          "roof"
+        ]
+      ],
+      "question": "The rain taps on the roof.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "rain",
+        "taps",
+        "on",
+        "the",
+        "roof"
+      ],
+      "spokenPrompt": "The rain taps on the roof.",
+      "answerExplanation": "6 spoken words: The | rain | taps | on | the | roof.",
+      "round": [
+        "The rain taps on the roof.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The rain taps on the roof",
+        6,
+        [
+          "The",
+          "rain",
+          "taps",
+          "on",
+          "the",
+          "roof"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-051",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-042",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "A rainbow shines after the rain",
+        6,
+        [
+          "A",
+          "rainbow",
+          "shines",
+          "after",
+          "the",
+          "rain"
+        ]
+      ],
+      "question": "A rainbow shines after the rain.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "A",
+        "rainbow",
+        "shines",
+        "after",
+        "the",
+        "rain"
+      ],
+      "spokenPrompt": "A rainbow shines after the rain.",
+      "answerExplanation": "6 spoken words: A | rainbow | shines | after | the | rain.",
+      "round": [
+        "A rainbow shines after the rain.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "A rainbow shines after the rain",
+        6,
+        [
+          "A",
+          "rainbow",
+          "shines",
+          "after",
+          "the",
+          "rain"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-052",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-043",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The clouds cover the sky",
+        5,
+        [
+          "The",
+          "clouds",
+          "cover",
+          "the",
+          "sky"
+        ]
+      ],
+      "question": "The clouds cover the sky.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "clouds",
+        "cover",
+        "the",
+        "sky"
+      ],
+      "spokenPrompt": "The clouds cover the sky.",
+      "answerExplanation": "5 spoken words: The | clouds | cover | the | sky.",
+      "round": [
+        "The clouds cover the sky.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The clouds cover the sky",
+        5,
+        [
+          "The",
+          "clouds",
+          "cover",
+          "the",
+          "sky"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-053",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-044",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "Our garden needs more water",
+        5,
+        [
+          "Our",
+          "garden",
+          "needs",
+          "more",
+          "water"
+        ]
+      ],
+      "question": "Our garden needs more water.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "Our",
+        "garden",
+        "needs",
+        "more",
+        "water"
+      ],
+      "spokenPrompt": "Our garden needs more water.",
+      "answerExplanation": "5 spoken words: Our | garden | needs | more | water.",
+      "round": [
+        "Our garden needs more water.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "Our garden needs more water",
+        5,
+        [
+          "Our",
+          "garden",
+          "needs",
+          "more",
+          "water"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-054",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-045",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The moon glows above the trees",
+        6,
+        [
+          "The",
+          "moon",
+          "glows",
+          "above",
+          "the",
+          "trees"
+        ]
+      ],
+      "question": "The moon glows above the trees.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "moon",
+        "glows",
+        "above",
+        "the",
+        "trees"
+      ],
+      "spokenPrompt": "The moon glows above the trees.",
+      "answerExplanation": "6 spoken words: The | moon | glows | above | the | trees.",
+      "round": [
+        "The moon glows above the trees.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The moon glows above the trees",
+        6,
+        [
+          "The",
+          "moon",
+          "glows",
+          "above",
+          "the",
+          "trees"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-055",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-046",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The stars twinkle at night",
+        5,
+        [
+          "The",
+          "stars",
+          "twinkle",
+          "at",
+          "night"
+        ]
+      ],
+      "question": "The stars twinkle at night.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "stars",
+        "twinkle",
+        "at",
+        "night"
+      ],
+      "spokenPrompt": "The stars twinkle at night.",
+      "answerExplanation": "5 spoken words: The | stars | twinkle | at | night.",
+      "round": [
+        "The stars twinkle at night.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The stars twinkle at night",
+        5,
+        [
+          "The",
+          "stars",
+          "twinkle",
+          "at",
+          "night"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-056",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-047",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "My brother closes the window",
+        5,
+        [
+          "My",
+          "brother",
+          "closes",
+          "the",
+          "window"
+        ]
+      ],
+      "question": "My brother closes the window.",
+      "answer": "5",
+      "options": [],
+      "stage": "sentence",
+      "taps": 5,
+      "unit": "words",
+      "spokenSegments": [
+        "My",
+        "brother",
+        "closes",
+        "the",
+        "window"
+      ],
+      "spokenPrompt": "My brother closes the window.",
+      "answerExplanation": "5 spoken words: My | brother | closes | the | window.",
+      "round": [
+        "My brother closes the window.",
+        "5",
+        [],
+        {
+          "taps": 5,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "My brother closes the window",
+        5,
+        [
+          "My",
+          "brother",
+          "closes",
+          "the",
+          "window"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-057",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-048",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "I wash my hands before lunch",
+        6,
+        [
+          "I",
+          "wash",
+          "my",
+          "hands",
+          "before",
+          "lunch"
+        ]
+      ],
+      "question": "I wash my hands before lunch.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "I",
+        "wash",
+        "my",
+        "hands",
+        "before",
+        "lunch"
+      ],
+      "spokenPrompt": "I wash my hands before lunch.",
+      "answerExplanation": "6 spoken words: I | wash | my | hands | before | lunch.",
+      "round": [
+        "I wash my hands before lunch.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "I wash my hands before lunch",
+        6,
+        [
+          "I",
+          "wash",
+          "my",
+          "hands",
+          "before",
+          "lunch"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-058",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-049",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The cat stretches in the sunshine",
+        6,
+        [
+          "The",
+          "cat",
+          "stretches",
+          "in",
+          "the",
+          "sunshine"
+        ]
+      ],
+      "question": "The cat stretches in the sunshine.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "cat",
+        "stretches",
+        "in",
+        "the",
+        "sunshine"
+      ],
+      "spokenPrompt": "The cat stretches in the sunshine.",
+      "answerExplanation": "6 spoken words: The | cat | stretches | in | the | sunshine.",
+      "round": [
+        "The cat stretches in the sunshine.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The cat stretches in the sunshine",
+        6,
+        [
+          "The",
+          "cat",
+          "stretches",
+          "in",
+          "the",
+          "sunshine"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-059",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-sentence-nav-20261226-050",
+      "operation": "add",
+      "mode": "sentence",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "sentences",
+      "previous": null,
+      "next": [
+        "The dog chases a tennis ball",
+        6,
+        [
+          "The",
+          "dog",
+          "chases",
+          "a",
+          "tennis",
+          "ball"
+        ]
+      ],
+      "question": "The dog chases a tennis ball.",
+      "answer": "6",
+      "options": [],
+      "stage": "sentence",
+      "taps": 6,
+      "unit": "words",
+      "spokenSegments": [
+        "The",
+        "dog",
+        "chases",
+        "a",
+        "tennis",
+        "ball"
+      ],
+      "spokenPrompt": "The dog chases a tennis ball.",
+      "answerExplanation": "6 spoken words: The | dog | chases | a | tennis | ball.",
+      "round": [
+        "The dog chases a tennis ball.",
+        "6",
+        [],
+        {
+          "taps": 6,
+          "unit": "words",
+          "stage": "sentence"
+        }
+      ],
+      "runtimeSourceRow": [
+        "The dog chases a tennis ball",
+        6,
+        [
+          "The",
+          "dog",
+          "chases",
+          "a",
+          "tennis",
+          "ball"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Existing explicit spoken-word segmentation preserves the count in standard British English. No contraction or ambiguous spaced compound; natural Sonia audio must still be checked.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "b586659904c0ba0666998eeba2652e01f05919e4",
+        "path": "src/content/soundPlay/en-AU-sentences-draft-20261123.json",
+        "blob": "de8ceb78754080d268622dc55d74678cff50f773",
+        "id": "en-AU-sentence-20261123-060",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse authored spoken units and sentence; no equivalent sentence in the 132 current English count rounds.",
+      "status": "UTKAST"
+    }
+  ]
+}
