@@ -165,6 +165,51 @@ Först 250, sedan 500. Bara olika uppgifter räknas, inte samma uppgift med andr
 
 Äldre utkast finns i `docs/content-review/` (sv-*, en-au-*) och ska granskas och återanvändas innan något nytt skrivs. "Vad är det som låter" kan inte nå 500, eftersom varje uppgift kräver ett eget ljud.
 
+## Vägen till 500 (Claude, 26 december kl. 19.40, på Joakims uppdrag)
+
+Så mycket finns i de äldre utkasten från november, jämfört med spelet. Siffrorna är övre gränser, eftersom en del kan vara samma uppgift med annan formulering.
+
+| Övning | Svenska: i spelet, fattas till 250, till 500 | Engelska: i spelet, äldre utkast med bild |
+|---|---|---|
+| Hitta rim | 86, 164, 414 | 89, upp till 388 |
+| Sätt ihop ord | 66, 184, 434 | 48, upp till 51 (400 till saknar bild) |
+| Första ljudet | 56, 194, 444 | 263, upp till 219 |
+| Börjar annorlunda | 113, 137, 387 (13 finns i utkast) | 113, upp till 387 |
+| Sista ljudet | 146, 104, 354 (64 finns i utkast) | 146, upp till 305 |
+| Ta bort en del | 181, 69, 319 | 181, upp till 458 |
+| Ljuda ihop | 14, 236, 486 | klart |
+
+### Att göra, i ordning
+
+| Nr | Vad | Vem | Klart när |
+|---:|---|---|---|
+| U1 | Granska och lägga in engelska äldre utkast: Börjar annorlunda, Hitta rim, Sista ljudet, Första ljudet, Ta bort en del | Claude | Varje övning ligger nära 500 |
+| U2 | Granska och lägga in de 77 svenska äldre utkasten (Sista ljudet 64, Börjar annorlunda 13) | Claude | I spelet |
+| U3 | Svenska **Första ljudet**: 194 nya | ChatGPT | 250 i spelet |
+| U4 | Svenska **Sätt ihop ord**: 184 nya | ChatGPT | 250 |
+| U5 | Svenska **Hitta rim**: 164 nya | ChatGPT | 250 |
+| U6 | Svenska **Börjar annorlunda**: 124 nya, efter U2 | ChatGPT | 250 |
+| U7 | Svenska **Ta bort en del**: 69 nya | ChatGPT | 250 |
+| U8 | Svenska **Sista ljudet**: 40 nya, efter U2 | ChatGPT | 250 |
+| U9 | Svenska **Ljuda ihop**: 236 nya | ChatGPT, efter att Claude har bestämt hur ljuden ska läsas | 250 |
+| U10 | Lista på bilder som saknas för fler sammansatta ord, svenska och engelska. Bara listan | ChatGPT | Joakim väljer |
+| U11 | Bilderna från U10 | ChatGPT | Godkända och i spelet |
+| U12 | Svenska från 250 till 500, samma ordning som U3–U9 | ChatGPT skriver, Claude lägger in | 500, eller så många som håller måttet |
+| U13 | Röst till allt nytt, inom 300 kr i månaden. Från 1 januari | Claude | Inspelat |
+| U14 | 100 engelska övningar i Blomkampen för nybörjare | Claude | I spelet |
+| U15 | Automatisk mottagare för övningar och ord | Claude | Paket går in utan handpåläggning |
+| U16 | Övriga språk, efter svenska och engelska | Båda | |
+
+### Regler för nya svenska uppgifter
+
+- Läs `docs/spraklekar/uppgifter-som-finns-sv.json` först. Gör inte om något som står där.
+- Alla svarsalternativ väljs ur `docs/spraklekar/ord-med-bild-sv.json`. Saknas bilden, välj ett annat ord.
+- Tre alternativ, exakt ett rätt. Kontrollera **uttalet**, inte stavningen: "kjol" och "tjuv" börjar lika, "gem" och "get" gör det inte.
+- Samma ord är rätt svar högst tre gånger per övning. Omkastade par räknas inte som nya.
+- Vanliga ord som barn i 5–8 år känner till.
+- 50 uppgifter per paket, en övning i taget. Hellre färre och rätt än fulla 50.
+- Gren `drafts/sound-play/sv/<paketnamn>`, fil `docs/content-review/drafts/sound-play/sv/<paketnamn>.json`, samma format som de engelska paketen från 26 december.
+
 ## Slumpen (Joakim 26 december kl. 19.23)
 
 - Allt visas en gång innan något upprepas (blandad kortlek). Alla 29 tecken i handalfabetet är provade två varv.
