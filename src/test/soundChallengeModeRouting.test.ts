@@ -1,3 +1,4 @@
+import { addedEnglishRounds } from "@/content/englishSoundPlayAdditions";
 import { APPROVED_OBJECT_SOUND_CLIPS, EXCLUDED_OBJECT_SOUND_CLIPS } from "./approvedObjectSoundClips";
 import { describe, expect, it } from "vitest";
 import { playableSoundRounds } from "../content/playableSoundRounds";
@@ -22,7 +23,7 @@ import { koreanOddOnsetRounds, koreanRemovePartRounds } from "../content/koreanO
 // All twelve supported locales now have authored, active challenge routes.
 const integrated: ReadonlyArray<{ language: ContentLanguage; odd: SoundPlayRound[]; removal: SoundPlayRound[] }> = [
   { language: "sv", odd: swedishOddOnsetRounds, removal: swedishRemovePartRounds },
-  { language: "en", odd: englishOddOnsetRounds, removal: englishRemovePartRounds },
+  { language: "en", odd: [...englishOddOnsetRounds, ...addedEnglishRounds("oddOnset")], removal: [...englishRemovePartRounds, ...addedEnglishRounds("removePart")] },
   { language: "fi", odd: finnishOddOnsetRounds, removal: finnishRemovePartRounds },
   { language: "nb", odd: norwegianOddOnsetRounds, removal: norwegianRemovePartRounds },
   { language: "da", odd: danishOddOnsetRounds, removal: danishRemovePartRounds },
@@ -38,8 +39,8 @@ const integrated: ReadonlyArray<{ language: ContentLanguage; odd: SoundPlayRound
 describe("Bornholmslek challenge-mode routing and listening safety", () => {
   for (const { language, odd, removal } of integrated) {
     it(`${language} routes two distinct oral exercises without a fallback`, () => {
-      expect(playableSoundRounds(language, "oddOnset")).toBe(odd);
-      expect(playableSoundRounds(language, "removePart")).toBe(removal);
+      expect(playableSoundRounds(language, "oddOnset")).toEqual(odd);
+      expect(playableSoundRounds(language, "removePart")).toEqual(removal);
       expect(odd.length).toBeGreaterThan(0);
       expect(removal.length).toBeGreaterThan(0);
       const tasks = [...odd, ...removal];
