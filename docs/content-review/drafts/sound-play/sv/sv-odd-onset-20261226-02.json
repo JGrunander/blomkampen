@@ -1,0 +1,3729 @@
+{
+  "packageId": "sv-odd-onset-20261226-02",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+  "sourceRuntime": {
+    "path": "src/content/swedishOralChallenges.ts",
+    "blob": "212eea0985d0956421625899bd493f102eb5f017",
+    "field": "oddRows"
+  },
+  "pictureBank": {
+    "path": "src/content/swedishListeningPictures.json",
+    "blob": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "allowedWordsRef": "nav/arbetslista",
+    "allowedWordsPath": "docs/spraklekar/ord-med-bild-sv.json",
+    "allowedWordsBlob": "976fe1210552422442d000f36cf24280233eb3da"
+  },
+  "sourceInventory": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+    "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff"
+  },
+  "notes": [
+    "LILLA LISTAN rad 4. 13 äldre kandidater är reserverade för Claude; båda äldre oddOnset-källorna från november jämförda och uteslutna som nya trior, även befintliga delade ordpar. 124 nya trior med 124 olika facit, talade ljud bedömda, ej en stavningsregel. Claude kontrollerar faktisk Sofie/TTS och visuella bildfacit före inläggning."
+  ],
+  "exercises": [
+    {
+      "id": "sv-odd-onset-nav-20261226-051",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "solglasögon",
+          "säng"
+        ],
+        "answer": "haj",
+        "sharedInitialSound": "s",
+        "oddInitialSound": "h",
+        "choices": [
+          "solglasögon",
+          "säng",
+          "haj"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "solglasögon",
+        "säng",
+        "haj"
+      ],
+      "answer": "haj",
+      "options": [
+        "solglasögon",
+        "säng",
+        "haj"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "solglasögon och säng börjar båda med /s/. haj börjar med /h/.",
+      "spokenPrompt": "solglasögon … säng … haj. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "haj",
+        [
+          "solglasögon",
+          "säng",
+          "haj"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "solglasögon och säng börjar båda med /s/. haj börjar med /h/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "solglasögon",
+        "säng",
+        "haj",
+        "s",
+        "h"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /s/; bara facit har /h/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-052",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "ren",
+          "ring"
+        ],
+        "answer": "simbassäng",
+        "sharedInitialSound": "r",
+        "oddInitialSound": "s",
+        "choices": [
+          "simbassäng",
+          "ren",
+          "ring"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "simbassäng",
+        "ren",
+        "ring"
+      ],
+      "answer": "simbassäng",
+      "options": [
+        "simbassäng",
+        "ren",
+        "ring"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ren och ring börjar båda med /r/. simbassäng börjar med /s/.",
+      "spokenPrompt": "simbassäng … ren … ring. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "simbassäng",
+        [
+          "simbassäng",
+          "ren",
+          "ring"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "ren och ring börjar båda med /r/. simbassäng börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ren",
+        "ring",
+        "simbassäng",
+        "r",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /r/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-053",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "bebis",
+          "brandman"
+        ],
+        "answer": "manet",
+        "sharedInitialSound": "b",
+        "oddInitialSound": "m",
+        "choices": [
+          "bebis",
+          "manet",
+          "brandman"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "bebis",
+        "manet",
+        "brandman"
+      ],
+      "answer": "manet",
+      "options": [
+        "bebis",
+        "manet",
+        "brandman"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "bebis och brandman börjar båda med /b/. manet börjar med /m/.",
+      "spokenPrompt": "bebis … manet … brandman. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "manet",
+        [
+          "bebis",
+          "manet",
+          "brandman"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "bebis och brandman börjar båda med /b/. manet börjar med /m/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bebis",
+        "brandman",
+        "manet",
+        "b",
+        "m"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /b/; bara facit har /m/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-054",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "docka",
+          "drake"
+        ],
+        "answer": "nyckelpiga",
+        "sharedInitialSound": "d",
+        "oddInitialSound": "n",
+        "choices": [
+          "docka",
+          "drake",
+          "nyckelpiga"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "docka",
+        "drake",
+        "nyckelpiga"
+      ],
+      "answer": "nyckelpiga",
+      "options": [
+        "docka",
+        "drake",
+        "nyckelpiga"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "docka och drake börjar båda med /d/. nyckelpiga börjar med /n/.",
+      "spokenPrompt": "docka … drake … nyckelpiga. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "nyckelpiga",
+        [
+          "docka",
+          "drake",
+          "nyckelpiga"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "docka och drake börjar båda med /d/. nyckelpiga börjar med /n/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "docka",
+        "drake",
+        "nyckelpiga",
+        "d",
+        "n"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /d/; bara facit har /n/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-055",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "gurka",
+          "gås"
+        ],
+        "answer": "kulram",
+        "sharedInitialSound": "g",
+        "oddInitialSound": "k",
+        "choices": [
+          "kulram",
+          "gurka",
+          "gås"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "kulram",
+        "gurka",
+        "gås"
+      ],
+      "answer": "kulram",
+      "options": [
+        "kulram",
+        "gurka",
+        "gås"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "gurka och gås börjar båda med /g/. kulram börjar med /k/.",
+      "spokenPrompt": "kulram … gurka … gås. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "kulram",
+        [
+          "kulram",
+          "gurka",
+          "gås"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "gurka och gås börjar båda med /g/. kulram börjar med /k/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "gurka",
+        "gås",
+        "kulram",
+        "g",
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /g/; bara facit har /k/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-056",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "torn",
+          "tupp"
+        ],
+        "answer": "rutschbana",
+        "sharedInitialSound": "t",
+        "oddInitialSound": "r",
+        "choices": [
+          "torn",
+          "rutschbana",
+          "tupp"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "torn",
+        "rutschbana",
+        "tupp"
+      ],
+      "answer": "rutschbana",
+      "options": [
+        "torn",
+        "rutschbana",
+        "tupp"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "torn och tupp börjar båda med /t/. rutschbana börjar med /r/.",
+      "spokenPrompt": "torn … rutschbana … tupp. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "rutschbana",
+        [
+          "torn",
+          "rutschbana",
+          "tupp"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "torn och tupp börjar båda med /t/. rutschbana börjar med /r/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "torn",
+        "tupp",
+        "rutschbana",
+        "t",
+        "r"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /t/; bara facit har /r/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-057",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "lastbil",
+          "läkare"
+        ],
+        "answer": "skog",
+        "sharedInitialSound": "l",
+        "oddInitialSound": "s",
+        "choices": [
+          "lastbil",
+          "läkare",
+          "skog"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "lastbil",
+        "läkare",
+        "skog"
+      ],
+      "answer": "skog",
+      "options": [
+        "lastbil",
+        "läkare",
+        "skog"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "lastbil och läkare börjar båda med /l/. skog börjar med /s/.",
+      "spokenPrompt": "lastbil … läkare … skog. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "skog",
+        [
+          "lastbil",
+          "läkare",
+          "skog"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "lastbil och läkare börjar båda med /l/. skog börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "lastbil",
+        "läkare",
+        "skog",
+        "l",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /l/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-058",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "nagellack",
+          "nalle"
+        ],
+        "answer": "smör",
+        "sharedInitialSound": "n",
+        "oddInitialSound": "s",
+        "choices": [
+          "smör",
+          "nagellack",
+          "nalle"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "smör",
+        "nagellack",
+        "nalle"
+      ],
+      "answer": "smör",
+      "options": [
+        "smör",
+        "nagellack",
+        "nalle"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "nagellack och nalle börjar båda med /n/. smör börjar med /s/.",
+      "spokenPrompt": "smör … nagellack … nalle. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "smör",
+        [
+          "smör",
+          "nagellack",
+          "nalle"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "nagellack och nalle börjar båda med /n/. smör börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "nagellack",
+        "nalle",
+        "smör",
+        "n",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /n/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-059",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "köttbit",
+          "kärleksbrev"
+        ],
+        "answer": "domare",
+        "sharedInitialSound": "ɕ",
+        "oddInitialSound": "d",
+        "choices": [
+          "köttbit",
+          "domare",
+          "kärleksbrev"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "köttbit",
+        "domare",
+        "kärleksbrev"
+      ],
+      "answer": "domare",
+      "options": [
+        "köttbit",
+        "domare",
+        "kärleksbrev"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "köttbit och kärleksbrev börjar båda med /ɕ/. domare börjar med /d/.",
+      "spokenPrompt": "köttbit … domare … kärleksbrev. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "domare",
+        [
+          "köttbit",
+          "domare",
+          "kärleksbrev"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "köttbit och kärleksbrev börjar båda med /ɕ/. domare börjar med /d/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "köttbit",
+        "kärleksbrev",
+        "domare",
+        "ɕ",
+        "d"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /ɕ/; bara facit har /d/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-060",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "panda",
+          "pannkaka"
+        ],
+        "answer": "magnet",
+        "sharedInitialSound": "p",
+        "oddInitialSound": "m",
+        "choices": [
+          "panda",
+          "pannkaka",
+          "magnet"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "panda",
+        "pannkaka",
+        "magnet"
+      ],
+      "answer": "magnet",
+      "options": [
+        "panda",
+        "pannkaka",
+        "magnet"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "panda och pannkaka börjar båda med /p/. magnet börjar med /m/.",
+      "spokenPrompt": "panda … pannkaka … magnet. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "magnet",
+        [
+          "panda",
+          "pannkaka",
+          "magnet"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "panda och pannkaka börjar båda med /p/. magnet börjar med /m/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "panda",
+        "pannkaka",
+        "magnet",
+        "p",
+        "m"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /p/; bara facit har /m/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-061",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "jojo",
+          "hjärna"
+        ],
+        "answer": "flaska",
+        "sharedInitialSound": "j",
+        "oddInitialSound": "f",
+        "choices": [
+          "flaska",
+          "jojo",
+          "hjärna"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "flaska",
+        "jojo",
+        "hjärna"
+      ],
+      "answer": "flaska",
+      "options": [
+        "flaska",
+        "jojo",
+        "hjärna"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "jojo och hjärna börjar båda med /j/. flaska börjar med /f/.",
+      "spokenPrompt": "flaska … jojo … hjärna. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "flaska",
+        [
+          "flaska",
+          "jojo",
+          "hjärna"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "jojo och hjärna börjar båda med /j/. flaska börjar med /f/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "jojo",
+        "hjärna",
+        "flaska",
+        "j",
+        "f"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /j/; bara facit har /f/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-062",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "kanot",
+          "krita"
+        ],
+        "answer": "snö",
+        "sharedInitialSound": "k",
+        "oddInitialSound": "s",
+        "choices": [
+          "kanot",
+          "snö",
+          "krita"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "kanot",
+        "snö",
+        "krita"
+      ],
+      "answer": "snö",
+      "options": [
+        "kanot",
+        "snö",
+        "krita"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "kanot och krita börjar båda med /k/. snö börjar med /s/.",
+      "spokenPrompt": "kanot … snö … krita. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "snö",
+        [
+          "kanot",
+          "snö",
+          "krita"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "kanot och krita börjar båda med /k/. snö börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kanot",
+        "krita",
+        "snö",
+        "k",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /k/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-063",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "sked",
+          "stjärna"
+        ],
+        "answer": "kaffe",
+        "sharedInitialSound": "ɧ",
+        "oddInitialSound": "k",
+        "choices": [
+          "sked",
+          "stjärna",
+          "kaffe"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "sked",
+        "stjärna",
+        "kaffe"
+      ],
+      "answer": "kaffe",
+      "options": [
+        "sked",
+        "stjärna",
+        "kaffe"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "sked och stjärna börjar båda med /ɧ/. kaffe börjar med /k/.",
+      "spokenPrompt": "sked … stjärna … kaffe. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "kaffe",
+        [
+          "sked",
+          "stjärna",
+          "kaffe"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "sked och stjärna börjar båda med /ɧ/. kaffe börjar med /k/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "sked",
+        "stjärna",
+        "kaffe",
+        "ɧ",
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /ɧ/; bara facit har /k/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-064",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "mus",
+          "målarpensel"
+        ],
+        "answer": "skolväska",
+        "sharedInitialSound": "m",
+        "oddInitialSound": "s",
+        "choices": [
+          "skolväska",
+          "mus",
+          "målarpensel"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "skolväska",
+        "mus",
+        "målarpensel"
+      ],
+      "answer": "skolväska",
+      "options": [
+        "skolväska",
+        "mus",
+        "målarpensel"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "mus och målarpensel börjar båda med /m/. skolväska börjar med /s/.",
+      "spokenPrompt": "skolväska … mus … målarpensel. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "skolväska",
+        [
+          "skolväska",
+          "mus",
+          "målarpensel"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "mus och målarpensel börjar båda med /m/. skolväska börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "mus",
+        "målarpensel",
+        "skolväska",
+        "m",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /m/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-065",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "fjäril",
+          "färja"
+        ],
+        "answer": "påfågel",
+        "sharedInitialSound": "f",
+        "oddInitialSound": "p",
+        "choices": [
+          "fjäril",
+          "påfågel",
+          "färja"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "fjäril",
+        "påfågel",
+        "färja"
+      ],
+      "answer": "påfågel",
+      "options": [
+        "fjäril",
+        "påfågel",
+        "färja"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "fjäril och färja börjar båda med /f/. påfågel börjar med /p/.",
+      "spokenPrompt": "fjäril … påfågel … färja. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "påfågel",
+        [
+          "fjäril",
+          "påfågel",
+          "färja"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "fjäril och färja börjar båda med /f/. påfågel börjar med /p/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fjäril",
+        "färja",
+        "påfågel",
+        "f",
+        "p"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /f/; bara facit har /p/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-066",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "hatt",
+          "helikopter"
+        ],
+        "answer": "stol",
+        "sharedInitialSound": "h",
+        "oddInitialSound": "s",
+        "choices": [
+          "hatt",
+          "helikopter",
+          "stol"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "hatt",
+        "helikopter",
+        "stol"
+      ],
+      "answer": "stol",
+      "options": [
+        "hatt",
+        "helikopter",
+        "stol"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "hatt och helikopter börjar båda med /h/. stol börjar med /s/.",
+      "spokenPrompt": "hatt … helikopter … stol. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "stol",
+        [
+          "hatt",
+          "helikopter",
+          "stol"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "hatt och helikopter börjar båda med /h/. stol börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hatt",
+        "helikopter",
+        "stol",
+        "h",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /h/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-067",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "vattenmelon",
+          "vinge"
+        ],
+        "answer": "kvast",
+        "sharedInitialSound": "v",
+        "oddInitialSound": "k",
+        "choices": [
+          "kvast",
+          "vattenmelon",
+          "vinge"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "kvast",
+        "vattenmelon",
+        "vinge"
+      ],
+      "answer": "kvast",
+      "options": [
+        "kvast",
+        "vattenmelon",
+        "vinge"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "vattenmelon och vinge börjar båda med /v/. kvast börjar med /k/.",
+      "spokenPrompt": "kvast … vattenmelon … vinge. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "kvast",
+        [
+          "kvast",
+          "vattenmelon",
+          "vinge"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "vattenmelon och vinge börjar båda med /v/. kvast börjar med /k/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "vattenmelon",
+        "vinge",
+        "kvast",
+        "v",
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /v/; bara facit har /k/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-068",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "simbyxor",
+          "syrsa"
+        ],
+        "answer": "barn",
+        "sharedInitialSound": "s",
+        "oddInitialSound": "b",
+        "choices": [
+          "simbyxor",
+          "barn",
+          "syrsa"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "simbyxor",
+        "barn",
+        "syrsa"
+      ],
+      "answer": "barn",
+      "options": [
+        "simbyxor",
+        "barn",
+        "syrsa"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "simbyxor och syrsa börjar båda med /s/. barn börjar med /b/.",
+      "spokenPrompt": "simbyxor … barn … syrsa. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "barn",
+        [
+          "simbyxor",
+          "barn",
+          "syrsa"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "simbyxor och syrsa börjar båda med /s/. barn börjar med /b/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "simbyxor",
+        "syrsa",
+        "barn",
+        "s",
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /s/; bara facit har /b/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-069",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "rosett",
+          "rutschbana"
+        ],
+        "answer": "svamp",
+        "sharedInitialSound": "r",
+        "oddInitialSound": "s",
+        "choices": [
+          "rosett",
+          "rutschbana",
+          "svamp"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "rosett",
+        "rutschbana",
+        "svamp"
+      ],
+      "answer": "svamp",
+      "options": [
+        "rosett",
+        "rutschbana",
+        "svamp"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "rosett och rutschbana börjar båda med /r/. svamp börjar med /s/.",
+      "spokenPrompt": "rosett … rutschbana … svamp. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "svamp",
+        [
+          "rosett",
+          "rutschbana",
+          "svamp"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "rosett och rutschbana börjar båda med /r/. svamp börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "rosett",
+        "rutschbana",
+        "svamp",
+        "r",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /r/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-070",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "bebis",
+          "blåbär"
+        ],
+        "answer": "fotboll",
+        "sharedInitialSound": "b",
+        "oddInitialSound": "f",
+        "choices": [
+          "fotboll",
+          "bebis",
+          "blåbär"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "fotboll",
+        "bebis",
+        "blåbär"
+      ],
+      "answer": "fotboll",
+      "options": [
+        "fotboll",
+        "bebis",
+        "blåbär"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "bebis och blåbär börjar båda med /b/. fotboll börjar med /f/.",
+      "spokenPrompt": "fotboll … bebis … blåbär. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "fotboll",
+        [
+          "fotboll",
+          "bebis",
+          "blåbär"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "bebis och blåbär börjar båda med /b/. fotboll börjar med /f/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bebis",
+        "blåbär",
+        "fotboll",
+        "b",
+        "f"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /b/; bara facit har /f/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-071",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "docka",
+          "dragspel"
+        ],
+        "answer": "hamburgare",
+        "sharedInitialSound": "d",
+        "oddInitialSound": "h",
+        "choices": [
+          "docka",
+          "hamburgare",
+          "dragspel"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "docka",
+        "hamburgare",
+        "dragspel"
+      ],
+      "answer": "hamburgare",
+      "options": [
+        "docka",
+        "hamburgare",
+        "dragspel"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "docka och dragspel börjar båda med /d/. hamburgare börjar med /h/.",
+      "spokenPrompt": "docka … hamburgare … dragspel. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "hamburgare",
+        [
+          "docka",
+          "hamburgare",
+          "dragspel"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "docka och dragspel börjar båda med /d/. hamburgare börjar med /h/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "docka",
+        "dragspel",
+        "hamburgare",
+        "d",
+        "h"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /d/; bara facit har /h/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-072",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "gaffel",
+          "glass"
+        ],
+        "answer": "dimma",
+        "sharedInitialSound": "g",
+        "oddInitialSound": "d",
+        "choices": [
+          "gaffel",
+          "glass",
+          "dimma"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "gaffel",
+        "glass",
+        "dimma"
+      ],
+      "answer": "dimma",
+      "options": [
+        "gaffel",
+        "glass",
+        "dimma"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "gaffel och glass börjar båda med /g/. dimma börjar med /d/.",
+      "spokenPrompt": "gaffel … glass … dimma. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "dimma",
+        [
+          "gaffel",
+          "glass",
+          "dimma"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "gaffel och glass börjar båda med /g/. dimma börjar med /d/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "gaffel",
+        "glass",
+        "dimma",
+        "g",
+        "d"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /g/; bara facit har /d/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-073",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "termometer",
+          "tråd"
+        ],
+        "answer": "klubba",
+        "sharedInitialSound": "t",
+        "oddInitialSound": "k",
+        "choices": [
+          "klubba",
+          "termometer",
+          "tråd"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "klubba",
+        "termometer",
+        "tråd"
+      ],
+      "answer": "klubba",
+      "options": [
+        "klubba",
+        "termometer",
+        "tråd"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "termometer och tråd börjar båda med /t/. klubba börjar med /k/.",
+      "spokenPrompt": "klubba … termometer … tråd. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "klubba",
+        [
+          "klubba",
+          "termometer",
+          "tråd"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "termometer och tråd börjar båda med /t/. klubba börjar med /k/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "termometer",
+        "tråd",
+        "klubba",
+        "t",
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /t/; bara facit har /k/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-074",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "lampa",
+          "lärare"
+        ],
+        "answer": "fluga",
+        "sharedInitialSound": "l",
+        "oddInitialSound": "f",
+        "choices": [
+          "lampa",
+          "fluga",
+          "lärare"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "lampa",
+        "fluga",
+        "lärare"
+      ],
+      "answer": "fluga",
+      "options": [
+        "lampa",
+        "fluga",
+        "lärare"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "lampa och lärare börjar båda med /l/. fluga börjar med /f/.",
+      "spokenPrompt": "lampa … fluga … lärare. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "fluga",
+        [
+          "lampa",
+          "fluga",
+          "lärare"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "lampa och lärare börjar båda med /l/. fluga börjar med /f/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "lampa",
+        "lärare",
+        "fluga",
+        "l",
+        "f"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /l/; bara facit har /f/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-075",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "nagellack",
+          "nyckel"
+        ],
+        "answer": "jordglob",
+        "sharedInitialSound": "n",
+        "oddInitialSound": "j",
+        "choices": [
+          "nagellack",
+          "nyckel",
+          "jordglob"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "nagellack",
+        "nyckel",
+        "jordglob"
+      ],
+      "answer": "jordglob",
+      "options": [
+        "nagellack",
+        "nyckel",
+        "jordglob"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "nagellack och nyckel börjar båda med /n/. jordglob börjar med /j/.",
+      "spokenPrompt": "nagellack … nyckel … jordglob. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "jordglob",
+        [
+          "nagellack",
+          "nyckel",
+          "jordglob"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "nagellack och nyckel börjar båda med /n/. jordglob börjar med /j/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "nagellack",
+        "nyckel",
+        "jordglob",
+        "n",
+        "j"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /n/; bara facit har /j/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-076",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "körsbär",
+          "kedjor"
+        ],
+        "answer": "piano",
+        "sharedInitialSound": "ɕ",
+        "oddInitialSound": "p",
+        "choices": [
+          "piano",
+          "körsbär",
+          "kedjor"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "piano",
+        "körsbär",
+        "kedjor"
+      ],
+      "answer": "piano",
+      "options": [
+        "piano",
+        "körsbär",
+        "kedjor"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "körsbär och kedjor börjar båda med /ɕ/. piano börjar med /p/.",
+      "spokenPrompt": "piano … körsbär … kedjor. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "piano",
+        [
+          "piano",
+          "körsbär",
+          "kedjor"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "körsbär och kedjor börjar båda med /ɕ/. piano börjar med /p/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "körsbär",
+        "kedjor",
+        "piano",
+        "ɕ",
+        "p"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /ɕ/; bara facit har /p/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-077",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "palm",
+          "popcorn"
+        ],
+        "answer": "kaka",
+        "sharedInitialSound": "p",
+        "oddInitialSound": "k",
+        "choices": [
+          "palm",
+          "kaka",
+          "popcorn"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "palm",
+        "kaka",
+        "popcorn"
+      ],
+      "answer": "kaka",
+      "options": [
+        "palm",
+        "kaka",
+        "popcorn"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "palm och popcorn börjar båda med /p/. kaka börjar med /k/.",
+      "spokenPrompt": "palm … kaka … popcorn. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "kaka",
+        [
+          "palm",
+          "kaka",
+          "popcorn"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "palm och popcorn börjar båda med /p/. kaka börjar med /k/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "palm",
+        "popcorn",
+        "kaka",
+        "p",
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /p/; bara facit har /k/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-078",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "hjul",
+          "hjärta"
+        ],
+        "answer": "flodhäst",
+        "sharedInitialSound": "j",
+        "oddInitialSound": "f",
+        "choices": [
+          "hjul",
+          "hjärta",
+          "flodhäst"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "hjul",
+        "hjärta",
+        "flodhäst"
+      ],
+      "answer": "flodhäst",
+      "options": [
+        "hjul",
+        "hjärta",
+        "flodhäst"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "hjul och hjärta börjar båda med /j/. flodhäst börjar med /f/.",
+      "spokenPrompt": "hjul … hjärta … flodhäst. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "flodhäst",
+        [
+          "hjul",
+          "hjärta",
+          "flodhäst"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "hjul och hjärta börjar båda med /j/. flodhäst börjar med /f/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hjul",
+        "hjärta",
+        "flodhäst",
+        "j",
+        "f"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /j/; bara facit har /f/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-079",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "kaffe",
+          "kompass"
+        ],
+        "answer": "bläckfisk",
+        "sharedInitialSound": "k",
+        "oddInitialSound": "b",
+        "choices": [
+          "bläckfisk",
+          "kaffe",
+          "kompass"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "bläckfisk",
+        "kaffe",
+        "kompass"
+      ],
+      "answer": "bläckfisk",
+      "options": [
+        "bläckfisk",
+        "kaffe",
+        "kompass"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kaffe och kompass börjar båda med /k/. bläckfisk börjar med /b/.",
+      "spokenPrompt": "bläckfisk … kaffe … kompass. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "bläckfisk",
+        [
+          "bläckfisk",
+          "kaffe",
+          "kompass"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "kaffe och kompass börjar båda med /k/. bläckfisk börjar med /b/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kaffe",
+        "kompass",
+        "bläckfisk",
+        "k",
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /k/; bara facit har /b/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-080",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "sjukhus",
+          "sköldpadda"
+        ],
+        "answer": "kniv",
+        "sharedInitialSound": "ɧ",
+        "oddInitialSound": "k",
+        "choices": [
+          "sjukhus",
+          "kniv",
+          "sköldpadda"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "sjukhus",
+        "kniv",
+        "sköldpadda"
+      ],
+      "answer": "kniv",
+      "options": [
+        "sjukhus",
+        "kniv",
+        "sköldpadda"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "sjukhus och sköldpadda börjar båda med /ɧ/. kniv börjar med /k/.",
+      "spokenPrompt": "sjukhus … kniv … sköldpadda. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "kniv",
+        [
+          "sjukhus",
+          "kniv",
+          "sköldpadda"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "sjukhus och sköldpadda börjar båda med /ɧ/. kniv börjar med /k/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "sjukhus",
+        "sköldpadda",
+        "kniv",
+        "ɧ",
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /ɧ/; bara facit har /k/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-081",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "manet",
+          "melon"
+        ],
+        "answer": "skunk",
+        "sharedInitialSound": "m",
+        "oddInitialSound": "s",
+        "choices": [
+          "manet",
+          "melon",
+          "skunk"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "manet",
+        "melon",
+        "skunk"
+      ],
+      "answer": "skunk",
+      "options": [
+        "manet",
+        "melon",
+        "skunk"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "manet och melon börjar båda med /m/. skunk börjar med /s/.",
+      "spokenPrompt": "manet … melon … skunk. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "skunk",
+        [
+          "manet",
+          "melon",
+          "skunk"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "manet och melon börjar båda med /m/. skunk börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "manet",
+        "melon",
+        "skunk",
+        "m",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /m/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-082",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "flicka",
+          "flodhäst"
+        ],
+        "answer": "lastbil",
+        "sharedInitialSound": "f",
+        "oddInitialSound": "l",
+        "choices": [
+          "lastbil",
+          "flicka",
+          "flodhäst"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "lastbil",
+        "flicka",
+        "flodhäst"
+      ],
+      "answer": "lastbil",
+      "options": [
+        "lastbil",
+        "flicka",
+        "flodhäst"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "flicka och flodhäst börjar båda med /f/. lastbil börjar med /l/.",
+      "spokenPrompt": "lastbil … flicka … flodhäst. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "lastbil",
+        [
+          "lastbil",
+          "flicka",
+          "flodhäst"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "flicka och flodhäst börjar båda med /f/. lastbil börjar med /l/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "flicka",
+        "flodhäst",
+        "lastbil",
+        "f",
+        "l"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /f/; bara facit har /l/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-083",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "hotell",
+          "hörlurar"
+        ],
+        "answer": "spindel",
+        "sharedInitialSound": "h",
+        "oddInitialSound": "s",
+        "choices": [
+          "hotell",
+          "spindel",
+          "hörlurar"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "hotell",
+        "spindel",
+        "hörlurar"
+      ],
+      "answer": "spindel",
+      "options": [
+        "hotell",
+        "spindel",
+        "hörlurar"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "hotell och hörlurar börjar båda med /h/. spindel börjar med /s/.",
+      "spokenPrompt": "hotell … spindel … hörlurar. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "spindel",
+        [
+          "hotell",
+          "spindel",
+          "hörlurar"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "hotell och hörlurar börjar båda med /h/. spindel börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hotell",
+        "hörlurar",
+        "spindel",
+        "h",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /h/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-084",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "val",
+          "vulkan"
+        ],
+        "answer": "färja",
+        "sharedInitialSound": "v",
+        "oddInitialSound": "f",
+        "choices": [
+          "val",
+          "vulkan",
+          "färja"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "val",
+        "vulkan",
+        "färja"
+      ],
+      "answer": "färja",
+      "options": [
+        "val",
+        "vulkan",
+        "färja"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "val och vulkan börjar båda med /v/. färja börjar med /f/.",
+      "spokenPrompt": "val … vulkan … färja. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "färja",
+        [
+          "val",
+          "vulkan",
+          "färja"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "val och vulkan börjar båda med /v/. färja börjar med /f/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "val",
+        "vulkan",
+        "färja",
+        "v",
+        "f"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /v/; bara facit har /f/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-085",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "skridsko",
+          "säng"
+        ],
+        "answer": "brandman",
+        "sharedInitialSound": "s",
+        "oddInitialSound": "b",
+        "choices": [
+          "brandman",
+          "skridsko",
+          "säng"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "brandman",
+        "skridsko",
+        "säng"
+      ],
+      "answer": "brandman",
+      "options": [
+        "brandman",
+        "skridsko",
+        "säng"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "skridsko och säng börjar båda med /s/. brandman börjar med /b/.",
+      "spokenPrompt": "brandman … skridsko … säng. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "brandman",
+        [
+          "brandman",
+          "skridsko",
+          "säng"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "skridsko och säng börjar båda med /s/. brandman börjar med /b/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "skridsko",
+        "säng",
+        "brandman",
+        "s",
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /s/; bara facit har /b/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-086",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "raket",
+          "ren"
+        ],
+        "answer": "polisbil",
+        "sharedInitialSound": "r",
+        "oddInitialSound": "p",
+        "choices": [
+          "raket",
+          "polisbil",
+          "ren"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "raket",
+        "polisbil",
+        "ren"
+      ],
+      "answer": "polisbil",
+      "options": [
+        "raket",
+        "polisbil",
+        "ren"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "raket och ren börjar båda med /r/. polisbil börjar med /p/.",
+      "spokenPrompt": "raket … polisbil … ren. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "polisbil",
+        [
+          "raket",
+          "polisbil",
+          "ren"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "raket och ren börjar båda med /r/. polisbil börjar med /p/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "raket",
+        "ren",
+        "polisbil",
+        "r",
+        "p"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /r/; bara facit har /p/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-087",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "batteri",
+          "brandbil"
+        ],
+        "answer": "snöflinga",
+        "sharedInitialSound": "b",
+        "oddInitialSound": "s",
+        "choices": [
+          "batteri",
+          "brandbil",
+          "snöflinga"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "batteri",
+        "brandbil",
+        "snöflinga"
+      ],
+      "answer": "snöflinga",
+      "options": [
+        "batteri",
+        "brandbil",
+        "snöflinga"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "batteri och brandbil börjar båda med /b/. snöflinga börjar med /s/.",
+      "spokenPrompt": "batteri … brandbil … snöflinga. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "snöflinga",
+        [
+          "batteri",
+          "brandbil",
+          "snöflinga"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "batteri och brandbil börjar båda med /b/. snöflinga börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "batteri",
+        "brandbil",
+        "snöflinga",
+        "b",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /b/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-088",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "delfin",
+          "dörr"
+        ],
+        "answer": "kastrull",
+        "sharedInitialSound": "d",
+        "oddInitialSound": "k",
+        "choices": [
+          "kastrull",
+          "delfin",
+          "dörr"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "kastrull",
+        "delfin",
+        "dörr"
+      ],
+      "answer": "kastrull",
+      "options": [
+        "kastrull",
+        "delfin",
+        "dörr"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "delfin och dörr börjar båda med /d/. kastrull börjar med /k/.",
+      "spokenPrompt": "kastrull … delfin … dörr. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "kastrull",
+        [
+          "kastrull",
+          "delfin",
+          "dörr"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "delfin och dörr börjar båda med /d/. kastrull börjar med /k/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "delfin",
+        "dörr",
+        "kastrull",
+        "d",
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /d/; bara facit har /k/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-089",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "garn",
+          "guldmedalj"
+        ],
+        "answer": "säng",
+        "sharedInitialSound": "g",
+        "oddInitialSound": "s",
+        "choices": [
+          "garn",
+          "säng",
+          "guldmedalj"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "garn",
+        "säng",
+        "guldmedalj"
+      ],
+      "answer": "säng",
+      "options": [
+        "garn",
+        "säng",
+        "guldmedalj"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "garn och guldmedalj börjar båda med /g/. säng börjar med /s/.",
+      "spokenPrompt": "garn … säng … guldmedalj. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "säng",
+        [
+          "garn",
+          "säng",
+          "guldmedalj"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "garn och guldmedalj börjar båda med /g/. säng börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "garn",
+        "guldmedalj",
+        "säng",
+        "g",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /g/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-090",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "tangentbord",
+          "tunnelbana"
+        ],
+        "answer": "skruvmejsel",
+        "sharedInitialSound": "t",
+        "oddInitialSound": "s",
+        "choices": [
+          "tangentbord",
+          "tunnelbana",
+          "skruvmejsel"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "tangentbord",
+        "tunnelbana",
+        "skruvmejsel"
+      ],
+      "answer": "skruvmejsel",
+      "options": [
+        "tangentbord",
+        "tunnelbana",
+        "skruvmejsel"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "tangentbord och tunnelbana börjar båda med /t/. skruvmejsel börjar med /s/.",
+      "spokenPrompt": "tangentbord … tunnelbana … skruvmejsel. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "skruvmejsel",
+        [
+          "tangentbord",
+          "tunnelbana",
+          "skruvmejsel"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "tangentbord och tunnelbana börjar båda med /t/. skruvmejsel börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "tangentbord",
+        "tunnelbana",
+        "skruvmejsel",
+        "t",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /t/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-091",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "lejon",
+          "lärare"
+        ],
+        "answer": "kanot",
+        "sharedInitialSound": "l",
+        "oddInitialSound": "k",
+        "choices": [
+          "kanot",
+          "lejon",
+          "lärare"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "kanot",
+        "lejon",
+        "lärare"
+      ],
+      "answer": "kanot",
+      "options": [
+        "kanot",
+        "lejon",
+        "lärare"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "lejon och lärare börjar båda med /l/. kanot börjar med /k/.",
+      "spokenPrompt": "kanot … lejon … lärare. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "kanot",
+        [
+          "kanot",
+          "lejon",
+          "lärare"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "lejon och lärare börjar båda med /l/. kanot börjar med /k/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "lejon",
+        "lärare",
+        "kanot",
+        "l",
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /l/; bara facit har /k/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-092",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "nyckelpiga",
+          "näsa"
+        ],
+        "answer": "livboj",
+        "sharedInitialSound": "n",
+        "oddInitialSound": "l",
+        "choices": [
+          "nyckelpiga",
+          "livboj",
+          "näsa"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "nyckelpiga",
+        "livboj",
+        "näsa"
+      ],
+      "answer": "livboj",
+      "options": [
+        "nyckelpiga",
+        "livboj",
+        "näsa"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "nyckelpiga och näsa börjar båda med /n/. livboj börjar med /l/.",
+      "spokenPrompt": "nyckelpiga … livboj … näsa. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "livboj",
+        [
+          "nyckelpiga",
+          "livboj",
+          "näsa"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "nyckelpiga och näsa börjar båda med /n/. livboj börjar med /l/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "nyckelpiga",
+        "näsa",
+        "livboj",
+        "n",
+        "l"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /n/; bara facit har /l/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-093",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "kyckling",
+          "kedjor"
+        ],
+        "answer": "tekopp",
+        "sharedInitialSound": "ɕ",
+        "oddInitialSound": "t",
+        "choices": [
+          "kyckling",
+          "kedjor",
+          "tekopp"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "kyckling",
+        "kedjor",
+        "tekopp"
+      ],
+      "answer": "tekopp",
+      "options": [
+        "kyckling",
+        "kedjor",
+        "tekopp"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "kyckling och kedjor börjar båda med /ɕ/. tekopp börjar med /t/.",
+      "spokenPrompt": "kyckling … kedjor … tekopp. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "tekopp",
+        [
+          "kyckling",
+          "kedjor",
+          "tekopp"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "kyckling och kedjor börjar båda med /ɕ/. tekopp börjar med /t/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kyckling",
+        "kedjor",
+        "tekopp",
+        "ɕ",
+        "t"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /ɕ/; bara facit har /t/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-094",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "pannkaka",
+          "postlåda"
+        ],
+        "answer": "hjärna",
+        "sharedInitialSound": "p",
+        "oddInitialSound": "j",
+        "choices": [
+          "hjärna",
+          "pannkaka",
+          "postlåda"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "hjärna",
+        "pannkaka",
+        "postlåda"
+      ],
+      "answer": "hjärna",
+      "options": [
+        "hjärna",
+        "pannkaka",
+        "postlåda"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "pannkaka och postlåda börjar båda med /p/. hjärna börjar med /j/.",
+      "spokenPrompt": "hjärna … pannkaka … postlåda. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "hjärna",
+        [
+          "hjärna",
+          "pannkaka",
+          "postlåda"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "pannkaka och postlåda börjar båda med /p/. hjärna börjar med /j/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "pannkaka",
+        "postlåda",
+        "hjärna",
+        "p",
+        "j"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /p/; bara facit har /j/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-095",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "jacka",
+          "jordgubbe"
+        ],
+        "answer": "radio",
+        "sharedInitialSound": "j",
+        "oddInitialSound": "r",
+        "choices": [
+          "jacka",
+          "radio",
+          "jordgubbe"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "jacka",
+        "radio",
+        "jordgubbe"
+      ],
+      "answer": "radio",
+      "options": [
+        "jacka",
+        "radio",
+        "jordgubbe"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "jacka och jordgubbe börjar båda med /j/. radio börjar med /r/.",
+      "spokenPrompt": "jacka … radio … jordgubbe. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "radio",
+        [
+          "jacka",
+          "radio",
+          "jordgubbe"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "jacka och jordgubbe börjar båda med /j/. radio börjar med /r/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "jacka",
+        "jordgubbe",
+        "radio",
+        "j",
+        "r"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /j/; bara facit har /r/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-096",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "kaka",
+          "korv"
+        ],
+        "answer": "popcorn",
+        "sharedInitialSound": "k",
+        "oddInitialSound": "p",
+        "choices": [
+          "kaka",
+          "korv",
+          "popcorn"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "kaka",
+        "korv",
+        "popcorn"
+      ],
+      "answer": "popcorn",
+      "options": [
+        "kaka",
+        "korv",
+        "popcorn"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "kaka och korv börjar båda med /k/. popcorn börjar med /p/.",
+      "spokenPrompt": "kaka … korv … popcorn. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "popcorn",
+        [
+          "kaka",
+          "korv",
+          "popcorn"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "kaka och korv börjar båda med /k/. popcorn börjar med /p/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kaka",
+        "korv",
+        "popcorn",
+        "k",
+        "p"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /k/; bara facit har /p/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-097",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "sjukhus",
+          "sked"
+        ],
+        "answer": "sengångare",
+        "sharedInitialSound": "ɧ",
+        "oddInitialSound": "s",
+        "choices": [
+          "sengångare",
+          "sjukhus",
+          "sked"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "sengångare",
+        "sjukhus",
+        "sked"
+      ],
+      "answer": "sengångare",
+      "options": [
+        "sengångare",
+        "sjukhus",
+        "sked"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "sjukhus och sked börjar båda med /ɧ/. sengångare börjar med /s/.",
+      "spokenPrompt": "sengångare … sjukhus … sked. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "sengångare",
+        [
+          "sengångare",
+          "sjukhus",
+          "sked"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "sjukhus och sked börjar båda med /ɧ/. sengångare börjar med /s/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "sjukhus",
+        "sked",
+        "sengångare",
+        "ɧ",
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /ɧ/; bara facit har /s/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-098",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "majs",
+          "man"
+        ],
+        "answer": "väska",
+        "sharedInitialSound": "m",
+        "oddInitialSound": "v",
+        "choices": [
+          "majs",
+          "väska",
+          "man"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "majs",
+        "väska",
+        "man"
+      ],
+      "answer": "väska",
+      "options": [
+        "majs",
+        "väska",
+        "man"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "majs och man börjar båda med /m/. väska börjar med /v/.",
+      "spokenPrompt": "majs … väska … man. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "väska",
+        [
+          "majs",
+          "väska",
+          "man"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "majs och man börjar båda med /m/. väska börjar med /v/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "majs",
+        "man",
+        "väska",
+        "m",
+        "v"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /m/; bara facit har /v/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-099",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "fisk",
+          "flygplan"
+        ],
+        "answer": "jordnöt",
+        "sharedInitialSound": "f",
+        "oddInitialSound": "j",
+        "choices": [
+          "fisk",
+          "flygplan",
+          "jordnöt"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "fisk",
+        "flygplan",
+        "jordnöt"
+      ],
+      "answer": "jordnöt",
+      "options": [
+        "fisk",
+        "flygplan",
+        "jordnöt"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "fisk och flygplan börjar båda med /f/. jordnöt börjar med /j/.",
+      "spokenPrompt": "fisk … flygplan … jordnöt. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "jordnöt",
+        [
+          "fisk",
+          "flygplan",
+          "jordnöt"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "fisk och flygplan börjar båda med /f/. jordnöt börjar med /j/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fisk",
+        "flygplan",
+        "jordnöt",
+        "f",
+        "j"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /f/; bara facit har /j/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261226-100",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "hummer",
+          "hund"
+        ],
+        "answer": "duva",
+        "sharedInitialSound": "h",
+        "oddInitialSound": "d",
+        "choices": [
+          "duva",
+          "hummer",
+          "hund"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "duva",
+        "hummer",
+        "hund"
+      ],
+      "answer": "duva",
+      "options": [
+        "duva",
+        "hummer",
+        "hund"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "hummer och hund börjar båda med /h/. duva börjar med /d/.",
+      "spokenPrompt": "duva … hummer … hund. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "duva",
+        [
+          "duva",
+          "hummer",
+          "hund"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "hummer och hund börjar båda med /h/. duva börjar med /d/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hummer",
+        "hund",
+        "duva",
+        "h",
+        "d"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /h/; bara facit har /d/. Fonetiska grupper redaktionellt granskade.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; inte i aktiva eller äldre källutkast."
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    }
+  ]
+}
