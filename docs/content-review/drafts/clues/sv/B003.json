@@ -1,0 +1,1278 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B003-sv",
+  "planPackage": "B003",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+  "source": {
+    "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+    "path": "content/source/existing-review/sv.json",
+    "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654"
+  },
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "0496bd67fa9714bd7441cc38e60056864426e519",
+    "path": "docs/blomkampen/paket/B003-djur.json",
+    "blob": "3d2d7a41bc770f4061850ee54874312d30285bd7",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "b4fdc6faf44b5b46343a51d66ab151ac88ee1228"
+  },
+  "baselineCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "reviewSummary": {
+    "entries": 20,
+    "fields": 40,
+    "changedFields": 31,
+    "unchangedFields": 9,
+    "missingWords": 0,
+    "newWords": 0,
+    "exactPriorReuses": 3,
+    "adaptedPriorCandidates": 17,
+    "reviewedFieldsAndMeaning": "20 betydelser, ord, kategori, stavning och båda ledtrådarna per språk. Samtliga previous kommer exakt ur navets paketfil och matchar aktuell redaktionell källa. Inga nya ord behövs.",
+    "olderPr": "#733 äldre överlappande djurkandidater dokumenterade per fält; #866 kontrollerad, inga B003-ändringar. Claude samordnar utan dubbelinföring."
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.sv.0040",
+      "conceptId": "subject.animal.eagle",
+      "displayWord": "ÖRN",
+      "pairedEntryId": "legacy.en.0040",
+      "pairedWord": "EAGLE",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0041",
+      "conceptId": "subject.animal.seal",
+      "displayWord": "SÄL",
+      "pairedEntryId": "legacy.en.0041",
+      "pairedWord": "SEAL",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0042",
+      "conceptId": "subject.animal.whale",
+      "displayWord": "VAL",
+      "pairedEntryId": "legacy.en.0042",
+      "pairedWord": "WHALE",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0043",
+      "conceptId": "subject.animal.shark",
+      "displayWord": "HAJ",
+      "pairedEntryId": "legacy.en.0043",
+      "pairedWord": "SHARK",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0044",
+      "conceptId": "subject.animal.penguin",
+      "displayWord": "PINGVIN",
+      "pairedEntryId": "legacy.en.0044",
+      "pairedWord": "PENGUIN",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0045",
+      "conceptId": "subject.animal.dolphin",
+      "displayWord": "DELFIN",
+      "pairedEntryId": "legacy.en.0045",
+      "pairedWord": "DOLPHIN",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0046",
+      "conceptId": "subject.animal.crocodile",
+      "displayWord": "KROKODIL",
+      "pairedEntryId": "legacy.en.0046",
+      "pairedWord": "CROCODILE",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0047",
+      "conceptId": "subject.animal.turtle",
+      "displayWord": "SKÖLDPADDA",
+      "pairedEntryId": "legacy.en.0047",
+      "pairedWord": "TURTLE",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Maskinflagga bedömd: del av svaret: sköld. Åtgärdad."
+    },
+    {
+      "entryId": "legacy.sv.0048",
+      "conceptId": "subject.animal.hippo",
+      "displayWord": "FLODHÄST",
+      "pairedEntryId": "legacy.en.0048",
+      "pairedWord": "HIPPO",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0049",
+      "conceptId": "subject.animal.rhino",
+      "displayWord": "NOSHÖRNING",
+      "pairedEntryId": "legacy.en.0049",
+      "pairedWord": "RHINO",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0050",
+      "conceptId": "subject.animal.hedgehog",
+      "displayWord": "IGELKOTT",
+      "pairedEntryId": "legacy.en.0050",
+      "pairedWord": "HEDGEHOG",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0051",
+      "conceptId": "subject.animal.squirrel",
+      "displayWord": "EKORRE",
+      "pairedEntryId": "legacy.en.0051",
+      "pairedWord": "SQUIRREL",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0052",
+      "conceptId": "subject.animal.beaver",
+      "displayWord": "BÄVER",
+      "pairedEntryId": "legacy.en.0052",
+      "pairedWord": "BEAVER",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Maskinflagga bedömd: direkt för kort. Åtgärdad."
+    },
+    {
+      "entryId": "legacy.sv.0053",
+      "conceptId": "subject.animal.flamingo",
+      "displayWord": "FLAMINGO",
+      "pairedEntryId": "legacy.en.0053",
+      "pairedWord": "FLAMINGO",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0054",
+      "conceptId": "subject.animal.panther",
+      "displayWord": "PANTER",
+      "pairedEntryId": "legacy.en.0054",
+      "pairedWord": "PANTHER",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Panter/panther avser här svart leopard eller jaguar, inte alla betydelser av engelska panther."
+    },
+    {
+      "entryId": "legacy.sv.0055",
+      "conceptId": "subject.animal.leopard",
+      "displayWord": "LEOPARD",
+      "pairedEntryId": "legacy.en.0055",
+      "pairedWord": "LEOPARD",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0056",
+      "conceptId": "subject.animal.cheetah",
+      "displayWord": "GEPARD",
+      "pairedEntryId": "legacy.en.0056",
+      "pairedWord": "CHEETAH",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0057",
+      "conceptId": "subject.animal.camel",
+      "displayWord": "KAMEL",
+      "pairedEntryId": "legacy.en.0057",
+      "pairedWord": "CAMEL",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "KAMEL används här i bred betydelse, samma som CAMEL (en eller två pucklar). I svensk vardagsanvändning skiljs dromedar ofta ut."
+    },
+    {
+      "entryId": "legacy.sv.0058",
+      "conceptId": "subject.animal.kangaroo",
+      "displayWord": "KÄNGURU",
+      "pairedEntryId": "legacy.en.0058",
+      "pairedWord": "KANGAROO",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    },
+    {
+      "entryId": "legacy.sv.0059",
+      "conceptId": "subject.animal.koala",
+      "displayWord": "KOALA",
+      "pairedEntryId": "legacy.en.0059",
+      "pairedWord": "KOALA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse och båda ledtrådarna bedömda. Oförändrade fält behålls."
+    }
+  ],
+  "changes": [
+    {
+      "id": "legacy.sv.0040:vague",
+      "contentId": "legacy.sv.0040:vague",
+      "entryId": "legacy.sv.0040",
+      "conceptId": "subject.animal.eagle",
+      "displayWord": "ÖRN",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En fisk vid ytan kan bli upptäckt av en jägare som svävar långt ovanför sjön.",
+      "next": "Den kan upptäcka en fisk i sjön från högt uppe i luften.",
+      "reason": "Kortare och lättare att förstå än den passiva formuleringen.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0041:direct",
+      "contentId": "legacy.sv.0041:direct",
+      "entryId": "legacy.sv.0041",
+      "conceptId": "subject.animal.seal",
+      "displayWord": "SÄL",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Simmar i kallt vatten",
+      "next": "Ett däggdjur med slät päls som simmar med fenor i havet.",
+      "reason": "Ersätter allmän och för kort beskrivning med flera kännetecken; bygger vidare på #733.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Simmar i kallt vatten",
+        "next": "Ett däggdjur som simmar med fenor och kan kravla upp på en klippa för att vila.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0043:direct",
+      "contentId": "legacy.sv.0043:direct",
+      "entryId": "legacy.sv.0043",
+      "conceptId": "subject.animal.shark",
+      "displayWord": "HAJ",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En broskfisk som bland annat kan kännas igen på flera gälspringor på sidorna av huvudet.",
+      "next": "En fisk med flera öppningar vid huvudet och ofta vassa tänder.",
+      "reason": "Enklare än broskfisk och gälspringor; återbrukar kärnan i #733.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "En broskfisk som bland annat kan kännas igen på flera gälspringor på sidorna av huvudet.",
+        "next": "En fisk med flera smala öppningar vid huvudet där vattnet passerar när den andas. Många har vassa tänder.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0043:vague",
+      "contentId": "legacy.sv.0043:vague",
+      "entryId": "legacy.sv.0043",
+      "conceptId": "subject.animal.shark",
+      "displayWord": "HAJ",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En fena som skär genom havsytan kan få filmens badgäster att skynda mot stranden.",
+      "next": "När den simmar nära ytan sticker ofta en trekantig fena upp.",
+      "reason": "Tar bort filmberoende och rädsla; ger ett konkret kännetecken.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0044:vague",
+      "contentId": "legacy.sv.0044:vague",
+      "entryId": "legacy.sv.0044",
+      "conceptId": "subject.animal.penguin",
+      "displayWord": "PINGVIN",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "På stranden ser stegen klumpiga ut, men under vatten går färden smidigt.",
+      "next": "Den vaggar fram på land och många har svarta och vita fjädrar.",
+      "reason": "Ger utseende och gång i stället för att upprepa simförmågan.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0045:direct",
+      "contentId": "legacy.sv.0045:direct",
+      "entryId": "legacy.sv.0045",
+      "conceptId": "subject.animal.dolphin",
+      "displayWord": "DELFIN",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Smart och lekfull i havet",
+      "next": "Ett grått havsdjur med lång nos som ofta simmar i grupp.",
+      "reason": "Mer konkret än smart och lekfull, förenklar äldre förslag.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Smart och lekfull i havet",
+        "next": "Ett däggdjur i havet som ofta har en lång nos och kan hoppa högt över vattnet.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0045:vague",
+      "contentId": "legacy.sv.0045:vague",
+      "entryId": "legacy.sv.0045",
+      "conceptId": "subject.animal.dolphin",
+      "displayWord": "DELFIN",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Bredvid en båt kan en havslevande släkting till valarna plötsligt hoppa upp.",
+      "next": "Den kan hoppa högt upp ur vattnet när den följer en båt.",
+      "reason": "Inga svåra släktskapsord; skiljer sig från direkt ledtråd.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Bredvid en båt kan en havslevande släkting till valarna plötsligt hoppa upp.",
+        "next": "Vid båten kan den grå simmaren dyka upp, ta ett snabbt andetag och försvinna igen.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0046:direct",
+      "contentId": "legacy.sv.0046:direct",
+      "entryId": "legacy.sv.0046",
+      "conceptId": "subject.animal.crocodile",
+      "displayWord": "KROKODIL",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Farlig reptil i floden",
+      "next": "Ett stort djur med fjällig hud, korta ben och en lång mun.",
+      "reason": "Förenklar #733:s definition och ersätter ospecifik farlig reptil.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Farlig reptil i floden",
+        "next": "Ett stort djur med fjällig hud, korta ben och en lång mun med många tänder. Det simmar ofta i floder.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0046:vague",
+      "contentId": "legacy.sv.0046:vague",
+      "entryId": "legacy.sv.0046",
+      "conceptId": "subject.animal.crocodile",
+      "displayWord": "KROKODIL",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En stock vid flodkanten kan visa sig ha ögon och en lång tandrad.",
+      "next": "Den kan ligga stilla i vattnet med bara ögonen ovanför ytan.",
+      "reason": "Byter liknelse till konkret beteende och upprepar inte munnen.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0047:direct",
+      "contentId": "legacy.sv.0047:direct",
+      "entryId": "legacy.sv.0047",
+      "conceptId": "subject.animal.turtle",
+      "displayWord": "SKÖLDPADDA",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En reptil vars kropp skyddas av en hård sköld.",
+      "next": "Ett djur med fyra ben och ett hårt skal runt kroppen.",
+      "reason": "Återbrukar exakt #733 och undviker svarsdelen sköld.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "En reptil vars kropp skyddas av en hård sköld.",
+        "next": "Ett djur med fyra ben och ett hårt skal runt kroppen.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0047:vague",
+      "contentId": "legacy.sv.0047:vague",
+      "entryId": "legacy.sv.0047",
+      "conceptId": "subject.animal.turtle",
+      "displayWord": "SKÖLDPADDA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "När världen känns farlig kan huvudet dras in bakom ett hårt skydd.",
+      "next": "En del kan dra in huvudet när fara hotar.",
+      "reason": "Återbrukar exakt #733; kort och tydlig försvarsstrategi.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "När världen känns farlig kan huvudet dras in bakom ett hårt skydd.",
+        "next": "En del kan dra in huvudet när fara hotar.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0048:direct",
+      "contentId": "legacy.sv.0048:direct",
+      "entryId": "legacy.sv.0048",
+      "conceptId": "subject.animal.hippo",
+      "displayWord": "FLODHÄST",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Stor och bor i vatten",
+      "next": "Ett tungt djur med korta ben som ofta vilar i vatten.",
+      "reason": "Konkretare än tidigare; förenklar #733 utan att avslöja svarets stam.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Stor och bor i vatten",
+        "next": "Ett tungt djur med korta ben, bred mun och små öron. Det vilar ofta i vatten om dagen.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0048:vague",
+      "contentId": "legacy.sv.0048:vague",
+      "entryId": "legacy.sv.0048",
+      "conceptId": "subject.animal.hippo",
+      "displayWord": "FLODHÄST",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En stor rygg i floden kan dölja fyra korta ben under ytan.",
+      "next": "Den kan öppna en enorm mun när huvudet sticker upp ur vattnet.",
+      "reason": "Tar bort svarsdelen flod och skiljer sig från de korta benen.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0049:direct",
+      "contentId": "legacy.sv.0049:direct",
+      "entryId": "legacy.sv.0049",
+      "conceptId": "subject.animal.rhino",
+      "displayWord": "NOSHÖRNING",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Stort djur med horn på nosen",
+      "next": "Ett stort grått djur med en eller två hårda spetsar i ansiktet.",
+      "reason": "Undviker svarsstammarna nos och horn men bibehåller det särskiljande kännetecknet.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0049:vague",
+      "contentId": "legacy.sv.0049:vague",
+      "entryId": "legacy.sv.0049",
+      "conceptId": "subject.animal.rhino",
+      "displayWord": "NOSHÖRNING",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Ett horn på nosen får den tunga växtätaren att likna en sagovarelse.",
+      "next": "Den har tjock hud, äter växter och kan springa förvånansvärt fort.",
+      "reason": "Undviker svarsstammar och sagoliknelse, skiljer sig från den direkta beskrivningen.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Ett horn på nosen får den tunga växtätaren att likna en sagovarelse.",
+        "next": "Ett tungt djur med tjock hud betar lugnt trots att det ser ut att bära en rustning.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0050:direct",
+      "contentId": "legacy.sv.0050:direct",
+      "entryId": "legacy.sv.0050",
+      "conceptId": "subject.animal.hedgehog",
+      "displayWord": "IGELKOTT",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Liten och taggig",
+      "next": "Ett litet djur med vassa taggar över ryggen.",
+      "reason": "Tillför vad som har taggar och var; avgränsar gentemot andra taggiga saker.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Liten och taggig",
+        "next": "Ett litet däggdjur med taggar på ryggen som kan rulla ihop sig till en boll.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0050:vague",
+      "contentId": "legacy.sv.0050:vague",
+      "entryId": "legacy.sv.0050",
+      "conceptId": "subject.animal.hedgehog",
+      "displayWord": "IGELKOTT",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En liten prasslande boll under löven är ingen leksak att ta upp med bara händer.",
+      "next": "När den blir rädd rullar den ihop sig till en boll.",
+      "reason": "Konkret försvarsbeteende utan poetisk gåta.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0051:direct",
+      "contentId": "legacy.sv.0051:direct",
+      "entryId": "legacy.sv.0051",
+      "conceptId": "subject.animal.squirrel",
+      "displayWord": "EKORRE",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Samlar nötter i träden",
+      "next": "Ett litet djur med yvig svans som klättrar snabbt i träd.",
+      "reason": "Bygger på #733:s kännetecken utan att upprepa vag ledtråds nötter.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Samlar nötter i träden",
+        "next": "En liten gnagare med yvig svans som klättrar i träd och gärna samlar nötter.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0052:direct",
+      "contentId": "legacy.sv.0052:direct",
+      "entryId": "legacy.sv.0052",
+      "conceptId": "subject.animal.beaver",
+      "displayWord": "BÄVER",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Bygger dammar",
+      "next": "Ett stort djur med platt svans som bygger dammar av grenar.",
+      "reason": "Konkret, särskiljande och längre än två ord, utifrån #733.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Bygger dammar",
+        "next": "En stor gnagare med platt svans som fäller träd och bygger dammar av grenar.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0052:vague",
+      "contentId": "legacy.sv.0052:vague",
+      "entryId": "legacy.sv.0052",
+      "conceptId": "subject.animal.beaver",
+      "displayWord": "BÄVER",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Ett fällt träd kan vara början på ett nytt dämme i bäcken.",
+      "next": "Den gnager av trädstammar med sina stora framtänder.",
+      "reason": "Ger ett annat kännetecken än dammbygget.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Ett fällt träd kan vara början på ett nytt dämme i bäcken.",
+        "next": "Vattnet i bäcken stiger när grenar och lera läggs tvärs över strömmen.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0053:direct",
+      "contentId": "legacy.sv.0053:direct",
+      "entryId": "legacy.sv.0053",
+      "conceptId": "subject.animal.flamingo",
+      "displayWord": "FLAMINGO",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En långbent fågel med böjd näbb, vars fjäderdräkt ofta är rosa.",
+      "next": "En fågel med långa ben, böjd näbb och ofta rosa fjädrar.",
+      "reason": "Naturligare yngre språk än fjäderdräkt.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0053:vague",
+      "contentId": "legacy.sv.0053:vague",
+      "entryId": "legacy.sv.0053",
+      "conceptId": "subject.animal.flamingo",
+      "displayWord": "FLAMINGO",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Den som letar mat i det grunda vattnet kan se ut att behöva en extra lång stövel.",
+      "next": "Fågeln står ibland på ett ben i det grunda vattnet medan den letar mat.",
+      "reason": "Exakt återbruk av #733, ersätter stövelgåtan.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Den som letar mat i det grunda vattnet kan se ut att behöva en extra lång stövel.",
+        "next": "Fågeln står ibland på ett ben i det grunda vattnet medan den letar mat.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0054:direct",
+      "contentId": "legacy.sv.0054:direct",
+      "entryId": "legacy.sv.0054",
+      "conceptId": "subject.animal.panther",
+      "displayWord": "PANTER",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Här menas ett stort kattdjur med svart päls, till exempel en mörk leopard.",
+      "next": "Ett stort svart kattdjur, till exempel en mörk leopard eller jaguar.",
+      "reason": "Avgränsar panter till det avsedda svarta kattdjuret och inkluderar jaguar som i #733.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Här menas ett stort kattdjur med svart päls, till exempel en mörk leopard.",
+        "next": "Här menas ett stort kattdjur med svart päls, till exempel en svart leopard eller jaguar.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0054:vague",
+      "contentId": "legacy.sv.0054:vague",
+      "entryId": "legacy.sv.0054",
+      "conceptId": "subject.animal.panther",
+      "displayWord": "PANTER",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "I en djungelberättelse hjälper en mörk stor katt en pojke som vuxit upp bland vargar.",
+      "next": "Den smyger lätt i mörkret och kan klättra högt i träd.",
+      "reason": "Ersätter kunskapsberoende djungelberättelse med djurets beteende.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0055:direct",
+      "contentId": "legacy.sv.0055:direct",
+      "entryId": "legacy.sv.0055",
+      "conceptId": "subject.animal.leopard",
+      "displayWord": "LEOPARD",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Vildkatt med fläckar i pälsen",
+      "next": "Ett stort kattdjur med mörka ringar och fläckar i pälsen.",
+      "reason": "Kärnan i #733:s förslag; särskiljer från andra fläckiga kattdjur.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Vildkatt med fläckar i pälsen",
+        "next": "Ett stort kattdjur med mörka ringar och fläckar i pälsen. Det kan klättra bra.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0056:vague",
+      "contentId": "legacy.sv.0056:vague",
+      "entryId": "legacy.sv.0056",
+      "conceptId": "subject.animal.cheetah",
+      "displayWord": "GEPARD",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Jägaren har mörka streck från ögonen, som tårar målade på kinderna.",
+      "next": "Den har mörka ränder från ögonen ner mot munnen.",
+      "reason": "Tar bort poetisk liknelse med målade tårar.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0057:direct",
+      "contentId": "legacy.sv.0057:direct",
+      "entryId": "legacy.sv.0057",
+      "conceptId": "subject.animal.camel",
+      "displayWord": "KAMEL",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Djur med pucklar som lever i öknen",
+      "next": "Ett stort ökendjur med en eller två pucklar på ryggen.",
+      "reason": "Samma breda kamelbetydelse som engelska paret.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Djur med pucklar som lever i öknen",
+        "next": "Ett djur med två pucklar och breda fötter som kan bära packning genom torra områden.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0057:vague",
+      "contentId": "legacy.sv.0057:vague",
+      "entryId": "legacy.sv.0057",
+      "conceptId": "subject.animal.camel",
+      "displayWord": "KAMEL",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "När raden av lastdjur stannar i sanden lossar ryttarna packningen.",
+      "next": "Den kan bära människor och väskor långa vägar genom sanden.",
+      "reason": "Förenklar lastdjur och packning utan att upprepa pucklarna.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      }
+    },
+    {
+      "id": "legacy.sv.0058:direct",
+      "contentId": "legacy.sv.0058:direct",
+      "entryId": "legacy.sv.0058",
+      "conceptId": "subject.animal.kangaroo",
+      "displayWord": "KÄNGURU",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Hoppar och har unge i påse",
+      "next": "Ett australiskt djur som hoppar fram på sina starka bakben.",
+      "reason": "Förenklar #733:s definition och sparar ungarnas påse till vaga ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Hoppar och har unge i påse",
+        "next": "Ett djur som hoppar på starka bakben och bär sin unge i en påse på magen.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0058:vague",
+      "contentId": "legacy.sv.0058:vague",
+      "entryId": "legacy.sv.0058",
+      "conceptId": "subject.animal.kangaroo",
+      "displayWord": "KÄNGURU",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En liten unge kan kika ut ur mammans levande resväska på magen.",
+      "next": "Ungen kan åka med i en påse på mammans mage.",
+      "reason": "Ersätter metafor med konkret kännetecken.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "En liten unge kan kika ut ur mammans levande resväska på magen.",
+        "next": "När mamman tar stora språng kan ett litet huvud titta fram från magen.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    },
+    {
+      "id": "legacy.sv.0059:vague",
+      "contentId": "legacy.sv.0059:vague",
+      "entryId": "legacy.sv.0059",
+      "conceptId": "subject.animal.koala",
+      "displayWord": "KOALA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En grå sömntuta håller om en gren medan skogen rör sig runt omkring.",
+      "next": "Den håller om en gren och sover en stor del av dagen.",
+      "reason": "Förenklar poetisk beskrivning; återbrukar innehållet i #733.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654",
+        "navRef": "0496bd67fa9714bd7441cc38e60056864426e519",
+        "navPath": "docs/blomkampen/paket/B003-djur.json",
+        "navBlob": "3d2d7a41bc770f4061850ee54874312d30285bd7"
+      },
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "En grå sömntuta håller om en gren medan skogen rör sig runt omkring.",
+        "next": "Högt uppe i trädet håller ett grått djur om en gren och sover en stor del av dagen.",
+        "disposition": "adapted-for-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar; Claude väljer en enda sluttext för fältet. Ingen separat integration."
+    }
+  ]
+}
