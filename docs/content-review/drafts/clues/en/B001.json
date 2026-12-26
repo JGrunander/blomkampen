@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B001-en",
+  "planPackage": "B001",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "draft-awaiting-Claude",
+  "activationApproved": false,
+  "base": "dd10f7638b20f085ad3b474265c49f17f905d186",
+  "source": {
+    "ref": "dd10f7638b20f085ad3b474265c49f17f905d186",
+    "path": "content/source/existing-review/en.json",
+    "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+  },
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "4724e2fd0c4a812acb9ba6f627864a40009ca592",
+    "path": "docs/blomkampen/paket/B001-djur.json",
+    "blob": "5d847878d67b18ab5d258d67e8d7336d845d4caf",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "731fbad77e2d6b4eb085ed6165bb3b01256703dd"
+  },
+  "baselineCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "reviewSummary": {
+    "entries": 20,
+    "fields": 40,
+    "changedFields": 15,
+    "unchangedFields": 25,
+    "missingWords": 0,
+    "newWords": 0,
+    "exactPriorReuses": 0,
+    "adaptedPriorCandidates": 0,
+    "reviewedFieldsAndMeaning": "20 betydelser, ord, kategori, stavning och båda ledtrådarna per språk. Samtliga previous kommer exakt ur navets paketfil och matchar aktuell redaktionell källa. Ingen ny betydelse behövs.",
+    "retainedAlreadyApproved": [
+      "legacy.en.0009:direct",
+      "legacy.en.0016:direct"
+    ]
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.en.0000",
+      "conceptId": "core.cat",
+      "displayWord": "CAT",
+      "pairedEntryId": "legacy.sv.0000",
+      "pairedWord": "KATT",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0001",
+      "conceptId": "core.dog",
+      "displayWord": "DOG",
+      "pairedEntryId": "legacy.sv.0001",
+      "pairedWord": "HUND",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0002",
+      "conceptId": "core.horse",
+      "displayWord": "HORSE",
+      "pairedEntryId": "legacy.sv.0002",
+      "pairedWord": "HÄST",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0003",
+      "conceptId": "core.fish",
+      "displayWord": "FISH",
+      "pairedEntryId": "legacy.sv.0003",
+      "pairedWord": "FISK",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0004",
+      "conceptId": "subject.animal.duck",
+      "displayWord": "DUCK",
+      "pairedEntryId": "legacy.sv.0004",
+      "pairedWord": "ANKA",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0005",
+      "conceptId": "core.cow",
+      "displayWord": "COW",
+      "pairedEntryId": "legacy.sv.0005",
+      "pairedWord": "KO",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0006",
+      "conceptId": "core.pig",
+      "displayWord": "PIG",
+      "pairedEntryId": "legacy.sv.0006",
+      "pairedWord": "GRIS",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0007",
+      "conceptId": "core.sheep",
+      "displayWord": "SHEEP",
+      "pairedEntryId": "legacy.sv.0007",
+      "pairedWord": "FÅR",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0008",
+      "conceptId": "subject.animal.hen",
+      "displayWord": "HEN",
+      "pairedEntryId": "legacy.sv.0008",
+      "pairedWord": "HÖNA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0009",
+      "conceptId": "subject.animal.rooster",
+      "displayWord": "ROOSTER",
+      "pairedEntryId": "legacy.sv.0009",
+      "pairedWord": "TUPP",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0010",
+      "conceptId": "core.goat",
+      "displayWord": "GOAT",
+      "pairedEntryId": "legacy.sv.0010",
+      "pairedWord": "GET",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0011",
+      "conceptId": "subject.animal.mouse",
+      "displayWord": "MOUSE",
+      "pairedEntryId": "legacy.sv.0011",
+      "pairedWord": "MUS",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0012",
+      "conceptId": "subject.animal.bee",
+      "displayWord": "BEE",
+      "pairedEntryId": "legacy.sv.0012",
+      "pairedWord": "BI",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0013",
+      "conceptId": "completed.animal.earthworm",
+      "displayWord": "EARTHWORM",
+      "pairedEntryId": "legacy.sv.0013",
+      "pairedWord": "DAGGMASK",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0014",
+      "conceptId": "subject.animal.ant",
+      "displayWord": "ANT",
+      "pairedEntryId": "legacy.sv.0014",
+      "pairedWord": "MYRA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.en.0015",
+      "conceptId": "core.lion",
+      "displayWord": "LION",
+      "pairedEntryId": "legacy.sv.0015",
+      "pairedWord": "LEJON",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0016",
+      "conceptId": "core.elephant",
+      "displayWord": "ELEPHANT",
+      "pairedEntryId": "legacy.sv.0016",
+      "pairedWord": "ELEFANT",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0017",
+      "conceptId": "subject.animal.giraffe",
+      "displayWord": "GIRAFFE",
+      "pairedEntryId": "legacy.sv.0017",
+      "pairedWord": "GIRAFF",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.en.0018",
+      "conceptId": "subject.animal.zebra",
+      "displayWord": "ZEBRA",
+      "pairedEntryId": "legacy.sv.0018",
+      "pairedWord": "ZEBRA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0019",
+      "conceptId": "subject.animal.monkey",
+      "displayWord": "MONKEY",
+      "pairedEntryId": "legacy.sv.0019",
+      "pairedWord": "APA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "APA är ett något bredare samlingsord än MONKEY; samma vardagliga djurbetydelse i detta paket, inget nytt ord föreslås."
+    }
+  ],
+  "changes": [
+    {
+      "contentId": "legacy.en.0000:vague",
+      "entryId": "legacy.en.0000",
+      "conceptId": "core.cat",
+      "displayWord": "CAT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A ball of yarn suddenly gains a little hunter in the living room.",
+      "next": "When a ball of yarn rolls past, it pounces with its paws."
+    },
+    {
+      "contentId": "legacy.en.0002:vague",
+      "entryId": "legacy.en.0002",
+      "conceptId": "core.horse",
+      "displayWord": "HORSE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A rider puts on a helmet before getting onto its back.",
+      "next": "It eats hay in the stable and may wear metal shoes."
+    },
+    {
+      "contentId": "legacy.en.0005:vague",
+      "entryId": "legacy.en.0005",
+      "conceptId": "core.cow",
+      "displayWord": "COW",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "On the farm, a calf follows its mother out to graze.",
+      "next": "On the farm, a calf follows its mother to the field."
+    },
+    {
+      "contentId": "legacy.en.0007:vague",
+      "entryId": "legacy.en.0007",
+      "conceptId": "core.sheep",
+      "displayWord": "SHEEP",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A warm jumper may begin with this animal's coat.",
+      "next": "Its coat can be clipped and made into warm jumpers."
+    },
+    {
+      "contentId": "legacy.en.0008:vague",
+      "entryId": "legacy.en.0008",
+      "conceptId": "subject.animal.hen",
+      "displayWord": "HEN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Today's breakfast egg may be waiting in her nest.",
+      "next": "It pecks for seeds and sleeps on a raised wooden bar."
+    },
+    {
+      "contentId": "legacy.en.0009:vague",
+      "entryId": "legacy.en.0009",
+      "conceptId": "subject.animal.rooster",
+      "displayWord": "ROOSTER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "On a farm, the alarm clock may sometimes have feathers and a red comb.",
+      "next": "It often has a red comb and long, curved tail feathers."
+    },
+    {
+      "contentId": "legacy.en.0013:vague",
+      "entryId": "legacy.en.0013",
+      "conceptId": "completed.animal.earthworm",
+      "displayWord": "EARTHWORM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "After rain, a little pink digger may be lying on the path.",
+      "next": "After rain, it may crawl slowly across a garden path."
+    },
+    {
+      "contentId": "legacy.en.0014:direct",
+      "entryId": "legacy.en.0014",
+      "conceptId": "subject.animal.ant",
+      "displayWord": "ANT",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A small insect that lives in a large group.",
+      "next": "A small insect that often walks in lines and lives in a nest."
+    },
+    {
+      "contentId": "legacy.en.0014:vague",
+      "entryId": "legacy.en.0014",
+      "conceptId": "subject.animal.ant",
+      "displayWord": "ANT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A tiny team carries crumbs back to its nest.",
+      "next": "Several tiny insects can work together to carry a crumb."
+    },
+    {
+      "contentId": "legacy.en.0015:vague",
+      "entryId": "legacy.en.0015",
+      "conceptId": "core.lion",
+      "displayWord": "LION",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A roaring king in a story may have fur around his head.",
+      "next": "Its family lives together and can roar loudly across the grasslands."
+    },
+    {
+      "contentId": "legacy.en.0016:vague",
+      "entryId": "legacy.en.0016",
+      "conceptId": "core.elephant",
+      "displayWord": "ELEPHANT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Water can be sprayed over its back using a tool in the middle of its face.",
+      "next": "At bath time, it can spray water all over its own back."
+    },
+    {
+      "contentId": "legacy.en.0017:direct",
+      "entryId": "legacy.en.0017",
+      "conceptId": "subject.animal.giraffe",
+      "displayWord": "GIRAFFE",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "The animal with the long neck",
+      "next": "A tall animal with a very long neck and long legs."
+    },
+    {
+      "contentId": "legacy.en.0017:vague",
+      "entryId": "legacy.en.0017",
+      "conceptId": "subject.animal.giraffe",
+      "displayWord": "GIRAFFE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The top leaves are high, but this diner needs no ladder.",
+      "next": "It can eat leaves high in trees without climbing."
+    },
+    {
+      "contentId": "legacy.en.0018:vague",
+      "entryId": "legacy.en.0018",
+      "conceptId": "subject.animal.zebra",
+      "displayWord": "ZEBRA",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Its striped coat makes it stand out on the African grasslands.",
+      "next": "It lives in herds and grazes on the African grasslands."
+    },
+    {
+      "contentId": "legacy.en.0019:vague",
+      "entryId": "legacy.en.0019",
+      "conceptId": "subject.animal.monkey",
+      "displayWord": "MONKEY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "In a story, a banana disappears into two hands among the branches.",
+      "next": "It may sit high in the branches and peel a banana."
+    }
+  ]
+}
