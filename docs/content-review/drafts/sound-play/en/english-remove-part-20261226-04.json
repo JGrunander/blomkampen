@@ -1,0 +1,969 @@
+{
+  "packageId": "english-remove-part-20261226-04",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "b586659904c0ba0666998eeba2652e01f05919e4",
+  "sourceRuntime": {
+    "path": "src/content/englishOralChallenges.ts",
+    "blob": "ee8c7b4e5efda7c72e8c017131150d03935cee74"
+  },
+  "pictureBank": {
+    "path": "src/content/englishSoundPlayPictures.json",
+    "blob": "658193b306c0b690234961d9b123e5994ac80183"
+  },
+  "notes": [
+    "Recovered pre-existing en-AU source-only rows. Exact concatenation boundary, distinct existing picture keys and UK-compatible pronunciation checked editorially; actual audio/pictures/devices not verified. Claude integrates and tests. No activation."
+  ],
+  "exercises": [
+    {
+      "id": "en-remove-part-nav-20261226-151",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "fish",
+      "options": [
+        "fish",
+        "frog",
+        "bird"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-151",
+      "compoundWord": "blowfish",
+      "removedPart": "blow",
+      "answerExplanation": "Take blow away from blowfish. The word left is fish.",
+      "spokenPrompt": "Listen to blowfish. Take away blow. Which word is left?",
+      "round": [
+        "Take away a part",
+        "fish",
+        [
+          "fish",
+          "frog",
+          "bird"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-151",
+          "compoundWord": "blowfish",
+          "removedPart": "blow",
+          "answerExplanation": "Take blow away from blowfish. The word left is fish."
+        }
+      ],
+      "runtimeSourceRow": [
+        "blowfish",
+        "blow",
+        "fish",
+        "frog",
+        "bird"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.223",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Blowfish is a fish name; remove blow.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "blowfish",
+        "removedPart": "blow",
+        "answer": "fish",
+        "options": [
+          "fish",
+          "frog",
+          "bird"
+        ],
+        "answerExplanation": "Take blow away from blowfish. The word left is fish."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-152",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "bird",
+      "options": [
+        "bird",
+        "fish",
+        "cat"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-152",
+      "compoundWord": "seabird",
+      "removedPart": "sea",
+      "answerExplanation": "Take sea away from seabird. The word left is bird.",
+      "spokenPrompt": "Listen to seabird. Take away sea. Which word is left?",
+      "round": [
+        "Take away a part",
+        "bird",
+        [
+          "bird",
+          "fish",
+          "cat"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-152",
+          "compoundWord": "seabird",
+          "removedPart": "sea",
+          "answerExplanation": "Take sea away from seabird. The word left is bird."
+        }
+      ],
+      "runtimeSourceRow": [
+        "seabird",
+        "sea",
+        "bird",
+        "fish",
+        "cat"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.227",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Show a single bird, not the ocean.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "seabird",
+        "removedPart": "sea",
+        "answer": "bird",
+        "options": [
+          "bird",
+          "fish",
+          "cat"
+        ],
+        "answerExplanation": "Take sea away from seabird. The word left is bird."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-153",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "wood",
+      "options": [
+        "wood",
+        "rock",
+        "chair"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-153",
+      "compoundWord": "woodland",
+      "removedPart": "land",
+      "answerExplanation": "Take land away from woodland. The word left is wood.",
+      "spokenPrompt": "Listen to woodland. Take away land. Which word is left?",
+      "round": [
+        "Take away a part",
+        "wood",
+        [
+          "wood",
+          "rock",
+          "chair"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-153",
+          "compoundWord": "woodland",
+          "removedPart": "land",
+          "answerExplanation": "Take land away from woodland. The word left is wood."
+        }
+      ],
+      "runtimeSourceRow": [
+        "woodland",
+        "land",
+        "wood",
+        "rock",
+        "chair"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.229",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Use a piece of wood, not the landscape.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "woodland",
+        "removedPart": "land",
+        "answer": "wood",
+        "options": [
+          "wood",
+          "rock",
+          "chair"
+        ],
+        "answerExplanation": "Take land away from woodland. The word left is wood."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-154",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "book",
+      "options": [
+        "book",
+        "cat",
+        "pencil"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-154",
+      "compoundWord": "bookseller",
+      "removedPart": "seller",
+      "answerExplanation": "Take seller away from bookseller. The word left is book.",
+      "spokenPrompt": "Listen to bookseller. Take away seller. Which word is left?",
+      "round": [
+        "Take away a part",
+        "book",
+        [
+          "book",
+          "cat",
+          "pencil"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-154",
+          "compoundWord": "bookseller",
+          "removedPart": "seller",
+          "answerExplanation": "Take seller away from bookseller. The word left is book."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bookseller",
+        "seller",
+        "book",
+        "cat",
+        "pencil"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.233",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Show an individual book, not a shop.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "bookseller",
+        "removedPart": "seller",
+        "answer": "book",
+        "options": [
+          "book",
+          "cat",
+          "pencil"
+        ],
+        "answerExplanation": "Take seller away from bookseller. The word left is book."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-155",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "fire",
+      "options": [
+        "fire",
+        "moon",
+        "leaf"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-155",
+      "compoundWord": "firelight",
+      "removedPart": "light",
+      "answerExplanation": "Take light away from firelight. The word left is fire.",
+      "spokenPrompt": "Listen to firelight. Take away light. Which word is left?",
+      "round": [
+        "Take away a part",
+        "fire",
+        [
+          "fire",
+          "moon",
+          "leaf"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-155",
+          "compoundWord": "firelight",
+          "removedPart": "light",
+          "answerExplanation": "Take light away from firelight. The word left is fire."
+        }
+      ],
+      "runtimeSourceRow": [
+        "firelight",
+        "light",
+        "fire",
+        "moon",
+        "leaf"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.240",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Show a flame, not a lamp.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "firelight",
+        "removedPart": "light",
+        "answer": "fire",
+        "options": [
+          "fire",
+          "moon",
+          "leaf"
+        ],
+        "answerExplanation": "Take light away from firelight. The word left is fire."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-156",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "moon",
+      "options": [
+        "moon",
+        "sun",
+        "bird"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-156",
+      "compoundWord": "moonbeam",
+      "removedPart": "beam",
+      "answerExplanation": "Take beam away from moonbeam. The word left is moon.",
+      "spokenPrompt": "Listen to moonbeam. Take away beam. Which word is left?",
+      "round": [
+        "Take away a part",
+        "moon",
+        [
+          "moon",
+          "sun",
+          "bird"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-156",
+          "compoundWord": "moonbeam",
+          "removedPart": "beam",
+          "answerExplanation": "Take beam away from moonbeam. The word left is moon."
+        }
+      ],
+      "runtimeSourceRow": [
+        "moonbeam",
+        "beam",
+        "moon",
+        "sun",
+        "bird"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.241",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Show the moon rather than a beam of light.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "moonbeam",
+        "removedPart": "beam",
+        "answer": "moon",
+        "options": [
+          "moon",
+          "sun",
+          "bird"
+        ],
+        "answerExplanation": "Take beam away from moonbeam. The word left is moon."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-157",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "star",
+      "options": [
+        "star",
+        "moon",
+        "leaf"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-157",
+      "compoundWord": "stardust",
+      "removedPart": "dust",
+      "answerExplanation": "Take dust away from stardust. The word left is star.",
+      "spokenPrompt": "Listen to stardust. Take away dust. Which word is left?",
+      "round": [
+        "Take away a part",
+        "star",
+        [
+          "star",
+          "moon",
+          "leaf"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-157",
+          "compoundWord": "stardust",
+          "removedPart": "dust",
+          "answerExplanation": "Take dust away from stardust. The word left is star."
+        }
+      ],
+      "runtimeSourceRow": [
+        "stardust",
+        "dust",
+        "star",
+        "moon",
+        "leaf"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.243",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Show one star, not particles of dust.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "stardust",
+        "removedPart": "dust",
+        "answer": "star",
+        "options": [
+          "star",
+          "moon",
+          "leaf"
+        ],
+        "answerExplanation": "Take dust away from stardust. The word left is star."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-158",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "candle",
+      "options": [
+        "candle",
+        "pencil",
+        "chair"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-158",
+      "compoundWord": "candlestick",
+      "removedPart": "stick",
+      "answerExplanation": "Take stick away from candlestick. The word left is candle.",
+      "spokenPrompt": "Listen to candlestick. Take away stick. Which word is left?",
+      "round": [
+        "Take away a part",
+        "candle",
+        [
+          "candle",
+          "pencil",
+          "chair"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-158",
+          "compoundWord": "candlestick",
+          "removedPart": "stick",
+          "answerExplanation": "Take stick away from candlestick. The word left is candle."
+        }
+      ],
+      "runtimeSourceRow": [
+        "candlestick",
+        "stick",
+        "candle",
+        "pencil",
+        "chair"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.246",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Show a candle itself, not its holder.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "candlestick",
+        "removedPart": "stick",
+        "answer": "candle",
+        "options": [
+          "candle",
+          "pencil",
+          "chair"
+        ],
+        "answerExplanation": "Take stick away from candlestick. The word left is candle."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-159",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "rose",
+      "options": [
+        "rose",
+        "tulip",
+        "chair"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-159",
+      "compoundWord": "rosebud",
+      "removedPart": "bud",
+      "answerExplanation": "Take bud away from rosebud. The word left is rose.",
+      "spokenPrompt": "Listen to rosebud. Take away bud. Which word is left?",
+      "round": [
+        "Take away a part",
+        "rose",
+        [
+          "rose",
+          "tulip",
+          "chair"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-159",
+          "compoundWord": "rosebud",
+          "removedPart": "bud",
+          "answerExplanation": "Take bud away from rosebud. The word left is rose."
+        }
+      ],
+      "runtimeSourceRow": [
+        "rosebud",
+        "bud",
+        "rose",
+        "tulip",
+        "chair"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.248",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Show an open rose, not a bud.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "rosebud",
+        "removedPart": "bud",
+        "answer": "rose",
+        "options": [
+          "rose",
+          "tulip",
+          "chair"
+        ],
+        "answerExplanation": "Take bud away from rosebud. The word left is rose."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-160",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "mouse",
+      "options": [
+        "mouse",
+        "rabbit",
+        "bird"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-160",
+      "compoundWord": "mousetrap",
+      "removedPart": "trap",
+      "answerExplanation": "Take trap away from mousetrap. The word left is mouse.",
+      "spokenPrompt": "Listen to mousetrap. Take away trap. Which word is left?",
+      "round": [
+        "Take away a part",
+        "mouse",
+        [
+          "mouse",
+          "rabbit",
+          "bird"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-160",
+          "compoundWord": "mousetrap",
+          "removedPart": "trap",
+          "answerExplanation": "Take trap away from mousetrap. The word left is mouse."
+        }
+      ],
+      "runtimeSourceRow": [
+        "mousetrap",
+        "trap",
+        "mouse",
+        "rabbit",
+        "bird"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.249",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Use the animal mouse, not a computer mouse.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "mousetrap",
+        "removedPart": "trap",
+        "answer": "mouse",
+        "options": [
+          "mouse",
+          "rabbit",
+          "bird"
+        ],
+        "answerExplanation": "Take trap away from mousetrap. The word left is mouse."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-161",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "ant",
+      "options": [
+        "ant",
+        "bee",
+        "cat"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-161",
+      "compoundWord": "anteater",
+      "removedPart": "eater",
+      "answerExplanation": "Take eater away from anteater. The word left is ant.",
+      "spokenPrompt": "Listen to anteater. Take away eater. Which word is left?",
+      "round": [
+        "Take away a part",
+        "ant",
+        [
+          "ant",
+          "bee",
+          "cat"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-161",
+          "compoundWord": "anteater",
+          "removedPart": "eater",
+          "answerExplanation": "Take eater away from anteater. The word left is ant."
+        }
+      ],
+      "runtimeSourceRow": [
+        "anteater",
+        "eater",
+        "ant",
+        "bee",
+        "cat"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "36462b2e72b062d7af91438f2163f8f7f55702fc",
+        "path": "src/content/soundPlay/en-au-remove-part-201-250-20261124-draft.json",
+        "blob": "a77f832a52c02577680bd0581ab41bb4adba9db4",
+        "id": "soundplay.en-AU.removePart.source.20261124-0846.250",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Show a single ant, not the anteater.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "anteater",
+        "removedPart": "eater",
+        "answer": "ant",
+        "options": [
+          "ant",
+          "bee",
+          "cat"
+        ],
+        "answerExplanation": "Take eater away from anteater. The word left is ant."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-162",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "bird",
+      "options": [
+        "bird",
+        "frog",
+        "chair"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-162",
+      "compoundWord": "birdcall",
+      "removedPart": "call",
+      "answerExplanation": "Take call away from birdcall. The word left is bird.",
+      "spokenPrompt": "Listen to birdcall. Take away call. Which word is left?",
+      "round": [
+        "Take away a part",
+        "bird",
+        [
+          "bird",
+          "frog",
+          "chair"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-162",
+          "compoundWord": "birdcall",
+          "removedPart": "call",
+          "answerExplanation": "Take call away from birdcall. The word left is bird."
+        }
+      ],
+      "runtimeSourceRow": [
+        "birdcall",
+        "call",
+        "bird",
+        "frog",
+        "chair"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "1d4e75a630e140901dd18fdd10851011b6b2dab7",
+        "path": "src/content/soundPlay/en-au-remove-part-251-253-20261124-draft.json",
+        "blob": "5a8f4943e68f03e83cfb8f7fbfbae1387b8db312",
+        "id": "soundplay.en-AU.removePart.source.20261124-0946.251",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Birdcall is the sound of a bird; the remaining word names a single generic bird.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "birdcall",
+        "removedPart": "call",
+        "answer": "bird",
+        "options": [
+          "bird",
+          "frog",
+          "chair"
+        ],
+        "answerExplanation": "Take call away from birdcall. The word left is bird."
+      }
+    },
+    {
+      "id": "en-remove-part-nav-20261226-163",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "question": "Take away a part",
+      "answer": "dog",
+      "options": [
+        "dog",
+        "moon",
+        "frog"
+      ],
+      "correctIndex": 0,
+      "stage": "removePart",
+      "oralTaskId": "en-remove-part-nav-20261226-163",
+      "compoundWord": "sheepdog",
+      "removedPart": "sheep",
+      "answerExplanation": "Take sheep away from sheepdog. The word left is dog.",
+      "spokenPrompt": "Listen to sheepdog. Take away sheep. Which word is left?",
+      "round": [
+        "Take away a part",
+        "dog",
+        [
+          "dog",
+          "moon",
+          "frog"
+        ],
+        {
+          "stage": "removePart",
+          "oralTaskId": "en-remove-part-nav-20261226-163",
+          "compoundWord": "sheepdog",
+          "removedPart": "sheep",
+          "answerExplanation": "Take sheep away from sheepdog. The word left is dog."
+        }
+      ],
+      "runtimeSourceRow": [
+        "sheepdog",
+        "sheep",
+        "dog",
+        "moon",
+        "frog"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The whole compound equals the two standalone components in writing; the intended spoken remainder is the supplied answer. Common UK-English pronunciation is plausible; verify the actual Sonia audio before activation.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "182b9ecf3a222a3f44ef8b3b6745510d617e107c",
+        "path": "src/content/soundPlay/en-au-remove-part-304-353-20261124-draft.json",
+        "blob": "f9413bd9b29779c2c827165eda6044bb051c8b4c",
+        "id": "soundplay.en-AU.removePart.source.20261124-1346.326",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Show a generic dog, without sheep; the separate unit is dog.",
+      "status": "UTKAST",
+      "next": {
+        "compoundWord": "sheepdog",
+        "removedPart": "sheep",
+        "answer": "dog",
+        "options": [
+          "dog",
+          "moon",
+          "frog"
+        ],
+        "answerExplanation": "Take sheep away from sheepdog. The word left is dog."
+      }
+    }
+  ]
+}
