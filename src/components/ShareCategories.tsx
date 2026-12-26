@@ -3,6 +3,8 @@ import QRCode from 'qrcode';
 import {Share2, Copy, QrCode} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
 import shareCategoryCopy from '@/content/shareCategoryCopy.json';
+import type {SoundCategorySelection} from './SoundPlayModePicker';
+import {soundShareUrl} from '@/utils/soundSharing';
 import {categoryShareUrl, type SharedSignSettings} from '@/utils/categorySharing';
 
 const copy = {
@@ -55,6 +57,28 @@ export default function ShareCategories({language, support, ids, label, disabled
     ? shareCategoryCopy.texts.difficultyHelp.sv
     : shareCategoryCopy.texts.difficultyHelp.en}</p>
   </fieldset>}
+  <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>
+ </>;
+}
+
+/** The same share box for Språklekar. It counts no mistakes, so its only rule is the lock. */
+export function ShareSoundPlay({language, selections, label, disabled, destinationPath}: {
+ language: ContentLanguage; selections: SoundCategorySelection[]; label: string; disabled?: boolean; destinationPath?: string;
+}) {
+ const [locked, setLocked] = useState(false);
+ const sv = language === 'sv';
+ const url = soundShareUrl(window.location.origin, language, {selections, locked}, destinationPath);
+ return <>
+  <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
+   <legend className="px-1 font-semibold">{sv ? 'Inställningar som följer med vid delning' : 'Settings included when sharing'}</legend>
+   <label className="flex items-center gap-2">
+    <input type="checkbox" checked={locked} onChange={event => setLocked(event.target.checked)} />
+    {sv ? 'Lås till den här övningen' : 'Lock to this exercise'}
+   </label>
+   <p className="text-muted-foreground">{sv
+    ? 'Eleven kan då inte byta övning eller språk.'
+    : 'The pupil cannot change the exercise or language.'}</p>
+  </fieldset>
   <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>
  </>;
 }
