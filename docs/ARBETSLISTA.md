@@ -1,5 +1,7 @@
 # Blomkampen – navet
 
+**ChatGPT-abonnemanget förnyas 5 januari 2027.** Före dess görs i ChatGPT, i den här ordningen: 1) alla bilder (191–197, 58–190), 2) T01 och F00, 3) ledtrådar B002–086 och N01–06, 4) övningar S/E. Allt lämnas senast 3 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
+
 Senast uppdaterad: 26 december 2026, kl. 20.30. Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
 **Mål (Joakim 26 december kl. 19.35):** all kraft på att göra svenska och engelska **helt klara** i Språklekar, Blomkampen och Blomkampen för nybörjare. Först när det är nått tas nya språk, **två i taget**.
@@ -16,7 +18,7 @@ Skriven 26 december på Joakims uppdrag. Ett paket har **ett** nummer och **en**
 | **Blomkampen för nybörjare** | 150 ord per språk: 50 lätta, 50 medel, 50 svåra. Granskade, med röst | Svenska 150. Engelska 50, och 100 väntar på granskning |
 | **Språklekar** | 500 olika uppgifter per övning och språk. 250 är första etappen. Med röst | Se tabellen under Språklekar |
 | **Teckenspråk** | Handalfabetet och Vanliga tecken provade | Alfabetet klart. Utökas inte nu |
-| **Gemensamt** | Nya filmer och förklaringar, egen film om glosor i Lärarläget | Sist, men får inte glömmas |
+| **Gemensamt** | Nya filmer och förklaringar, egen film om glosor i Lärarläget | BESTÄLLT 27/12, paket F01 |
 
 ### Körtider
 
