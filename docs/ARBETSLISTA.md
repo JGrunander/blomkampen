@@ -139,17 +139,24 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 
 ## Ljud
 
+| Tjänst | Gör | Gör aldrig |
+|---|---|---|
+| **ElevenLabs** | Ljudeffekter: djur, saker och fordon | Uppläst tal |
+| **Azure** | Uppläst tal: ord, meningar, frågor och instruktioner | Ljudeffekter |
+
+
 - **ElevenLabs:** listan har 100 ljud. 19 finns i spelet, 64 är gjorda och 17 är kvar. De får användas enligt Starter-planen, men hämtas från det privata arkivet.
 - **Azure:** texterna är färdiga i `docs/ljud/azure-sv-001.json` och ändras inte. Svenska: Sofie, 10 % långsammare. Brygga: Mattias. Engelska: Sonia, 35 % långsammare. De gamla ljuden från gratisnivån läggs inte in.
 - **Vem gör vad:** ChatGPT startar och följer upp ljuden. Claude bygger spärren och kopplingen till spelet, kontrollerar filerna och lägger in dem.
 - **Kostnadstak:** högst 300 kr i månaden för Azure (Joakim 26/12). Azure används bara genom den körning som räknar tecken före tillverkning och vägrar över taket. De äldre Azure-körningarna startas inte. Inga köp av fler krediter hos ElevenLabs.
-- **Regler för effektljud (Joakim 11 december, bekräftade 26 december).** Gäller redan i beställningstexten, inte bara vid efterkontroll:
+- **Regler för effektljud från ElevenLabs (Joakim 11 december, utökade 26 december).** De gäller redan när ljudet tillverkas och skrivs in i varje beställningstext, inte bara vid efterkontroll:
   - Barnvänligt och mjukt. Inga höga smällar, plötsliga toppar eller skräniga, metalliska och högfrekventa toner.
+  - Tydligt och ihållande: motivet hörs genom hela klippet, inte bara som ett kort ljud i början.
   - Tydligt motiv som ett litet barn lätt känner igen och kan skilja från de andra ljuden. Ren bakgrund, ingen musik, inga röster.
   - Ungefär 3 sekunder som används hela vägen, utan onödig tystnad. Rytmiska ljud har flera tydliga händelser, till exempel 5–7 mjuka trumslag.
   - Jämn nivå, varken svagt eller starkt. Teknisk kontroll: −20 LUFS (godkänt −23 till −18), topp högst −4 dBTP, mjuk början och mjukt slut.
   - Förebilder: biet och motorcykeln. Telefon, klocka och trumma har underkänts förut och måste vara mjuka och naturliga.
-  - Ett fel som går att rätta i filen rättar Claude: nivå, klippning, början och slut. Går det inte görs ett nytt ljud. Originalet sparas alltid.
+  - Är något fel provas detta i ordning: 1) Claude rättar filen (nivå, klippning, början och slut), 2) det rättas vid inläggningen i spelet, 3) ljudet görs om med en tydligare beställning som säger vad som var fel. Originalet sparas alltid.
   - Joakim behöver inte lyssna på varje ljud. Kända underkända ljud läggs aldrig in oförändrade.
 - Tio ljud görs först. Är något fel stannar beställningen där.
 - Ljudfiler läggs aldrig i det öppna arkivet.
