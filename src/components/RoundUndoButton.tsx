@@ -7,6 +7,7 @@ interface RoundUndoButtonProps {
   variant?: "word" | "next" | "alphabet";
 }
 
+/** Only the round arrow, 20 % lower than Nästa, in every game (owner decision 26 December). */
 export default function RoundUndoButton({ available, label, onClick, variant = "word" }: RoundUndoButtonProps) {
   const colorClass = variant === "word"
     ? "round-graphite"
@@ -17,11 +18,10 @@ export default function RoundUndoButton({ available, label, onClick, variant = "
       aria-hidden={!available} style={{ visibility: available ? undefined : "hidden" }}
       data-undo-glow={available || undefined}
       hidden={!available && variant === "word"}
-      className={`${colorClass} ${!available && variant === "word" ? "hidden" : "inline-flex"} w-full min-w-0 shrink-0 items-center justify-center gap-1 self-center h-[90%] min-h-0 rounded-full px-2 text-xs font-extrabold ${variant !== "alphabet" ? "[contain:inline-size]" : ""} ${variant !== "word"
+      className={`round-undo-button ${colorClass} ${!available && variant === "word" ? "hidden" : "inline-flex"} shrink-0 items-center justify-center self-center rounded-full ${variant !== "word"
         ? "border-2 border-white shadow-sm"
         : "border border-white/50"}`}>
-      <RotateCcw aria-hidden="true" className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" strokeWidth={2.75} />
-      <span className={variant === "next" ? "min-w-0 truncate" : "whitespace-nowrap"}>{label}</span>
+      <RotateCcw aria-hidden="true" className="h-[55%] w-[55%] shrink-0" strokeWidth={3} />
     </button>
   );
 }

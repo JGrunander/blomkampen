@@ -1914,7 +1914,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: clamp(4px, 1vw, 10px);
 }
-.sound-play-compact-actions > button {
+.sound-play-compact-actions > button,
+.sound-play-hear-group > button:first-child {
   min-height: var(--hear-height);
   padding-inline: clamp(6px, 2vw, 20px);
 }
@@ -2944,3 +2945,49 @@ button.round-graphite:hover { background: #373841; color: white; }
     margin-block-start: -19px;
   }
 }
+
+/* Speaking speed (owner order 19 December, A28): a small word above an arrow, to
+   the right of Hör. No frame and no per cent while it is closed. */
+.sound-play-hear-group { display:flex; align-items:center; align-self:stretch; gap:2px; min-width:0; }
+.speech-speed-trigger {
+  display:inline-flex; flex:none; flex-direction:column; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px; padding:0 2px; border-radius:12px;
+  color:#4b2a63; font-size:11px; font-weight:700; line-height:1.1; vertical-align:middle;
+}
+.speech-speed-trigger svg { width:20px; height:20px; margin-top:-1px; }
+.speech-speed-trigger:focus-visible { outline:2px solid #1d4ed8; outline-offset:1px; }
+.speech-speed-menu.speech-speed-menu { width:min(17rem, calc(100vw - 20px)); padding:14px 16px; border:2px solid #d9c9ea; border-radius:20px; background:#fffdf7; color:#43205d; }
+.speech-speed-heading { display:flex; justify-content:space-between; font-weight:800; font-size:1rem; }
+.speech-speed-row { display:flex; align-items:center; gap:10px; font-size:1.75rem; line-height:1; }
+.speech-speed-row input { flex:1; min-width:0; height:44px; accent-color:#2f8fe6; }
+.speech-speed-keep { display:flex; align-items:center; gap:10px; min-height:44px; font-weight:600; }
+.speech-speed-keep input { width:22px; height:22px; accent-color:#2f8fe6; }
+.speech-speed-normal { width:100%; min-height:44px; border-radius:999px; background:#c9f5ef; font-weight:800; }
+.speech-speed-normal:disabled { opacity:.5; }
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-card-body.hint-card-body > p:has(.hint-category-prefix):has(> .speech-speed-trigger) { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 3px; }
+  .hint-card-body p:has(.hint-category-prefix) > .speech-speed-trigger { grid-area: 1 / 3; }
+}
+.speech-speed-row input:focus-visible { outline:2px solid #1d4ed8; border-radius:12px; }
+/* Room for the arrow: on phones the whole row keeps Rätt on the left and Ångra on
+   the right, so it is enlarged a little less. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > .sound-play-compact-actions { zoom: 1; }
+  .game-content.game-content [data-sound-play][data-answer-kind="pictures"] > .sound-play-compact-actions { grid-template-columns: minmax(0, 1fr) auto 62px minmax(0, 1fr); column-gap: 4px; }
+  .sound-play-hear-group > button:first-child { padding-inline: 10px; }
+  .sound-play-hear-group > button:first-child > span { overflow-wrap: break-word; }
+}
+@media (max-width: 767px) and (orientation: portrait) and (min-width: 380px) and (min-height: 690px) {
+  .word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > .sound-play-compact-actions { zoom: 1.12; }
+}
+@media (min-width: 768px) {
+  .game-hint-card .speech-speed-trigger { padding:0; font-size:10px; margin-inline-start:-2px; }
+}
+
+/* Undo is a round arrow, 20 % lower than Nästa. The invisible edge keeps it easy to hit. */
+.round-undo-button.round-undo-button.round-undo-button {
+  position:relative; flex:none; width:auto; min-width:0; max-width:none; height:80%; min-height:0; aspect-ratio:1; padding:0; align-self:center !important; justify-self:start;
+}
+.round-undo-button::before { content:""; position:absolute; inset:-6px; border-radius:50%; }
+.main-keyboard-controls > .round-word-actions > .round-undo-button.round-undo-button { height:calc(var(--control-height) * .8); min-width:0; padding:0; }
+.main-keyboard-controls .round-undo-button::before { inset:-9px; }

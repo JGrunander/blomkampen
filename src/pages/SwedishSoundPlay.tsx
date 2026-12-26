@@ -1,3 +1,4 @@
+import SpeechSpeedControl from "@/components/SpeechSpeedControl";
 import RoundUndoButton from "@/components/RoundUndoButton";
 import { NEW_WORD_UNDO_MS, useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
@@ -692,11 +693,14 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </>}
           </p>
         </div>
+        <div className="sound-play-hear-group">
         <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round, true)}
           className="flex min-h-[var(--hear-height)] self-stretch items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
           <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : replayLabel}</span>
         </button>
+        <SpeechSpeedControl language={language} taskKey={round.slice(0, 2).join("|") + round[2].join("|")} />
+        </div>
         <div className="sound-play-next-pair grid w-full min-w-0 max-w-[216px] grid-cols-2 items-stretch self-stretch justify-self-start">
           <Button ref={nextButtonRef} onClick={next} title={nextLabel} className="relative mx-auto flex h-full min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
             <span ref={nextTextRef} aria-hidden="true" className="text-xs font-black sm:text-sm" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{nextLabel}</span>
