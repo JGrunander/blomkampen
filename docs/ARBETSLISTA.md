@@ -152,7 +152,7 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 - **Regler för effektljud från ElevenLabs (Joakim 11 december, utökade 26 december).** De gäller redan när ljudet tillverkas och skrivs in i varje beställningstext, inte bara vid efterkontroll:
   - Barnvänligt och mjukt. Inga höga smällar, plötsliga toppar eller skräniga, metalliska och högfrekventa toner.
   - Tydligt och ihållande: motivet hörs genom hela klippet, inte bara som ett kort ljud i början.
-  - Tydligt motiv som ett litet barn lätt känner igen och kan skilja från de andra ljuden. Ren bakgrund, ingen musik, inga röster.
+  - Tydligt motiv som ett litet barn lätt känner igen och kan skilja från de andra ljuden. Ren bakgrund, ingen musik och inget tal. Skratt och liknande är tillåtet när det är själva motivet.
   - Ungefär 3 sekunder som används hela vägen, utan onödig tystnad. Rytmiska ljud har flera tydliga händelser, till exempel 5–7 mjuka trumslag.
   - Jämn nivå, varken svagt eller starkt. Teknisk kontroll: −20 LUFS (godkänt −23 till −18), topp högst −4 dBTP, mjuk början och mjukt slut.
   - Förebilder: biet och motorcykeln. Telefon, klocka och trumma har underkänts förut och måste vara mjuka och naturliga.
