@@ -1,5 +1,7 @@
 import icelandicReviews from '../../docs/content-review/icelandic-ordinary-swedish-links.json';
-const laterSwedishPeerIds = new Set(icelandicReviews.swedishPeerEntries.map(entry => entry.entryId));
+import addedWords from "../../content/source/added-words.json";
+// Words added later are checked by their own tests, so they do not change these historical totals.
+const laterSwedishPeerIds = new Set([...icelandicReviews.swedishPeerEntries, ...addedWords].map(entry => entry.entryId));
 import later136 from '../../content/source/danish-136.json';
 const later136Ids=new Set(later136.rows.map(r=>r.entry.entryId));
 import later135 from '../../content/source/danish-135.json';

@@ -77,7 +77,13 @@ function addReviewedSwedishPeerEntries(catalogue) {
     const {sv, ...hintTranslations} = row.hintTranslations;
     const published = {...entry, ...sv, hintTranslations};
     if (existing.has(entry.entryId)) {
-      assert.deepEqual(existing.get(entry.entryId), published);
+      const current = existing.get(entry.entryId);
+      // The build stores a clue once: a translation identical to the clue of a
+      // word with the same meaning is left out of this entry.
+      const storedOnPeer = Object.fromEntries(Object.entries(hintTranslations).filter(([language, clue]) =>
+        !current.hintTranslations?.[language] && catalogue.entries.some(peer => peer.conceptId === entry.conceptId
+          && peer.language === language && peer.hint === clue.hint && peer.vagueHint === clue.vagueHint)));
+      assert.deepEqual({...current, hintTranslations: {...storedOnPeer, ...current.hintTranslations}}, published);
       continue;
     }
     const duplicate = catalogue.entries.some(peer => peer.language === 'sv' && peer.exerciseType === 'vocabulary'
