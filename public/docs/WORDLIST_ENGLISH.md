@@ -1,6 +1,6 @@
 # Blomkampen – English
 
-1644 publicerade poster. Källa: src/content/catalog/.
+1764 publicerade poster. Källa: src/content/catalog/.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@
 | EARTHWORM | 🐾 Animals | easy | A long, legless animal that burrows through soil. | After rain, a little pink digger may be lying on the path. |
 | ANT | 🐾 Animals | easy | A small insect that lives in a large group. | A tiny team carries crumbs back to its nest. |
 | LION | 🐾 Animals | easy | A large wild cat; the male often has a mane. | A roaring king in a story may have fur around his head. |
-| ELEPHANT | 🐾 Animals | easy | Big animal with a trunk | Water can be sprayed over its back using a tool in the middle of its face. |
+| ELEPHANT | 🐾 Animals | easy | A very large land animal with a long trunk and big ears. | Water can be sprayed over its back using a tool in the middle of its face. |
 | GIRAFFE | 🐾 Animals | hard | The animal with the long neck | The top leaves are high, but this diner needs no ladder. |
 | ZEBRA | 🐾 Animals | easy | An animal like a horse with black and white stripes. | Its striped coat makes it stand out on the African grasslands. |
 | MONKEY | 🐾 Animals | easy | An animal that uses its hands to climb trees. | In a story, a banana disappears into two hands among the branches. |
@@ -50,19 +50,19 @@
 | SHARK | 🐾 Animals | easy | A sea fish with rows of sharp teeth. | A pointed fin rises above the waves in a sea adventure. |
 | PENGUIN | 🐾 Animals | hard | A seabird that cannot fly but uses its wings to swim. | Its steps look awkward on the beach, but underwater it moves smoothly. |
 | DOLPHIN | 🐾 Animals | hard | Smart and playful in the ocean | Beside a boat, a sea-going relative of whales may suddenly leap into the air. |
-| CROCODILE | 🐾 Animals | hard | Dangerous reptile in the river | A log by the river may turn out to have eyes and a long row of teeth. |
+| CROCODILE | 🐾 Animals | hard | A large reptile with a long snout, a strong tail and sharp teeth. | A log by the river may turn out to have eyes and a long row of teeth. |
 | TURTLE | 🐾 Animals | easy | An animal with a hard shell around its body. | Its head can hide behind a built-in shield. |
 | HIPPO | 🐾 Animals | hard | A very large animal with short legs that spends much time in rivers. | A huge mouth opens above the water in an African river. |
 | RHINO | 🐾 Animals | hard | Big animal with a horn on its nose | A horn on its nose makes the heavy plant-eater look like a storybook creature. |
-| HEDGEHOG | 🐾 Animals | hard | Small and spiky | A little rustling ball under the leaves is no toy to pick up with bare hands. |
-| SQUIRREL | 🐾 Animals | hard | Collects nuts in the trees | A forgotten nut underground may accidentally become the start of a new tree. |
-| BEAVER | 🐾 Animals | hard | Builds dams | A felled tree may become the start of a new dam in a stream. |
+| HEDGEHOG | 🐾 Animals | hard | A small mammal with spines on its back. | A little rustling ball under the leaves is no toy to pick up with bare hands. |
+| SQUIRREL | 🐾 Animals | hard | A small tree-climbing rodent with a bushy tail. | A forgotten nut underground may accidentally become the start of a new tree. |
+| BEAVER | 🐾 Animals | hard | A large rodent with a broad, flat tail that often builds dams. | A felled tree may become the start of a new dam in a stream. |
 | FLAMINGO | 🐾 Animals | hard | A long-legged bird with a bent bill and often pink feathers. | This shallow-water diner looks as though it might need extra-long boots. |
 | PANTHER | 🐾 Animals | hard | Here, a large black-coated cat such as a dark leopard or jaguar. | In a jungle story, a dark big cat helps a boy who grew up among wolves. |
 | LEOPARD | 🐾 Animals | hard | Wild cat with spots on its fur | Its meal may be carried up onto a branch, away from other hungry animals. |
 | CHEETAH | 🐾 Animals | hard | The fastest land animal over short running distances. | The hunter has dark lines running from its eyes, like tears painted on its cheeks. |
 | CAMEL | 🐾 Animals | hard | A desert animal with one or two humps. | A line of these animals carries riders and bags across the sand. |
-| KANGAROO | 🐾 Animals | hard | Hops and has baby in pouch | A little youngster may peek from its mother’s living suitcase on her belly. |
+| KANGAROO | 🐾 Animals | hard | An Australian marsupial with strong hind legs for hopping. | A little youngster may peek from its mother’s living suitcase on her belly. |
 | KOALA | 🐾 Animals | hard | A grey Australian animal with round ears that lives in trees. | This sleepy tree-dweller eats eucalyptus leaves. |
 | RED | 🎨 Colors | easy | The color of Santa's clothes. | The driver waits at the junction even though the road looks empty. Which signal colour keeps the car there? |
 | BLUE | 🎨 Colors | easy | A colour associated with a clear daytime sky. | A child chooses a crayon for the sea in a drawing. |
@@ -110,7 +110,7 @@
 | MEAT | 🍎 Food | easy | Food that comes from the body of an animal. | A steak or a burger patty can be made from this. |
 | PASTA | 🍎 Food | easy | Food such as spaghetti and macaroni, usually cooked in water. | Long strands curl around your fork in a bowl of sauce. |
 | PEAR | 🍎 Food | easy | A fruit that is usually wider at the bottom than at the top. | This tree fruit has a narrow neck below its stalk. |
-| GRAPE | 🍎 Food | easy | A small fruit that grows in a bunch. | Dry one of these and it can become a raisin. |
+| GRAPE | 🍎 Food | easy | A small fruit that grows in a bunch. | It can be enjoyed fresh from a bunch or dried into a sweet snack. |
 | CHOCOLATE | 🍎 Food | hard | A food made with ingredients from cocoa beans, often sold in bars or pieces. | A small square can be snapped off a bar and left to melt in the mouth. |
 | HONEY | 🍎 Food | easy | A sweet, sticky food made by bees. | A little from the jar can sweeten your tea. |
 | BISCUIT | 🍎 Food | hard | A small dry and crunchy baked treat. | It often leaves crumbs when bitten and may be served with a cup of tea. |
@@ -181,7 +181,7 @@
 | CORAL REEF | 🌿 Nature | hard | An underwater structure built over time by colonies of tiny marine animals. | The diver sees colourful fish finding shelter among branching shapes on the seabed. |
 | JUNGLE | 🌿 Nature | easy | A thick tropical forest. | You push a hanging vine aside to follow the path among the trees. |
 | CLIFF | 🌿 Nature | easy | A very steep, high face of rock. | Waves crash against the rock far below its top. |
-| CAVE | 🌿 Nature | easy | Hole in the rock. | The explorer switches on a headlamp as the path continues inside the rock. |
+| CAVE | 🌿 Nature | easy | A natural hollow space in rock that is large enough to enter. | The explorer switches on a headlamp as the path continues inside the rock. |
 | BROOK | 🌿 Nature | hard | A small stream of flowing water. | You may step across this little babbling watercourse. |
 | ISLAND | 🌿 Nature | hard | Land surrounded by water | You can travel by boat all the way around this piece of land. |
 | VALLEY | 🌿 Nature | easy | Low land between mountains | A road or river may follow this low stretch between hills. |
@@ -230,7 +230,7 @@
 | VIOLIN | 🎯 Things | easy | A small four-stringed instrument held under the chin and played with a bow. | It rests near the shoulder while a bow moves across four strings. |
 | PIANO | 🎯 Things | easy | A large musical instrument with black and white keys. | You can play a tune with one hand and other notes with the other. |
 | FLUTE | 🎯 Things | easy | A musical instrument you play by blowing across a hole. | Your fingers cover holes or press keys while air makes the tune. |
-| MICROSCOPE | 🎯 Things | hard | Makes small things look big | Through lenses you can examine details too small to see unaided. |
+| MICROSCOPE | 🎯 Things | hard | An instrument with lenses that magnifies objects too small to see clearly. | Through lenses you can examine details too small to see unaided. |
 | HAND | 👋 Body | easy | The body part at the end of the arm, with fingers and a palm. | When you clap, it meets its partner. |
 | FOOT | 👋 Body | easy | The body part at the bottom of the leg that goes inside a shoe. | After a beach walk, it may leave a print with five small marks at the front. |
 | MOUTH | 👋 Body | easy | The opening in your face that you eat and speak with. | You open it wide so the dentist can look inside. |
@@ -283,7 +283,7 @@
 | LESSON | 🏫 School | easy | A period of teaching in which pupils study a subject. | You check the timetable to see when the next period of maths begins. |
 | NUMBER | 🏫 School | easy | A word or symbol that tells how many or how much. | It changes from five to six when another guest arrives. |
 | LETTER | 🏫 School | easy | A, B, C... we learn them at school. | On the keyboard you look for the symbol that starts your name. |
-| SONG | 🏫 School | easy | A piece of music with words, performed with the voice. | Melody and lyrics. |
+| SONG | 🏫 School | easy | A piece of music with words, performed with the voice. | A voice follows a melody while words tell a story or share a feeling. |
 | DRAWING | 🏫 School | easy | A picture made with lines, for example using a pencil. | You can put it on the fridge after putting your pencils away. |
 | PHYSICAL EDUCATION | 🏫 School | hard | A school subject in which pupils practise movement, games and sports. | For this subject you often need trainers rather than a notebook. |
 | HOMEWORK | 🏫 School | easy | Schoolwork to complete outside the lesson. | While packing your bag in the evening, you remember the teacher is expecting something tomorrow. |
@@ -399,7 +399,7 @@
 | NORWAY | 🌍 Nordic countries | easy | The country whose capital is Oslo. | The sea reaches deep between mountains along a long northern coastline. |
 | DENMARK | 🌍 Nordic countries | easy | The country whose capital is Copenhagen. | A peninsula and many islands lie between the North Sea and the Baltic. |
 | FINLAND | 🌍 Nordic countries | easy | The country whose capital is Helsinki. | Lake-filled forests and a blue cross on white provide two clues. |
-| ICELAND | 🌍 Nordic countries | easy | The country whose capital is Reykjavik. | On this island, glacier ice meets heat from inside the Earth. |
+| ICELAND | 🌍 Nordic countries | easy | The country whose capital is Reykjavik. | Here, glacier ice meets heat from deep inside the Earth. |
 | STOCKHOLM | 🌍 Nordic countries | hard | The capital of Sweden. | Bridges link islands where Lake Mälaren meets the Baltic. |
 | OSLO | 🌍 Nordic countries | easy | The capital of Norway. | At the head of a fjord, people can walk up the opera house's sloping roof. |
 | COPENHAGEN | 🌍 Nordic countries | hard | The capital of Denmark. | A little mermaid sits by the water in this Nordic city. |
@@ -480,7 +480,7 @@
 | BASEBALL | 🏅 Sports | easy | Hit the ball with a bat and run | After a hit, the player tries to round the bases; a glove helps catch the ball. |
 | BOWLING | 🏅 Sports | easy | Roll heavy ball at pins. | After the roll comes a crash, and the player hopes not a single pin is left standing. |
 | BADMINTON | 🏅 Sports | hard | Sport with shuttlecock and racket | What you hit over the net has a light skirt of feathers or plastic. |
-| FENCING | 🏅 Sports | hard | Combat with thin swords | A protective mask and a slender weapon are used as two opponents try to score touches. |
+| FENCING | 🏅 Sports | hard | A sport in which two opponents use special swords to try to hit each other safely. | A protective mask and a slender weapon are used as two opponents try to score touches. |
 | CLIMBING | 🏅 Sports | hard | Ascending a wall or rock face using hands and feet. | The next hold is just above your hand. You move a foot onto a small ledge and reach higher. |
 | WRESTLING | 🏅 Sports | hard | Body-to-body combat on a mat | Holds and balance are used to control an opponent on the mat. |
 | SAILING | 🏅 Sports | easy | Sport on water with sails | Wind fills large sheets of cloth and helps drive the boat. |
@@ -489,29 +489,29 @@
 | BOXING | 🏅 Sports | easy | Fighting with gloves in a ring. | Padded gloves and a roped ring are characteristic of the sport. |
 | SURFING | 🏅 Sports | easy | Stand on a board and ride waves | You balance on a board as a wave carries it forward. |
 | TRIATHLON | 🏅 Sports | hard | Swim, cycle and run in one race | After the swim comes the bicycle, and the final section is on foot. |
-| CURLING | 🏅 Sports | hard | Slide stones on ice toward a target | Teammates sweep ahead of a sliding stone on the frozen lane. |
+| CURLING | 🏅 Sports | hard | A team sport in which players slide heavy stones across ice towards a marked target. | Teammates sweep ahead of a sliding stone on the frozen lane. |
 | WATER POLO | 🏅 Sports | hard | Ball game in water with goals | Teammates pass and shoot at goal while staying afloat. |
 | ROWING | 🏅 Sports | hard | Propelling a boat with oars that pivot in fittings attached to its sides. | The oars pivot in fittings on the boat; the athlete usually faces backwards. |
 | ARCHERY | 🏅 Sports | hard | Shooting arrows at a target | A curved bow and a taut string send arrows towards the target. |
 | LACROSSE | 🏅 Sports | hard | A team sport using sticks with small nets to catch, carry and throw a ball. | A small net at the stick's end helps catch, carry and throw the ball. |
-| TROUSERS | 👗 Clothes | easy | Clothing for the legs | As the child walks through tall grass, the fabric protects each leg separately. |
-| SWEATER | 👗 Clothes | easy | Warm top made of fabric | Knitting needles click as a soft winter top takes shape. |
+| TROUSERS | 👗 Clothes | easy | Clothing worn from the waist down, with a separate part for each leg. | As the child walks through tall grass, the fabric protects each leg separately. |
+| SWEATER | 👗 Clothes | easy | A warm top for the upper body, often knitted from wool or yarn. | Knitting needles click as a soft winter top takes shape. |
 | JACKET | 👗 Clothes | easy | Outer garment against cold and rain. | By the door, you choose an extra layer that can open when you get warm. |
 | WINTER HAT | 👗 Clothes | easy | A soft head covering that keeps you warm in cold weather. | Before playing in snow, the child searches for something soft for the top of the head and ears. |
 | GLOVES | 👗 Clothes | easy | Clothing worn over the hands and fingers. | Before building the snowman, ten fingers need an extra layer. |
 | SOCKS | 👗 Clothes | easy | Soft garments for the feet. | After the wash, one soft foot-warmer has lost its partner. |
-| SHOES | 👗 Clothes | easy | Protects feet when walking. | A pair waits by the door to meet the pavement instead of your bare feet. |
+| SHOES | 👗 Clothes | easy | Things worn on the feet to protect them while walking or running. | A pair waits by the door to meet the pavement instead of your bare feet. |
 | DRESS | 👗 Clothes | easy | A one-piece garment with a top joined to a skirt. | As a guest spins on the dance floor, fabric from the waist may swirl around the legs. |
 | SHORTS | 👗 Clothes | easy | Short pants for summer. | On a hot day, the child wants bare lower legs but a separate opening for each leg. |
 | SCARF | 👗 Clothes | easy | Wrapped around the neck for warmth. | Before a winter walk, a long soft strip rests below the chin. |
-| CAP | 👗 Clothes | easy | Protection from the sun on head. | When the sun dazzles, the player tips the front brim farther down. |
+| CAP | 👗 Clothes | easy | A soft hat with a brim at the front, often worn to shade the eyes from the sun. | When the sun dazzles, the player tips the front brim farther down. |
 | BOOTS | 👗 Clothes | easy | Shoes that cover your ankles and sometimes much of your legs. | You might pull on a waterproof pair to splash through puddles. |
 | PAJAMAS | 👗 Clothes | easy | Clothes you sleep in | After brushing teeth at bedtime, daytime clothes give way to a soft night-time change. |
 | SWIMWEAR | 👗 Clothes | easy | Clothes designed for swimming. | In the pool bag, a small change of clothes lies beside the towel. |
 | COVERALLS | 👗 Clothes | hard | A one-piece garment joining the upper body and two trouser legs. | The child climbs into a single garment before going out into the snow. |
 | TUXEDO | 👗 Clothes | hard | A formal evening suit often worn with a bow tie. | At the evening party, shiny lapels catch the light while a bow tie sits in place. |
 | NECKTIE | 👗 Clothes | hard | Tied around the neck with a suit | In front of the mirror, the guest adjusts a cloth knot below the collar. |
-| BELT | 👗 Clothes | easy | Keeps the pants up. | When the waist is too loose, a buckle and a row of holes may help. |
+| BELT | 👗 Clothes | easy | A long strap worn around the waist and fastened with a buckle. | When the waist is too loose, a buckle and a row of holes may help. |
 | BLAZER | 👗 Clothes | hard | Finer jacket over a shirt | For the meeting, a more formal top with folded lapels goes over the shirt. |
 | WAISTCOAT | 👗 Clothes | hard | Sleeveless garment over a shirt | The shirt sleeves remain fully visible despite an extra layer over the chest. |
 | SANDALS | 👗 Clothes | easy | Open shoes for summer. | On the summer walk, toes see daylight between the straps. |
@@ -531,10 +531,10 @@
 | NURSE | 💼 Jobs | easy | A trained person who cares for people who are ill or hurt. | This person may check your temperature and change a bandage in hospital. |
 | BUS DRIVER | 💼 Jobs | hard | The person who steers a bus and takes passengers to their stops. | The doors close after everyone gets on, and this person sets off again. |
 | HOUSE PAINTER | 💼 Jobs | hard | Applies paint to walls and other building surfaces as a job. | Often covers the floor before a roller gives the wall a new colour. |
-| CARPENTER | 💼 Jobs | easy | Builds things from wood | Measures and saws boards before joining the pieces together. |
+| CARPENTER | 💼 Jobs | easy | A skilled worker who cuts, shapes and joins wood to build or repair things. | Measures and saws boards before joining the pieces together. |
 | MAIL CARRIER | 💼 Jobs | hard | Delivers letters and other mail to the intended recipients. | This person may leave a bundle of envelopes at your door, then carry on to the neighbour’s. |
 | VET | 💼 Jobs | easy | Doctor for animals. | The patients may have fur, feathers or scales instead of ordinary clothes. |
-| ASTRONAUT | 💼 Jobs | hard | Travels to space | May float in weightlessness while staying on a station in orbit. |
+| ASTRONAUT | 💼 Jobs | hard | A person trained to travel and work in space. | May float in weightlessness while staying on a station in orbit. |
 | ARCHAEOLOGIST | 💼 Jobs | hard | Studies past human societies through objects and other material remains. | A pottery fragment and traces of an old house foundation can reveal how people once lived. |
 | JOURNALIST | 💼 Jobs | hard | Researches events and reports the news through different media. | Two witnesses give different accounts; before the news goes out, this person tries to establish what is accurate. |
 | ARCHITECT | 💼 Jobs | hard | Draws and plans buildings | Rooms, doors and stairs must fit together on the plans before construction starts. |
@@ -571,8 +571,8 @@
 | STAIRS | 🏠 Home | easy | You walk up them to the next floor. | When the lift is out of order, this route upstairs may leave you a little breathless. |
 | WINDOW | 🏠 Home | easy | A glass-covered opening in a wall that lets you see outside. | It lets daylight in and keeps rain out when shut. |
 | ROOF | 🏠 Home | easy | The upper covering of a building that protects it from rain. | If this starts leaking, rain can reach the attic even with every window shut. |
-| FLOOR | 🏠 Home | easy | You walk on it indoors. | If you drop a pencil indoors, it often lands here. |
-| SOFA | 🏠 Home | easy | Soft furniture to sit on. | You might sink into this beside someone during a film night. |
+| FLOOR | 🏠 Home | easy | The flat surface inside a room that you walk on. | If you drop a pencil indoors, it often lands here. |
+| SOFA | 🏠 Home | easy | A padded seat with a back, made for two or more people. | You might sink into this beside someone during a film night. |
 | FRIDGE | 🏠 Home | easy | Keeps the food cold. | Milk is often kept here to help it stay fresh longer. |
 | STOVE | 🏠 Home | easy | You cook food on it. | Several pans can simmer on it at once while you stir the sauce. |
 | KITCHEN SINK | 🏠 Home | easy | A basin in the room where food is prepared, used for washing dishes. | After a meal, glasses often end up here and water drains through a strainer. |
@@ -1635,6 +1635,126 @@
 | LAMB | 🐾 Animals | easy | A baby sheep. | A small newcomer follows its woolly mother around the field. |
 | SPIDER | 🐾 Animals | easy | A small animal with eight legs that can make silk. | A fly may get caught in its web. |
 | SIT | 🏃 Actions | easy | Rest your body with your bottom on a chair or another surface. | You do this when you take a chair at the dinner table. |
+| EIFFEL TOWER | Famous Buildings | easy | In Paris you can find an iron tower with four curving legs. | An iron tower with four curving legs. |
+| BIG BEN | Famous Buildings | easy | In London you can find a clock tower with a pointed roof. | A clock tower with a pointed roof. |
+| TAJ MAHAL | Famous Buildings | easy | In Agra you can find a mausoleum with a large dome and four minarets. | A mausoleum with a large dome and four minarets. |
+| SYDNEY OPERA HOUSE | Famous Buildings | hard | In Sydney you can find an opera house with sail-like roofs. | An opera house with sail-like roofs. |
+| COLOSSEUM | Famous Buildings | hard | In Rome you can find an ancient arena with rows of arches. | An ancient arena with rows of arches. |
+| LEANING TOWER OF PISA | Famous Buildings | hard | In Pisa you can find a leaning tower with rows of arches. | A leaning tower with rows of arches. |
+| STOCKHOLM CITY HALL | Famous Buildings | hard | In Stockholm you can find a city hall with three crowns atop its tower. | A city hall with three crowns atop its tower. |
+| TURNING TORSO | Famous Buildings | hard | In Malmo you can find a skyscraper whose floors twist as they rise. | A skyscraper whose floors twist as they rise. |
+| SAGRADA FAMILIA | Famous Buildings | hard | In Barcelona you can find a basilica with many slender pointed towers. | A basilica with many slender pointed towers. |
+| BURJ KHALIFA | Famous Buildings | hard | In Dubai you can find a skyscraper with many setbacks and a narrow spire. | A skyscraper with many setbacks and a narrow spire. |
+| EMPIRE STATE BUILDING | Famous Buildings | hard | In New York you can find a skyscraper with a stepped crown and an antenna. | A skyscraper with a stepped crown and an antenna. |
+| CHRYSLER BUILDING | Famous Buildings | hard | In New York you can find a skyscraper with a spire above a series of arched tiers. | A skyscraper with a spire above a series of arched tiers. |
+| FLATIRON BUILDING | Famous Buildings | hard | In New York you can find a tall building whose narrow corner resembles a flat iron. | A tall building whose narrow corner resembles a flat iron. |
+| ONE WORLD TRADE CENTER | Famous Buildings | hard | In New York you can find a faceted skyscraper with a long mast. | A faceted skyscraper with a long mast. |
+| PETRONAS TOWERS | Famous Buildings | hard | In Kuala Lumpur you can find two identical towers joined by a skybridge. | Two identical towers joined by a skybridge. |
+| RYUGYONG HOTEL | Famous Buildings | hard | In Pyongyang you can find a pyramid-shaped hotel with three sloping wings. | A pyramid-shaped hotel with three sloping wings. |
+| SHANGHAI TOWER | Famous Buildings | hard | In Shanghai you can find a tall tower with a gently twisting facade. | A tall tower with a gently twisting facade. |
+| CANTON TOWER | Famous Buildings | hard | In Guangzhou you can find an observation tower with a narrow waist. | An observation tower with a narrow waist. |
+| TOKYO TOWER | Famous Buildings | hard | In Tokyo you can find a lattice tower with two observation levels. | A lattice tower with two observation levels. |
+| TOKYO SKYTREE | Famous Buildings | hard | In Tokyo you can find a slim observation tower with two oval decks. | A slim observation tower with two oval decks. |
+| BRANDENBURG GATE | Famous Buildings | hard | In Berlin you can find a city gate with columns and a group of horses on top. | A city gate with columns and a group of horses on top. |
+| ARC DE TRIOMPHE | Famous Buildings | hard | In Paris you can find a wide triumphal arch with a large rounded opening. | A wide triumphal arch with a large rounded opening. |
+| LOUVRE PYRAMID | Famous Buildings | hard | In Paris you can find a glass pyramid in a museum courtyard. | A glass pyramid in a museum courtyard. |
+| NOTRE-DAME | Famous Buildings | hard | In Paris you can find a cathedral with two square towers and a round window. | A cathedral with two square towers and a round window. |
+| COLOGNE CATHEDRAL | Famous Buildings | hard | In Cologne you can find a Gothic cathedral with two very tall pointed spires. | A Gothic cathedral with two very tall pointed spires. |
+| CATHEDRAL OF SAINT BASIL | Famous Buildings | hard | In Moscow you can find a cathedral with several onion-shaped domes. | A cathedral with several onion-shaped domes. |
+| BASILICA OF SAINT PETER | Famous Buildings | hard | In Vatican City you can find a basilica with a high dome behind a broad facade. | A basilica with a high dome behind a broad facade. |
+| PANTHEON | Famous Buildings | hard | In Rome you can find an ancient temple with a triangular front and a dome behind. | An ancient temple with a triangular front and a dome behind. |
+| FLORENCE CATHEDRAL | Famous Buildings | hard | In Florence you can find a cathedral with a large octagonal dome. | A cathedral with a large octagonal dome. |
+| MILAN CATHEDRAL | Famous Buildings | hard | In Milan you can find a cathedral with a dense row of small pointed spires. | A cathedral with a dense row of small pointed spires. |
+| WESTMINSTER ABBEY | Famous Buildings | hard | In London you can find an abbey church with two square west towers. | An abbey church with two square west towers. |
+| TOWER OF LONDON | Famous Buildings | hard | In London you can find a fortress with four corner towers and crenellated walls. | A fortress with four corner towers and crenellated walls. |
+| PALACE OF WESTMINSTER | Famous Buildings | hard | In London you can find a parliament building with a long facade and a tall clock tower. | A parliament building with a long facade and a tall clock tower. |
+| WHITE HOUSE | Famous Buildings | easy | In Washington you can find a presidential residence with a columned portico. | A presidential residence with a columned portico. |
+| UNITED STATES CAPITOL | Famous Buildings | hard | In Washington you can find a legislature with a large dome above its central section. | A legislature with a large dome above its central section. |
+| PENTAGON | Famous Buildings | easy | In Arlington you can find a building with a five-sided floor plan. | A building with a five-sided floor plan. |
+| GUGGENHEIM MUSEUM | Famous Buildings | hard | In New York you can find a museum with rounded floors that widen toward the top. | A museum with rounded floors that widen toward the top. |
+| SPACE NEEDLE | Famous Buildings | hard | In Seattle you can find an observation tower with a saucer-shaped deck. | An observation tower with a saucer-shaped deck. |
+| CN TOWER | Famous Buildings | hard | In Toronto you can find a slender tower with a round observation pod high up. | A slender tower with a round observation pod high up. |
+| HIMEJI CASTLE | Famous Buildings | hard | In Himeji you can find a Japanese castle with several curved roof tiers. | A Japanese castle with several curved roof tiers. |
+| ANGKOR WAT | Famous Buildings | hard | In Siem Reap you can find a temple with towers shaped like lotus buds. | A temple with towers shaped like lotus buds. |
+| POTALA PALACE | Famous Buildings | hard | In Lhasa you can find a palace with large stepped facades on a hill. | A palace with large stepped facades on a hill. |
+| FORBIDDEN CITY | Famous Buildings | hard | In Beijing you can find an imperial palace with broad roofs and upturned corners. | An imperial palace with broad roofs and upturned corners. |
+| TEMPLE OF HEAVEN | Famous Buildings | hard | In Beijing you can find a round temple with three conical roofs. | A round temple with three conical roofs. |
+| LOTUS TEMPLE | Famous Buildings | hard | In New Delhi you can find a temple shaped like an open lotus flower. | A temple shaped like an open lotus flower. |
+| BURJ AL ARAB | Famous Buildings | hard | In Dubai you can find a hotel whose outline resembles a large sail. | A hotel whose outline resembles a large sail. |
+| MARINA BAY SANDS | Famous Buildings | hard | In Singapore you can find three towers supporting a boat-like rooftop platform. | Three towers supporting a boat-like rooftop platform. |
+| GREAT PYRAMID OF GIZA | Famous Buildings | hard | In Giza you can find a large pyramid with smooth triangular sides. | A large pyramid with smooth triangular sides. |
+| EL CASTILLO | Famous Buildings | hard | In Chichen Itza you can find a Maya pyramid with a broad staircase and a small temple on top. | A Maya pyramid with a broad staircase and a small temple on top. |
+| SACRE COEUR | Famous Buildings | hard | In Paris you can find a basilica with a tall rounded dome and several smaller domes. | A basilica with a tall rounded dome and several smaller domes. |
+| THIRTY | Multiples of Ten | hard | Write the number 30 in words. | 3 groups of ten. |
+| FORTY | Multiples of Ten | hard | Write the number 40 in words. | 4 groups of ten. |
+| FIFTY | Multiples of Ten | hard | Write the number 50 in words. | 5 groups of ten. |
+| SIXTY | Multiples of Ten | hard | Write the number 60 in words. | 6 groups of ten. |
+| SEVENTY | Multiples of Ten | hard | Write the number 70 in words. | 7 groups of ten. |
+| EIGHTY | Multiples of Ten | hard | Write the number 80 in words. | 8 groups of ten. |
+| NINETY | Multiples of Ten | hard | Write the number 90 in words. | 9 groups of ten. |
+| CHURCH OF SAINT GEORGE | Famous Buildings | hard | A cross-shaped church cut into rock in Lalibela, Ethiopia. | The roof is shaped like a cross. |
+| CATHEDRAL OF BRASILIA | Famous Buildings | hard | The Brazilian capital has a cathedral with curved white concrete columns. | White columns curve upwards. |
+| OBELISK OF BUENOS AIRES | Famous Buildings | hard | A slender white monument with a pointed top in central Buenos Aires, Argentina. | A tall white point rises above a square. |
+| AUCKLAND SKY TOWER | Famous Buildings | hard | A tall observation tower with a round deck in Auckland, New Zealand. | There is a round viewing deck high above the ground. |
+| GREAT WALL OF CHINA | Famous Buildings | easy | A long wall with watchtowers follows mountain ridges in northern China. | Watchtowers line the mountains. |
+| ONE HUNDRED | Hundred, thousand and million | hard | Write the number 100 in words. | One more than 99. |
+| ONE THOUSAND | Hundred, thousand and million | hard | Write the number 1000 in words. | One more than 999. |
+| FIRST | Ordinal numbers | easy | Write the ordinal for position 1 in words. | The position at the front of the line. |
+| SECOND | Ordinal numbers | easy | Write the ordinal for position 2 in words. | The position right after number 1 in line. |
+| THIRD | Ordinal numbers | easy | Write the ordinal for position 3 in words. | The position right after number 2 in line. |
+| FOURTH | Ordinal numbers | hard | Write the ordinal for position 4 in words. | The position right after number 3 in line. |
+| FIFTH | Ordinal numbers | hard | Write the ordinal for position 5 in words. | The position right after number 4 in line. |
+| SIXTH | Ordinal numbers | hard | Write the ordinal for position 6 in words. | The position right after number 5 in line. |
+| SEVENTH | Ordinal numbers | hard | Write the ordinal for position 7 in words. | The position right after number 6 in line. |
+| EIGHTH | Ordinal numbers | hard | Write the ordinal for position 8 in words. | The position right after number 7 in line. |
+| NINTH | Ordinal numbers | hard | Write the ordinal for position 9 in words. | The position right after number 8 in line. |
+| TENTH | Ordinal numbers | hard | Write the ordinal for position 10 in words. | The position right after number 9 in line. |
+| ELEVENTH | Ordinal numbers | hard | Write the ordinal for position 11 in words. | The position right after number 10 in line. |
+| TWELFTH | Ordinal numbers | hard | Write the ordinal for position 12 in words. | The position right after number 11 in line. |
+| TWENTIETH | Ordinal numbers | hard | Write the ordinal for position 20 in words. | The position right after number 19 in line. |
+| HUNDREDTH | Ordinal numbers | hard | Write the ordinal for position 100 in words. | The position right after number 99 in line. |
+| THOUSANDTH | Ordinal numbers | hard | Write the ordinal for position 1000 in words. | The position right after number 999 in line. |
+| ONE MILLION | Hundred, thousand and million | hard | Write 1,000,000 in words. | A thousand times a thousand. |
+| ENCANTO | Film | hard | Which film follows Mirabel and the Madrigal family in a magical house? | A house full of secrets in the Colombian mountains. |
+| COCO | Film | easy | In which film does guitar-playing Miguel visit the Land of the Dead? | A guitar and a path of orange flowers. |
+| SHREK | Film | easy | Which film follows a green swamp ogre and a talking donkey? | A swamp and two long donkey ears. |
+| FINDING NEMO | Film | easy | Which film follows Marlin the clownfish as he searches for his son? | A striped fish, a coral reef and a long journey. |
+| MOANA | Film | easy | Which film? A young islander sails with the demigod Maui. | A sail and a green stone. |
+| INSIDE OUT | Film | easy | Which film? Riley’s emotions try to help her after a move. | Colourful memories and a control panel. |
+| PADDINGTON | Film | easy | Which film? A bear from Peru arrives in London and loves marmalade. | A suitcase and a jar of orange marmalade. |
+| THE SUPER MARIO BROS MOVIE | Film | hard | Which film? Two plumber brothers end up in a kingdom full of mushrooms. | A pipe and two plumbing tools. |
+| MY NEIGHBOR TOTORO | Film | hard | Which film? Two sisters meet a friendly forest spirit in rural Japan. | An umbrella at a bus stop in the rain. |
+| SPIRITED AWAY | Film | easy | Which film? Chihiro works in a bathhouse for spirits. | Lanterns outside a bathhouse at dusk. |
+| LEGO MASTERS | TV programmes | easy | Which show has teams competing to build models from toy bricks? | Two builders, piles of bricks and a ticking clock. |
+| EUROVISION SONG CONTEST | TV programmes | hard | Which international song contest has been won by both ABBA and Loreen? | Countries send songs and award each other points. |
+| THE MASKED SINGER | TV programmes | easy | Which show asks a panel to identify celebrities singing in elaborate disguises? | A microphone, a disguise and a secret identity. |
+| FORT BOYARD | TV programmes | easy | Which game show sends teams to collect keys and solve riddles in a sea fort? | Collect the keys to reach the treasure room. |
+| TASKMASTER | TV programmes | easy | Which British comedy show has comedians complete strange tasks for points? | Open the envelope and do what it says before time runs out. |
+| THE GREAT BRITISH BAKE OFF | TV programmes | hard | Which British contest has amateur bakers make cakes, bread and pastries in a large tent? | A whisk, a cake stand and judges who look at the crumb. |
+| GOT TALENT | TV programmes | hard | Which talent-show format lets singers, magicians and acrobats audition on the same stage? | A buzzer can stop an act halfway through. |
+| AMERICAN IDOL | TV programmes | hard | On which US show did Kelly Clarkson win the first season after auditioning as a singer? | Singers audition before competing for viewers’ votes. |
+| SURVIVOR | TV programmes | hard | Which reality format leaves contestants in the wild, where they compete for immunity and vote each other out? | Make a camp, win a challenge and stay in the game. |
+| THE VOICE | TV programmes | hard | Which singing format begins with coaches listening in chairs that face away from the stage? | If a coach likes what they hear, their chair turns around. |
+| BLUEY | TV series | easy | Which TV series? An Australian dog family with a younger sister called Bingo. | A playful dog family. |
+| POKMON | TV series | hard | Which TV series? Pikachu travels with trainers who catch and train creatures. | Trainers and creatures with different powers. |
+| SPONGEBOB SQUAREPANTS | TV series | hard | Which TV series? A yellow sponge lives in a pineapple under the sea and cooks burgers. | A pineapple and a spatula underwater. |
+| PEPPA PIG | TV series | hard | Which TV series? A little pig jumps in muddy puddles with her brother George. | Rain boots and a muddy puddle. |
+| MOOMINS | TV series | hard | Which TV series? A white troll family lives in a valley often visited by Snufkin. | A blue tower house in a valley. |
+| MASHA AND THE BEAR | TV series | hard | Which TV series? A mischievous girl visits a bear who would rather have some peace and quiet. | A forest cottage and a large bear print. |
+| MIRACULOUS | TV series | hard | Which TV series? Marinette and Adrien become superheroes and protect Paris. | A ladybird and a black cat in Paris. |
+| SONIC PRIME | TV series | hard | Which TV series? A speedy hedgehog breaks a crystal and ends up in different worlds. | Crystal shards and parallel worlds. |
+| AVATAR THE LAST AIRBENDER | TV series | hard | Which TV series? Aang must master four elements to stop the Fire Nation. | Air, water, earth and fire. |
+| ASTERIX OBELIX THE BIG FIGHT | TV series | hard | Which TV series? A Gaulish village faces a chiefs’ duel when its druid forgets the magic potion recipe. | A cauldron and a duel over a village. |
+| ABBA | Music – artists | easy | Which act performs “Dancing Queen”? | Another song by the same act is “Mamma Mia”. |
+| AVICII | Music – artists | hard | Which act performs “Wake Me Up”? | Another song by the same act is “Levels”. |
+| ZARA LARSSON | Music – artists | hard | Which act performs “Lush Life”? | Another song by the same act is “Never Forget You”. |
+| TAYLOR SWIFT | Music – artists | hard | Which act performs “Shake It Off”? | Another song by the same act is “Blank Space”. |
+| BILLIE EILISH | Music – artists | hard | Which act performs “Bad Guy”? | Another song by the same act is “Ocean Eyes”. |
+| BTS | Music – artists | easy | Which act performs “Dynamite”? | Another song by the same act is “Butter”. |
+| BLACKPINK | Music – artists | hard | Which act performs “How You Like That”? | Another song by the same act is “Pink Venom”. |
+| SHAKIRA | Music – artists | hard | Which act performs “Hips Don’t Lie”? | Another song by the same act is “Whenever, Wherever”. |
+| ED SHEERAN | Music – artists | hard | Which act performs “Shape of You”? | Another song by the same act is “Castle on the Hill”. |
+| THE BEATLES | Music – artists | hard | Which act performs “Hey Jude”? | Another song by the same act is “Here Comes the Sun”. |
 | I | Word classes in sentences | easy | The person speaking about themself. ___ am Maya. | Think of the word that begins an introduction of yourself. ___ am Maya. |
 | YOU | Word classes in sentences | easy | The person being addressed. What are ___ reading? | Turn to a friend and ask a question. What are ___ reading? |
 | HE | Word classes in sentences | hard | A male person already mentioned. Oscar is reading. ___ has a book. | Replace the boy’s name with a short word. Oscar is reading. ___ has a book. |

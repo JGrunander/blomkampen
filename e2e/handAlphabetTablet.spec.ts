@@ -33,7 +33,8 @@ for(const viewport of [{width:768,height:1024},{width:1024,height:768}]){
    });
    // Typing keeps 75% of the earlier slot; dragging has a round target of the same height.
    expect(slotSize.width).toBe(mode==='drag'?slotSize.height:56*.75);
-   expect(slotSize.height/64).toBe(0.75);
+   // The round drag target is 15 % larger than the typing box (owner decision 26 December).
+   expect(slotSize.height/64).toBeCloseTo(mode==='drag'?0.75*1.15:0.75,2);
    const before=await target.boundingBox();
    const img=page.locator('.sign-character');
    const letter=await page.getByTestId('hand-alphabet-letter').getAttribute('data-letter');

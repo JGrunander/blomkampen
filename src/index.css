@@ -2691,10 +2691,12 @@ button.round-graphite:hover { background: #373841; color: white; }
 }
 /* Dragging has its own round target, centred on the same point. */
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer:has([data-sign-drop-slot]) {
-  --sign-answer-width:var(--sign-answer-height);
+  --sign-answer-ring:calc(var(--sign-answer-height) * 1.15);
+  flex-basis:var(--sign-answer-ring);
+  width:var(--sign-answer-ring); height:var(--sign-answer-ring);
 }
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .sign-drop-target {
-  width:calc(var(--sign-answer-height) * 1.15); height:calc(var(--sign-answer-height) * 1.15);
+  width:var(--sign-answer-ring); height:var(--sign-answer-ring);
 }
 .word-game-shell[data-sign-tablet-layout] .game-area.game-area { margin-top:0; gap:4px; }
 .word-game-shell[data-sign-tablet-layout] .word-game-play-area { width:100%; max-width:100%; }
