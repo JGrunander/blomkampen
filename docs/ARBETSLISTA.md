@@ -76,7 +76,7 @@ När Joakim skriver **"Kör arbetspass"** tar ChatGPT nästa rad i listan, spara
 | Bilder | Automatisk efter att Claude fått filerna | Lämnar ZIP med manifest till Joakim |
 | Nya ord | Byggs av Claude. Till dess lägger Claude in paketen själv | Sparar paketet, väntar inte |
 | Språklekars övningar | Byggs av Claude. Till dess lägger Claude in paketen själv | Sparar paketet, väntar inte |
-| Ljud | Hämtas från det privata arkivet när spelet byggs, testas nu | Lägger effektljud i det privata arkivet |
+| Ljud | Hämtas från det privata arkivet när spelet byggs, i drift | Lägger effektljud i det privata arkivet |
 
 ### Format som mottagarna ska kunna läsa
 
@@ -123,12 +123,12 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 |---:|---|---|
 | 1 | 54 bättre bilder (#820) | I SPELET sedan 26/12 kl. 02.16 |
 | 2 | Teckenspråkets nya ruta (#819) | I SPELET sedan 26/12 kl. 12.15 |
-| 3 | 190 ledtrådar: 125 svenska, 65 engelska (#823) | Märkta, testas |
-| 4 | Bildkvittot rättas (#822), sedan snabbare tester (#821) | Godkända av Joakim |
-| 5 | Hastighet och Ångra-pil (#824), sedan svenska och engelska delen | Godkända av Joakim, testas |
-| 6 | Flödet: en ledtråd ska kunna bytas mer än en gång | Byggt, väntar på testkön |
-| 7 | Ljudkoppling mot det privata arkivet | Ska byggas |
-| 8 | 10 bättre effektljud: bi, fågel, ko, anka, motor, häst, får, hund, katt, siren | Godkända |
+| 3 | 190 ledtrådar: 125 svenska, 65 engelska (#823) | Första paketet, 33 svenska (#831), I SPELET 26/12 kl. 14.55 utan handpåläggning. Resten kommer paket för paket |
+| 4 | Bildkvittot (#822, #832) och snabbare tester (#821) | KLART. Kvittot för de 54 bilderna sparades 26/12 kl. 14.41 |
+| 5 | Hastighet och Ångra-pil (#824), svenska och engelska delen (#825) | I SPELET |
+| 6 | Flödet: en ledtråd kan bytas flera gånger (#827), och paketen kastas inte när main flyttas (#830) | KLART |
+| 7 | Ljudkoppling mot det privata arkivet (#829) | I SPELET sedan 26/12 kl. 14.57 |
+| 8 | 10 bättre effektljud: bi, fågel, ko, anka, motor, häst, får, hund, katt, siren | I SPELET sedan 26/12 kl. 14.57 |
 | 9 | 45 nya effektljud som har bild, och 26 av bilderna till dem | Godkända utan lyssning, efter automatisk kontroll |
 | 10 | 100 engelska Nybörjarövningar | Ska granskas och kopplas in |
 | 11 | Mottagare för Språklekars övningar och för nya ord | Ska byggas |
