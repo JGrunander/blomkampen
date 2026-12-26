@@ -17,7 +17,7 @@ Vi ska helt enkelt ge folk något de kan läsa och visa, så att spelet blir beg
 Det betyder:
 - **Elevmaterialet talar till eleven**, inte om eleven. En sjuåring ska förstå varje mening.
 - **Pedagogmaterialet talar till pedagogen**: vad det är bra för, hur man gör och hur lång tid det tar.
-- **Varje text börjar med en kort version**: rubriken "Kort version" och högst fem numrerade steg. Den ska rymmas på en skärm och gå att läsa högt på under 30 sekunder. Den längre förklaringen kommer under.
+- **Varje text börjar med en kort version**: rubriken "Kort version" och högst fem numrerade steg. Varje steg har en rubrik på högst fyra ord, en mening på högst tolv ord och en bild ur spelet som visar just det. Stegen ska också fungera ett i taget på storbild. Allt ska gå att läsa högt på under 30 sekunder. Den längre förklaringen kommer under.
 - **Filmerna ska gå att visa i ett klassrum.** Text i bild ska gå att läsa från sista bänkraden, och det ska fungera att pausa mellan scenerna.
 - Går något att säga kortare ska det vara kortare. Utförligt betyder att inget viktigt saknas, inte att det är långt.
 
@@ -53,7 +53,7 @@ Målet är att en förälder eller lärare som aldrig har sett spelet kan använ
 
 **I dag:** "Rätt gissningar fyller i svaret. Felgissningar påverkar blomman. När omgången är klar kan du gå vidare till nästa ord."
 
-**Så ska det låta:** "Läs ledtråden och välj en bokstav. Finns den i ordet hamnar den på rätt plats, och finns den två gånger fylls båda platserna i. Finns den inte tappar blomman ett blad. Det gör inget, prova en ny bokstav. När hela ordet är klart trycker du på Nytt ord."
+**Så ska det låta:** "Läs ledtråden och välj en bokstav. Finns den i ordet hamnar den på rätt plats, och finns den två gånger fylls båda platserna i. Finns den inte tappar blomman ett blad. Det gör inget, prova en ny bokstav. När hela ordet är klart trycker du på Nästa."
 
 **I dag:** "Öppna lärarläget i spelinställningarna. Där kan du förbereda ordlistor och dela dem med en länk eller QR-kod."
 
@@ -135,7 +135,7 @@ Använd bara detta och det du själv ser på https://bkse.pages.dev. Stämmer n�
 **Blomkampen (7 år och uppåt)**
 - Man läser eller lyssnar på en ledtråd och hittar ordet bokstav för bokstav.
 - Rätt bokstav fylls i på alla sina platser. Fel bokstav påverkar blomman.
-- Efter ordet trycker man på Nytt ord.
+- När ordet är klart visas en ruta med ordet, Läs upp igen och Nästa. Är alla tillåtna fel använda visas ordet med "Försök igen!" och Nästa. Nytt ord byter ord när som helst under spelet.
 - Hör läser upp hela frågan. Hastighet ändrar takten.
 - Språket för ordet och språket för ledtråden väljs var för sig.
 - Ordens svårighetsgrad och ledtrådarnas (lätta eller svåra) är två olika val.
@@ -190,7 +190,7 @@ Sex texter, var och en på svenska och engelska:
 - Språklekar heter Language Play på engelska. Namnet Bornholmslek används inte någonstans.
 - Inget reklamspråk och inga utropstecken på rad.
 
-**Format:** samma som `src/content/aboutGame.ts`: `title`, `back`, `intro` och `sections` med `[rubrik, text]`. Behövs numrerade steg eller flera stycken skrivs de med radbrytning i texten.
+**Format:** samma som `src/content/aboutGame.ts`: `title`, `back`, `intro` och `sections` med `[rubrik, text]`. Lägg till `steps` för den korta versionen: en lista med `heading`, `text` och `picture`, där `picture` beskriver exakt vilken del av skärmen som ska visas och vad som står där.
 
 **Lämnas:** gren `drafts/texts/about/T01-20261227`, fil `docs/content-review/drafts/texts/about/T01-20261227.json`. Överst: `packageId`, `status: "draft-awaiting-Claude"`, `texts.sv`, `texts.en` och `differencesFromBrief`. Ingen PR och ingen ändring i `src/`.
 
@@ -204,7 +204,7 @@ Fyra filmer. Varje film ska gå att förstå både med ljud och helt utan ljud.
 3. Läs ledtråden till ett lätt djurord. Tryck på Hör.
 4. En rätt bokstav som finns på två platser fylls i på båda.
 5. En fel bokstav. Visa lugnt vad som händer med blomman. Fel är en del av leken.
-6. Ordet blir klart. Tryck på Nytt ord.
+6. Ordet blir klart. Tryck på Nästa.
 7. Spelinställningar: välj kategorin Djur och byt svårighetsgrad.
 8. Avslut: "Nu är det din tur" och spelplanen med ett nytt ord. Språkval och delning hör till texten, inte till elevfilmen.
 
