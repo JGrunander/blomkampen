@@ -1,4 +1,5 @@
 'use strict';
+const { serializeQueue } = require('./central-queue-format.cjs');
 // Approved source-only image candidates may be promoted by exact GitHub
 // Actions evidence, never by a free-text receipt, an old base or a draft guess.
 const { isDeepStrictEqual } = require('node:util');
@@ -117,7 +118,7 @@ async function promoteApprovedImage({read,readQueue,readMain,writeQueue,markRead
     remaining.splice(at===-1?remaining.length:at,0,queued);
     const updated={...queue,packages:remaining};
     demand(nextPackage(updated)?.id===item.id,'Promotion did not select exact queue item');
-    const body=note.body.replace(jsonBlock,()=> '\x60\x60\x60json\n'+JSON.stringify(updated,null,2)+'\n\x60\x60\x60');
+    const body=note.body.replace(jsonBlock,()=> '\x60\x60\x60json\n'+serializeQueue(updated)+'\n\x60\x60\x60');
     demand(Buffer.byteLength(body)<=65536,'Queue size limit reached');
     await writeQueue(body);
     demand((await readQueue()).body===body,'Promotion write requires reconciliation');
