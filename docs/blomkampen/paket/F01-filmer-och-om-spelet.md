@@ -19,6 +19,85 @@ Joakim 27 december kl. 00.37: ChatGPT gör hela partiet redo. Vänta inte på sv
 
 Lämna varje steg så fort det är klart, så att inget försvinner. Är något oklart: välj det som stämmer bäst med det publicerade spelet, skriv upp valet och fortsätt. Räcker inte ett arbetspass fortsätter nästa där det förra slutade.
 
+## Kvalitetsnivå: det här skiljer bra från godkänt
+
+Målet är att en förälder eller lärare som aldrig har sett spelet kan använda det direkt efteråt, och vill göra det. Att allt är rätt räcker inte. Det ska också vara lätt, varmt och konkret.
+
+### Så låter texterna
+
+**I dag:** "Rätt gissningar fyller i svaret. Felgissningar påverkar blomman. När omgången är klar kan du gå vidare till nästa ord."
+
+**Så ska det låta:** "Läs ledtråden och välj en bokstav. Finns den i ordet hamnar den på rätt plats, och finns den två gånger fylls båda platserna i. Finns den inte tappar blomman ett blad. Det gör inget, prova en ny bokstav. När hela ordet är klart trycker du på Nytt ord."
+
+**I dag:** "Öppna lärarläget i spelinställningarna. Där kan du förbereda ordlistor och dela dem med en länk eller QR-kod."
+
+**Så ska det låta:** "Har du veckans glosor i ett dokument? Kopiera dem och klistra in dem under Klistra in glosor, ett ord per rad. Skriv översättningen efter ett likhetstecken: `apple = äpple`. Tryck på Lägg in glosorna, så är listan klar att kontrollera."
+
+Skillnaden:
+- Läsaren gör något i varje mening.
+- Man får veta vad som händer på skärmen efteråt.
+- Det finns ett exempel i stället för en beskrivning.
+- Oron tas bort där den uppstår: "Det gör inget, prova en ny bokstav."
+
+Förebilderna visar tonen. Skriv egna texter, kopiera dem inte rakt av, och kontrollera även dem mot spelet.
+
+**Undvik:** "kan användas för att", "möjliggör", "på ett roligt och lärorikt sätt", "olika funktioner", uppräkningar utan exempel och meningar som bara säger att något finns.
+
+### Så ser filmerna ut
+
+**En film är en liten berättelse, inte en rundtur i menyer.** Varje film följer en person som vill något och lyckas. Personen syns aldrig, bara det hen gör på skärmen:
+
+| Film | Vem och vad | Känslan på slutet |
+|---|---|---|
+| Blomkampen | Ett barn vill lista ut ett klurigt ord | "Ett ord till!" |
+| Språklekar | Ett barn som inte kan läsa klarar en hel uppgift själv | "Jag hörde det!" |
+| Lärarläget | En lärare undrar om det är krångligt | "Var det inte svårare?" |
+| Veckans glosor | En lärare har fem minuter före lektionen | "Klart, och klassen är i gång" |
+
+**Regi**
+- De första fem sekunderna visar det roligaste eller mest användbara, inte en logga.
+- En sak i taget. Titta, handling, resultat, kort paus.
+- Zooma in till att det viktiga fyller minst halva bilden. Mjuk zoom på 0,6–0,8 sekunder, aldrig studs.
+- Markera tryck med en mjuk halvgenomskinlig cirkel. Pekaren rör sig lugnt, i en svag båge, och stannar kort före trycket.
+- Klipp bort all väntan och allt letande. Skrivning av text visas i snabbare takt, med resultatet i vanlig takt.
+- Visa ett ärligt fel i film 1 och 2. Det visar att spelet är snällt.
+- Samma typsnitt, färger, textplatta och startbild i alla filmer, så att de hör ihop.
+- Välj ord och uppgifter i förväg: vanliga, vackra bilder och inga tvetydiga svar.
+
+**Förebild, film 4, scen 3**
+
+| Fält | Innehåll |
+|---|---|
+| Tid | 0:21–0:36 |
+| Skärm | Lärarläget, zoom på rutan Klistra in glosor |
+| Händelse | Tio rader klistras in på en gång: `apple = äpple`, `bread = bröd` … Cirkel på Lägg in glosorna. Zooma ut mjukt till den färdiga listan med tio glosor. Håll 2 sekunder |
+| Berättare | "Kopiera glosorna från ditt dokument och klistra in dem här. Ett ord på varje rad, med översättningen efter ett likhetstecken. Ett tryck, och alla tio ligger i listan." |
+| Text i bild | Klistra in alla på en gång |
+
+Alla scener ska vara så här noggranna.
+
+### Arbetssätt: tre varv, inte ett
+
+1. **Utkast.** Skriv eller spela in.
+2. **Hård granskning.** Läs eller titta som tre olika personer: en sjuåring, en stressad lärare och en förälder som inte är van vid datorer. Skriv ner minst fem svagheter per text och film. Hittar du färre har du inte letat tillräckligt.
+3. **Omarbetning.** Rätta allt och läs texten högt för dig själv. Stryk varje mening som inte hjälper läsaren att göra eller förstå något.
+
+Sätt sedan betyg 1–5 på varje text och film:
+
+| Fråga | Kräver |
+|---|---|
+| Stämmer allt med det publicerade spelet? | 5 |
+| Kan en nybörjare göra det direkt efteråt? | 5 |
+| Låter det naturligt på språket, inte översatt? | 5 |
+| Är det varmt och konkret, utan tomma fraser? | minst 4 |
+| Är filmen lugn, tydlig och läsbar på mobil? | minst 4 |
+
+Når något inte gränsen görs ett varv till. Skicka med svagheterna du hittade, vad du ändrade och slutbetygen.
+
+### Underkänns direkt
+
+Påhittad funktion eller fel knappnamn. Text som bara är dagens text med fler ord. Engelska som följer svenskan ord för ord. Film med suddig text, hackig rörelse, synlig väntan eller scener som bara visar en meny. Berättartext som läser upp det som redan står i bild.
+
 ## Fakta: så här fungerar spelet
 
 Använd bara detta och det du själv ser på https://bkse.pages.dev. Stämmer något inte med det publicerade spelet gäller spelet. Skriv upp skillnaden i leveransen. Hitta aldrig på en funktion.
@@ -175,6 +254,7 @@ Prova inspelningen med tio sekunder före steg 2. Går det inte att spela in i d
 
 ## Egen kontroll före varje leverans
 
+- [ ] Tre varv är gjorda och betygen når gränserna i avsnittet Kvalitetsnivå
 - [ ] Varje påstående är provat i det publicerade spelet
 - [ ] Varje knappnamn är exakt som på skärmen, på rätt språk
 - [ ] Ingen text nämner Bornholmslek, antal ord eller något som inte finns
