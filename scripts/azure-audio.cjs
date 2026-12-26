@@ -23,9 +23,16 @@ const demand = (ok, message) => { if (!ok) throw Error(message); };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const serialize = value => JSON.stringify(value, null, 1) + '\n';
 
-function ssml({ voice, text }) {
+const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// "say" gives the pronunciation (IPA) of single words that are otherwise read
+// wrongly, such as { "bow": "bəʊ" }. The text itself stays as the game writes it.
+const speakWords = (text, say) => say
+  ? text.split(/([\p{L}\p{M}'’-]+)/u).map(word => Object.hasOwn(say, word) ? `<phoneme alphabet="ipa" ph="${say[word]}">${escape(word)}</phoneme>` : escape(word)).join('')
+  : escape(text);
+
+function ssml({ voice, text, say }) {
   const { locale, name, rate } = VOICES[voice];
-  const spoken = text.split(/\s*…\s*/).map(part => part.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('<break time="450ms"/>');
+  const spoken = text.split(/\s*…\s*/).map(part => speakWords(part, say)).join('<break time="450ms"/>');
   return `<speak version="1.0" xml:lang="${locale}" xmlns="http://www.w3.org/2001/10/synthesis"><voice name="${name}"><prosody rate="${rate}">${spoken}</prosody></voice></speak>`;
 }
 // Azure bills most of the markup too. Count all of it, so the estimate is never too low.
@@ -34,9 +41,13 @@ const cost = clip => [...ssml(clip)].length;
 function readOrder(value, id) {
   demand(value?.orderId === id && Array.isArray(value.clips) && value.clips.length > 0 && value.clips.length <= MAX_ORDER, 'Invalid audio order');
   for (const clip of value.clips) {
-    demand(Object.keys(clip).sort().join() === 'id,text,voice' && typeof clip.id === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(clip.id) &&
+    demand(['id,text,voice', 'id,say,text,voice'].includes(Object.keys(clip).sort().join()) && typeof clip.id === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(clip.id) &&
       Object.hasOwn(VOICES, clip.voice) && typeof clip.text === 'string' && clip.text.trim() === clip.text && clip.text.length > 0 &&
       clip.text.length <= MAX_TEXT && !/[\p{Cc}<>]/u.test(clip.text) && clip.text.split(/\s*…\s*/).every(Boolean), 'Invalid clip: ' + clip?.id);
+    if (clip.say !== undefined) {
+      const words = new Set(clip.text.match(/[\p{L}\p{M}'’-]+/gu)), given = Object.entries(clip.say ?? {});
+      demand(given.length > 0 && given.every(([word, ipa]) => words.has(word) && typeof ipa === 'string' && /^[\p{Ll}\p{M}ˈˌː.]+$/u.test(ipa)), 'Invalid pronunciation: ' + clip.id);
+    }
   }
   demand(new Set(value.clips.map(clip => clip.id)).size === value.clips.length, 'Duplicate clip id');
   demand(new Set(value.clips.map(clip => clip.voice + '\n' + clip.text)).size === value.clips.length, 'Same text and voice twice');
@@ -88,7 +99,7 @@ async function run({ orderId, clips, store, speak, now = () => new Date(), limit
       const seconds = checkAudio(bytes, clip);
       files[folder(clip) + '.mp3'] = bytes;
       files[folder(clip) + '.json'] = Buffer.from(serialize({ id: clip.id, orderId, text: clip.text, voice: VOICES[clip.voice].name, rate: VOICES[clip.voice].rate,
-        ssml: ssml(clip), format: FORMAT, tier: 'S0', bytes: bytes.length, seconds, sha256: sha256(bytes), createdAt: now().toISOString() }));
+        ...(clip.say ? { say: clip.say } : {}), ssml: ssml(clip), format: FORMAT, tier: 'S0', bytes: bytes.length, seconds, sha256: sha256(bytes), createdAt: now().toISOString() }));
     }
     store.save(files, `Add ${group.length} clips from ${orderId}`);
     made += group.length;

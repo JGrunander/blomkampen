@@ -115,3 +115,14 @@ test('the workflow runs only trusted main code, one order at a time, with least 
   assert.match(text, /persist-credentials: false/);
   assert.doesNotMatch(text, /pull_request|run:.*\$\{\{|schedule:/);
 });
+
+test('single words can be given a pronunciation, and other recordings keep exactly the same request', () => {
+  const plain = { id: 'a-1', voice: 'sonia', text: 'bow … arrow' }, said = { ...plain, id: 'a-2', say: { bow: 'bəʊ' } };
+  assert(!a.ssml(plain).includes('phoneme'));
+  assert(a.ssml(said).includes('<phoneme alphabet="ipa" ph="bəʊ">bow</phoneme><break time="450ms"/>arrow'));
+  assert(a.cost(said) > a.cost(plain));
+  assert.equal(a.readOrder({ orderId: 'x', clips: [said] }, 'x').length, 1);
+  for (const say of [{}, null, { boat: 'bəʊt' }, { bow: '"/><x' }, { bow: '' }, { bow: 'BOW' }]) {
+    assert.throws(() => a.readOrder({ orderId: 'x', clips: [{ ...plain, say }] }, 'x'), /Invalid pronunciation/, JSON.stringify(say));
+  }
+});
