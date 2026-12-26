@@ -1,0 +1,40 @@
+name: Azure audio (monthly cost stop)
+
+# The only way to make Azure speech. Started by hand or by ChatGPT, from main.
+# scripts/azure-audio.cjs reserves the characters before anything is sent and
+# refuses above the monthly limit (owner decision 26 December 2026: 300 SEK).
+on:
+  workflow_dispatch:
+    inputs:
+      order:
+        description: 'Order in content/audio-orders, for example azure-sv-001'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: azure-audio
+  cancel-in-progress: false
+
+jobs:
+  make:
+    if: github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test scripts/azure-audio.test.cjs
+      - name: Make the missing clips
+        run: node scripts/azure-audio.cjs --run "$ORDER"
+        env:
+          ORDER: ${{ inputs.order }}
+          AZURE_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+          AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
