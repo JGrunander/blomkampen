@@ -1,0 +1,3735 @@
+{
+  "packageId": "sv-rhyme-20261226-09",
+  "planPackage": "S39",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "ee21808701fb3fd09c74f0d764b61160dc1db022",
+  "sourceRuntime": {
+    "path": "src/content/swedishRhymeReviewed.ts",
+    "blob": "12de9a42d103a226859bbd4c6c2a0d1e71be0e0e"
+  },
+  "pictureBank": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/ord-med-bild-sv.json",
+    "blob": "976fe1210552422442d000f36cf24280233eb3da"
+  },
+  "sourceInventory": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+    "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff"
+  },
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "blob": "68f9fb14651c816aabd35657b06e63e203db8294"
+  },
+  "notes": [
+    "S39. Nya rimkandidater. Dubblettkontroll mot navets 86 grunduppgifter och samtliga nio tidigare rimfiler, inklusive S38-kompletteringen; omvända par spärrade, max tre facit per övning räknat även med tidigare utkast.",
+    "Äldre källbank och ersättningsbank kontrollerade; återstående äldre par har tidigare hållits, svag/sekundär betoning eller syntesosäkerhet, och har därför inte återaktiverats. Tidigare avvisade uppgifter har inte återanvänts.",
+    "Bred redaktionell IPA; ingen verklig TTS, provspelning, oberoende granskning eller publicering. Bilder kontrollerade som befintliga ord i navets bildlista, inte visuellt provade. Claude gör slutkontrollen.",
+    "S39: 50 av högst 50 kandidater. Tidigare sparade kandidater räknas inte som spelbara. Granskningsregistret på main visar avvisningar i tidigare rimfiler; totalsiffrorna för sparat och godkänt ska inte blandas ihop."
+  ],
+  "exercises": [
+    {
+      "id": "sv-rhyme-nav-20261226-365",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "frisk",
+        "answer": "fisk",
+        "distractors": [
+          "äpple",
+          "bil"
+        ],
+        "oralRimeEditorial": "ɪsk",
+        "wrongRimes": [
+          "ɛpːlɛ",
+          "iːl"
+        ]
+      },
+      "question": "Vad rimmar på frisk?",
+      "cue": "frisk",
+      "answer": "fisk",
+      "options": [
+        "fisk",
+        "äpple",
+        "bil"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "frisk och fisk har samma betonade rimdel /ɪsk/. äpple och bil har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på frisk?",
+      "round": [
+        "Vad rimmar på frisk?",
+        "fisk",
+        [
+          "fisk",
+          "äpple",
+          "bil"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "frisk",
+        "answer": "fisk",
+        "distractors": [
+          "äpple",
+          "bil"
+        ],
+        "oralRimeEditorial": "ɪsk",
+        "wrongRimes": [
+          "ɛpːlɛ",
+          "iːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɪsk/ från betonad vokal; de två andra ordens rim är /ɛpːlɛ/ och /iːl/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-366",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "dvärg",
+        "answer": "berg",
+        "distractors": [
+          "hund",
+          "ko"
+        ],
+        "oralRimeEditorial": "ærj",
+        "wrongRimes": [
+          "ɵnd",
+          "uː"
+        ]
+      },
+      "question": "Vad rimmar på dvärg?",
+      "cue": "dvärg",
+      "answer": "berg",
+      "options": [
+        "berg",
+        "hund",
+        "ko"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "dvärg och berg har samma betonade rimdel /ærj/. hund och ko har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på dvärg?",
+      "round": [
+        "Vad rimmar på dvärg?",
+        "berg",
+        [
+          "berg",
+          "hund",
+          "ko"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "dvärg",
+        "answer": "berg",
+        "distractors": [
+          "hund",
+          "ko"
+        ],
+        "oralRimeEditorial": "ærj",
+        "wrongRimes": [
+          "ɵnd",
+          "uː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ærj/ från betonad vokal; de två andra ordens rim är /ɵnd/ och /uː/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-367",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "vink",
+        "answer": "hink",
+        "distractors": [
+          "katt",
+          "banan"
+        ],
+        "oralRimeEditorial": "ɪŋk",
+        "wrongRimes": [
+          "atː",
+          "ɑːn"
+        ]
+      },
+      "question": "Vad rimmar på vink?",
+      "cue": "vink",
+      "answer": "hink",
+      "options": [
+        "hink",
+        "katt",
+        "banan"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "vink och hink har samma betonade rimdel /ɪŋk/. katt och banan har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på vink?",
+      "round": [
+        "Vad rimmar på vink?",
+        "hink",
+        [
+          "hink",
+          "katt",
+          "banan"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "vink",
+        "answer": "hink",
+        "distractors": [
+          "katt",
+          "banan"
+        ],
+        "oralRimeEditorial": "ɪŋk",
+        "wrongRimes": [
+          "atː",
+          "ɑːn"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɪŋk/ från betonad vokal; de två andra ordens rim är /atː/ och /ɑːn/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-368",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "smink",
+        "answer": "hink",
+        "distractors": [
+          "bil",
+          "fisk"
+        ],
+        "oralRimeEditorial": "ɪŋk",
+        "wrongRimes": [
+          "iːl",
+          "ɪsk"
+        ]
+      },
+      "question": "Vad rimmar på smink?",
+      "cue": "smink",
+      "answer": "hink",
+      "options": [
+        "hink",
+        "bil",
+        "fisk"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "smink och hink har samma betonade rimdel /ɪŋk/. bil och fisk har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på smink?",
+      "round": [
+        "Vad rimmar på smink?",
+        "hink",
+        [
+          "hink",
+          "bil",
+          "fisk"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "smink",
+        "answer": "hink",
+        "distractors": [
+          "bil",
+          "fisk"
+        ],
+        "oralRimeEditorial": "ɪŋk",
+        "wrongRimes": [
+          "iːl",
+          "ɪsk"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɪŋk/ från betonad vokal; de två andra ordens rim är /iːl/ och /ɪsk/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-369",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "spotta",
+        "answer": "råtta",
+        "distractors": [
+          "ko",
+          "måne"
+        ],
+        "oralRimeEditorial": "ɔtːa",
+        "wrongRimes": [
+          "uː",
+          "oːnɛ"
+        ]
+      },
+      "question": "Vad rimmar på spotta?",
+      "cue": "spotta",
+      "answer": "råtta",
+      "options": [
+        "råtta",
+        "ko",
+        "måne"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "spotta och råtta har samma betonade rimdel /ɔtːa/. ko och måne har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på spotta?",
+      "round": [
+        "Vad rimmar på spotta?",
+        "råtta",
+        [
+          "råtta",
+          "ko",
+          "måne"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "spotta",
+        "answer": "råtta",
+        "distractors": [
+          "ko",
+          "måne"
+        ],
+        "oralRimeEditorial": "ɔtːa",
+        "wrongRimes": [
+          "uː",
+          "oːnɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɔtːa/ från betonad vokal; de två andra ordens rim är /uː/ och /oːnɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-370",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "regel",
+        "answer": "spegel",
+        "distractors": [
+          "banan",
+          "mus"
+        ],
+        "oralRimeEditorial": "eːɡɛl",
+        "wrongRimes": [
+          "ɑːn",
+          "ʉːs"
+        ]
+      },
+      "question": "Vad rimmar på regel?",
+      "cue": "regel",
+      "answer": "spegel",
+      "options": [
+        "spegel",
+        "banan",
+        "mus"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "regel och spegel har samma betonade rimdel /eːɡɛl/. banan och mus har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på regel?",
+      "round": [
+        "Vad rimmar på regel?",
+        "spegel",
+        [
+          "spegel",
+          "banan",
+          "mus"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "regel",
+        "answer": "spegel",
+        "distractors": [
+          "banan",
+          "mus"
+        ],
+        "oralRimeEditorial": "eːɡɛl",
+        "wrongRimes": [
+          "ɑːn",
+          "ʉːs"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /eːɡɛl/ från betonad vokal; de två andra ordens rim är /ɑːn/ och /ʉːs/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-371",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "tegel",
+        "answer": "spegel",
+        "distractors": [
+          "fisk",
+          "stol"
+        ],
+        "oralRimeEditorial": "eːɡɛl",
+        "wrongRimes": [
+          "ɪsk",
+          "uːl"
+        ]
+      },
+      "question": "Vad rimmar på tegel?",
+      "cue": "tegel",
+      "answer": "spegel",
+      "options": [
+        "spegel",
+        "fisk",
+        "stol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tegel och spegel har samma betonade rimdel /eːɡɛl/. fisk och stol har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på tegel?",
+      "round": [
+        "Vad rimmar på tegel?",
+        "spegel",
+        [
+          "spegel",
+          "fisk",
+          "stol"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "tegel",
+        "answer": "spegel",
+        "distractors": [
+          "fisk",
+          "stol"
+        ],
+        "oralRimeEditorial": "eːɡɛl",
+        "wrongRimes": [
+          "ɪsk",
+          "uːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /eːɡɛl/ från betonad vokal; de två andra ordens rim är /ɪsk/ och /uːl/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-372",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "fröken",
+        "answer": "öken",
+        "distractors": [
+          "måne",
+          "äpple"
+        ],
+        "oralRimeEditorial": "øːkɛn",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɛpːlɛ"
+        ]
+      },
+      "question": "Vad rimmar på fröken?",
+      "cue": "fröken",
+      "answer": "öken",
+      "options": [
+        "öken",
+        "måne",
+        "äpple"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "fröken och öken har samma betonade rimdel /øːkɛn/. måne och äpple har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på fröken?",
+      "round": [
+        "Vad rimmar på fröken?",
+        "öken",
+        [
+          "öken",
+          "måne",
+          "äpple"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "fröken",
+        "answer": "öken",
+        "distractors": [
+          "måne",
+          "äpple"
+        ],
+        "oralRimeEditorial": "øːkɛn",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɛpːlɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /øːkɛn/ från betonad vokal; de två andra ordens rim är /oːnɛ/ och /ɛpːlɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-373",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "hjärna",
+        "answer": "stjärna",
+        "distractors": [
+          "mus",
+          "hund"
+        ],
+        "oralRimeEditorial": "æːɳa",
+        "wrongRimes": [
+          "ʉːs",
+          "ɵnd"
+        ]
+      },
+      "question": "Vad rimmar på hjärna?",
+      "cue": "hjärna",
+      "answer": "stjärna",
+      "options": [
+        "stjärna",
+        "mus",
+        "hund"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "hjärna och stjärna har samma betonade rimdel /æːɳa/. mus och hund har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på hjärna?",
+      "round": [
+        "Vad rimmar på hjärna?",
+        "stjärna",
+        [
+          "stjärna",
+          "mus",
+          "hund"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "hjärna",
+        "answer": "stjärna",
+        "distractors": [
+          "mus",
+          "hund"
+        ],
+        "oralRimeEditorial": "æːɳa",
+        "wrongRimes": [
+          "ʉːs",
+          "ɵnd"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /æːɳa/ från betonad vokal; de två andra ordens rim är /ʉːs/ och /ɵnd/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-374",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "kärna",
+        "answer": "stjärna",
+        "distractors": [
+          "stol",
+          "katt"
+        ],
+        "oralRimeEditorial": "æːɳa",
+        "wrongRimes": [
+          "uːl",
+          "atː"
+        ]
+      },
+      "question": "Vad rimmar på kärna?",
+      "cue": "kärna",
+      "answer": "stjärna",
+      "options": [
+        "stjärna",
+        "stol",
+        "katt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kärna och stjärna har samma betonade rimdel /æːɳa/. stol och katt har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på kärna?",
+      "round": [
+        "Vad rimmar på kärna?",
+        "stjärna",
+        [
+          "stjärna",
+          "stol",
+          "katt"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "kärna",
+        "answer": "stjärna",
+        "distractors": [
+          "stol",
+          "katt"
+        ],
+        "oralRimeEditorial": "æːɳa",
+        "wrongRimes": [
+          "uːl",
+          "atː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /æːɳa/ från betonad vokal; de två andra ordens rim är /uːl/ och /atː/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-375",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "gärna",
+        "answer": "hjärna",
+        "distractors": [
+          "äpple",
+          "bil"
+        ],
+        "oralRimeEditorial": "æːɳa",
+        "wrongRimes": [
+          "ɛpːlɛ",
+          "iːl"
+        ]
+      },
+      "question": "Vad rimmar på gärna?",
+      "cue": "gärna",
+      "answer": "hjärna",
+      "options": [
+        "hjärna",
+        "äpple",
+        "bil"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "gärna och hjärna har samma betonade rimdel /æːɳa/. äpple och bil har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på gärna?",
+      "round": [
+        "Vad rimmar på gärna?",
+        "hjärna",
+        [
+          "hjärna",
+          "äpple",
+          "bil"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "gärna",
+        "answer": "hjärna",
+        "distractors": [
+          "äpple",
+          "bil"
+        ],
+        "oralRimeEditorial": "æːɳa",
+        "wrongRimes": [
+          "ɛpːlɛ",
+          "iːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /æːɳa/ från betonad vokal; de två andra ordens rim är /ɛpːlɛ/ och /iːl/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-376",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "kärna",
+        "answer": "hjärna",
+        "distractors": [
+          "hund",
+          "ko"
+        ],
+        "oralRimeEditorial": "æːɳa",
+        "wrongRimes": [
+          "ɵnd",
+          "uː"
+        ]
+      },
+      "question": "Vad rimmar på kärna?",
+      "cue": "kärna",
+      "answer": "hjärna",
+      "options": [
+        "hjärna",
+        "hund",
+        "ko"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kärna och hjärna har samma betonade rimdel /æːɳa/. hund och ko har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på kärna?",
+      "round": [
+        "Vad rimmar på kärna?",
+        "hjärna",
+        [
+          "hjärna",
+          "hund",
+          "ko"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "kärna",
+        "answer": "hjärna",
+        "distractors": [
+          "hund",
+          "ko"
+        ],
+        "oralRimeEditorial": "æːɳa",
+        "wrongRimes": [
+          "ɵnd",
+          "uː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /æːɳa/ från betonad vokal; de två andra ordens rim är /ɵnd/ och /uː/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-377",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "rast",
+        "answer": "kvast",
+        "distractors": [
+          "katt",
+          "banan"
+        ],
+        "oralRimeEditorial": "ast",
+        "wrongRimes": [
+          "atː",
+          "ɑːn"
+        ]
+      },
+      "question": "Vad rimmar på rast?",
+      "cue": "rast",
+      "answer": "kvast",
+      "options": [
+        "kvast",
+        "katt",
+        "banan"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "rast och kvast har samma betonade rimdel /ast/. katt och banan har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på rast?",
+      "round": [
+        "Vad rimmar på rast?",
+        "kvast",
+        [
+          "kvast",
+          "katt",
+          "banan"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "rast",
+        "answer": "kvast",
+        "distractors": [
+          "katt",
+          "banan"
+        ],
+        "oralRimeEditorial": "ast",
+        "wrongRimes": [
+          "atː",
+          "ɑːn"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ast/ från betonad vokal; de två andra ordens rim är /atː/ och /ɑːn/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-378",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "allt",
+        "answer": "salt",
+        "distractors": [
+          "bil",
+          "fisk"
+        ],
+        "oralRimeEditorial": "alt",
+        "wrongRimes": [
+          "iːl",
+          "ɪsk"
+        ]
+      },
+      "question": "Vad rimmar på allt?",
+      "cue": "allt",
+      "answer": "salt",
+      "options": [
+        "salt",
+        "bil",
+        "fisk"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "allt och salt har samma betonade rimdel /alt/. bil och fisk har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på allt?",
+      "round": [
+        "Vad rimmar på allt?",
+        "salt",
+        [
+          "salt",
+          "bil",
+          "fisk"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "allt",
+        "answer": "salt",
+        "distractors": [
+          "bil",
+          "fisk"
+        ],
+        "oralRimeEditorial": "alt",
+        "wrongRimes": [
+          "iːl",
+          "ɪsk"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /alt/ från betonad vokal; de två andra ordens rim är /iːl/ och /ɪsk/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-379",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "kallt",
+        "answer": "salt",
+        "distractors": [
+          "ko",
+          "måne"
+        ],
+        "oralRimeEditorial": "alt",
+        "wrongRimes": [
+          "uː",
+          "oːnɛ"
+        ]
+      },
+      "question": "Vad rimmar på kallt?",
+      "cue": "kallt",
+      "answer": "salt",
+      "options": [
+        "salt",
+        "ko",
+        "måne"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kallt och salt har samma betonade rimdel /alt/. ko och måne har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på kallt?",
+      "round": [
+        "Vad rimmar på kallt?",
+        "salt",
+        [
+          "salt",
+          "ko",
+          "måne"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "kallt",
+        "answer": "salt",
+        "distractors": [
+          "ko",
+          "måne"
+        ],
+        "oralRimeEditorial": "alt",
+        "wrongRimes": [
+          "uː",
+          "oːnɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /alt/ från betonad vokal; de två andra ordens rim är /uː/ och /oːnɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-380",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "sidor",
+        "answer": "skidor",
+        "distractors": [
+          "banan",
+          "mus"
+        ],
+        "oralRimeEditorial": "iːdʊr",
+        "wrongRimes": [
+          "ɑːn",
+          "ʉːs"
+        ]
+      },
+      "question": "Vad rimmar på sidor?",
+      "cue": "sidor",
+      "answer": "skidor",
+      "options": [
+        "skidor",
+        "banan",
+        "mus"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "sidor och skidor har samma betonade rimdel /iːdʊr/. banan och mus har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på sidor?",
+      "round": [
+        "Vad rimmar på sidor?",
+        "skidor",
+        [
+          "skidor",
+          "banan",
+          "mus"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "sidor",
+        "answer": "skidor",
+        "distractors": [
+          "banan",
+          "mus"
+        ],
+        "oralRimeEditorial": "iːdʊr",
+        "wrongRimes": [
+          "ɑːn",
+          "ʉːs"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /iːdʊr/ från betonad vokal; de två andra ordens rim är /ɑːn/ och /ʉːs/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-381",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "döv",
+        "answer": "löv",
+        "distractors": [
+          "fisk",
+          "stol"
+        ],
+        "oralRimeEditorial": "øːv",
+        "wrongRimes": [
+          "ɪsk",
+          "uːl"
+        ]
+      },
+      "question": "Vad rimmar på döv?",
+      "cue": "döv",
+      "answer": "löv",
+      "options": [
+        "löv",
+        "fisk",
+        "stol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "döv och löv har samma betonade rimdel /øːv/. fisk och stol har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på döv?",
+      "round": [
+        "Vad rimmar på döv?",
+        "löv",
+        [
+          "löv",
+          "fisk",
+          "stol"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "döv",
+        "answer": "löv",
+        "distractors": [
+          "fisk",
+          "stol"
+        ],
+        "oralRimeEditorial": "øːv",
+        "wrongRimes": [
+          "ɪsk",
+          "uːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /øːv/ från betonad vokal; de två andra ordens rim är /ɪsk/ och /uːl/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-382",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "råd",
+        "answer": "tråd",
+        "distractors": [
+          "måne",
+          "äpple"
+        ],
+        "oralRimeEditorial": "oːd",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɛpːlɛ"
+        ]
+      },
+      "question": "Vad rimmar på råd?",
+      "cue": "råd",
+      "answer": "tråd",
+      "options": [
+        "tråd",
+        "måne",
+        "äpple"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "råd och tråd har samma betonade rimdel /oːd/. måne och äpple har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på råd?",
+      "round": [
+        "Vad rimmar på råd?",
+        "tråd",
+        [
+          "tråd",
+          "måne",
+          "äpple"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "råd",
+        "answer": "tråd",
+        "distractors": [
+          "måne",
+          "äpple"
+        ],
+        "oralRimeEditorial": "oːd",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɛpːlɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /oːd/ från betonad vokal; de två andra ordens rim är /oːnɛ/ och /ɛpːlɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-383",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "tuss",
+        "answer": "buss",
+        "distractors": [
+          "mus",
+          "hund"
+        ],
+        "oralRimeEditorial": "ɵsː",
+        "wrongRimes": [
+          "ʉːs",
+          "ɵnd"
+        ]
+      },
+      "question": "Vad rimmar på tuss?",
+      "cue": "tuss",
+      "answer": "buss",
+      "options": [
+        "buss",
+        "mus",
+        "hund"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tuss och buss har samma betonade rimdel /ɵsː/. mus och hund har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på tuss?",
+      "round": [
+        "Vad rimmar på tuss?",
+        "buss",
+        [
+          "buss",
+          "mus",
+          "hund"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "tuss",
+        "answer": "buss",
+        "distractors": [
+          "mus",
+          "hund"
+        ],
+        "oralRimeEditorial": "ɵsː",
+        "wrongRimes": [
+          "ʉːs",
+          "ɵnd"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɵsː/ från betonad vokal; de två andra ordens rim är /ʉːs/ och /ɵnd/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-384",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "plus",
+        "answer": "buss",
+        "distractors": [
+          "stol",
+          "katt"
+        ],
+        "oralRimeEditorial": "ɵsː",
+        "wrongRimes": [
+          "uːl",
+          "atː"
+        ]
+      },
+      "question": "Vad rimmar på plus?",
+      "cue": "plus",
+      "answer": "buss",
+      "options": [
+        "buss",
+        "stol",
+        "katt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "plus och buss har samma betonade rimdel /ɵsː/. stol och katt har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på plus?",
+      "round": [
+        "Vad rimmar på plus?",
+        "buss",
+        [
+          "buss",
+          "stol",
+          "katt"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "plus",
+        "answer": "buss",
+        "distractors": [
+          "stol",
+          "katt"
+        ],
+        "oralRimeEditorial": "ɵsː",
+        "wrongRimes": [
+          "uːl",
+          "atː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɵsː/ från betonad vokal; de två andra ordens rim är /uːl/ och /atː/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-385",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "hus",
+        "answer": "blus",
+        "distractors": [
+          "katt",
+          "banan"
+        ],
+        "oralRimeEditorial": "ʉːs",
+        "wrongRimes": [
+          "atː",
+          "ɑːn"
+        ]
+      },
+      "question": "Vad rimmar på hus?",
+      "cue": "hus",
+      "answer": "blus",
+      "options": [
+        "blus",
+        "katt",
+        "banan"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "hus och blus har samma betonade rimdel /ʉːs/. katt och banan har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på hus?",
+      "round": [
+        "Vad rimmar på hus?",
+        "blus",
+        [
+          "blus",
+          "katt",
+          "banan"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "hus",
+        "answer": "blus",
+        "distractors": [
+          "katt",
+          "banan"
+        ],
+        "oralRimeEditorial": "ʉːs",
+        "wrongRimes": [
+          "atː",
+          "ɑːn"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ʉːs/ från betonad vokal; de två andra ordens rim är /atː/ och /ɑːn/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-386",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "mus",
+        "answer": "blus",
+        "distractors": [
+          "bil",
+          "fisk"
+        ],
+        "oralRimeEditorial": "ʉːs",
+        "wrongRimes": [
+          "iːl",
+          "ɪsk"
+        ]
+      },
+      "question": "Vad rimmar på mus?",
+      "cue": "mus",
+      "answer": "blus",
+      "options": [
+        "blus",
+        "bil",
+        "fisk"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "mus och blus har samma betonade rimdel /ʉːs/. bil och fisk har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på mus?",
+      "round": [
+        "Vad rimmar på mus?",
+        "blus",
+        [
+          "blus",
+          "bil",
+          "fisk"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "mus",
+        "answer": "blus",
+        "distractors": [
+          "bil",
+          "fisk"
+        ],
+        "oralRimeEditorial": "ʉːs",
+        "wrongRimes": [
+          "iːl",
+          "ɪsk"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ʉːs/ från betonad vokal; de två andra ordens rim är /iːl/ och /ɪsk/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-387",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "ljus",
+        "answer": "blus",
+        "distractors": [
+          "ko",
+          "måne"
+        ],
+        "oralRimeEditorial": "ʉːs",
+        "wrongRimes": [
+          "uː",
+          "oːnɛ"
+        ]
+      },
+      "question": "Vad rimmar på ljus?",
+      "cue": "ljus",
+      "answer": "blus",
+      "options": [
+        "blus",
+        "ko",
+        "måne"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ljus och blus har samma betonade rimdel /ʉːs/. ko och måne har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på ljus?",
+      "round": [
+        "Vad rimmar på ljus?",
+        "blus",
+        [
+          "blus",
+          "ko",
+          "måne"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "ljus",
+        "answer": "blus",
+        "distractors": [
+          "ko",
+          "måne"
+        ],
+        "oralRimeEditorial": "ʉːs",
+        "wrongRimes": [
+          "uː",
+          "oːnɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ʉːs/ från betonad vokal; de två andra ordens rim är /uː/ och /oːnɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-388",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "viol",
+        "answer": "fiol",
+        "distractors": [
+          "banan",
+          "mus"
+        ],
+        "oralRimeEditorial": "uːl",
+        "wrongRimes": [
+          "ɑːn",
+          "ʉːs"
+        ]
+      },
+      "question": "Vad rimmar på viol?",
+      "cue": "viol",
+      "answer": "fiol",
+      "options": [
+        "fiol",
+        "banan",
+        "mus"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "viol och fiol har samma betonade rimdel /uːl/. banan och mus har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på viol?",
+      "round": [
+        "Vad rimmar på viol?",
+        "fiol",
+        [
+          "fiol",
+          "banan",
+          "mus"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "viol",
+        "answer": "fiol",
+        "distractors": [
+          "banan",
+          "mus"
+        ],
+        "oralRimeEditorial": "uːl",
+        "wrongRimes": [
+          "ɑːn",
+          "ʉːs"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːl/ från betonad vokal; de två andra ordens rim är /ɑːn/ och /ʉːs/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-389",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "sol",
+        "answer": "fiol",
+        "distractors": [
+          "fisk",
+          "äpple"
+        ],
+        "oralRimeEditorial": "uːl",
+        "wrongRimes": [
+          "ɪsk",
+          "ɛpːlɛ"
+        ]
+      },
+      "question": "Vad rimmar på sol?",
+      "cue": "sol",
+      "answer": "fiol",
+      "options": [
+        "fiol",
+        "fisk",
+        "äpple"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "sol och fiol har samma betonade rimdel /uːl/. fisk och äpple har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på sol?",
+      "round": [
+        "Vad rimmar på sol?",
+        "fiol",
+        [
+          "fiol",
+          "fisk",
+          "äpple"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "sol",
+        "answer": "fiol",
+        "distractors": [
+          "fisk",
+          "äpple"
+        ],
+        "oralRimeEditorial": "uːl",
+        "wrongRimes": [
+          "ɪsk",
+          "ɛpːlɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːl/ från betonad vokal; de två andra ordens rim är /ɪsk/ och /ɛpːlɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-390",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "pool",
+        "answer": "fiol",
+        "distractors": [
+          "måne",
+          "hund"
+        ],
+        "oralRimeEditorial": "uːl",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɵnd"
+        ]
+      },
+      "question": "Vad rimmar på pool?",
+      "cue": "pool",
+      "answer": "fiol",
+      "options": [
+        "fiol",
+        "måne",
+        "hund"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "pool och fiol har samma betonade rimdel /uːl/. måne och hund har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på pool?",
+      "round": [
+        "Vad rimmar på pool?",
+        "fiol",
+        [
+          "fiol",
+          "måne",
+          "hund"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "pool",
+        "answer": "fiol",
+        "distractors": [
+          "måne",
+          "hund"
+        ],
+        "oralRimeEditorial": "uːl",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɵnd"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːl/ från betonad vokal; de två andra ordens rim är /oːnɛ/ och /ɵnd/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-391",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "ved",
+        "answer": "sked",
+        "distractors": [
+          "fisk",
+          "stol"
+        ],
+        "oralRimeEditorial": "eːd",
+        "wrongRimes": [
+          "ɪsk",
+          "uːl"
+        ]
+      },
+      "question": "Vad rimmar på ved?",
+      "cue": "ved",
+      "answer": "sked",
+      "options": [
+        "sked",
+        "fisk",
+        "stol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ved och sked har samma betonade rimdel /eːd/. fisk och stol har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på ved?",
+      "round": [
+        "Vad rimmar på ved?",
+        "sked",
+        [
+          "sked",
+          "fisk",
+          "stol"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "ved",
+        "answer": "sked",
+        "distractors": [
+          "fisk",
+          "stol"
+        ],
+        "oralRimeEditorial": "eːd",
+        "wrongRimes": [
+          "ɪsk",
+          "uːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /eːd/ från betonad vokal; de två andra ordens rim är /ɪsk/ och /uːl/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-392",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "såg",
+        "answer": "våg",
+        "distractors": [
+          "måne",
+          "äpple"
+        ],
+        "oralRimeEditorial": "oːɡ",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɛpːlɛ"
+        ]
+      },
+      "question": "Vad rimmar på såg?",
+      "cue": "såg",
+      "answer": "våg",
+      "options": [
+        "våg",
+        "måne",
+        "äpple"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "såg och våg har samma betonade rimdel /oːɡ/. måne och äpple har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på såg?",
+      "round": [
+        "Vad rimmar på såg?",
+        "våg",
+        [
+          "våg",
+          "måne",
+          "äpple"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "såg",
+        "answer": "våg",
+        "distractors": [
+          "måne",
+          "äpple"
+        ],
+        "oralRimeEditorial": "oːɡ",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɛpːlɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /oːɡ/ från betonad vokal; de två andra ordens rim är /oːnɛ/ och /ɛpːlɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-393",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "låg",
+        "answer": "våg",
+        "distractors": [
+          "mus",
+          "hund"
+        ],
+        "oralRimeEditorial": "oːɡ",
+        "wrongRimes": [
+          "ʉːs",
+          "ɵnd"
+        ]
+      },
+      "question": "Vad rimmar på låg?",
+      "cue": "låg",
+      "answer": "våg",
+      "options": [
+        "våg",
+        "mus",
+        "hund"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "låg och våg har samma betonade rimdel /oːɡ/. mus och hund har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på låg?",
+      "round": [
+        "Vad rimmar på låg?",
+        "våg",
+        [
+          "våg",
+          "mus",
+          "hund"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "låg",
+        "answer": "våg",
+        "distractors": [
+          "mus",
+          "hund"
+        ],
+        "oralRimeEditorial": "oːɡ",
+        "wrongRimes": [
+          "ʉːs",
+          "ɵnd"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /oːɡ/ från betonad vokal; de två andra ordens rim är /ʉːs/ och /ɵnd/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-394",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "kvarn",
+        "answer": "garn",
+        "distractors": [
+          "stol",
+          "katt"
+        ],
+        "oralRimeEditorial": "ɑːɳ",
+        "wrongRimes": [
+          "uːl",
+          "atː"
+        ]
+      },
+      "question": "Vad rimmar på kvarn?",
+      "cue": "kvarn",
+      "answer": "garn",
+      "options": [
+        "garn",
+        "stol",
+        "katt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kvarn och garn har samma betonade rimdel /ɑːɳ/. stol och katt har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på kvarn?",
+      "round": [
+        "Vad rimmar på kvarn?",
+        "garn",
+        [
+          "garn",
+          "stol",
+          "katt"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "kvarn",
+        "answer": "garn",
+        "distractors": [
+          "stol",
+          "katt"
+        ],
+        "oralRimeEditorial": "ɑːɳ",
+        "wrongRimes": [
+          "uːl",
+          "atː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɑːɳ/ från betonad vokal; de två andra ordens rim är /uːl/ och /atː/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-395",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "gren",
+        "answer": "sten",
+        "distractors": [
+          "äpple",
+          "bil"
+        ],
+        "oralRimeEditorial": "eːn",
+        "wrongRimes": [
+          "ɛpːlɛ",
+          "iːl"
+        ]
+      },
+      "question": "Vad rimmar på gren?",
+      "cue": "gren",
+      "answer": "sten",
+      "options": [
+        "sten",
+        "äpple",
+        "bil"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "gren och sten har samma betonade rimdel /eːn/. äpple och bil har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på gren?",
+      "round": [
+        "Vad rimmar på gren?",
+        "sten",
+        [
+          "sten",
+          "äpple",
+          "bil"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "gren",
+        "answer": "sten",
+        "distractors": [
+          "äpple",
+          "bil"
+        ],
+        "oralRimeEditorial": "eːn",
+        "wrongRimes": [
+          "ɛpːlɛ",
+          "iːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /eːn/ från betonad vokal; de två andra ordens rim är /ɛpːlɛ/ och /iːl/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-396",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "gren",
+        "answer": "ben",
+        "distractors": [
+          "hund",
+          "ko"
+        ],
+        "oralRimeEditorial": "eːn",
+        "wrongRimes": [
+          "ɵnd",
+          "uː"
+        ]
+      },
+      "question": "Vad rimmar på gren?",
+      "cue": "gren",
+      "answer": "ben",
+      "options": [
+        "ben",
+        "hund",
+        "ko"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "gren och ben har samma betonade rimdel /eːn/. hund och ko har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på gren?",
+      "round": [
+        "Vad rimmar på gren?",
+        "ben",
+        [
+          "ben",
+          "hund",
+          "ko"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "gren",
+        "answer": "ben",
+        "distractors": [
+          "hund",
+          "ko"
+        ],
+        "oralRimeEditorial": "eːn",
+        "wrongRimes": [
+          "ɵnd",
+          "uː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /eːn/ från betonad vokal; de två andra ordens rim är /ɵnd/ och /uː/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-397",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "sand",
+        "answer": "strand",
+        "distractors": [
+          "katt",
+          "banan"
+        ],
+        "oralRimeEditorial": "and",
+        "wrongRimes": [
+          "atː",
+          "ɑːn"
+        ]
+      },
+      "question": "Vad rimmar på sand?",
+      "cue": "sand",
+      "answer": "strand",
+      "options": [
+        "strand",
+        "katt",
+        "banan"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "sand och strand har samma betonade rimdel /and/. katt och banan har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på sand?",
+      "round": [
+        "Vad rimmar på sand?",
+        "strand",
+        [
+          "strand",
+          "katt",
+          "banan"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "sand",
+        "answer": "strand",
+        "distractors": [
+          "katt",
+          "banan"
+        ],
+        "oralRimeEditorial": "and",
+        "wrongRimes": [
+          "atː",
+          "ɑːn"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /and/ från betonad vokal; de två andra ordens rim är /atː/ och /ɑːn/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-398",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "land",
+        "answer": "tand",
+        "distractors": [
+          "bil",
+          "fisk"
+        ],
+        "oralRimeEditorial": "and",
+        "wrongRimes": [
+          "iːl",
+          "ɪsk"
+        ]
+      },
+      "question": "Vad rimmar på land?",
+      "cue": "land",
+      "answer": "tand",
+      "options": [
+        "tand",
+        "bil",
+        "fisk"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "land och tand har samma betonade rimdel /and/. bil och fisk har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på land?",
+      "round": [
+        "Vad rimmar på land?",
+        "tand",
+        [
+          "tand",
+          "bil",
+          "fisk"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "land",
+        "answer": "tand",
+        "distractors": [
+          "bil",
+          "fisk"
+        ],
+        "oralRimeEditorial": "and",
+        "wrongRimes": [
+          "iːl",
+          "ɪsk"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /and/ från betonad vokal; de två andra ordens rim är /iːl/ och /ɪsk/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-399",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "rand",
+        "answer": "tand",
+        "distractors": [
+          "ko",
+          "måne"
+        ],
+        "oralRimeEditorial": "and",
+        "wrongRimes": [
+          "uː",
+          "oːnɛ"
+        ]
+      },
+      "question": "Vad rimmar på rand?",
+      "cue": "rand",
+      "answer": "tand",
+      "options": [
+        "tand",
+        "ko",
+        "måne"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "rand och tand har samma betonade rimdel /and/. ko och måne har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på rand?",
+      "round": [
+        "Vad rimmar på rand?",
+        "tand",
+        [
+          "tand",
+          "ko",
+          "måne"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "rand",
+        "answer": "tand",
+        "distractors": [
+          "ko",
+          "måne"
+        ],
+        "oralRimeEditorial": "and",
+        "wrongRimes": [
+          "uː",
+          "oːnɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /and/ från betonad vokal; de två andra ordens rim är /uː/ och /oːnɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-400",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "mot",
+        "answer": "kanot",
+        "distractors": [
+          "banan",
+          "mus"
+        ],
+        "oralRimeEditorial": "uːt",
+        "wrongRimes": [
+          "ɑːn",
+          "ʉːs"
+        ]
+      },
+      "question": "Vad rimmar på mot?",
+      "cue": "mot",
+      "answer": "kanot",
+      "options": [
+        "kanot",
+        "banan",
+        "mus"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "mot och kanot har samma betonade rimdel /uːt/. banan och mus har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på mot?",
+      "round": [
+        "Vad rimmar på mot?",
+        "kanot",
+        [
+          "kanot",
+          "banan",
+          "mus"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "mot",
+        "answer": "kanot",
+        "distractors": [
+          "banan",
+          "mus"
+        ],
+        "oralRimeEditorial": "uːt",
+        "wrongRimes": [
+          "ɑːn",
+          "ʉːs"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːt/ från betonad vokal; de två andra ordens rim är /ɑːn/ och /ʉːs/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-401",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "fot",
+        "answer": "kanot",
+        "distractors": [
+          "fisk",
+          "stol"
+        ],
+        "oralRimeEditorial": "uːt",
+        "wrongRimes": [
+          "ɪsk",
+          "uːl"
+        ]
+      },
+      "question": "Vad rimmar på fot?",
+      "cue": "fot",
+      "answer": "kanot",
+      "options": [
+        "kanot",
+        "fisk",
+        "stol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "fot och kanot har samma betonade rimdel /uːt/. fisk och stol har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på fot?",
+      "round": [
+        "Vad rimmar på fot?",
+        "kanot",
+        [
+          "kanot",
+          "fisk",
+          "stol"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "fot",
+        "answer": "kanot",
+        "distractors": [
+          "fisk",
+          "stol"
+        ],
+        "oralRimeEditorial": "uːt",
+        "wrongRimes": [
+          "ɪsk",
+          "uːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːt/ från betonad vokal; de två andra ordens rim är /ɪsk/ och /uːl/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-402",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "rot",
+        "answer": "kanot",
+        "distractors": [
+          "måne",
+          "äpple"
+        ],
+        "oralRimeEditorial": "uːt",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɛpːlɛ"
+        ]
+      },
+      "question": "Vad rimmar på rot?",
+      "cue": "rot",
+      "answer": "kanot",
+      "options": [
+        "kanot",
+        "måne",
+        "äpple"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "rot och kanot har samma betonade rimdel /uːt/. måne och äpple har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på rot?",
+      "round": [
+        "Vad rimmar på rot?",
+        "kanot",
+        [
+          "kanot",
+          "måne",
+          "äpple"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "rot",
+        "answer": "kanot",
+        "distractors": [
+          "måne",
+          "äpple"
+        ],
+        "oralRimeEditorial": "uːt",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɛpːlɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːt/ från betonad vokal; de två andra ordens rim är /oːnɛ/ och /ɛpːlɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-403",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "fot",
+        "answer": "pilot",
+        "distractors": [
+          "mus",
+          "hund"
+        ],
+        "oralRimeEditorial": "uːt",
+        "wrongRimes": [
+          "ʉːs",
+          "ɵnd"
+        ]
+      },
+      "question": "Vad rimmar på fot?",
+      "cue": "fot",
+      "answer": "pilot",
+      "options": [
+        "pilot",
+        "mus",
+        "hund"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "fot och pilot har samma betonade rimdel /uːt/. mus och hund har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på fot?",
+      "round": [
+        "Vad rimmar på fot?",
+        "pilot",
+        [
+          "pilot",
+          "mus",
+          "hund"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "fot",
+        "answer": "pilot",
+        "distractors": [
+          "mus",
+          "hund"
+        ],
+        "oralRimeEditorial": "uːt",
+        "wrongRimes": [
+          "ʉːs",
+          "ɵnd"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːt/ från betonad vokal; de två andra ordens rim är /ʉːs/ och /ɵnd/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-404",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "mot",
+        "answer": "pilot",
+        "distractors": [
+          "stol",
+          "katt"
+        ],
+        "oralRimeEditorial": "uːt",
+        "wrongRimes": [
+          "uːl",
+          "atː"
+        ]
+      },
+      "question": "Vad rimmar på mot?",
+      "cue": "mot",
+      "answer": "pilot",
+      "options": [
+        "pilot",
+        "stol",
+        "katt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "mot och pilot har samma betonade rimdel /uːt/. stol och katt har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på mot?",
+      "round": [
+        "Vad rimmar på mot?",
+        "pilot",
+        [
+          "pilot",
+          "stol",
+          "katt"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "mot",
+        "answer": "pilot",
+        "distractors": [
+          "stol",
+          "katt"
+        ],
+        "oralRimeEditorial": "uːt",
+        "wrongRimes": [
+          "uːl",
+          "atː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /uːt/ från betonad vokal; de två andra ordens rim är /uːl/ och /atː/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-405",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "böjt",
+        "answer": "flöjt",
+        "distractors": [
+          "äpple",
+          "bil"
+        ],
+        "oralRimeEditorial": "œjːt",
+        "wrongRimes": [
+          "ɛpːlɛ",
+          "iːl"
+        ]
+      },
+      "question": "Vad rimmar på böjt?",
+      "cue": "böjt",
+      "answer": "flöjt",
+      "options": [
+        "flöjt",
+        "äpple",
+        "bil"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "böjt och flöjt har samma betonade rimdel /œjːt/. äpple och bil har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på böjt?",
+      "round": [
+        "Vad rimmar på böjt?",
+        "flöjt",
+        [
+          "flöjt",
+          "äpple",
+          "bil"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "böjt",
+        "answer": "flöjt",
+        "distractors": [
+          "äpple",
+          "bil"
+        ],
+        "oralRimeEditorial": "œjːt",
+        "wrongRimes": [
+          "ɛpːlɛ",
+          "iːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /œjːt/ från betonad vokal; de två andra ordens rim är /ɛpːlɛ/ och /iːl/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-406",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "raket",
+        "answer": "komet",
+        "distractors": [
+          "hund",
+          "ko"
+        ],
+        "oralRimeEditorial": "eːt",
+        "wrongRimes": [
+          "ɵnd",
+          "uː"
+        ]
+      },
+      "question": "Vad rimmar på raket?",
+      "cue": "raket",
+      "answer": "komet",
+      "options": [
+        "komet",
+        "hund",
+        "ko"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "raket och komet har samma betonade rimdel /eːt/. hund och ko har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på raket?",
+      "round": [
+        "Vad rimmar på raket?",
+        "komet",
+        [
+          "komet",
+          "hund",
+          "ko"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "raket",
+        "answer": "komet",
+        "distractors": [
+          "hund",
+          "ko"
+        ],
+        "oralRimeEditorial": "eːt",
+        "wrongRimes": [
+          "ɵnd",
+          "uː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /eːt/ från betonad vokal; de två andra ordens rim är /ɵnd/ och /uː/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-407",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "get",
+        "answer": "komet",
+        "distractors": [
+          "katt",
+          "banan"
+        ],
+        "oralRimeEditorial": "eːt",
+        "wrongRimes": [
+          "atː",
+          "ɑːn"
+        ]
+      },
+      "question": "Vad rimmar på get?",
+      "cue": "get",
+      "answer": "komet",
+      "options": [
+        "komet",
+        "katt",
+        "banan"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "get och komet har samma betonade rimdel /eːt/. katt och banan har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på get?",
+      "round": [
+        "Vad rimmar på get?",
+        "komet",
+        [
+          "komet",
+          "katt",
+          "banan"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "get",
+        "answer": "komet",
+        "distractors": [
+          "katt",
+          "banan"
+        ],
+        "oralRimeEditorial": "eːt",
+        "wrongRimes": [
+          "atː",
+          "ɑːn"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /eːt/ från betonad vokal; de två andra ordens rim är /atː/ och /ɑːn/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-408",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "smet",
+        "answer": "komet",
+        "distractors": [
+          "bil",
+          "fisk"
+        ],
+        "oralRimeEditorial": "eːt",
+        "wrongRimes": [
+          "iːl",
+          "ɪsk"
+        ]
+      },
+      "question": "Vad rimmar på smet?",
+      "cue": "smet",
+      "answer": "komet",
+      "options": [
+        "komet",
+        "bil",
+        "fisk"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "smet och komet har samma betonade rimdel /eːt/. bil och fisk har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på smet?",
+      "round": [
+        "Vad rimmar på smet?",
+        "komet",
+        [
+          "komet",
+          "bil",
+          "fisk"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "smet",
+        "answer": "komet",
+        "distractors": [
+          "bil",
+          "fisk"
+        ],
+        "oralRimeEditorial": "eːt",
+        "wrongRimes": [
+          "iːl",
+          "ɪsk"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /eːt/ från betonad vokal; de två andra ordens rim är /iːl/ och /ɪsk/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-409",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "raket",
+        "answer": "magnet",
+        "distractors": [
+          "ko",
+          "måne"
+        ],
+        "oralRimeEditorial": "eːt",
+        "wrongRimes": [
+          "uː",
+          "oːnɛ"
+        ]
+      },
+      "question": "Vad rimmar på raket?",
+      "cue": "raket",
+      "answer": "magnet",
+      "options": [
+        "magnet",
+        "ko",
+        "måne"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "raket och magnet har samma betonade rimdel /eːt/. ko och måne har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på raket?",
+      "round": [
+        "Vad rimmar på raket?",
+        "magnet",
+        [
+          "magnet",
+          "ko",
+          "måne"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "raket",
+        "answer": "magnet",
+        "distractors": [
+          "ko",
+          "måne"
+        ],
+        "oralRimeEditorial": "eːt",
+        "wrongRimes": [
+          "uː",
+          "oːnɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /eːt/ från betonad vokal; de två andra ordens rim är /uː/ och /oːnɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-410",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "smet",
+        "answer": "magnet",
+        "distractors": [
+          "banan",
+          "mus"
+        ],
+        "oralRimeEditorial": "eːt",
+        "wrongRimes": [
+          "ɑːn",
+          "ʉːs"
+        ]
+      },
+      "question": "Vad rimmar på smet?",
+      "cue": "smet",
+      "answer": "magnet",
+      "options": [
+        "magnet",
+        "banan",
+        "mus"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "smet och magnet har samma betonade rimdel /eːt/. banan och mus har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på smet?",
+      "round": [
+        "Vad rimmar på smet?",
+        "magnet",
+        [
+          "magnet",
+          "banan",
+          "mus"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "smet",
+        "answer": "magnet",
+        "distractors": [
+          "banan",
+          "mus"
+        ],
+        "oralRimeEditorial": "eːt",
+        "wrongRimes": [
+          "ɑːn",
+          "ʉːs"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /eːt/ från betonad vokal; de två andra ordens rim är /ɑːn/ och /ʉːs/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-411",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "ärta",
+        "answer": "hjärta",
+        "distractors": [
+          "fisk",
+          "stol"
+        ],
+        "oralRimeEditorial": "æʈːa",
+        "wrongRimes": [
+          "ɪsk",
+          "uːl"
+        ]
+      },
+      "question": "Vad rimmar på ärta?",
+      "cue": "ärta",
+      "answer": "hjärta",
+      "options": [
+        "hjärta",
+        "fisk",
+        "stol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ärta och hjärta har samma betonade rimdel /æʈːa/. fisk och stol har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på ärta?",
+      "round": [
+        "Vad rimmar på ärta?",
+        "hjärta",
+        [
+          "hjärta",
+          "fisk",
+          "stol"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "ärta",
+        "answer": "hjärta",
+        "distractors": [
+          "fisk",
+          "stol"
+        ],
+        "oralRimeEditorial": "æʈːa",
+        "wrongRimes": [
+          "ɪsk",
+          "uːl"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /æʈːa/ från betonad vokal; de två andra ordens rim är /ɪsk/ och /uːl/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-412",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "pumpa",
+        "answer": "strumpa",
+        "distractors": [
+          "måne",
+          "äpple"
+        ],
+        "oralRimeEditorial": "ɵmːpa",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɛpːlɛ"
+        ]
+      },
+      "question": "Vad rimmar på pumpa?",
+      "cue": "pumpa",
+      "answer": "strumpa",
+      "options": [
+        "strumpa",
+        "måne",
+        "äpple"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "pumpa och strumpa har samma betonade rimdel /ɵmːpa/. måne och äpple har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på pumpa?",
+      "round": [
+        "Vad rimmar på pumpa?",
+        "strumpa",
+        [
+          "strumpa",
+          "måne",
+          "äpple"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "pumpa",
+        "answer": "strumpa",
+        "distractors": [
+          "måne",
+          "äpple"
+        ],
+        "oralRimeEditorial": "ɵmːpa",
+        "wrongRimes": [
+          "oːnɛ",
+          "ɛpːlɛ"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɵmːpa/ från betonad vokal; de två andra ordens rim är /oːnɛ/ och /ɛpːlɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-413",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "klunk",
+        "answer": "skunk",
+        "distractors": [
+          "mus",
+          "hund"
+        ],
+        "oralRimeEditorial": "ɵŋk",
+        "wrongRimes": [
+          "ʉːs",
+          "ɵnd"
+        ]
+      },
+      "question": "Vad rimmar på klunk?",
+      "cue": "klunk",
+      "answer": "skunk",
+      "options": [
+        "skunk",
+        "mus",
+        "hund"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "klunk och skunk har samma betonade rimdel /ɵŋk/. mus och hund har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på klunk?",
+      "round": [
+        "Vad rimmar på klunk?",
+        "skunk",
+        [
+          "skunk",
+          "mus",
+          "hund"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "klunk",
+        "answer": "skunk",
+        "distractors": [
+          "mus",
+          "hund"
+        ],
+        "oralRimeEditorial": "ɵŋk",
+        "wrongRimes": [
+          "ʉːs",
+          "ɵnd"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /ɵŋk/ från betonad vokal; de två andra ordens rim är /ʉːs/ och /ɵnd/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261226-414",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "kan",
+        "answer": "man",
+        "distractors": [
+          "stol",
+          "katt"
+        ],
+        "oralRimeEditorial": "anː",
+        "wrongRimes": [
+          "uːl",
+          "atː"
+        ]
+      },
+      "question": "Vad rimmar på kan?",
+      "cue": "kan",
+      "answer": "man",
+      "options": [
+        "man",
+        "stol",
+        "katt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kan och man har samma betonade rimdel /anː/. stol och katt har andra rimdelar.",
+      "spokenPrompt": "Vad rimmar på kan?",
+      "round": [
+        "Vad rimmar på kan?",
+        "man",
+        [
+          "man",
+          "stol",
+          "katt"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "kan",
+        "answer": "man",
+        "distractors": [
+          "stol",
+          "katt"
+        ],
+        "oralRimeEditorial": "anː",
+        "wrongRimes": [
+          "uːl",
+          "atː"
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "Brett avsett rikssvenskt rim /anː/ från betonad vokal; de två andra ordens rim är /uːl/ och /atː/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny författad kandidat, kontrollerad mot befintliga och sparade oordnade par."
+      },
+      "reason": "Barnnära ord med bild i navets bildlista och exakt ett avsett rätt alternativ. Claude kontrollerar ljud och bildtolkning före integration.",
+      "status": "UTKAST"
+    }
+  ]
+}
