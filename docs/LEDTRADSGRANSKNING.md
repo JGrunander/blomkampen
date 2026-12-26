@@ -1,0 +1,1022 @@
+# Förslag: granskning av 320 ledtrådar
+
+Granskat av Claude 2026-12-25. Detta är ett förslag. Inget är godkänt eller publicerat.
+
+| Förslag | Svenska | Engelska | Totalt |
+|---|---|---|---|
+| Godkänn | 184 | 92 | 276 |
+| Skriv om | 25 | 12 | 37 |
+| Vänta, låst text i bygget | 0 | 7 | 7 |
+
+"Godkänn" gäller språk och innehåll. Endast 50 engelska texter är provbyggda, så fler kan stoppas av tekniska skäl.
+
+## Skriv om
+
+- **SHARK** (direkt)
+  - Nu: A sea fish with rows of sharp teeth.
+  - Ny: A sea fish with a cartilage skeleton and several gill slits on each side of its head.
+  - Varför: För svår för ett lätt ord: "cartilage skeleton", "gill slits".
+- **PEN** (direkt)
+  - Nu: You write with it.
+  - Ny: A writing tool whose tiny ball in the tip rolls ink onto paper.
+  - Varför: Beskriver bara kulspetspennor, men ordet är PEN. Krockar dessutom med låst text i bygget.
+- **PEN** (vag)
+  - Nu: Its tip leaves lines as you move your hand across paper.
+  - Ny: A small rolling part in the tip leaves an ink trail as your hand moves.
+  - Varför: Beskriver bara kulspetspennor, men ordet är PEN. Krockar dessutom med låst text i bygget.
+- **UNCLE** (direkt)
+  - Nu: Parent's brother.
+  - Ny: A brother of one of your parents, or the husband of an aunt.
+  - Varför: Lägger till ingift farbror/morbror, men den vaga ledtråden säger att han är syskon till din förälder.
+- **AUNT** (direkt)
+  - Nu: Parent's sister.
+  - Ny: A sister of one of your parents, or the wife of an uncle.
+  - Varför: Lägger till ingift faster/moster, men den vaga ledtråden säger att hon är syskon till din förälder.
+- **HANDBALL** (direkt)
+  - Nu: Throw ball into the goal with your hand
+  - Ny: A team sport in which players throw a ball with their hands into the other team's goal.
+  - Varför: "ball with their hands" avslöjar båda orddelarna. Samma brist i den gamla.
+- **BASEBALL** (direkt)
+  - Nu: Hit the ball with a bat and run
+  - Ny: A team sport in which players hit a ball with a bat and run around four bases.
+  - Varför: "ball" och "bases" avslöjar nästan hela ordet.
+- **BATHROBE** (direkt)
+  - Nu: Soft garment worn at home after shower
+  - Ny: A loose, soft garment tied with a belt and often worn after a bath or shower.
+  - Varför: "bath" avslöjar första delen av ordet. Den gamla gör inte det.
+- **FARMER** (direkt)
+  - Nu: Grows crops on fields as a job.
+  - Ny: A person whose job involves growing crops or keeping farm animals.
+  - Varför: "farm" avslöjar början av ordet. Den gamla gör inte det.
+- **BATHROOM** (direkt)
+  - Nu: The room where you shower.
+  - Ny: A room with a bath or shower where people wash.
+  - Varför: "bath" och "room" avslöjar hela ordet.
+- **BOOKSHELF** (direkt)
+  - Nu: Furniture for storing books.
+  - Ny: A piece of furniture with shelves for storing books.
+  - Varför: "shelves for storing books" avslöjar hela ordet.
+- **ÄGG** (direkt)
+  - Nu: Något som en höna lägger, med skal och en gula och vita inuti.
+  - Ny: Det hönan lägger har ett skal. Inuti finns en gul del och en klar del som blir vit när den värms.
+  - Varför: Lång och krånglig för ett lätt ord.
+- **SOPPA** (vag)
+  - Nu: I berättelsen tappar barnet sitt bröd i skålen och får fiska upp det med en sked.
+  - Ny: I skålen flyter brödbiten upp. Barnet fångar den med skeden.
+  - Varför: Oklar: "I skålen flyter brödbiten upp". Behöver skrivas om.
+- **SNÖGUBBE** (direkt)
+  - Nu: Olaf är en sådan
+  - Ny: En figur som byggs av snö, ofta med en morot som näsa och pinnar som armar.
+  - Varför: "snö" avslöjar första delen av ordet. Den gamla gör inte det.
+- **HANDBOLL** (direkt)
+  - Nu: Kasta bollen i mål med handen
+  - Ny: En lagsport där spelarna passar med händerna och försöker kasta bollen i mål.
+  - Varför: "händerna" och "bollen" avslöjar nästan hela ordet. Samma brist i den gamla.
+- **BORDTENNIS** (vag)
+  - Nu: Små racketar slår en lätt boll över nätet mitt på en bordsskiva.
+  - Ny: Den lilla bollen studsar snabbt på bordet på varsin sida om det låga nätet.
+  - Varför: "bordet" avslöjar första delen av ordet. Den gamla har "bordsskiva", samma brist.
+- **FRIIDROTT** (direkt)
+  - Nu: Löpning, hopp och kast på arena
+  - Ny: En grupp idrotter med grenar som löpning, hopp och kast.
+  - Varför: "idrotter" avslöjar andra delen av ordet. Den gamla gör inte det.
+- **FRIIDROTT** (vag)
+  - Nu: Sprint, längdhopp och kulstötning hör till samma grupp av idrotter.
+  - Ny: På samma tävling kan någon sprinta hundra meter medan en annan hoppar över en ribba eller kastar en kula.
+  - Varför: Kula stöts, den kastas inte.
+- **TRIATLON** (vag)
+  - Nu: Efter simningen kommer cykeln, och sista delen görs till fots.
+  - Ny: Efter målgången har deltagaren hunnit bli både blöt, cykla långt och springa.
+  - Varför: Språkfel: "hunnit bli både blöt, cykla långt och springa".
+- **BYXOR** (direkt)
+  - Nu: Klädesplagg för benen
+  - Ny: Ett plagg som täcker benen och har två separata byxben.
+  - Varför: "byxben" avslöjar ordet. Den gamla gör inte det.
+- **BADKLÄDER** (direkt)
+  - Nu: Plagg för simning
+  - Ny: Plagg som används när man badar eller simmar.
+  - Varför: "badar" avslöjar första delen av ordet. Den gamla gör inte det.
+- **REGNJACKA** (direkt)
+  - Nu: Kort ytterplagg som skyddar överkroppen mot regn.
+  - Ny: En jacka som håller överkroppen torr när det regnar.
+  - Varför: Avslöjar båda orddelarna: "jacka" och "regnar". Den gamla är bättre.
+- **BADRUM** (direkt)
+  - Nu: Rummet där man duschar
+  - Ny: Ett rum där man kan duscha, bada och tvätta sig.
+  - Varför: "rum" och "bada" avslöjar hela ordet.
+- **KYLSKÅP** (direkt)
+  - Nu: Håller maten kall
+  - Ny: Ett kallt skåp där mat förvaras så att den håller längre.
+  - Varför: "skåp" avslöjar andra delen av ordet. Den gamla gör inte det.
+- **DISKHO** (direkt)
+  - Nu: Ho i köket där man sköljer och diskar.
+  - Ny: En skål av metall eller annat hårt material som sitter i köksbänken. Där kan man diska.
+  - Varför: "En skål" i köksbänken leder tanken fel.
+- **BREVLÅDA** (direkt)
+  - Nu: Där posten landar
+  - Ny: En låda med en öppning där någon kan lämna post till den som bor i huset.
+  - Varför: "En låda" avslöjar andra delen av ordet. Den gamla gör inte det.
+- **FLYGPLAN** (direkt)
+  - Nu: Ett luftfartyg med fasta vingar som kan transportera människor eller gods.
+  - Ny: Ett stort fordon med vingar som flyger och kan ta människor eller saker långt bort.
+  - Varför: "flyger" avslöjar första delen av ordet. Den gamla gör inte det.
+- **SKOLVÄSKA** (direkt)
+  - Nu: En väska för böcker och andra saker till undervisningen.
+  - Ny: En väska där man kan bära böcker, pennor och andra saker till skolan.
+  - Varför: Avslöjar båda orddelarna: "väska" och "skolan".
+- **KAFFEKOPP** (direkt)
+  - Nu: Ett mindre dryckeskärl för kaffe, ofta med öra.
+  - Ny: En liten kopp för kaffe, ofta med ett handtag.
+  - Varför: Avslöjar båda orddelarna: "kopp för kaffe".
+- **SOLSKYDD** (direkt)
+  - Nu: Sådant som minskar hudens exponering för solens strålning, till exempel kläder, skugga och kräm.
+  - Ny: Kläder, skugga eller kräm som gör att huden får mindre av solens starka strålar.
+  - Varför: "solens" avslöjar första delen av ordet. Samma brist i den gamla.
+- **VATTENPISTOL** (direkt)
+  - Nu: En leksak som sprutar vatten när man trycker på en avtryckare.
+  - Ny: En leksak som skjuter ut en tunn stråle vatten när du trycker på en knapp.
+  - Varför: En vattenpistol har avtryckare, inte knapp.
+- **DISKMASKIN** (direkt)
+  - Nu: En apparat som rengör tallrikar, glas och bestick automatiskt.
+  - Ny: Maskin som diskar tallrikar, koppar och bestick.
+  - Varför: Avslöjar båda orddelarna: "Maskin som diskar". Den gamla är bättre.
+- **BARNBOK** (direkt)
+  - Nu: Läsning som skrivits särskilt för unga läsare.
+  - Ny: En bok med berättelser, bilder eller fakta som är gjord för unga läsare.
+  - Varför: "En bok" avslöjar andra delen av ordet. Den gamla gör inte det.
+- **SEKUNDÄRSKOLA** (direkt)
+  - Nu: En skola på utbildningsnivån efter den första skolutbildningen; åldrarna varierar mellan länder.
+  - Ny: En skola för äldre elever som kommer efter de första skolåren. När den börjar kan skilja sig mellan länder.
+  - Varför: "En skola" avslöjar andra delen av ordet. Samma brist i den gamla.
+- **MEANWHILE** (vag)
+  - Nu: One person cooks dinner. ___, another sets the table.
+  - Ny: While one person cooks dinner, another sets the table.
+  - Varför: "While" avslöjar andra delen av ordet.
+- **ANTECKNINGSBOK** (direkt)
+  - Nu: Sammanbundna tomma sidor där man kan skriva.
+  - Ny: En bok med tomma eller linjerade sidor där man själv skriver sådant man vill komma ihåg.
+  - Varför: "En bok" avslöjar andra delen av ordet. Den gamla gör inte det.
+- **SKOLVÄSKA** (direkt)
+  - Nu: Behållare som elever tar med läroböcker och pennor i.
+  - Ny: En väska som elever kan bära böcker, pennor och annat till lektionen i.
+  - Varför: "En väska" avslöjar andra delen av ordet. Den gamla gör inte det.
+
+## Vänta: låst text i bygget
+
+Texterna är bra, men andra källor i spelet kräver den gamla ordalydelsen.
+
+- **PLATE** (direkt)
+  - Nu: You eat food from it.
+  - Ny: A flat dish used for serving or eating food.
+- **PHONE** (direkt)
+  - Nu: You call with it.
+  - Ny: A device used to talk, send messages or share information over a distance.
+- **UMBRELLA** (direkt)
+  - Nu: Protects against rain
+  - Ny: A folding cover on a handle that you hold above your head to keep off rain.
+- **SKATEBOARD** (direkt)
+  - Nu: Board with wheels.
+  - Ny: A narrow board with four small wheels that you ride standing up.
+- **ATLAS** (direkt)
+  - Nu: Book with geographical maps
+  - Ny: A book containing maps of countries, regions or the whole world.
+- **ATLAS** (vag)
+  - Nu: Shows the world
+  - Ny: A journey is being planned, and its pages show countries, seas and mountains.
+- **WATERFALL** (direkt)
+  - Nu: Water falling from a cliff
+  - Ny: A place where a river or stream flows over a steep edge or cliff.
+
+## Godkänn: svenska
+
+- **ÄPPLE** (vag)
+  - Nu: Av denna frukt kan man göra mos eller fyllning till en paj.
+  - Ny: På hösten kan frukten hamna i en paj eller kokas till mos.
+- **BANAN** (vag)
+  - Nu: Efter mellanmålet ligger ett tomt, flikigt skal kvar bredvid servetten.
+  - Ny: Efter mellanmålet ligger skalet kvar bredvid servetten i långa remsor.
+- **GLASS** (direkt)
+  - Nu: En fryst, söt efterrätt som ofta serveras i strut eller bägare.
+  - Ny: En söt efterrätt som äts fryst, ofta i en strut eller en liten skål.
+- **KORV** (direkt)
+  - Nu: Kryddad färs som fyllts i ett avlångt skinn.
+  - Ny: Köttfärs eller annan fyllning i ett långt, smalt skinn.
+- **KORV** (vag)
+  - Nu: Kan läggas på grillen och serveras med senap; skinnet håller ihop fyllningen.
+  - Ny: På grillen blir den brun. Sedan äter många den med senap.
+- **BRÖD** (direkt)
+  - Nu: Ett livsmedel som görs av deg med mjöl och ofta bakas i ugn.
+  - Ny: Något som bakas av deg och kan bli en limpa eller en fralla.
+- **OST** (direkt)
+  - Nu: Ett livsmedel som görs av mjölk och finns i många sorter.
+  - Ny: Något som görs av mjölk och kan vara mjukt eller hårt. Många sorter går att hyvla.
+- **MJÖLK** (direkt)
+  - Nu: En ljus vätska som däggdjur producerar för sina ungar och som också används som dryck.
+  - Ny: En ljus dryck från till exempel kor. Kalven dricker den när den är liten.
+- **JUICE** (direkt)
+  - Nu: En dryck av vätskan från pressad frukt eller grönsaker.
+  - Ny: En dryck som görs genom att pressa frukt eller grönsaker.
+- **SOPPA** (direkt)
+  - Nu: En flytande maträtt som ofta äts med sked och kan serveras varm eller kall.
+  - Ny: En maträtt med mycket vätska som man ofta äter med sked.
+- **RIS** (direkt)
+  - Nu: Små korn från en sädessort som ofta kokas och äts till mat.
+  - Ny: Små korn från en växt. De kokas och äts ofta till en gryta.
+- **KAKA** (direkt)
+  - Nu: Ett sött bakverk som ofta görs av smet och gräddas i en form.
+  - Ny: Ett sött bakverk som kan vara litet och knaprigt eller mjukt och bakat i en form.
+- **KAKA** (vag)
+  - Nu: När sången är slut blåser födelsedagsbarnet ut ljusen på den.
+  - Ny: Till fikat står fatet framme. En bit går sönder i mjuka smulor när barnet tar den.
+- **SMÖR** (direkt)
+  - Nu: Ett bredbart mjölkfett som framställs genom att grädde kärnas.
+  - Ny: Ett pålägg av grädde som kan bredas på bröd eller smältas i en stekpanna.
+- **KÖTT** (direkt)
+  - Nu: Ätliga delar av djur, framför allt muskler, som används till mat.
+  - Ny: Delar av ett djur, till exempel musklerna, som människor äter.
+- **PASTA** (direkt)
+  - Nu: Mat av mjöldeg, till exempel spaghetti och makaroner, som vanligen kokas.
+  - Ny: Mat som spaghetti och makaroner. Den kokas ofta i vatten.
+- **PASTA** (vag)
+  - Nu: På restaurangen snurrar gästen långa trådar runt gaffeln innan nästa tugga med sås.
+  - Ny: Vid bordet snurrar någon långa trådar runt gaffeln och doppar dem i såsen.
+- **PÄRON** (vag)
+  - Nu: Den växer på träd och kan ätas färsk eller kokas till kompott.
+  - Ny: I fruktskålen står frukten stadigt på den breda nederdelen, med skaftet uppåt.
+- **CHOKLAD** (direkt)
+  - Nu: En sötsak gjord av ingredienser från kakaobönor, ofta i form av en kaka eller bitar.
+  - Ny: En sötsak som görs av kakao och ofta säljs som en platta med rutor.
+- **HONUNG** (direkt)
+  - Nu: Ett sött livsmedel som bin framställer och lagrar i vaxkakor.
+  - Ny: Något sött som bin gör och förvarar i små fack av vax.
+- **KEX** (direkt)
+  - Nu: Knaprigt och torrt bakverk
+  - Ny: Ett tunt, torrt bakverk som knastrar när man biter i det.
+- **SKINKA** (vag)
+  - Nu: I berättelsen lyfter barnet på ostskivan och hittar ett rosa pålägg under.
+  - Ny: Under osten på smörgåsen ligger en tunn, rosa skiva.
+- **YOGHURT** (direkt)
+  - Nu: Mjölkprodukt som får en syrlig smak genom jäsning.
+  - Ny: En mjölkprodukt som blir tjockare och syrlig när bakterier får verka i mjölken.
+- **MANDEL** (direkt)
+  - Nu: Avlång ätlig kärna med brunt skal och ljus insida.
+  - Ny: En avlång kärna som går att äta. Den har brunt skal och ljus insida.
+- **MOROT** (vag)
+  - Nu: Kan rivas till råkost eller skäras i slantar till en gryta.
+  - Ny: I rivjärnet blir den till tunna orange strimlor. I grytan kan den bli runda slantar.
+- **POTATIS** (direkt)
+  - Nu: En ätlig knöl som växer under jord och kan kokas eller stekas.
+  - Ny: En knöl som växer under jorden. Man kan till exempel koka eller steka den.
+- **GURKA** (direkt)
+  - Nu: Lång och grön grönsak
+  - Ny: En lång, grön grönsak med ljus insida och små mjuka frön.
+- **BROCCOLI** (direkt)
+  - Nu: En grön grönsak med tjock stjälk och täta buketter av små blomknoppar.
+  - Ny: En grön grönsak med tjock stjälk och täta smala grenar med små knoppar.
+- **BROCCOLI** (vag)
+  - Nu: Delas ofta i små trädliknande bitar innan den ångkokas.
+  - Ny: På tallriken ser bitarna ut som små gröna träd.
+- **SALLAD** (direkt)
+  - Nu: En bladgrönsak vars blad ofta äts råa i en blandning eller på smörgåsar.
+  - Ny: Här menas en grönsak med mjuka eller krispiga blad som ofta äts råa.
+- **SALLAD** (vag)
+  - Nu: Bladen kan bilda ett huvud och läggas som ett krispigt lager i en hamburgare.
+  - Ny: När man biter i hamburgaren kan ett grönt blad sticka ut och knastra.
+- **KÖTTBULLAR** (vag)
+  - Nu: I berättelsen rullar en bit av middagen genom såsen när barnet försöker spetsa den med gaffeln.
+  - Ny: En bit av middagen rullar genom såsen just när barnet ska fånga den med gaffeln.
+- **JORDGUBBE** (direkt)
+  - Nu: Ett ofta rött bär med små fröliknande prickar på ytan.
+  - Ny: Ett bär som oftast är rött när det är moget. Det har många små prickar på utsidan.
+- **HALLON** (direkt)
+  - Nu: En liten frukt som ofta är röd och består av många små delar.
+  - Ny: Ett oftast rött bär som består av många små, mjuka kulor som sitter ihop.
+- **BLÅBÄR** (direkt)
+  - Nu: Ett litet mörkblått bär på låga vilda ris, vanligt i skog och på hedmark.
+  - Ny: Ett litet mörkblått bär som ofta växer på låga plantor i skogen.
+- **VATTENMELON** (direkt)
+  - Nu: Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött.
+  - Ny: En stor frukt med grönt skal. När man delar den är den oftast röd och full av söt saft.
+- **MÅNE** (direkt)
+  - Nu: En naturlig himlakropp som går runt jorden
+  - Ny: Ett stort klot som kretsar runt jorden och syns på himlen.
+- **MÅNE** (vag)
+  - Nu: Ser ut att ändra form på himlen
+  - Ny: Ibland ser du en tunn skära, ibland en halv skiva och ibland en hel rund skiva.
+- **STJÄRNA** (direkt)
+  - Nu: En himlakropp som lyser med eget ljus, till exempel solen.
+  - Ny: Ett mycket stort, hett gasklot som lyser med eget ljus. Solen är en sådan.
+- **STJÄRNA** (vag)
+  - Nu: Glittrar i mörkret
+  - Ny: Den ser liten ut på natthimlen men kan vara mycket större än jorden.
+- **AXEL** (direkt)
+  - Nu: Området där armen möter överdelen av bålen.
+  - Ny: Kroppsdelen där armen sitter fast vid överkroppen.
+- **AXEL** (vag)
+  - Nu: Här kan remmen till en väska vila.
+  - Ny: Här kan en ryggsäcksrem vila när du bär den.
+- **ÖGONBRYN** (direkt)
+  - Nu: Hår ovanför ögonen
+  - Ny: Hårraderna som sitter som två bågar ovanför ögonen.
+- **ÖGONBRYN** (vag)
+  - Nu: Kan höjas för att visa förvåning.
+  - Ny: De kan höjas när du blir förvånad och rynkas när du funderar.
+- **KRITA** (direkt)
+  - Nu: En mjuk vit eller färgad pinne att skriva på tavlan med.
+  - Ny: En vit eller färgad pinne som du kan skriva eller rita med på en tavla.
+- **KRITA** (vag)
+  - Nu: Smular av sig
+  - Ny: När den dras över tavlan blir ett pudrigt streck kvar och små smulor kan falla.
+- **SÅNG** (direkt)
+  - Nu: Ett musikstycke med ord som framförs med rösten.
+  - Ny: Musik med både melodi och ord som sjungs med rösten.
+- **SÅNG** (vag)
+  - Nu: Melodi och text
+  - Ny: Den kan ha verser och en refräng som många lär sig att sjunga med i.
+- **ATLAS** (direkt)
+  - Nu: Bok med geografiska kartor
+  - Ny: En bok med kartor över länder, världsdelar och andra platser.
+- **ATLAS** (vag)
+  - Nu: Visar världen
+  - Ny: Du bläddrar mellan kartor för att hitta var ett land, ett hav eller en stad ligger.
+- **HARRY** (direkt)
+  - Nu: Pojken som överlevde
+  - Ny: Förnamnet på pojken med runda glasögon och ett blixtformat ärr som börjar på en skola för magi.
+- **HEDWIG** (direkt)
+  - Nu: Harrys vita uggla
+  - Ny: Harry Potters vita uggla som bär brev åt honom.
+- **DOBBY** (direkt)
+  - Nu: En fri husalf
+  - Ny: En husalf som blir fri när han får ett klädesplagg.
+- **DUMBLEDORE** (direkt)
+  - Nu: Hogwarts rektor med långt skägg
+  - Ny: Rektorn på Hogwarts som har långt vitt skägg och leder skolan för magi.
+- **RON** (direkt)
+  - Nu: Harrys bästa vän med rött hår
+  - Ny: Harry Potters rödhåriga vän som kommer från familjen Weasley.
+- **SNAPE** (direkt)
+  - Nu: Trolldrycksläraren med svart hår
+  - Ny: Läraren med svart hår som undervisar i trolldryckskonst på Hogwarts.
+- **QUIDDITCH** (direkt)
+  - Nu: Sport som spelas på kvastar i luften
+  - Ny: En sport i trollkarlsvärlden där spelarna flyger på kvastar och försöker göra mål.
+- **HOGWARTS** (direkt)
+  - Nu: Skolan för häxor och trollkarlar
+  - Ny: Skolan i ett slott där Harry Potter och andra elever lär sig magi.
+- **ANNA** (direkt)
+  - Nu: Elsas modiga lillasyster
+  - Ny: Elsas modiga lillasyster i filmen Frost.
+- **OLAF** (direkt)
+  - Nu: En glad snögubbe som älskar kramar
+  - Ny: Den glada snögubben i Frost som tycker om varma kramar.
+- **SVEN** (direkt)
+  - Nu: Kristoffs renkompis
+  - Ny: Kristoffs ren och trogna vän i Frost.
+- **KRISTOFF** (direkt)
+  - Nu: Ishandlaren som hjälper Anna
+  - Ny: En man i Frost som säljer is och hjälper Anna på hennes resa.
+- **HANS** (direkt)
+  - Nu: Prinsen som inte var så snäll
+  - Ny: En prins i Frost som först verkar vänlig men försöker ta makten i Arendal.
+- **ARENDAL** (direkt)
+  - Nu: Kungariket där Elsa och Anna bor
+  - Ny: Kungariket i Frost där systrarna Elsa och Anna bor.
+- **MARSHMALLOW** (direkt)
+  - Nu: Elsas stora ismonster som vaktar slottet
+  - Ny: Det stora snömonstret i Frost som Elsa skapar för att vakta sitt ispalats.
+- **ISHOCKEY** (direkt)
+  - Nu: Sport på is med klubba och puck
+  - Ny: En sport på is där spelarna använder klubbor för att slå en puck mot motståndarnas mål.
+- **TENNIS** (direkt)
+  - Nu: Sport med racket och boll över nät
+  - Ny: En sport där spelarna slår en boll med racket över ett nät.
+- **KARATE** (direkt)
+  - Nu: Kampsport med sparkar och slag
+  - Ny: En kampsport där man tränar kontrollerade slag, sparkar och försvar.
+- **RIDNING** (direkt)
+  - Nu: Sitta på en häst och styra
+  - Ny: Att sitta på en häst och styra den med tyglar, kropp och ben.
+- **INNEBANDY** (vag)
+  - Nu: Den lätta håliga plastbollen spelas med klubbor i en idrottshall.
+  - Ny: Den håliga plastbollen far snabbt mellan klubborna längs golvet i en idrottshall.
+- **BADMINTON** (vag)
+  - Nu: Det man slår över nätet har en lätt kjol av fjädrar eller plast.
+  - Ny: Den fjäderklädda bollen bromsar i luften och kan flyga högt över nätet.
+- **FÄKTNING** (direkt)
+  - Nu: Kamp med tunna svärd
+  - Ny: En idrott där två personer försöker träffa varandra med särskilda, smala svärd.
+- **BROTTNING** (direkt)
+  - Nu: Kamp kropp mot kropp på matta
+  - Ny: En kampsport där man använder grepp och balans för att få kontroll över en motståndare på en matta.
+- **BROTTNING** (vag)
+  - Nu: Grepp och balans används för att kontrollera motståndaren på mattan.
+  - Ny: På mattan försöker en deltagare få den andres båda skuldror mot underlaget.
+- **SEGLING** (direkt)
+  - Nu: Sport på vatten med segel
+  - Ny: Att styra en båt som drivs framåt av vinden i seglen.
+- **BOXNING** (direkt)
+  - Nu: Kamp med handskar i en ring
+  - Ny: En kampsport där två personer använder vadderade handskar och tävlar i en ring.
+- **BOXNING** (vag)
+  - Nu: Vadderade handskar och en ring med rep kännetecknar sporten.
+  - Ny: En rond börjar när klockan ringer och mellan ronderna vilar deltagarna i varsitt hörn.
+- **SURFING** (direkt)
+  - Nu: Stå på bräda och rida på vågor
+  - Ny: Att stå på en bräda och hålla balansen medan man glider på en våg.
+- **SURFING** (vag)
+  - Nu: Man balanserar på en bräda medan en våg bär den framåt.
+  - Ny: En våg lyfter brädan medan personen försöker hålla sig upprätt hela vägen mot stranden.
+- **TRIATLON** (direkt)
+  - Nu: Simma, cykla och springa i en tävling
+  - Ny: En tävling där deltagarna först simmar, sedan cyklar och till sist springer.
+- **CURLING** (direkt)
+  - Nu: Skjuta stenar på is mot mål
+  - Ny: En lagsport på is där spelarna låter tunga stenar glida mot ett markerat mål.
+- **VATTENPOLO** (direkt)
+  - Nu: Bollspel i vatten med mål
+  - Ny: Ett bollspel där två lag simmar och försöker kasta bollen i motståndarnas mål.
+- **SKYTTE** (direkt)
+  - Nu: Skjuta mot en måltavla
+  - Ny: En sport där man försöker träffa en måltavla så noggrant som möjligt.
+- **SKYTTE** (vag)
+  - Nu: Precision mot en måltavla avgör resultatet i denna sport med tävlingsvapen.
+  - Ny: Ett lugnt andetag och en stadig hand kan avgöra om träffen hamnar nära mitten.
+- **LANDHOCKEY** (direkt)
+  - Nu: Hockey på gräs med klubba och boll
+  - Ny: En lagsport på gräs eller konstgräs där spelarna använder klubbor och en liten boll.
+- **TRÖJA** (direkt)
+  - Nu: Varm överdel av tyg
+  - Ny: Ett plagg för överkroppen som ofta har ärmar och kan hålla dig varm.
+- **JACKA** (direkt)
+  - Nu: Ytterplagg mot kyla och regn
+  - Ny: Ett ytterplagg som skyddar överkroppen mot kyla, vind eller regn.
+- **MÖSSA** (direkt)
+  - Nu: Mjuk huvudbonad som värmer när det är kallt.
+  - Ny: Ett mjukt plagg som du har på huvudet för att hålla dig varm.
+- **MÖSSA** (vag)
+  - Nu: Före snöleken letar barnet efter något mjukt till hjässan och öronen.
+  - Ny: Innan barnet går ut i snön drar det ned det mjuka tyget över öronen.
+- **VANTAR** (direkt)
+  - Nu: Värmer händerna i kylan
+  - Ny: Mjuka plagg som håller händer och fingrar varma i kyla.
+- **STRUMPOR** (direkt)
+  - Nu: Mjuka plagg för fötterna
+  - Ny: Mjuka plagg som bärs närmast fötterna, ofta inuti skor.
+- **SKOR** (direkt)
+  - Nu: Skyddar fötterna när man går
+  - Ny: Plagg som skyddar fötterna när man går eller springer.
+- **SHORTS** (direkt)
+  - Nu: Korta byxor för sommar
+  - Ny: Korta byxor som lämnar knäna och underbenen fria.
+- **HALSDUK** (direkt)
+  - Nu: Lindas runt halsen för värme
+  - Ny: En lång tygremsa som lindas runt halsen för att hålla värmen.
+- **KEPS** (direkt)
+  - Nu: Skydd mot solen på huvudet
+  - Ny: En huvudbonad med skärm framtill som kan skydda ögonen mot solen.
+- **PYJAMAS** (direkt)
+  - Nu: Kläder man sover i
+  - Ny: Mjuka kläder som man brukar sova i.
+- **BÄLTE** (direkt)
+  - Nu: Håller byxorna uppe
+  - Ny: Sitter runt midjan och hjälper till att hålla byxorna uppe.
+- **KAVAJ** (direkt)
+  - Nu: Finare jacka till skjorta
+  - Ny: En finare jacka som ofta bärs över en skjorta.
+- **VÄST** (direkt)
+  - Nu: Ärmlöst plagg över skjortan
+  - Ny: Ett ärmlöst plagg som kan bäras över en skjorta.
+- **SANDALER** (direkt)
+  - Nu: Öppna skor för sommaren
+  - Ny: Öppna skor med remmar som ofta används på sommaren.
+- **PONCHO** (vag)
+  - Nu: Ett stort tygstycke faller fritt från axlarna när huvudet har hittat sin öppning.
+  - Ny: Ett stort tygstycke dras över huvudet och hänger löst runt kroppen.
+- **LÄKARE** (direkt)
+  - Nu: Hjälper sjuka människor att bli friska
+  - Ny: Undersöker och behandlar människor som är sjuka eller skadade.
+- **POLIS** (vag)
+  - Nu: Kan samla vittnesuppgifter och söka efter den som har begått ett brott.
+  - Ny: Efter ett inbrott kan den här personen fråga grannarna vad de såg.
+- **BONDE** (direkt)
+  - Nu: Odlar grödor på åkrar som yrke.
+  - Ny: Arbetar på en gård och kan odla mat eller ta hand om djur.
+- **BONDE** (vag)
+  - Nu: Inför arbetet på fälten kan den här personen följa väderprognosen extra noga och planera när fröna ska i jorden.
+  - Ny: Före sådden tittar den här personen på vädret för att veta när fröna kan komma i jorden.
+- **PILOT** (direkt)
+  - Nu: Flyger flygplan
+  - Ny: Styr ett flygplan och ser till att det kommer fram säkert.
+- **PILOT** (vag)
+  - Nu: I en cockpit används instrument för att lyfta, navigera och landa säkert.
+  - Ny: I kabinen längst fram sitter någon framför många knappar och spakar. Den personen ser landningsbanan rakt fram.
+- **KOCK** (direkt)
+  - Nu: Lagar mat i restaurang
+  - Ny: Lagar mat, ofta i köket på en restaurang.
+- **TANDLÄKARE** (direkt)
+  - Nu: Tar hand om tänderna
+  - Ny: Undersöker och lagar människors tänder.
+- **SJUKSKÖTERSKA** (direkt)
+  - Nu: En person som ger omvårdnad och följer hur patienter mår.
+  - Ny: Tar hand om patienter, ger behandling och kontrollerar hur de mår.
+- **BUSSCHAUFFÖR** (vag)
+  - Nu: Resenärerna kliver på, dörrarna stängs och den här personen kör vidare till nästa hållplats.
+  - Ny: En förare öppnar dörrarna vid en skylt längs vägen. Flera personer kliver på och väljer varsin plats.
+- **MÅLARE** (direkt)
+  - Nu: Målar väggar och andra ytor i byggnader som yrke.
+  - Ny: Stryker ny färg på till exempel väggar och tak som yrke.
+- **MÅLARE** (vag)
+  - Nu: Täcker ofta golvet innan rollern ger väggen en ny kulör.
+  - Ny: Den här personen skyddar golvet först. Sedan får en stor rulle färgen att täcka väggen jämnt.
+- **SNICKARE** (direkt)
+  - Nu: Bygger saker av trä
+  - Ny: Bygger och reparerar saker av trä.
+- **SNICKARE** (vag)
+  - Nu: Mäter och sågar brädor innan delarna fogas ihop.
+  - Ny: Brädorna mäts och sågas. Sedan sätts de ihop till exempelvis en dörrkarm.
+- **BREVBÄRARE** (direkt)
+  - Nu: Delar ut brev och andra försändelser till rätt mottagare.
+  - Ny: Delar ut brev och annan post till dem som ska få den.
+- **VETERINÄR** (direkt)
+  - Nu: Läkare för djur
+  - Ny: Undersöker och behandlar djur som är sjuka eller skadade.
+- **VETERINÄR** (vag)
+  - Nu: Patienterna kan ha päls, fjädrar eller fjäll i stället för vanliga kläder.
+  - Ny: På arbetsplatsen kan en hund med ont i tassen vara nästa patient.
+- **ASTRONAUT** (vag)
+  - Nu: Kan sväva i tyngdlöshet under en vistelse på en station i omloppsbana.
+  - Ny: På en rymdstation kan vatten sväva som små bollar. Där kan den här personen också sväva.
+- **ARKEOLOG** (vag)
+  - Nu: En skärva och spåren av en gammal husgrund kan berätta hur människor levde förr.
+  - Ny: Vid en utgrävning kan den här personen borsta bort jord från bitar av en gammal kruka.
+- **JOURNALIST** (direkt)
+  - Nu: Undersöker händelser och förmedlar nyheter i olika medier.
+  - Ny: Tar reda på vad som har hänt och berättar nyheten i en tidning, på radio, i tv eller på nätet.
+- **JOURNALIST** (vag)
+  - Nu: Två vittnen berättar olika saker; innan nyheten sänds försöker den här personen reda ut vad som stämmer.
+  - Ny: Två personer berättar olika om samma händelse. Före sändningen jämför någon vad de har sett.
+- **ARKITEKT** (direkt)
+  - Nu: Ritar och planerar byggnader
+  - Ny: Ritar och planerar hus och andra byggnader innan de byggs.
+- **APOTEKARE** (direkt)
+  - Nu: En yrkesperson som arbetar med läkemedel och ger råd om hur de används.
+  - Ny: Lämnar ut läkemedel och ger råd om hur de ska användas.
+- **ELEKTRIKER** (direkt)
+  - Nu: Arbetar med el och kablar
+  - Ny: Installerar och lagar ledningar och vägguttag så att elen fungerar.
+- **ELEKTRIKER** (vag)
+  - Nu: Kan montera ett vägguttag och kontrollera att anslutningarna är säkra.
+  - Ny: När en ny lampa ska få ström kan den här personen kontrollera ledningarna inne i väggen.
+- **DIPLOMAT** (vag)
+  - Nu: Kan delta i förhandlingar mellan stater eller arbeta på en ambassad.
+  - Ny: På en ambassad kan den här personen hjälpa två länder att komma överens.
+- **FOTOGRAF** (vag)
+  - Nu: Väljer utsnitt, ljus och ögonblick innan kamerans slutare utlöses.
+  - Ny: Inför en gruppbild kan den här personen be alla att stå närmare varandra och titta åt samma håll.
+- **GLAD** (direkt)
+  - Nu: Känner glädje eller lycka.
+  - Ny: Känner sig lycklig eller på gott humör.
+- **GLAD** (vag)
+  - Nu: Ett roligt besked kan få mungiporna att dra sig uppåt.
+  - Ny: När du får ett riktigt roligt besked kan ett leende komma av sig självt.
+- **LEDSEN** (vag)
+  - Nu: Saknaden efter någon kan ibland kännas så här.
+  - Ny: En vän har flyttat. När du tänker på stunderna ni hade ihop kan tårarna komma.
+- **ARG** (vag)
+  - Nu: När något känns orättvist kan det ibland koka inombords.
+  - Ny: Någon fuskar i spelet. Du spänner händerna och får lust att säga ifrån.
+- **MODIG** (vag)
+  - Nu: Att tala inför klassen trots nervositet kan kräva detta.
+  - Ny: Hjärtat slår fort när det blir din tur framför klassen. Ändå går du fram och börjar prata.
+- **LUGN** (direkt)
+  - Nu: Känner ro och är inte uppjagad.
+  - Ny: Känner sig stilla inuti och behöver inte skynda sig eller oroa sig just då.
+- **AVUNDSJUK** (direkt)
+  - Nu: Känner missnöje över att någon annan har något man själv skulle vilja ha.
+  - Ny: Önskar att man själv hade något som någon annan har, och känner sig missnöjd för att man saknar det.
+- **NERVÖS** (direkt)
+  - Nu: Känner oro eller anspänning, till exempel inför något viktigt.
+  - Ny: Känner sig orolig i kroppen inför något som ska hända, som att visa vad man kan inför andra.
+- **GENERAD** (vag)
+  - Nu: Efter att ha sagt fel inför andra kan man önska att ingen märkte det.
+  - Ny: Du råkar säga fel namn högt inför klassen och märker att kinderna blir varma.
+- **FÖRVÅNAD** (vag)
+  - Nu: Ett paket som kommer en dag man inte väntat sig kan väcka den här känslan.
+  - Ny: En helt vanlig morgon står plötsligt din kusin utanför dörren, fast du trodde att hen var långt borta.
+- **ENSAM** (direkt)
+  - Nu: Känner sig ledsen över att sakna gemenskap eller sällskap.
+  - Ny: Känner att man saknar någon att vara med.
+- **TACKSAM** (direkt)
+  - Nu: Uppskattar något gott man fått eller upplevt.
+  - Ny: Känner glädje över något man har fått eller över att någon har hjälpt en.
+- **TACKSAM** (vag)
+  - Nu: När någon ger dig stöd kan du vilja visa hur mycket det betydde.
+  - Ny: En kompis hjälper dig att hitta en borttappad mössa. Du vill visa hur mycket hjälpen betydde.
+- **FRUSTRERAD** (direkt)
+  - Nu: Känner irritation eller besvikelse när något hindrar det man vill göra.
+  - Ny: Blir irriterad eller besviken när något inte fungerar trots att man försöker.
+- **INSPIRERAD** (direkt)
+  - Nu: Har fått idéer eller lust att skapa eller göra något genom något man upplevt.
+  - Ny: Får en idé eller lust att göra något efter att ha sett, hört eller upplevt något.
+- **KÖK** (direkt)
+  - Nu: Rummet där man lagar mat
+  - Ny: Ett rum där man lagar mat, ofta med spis, ugn och diskho.
+- **SOVRUM** (direkt)
+  - Nu: Rummet där man sover
+  - Ny: Ett rum där man sover, oftast med en säng.
+- **BADRUM** (vag)
+  - Nu: Här kan handdukar och tvål finnas nära en dusch.
+  - Ny: Här kan spegeln bli alldeles dimmig när varmt vatten rinner.
+- **VARDAGSRUM** (direkt)
+  - Nu: Ett rum där man kan koppla av, ta emot gäster och umgås.
+  - Ny: Ett rum hemma där familjen kan sitta i soffan, prata eller titta på tv.
+- **VARDAGSRUM** (vag)
+  - Nu: Här slår gästerna sig ofta ned när middagen är över och samtalet fortsätter.
+  - Ny: Efter maten sätter sig gästerna här och fortsätter prata.
+- **TRAPPA** (direkt)
+  - Nu: Man går uppför den till nästa våning
+  - Ny: En rad steg som man går upp eller ner för att komma mellan våningar.
+- **TRAPPA** (vag)
+  - Nu: När hissen står stilla kan du ta den här vägen och bli lite andfådd på väg upp.
+  - Ny: När hissen står stilla tar du en annan väg upp och blir kanske lite andfådd.
+- **FÖNSTER** (vag)
+  - Nu: Släpper in dagsljus men kan hålla regnet ute när det är stängt.
+  - Ny: Från rummet kan du titta ut och se vad som händer på gatan.
+- **TAK** (direkt)
+  - Nu: Den översta delen av huset som täcker det och skyddar mot regn.
+  - Ny: Den del högst upp på huset som skyddar rummen mot regn och snö.
+- **TAK** (vag)
+  - Nu: Om det börjar läcka här kan regndroppar nå vinden trots att alla fönster är stängda.
+  - Ny: Om det läcker här kan det droppa ned i ett rum fast alla fönster är stängda.
+- **SPIS** (direkt)
+  - Nu: Man lagar mat på den
+  - Ny: Något i köket med plattor som värmer kastruller och stekpannor.
+- **DISKHO** (vag)
+  - Nu: Efter maten hamnar glasen ofta här och vattnet försvinner genom ett silförsett hål.
+  - Ny: Efter maten hamnar glasen här och vattnet rinner ned genom hålet i botten.
+- **MATTA** (direkt)
+  - Nu: Vävd eller knuten textil som läggs på golvet.
+  - Ny: Ett stycke tyg eller annat mjukt material som läggs på golvet.
+- **BOKHYLLA** (vag)
+  - Nu: För att hitta nästa berättelse låter du blicken vandra längs ryggarna som står tätt tillsammans.
+  - Ny: För att hitta nästa berättelse läser du titlarna på en rad böcker som står sida vid sida.
+- **BALKONG** (direkt)
+  - Nu: En plattform med räcke utanför en byggnad, vanligen på en övre våning.
+  - Ny: En liten yta utanför en övre våning där man kan stå. Ett räcke hindrar en från att falla.
+- **BALKONG** (vag)
+  - Nu: Du kan se gatan nedanför utan att lämna din våning, men räcket får du hålla dig innanför.
+  - Ny: Här kan du se gatan långt nedanför utan att gå ut genom porten.
+- **KÄLLARE** (direkt)
+  - Nu: Rum under marknivå i huset
+  - Ny: Ett rum eller en våning som ligger helt eller delvis under marken.
+- **VERANDA** (direkt)
+  - Nu: Uteplats med tak längs husets vägg.
+  - Ny: En uteplats intill husets vägg som har tak.
+- **SKORSTEN** (direkt)
+  - Nu: Rök går ut genom den
+  - Ny: Ett rör eller en kanal där rök från en eldstad kan gå ut ovanför huset.
+- **TVÄTTSTUGA** (direkt)
+  - Nu: Rum med utrustning för att tvätta kläder.
+  - Ny: Ett rum med maskiner där man tvättar kläder.
+- **ALTAN** (direkt)
+  - Nu: Öppen plattform av trä intill huset.
+  - Ny: En uteplats av trä som ligger intill huset och ofta är lite upphöjd.
+- **SJUKHUS** (direkt)
+  - Nu: En vårdinrättning där sjuka och skadade undersöks och behandlas.
+  - Ny: En stor plats där läkare och sjuksköterskor undersöker och tar hand om sjuka och skadade.
+- **KAFFEKOPP** (vag)
+  - Nu: Doften av rostade bönor kan stiga från den på fikabordet.
+  - Ny: På fatet efter fikat står något med handtag. I botten syns en brun ring.
+- **CHOKLADKAKA** (direkt)
+  - Nu: Ett bakverk som får smak av choklad eller kakao.
+  - Ny: Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.
+- **TRÄDGÅRDSMÄSTARE** (vag)
+  - Nu: Sekatören och vattenkannan kan vara arbetskamrater.
+  - Ny: När jorden är redo kan den här personen sätta små plantor i rabatten och klippa buskar som har vuxit för mycket.
+- **SKATEBOARD** (vag)
+  - Nu: En lyckad ollie får både åkaren och brädan upp från marken.
+  - Ny: Åkaren böjer på knäna och hoppar så att både fötterna och brädan lämnar marken.
+- **VATTENPISTOL** (vag)
+  - Nu: Den träffade lekkompisen behöver kanske en handduk.
+  - Ny: Du fyller den vid kranen. Ute på gården kan du sikta på en tom hink och få den att skvätta.
+- **HAMBURGARE** (direkt)
+  - Nu: En rund biff av färs, ofta serverad i ett delat bröd med tillbehör.
+  - Ny: En rund, platt biff i ett bröd, ofta med sallad och sås.
+- **DISKMASKIN** (vag)
+  - Nu: Efter middagen kan de smutsiga tallrikarna få åka in i korgar.
+  - Ny: Efter middagen ställer du tallrikarna i en korg. När luckan stängs sprutar vatten på dem.
+- **CHOKLADKAKA** (direkt)
+  - Nu: Mjukt sött bakverk som smakar kakao.
+  - Ny: Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.
+- **FRUKTSALLAD** (vag)
+  - Nu: Till efterrätten behöver kocken en skärbräda, en kniv och flera färska frukter.
+  - Ny: Alla får varsin skål där bitar i olika färger har blandats till efterrätt.
+- **TRÄDGÅRDSMÄSTARE** (vag)
+  - Nu: Kan beskära buskar, rensa ogräs och hjälpa rabatterna att blomma.
+  - Ny: När jorden är redo kan den här personen sätta små plantor i rabatten och klippa buskar som har vuxit för mycket.
+- **HJÄRTESORG** (direkt)
+  - Nu: Djup sorg som kan följa när kärlek tar slut eller inte besvaras.
+  - Ny: Stark sorg efter att en kärlek tagit slut eller när den andra personen inte känner likadant.
+- **JORDNÖTSSMÖR** (vag)
+  - Nu: Finns både slätt och med små bitar kvar och kan bredas på rostat bröd.
+  - Ny: En klick kan bredas på varmt rostat bröd. I vissa burkar finns knapriga bitar kvar.
+- **POTATISGRATÄNG** (vag)
+  - Nu: I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn.
+  - Ny: Det som brukar skäras till pommes frites skivas tunt och får puttra i grädde i ugnen.
+- **SJÄLVKÄNSLA** (direkt)
+  - Nu: Hur man känner inför sitt eget värde som person; den kan vara hög eller låg.
+  - Ny: Hur mycket man tycker att man är värd som person, även när något går dåligt.
+- **TOMATSOPPA** (direkt)
+  - Nu: En flytande maträtt som görs av tomater och ofta serveras varm.
+  - Ny: En varm rätt av tomater som brukar serveras i skål och ätas med sked.
+- **HAMBURGARE** (direkt)
+  - Nu: Rund brödbulle med stekt färsbiff och andra tillbehör.
+  - Ny: En rund, platt biff i ett bröd, ofta med sallad och sås.
+- **MATEMATIK** (direkt)
+  - Nu: Skolämnet där man arbetar med tal, former och beräkningar.
+  - Ny: Skolämnet där man räknar och lär sig om olika former.
+- **HÄNGSLEN** (vag)
+  - Nu: Två band tar vägen över axlarna när midjan behöver hjälp att hålla upp byxorna.
+  - Ny: När barnet klär upp sig knäpps två remmar fast både fram och bak vid midjan.
+- **GÅRD** (vag)
+  - Nu: Marken utanför huset där man kan leka eller ställa utemöbler.
+  - Ny: Där ute kan en boll rulla mellan huset och staketet.
+
+## Godkänn: engelska
+
+- **ROOSTER** (direkt)
+  - Nu: It wakes us up in the morning
+  - Ny: A male chicken that crows.
+- **ELEPHANT** (direkt)
+  - Nu: Big animal with a trunk
+  - Ny: A very large land animal with a long trunk and big ears.
+- **DOLPHIN** (direkt)
+  - Nu: Smart and playful in the ocean
+  - Ny: A streamlined sea mammal that often swims in groups and uses clicking sounds.
+- **CROCODILE** (direkt)
+  - Nu: Dangerous reptile in the river
+  - Ny: A large reptile with a long snout, a strong tail and sharp teeth.
+- **TURTLE** (vag)
+  - Nu: Its head can hide behind a built-in shield.
+  - Ny: In many species, the head can be pulled behind the protective shell when the animal is frightened.
+- **HEDGEHOG** (direkt)
+  - Nu: Small and spiky
+  - Ny: A small mammal with spines on its back.
+- **SQUIRREL** (direkt)
+  - Nu: Collects nuts in the trees
+  - Ny: A small tree-climbing rodent with a bushy tail.
+- **BEAVER** (direkt)
+  - Nu: Builds dams
+  - Ny: A large rodent with a broad, flat tail that often builds dams.
+- **KANGAROO** (direkt)
+  - Nu: Hops and has baby in pouch
+  - Ny: An Australian marsupial with strong hind legs for hopping.
+- **VIOLET** (direkt)
+  - Nu: Deep purple like a flower
+  - Ny: A blue-leaning purple hue at the rainbow's opposite edge from red.
+- **RIVER** (direkt)
+  - Nu: A long flow of water moving across the land towards a lake or the sea.
+  - Ny: A large natural flow of water moving through a channel across the land.
+- **CAVE** (direkt)
+  - Nu: Hole in the rock.
+  - Ny: A natural hollow space in rock that is large enough to enter.
+- **COMPASS** (direkt)
+  - Nu: Shows directions
+  - Ny: An instrument with a magnetic needle that points north and helps show direction.
+- **MICROSCOPE** (direkt)
+  - Nu: Makes small things look big
+  - Ny: An instrument with lenses that magnifies objects too small to see clearly.
+- **EYEBROW** (direkt)
+  - Nu: Hair above the eyes
+  - Ny: The strip of hair that grows above an eye.
+- **BRAIN** (direkt)
+  - Nu: Organ in the head we think with.
+  - Ny: The organ inside the skull that helps you think, remember and control your body.
+- **RECESS** (direkt)
+  - Nu: Break between classes
+  - Ny: A scheduled break from school lessons when children can rest or play.
+- **SONG** (vag)
+  - Nu: Melody and lyrics.
+  - Ny: A voice follows a melody while words tell a story or share a feeling.
+- **NEPHEW** (direkt)
+  - Nu: Brother's or sister's son
+  - Ny: A son of your brother or sister.
+- **NIECE** (direkt)
+  - Nu: Brother's or sister's daughter
+  - Ny: A daughter of your brother or sister.
+- **PAINT** (direkt)
+  - Nu: Use color and brush to create pictures.
+  - Ny: Apply color to a surface, for example with a brush.
+- **BOWLING** (direkt)
+  - Nu: Roll heavy ball at pins.
+  - Ny: A game in which players roll a heavy ball down a lane to knock over pins.
+- **BADMINTON** (direkt)
+  - Nu: Sport with shuttlecock and racket
+  - Ny: A racket sport in which players hit a light shuttlecock over a net.
+- **FENCING** (direkt)
+  - Nu: Combat with thin swords
+  - Ny: A sport in which two opponents use special swords to try to hit each other safely.
+- **WRESTLING** (direkt)
+  - Nu: Body-to-body combat on a mat
+  - Ny: A combat sport in which two opponents try to pin or control each other on a mat.
+- **SAILING** (direkt)
+  - Nu: Sport on water with sails
+  - Ny: A sport or activity in which a boat moves across water using wind in its sails.
+- **ATHLETICS** (direkt)
+  - Nu: Running, jumping and throwing at arena
+  - Ny: A group of sports in which people compete in running, jumping and throwing events.
+- **BOXING** (direkt)
+  - Nu: Fighting with gloves in a ring.
+  - Ny: A sport in which two people wearing padded gloves try to hit each other inside a ring.
+- **BOXING** (vag)
+  - Nu: Padded gloves and a roped ring are characteristic of the sport.
+  - Ny: Two competitors wear padded gloves while ropes surround the square place where they compete.
+- **SURFING** (direkt)
+  - Nu: Stand on a board and ride waves
+  - Ny: A sport in which you ride ocean waves while standing or balancing on a board.
+- **SURFING** (vag)
+  - Nu: You balance on a board as a wave carries it forward.
+  - Ny: You paddle out, wait for the swell and stand as the water lifts you.
+- **TRIATHLON** (direkt)
+  - Nu: Swim, cycle and run in one race
+  - Ny: A race in which competitors swim, cycle and run, one after another.
+- **CURLING** (direkt)
+  - Nu: Slide stones on ice toward a target
+  - Ny: A team sport in which players slide heavy stones across ice towards a marked target.
+- **ARCHERY** (direkt)
+  - Nu: Shooting arrows at a target
+  - Ny: A sport in which you use a bow to shoot arrows at a target.
+- **TROUSERS** (direkt)
+  - Nu: Clothing for the legs
+  - Ny: Clothing worn from the waist down, with a separate part for each leg.
+- **SWEATER** (direkt)
+  - Nu: Warm top made of fabric
+  - Ny: A warm top for the upper body, often knitted from wool or yarn.
+- **SHOES** (direkt)
+  - Nu: Protects feet when walking.
+  - Ny: Things worn on the feet to protect them while walking or running.
+- **SHORTS** (direkt)
+  - Nu: Short pants for summer.
+  - Ny: Clothing with two leg openings that ends above or near the knees.
+- **SCARF** (direkt)
+  - Nu: Wrapped around the neck for warmth.
+  - Ny: A long piece of cloth worn around the neck to keep warm.
+- **CAP** (direkt)
+  - Nu: Protection from the sun on head.
+  - Ny: A soft hat with a brim at the front, often worn to shade the eyes from the sun.
+- **PAJAMAS** (direkt)
+  - Nu: Clothes you sleep in
+  - Ny: Soft clothes worn in bed or while getting ready to sleep.
+- **NECKTIE** (direkt)
+  - Nu: Tied around the neck with a suit
+  - Ny: A long strip of cloth tied in a knot below the collar, often worn with a suit.
+- **BELT** (direkt)
+  - Nu: Keeps the pants up.
+  - Ny: A long strap worn around the waist and fastened with a buckle.
+- **BLAZER** (direkt)
+  - Nu: Finer jacket over a shirt
+  - Ny: A smart jacket with folded lapels, worn over a shirt and often without matching trousers.
+- **WAISTCOAT** (direkt)
+  - Nu: Sleeveless garment over a shirt
+  - Ny: A sleeveless piece of clothing worn over a shirt, often under a suit jacket.
+- **SANDALS** (direkt)
+  - Nu: Open shoes for summer.
+  - Ny: Open shoes held on the feet by straps, often worn in warm weather.
+- **FIREFIGHTER** (direkt)
+  - Nu: Puts out fires and saves lives
+  - Ny: A trained responder who puts out fires and rescues people from dangerous situations.
+- **BAKER** (direkt)
+  - Nu: Bakes bread and cakes.
+  - Ny: A person who makes bread, cakes and other baked foods.
+- **FARMER** (vag)
+  - Nu: Before working the fields, this person may watch the forecast closely to decide when seeds should go into the soil.
+  - Ny: The workplace may have fields, a tractor and a barn.
+- **PILOT** (direkt)
+  - Nu: Flies airplanes.
+  - Ny: A person trained to fly and control an aircraft.
+- **CHEF** (direkt)
+  - Nu: Cooks food in a restaurant.
+  - Ny: A professional cook who prepares meals in a restaurant or other kitchen.
+- **HAIRDRESSER** (direkt)
+  - Nu: Cuts and styles people’s hair.
+  - Ny: A person whose job is to cut, style and care for people’s hair.
+- **DENTIST** (direkt)
+  - Nu: Takes care of teeth.
+  - Ny: A health professional who examines and treats teeth and gums.
+- **CARPENTER** (direkt)
+  - Nu: Builds things from wood
+  - Ny: A skilled worker who cuts, shapes and joins wood to build or repair things.
+- **VET** (direkt)
+  - Nu: Doctor for animals.
+  - Ny: A trained professional who examines and treats sick or injured animals.
+- **ASTRONAUT** (direkt)
+  - Nu: Travels to space
+  - Ny: A person trained to travel and work in space.
+- **ARCHAEOLOGIST** (direkt)
+  - Nu: Studies past human societies through objects and other material remains.
+  - Ny: A person who studies how people lived in the past by examining objects, buildings and other remains.
+- **JOURNALIST** (direkt)
+  - Nu: Researches events and reports the news through different media.
+  - Ny: A person who investigates events, checks facts and reports news through newspapers, television, radio or online.
+- **ARCHITECT** (direkt)
+  - Nu: Draws and plans buildings
+  - Ny: A professional who designs buildings and prepares plans for how they will be built.
+- **ELECTRICIAN** (direkt)
+  - Nu: Works with electricity and cables
+  - Ny: A trained worker who installs and repairs electrical wiring and equipment.
+- **DIPLOMAT** (direkt)
+  - Nu: Represents their country in relations with other states.
+  - Ny: A person who represents their country and works with other countries to maintain good relations and resolve disagreements.
+- **PHOTOGRAPHER** (direkt)
+  - Nu: Takes professional pictures
+  - Ny: A person who plans and takes pictures with a camera.
+- **MECHANIC** (direkt)
+  - Nu: Repairs cars and machines
+  - Ny: A skilled worker who diagnoses and repairs vehicles or machinery.
+- **PROGRAMMER** (direkt)
+  - Nu: Writes code for computers
+  - Ny: A person who writes and tests computer code to make software work.
+- **SAD** (direkt)
+  - Nu: Feels sorrow or unhappiness.
+  - Ny: Feeling unhappy or full of sorrow.
+- **TIRED** (direkt)
+  - Nu: Has little energy and needs rest.
+  - Ny: Feeling low on energy and needing rest or sleep.
+- **HUNGRY** (direkt)
+  - Nu: Feels the need to eat.
+  - Ny: Feeling that your body needs food.
+- **THIRSTY** (direkt)
+  - Nu: Feels the need to drink.
+  - Ny: Feeling that your body needs a drink.
+- **EXCITED** (direkt)
+  - Nu: Feels eager and enthusiastic while looking forward to something.
+  - Ny: Feeling very eager and full of energy because something interesting is about to happen.
+- **JEALOUS** (direkt)
+  - Nu: Feels unhappy because someone else has something one wishes to have.
+  - Ny: Feeling unhappy because someone else has something you wish you had.
+- **NERVOUS** (direkt)
+  - Nu: Feels worried or tense, for example before something important.
+  - Ny: Feeling worried or tense, especially before something important.
+- **EMBARRASSED** (direkt)
+  - Nu: Feels awkward or self-conscious in a social situation.
+  - Ny: Feeling awkward and worried about what other people think of you.
+- **SURPRISED** (direkt)
+  - Nu: Reacts to something that was not expected.
+  - Ny: Feeling amazed because something happens that you did not expect.
+- **GRATEFUL** (direkt)
+  - Nu: Feels appreciation for something good received or experienced.
+  - Ny: Feeling thankful for something kind or helpful that you received.
+- **FRUSTRATED** (direkt)
+  - Nu: Feels upset or annoyed because something prevents a desired result.
+  - Ny: Feeling upset or annoyed because something you are trying to do is not working.
+- **NOSTALGIC** (direkt)
+  - Nu: Feels warmth, sometimes mixed with sadness, when remembering the past.
+  - Ny: Feeling warm and sometimes sad while remembering good times from the past.
+- **INSPIRED** (direkt)
+  - Nu: Has gained ideas or motivation to do or create something from an experience.
+  - Ny: Feeling full of ideas or motivation after seeing or experiencing something.
+- **STAIRS** (direkt)
+  - Nu: You walk up them to the next floor.
+  - Ny: A set of steps that leads from one floor of a building to another.
+- **FLOOR** (direkt)
+  - Nu: You walk on it indoors.
+  - Ny: The flat surface inside a room that you walk on.
+- **SOFA** (direkt)
+  - Nu: Soft furniture to sit on.
+  - Ny: A padded seat with a back, made for two or more people.
+- **FRIDGE** (direkt)
+  - Nu: Keeps the food cold.
+  - Ny: A kitchen appliance that keeps food and drinks cold.
+- **STOVE** (direkt)
+  - Nu: You cook food on it.
+  - Ny: A cooking appliance with hobs and usually an oven.
+- **BASEMENT** (direkt)
+  - Nu: Room below ground level in the house
+  - Ny: A room or floor in a building that is partly or completely below ground.
+- **CHIMNEY** (direkt)
+  - Nu: Smoke goes out through it
+  - Ny: A vertical passage that carries smoke from a fireplace or stove out of a building.
+- **MAILBOX** (direkt)
+  - Nu: Where the mail lands.
+  - Ny: A box where letters are delivered or placed for collection.
+- **THUNDERSTORM** (direkt)
+  - Nu: Storm with lightning and loud booms
+  - Ny: A storm with flashes of lightning, loud booms and often heavy rain.
+- **SUNSCREEN** (direkt)
+  - Nu: Cream that protects against the sun
+  - Ny: A cream or lotion put on the skin to help protect it from the sun.
+- **LIGHTHOUSE** (direkt)
+  - Nu: Tower with a light that guides ships
+  - Ny: A tall tower with a powerful light that helps guide ships near the coast.
+- **FINGERPRINT** (direkt)
+  - Nu: Unique mark on your finger
+  - Ny: A mark left on a surface by the tiny ridges on the skin of a fingertip.
+- **THROUGHOUT** (vag)
+  - Nu: The rain began before breakfast and never stopped during the entire day; this word can connect it to that day.
+  - Ny: Rain falls in the morning, afternoon and evening without stopping.
+- **FURTHERMORE** (vag)
+  - Nu: Here is one reason. ___, there is another.
+  - Ny: You have given one reason and now want to add another.
+- **THROUGHOUT** (vag)
+  - Nu: Glitter has spread ___ the classroom, from the door to the windows.
+  - Ny: Glitter lies from the door all the way to the windows, in every part of the classroom.
