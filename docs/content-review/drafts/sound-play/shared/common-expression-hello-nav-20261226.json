@@ -1,0 +1,101 @@
+{
+  "packageId": "common-expression-hello-nav-20261226",
+  "language": "shared",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "kind": "common-expression-pilot",
+  "sourceMain": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+  "supersedesForReceiver": {
+    "branch": "drafts/sound-play/shared/common-expression-hello-c06",
+    "path": "docs/content-review/drafts/sound-play/shared/common-expression-hello-c06.json",
+    "blob": "e523a675dc2c492bac826074c265e2a961e5cf73"
+  },
+  "notes": [
+    "Only the historical pilot, both directions, neither expanded nor reauthored. The old archival C06 remains unchanged. The source is preview-only, not a scored round, and has no answer choices. Claude establishes canonical receiver and checks original image/private audio. No audio production or code changes."
+  ],
+  "exercises": [
+    {
+      "id": "common-expression.hello",
+      "operation": "add",
+      "mode": "common-expression",
+      "target": "Claude to map canonical common-expression data; historical src/content/commonExpressionPilotCandidate.ts is not current runtime",
+      "field": "pilot",
+      "previous": null,
+      "next": {
+        "id": "common-expression.hello",
+        "status": "candidate",
+        "playable": false,
+        "image": {
+          "filename": "spraklekar-common-expression-hello.webp",
+          "sha256": "34a800b789d3e0ad296ce837c6bf2c1c3ed55b4152bdc335a91c720576cef360",
+          "status": "candidate-awaiting-delivery-and-acceptance"
+        },
+        "phrases": {
+          "sv": {
+            "language": "sv",
+            "text": "Hej!",
+            "audio": {
+              "status": "pending",
+              "locale": "sv-SE",
+              "proposedVoice": "sv-SE-SofieNeural",
+              "proposedSynthesisRate": "-10%",
+              "proposedFilename": "common-expression-hello-sv.mp3"
+            }
+          },
+          "en": {
+            "language": "en",
+            "text": "Hello!",
+            "audio": {
+              "status": "pending",
+              "locale": "en-GB",
+              "proposedVoice": "en-GB-SoniaNeural",
+              "proposedSynthesisRate": "-35%",
+              "proposedFilename": "common-expression-hello-en.mp3",
+              "productionVersion": "sonia-35",
+              "proposedPronunciation": {
+                "variant": "C",
+                "alphabet": "ipa",
+                "phoneme": "heˈləʊ",
+                "actualVoiceVerified": false
+              }
+            }
+          }
+        },
+        "playback": {
+          "normalRate": 1,
+          "slowRate": 0.75,
+          "preservePitch": true,
+          "interruptPrevious": true
+        },
+        "directions": [
+          {
+            "support": "sv",
+            "target": "en",
+            "supportText": "Hej!",
+            "targetText": "Hello!"
+          },
+          {
+            "support": "en",
+            "target": "sv",
+            "supportText": "Hello!",
+            "targetText": "Hej!"
+          }
+        ]
+      },
+      "source": {
+        "ref": "330f1accff4246ac7edc0a28ddd0dd813b809b00",
+        "path": "src/content/commonExpressionPilotCandidate.ts",
+        "blob": "d5a8f9c8988296f0701da92f9f299cbdacb51b7b",
+        "issue": 752
+      },
+      "reason": "Recover exact source candidate in NAV delivery format, one expression and two directions; no new variation.",
+      "status": "UTKAST",
+      "pronunciationCheck": {
+        "editorial": "Historical source proposes UK hello /heˈləʊ/ and Swedish Sofie; actual approved recordings pending.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      }
+    }
+  ]
+}
