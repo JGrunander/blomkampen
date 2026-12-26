@@ -4,16 +4,16 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 
 | Nr | Filnamn | Motiv | Status |
 |---:|---|---|---|
-| 1 | spraklekar-ball | Boll, enkel och färgglad, inte fotboll eller badboll | gjord enligt ChatGPT, väntar på Joakims ja |
-| 2 | spraklekar-knife | Bordskniv med rundad spets, inget vasst | gjord enligt ChatGPT, väntar på Joakims ja |
-| 3 | spraklekar-xylophone | Xylofon med två klubbor | gjord enligt ChatGPT, väntar på Joakims ja |
-| 4 | spraklekar-harmonica | Munspel | gjord enligt ChatGPT, väntar på Joakims ja |
-| 5 | spraklekar-tambourine | Tamburin | gjord enligt ChatGPT, väntar på Joakims ja |
-| 6 | spraklekar-ukulele | Ukulele, liten, fyra strängar, tydligt olik gitarren | gjord enligt ChatGPT, väntar på Joakims ja |
-| 7 | spraklekar-truck | Lastbil | gjord enligt ChatGPT, väntar på Joakims ja |
-| 8 | spraklekar-car-pass | Bil som kör förbi, med fartstreck | gjord enligt ChatGPT, väntar på Joakims ja |
-| 9 | spraklekar-fire | Liten lägereld med ved | gjord enligt ChatGPT, väntar på Joakims ja |
-| 10 | spraklekar-swing | Gunga på ställning | gjord enligt ChatGPT, väntar på Joakims ja |
+| 1 | spraklekar-ball | Boll, enkel och färgglad, inte fotboll eller badboll | FINNS, `spraklekar-bouncing_ball` från #775. Granskad av Claude 26/12. Görs inte om |
+| 2 | spraklekar-knife | Bordskniv med rundad spets, inget vasst | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
+| 3 | spraklekar-xylophone | Xylofon med två klubbor | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
+| 4 | spraklekar-harmonica | Munspel | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
+| 5 | spraklekar-tambourine | Tamburin | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
+| 6 | spraklekar-ukulele | Ukulele, liten, fyra strängar, tydligt olik gitarren | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
+| 7 | spraklekar-truck | Lastbil | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
+| 8 | spraklekar-car-pass | Bil som kör förbi, med fartstreck | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
+| 9 | spraklekar-fire | Liten lägereld med ved | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
+| 10 | spraklekar-swing | Gunga på ställning | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
 | 11 | spraklekar-children-laughing | Två barn som skrattar | GODKÄND 26/12, kopplas in med sitt ljud |
 | 12 | spraklekar-drinking | Barn som dricker ur ett glas | GODKÄND 26/12, kopplas in med sitt ljud |
 | 13 | spraklekar-football-kick | Fot som sparkar en fotboll | GODKÄND 26/12, kopplas in med sitt ljud |
@@ -39,28 +39,28 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 33 | spraklekar-pouring-milk | Mjölk som hälls ur en tillbringare i ett glas | GODKÄND 26/12, filen kontrollerad, läggs in med sitt ljud |
 | 34 | spraklekar-toaster | Brödrost med två skivor bröd som hoppar upp | GODKÄND 26/12, filen kontrollerad, läggs in med sitt ljud |
 | 35 | spraklekar-motorboat | Liten motorbåt från sidan, utan text eller märke | GODKÄND 26/12, filen kontrollerad, läggs in med sitt ljud |
-| 36 | spraklekar-accordion | Dragspel | BESTÄLLD 26/12. Ljudet finns redan |
-| 37 | spraklekar-bicycle-bell | Ringklocka på ett cykelstyre | BESTÄLLD 26/12. Ljudet finns redan |
-| 38 | spraklekar-crow | Kråka | BESTÄLLD 26/12. Ljudet finns redan |
-| 39 | spraklekar-cuckoo | Gök på en gren | BESTÄLLD 26/12. Ljudet finns redan |
-| 40 | spraklekar-donkey | Åsna | BESTÄLLD 26/12. Ljudet finns redan |
-| 41 | spraklekar-doorbell | Finger som trycker på en dörrklocka | BESTÄLLD 26/12. Ljudet finns redan |
-| 42 | spraklekar-footsteps | Skor som går på ett trägolv | BESTÄLLD 26/12. Ljudet finns redan |
-| 43 | spraklekar-hairdryer | Hårfön som blåser | BESTÄLLD 26/12. Ljudet finns redan |
-| 44 | spraklekar-leaves | Stövlar som går i torra höstlöv | BESTÄLLD 26/12. Ljudet finns redan |
-| 45 | spraklekar-maracas | Två maracas | BESTÄLLD 26/12. Ljudet finns redan |
-| 46 | spraklekar-microwave | Mikrovågsugn med mat i | BESTÄLLD 26/12. Ljudet finns redan |
-| 47 | spraklekar-scissors | Barnsax med runda spetsar som klipper papper | BESTÄLLD 26/12. Ljudet finns redan |
-| 48 | spraklekar-seagull | Mås | BESTÄLLD 26/12. Ljudet finns redan |
-| 49 | spraklekar-stream | Bäck som rinner mellan stenar | BESTÄLLD 26/12. Ljudet finns redan |
-| 50 | spraklekar-tearing-paper | Två händer som river ett papper | BESTÄLLD 26/12. Ljudet finns redan |
-| 51 | spraklekar-tractor | Traktor | BESTÄLLD 26/12. Ljudet finns redan |
-| 52 | spraklekar-trumpet | Trumpet | BESTÄLLD 26/12. Ljudet finns redan |
-| 53 | spraklekar-vacuum | Dammsugare | BESTÄLLD 26/12. Ljudet finns redan |
-| 54 | spraklekar-wind | Träd som böjer sig i blåsten | BESTÄLLD 26/12. Ljudet finns redan |
-| 55 | spraklekar-woodpecker | Hackspett på en trädstam | BESTÄLLD 26/12. Ljudet finns redan |
-| 56 | spraklekar-zipper | Dragkedja på en jacka, halvöppen | BESTÄLLD 26/12. Ljudet finns redan |
-| 57 | spraklekar-door-open | Dörr som står på glänt | BESTÄLLD 26/12. Ljudet finns redan |
+| 36 | spraklekar-accordion | Dragspel | FINNS, från #764. Granskad av Claude 26/12. Görs inte om |
+| 37 | spraklekar-bicycle-bell | Ringklocka på ett cykelstyre | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 38 | spraklekar-crow | Kråka | FINNS, från #764. Granskad av Claude 26/12. Görs inte om |
+| 39 | spraklekar-cuckoo | Gök på en gren | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 40 | spraklekar-donkey | Åsna | FINNS, från #764. Granskad av Claude 26/12. Görs inte om |
+| 41 | spraklekar-doorbell | Finger som trycker på en dörrklocka | FINNS, från #776. Granskad av Claude 26/12. Görs inte om |
+| 42 | spraklekar-footsteps | Skor som går på ett trägolv | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 43 | spraklekar-hairdryer | Hårfön som blåser | FINNS, från #765. Granskad av Claude 26/12. Görs inte om |
+| 44 | spraklekar-leaves | Stövlar som går i torra höstlöv | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 45 | spraklekar-maracas | Två maracas | FINNS, från #765. Granskad av Claude 26/12. Görs inte om |
+| 46 | spraklekar-microwave | Mikrovågsugn med mat i | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 47 | spraklekar-scissors | Barnsax med runda spetsar som klipper papper | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 48 | spraklekar-seagull | Mås | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 49 | spraklekar-stream | Bäck som rinner mellan stenar | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 50 | spraklekar-tearing-paper | Två händer som river ett papper | FINNS, från #776. Granskad av Claude 26/12. Görs inte om |
+| 51 | spraklekar-tractor | Traktor | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 52 | spraklekar-trumpet | Trumpet | FINNS, från #765. Granskad av Claude 26/12. Görs inte om |
+| 53 | spraklekar-vacuum | Dammsugare | FINNS, från #765. Granskad av Claude 26/12. Görs inte om |
+| 54 | spraklekar-wind | Träd som böjer sig i blåsten | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 55 | spraklekar-woodpecker | Hackspett på en trädstam | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 56 | spraklekar-zipper | Dragkedja på en jacka, halvöppen | FINNS, från #776. Granskad av Claude 26/12. Görs inte om |
+| 57 | spraklekar-door-open | Dörr som står på glänt | SAKNAS. Görs nu |
 | 58 | spraklekar-surfboard | surfboard (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
 | 59 | spraklekar-hairbrush | hairbrush (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
 | 60 | spraklekar-shoelace | shoelace (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
@@ -211,4 +211,4 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. Efter ja: en ZIP med WebP-filerna och ett manifest med filnamn och sha256.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** filerna till bild 1–10, som är gjorda men inte lämnade. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.
+Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** bild 2–10, vars original är borta, och bild 57. Sedan 58 och framåt. Bild 1 och 36–56 finns redan. **Lämna filerna samma dag de görs**, så att de inte försvinner igen. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.
