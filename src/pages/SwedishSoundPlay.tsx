@@ -1,3 +1,4 @@
+import SpeechSpeedControl from "@/components/SpeechSpeedControl";
 import RoundUndoButton from "@/components/RoundUndoButton";
 import { NEW_WORD_UNDO_MS, useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
@@ -22,6 +23,7 @@ function wordIllustration(language: "sv" | "en", word: string): string | undefin
   const conceptId = soundPlayWordPictureIds[language][word];
   return conceptId ? soundPlayIllustration(conceptId) : undefined;
 }
+import { CountWordTiles } from "@/components/CountWordTiles";
 import { SoundPictureLabel } from "@/components/SoundPictureLabel";
 import { Button } from "@/components/ui/button";
 
@@ -643,16 +645,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               <p aria-hidden="true" className="p-2 text-[1.875rem] font-black leading-snug text-black [overflow-wrap:anywhere] sm:text-[2.34375rem]">
                 {revealedAnswer.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
               </p>
-            ) : <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 p-2 text-[1.875rem] font-black leading-snug sm:text-[2.34375rem]`}>
-              {revealedAnswer.parts.map((part,partIndex) => (
-                <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-1.5">
-                  {partIndex>0 && <span className="shrink-0 font-black text-purple-950">|</span>}
-                  <span className={"min-w-0 max-w-full [overflow-wrap:anywhere] rounded-lg border border-purple-300 px-2 py-1 font-black " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex%4]}>
-                    {part}
-                  </span>
-                </span>
-              ))}
-            </div>}
+            ) : <CountWordTiles parts={revealedAnswer.parts} />}
             <strong aria-hidden="true" className="mt-2 inline-block px-4 py-1 text-[1.875rem] font-black leading-snug tabular-nums [-webkit-text-stroke:0.025em_#3b0764] sm:text-[2.25rem]" style={{backgroundImage:"linear-gradient(90deg,#e53935 0%,#f57c00 18%,#d5a000 33%,#27983e 48%,#008fa8 64%,#385be0 80%,#a33bd0 100%)",backgroundClip:"text",WebkitBackgroundClip:"text",backgroundOrigin:"content-box",color:"transparent"}}>{revealedAnswer.countLabel}</strong>
           </div>
         ) : showCountHint ? (
@@ -700,11 +693,14 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </>}
           </p>
         </div>
+        <div className="sound-play-hear-group">
         <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round, true)}
           className="flex min-h-[var(--hear-height)] self-stretch items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
           <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : replayLabel}</span>
         </button>
+        <SpeechSpeedControl language={language} taskKey={round.slice(0, 2).join("|") + round[2].join("|")} />
+        </div>
         <div className="sound-play-next-pair grid w-full min-w-0 max-w-[216px] grid-cols-2 items-stretch self-stretch justify-self-start">
           <Button ref={nextButtonRef} onClick={next} title={nextLabel} className="relative mx-auto flex h-full min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
             <span ref={nextTextRef} aria-hidden="true" className="text-xs font-black sm:text-sm" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{nextLabel}</span>
@@ -749,7 +745,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div> : <div className="sound-play-answer-area sound-play-picture-grid grid gap-x-2 gap-y-1 sm:gap-x-3 sm:gap-y-1.5 w-full">{round[2].map(word =>
           <div key={word} className="sound-play-picture-option min-w-0">
-          <button disabled={solved} onClick={() => choose(word)} className="sound-play-picture-card relative flex min-h-32 min-w-0 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-teal-800 bg-white px-1 py-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl"
+          <button disabled={solved} onClick={() => choose(word)} className="sound-play-picture-card relative flex min-h-32 min-w-0 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-purple-100 bg-white px-1 py-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl"
             aria-label={concealAnswers && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "picture") : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",

@@ -312,7 +312,9 @@ test('the write step is closed unless every condition holds', async () => {
 test('the automatic runs stay behind the switch, and the workflow is read-only and keeps the token in one step', () => {
   const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/clue-draft-intake.yml'), 'utf8');
   const trigger = workflow.slice(workflow.indexOf('\non:'), workflow.indexOf('\npermissions:'));
-  assert.doesNotMatch(trigger, /push|pull_request|repository_dispatch/);
+  assert.doesNotMatch(trigger, /pull_request|repository_dispatch/);
+  // Only main itself may wake it: a push anywhere else never starts the receiver.
+  assert.equal(trigger.match(/push:[^]*?(?=\n  \w)/)[0], 'push:\n    branches: [main]');
   assert.match(workflow, /\n  plan:\n[^]*?\n    if: >-\n      \(github\.event_name == 'workflow_dispatch' \|\| vars\.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true'\) &&/);
   assert.doesNotMatch(workflow, /:\s*write\b|write-all|continue-on-error|pull_request_target/);
   const [plan, open] = workflow.split('\n  open-pr:');

@@ -6,12 +6,13 @@ import {answerMatches} from '@/content/answers';
 import {getHintInLanguage} from '@/utils/hintLanguageHelper';
 import {formatHintText} from '@/content/hintOrthography';
 import type {ContentLanguage} from '@/content/validation';
+import {reviewedOrApprovedClues} from './helpers/approvedClues';
 const entries=new Map(publishedCatalog.entries.map(e=>[e.entryId,e]));
 const words=new Map((Object.keys(publishedCatalog.languageVariants) as ContentLanguage[]).flatMap(l=>publishedWords(l)).map(w=>[w.entryId,w]));
 for(const row of source.rows)it('keeps context and reviewed Danish clues for '+row.entryId,()=>{
  const entry=entries.get(row.entryId)!;const change=source.changes.find(c=>c.entryId===row.entryId);const expected=change?.after??row.pair;
  expect(entry.displayWord).toBe(row.answer);expect(entry.acceptedAnswers).toEqual(row.acceptedAnswers);expect(entry.categoryIds).toEqual(row.categoryIds);
- expect(entry.hint).toBe(formatHintText(row.original.hint,entry.language));expect(entry.vagueHint).toBe(formatHintText(row.original.vagueHint,entry.language));expect(exerciseHint(publishedCatalog,entry,'da')).toEqual(expected);
+ expect({hint:entry.hint,vagueHint:entry.vagueHint}).toEqual(reviewedOrApprovedClues(entry,row.original));expect(exerciseHint(publishedCatalog,entry,'da')).toEqual(expected);
  const result=getHintInLanguage(words.get(row.entryId)!,entry.language,'da');expect(result.translationAvailable).toBe(true);
  expect(result.hint).toBe(formatHintText(expected.hint,'da'));expect(result.vagueHint).toBe(formatHintText(expected.vagueHint,'da'));
  expect(expected.hint).not.toBe(expected.vagueHint);expect(row.exactDanishSongEquivalent).toBe(false);

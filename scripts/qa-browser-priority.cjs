@@ -144,6 +144,25 @@ function compare(base, candidate) {
   return {blocking: priorities.P1 > 0 || priorities.P2 > 0, priorities, resolved, newPassing, findings};
 }
 
+// When every candidate test passed on its first attempt, no result of the same
+// tests on the base can block: each comparison is equal, resolved or new and
+// passing. Only then may the identical run against the base app be left out.
+// One failure, retry or skipped test makes the base run necessary.
+function cleanCandidate(candidate) {
+  return candidate.size > 0 && [...candidate.values()].every(value => value.expectedStatus === 'passed' &&
+    value.attempts.length === 1 && value.attempts[0].status === 'passed');
+}
+
+function recordClean(candidateFile, output) {
+  const candidate = inventory(candidateFile);
+  if (!cleanCandidate(candidate)) return false;
+  const result = {blocking: false, priorities: {P1: 0, P2: 0, P3: 0, P4: 0}, resolved: [], newPassing: [], findings: [],
+    baseRun: 'not needed: every candidate test passed on its first attempt', candidateTests: candidate.size};
+  fs.writeFileSync(output, JSON.stringify(result, null, 2));
+  console.log(`Browser QA priority: all ${candidate.size} candidate tests passed; base run not needed`);
+  return true;
+}
+
 function run([baseFile, candidateFile, output]) {
   try {
     assert(baseFile && candidateFile && output, 'Usage: qa-browser-priority.cjs base.json candidate.json output.json');
@@ -196,11 +215,22 @@ function selfTest() {
     "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('different')\nExpected: visible\nError: element(s) not found",
   ]}]};
   assert.equal(compare(result(failedBase), result(changedLocator)).priorities.P2, 1);
-  console.log('11 browser priority assertions passed');
+  assert.equal(cleanCandidate(result(pass)), true);
+  for (const base of [pass, fail, {expectedStatus: 'passed', attempts: [{status: 'skipped', reasons: []}]}]) {
+    assert.equal(compare(result(base), result(pass)).blocking, false);
+  }
+  assert.equal(compare(new Map(), result(pass)).blocking, false);
+  assert.equal(cleanCandidate(new Map()), false);
+  assert.equal(cleanCandidate(result(fail)), false);
+  assert.equal(cleanCandidate(result({expectedStatus: 'passed', attempts: [{status: 'skipped', reasons: []}]})), false);
+  assert.equal(cleanCandidate(result({expectedStatus: 'failed', attempts: [{status: 'passed', reasons: []}]})), false);
+  assert.equal(cleanCandidate(result({expectedStatus: 'passed', attempts: [...fail.attempts, ...pass.attempts]})), false);
+  console.log('20 browser priority assertions passed');
 }
 
-module.exports = {compare, diagnosticSignature, inventory, normalizeReason};
+module.exports = {cleanCandidate, compare, diagnosticSignature, inventory, normalizeReason};
 if (require.main === module) {
   if (process.argv.length === 2) selfTest();
+  else if (process.argv[2] === '--clean') process.exitCode = recordClean(process.argv[3], process.argv[4]) ? 0 : 3;
   else run(process.argv.slice(2));
 }

@@ -1,3 +1,4 @@
+import SpeechSpeedControl from "@/components/SpeechSpeedControl";
 import RoundWordActions from "@/components/RoundWordActions";
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -235,6 +236,7 @@ function BeginnerSoundPlaySession({
           className="flex min-h-12 items-center gap-2 rounded-full bg-sky-500 px-4 font-extrabold text-white shadow-md hover:bg-sky-600">
           <Volume2 size={20} aria-hidden="true" /> {english ? "Listen" : "Hör"}
         </button>
+        <SpeechSpeedControl language={english ? "en" : "sv"} taskKey={current.clue} />
       </div>
       {audioIssue && <p role="alert" className="mt-2 text-sm">{audioIssue}</p>}
     </div>

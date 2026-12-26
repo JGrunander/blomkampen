@@ -27,6 +27,12 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same PR makes the older run worthless. Runs on main and
+# manual runs are never cancelled.
+concurrency:
+  group: blomkampen-qa-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   risk-classification:
     runs-on: ubuntu-latest
@@ -233,10 +239,10 @@ jobs:
         run: node --test scripts/ui-text-policy.test.cjs
 
       - name: Test clue draft receiver contracts
-        run: node --test scripts/clue-draft-receiver.test.cjs scripts/clue-publication.test.cjs
+        run: node --test scripts/clue-draft-receiver.test.cjs scripts/clue-publication.test.cjs scripts/klocka.test.cjs
 
       - name: Test browser shard assignment
-        run: node --test scripts/qa-browser-shards.test.cjs
+        run: node --test scripts/qa-browser-shards.test.cjs scripts/qa-merge-unit-reports.test.cjs scripts/qa-fast-workflow.test.cjs
 
       - name: Test central publication contracts (read-only fixtures)
         run: node --test scripts/central-publication.test.cjs scripts/central-publication-live.test.cjs scripts/central-image-adoption.test.cjs scripts/central-image-promotion.test.cjs scripts/central-image-rebase.test.cjs scripts/central-historical-dela.test.cjs scripts/central-image-production.test.cjs scripts/central-general-production.test.cjs
@@ -296,19 +302,19 @@ jobs:
 
       - name: Verify beginner game on both routes
         if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
-        run: npx playwright test e2e/svBeginnerActivation.spec.ts
+        run: npx playwright test e2e/svBeginnerActivation.spec.ts --workers=2
         env:
           E2E_PRODUCTION: '1'
 
       - name: Run targeted Swedish sound-play browser tests on both routes
         if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
-        run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts e2e/svRemovePartActivation.spec.ts e2e/objectSoundVariation.spec.ts
+        run: npx playwright test e2e/svFiveSentenceActivation.spec.ts e2e/svEndingActivation.spec.ts e2e/svRhymeActivation.spec.ts e2e/svOddOnsetActivation.spec.ts e2e/svMemoryActivation.spec.ts e2e/svRemovePartActivation.spec.ts e2e/objectSoundVariation.spec.ts --workers=2
         env:
           E2E_PRODUCTION: '1'
 
       - name: Verify Finnish count tasks on both routes
         if: needs.risk-classification.outputs.scope != 'native-clues' && needs.risk-classification.outputs.scope != 'picture-label-css'
-        run: npx playwright test e2e/fiReviewedCountActivation.spec.ts e2e/fiReviewedChallengeActivation.spec.ts
+        run: npx playwright test e2e/fiReviewedCountActivation.spec.ts e2e/fiReviewedChallengeActivation.spec.ts --workers=2
         env:
           E2E_PRODUCTION: '1'
 
@@ -352,13 +358,96 @@ jobs:
         run: npm run content:test-sync
 
 
-  full-regression:
+  # The unit tests run in parallel: the candidate and its exact base, two parts
+  # each. full-regression joins the parts, proves that no file is missing or ran
+  # twice, and compares them exactly as before.
+  unit-tests:
+    name: unit-tests (${{ matrix.side }} ${{ matrix.part }})
     needs: risk-classification
     env:
       QA_SCOPE: ${{ needs.risk-classification.outputs.scope }}
+      QA_UNIT_PARTS: ${{ (needs.risk-classification.outputs.scope == 'native-clues' || needs.risk-classification.outputs.scope == 'picture-label-css') && '1' || '2' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [candidate, base]
+        part: ${{ fromJSON((needs.risk-classification.outputs.scope == 'native-clues' || needs.risk-classification.outputs.scope == 'picture-label-css') && '[1]' || '[1,2]') }}
+    steps:
+      - name: Check out candidate
+        uses: actions/checkout@v4
+
+      - name: Check out exact base
+        if: matrix.side == 'base'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.risk-classification.outputs.base }}
+          path: regression-base
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Run one part of the unit tests
+        env:
+          SIDE: ${{ matrix.side }}
+          PART: ${{ matrix.part }}
+          BASE: ${{ needs.risk-classification.outputs.base }}
+          CANDIDATE: ${{ needs.risk-classification.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          if [ "$SIDE" = base ]; then
+            test "$(git -C regression-base rev-parse HEAD)" = "$BASE"
+            mv regression-base "$RUNNER_TEMP/regression-base"
+            cd "$RUNNER_TEMP/regression-base"
+          fi
+          npm ci
+          npm run content:build
+          args=()
+          if [ "$QA_SCOPE" = native-clues ]; then
+            args=(src/test/contentCatalog.test.ts src/test/sharedGame.test.ts src/test/ordinaryCrossLanguageRuntimeHints.test.ts)
+          elif [ "$QA_SCOPE" = picture-label-css ]; then
+            args=(src/test/soundPictureSyllables.test.tsx src/test/soundChallengeAnswerPrivacy.test.tsx src/test/gameScreenFit.test.tsx src/test/soundPlayLayoutFeedback.test.tsx)
+          fi
+          set +e
+          npm test -- "${args[@]}" --shard="$PART/$QA_UNIT_PARTS" --reporter=json --outputFile="$RUNNER_TEMP/vitest-part-$PART.json"
+          status=$?
+          set -e
+          test "$status" -le 1
+          if [ "$QA_SCOPE" = picture-label-css ] && [ "$SIDE" = candidate ]; then test "$status" -eq 0; fi
+          test -s "$RUNNER_TEMP/vitest-part-$PART.json"
+
+      - name: Upload this part
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-part-${{ matrix.side }}-${{ matrix.part }}
+          path: ${{ runner.temp }}/vitest-part-${{ matrix.part }}.json
+          if-no-files-found: error
+
+  full-regression:
+    needs: [risk-classification, unit-tests]
+    # Runs also after a failed part, so that a missing part is a visible failure
+    # and never a skipped check.
+    if: ${{ !cancelled() }}
+    env:
+      QA_SCOPE: ${{ needs.risk-classification.outputs.scope }}
+      QA_UNIT_PARTS: ${{ (needs.risk-classification.outputs.scope == 'native-clues' || needs.risk-classification.outputs.scope == 'picture-label-css') && '1' || '2' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Require every unit test part
+        env:
+          RISK_RESULT: ${{ needs.risk-classification.result }}
+          PARTS_RESULT: ${{ needs.unit-tests.result }}
+        run: |
+          test "$RISK_RESULT" = success
+          test "$PARTS_RESULT" = success
+
       - name: Check out repository
         uses: actions/checkout@v4
 
@@ -374,22 +463,31 @@ jobs:
       - name: Validate candidate content (P1)
         run: npm run content:build
 
-      - name: Run unit tests and retain complete report
+      - name: Fetch candidate unit test parts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: unit-part-candidate-*
+          path: ${{ runner.temp }}/unit-candidate
+          merge-multiple: true
+
+      - name: Fetch base unit test parts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: unit-part-base-*
+          path: ${{ runner.temp }}/unit-base
+          merge-multiple: true
+
+      - name: Join candidate unit tests and retain complete report
         id: candidate-unit
         run: |
-          set +e
+          set -euo pipefail
           args=()
           if [ "$QA_SCOPE" = native-clues ]; then
             args=(src/test/contentCatalog.test.ts src/test/sharedGame.test.ts src/test/ordinaryCrossLanguageRuntimeHints.test.ts)
           elif [ "$QA_SCOPE" = picture-label-css ]; then
             args=(src/test/soundPictureSyllables.test.tsx src/test/soundChallengeAnswerPrivacy.test.tsx src/test/gameScreenFit.test.tsx src/test/soundPlayLayoutFeedback.test.tsx)
           fi
-          npm test -- "${args[@]}" --reporter=json --outputFile=vitest-report.json
-          status=$?
-          set -e
-          test "$status" -le 1
-          if [ "$QA_SCOPE" = picture-label-css ]; then test "$status" -eq 0; fi
-          test -s vitest-report.json
+          node scripts/qa-merge-unit-reports.cjs "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/unit-candidate" "$QA_UNIT_PARTS" vitest-report.json "${args[@]}"
 
       - name: Resolve comparison base
         id: baseline
@@ -410,25 +508,22 @@ jobs:
           path: regression-base
           persist-credentials: false
 
+      # The base tests themselves ran in the unit-tests (base) jobs. The step name
+      # is part of the evidence that central publication requires.
       - name: Run identical unit tests on base
+        env:
+          BASE: ${{ steps.baseline.outputs.sha }}
         run: |
+          set -euo pipefail
+          test "$(git -C regression-base rev-parse HEAD)" = "$BASE"
           mv regression-base "$RUNNER_TEMP/regression-base"
-          cd "$RUNNER_TEMP/regression-base"
-          npm ci
-          npm run content:build
-          set +e
           args=()
           if [ "$QA_SCOPE" = native-clues ]; then
             args=(src/test/contentCatalog.test.ts src/test/sharedGame.test.ts src/test/ordinaryCrossLanguageRuntimeHints.test.ts)
           elif [ "$QA_SCOPE" = picture-label-css ]; then
             args=(src/test/soundPictureSyllables.test.tsx src/test/soundChallengeAnswerPrivacy.test.tsx src/test/gameScreenFit.test.tsx src/test/soundPlayLayoutFeedback.test.tsx)
           fi
-          npm test -- "${args[@]}" --reporter=json --outputFile=vitest-report.json
-          status=$?
-          set -e
-          test "$status" -le 1
-          test -s vitest-report.json
-          node -e 'const r=require("./vitest-report.json"); console.log("Base tests:",r.numTotalTests,"suites:",r.testResults?.length); if(!r.numTotalTests || !r.testResults?.length) process.exit(1)'
+          node scripts/qa-merge-unit-reports.cjs "$RUNNER_TEMP/regression-base" "$RUNNER_TEMP/regression-base" "$RUNNER_TEMP/unit-base" "$QA_UNIT_PARTS" "$RUNNER_TEMP/regression-base/vitest-report.json" "${args[@]}"
 
       - name: Compare complete regression reports and classify P1–P4
         id: regression-comparison
@@ -526,6 +621,14 @@ jobs:
           if [ "$QA_SCOPE" = native-clues ] || [ "$QA_SCOPE" = picture-label-css ]; then test "$status" -eq 0; fi
           test -s "candidate-playwright-${{ matrix.shard }}.json"
           if [ -d test-results ]; then mv test-results "candidate-test-results-${{ matrix.shard }}"; fi
+          # Only the complete scope: if every test passed on the first attempt, no
+          # base result can turn it into a regression, so the base run is skipped.
+          clean=false
+          if [ "$QA_SCOPE" = full ] && node scripts/qa-browser-priority.cjs --clean "candidate-playwright-${{ matrix.shard }}.json" "browser-qa-follow-up-${{ matrix.shard }}.json"; then
+            clean=true
+            echo "Every browser test passed on the first attempt; the base run could not change the result and was skipped." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "clean=$clean" >> "$GITHUB_OUTPUT"
 
       - name: Resolve exact browser comparison base
         id: browser-base
@@ -547,18 +650,28 @@ jobs:
 
       - name: Install exact base dependencies
         working-directory: browser-base
-        run: npm ci
+        env:
+          CLEAN: ${{ steps.candidate-browser.outputs.clean }}
+        run: |
+          if [ "$CLEAN" = true ]; then echo 'Not needed: every candidate test passed on the first attempt.'; exit 0; fi
+          npm ci
 
       - name: Build exact PR base app
         working-directory: browser-base
-        run: npm run build
+        env:
+          CLEAN: ${{ steps.candidate-browser.outputs.clean }}
+        run: |
+          if [ "$CLEAN" = true ]; then echo 'Not needed: every candidate test passed on the first attempt.'; exit 0; fi
+          npm run build
 
       - name: Run identical browser shard against exact PR base app
         id: base-browser
         env:
           BASE_PORT: 8082
           QA_IMPACT_SIDE: before
+          CLEAN: ${{ steps.candidate-browser.outputs.clean }}
         run: |
+          if [ "$CLEAN" = true ]; then echo 'Not needed: every candidate test passed on the first attempt.'; exit 0; fi
           cd browser-base
           npm run preview -- --host 127.0.0.1 --port "$BASE_PORT" > "$RUNNER_TEMP/base-preview-${{ matrix.shard }}.log" 2>&1 &
           server_pid=$!
@@ -583,7 +696,10 @@ jobs:
           if [ -d test-results ]; then mv test-results "base-test-results-${{ matrix.shard }}"; fi
 
       - name: Compare exact base and candidate browser results as P1–P4
+        env:
+          CLEAN: ${{ steps.candidate-browser.outputs.clean }}
         run: |
+          if [ "$CLEAN" = true ]; then echo 'Not needed: every candidate test passed on the first attempt.'; exit 0; fi
           node scripts/qa-browser-priority.cjs "base-playwright-${{ matrix.shard }}.json" "candidate-playwright-${{ matrix.shard }}.json" "browser-qa-follow-up-${{ matrix.shard }}.json"
 
       - name: Upload complete browser comparison evidence

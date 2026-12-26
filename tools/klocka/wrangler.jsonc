@@ -1,0 +1,10 @@
+{
+  // Separate from the game. The secret GITHUB_CLOCK_TOKEN is set by the owner in
+  // Cloudflare: a fine-grained token for this repository only, Actions read and write.
+  "name": "blomkampen-klocka",
+  "main": "index.mjs",
+  "compatibility_date": "2026-11-09",
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["*/15 * * * *"] }
+}

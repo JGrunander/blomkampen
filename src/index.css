@@ -1736,12 +1736,14 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   align-self: stretch;
 }
 .sound-picture-label {
-  --sound-label-size: 1.4rem;
+  /* One line per word: larger text, unchanged card height. */
+  --sound-label-size: 1.61rem;
+  --sound-label-space: 3.36rem;
   display: grid;
   position: relative;
   place-items: center;
   width: 100%;
-  min-height: calc(var(--sound-label-size) * 2.4);
+  min-height: var(--sound-label-space);
   margin-top: .375rem;
   font-size: var(--sound-label-size);
   font-weight: 800;
@@ -1750,9 +1752,16 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 }
 .sound-picture-label-text {
   max-width: 100%;
+  white-space: nowrap;
+}
+.sound-picture-label[data-sentence="true"] {
+  --sound-label-size: 1.4rem;
+}
+.sound-picture-label[data-sentence="true"] .sound-picture-label-text {
+  white-space: normal;
   overflow-wrap: anywhere;
 }
-.sound-picture-label[data-compact="true"] .sound-picture-label-text {
+.sound-picture-label[data-sentence="true"][data-compact="true"] .sound-picture-label-text {
   font-size: calc(var(--sound-label-size) - 1.4px);
 }
 .sound-picture-label-measure {
@@ -1761,18 +1770,32 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   width: max-content;
   white-space: nowrap;
 }
-.sound-picture-label-measure::before {
+.sound-picture-label-measure > span {
+  display: inline-block;
+  white-space: pre;
+}
+.sound-picture-label-measure > span::before {
   content: attr(data-text);
+}
+/* A long word on two lines keeps the card's fixed height. */
+.sound-picture-label[data-lines="2"] {
+  line-height: 1.04;
+}
+.sound-picture-line {
+  display: block;
+}
+.sound-picture-line[data-hyphen]::after {
+  content: "-";
 }
 .sound-picture-syllable {
   display: inline-block;
   max-width: 100%;
 }
-.sound-picture-label-text:has(> .sound-picture-syllable + .sound-picture-syllable) {
+.sound-picture-label-text[data-colored] {
   color: #000000;
   white-space: nowrap;
 }
-.sound-picture-label[data-compact="true"] .sound-picture-label-text:has(> .sound-picture-syllable + .sound-picture-syllable) {
+.sound-picture-label[data-sentence="true"][data-compact="true"] .sound-picture-label-text[data-colored] {
   white-space: normal;
 }
 
@@ -1780,11 +1803,16 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   margin-inline-end: 0.063em;
 }
 
-.sound-picture-syllable:nth-child(even) {
+.sound-picture-syllable[data-even],
+:not(.sound-picture-label-text, .sound-picture-line) > .sound-picture-syllable:nth-child(even) {
   color: #087c4e;
 }
 @container sound-play (min-width: 25rem) {
   .sound-picture-label {
+    --sound-label-size: 1.81125rem;
+    --sound-label-space: 3.78rem;
+  }
+  .sound-picture-label[data-sentence="true"] {
     --sound-label-size: 1.575rem;
   }
 }
@@ -1886,7 +1914,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   gap: clamp(4px, 1vw, 10px);
 }
-.sound-play-compact-actions > button {
+.sound-play-compact-actions > button,
+.sound-play-hear-group > button:first-child {
   min-height: var(--hear-height);
   padding-inline: clamp(6px, 2vw, 20px);
 }
@@ -2602,10 +2631,19 @@ button.round-graphite:hover { background: #373841; color: white; }
   align-items:center;
   justify-content:center;
   width:100%;
-  gap:clamp(10px,2.4vw,25px);
+  gap:clamp(48px,10.2vw,116px);
   margin-block:auto;
 }
 .word-game-shell[data-sign-tablet-layout] .sign-character.sign-character { margin-inline:0; }
+/* The flower is drawn in the middle half of its own box. Take away the empty
+   quarter on each side, so the answer has the same distance to the hand and to
+   the flower that is seen (owner decision 23 December, #731 8011010097). */
+.word-game-shell[data-sign-tablet-layout][data-screen-layout="large"] .sign-flower-row > .sign-flower-wrap.flower-canvas-wrap {
+  margin-inline:calc(-47.5px * var(--fit-flower-scale));
+}
+@media (max-width:767px) {
+  .word-game-shell[data-sign-tablet-layout] .sign-flower-row > .sign-flower-wrap.flower-canvas-wrap { margin-inline:-53px; }
+}
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer {
   --sign-answer-width:2.25rem;
   --sign-answer-height:2.625rem;
@@ -2618,7 +2656,7 @@ button.round-graphite:hover { background: #373841; color: white; }
 }
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-label {
   position:absolute;
-  bottom:calc(100% + 6px);
+  bottom:calc(100% + 18px);
   left:50%;
   transform:translateX(-50%);
   color:hsl(var(--foreground));
@@ -2635,31 +2673,22 @@ button.round-graphite:hover { background: #373841; color: white; }
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-sign-round-answer] > .contents > div {
   padding:0;
 }
-.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) {
+/* Typing (owner decision 26 December): exactly the letter well of the main game,
+   only in the agreed smaller size. Its look lives in WordDisplay.css. */
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well {
   width:var(--sign-answer-width); height:var(--sign-answer-height);
   min-width:0; min-height:0; margin:0;
-  display:grid; place-items:center;
-  border:3px dashed #c49321;
-  border-radius:18px;
-  background:#fffaf0;
-  box-shadow:0 3px 8px #94641412;
-  overflow:visible;
 }
-.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well::before,
-.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well::after { content:none; }
-.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well,[data-sign-drop-slot]) > span {
-  font-size:1.75rem; line-height:1; font-weight:750;
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well > span {
+  font-size:1.75rem; line-height:1;
 }
-.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well--empty > span,
-.word-game-shell[data-sign-tablet-layout] .sign-drop-placeholder {
-  color:#a16c08; -webkit-text-fill-color:#a16c08; -webkit-text-stroke:0;
+/* Dragging has its own round target, centred on the same point. */
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer:has([data-sign-drop-slot]) {
+  --sign-answer-width:var(--sign-answer-height);
 }
-.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host :is(.word-letter-well--filled,[data-filled="true"]) {
-  border-style:solid; border-color:#4ca477; background:#eaf8ed;
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .sign-drop-target {
+  width:var(--sign-answer-height); height:var(--sign-answer-height);
 }
-.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-highlighted="true"] { border-color:#147d89; background:#dff8f7; }
-.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host [data-revealed="true"] { border-style:solid; }
-
 .word-game-shell[data-sign-tablet-layout] .game-area.game-area { margin-top:0; gap:4px; }
 .word-game-shell[data-sign-tablet-layout] .word-game-play-area { width:100%; max-width:100%; }
 .word-game-shell[data-sign-tablet-layout] :is([data-drag-keyboard],[data-game-keyboard]) { width:100%; max-width:100%; }
@@ -2699,3 +2728,266 @@ button.round-graphite:hover { background: #373841; color: white; }
   .word-game-shell[data-sign-tablet-layout] [data-drag-keyboard] [data-drag-keys] > div > div,
   .word-game-shell[data-sign-tablet-layout] [data-game-keyboard] [data-testid="letter-row"] > div > button:first-child { height:calc(clamp(52px,7.7dvh,72px) * var(--sign-key-scale)) !important; }
 }
+
+/* Hand alphabet, drag and drop: a round target with the main game's question
+   mark. It glows in the same gold for every letter held over it and shows no
+   result colour, so it never tells whether the letter is right. */
+/* Phones (owner decision 26 December): heading and answer box are one group. It
+   floats midway between the pictures above and the keyboard panel below, which
+   keep their places. Empty first items give the group the same gap on both sides. */
+.word-game-shell .game-content .sign-answer-group { display:flex; flex:none; flex-direction:column; align-items:center; gap:12px; }
+.word-game-shell .game-content .sign-answer-group > * { margin-block:0; }
+.word-game-shell .game-content:has(.sign-answer-group) > .hint-flower-group.hint-flower-group { flex:0 0 auto !important; margin-bottom:0; }
+.word-game-shell .game-content:has(.sign-answer-group) > .word-game-play-area { flex:1 0 auto; }
+.word-game-shell .word-game-play-area > .game-area.game-area:has(.sign-answer-group) { flex:1 0 auto; margin-top:0; }
+.word-game-shell .game-area:has(.sign-answer-group) > [data-drag-keyboard] { flex:1 0 auto; }
+.word-game-shell .game-area.game-area:has(> .sign-answer-group),
+.word-game-shell .game-area [data-drag-keyboard]:has(> .sign-answer-group) { justify-content:space-between; gap:12px; }
+.word-game-shell .game-area:has(> .sign-answer-group)::before,
+.word-game-shell .game-area [data-drag-keyboard]:has(> .sign-answer-group)::before { content:""; flex:none; height:0; }
+.word-game-shell .game-area:has(> .sign-answer-group) > [data-game-keyboard] { margin-top:0 !important; }
+/* The drag panel is drawn a little above its own box. */
+.word-game-shell .game-area [data-drag-keyboard]:has(> .sign-answer-group) > :last-child { margin-top:11px; }
+.sign-drop-target {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  width:3rem;
+  height:3rem;
+  border:3px dashed #c49321;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 62%,#fffef4 0%,#fff0bd 48%,#fdf3d6 78%);
+  box-shadow:0 3px 8px #94641422,inset 0 0 10px #ffe49f;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.sign-drop-target > span,
+.sign-drop-target > span.text-success { font-size:1.625rem; line-height:1; font-weight:700; color:#43205d; }
+.sign-drop-target > .sign-drop-placeholder.sign-drop-placeholder {
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:1.15px #c8a052;
+}
+.sign-drop-target[data-over="true"] {
+  border-color:#a9760c;
+  background:radial-gradient(circle at 50% 60%,#fffbe6 0%,#ffe39a 80%);
+  box-shadow:0 0 0 6px #efbf5255,0 0 16px 6px #ffe08a99;
+}
+.sign-drop-target:is([data-filled="true"],[data-revealed="true"]) { border-style:solid; }
+/* Only the letter is lifted from the keyboard; the light rim keeps it readable. */
+.sign-dragged-letter {
+  display:block;
+  line-height:1;
+  font-weight:800;
+  color:#43205d;
+  text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 8px #fff,0 5px 8px #94641466;
+}
+/* A hand shows that the letter is held; it sits below the letter, never on it. */
+.sign-dragged-letter { position:relative; }
+.sign-dragging-hand {
+  position:absolute;
+  left:68%;
+  top:66%;
+  width:2.25rem;
+  height:2.25rem;
+  fill:#fff;
+  stroke:#43205d;
+  stroke-width:1.8;
+  filter:drop-shadow(0 2px 3px #43205d33);
+}
+@media (prefers-reduced-motion: reduce) { .sign-drop-target { transition:none; } }
+
+/* Språklekar (A29, owner decisions 19 and 25 December): the exercise comes first
+   and the flower is a small companion, 40 % smaller including its space. The main
+   game and the beginner game keep their own flower. */
+.word-game-shell[data-game-mode="sound"] [data-answer-kind="pictures"] .sound-play-flower { zoom: .6; }
+
+/* The pictures use the space this frees. Low landscape phones keep their size. */
+@media (min-height: 501px) {
+  .word-game-shell.word-game-shell[data-game-mode="sound"] .sound-play-picture-option .sound-play-picture-art.sound-play-picture-art { width: 96%; }
+}
+@media (min-width: 768px) and (min-height: 500px) {
+  .word-game-shell.word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-option .sound-play-picture-art.sound-play-picture-art { max-width: clamp(9.5625rem, 21.25vh, 16.25rem); }
+}
+
+/* Zoom first; what it leaves over is shared equally between flower, question,
+   buttons and answers. The answers stay anchored at the bottom.
+   Counting rounds keep their approved layout. */
+.word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="pictures"] {
+  justify-content: space-between;
+  padding-block-start: 0;
+}
+.word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="pictures"] > * {
+  margin-block: 0;
+}
+
+/* Hör and Nästa are centred together. Feedback and Ångra have their own places
+   on either side, so nothing moves under a finger when they appear. */
+.game-content.game-content [data-sound-play][data-answer-kind="pictures"] > .sound-play-compact-actions {
+  grid-template-columns: minmax(0, 1fr) auto clamp(66px, 18%, 104px) minmax(0, 1fr);
+}
+[data-answer-kind="pictures"] > .sound-play-compact-actions > .sound-play-next-pair { display: contents; }
+[data-answer-kind="pictures"] > .sound-play-compact-actions > .sound-play-next-pair > button { align-self: stretch; }
+[data-answer-kind="pictures"] > .sound-play-compact-actions > .sound-play-next-pair > :last-child:not(:first-child) { max-width: 104px; justify-self: start; }
+
+/* Larger screens (owner decision 25 December 22:37): words under the pictures
+   follow the screen height, at most 61 % above the size used until now
+   (1.575rem). Long words still shrink to one line, sentences are unchanged. */
+@media (min-width: 768px) and (min-height: 500px) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-picture-label[data-sentence="false"] {
+    --sound-label-size: clamp(1.81125rem, 4.4vh, 2.53575rem);
+    --sound-label-space: max(3.78rem, calc(var(--sound-label-size) * 2.3));
+  }
+}
+
+/* Standing phones: every card grows into the free height, same shape each round. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .sound-play-picture-option > .sound-play-picture-card { min-height: clamp(8rem, 23.5vh, 13rem); }
+}
+
+/* One shared card size for every Språklekar exercise with pictures. Large
+   screens give the cards the width and height the smaller flower left free;
+   the automatic zoom then fits the whole round. Small screens are already full. */
+@media (min-width: 768px) and (min-height: 500px) {
+  .word-game-shell.word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] [data-sound-play] > .sound-play-picture-grid.sound-play-picture-grid { width: 100%; max-width: 50rem; }
+}
+@media (min-width: 768px) and (min-height: 500px) and (orientation: portrait) {
+  .word-game-shell.word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-option .sound-play-picture-art.sound-play-picture-art { max-width: clamp(9.5625rem, 23vh, 18rem); }
+}
+
+/* Exercises that hide the words until the answer keep the same card size: the
+   room for the word is reserved, half above and half below the picture. */
+.sound-play-picture-card { --sound-card-word: 3.735rem; }
+@container sound-play (min-width: 25rem) { .sound-play-picture-card { --sound-card-word: 4.155rem; } }
+@media (min-width: 768px) and (min-height: 500px) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card { --sound-card-word: calc(max(3.78rem, clamp(1.81125rem, 4.4vh, 2.53575rem) * 2.3) + .375rem); }
+}
+.sound-play-picture-card:not(:has(.sound-picture-label))::before,
+.sound-play-picture-card:not(:has(.sound-picture-label))::after {
+  content: "";
+  flex: none;
+  height: calc(var(--sound-card-word) / 2);
+}
+
+/* Tall standing phones: the width is already full, so the question and the
+   Hör/Nästa row are enlarged into the free height and the cards reach almost
+   to the edge. Shorter phones (and Safari with its bars) keep their size. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play] > .sound-play-picture-grid.sound-play-picture-grid {
+    width: calc(100% + 14px);
+    max-width: none;
+    margin-inline: -7px;
+  }
+}
+@media (max-width: 767px) and (orientation: portrait) and (min-height: 690px) {
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > :is(.sound-play-task, .sound-play-compact-actions) { zoom: 1.12; }
+}
+@media (max-width: 767px) and (orientation: portrait) and (min-height: 760px) {
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > :is(.sound-play-task, .sound-play-compact-actions) { zoom: 1.28; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .sound-play-picture-option > .sound-play-picture-card { min-height: clamp(8rem, 25vh, 14rem); }
+}
+
+/* Standing tablets: the cards already fill the width, so only the question and
+   the Hör/Nästa row are zoomed into the free height. */
+@media (min-width: 768px) and (min-height: 900px) and (orientation: portrait) {
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > :is(.sound-play-task, .sound-play-compact-actions) { zoom: 1.4; }
+}
+@media (min-width: 1000px) and (min-height: 1200px) and (orientation: portrait) {
+  .word-game-shell.word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] [data-sound-play] > .sound-play-picture-grid.sound-play-picture-grid { max-width: none; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > :is(.sound-play-task, .sound-play-compact-actions) { zoom: 1.7; }
+}
+
+/* Lying phones: same layout, but every row is zoomed so the whole round is
+   visible without scrolling. The pictures and words keep the most room. */
+@media (orientation: landscape) and (max-height: 499px) {
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .game-content.game-content { gap: 4px; padding-top: 4px; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .title-menu-group { gap: 2px; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .game-title-row { zoom: .42 !important; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .menu-row { zoom: .82 !important; margin-bottom: 0; }
+  .word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .sound-play-flower { zoom: .3; }
+  .word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .game-content > [data-sound-play] { --sound-play-gap: 4px; padding-block: 0; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .sound-play-compact-actions { zoom: .8; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .sound-play-task { font-size: 21px; line-height: 1.15; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .sound-play-picture-option > .sound-play-picture-card { padding-block: 4px; border-radius: 1.1rem; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .sound-play-picture-option .sound-picture-label[data-sentence] { --sound-label-size: 1.5rem; --sound-label-space: 1.9rem; margin-top: 1px; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .sound-play-picture-option .sound-picture-label[data-sentence="true"] { --sound-label-size: 1.1rem; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .sound-play-picture-card.sound-play-picture-card { --sound-card-word: 1.96rem; }
+  .word-game-shell[data-game-mode="sound"][data-size-mode="auto"]:has([data-answer-kind="pictures"]) .sound-play-picture-replay.sound-play-picture-replay { min-height: 34px; padding-block: 2px; }
+}
+
+/* Lying large screens: height is what limits the cards. Wide cards almost never
+   need a second line, so its reserved room goes to the pictures instead. */
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card.sound-play-picture-card { --sound-card-word: calc(clamp(1.81125rem, 4.4vh, 2.53575rem) * 1.45 + .375rem); padding-block: 6px; }
+  .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card .sound-picture-label[data-sentence="false"] { --sound-label-space: calc(var(--sound-label-size) * 1.45); --sound-label-one-line: .62; }
+  .word-game-shell.word-game-shell[data-size-mode="auto"][data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-option .sound-play-picture-art.sound-play-picture-art { max-width: clamp(9.5625rem, 25.5vh, 19rem); }
+}
+
+/* Three zones (owner decisions 19 and 26 December): title and menu stay at the
+   top, the cards at the bottom. Flower, question and Hör row all float between
+   them, with the same visible gap everywhere. The empty first item gives the
+   flower a gap of its own; the negative margin removes the blank strip that the
+   flower drawing carries above its petals. */
+.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"]::before {
+  content: "";
+  flex: none;
+  height: 0;
+}
+.word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="pictures"] > :has(> .sound-play-flower) {
+  margin-block-start: -12px;
+}
+@media (max-width: 767px) {
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="pictures"] > :has(> .sound-play-flower) {
+    margin-block-start: -35px;
+  }
+}
+@media (orientation: landscape) and (max-height: 499px) {
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content > [data-sound-play][data-answer-kind="pictures"] > :has(> .sound-play-flower) {
+    margin-block-start: -19px;
+  }
+}
+
+/* Speaking speed (owner order 19 December, A28): a small word above an arrow, to
+   the right of Hör. No frame and no per cent while it is closed. */
+.sound-play-hear-group { display:flex; align-items:center; align-self:stretch; gap:2px; min-width:0; }
+.speech-speed-trigger {
+  display:inline-flex; flex:none; flex-direction:column; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px; padding:0 2px; border-radius:12px;
+  color:#4b2a63; font-size:11px; font-weight:700; line-height:1.1; vertical-align:middle;
+}
+.speech-speed-trigger svg { width:20px; height:20px; margin-top:-1px; }
+.speech-speed-trigger:focus-visible { outline:2px solid #1d4ed8; outline-offset:1px; }
+.speech-speed-menu.speech-speed-menu { width:min(17rem, calc(100vw - 20px)); padding:14px 16px; border:2px solid #d9c9ea; border-radius:20px; background:#fffdf7; color:#43205d; }
+.speech-speed-heading { display:flex; justify-content:space-between; font-weight:800; font-size:1rem; }
+.speech-speed-row { display:flex; align-items:center; gap:10px; font-size:1.75rem; line-height:1; }
+.speech-speed-row input { flex:1; min-width:0; height:44px; accent-color:#2f8fe6; }
+.speech-speed-keep { display:flex; align-items:center; gap:10px; min-height:44px; font-weight:600; }
+.speech-speed-keep input { width:22px; height:22px; accent-color:#2f8fe6; }
+.speech-speed-normal { width:100%; min-height:44px; border-radius:999px; background:#c9f5ef; font-weight:800; }
+.speech-speed-normal:disabled { opacity:.5; }
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-card-body.hint-card-body > p:has(.hint-category-prefix):has(> .speech-speed-trigger) { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 3px; }
+  .hint-card-body p:has(.hint-category-prefix) > .speech-speed-trigger { grid-area: 1 / 3; }
+}
+.speech-speed-row input:focus-visible { outline:2px solid #1d4ed8; border-radius:12px; }
+/* Room for the arrow: on phones the whole row keeps Rätt on the left and Ångra on
+   the right, so it is enlarged a little less. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > .sound-play-compact-actions { zoom: 1; }
+  .game-content.game-content [data-sound-play][data-answer-kind="pictures"] > .sound-play-compact-actions { grid-template-columns: minmax(0, 1fr) auto 62px minmax(0, 1fr); column-gap: 4px; }
+  .sound-play-hear-group > button:first-child { padding-inline: 10px; }
+  .sound-play-hear-group > button:first-child > span { overflow-wrap: break-word; }
+}
+@media (max-width: 767px) and (orientation: portrait) and (min-width: 380px) and (min-height: 690px) {
+  .word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="pictures"] > .sound-play-compact-actions { zoom: 1.12; }
+}
+@media (min-width: 768px) {
+  .game-hint-card .speech-speed-trigger { padding:0; font-size:10px; margin-inline-start:-2px; }
+}
+
+/* Undo is a round arrow, 20 % lower than Nästa. The invisible edge keeps it easy to hit. */
+.round-undo-button.round-undo-button.round-undo-button {
+  position:relative; flex:none; width:auto; min-width:0; max-width:none; height:80%; min-height:0; aspect-ratio:1; padding:0; align-self:center !important; justify-self:start;
+}
+.round-undo-button::before { content:""; position:absolute; inset:-6px; border-radius:50%; }
+.main-keyboard-controls > .round-word-actions > .round-undo-button.round-undo-button { height:calc(var(--control-height) * .8); min-width:0; padding:0; }
+.main-keyboard-controls .round-undo-button::before { inset:-9px; }

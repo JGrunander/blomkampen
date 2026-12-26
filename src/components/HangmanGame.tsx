@@ -1414,6 +1414,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     .filter(option => getHintInLanguage(currentWord, language, option.code).translationAvailable)
     .map(option => option.code);
 
+  // Phones show the heading and the answer box as one group, centred between the
+  // pictures and the keyboard (owner decision 26 December).
+  const signAnswerHeading = isSignAlphabet && !tabletSignLayout && dragEligible && toddlerInputMode ? (
+    <div data-testid="flower-word-class" className="text-center" lang={language}>
+      <span className="inline-block whitespace-nowrap border-b-2 border-[#9775a8] pb-0.5 text-base font-semibold leading-snug text-[#735284]">
+        {partOfSpeechLabel(currentWord.partOfSpeech, language) || gameText(language, "Bokstav", "Letter", "Слово")}
+      </span>
+    </div>
+  ) : undefined;
+
   return (
     <div data-sign-alphabet={isSignAlphabet || undefined} data-sign-tablet-layout={tabletSignLayout || undefined} data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {!signFilter && sharedEdition !== 'sound' && !hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && startLanguage && <GameStartChoice
@@ -1966,7 +1976,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         {/* The grammatical word class belongs between the flower and answer slots.
             Use the same language-specific labels as the clue card, without guessing
             a class from the category; long labels wrap instead of being clipped. */}
-        {!soundPlay && !tabletSignLayout && !(isGeographyQuestion && !isCityQuestion && geographyViewMode === null) && (() => {
+        {!soundPlay && !tabletSignLayout && !signAnswerHeading && !(isGeographyQuestion && !isCityQuestion && geographyViewMode === null) && (() => {
           // Geography keeps its category (country/city) in the clue card.
           // Under the flower, show the grammatical main class instead of
           // the narrower 'proper noun' label, localized to the word language.
@@ -2050,6 +2060,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               /* Special category drag mode; Babblarna counts incorrect drops. */
               <ToddlerDragDrop
                 alphabetRound={isSignAlphabet}
+                answerHeading={signAnswerHeading}
                 answerTarget={tabletSignLayout ? signAnswerTarget : null}
                 newWordControl={newWordControl}
                 word={currentWord.word}
@@ -2069,7 +2080,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               <>
                 {tabletSignLayout && signAnswerTarget
                   ? createPortal(<div data-sign-round-answer=""><WordDisplay stableTarget icelandicWord={icelandicWord} language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver}/></div>,signAnswerTarget)
-                  : <div data-sign-round-answer=""><WordDisplay icelandicWord={icelandicWord} language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver}/></div>}
+                  : signAnswerHeading
+                    ? <div className="sign-answer-group">{signAnswerHeading}<div data-sign-round-answer=""><WordDisplay icelandicWord={icelandicWord} language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver}/></div></div>
+                    : <div data-sign-round-answer=""><WordDisplay icelandicWord={icelandicWord} language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver}/></div>}
                 <Keyboard icelandicKeys={icelandicWord} newWordControl={newWordControl} key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
                   extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                   guessedLetters={guessedLetters} 

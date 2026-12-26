@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const test=require('node:test');
 const {spawnSync}=require('node:child_process');
 const {hasImageProbe,imageEvidence,matchesImageSource,validImageReceipt,reconcileImageProduction,origin,routes}=require('./central-image-production.cjs');
-const {validateImages}=require('./central-image-browser.cjs');
+const {findPublishedSource,isExactSource,validateImages}=require('./central-image-browser.cjs');
 const {nextPackage}=require('./central-publication.cjs');
 const fixed=c=>c.repeat(40),main=fixed('a'),base=fixed('b'),head=fixed('c'),tree=fixed('d');
 const images=['basket','bed','bicycle'].map((id,index)=>({
@@ -11,7 +11,7 @@ const images=['basket','bed','bicycle'].map((id,index)=>({
   sha256:String(index+1).repeat(64),
 }));
 function fixture({wrongHash=false,missingProbe=false,wrongTree=false,live=main,race=false,unmerged=false,
-  wrongAnswer=false,wrongTarget=false,duplicateProbe=false,successor=false,wrongAncestor=false,wrongBlob=false,noQa=false,badQa=false}={}){
+  wrongAnswer=false,uses=[],wrongTarget=false,duplicateProbe=false,successor=false,wrongAncestor=false,wrongBlob=false,noQa=false,badQa=false}={}){
   const served=successor?fixed('e'):main;
   if(successor&&live===main)live=served;
   const contentIds=images.map(image=>'images:shared:'+image.id);
@@ -45,7 +45,7 @@ function fixture({wrongHash=false,missingProbe=false,wrongTree=false,live=main,r
     route,commit:served,id:image.id,target:wrongTarget&&index===0?'src/wrong.webp':image.target,
     sha256:wrongHash&&index===1?'0'.repeat(64):image.sha256,
     src:origin+`/assets/spraklekar-${image.id}-abc.webp`,visible:true,
-    answeredCorrectly:!(wrongAnswer&&index===2),
+    answeredCorrectly:!(wrongAnswer&&index===2),...uses[index],
   }))).filter((_,index)=>!(missingProbe&&index===routes.length*images.length-1))};
   if(duplicateProbe)proof.probes.push(proof.probes[0]);
   return {item,read:async path=>{assert.ok(map[path],path);return map[path]},readQueue:async()=>note,
@@ -144,4 +144,24 @@ test('successor must have exact ancestry, blobs, live SHA, main QA and stable jo
     const f=fixture({successor:true,...options});await reconcileImageProduction(f);
     assert.equal(f.probes(),0);assert.equal(f.writes(),0);
   }
+});
+
+test('a picture that is only an alternative or only published still gets an exact receipt',async()=>{
+  const alternative={visible:true,answeredCorrectly:false,shownAs:'alternative'};
+  const file={visible:false,answeredCorrectly:false,shownAs:'published-file'};
+  const f=fixture({uses:[{shownAs:'correct-answer'},alternative,file]});
+  assert.equal((await reconcileImageProduction(f)).state,'image-production-verified');
+  for(const options of [{uses:[alternative],wrongHash:true},{uses:[file],missingProbe:true},{uses:[{...file,shownAs:'correct-answer'}]},
+    {uses:[{...alternative,visible:false}]},{uses:[{...file,shownAs:'unknown'}]}]){
+    const bad=fixture(options);await assert.rejects(reconcileImageProduction(bad));assert.equal(bad.writes(),0);
+  }
+});
+test('a picture is never confused with another picture whose name starts the same',()=>{
+  const mouse={id:'mouse'};
+  assert.equal(isExactSource(origin+'/assets/spraklekar-mouse-aB3_-x9Z.webp',mouse,origin),true);
+  assert.equal(isExactSource(origin+'/assets/spraklekar-mouse-animal-aB3_-x9Z.webp',mouse,origin),false);
+  const code='"./bildbank/spraklekar-mouse.webp",x="/assets/spraklekar-mouse-animal-aB3dEx9Z.webp",y="/assets/spraklekar-mouse-Q1w2E3r4.webp",z="/assets/spraklekar-mouse-Q1w2E3r4.webp"';
+  assert.equal(findPublishedSource([code],mouse,origin),origin+'/assets/spraklekar-mouse-Q1w2E3r4.webp');
+  assert.throws(()=>findPublishedSource([code,'spraklekar-mouse-00000000.webp'],mouse,origin),/exactly once/);
+  assert.throws(()=>findPublishedSource([''],mouse,origin),/exactly once/);
 });

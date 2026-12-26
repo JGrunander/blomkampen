@@ -53,3 +53,25 @@ it('does not expose the answer before a drop and preserves wrong-letter handling
  expect(slot).toHaveTextContent('?');
  expect(slot).not.toHaveTextContent('A');
 });
+
+it('lights up the same way for right and wrong letters, only over the target, and a drop outside costs nothing',()=>{
+ const host=document.createElement('div');host.dataset.testAnswerHost='';document.body.appendChild(host);
+ const onGuess=vi.fn();
+ const {container}=render(<ToddlerDragDrop word="A" guessedLetters={new Set()} onGuess={onGuess} language="sv" gameOver={false} letterSize={1} rowCount={3} onRowCountChange={()=>{}} userSetRowCount alphabetRound answerTarget={host}/>);
+ const slot=host.querySelector<HTMLElement>('[data-sign-drop-slot]')!;
+ vi.spyOn(slot,'getBoundingClientRect').mockReturnValue({x:100,y:100,left:100,top:100,right:200,bottom:200,width:100,height:100,toJSON:()=>({})});
+ for(const letter of ['A','B']){
+  const key=[...container.querySelectorAll('[data-drag-keys] > div > div')].find(el=>el.textContent===letter)!;
+  fireEvent(key,pointer('pointerdown',30,400));
+  expect(document.querySelector('[data-sign-dragged-letter]')).toHaveTextContent(letter);
+  expect(slot).not.toHaveAttribute('data-over');
+  fireEvent(window,pointer('pointermove',150,150));
+  expect(slot).toHaveAttribute('data-over','true');
+  expect(slot).toHaveTextContent('?');
+  fireEvent(window,pointer('pointermove',30,300));
+  expect(slot).not.toHaveAttribute('data-over');
+  fireEvent(window,pointer('pointerup',30,300));
+  expect(document.querySelector('[data-sign-dragged-letter]')).toBeNull();
+ }
+ expect(onGuess).not.toHaveBeenCalled();
+});
