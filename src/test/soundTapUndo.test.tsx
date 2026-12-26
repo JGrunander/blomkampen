@@ -22,8 +22,9 @@ it('undo works after a wrong answer, clears retry feedback, and locks after a co
  const copy=tapControlsFor('sv','ord'),tap=screen.getByRole('button',{name:copy.action}),undo=screen.getByRole('button',{name:copy.undo}),check=screen.getByRole('button',{name:'Kolla svaret'});
  // First real Swedish sentence is Hunden sover: two spoken words.
  fireEvent.click(tap);fireEvent.click(tap);fireEvent.click(tap);fireEvent.click(check);
- expect(screen.getByText('Försök igen')).toBeTruthy();expect(undo.hasAttribute('disabled')).toBe(false);
- fireEvent.click(undo);expect(view.container.querySelector('output')!.textContent).toContain('2');expect(screen.queryByText('Försök igen')).toBeNull();
+ // A wrong check resets the count, so the child starts a fresh one.
+ expect(screen.getByText('Försök igen!')).toBeTruthy();expect(undo.hasAttribute('disabled')).toBe(true);
+ fireEvent.click(tap);fireEvent.click(tap);fireEvent.click(tap);fireEvent.click(undo);expect(view.container.querySelector('output')!.textContent).toContain('2');expect(screen.queryByText('Försök igen!')).toBeNull();
  fireEvent.click(check);expect(screen.getByText('Rätt!')).toBeTruthy();expect(undo.hasAttribute('disabled')).toBe(true);fireEvent.click(undo);expect(view.container.querySelector('output')!.textContent).toContain('2');
  fireEvent.click(screen.getByRole('button',{name:'Nästa'}));expect(view.container.querySelector('output')!.textContent).toContain('0');expect(undo.hasAttribute('disabled')).toBe(true);
 });

@@ -246,6 +246,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
+  const [wrongPick, setWrongPick] = useState<Word | "">("");
   const [solved, setSolved] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
   const [taps, setTaps] = useState(0);
@@ -543,35 +544,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
 
 
   const feedbackLabel = solved ? correctLabel : retryLabel === "Försök igen" ? "Försök igen!" : retryLabel;
-  const feedbackTextRef = useRef<HTMLSpanElement>(null);
-  useLayoutEffect(() => {
-    const label = feedbackTextRef.current;
-    const badge = label?.parentElement;
-    if (!label || !badge) return;
-    let active = true;
-    const fit = () => {
-      if (!active) return;
-      label.style.removeProperty("font-size");
-      const style = getComputedStyle(badge);
-      const icon = label.previousElementSibling as HTMLElement | null;
-      const iconSpace = icon ? icon.offsetWidth + parseFloat(style.columnGap) : 0;
-      const available = badge.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - iconSpace;
-      if (available > 0 && label.offsetWidth > available) {
-        const fontSize = parseFloat(getComputedStyle(label).fontSize);
-        label.style.fontSize = `${fontSize * (available - 1) / label.offsetWidth}px`;
-      }
-    };
-    fit();
-    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(fit);
-    observer?.observe(badge);
-    window.addEventListener("resize", fit);
-    void document.fonts?.ready.then(fit);
-    return () => {
-      active = false;
-      observer?.disconnect();
-      window.removeEventListener("resize", fit);
-    };
-  }, [feedback, feedbackLabel]);
 
   function checkTaps() {
     if (!activity?.taps) return;
@@ -631,6 +603,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const serbianExplanation = serbianRhyme ? `${word} се римује са ${serbianRhyme[1]}.` : serbianOnset ? `${word} и ${serbianOnset[1]} почињу истим гласом.` : `${word}.`;
     const reply = soundPlayText(correct ? correctLabel + " " + (activity?.answerExplanation ?? (serbian ? serbianExplanation : german ? germanExplanation : danish ? danishExplanation : norwegian ? norwegianExplanation : english ? englishExplanation : explanation)) : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");
     setSolved(correct);
+    setWrongPick(correct ? "" : word);
     setFeedback(adaptiveBlend&&!correct?"Försök igen.":reply);
     // Feedback is visual only; never start speech automatically after an answer.
   }
@@ -685,12 +658,12 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       <>
         <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
       <div className="sound-play-compact-actions mx-auto grid items-center [--hear-height:3rem] sm:[--hear-height:3.5rem]">
-        <div className="min-w-0 w-full flex justify-end">
-          <p role="status" aria-live="polite" aria-atomic="true" className={`flex min-h-[calc(var(--hear-height)*0.9)] w-full max-w-[108px] min-w-0 items-center justify-center gap-1 rounded-xl border-2 px-1 text-xs font-extrabold leading-tight [overflow-wrap:anywhere] ${feedback ? solved ? "border-[#68b876] bg-gradient-to-br from-[#ecfccb] to-[#bbf7d0] text-[#14532d]" : "border-[#f59e0b] bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] text-[#92400e]" : "invisible"}`}>
+        <div className="relative min-w-0 w-full">
+          {/* The answer cards and the flower show the result; the words are kept for screen readers. */}
+          <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
             {feedback && <>
-              {solved && <span aria-hidden="true" className="shrink-0"><Check size={16} strokeWidth={4} /></span>}
-              <span ref={feedbackTextRef} className="shrink-0 whitespace-nowrap font-black">{feedbackLabel}</span>
-              <span className="sr-only"> {solved ? feedback.slice(correctLabel.length).trim() : feedback}</span>
+              <span>{feedbackLabel}</span>
+              <span> {solved ? feedback.slice(correctLabel.length).trim() : feedback}</span>
             </>}
           </p>
         </div>
@@ -754,6 +727,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               backgroundImage: "linear-gradient(155deg, #ecfccb, #bbf7d0)",
               borderColor: "#68b876",
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
+            } : feedback && !solved && word === wrongPick ? {
+              backgroundColor: "#fef3c7",
+              borderColor: "#f59e0b",
+              boxShadow: "0 3px 0 #f59e0b",
             } : undefined}>
             {solved && word === round[1] && <Check aria-hidden="true" className="absolute right-1 top-1 z-10 h-6 w-6 rounded-full bg-green-700 p-1 text-white" />}
             <span className="sound-play-picture-art pointer-events-none grid aspect-square w-[85%] max-w-36 shrink-0 grid-cols-1 grid-rows-1 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>img]:object-center [&>span]:min-w-0 [&>span]:min-h-0 [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
