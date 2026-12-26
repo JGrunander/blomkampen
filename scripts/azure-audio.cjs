@@ -146,4 +146,4 @@ async function main([mode, orderId], env = process.env) {
   console.log(JSON.stringify(await run({ orderId, clips, store, speak })));
 }
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { MONTHLY_CHARACTERS, TRIAL, azure, checkAudio, cost, gitStore, readLedger, readOrder, reserve, run, ssml };
+module.exports = { MONTHLY_CHARACTERS, TRIAL, VOICES, azure, checkAudio, cost, gitStore, readLedger, readOrder, reserve, run, ssml };
