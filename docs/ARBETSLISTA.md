@@ -1,6 +1,6 @@
 # Blomkampen – navet
 
-Senast uppdaterad: 26 december 2026, kl. 13.30. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 26 december 2026, kl. 13.35. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
 
 **Mål:** svenska och engelska blir helt klara först. Sedan får alla språk samma utbud, ett i taget.
 
@@ -13,6 +13,16 @@ Senast uppdaterad: 26 december 2026, kl. 13.30. Claude håller listan aktuell. D
 | **Joakim** | Godkänner innehåll och beslut |
 
 ChatGPT slår inte ihop något, öppnar inga PR:er, ändrar inte kod, flöden eller hemligheter, och sätter aldrig `approved: true`.
+
+## Standard: in först, rätta sedan (Joakim 26 december kl. 13.32)
+
+**Nya ord, meningar, ledtrådar, övningar och ljud på svenska och engelska läggs in utan att Joakim godkänner varje paket.** De ska ha klarat Claudes granskning och alla tester. Joakim rättar eller tar bort det som inte håller i efterhand.
+
+- Claude stoppar det som är fel, olämpligt för barn, avslöjar svaret eller bryter mot en regel här. Resten går in.
+- Varje paket får en rad i listan över inlagt material, så att det går att hitta, rätta och ta tillbaka.
+- Det Joakim har underkänt läggs aldrig in igen oförändrat.
+- **Gäller inte:** design, spelregler, kod och inställningar. Där får Joakim se en bild och säga ja först.
+- **Gäller inte heller:** andra språk än svenska och engelska, och kostnader över taken.
 
 ## Mottaget och klart hos ChatGPT
 
@@ -148,6 +158,9 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 - **ElevenLabs:** listan har 100 ljud. 19 finns i spelet, 64 är gjorda och 17 är kvar. De får användas enligt Starter-planen, men hämtas från det privata arkivet.
 - **Azure:** texterna är färdiga i `docs/ljud/azure-sv-001.json` och ändras inte. Svenska: Sofie, 10 % långsammare. Brygga: Mattias. Engelska: Sonia, 35 % långsammare. De gamla ljuden från gratisnivån läggs inte in.
 - **Vem gör vad:** ChatGPT startar och följer upp ljuden. Claude bygger spärren och kopplingen till spelet, kontrollerar filerna och lägger in dem.
+- **Omfattning:** all svenska och engelska med tilläggen. Texterna byggs ut och granskas först, sedan görs bara de ljud som saknas. När svenska och engelska är klara **pausas Azure** och Joakim granskar resultatet.
+- **Delar i stället för hela kombinationer:** varje fråga, ord och mening spelas in en gång. Spelet fogar ihop dem med 450 ms paus.
+- **Ljudeffekterna är gemensamma för alla språk** och görs bara en gång.
 - **Kostnadstak:** högst 300 kr i månaden för Azure (Joakim 26/12). Azure används bara genom den körning som räknar tecken före tillverkning och vägrar över taket. De äldre Azure-körningarna startas inte. Inga köp av fler krediter hos ElevenLabs.
 - **Regler för effektljud från ElevenLabs (Joakim 11 december, utökade 26 december).** De gäller redan när ljudet tillverkas och skrivs in i varje beställningstext, inte bara vid efterkontroll:
   - Barnvänligt och mjukt. Inga höga smällar, plötsliga toppar eller skräniga, metalliska och högfrekventa toner.
