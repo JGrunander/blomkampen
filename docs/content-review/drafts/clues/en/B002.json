@@ -1,0 +1,733 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B002-en",
+  "planPackage": "B002",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+  "source": {
+    "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+    "path": "content/source/existing-review/en.json",
+    "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+  },
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+    "path": "docs/blomkampen/paket/B002-djur.json",
+    "blob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "62a0b75ed5938ff4d9d41ea053a623661e1d71b2"
+  },
+  "baselineCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "reviewSummary": {
+    "entries": 20,
+    "fields": 40,
+    "changedFields": 17,
+    "unchangedFields": 23,
+    "missingWords": 0,
+    "newWords": 0,
+    "exactPriorReuses": 0,
+    "adaptedPriorCandidates": 0,
+    "reviewedFieldsAndMeaning": "20 betydelser, ord, kategori, stavning och båda ledtrådarna per språk. Samtliga previous kommer exakt ur navets paketfil och matchar aktuell redaktionell källa. Ingen ny betydelse behövs."
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.en.0020",
+      "conceptId": "subject.animal.chick",
+      "displayWord": "CHICK",
+      "pairedEntryId": "legacy.sv.0020",
+      "pairedWord": "KYCKLING",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "flags": [
+        "del av svaret: chicken"
+      ],
+      "flagDecision": "Chicken innehåller chick; den nya ledtråden använder hen.",
+      "note": "CHICK kan även betyda andra fågelungar; paketets avsedda betydelse är hönans unge, vilket den direkta ledtråden nu avgränsar."
+    },
+    {
+      "entryId": "legacy.en.0021",
+      "conceptId": "subject.animal.pigeon",
+      "displayWord": "PIGEON",
+      "pairedEntryId": "legacy.sv.0021",
+      "pairedWord": "DUVA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "note": "DUVA är bredare än PIGEON i vissa sammanhang; den avsedda betydelsen här är den vanliga stadsduvan, vilket båda direkta ledtrådarna förtydligar."
+    },
+    {
+      "entryId": "legacy.en.0022",
+      "conceptId": "subject.animal.goose",
+      "displayWord": "GOOSE",
+      "pairedEntryId": "legacy.sv.0022",
+      "pairedWord": "GÅS",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0023",
+      "conceptId": "subject.animal.donkey",
+      "displayWord": "DONKEY",
+      "pairedEntryId": "legacy.sv.0023",
+      "pairedWord": "ÅSNA",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0024",
+      "conceptId": "subject.animal.pony",
+      "displayWord": "PONY",
+      "pairedEntryId": "legacy.sv.0024",
+      "pairedWord": "PONNY",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0025",
+      "conceptId": "subject.animal.parrot",
+      "displayWord": "PARROT",
+      "pairedEntryId": "legacy.sv.0025",
+      "pairedWord": "PAPEGOJA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0026",
+      "conceptId": "subject.animal.turkey",
+      "displayWord": "TURKEY",
+      "pairedEntryId": "legacy.sv.0026",
+      "pairedWord": "KALKON",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0027",
+      "conceptId": "subject.animal.canary",
+      "displayWord": "CANARY",
+      "pairedEntryId": "legacy.sv.0027",
+      "pairedWord": "KANARIEFÅGEL",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.en.0028",
+      "conceptId": "subject.animal.hamster",
+      "displayWord": "HAMSTER",
+      "pairedEntryId": "legacy.sv.0028",
+      "pairedWord": "HAMSTER",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0029",
+      "conceptId": "subject.animal.stork",
+      "displayWord": "STORK",
+      "pairedEntryId": "legacy.sv.0029",
+      "pairedWord": "STORK",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.en.0030",
+      "conceptId": "subject.animal.bear",
+      "displayWord": "BEAR",
+      "pairedEntryId": "legacy.sv.0030",
+      "pairedWord": "BJÖRN",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0031",
+      "conceptId": "subject.animal.rabbit",
+      "displayWord": "RABBIT",
+      "pairedEntryId": "legacy.sv.0031",
+      "pairedWord": "KANIN",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0032",
+      "conceptId": "subject.animal.owl",
+      "displayWord": "OWL",
+      "pairedEntryId": "legacy.sv.0032",
+      "pairedWord": "UGGLA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0033",
+      "conceptId": "subject.animal.tiger",
+      "displayWord": "TIGER",
+      "pairedEntryId": "legacy.sv.0033",
+      "pairedWord": "TIGER",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0034",
+      "conceptId": "subject.animal.moose",
+      "displayWord": "MOOSE",
+      "pairedEntryId": "legacy.sv.0034",
+      "pairedWord": "ÄLG",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0035",
+      "conceptId": "subject.animal.fox",
+      "displayWord": "FOX",
+      "pairedEntryId": "legacy.sv.0035",
+      "pairedWord": "RÄV",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0036",
+      "conceptId": "subject.animal.wolf",
+      "displayWord": "WOLF",
+      "pairedEntryId": "legacy.sv.0036",
+      "pairedWord": "VARG",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0037",
+      "conceptId": "subject.animal.snake",
+      "displayWord": "SNAKE",
+      "pairedEntryId": "legacy.sv.0037",
+      "pairedWord": "ORM",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0038",
+      "conceptId": "subject.animal.frog",
+      "displayWord": "FROG",
+      "pairedEntryId": "legacy.sv.0038",
+      "pairedWord": "GRODA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.en.0039",
+      "conceptId": "subject.animal.swan",
+      "displayWord": "SWAN",
+      "pairedEntryId": "legacy.sv.0039",
+      "pairedWord": "SVAN",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "id": "legacy.en.0020:direct",
+      "contentId": "legacy.en.0020:direct",
+      "entryId": "legacy.en.0020",
+      "conceptId": "subject.animal.chick",
+      "displayWord": "CHICK",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A baby chicken, often small, fluffy and yellow.",
+      "next": "A hen's baby, often covered in soft yellow fluff.",
+      "reason": "Removes the flagged near-answer chicken and keeps the distinctive parent and appearance.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0021:direct",
+      "contentId": "legacy.en.0021:direct",
+      "entryId": "legacy.en.0021",
+      "conceptId": "subject.animal.pigeon",
+      "displayWord": "PIGEON",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A bird often seen near people in cities",
+      "next": "A bird often seen in town squares, cooing and pecking for crumbs.",
+      "reason": "Adds a familiar sound and scene rather than a description of any city bird.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0024:direct",
+      "contentId": "legacy.en.0024:direct",
+      "entryId": "legacy.en.0024",
+      "conceptId": "subject.animal.pony",
+      "displayWord": "PONY",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A small kind of horse.",
+      "next": "A horse that stays small even when fully grown.",
+      "reason": "Distinguishes a pony from a young horse.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0025:direct",
+      "contentId": "legacy.en.0025:direct",
+      "entryId": "legacy.en.0025",
+      "conceptId": "subject.animal.parrot",
+      "displayWord": "PARROT",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A bird with a curved beak that may copy human words.",
+      "next": "A bird with a curved beak and often bright, colourful feathers.",
+      "reason": "Makes appearance the direct route and speech the indirect route.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0026:vague",
+      "contentId": "legacy.en.0026:vague",
+      "entryId": "legacy.en.0026",
+      "conceptId": "subject.animal.turkey",
+      "displayWord": "TURKEY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "This bird is often served at an American Thanksgiving dinner.",
+      "next": "It often has a wrinkly red neck with almost no feathers.",
+      "reason": "A visible clue that does not require knowledge of Thanksgiving.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0027:direct",
+      "contentId": "legacy.en.0027:direct",
+      "entryId": "legacy.en.0027",
+      "conceptId": "subject.animal.canary",
+      "displayWord": "CANARY",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A small songbird often kept as a pet and often yellow.",
+      "next": "A small pet bird that often has bright yellow feathers.",
+      "reason": "Simpler description, saving the singing for the indirect clue.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0027:vague",
+      "contentId": "legacy.en.0027:vague",
+      "entryId": "legacy.en.0027",
+      "conceptId": "subject.animal.canary",
+      "displayWord": "CANARY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A small cage can fill a room with birdsong.",
+      "next": "You may hear it singing sweetly from a small cage.",
+      "reason": "States the familiar sound plainly instead of using a metaphor.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0029:direct",
+      "contentId": "legacy.en.0029:direct",
+      "entryId": "legacy.en.0029",
+      "conceptId": "subject.animal.stork",
+      "displayWord": "STORK",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A large bird with long legs and a long, straight beak.",
+      "next": "A bird with long legs and a long, often red beak.",
+      "reason": "Adds a distinctive feature of the familiar white stork.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0029:vague",
+      "contentId": "legacy.en.0029:vague",
+      "entryId": "legacy.en.0029",
+      "conceptId": "subject.animal.stork",
+      "displayWord": "STORK",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A nest on a tall building may receive a visit from a long-legged parent.",
+      "next": "It can build a huge nest on top of a house.",
+      "reason": "Shorter and clearer than the description of a long-legged parent.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0030:vague",
+      "contentId": "legacy.en.0030:vague",
+      "entryId": "legacy.en.0030",
+      "conceptId": "subject.animal.bear",
+      "displayWord": "BEAR",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A pot of honey may attract this big animal in a story.",
+      "next": "It may sleep in its den for much of the winter.",
+      "reason": "A distinct real-life behaviour instead of a fictional honey pot.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0031:vague",
+      "contentId": "legacy.en.0031:vague",
+      "entryId": "legacy.en.0031",
+      "conceptId": "subject.animal.rabbit",
+      "displayWord": "RABBIT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A long-eared visitor may nibble carrots in a storybook garden.",
+      "next": "It may nibble on a carrot while sitting in its cage.",
+      "reason": "Gives a familiar food scene without repeating the long ears.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0032:vague",
+      "contentId": "legacy.en.0032:vague",
+      "entryId": "legacy.en.0032",
+      "conceptId": "subject.animal.owl",
+      "displayWord": "OWL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A silent hunter leaves its branch after dark.",
+      "next": "It can fly almost silently as it looks for mice.",
+      "reason": "Adds a distinct way to solve instead of repeating nighttime hunting.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0033:vague",
+      "contentId": "legacy.en.0033:vague",
+      "entryId": "legacy.en.0033",
+      "conceptId": "subject.animal.tiger",
+      "displayWord": "TIGER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Its striped coat helps this hunter hide among trees and grass.",
+      "next": "It usually hunts alone among trees and tall grass.",
+      "reason": "Gives behaviour rather than repeating the striped coat.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0034:vague",
+      "contentId": "legacy.en.0034:vague",
+      "entryId": "legacy.en.0034",
+      "conceptId": "subject.animal.moose",
+      "displayWord": "MOOSE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "This tall forest animal may walk across a Swedish country road.",
+      "next": "Drivers must watch for this long-legged animal on forest roads.",
+      "reason": "Clear for English speakers anywhere, without requiring a Swedish context.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0035:vague",
+      "contentId": "legacy.en.0035:vague",
+      "entryId": "legacy.en.0035",
+      "conceptId": "subject.animal.fox",
+      "displayWord": "FOX",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A clever red visitor may creep near a henhouse in a story.",
+      "next": "It may sneak up to a henhouse looking for a meal.",
+      "reason": "Direct, real animal behaviour without the story metaphor.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0036:vague",
+      "contentId": "legacy.en.0036:vague",
+      "entryId": "legacy.en.0036",
+      "conceptId": "subject.animal.wolf",
+      "displayWord": "WOLF",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A long howl rises from the forest in a fairy tale.",
+      "next": "You may hear a long howl coming from the forest.",
+      "reason": "Makes the distinctive sound concrete without the fairy-tale framing.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    },
+    {
+      "id": "legacy.en.0038:vague",
+      "contentId": "legacy.en.0038:vague",
+      "entryId": "legacy.en.0038",
+      "conceptId": "subject.animal.frog",
+      "displayWord": "FROG",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A fairy-tale prince may begin his story on a lily pad.",
+      "next": "In a fairy tale, it turns into a prince after a kiss.",
+      "reason": "Makes the familiar fairy-tale association explicit without revealing the answer.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "2b60aa14247b17fdeacc2af17d55c9393d0e3b98",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "3fd0d1ddc7eaa0ce5e78bd5069c8e28397ea5ef4",
+        "navPath": "docs/blomkampen/paket/B002-djur.json",
+        "navBlob": "4bbdca5a744f394b5fdad28c443964c2824fb2dd"
+      }
+    }
+  ]
+}
