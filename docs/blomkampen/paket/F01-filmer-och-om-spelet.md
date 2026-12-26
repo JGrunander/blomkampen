@@ -4,6 +4,23 @@ Beställd av Joakim 27 december 2026. Svenska och engelska. Detta är ett eget a
 
 **Varför:** dagens texter är korta och delvis gamla. Dagens filmer är 30 sekunder, tysta, tecknade och 768 × 432 med fem bilder i sekunden. De visar inte det riktiga spelet, och en av dem kallar Språklekar för "Bornholmslek". De nya ska vara utförliga, visa spelet som det är nu och hålla hög kvalitet.
 
+## Syftet styr allt (Joakim 27 december kl. 00.41)
+
+Vi ska helt enkelt ge folk något de kan läsa och visa, så att spelet blir begripligt snabbt.
+
+| Material | Vem visar | För vem | Efteråt kan de |
+|---|---|---|---|
+| Blomkampen: text och film 1 | Läraren, på storbild | Eleverna, 7 år och uppåt | Börja spela själva direkt |
+| Språklekar och nybörjare: text och film 2 | Läraren eller en förälder | Barn under 7 år | Göra en övning utan att kunna läsa |
+| Lärarläget: text, film 3 och 4 | En kollega eller rektor, till exempel på ett arbetslagsmöte | Pedagoger | Skapa och dela en egen gloslista samma dag |
+
+Det betyder:
+- **Elevmaterialet talar till eleven**, inte om eleven. En sjuåring ska förstå varje mening.
+- **Pedagogmaterialet talar till pedagogen**: vad det är bra för, hur man gör och hur lång tid det tar.
+- **Varje text börjar med en kort version**: rubriken "Kort version" och högst fem numrerade steg. Den ska rymmas på en skärm och gå att läsa högt på under 30 sekunder. Den längre förklaringen kommer under.
+- **Filmerna ska gå att visa i ett klassrum.** Text i bild ska gå att läsa från sista bänkraden, och det ska fungera att pausa mellan scenerna.
+- Går något att säga kortare ska det vara kortare. Utförligt betyder att inget viktigt saknas, inte att det är långt.
+
 ## Ordning: allt görs klart utan stopp
 
 Joakim 27 december kl. 00.37: ChatGPT gör hela partiet redo. Vänta inte på svar mellan stegen.
@@ -156,15 +173,15 @@ Sex texter, var och en på svenska och engelska:
 
 | Nyckel | Titel | Ungefärlig längd | Ska svara på |
 |---|---|---|---|
-| `game` | Om Blomkampen | 350–500 ord | Vad är det, för vem, hur spelar man från start till nästa ord, vad händer vid fel, vilka val finns |
+| `game` | Om Blomkampen | 250–350 ord | Vad är det, för vem, hur spelar man från start till nästa ord, vad händer vid fel, vilka val finns |
 | `beginner` | Blomkampen för nybörjare | 100–150 ord | Vem det passar, hur man gör, hur en vuxen kan hjälpa |
-| `soundPlay` | Om Språklekar | 400–550 ord | Hur man börjar, vad varje övning går ut på med ett exempel, hur en vuxen kan leka med |
+| `soundPlay` | Om Språklekar | 300–450 ord | Hur man börjar, vad varje övning går ut på med ett exempel, hur en vuxen kan leka med |
 | `sign` | Teckenspråk | 120–180 ord | Handalfabetet, tecknen, förstoring, att det är svenska tecken |
-| `settings` | Spelinställningar och delning | 250–350 ord | Språk, svårighetsgrad, kategorier, zoom, dela med länk och QR-kod |
-| `teacher` | Om lärarläget | 500–700 ord | Arbeta med veckans glosor steg för steg, dela med klassen, spara, vanliga frågor |
+| `settings` | Spelinställningar och delning | 200–300 ord | Språk, svårighetsgrad, kategorier, zoom, dela med länk och QR-kod |
+| `teacher` | Om lärarläget | 400–600 ord | Arbeta med veckans glosor steg för steg, dela med klassen, spara, vanliga frågor |
 
 **Så ska texterna vara**
-- Börja med det viktigaste. Läsaren är en förälder, en lärare eller ett barn som läser själv.
+- Börja med den korta versionen. Se tabellen överst för vem som läser.
 - Vanliga ord, korta meningar, du-tilltal. Förklara ord som stavelse första gången.
 - Mellanrubriker som säger vad man får veta. Högst fyra meningar per stycke. Steg i nummerordning när man ska göra något.
 - Knappar och rutor heter exakt som i spelet på respektive språk. Kontrollera varje namn i spelet.
@@ -181,7 +198,7 @@ Sex texter, var och en på svenska och engelska:
 
 Fyra filmer. Varje film ska gå att förstå både med ljud och helt utan ljud.
 
-### Film 1: Så spelar du Blomkampen (75–90 sekunder)
+### Film 1: Så spelar du Blomkampen, för elever (60–75 sekunder)
 1. Spelet öppnas. En mening om vad det är.
 2. Välj 7 år och uppåt. Spelplanen visas.
 3. Läs ledtråden till ett lätt djurord. Tryck på Hör.
@@ -189,26 +206,25 @@ Fyra filmer. Varje film ska gå att förstå både med ljud och helt utan ljud.
 5. En fel bokstav. Visa lugnt vad som händer med blomman. Fel är en del av leken.
 6. Ordet blir klart. Tryck på Nytt ord.
 7. Spelinställningar: välj kategorin Djur och byt svårighetsgrad.
-8. Byt språk på ordet men behåll ledtråden på svenska.
-9. Avslut: Dela övningen med QR-kod.
+8. Avslut: "Nu är det din tur" och spelplanen med ett nytt ord. Språkval och delning hör till texten, inte till elevfilmen.
 
-### Film 2: Så leker du Språklekar (75–90 sekunder)
+### Film 2: Så leker du Språklekar, för barn (60–75 sekunder)
 1. Välj under 7 år och Språklekar.
 2. Vad är det som låter: lyssna och välj bild.
 3. Hitta rim: visa hela uppgiften, även ett fel svar och Försök igen.
 4. Klappa stavelser: räkna och kolla svaret.
 5. Första ljudet: ett kort exempel.
 6. Välj träning: byt övning eller blanda.
-7. Avslut: en vuxen och ett barn kan turas om. Visa det med text, inte med personer.
+7. Avslut: "Nu är det din tur" och en ny uppgift på skärmen.
 
-### Film 3: Kom igång med Lärarläget (60–75 sekunder)
+### Film 3: Kom igång med Lärarläget, för pedagoger (60–75 sekunder)
 1. Var man öppnar Lärarläget.
 2. Vad det är bra för: egna ord, egen svårighet, ingen inloggning för eleverna.
 3. Överblick över Mina ordlistor och Skapa ordlista.
 4. Inställningarna: tillåtna fel och ledtrådar.
 5. Spara och säkerhetskopia: listorna ligger på den här enheten.
 
-### Film 4: Veckans glosor – från lista till klass (120–150 sekunder)
+### Film 4: Veckans glosor, från lista till klass, för pedagoger (90–120 sekunder)
 Den viktigaste filmen. Glosor är mycket vanligt i klassrummet.
 1. Läraren har veckans glosor i ett dokument, tio ord på engelska med svensk översättning.
 2. Skapa ordlista "Veckans glosor". Ord på engelska, Ledtrådar på svenska.
@@ -237,7 +253,7 @@ På engelska byter film 4 riktning: svenska elever är inte målgruppen, så anv
 **Bild**
 - Riktig skärminspelning av https://bkse.pages.dev. Inga tecknade kopior och inga AI-bilder av spelet.
 - 1920 × 1080, 30 bilder per sekund, H.264 MP4, yuv420p, `faststart`. Högst 15 MB per film.
-- Spela in i surfplattestorlek på liggande skärm så att knappar och text blir stora. Text ska gå att läsa när filmen visas på en mobil i cirka 360 punkters bredd. Zooma in lugnt på det som händer.
+- Spela in i surfplattestorlek på liggande skärm så att knappar och text blir stora. Text ska gå att läsa både på en mobil i cirka 360 punkters bredd och från sista bänkraden i ett klassrum. Zooma in lugnt på det som händer.
 - Tydlig markering där man trycker. Låt varje resultat synas minst 1,5 sekunder.
 - Mjuka och få övergångar. Inget som blinkar.
 - Text i bild: mörklila (#3b0a5a) på ljus platta i spelets stil, nederst, aldrig ovanpå det man ska titta på.
@@ -264,6 +280,8 @@ Prova inspelningen med tio sekunder före steg 2. Går det inte att spela in i d
 
 ## Egen kontroll före varje leverans
 
+- [ ] En elev kan börja spela, och en pedagog kan dela en gloslista, efter att bara ha sett eller läst detta
+- [ ] Varje text har en kort version som ryms på en skärm
 - [ ] Tre varv är gjorda och betygen når gränserna i avsnittet Kvalitetsnivå
 - [ ] Varje påstående är provat i det publicerade spelet
 - [ ] Varje knappnamn är exakt som på skärmen, på rätt språk
