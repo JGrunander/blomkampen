@@ -10,6 +10,9 @@ import {
   X,
   Maximize2,
 } from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { GameInfoDialog } from "@/components/GameInfoDialog";
+import { teacherInfo } from "@/content/aboutTeacher";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -339,6 +342,16 @@ export default function Larare() {
           <div>
             <h1 className="text-3xl font-extrabold">{t("title")}</h1>
             <p className="mt-2 text-sm text-muted-foreground">{t("intro")}</p>
+            {(ui === "sv" || ui === "en") && (
+              <Dialog.Root>
+                <Dialog.Trigger asChild>
+                  <Button variant="outline" type="button" className="mt-3 min-h-11 whitespace-normal">
+                    {ui === "sv" ? "Lärarhandledning" : "Teacher guide"}
+                  </Button>
+                </Dialog.Trigger>
+                <GameInfoDialog copy={{ ...teacherInfo(ui), back: ui === "sv" ? "Tillbaka till lärarläget" : "Back to teacher mode" }} language={ui} />
+              </Dialog.Root>
+            )}
           </div>
           <Button asChild variant="outline" className="h-auto min-h-12 rounded-2xl border-2 px-5 py-3 text-base font-extrabold shadow-sm">
             <Link to={teacherReturnPath(ui, window.location.search)} className="gap-2.5">
