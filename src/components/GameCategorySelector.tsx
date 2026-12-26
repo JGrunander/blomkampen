@@ -4,7 +4,7 @@ import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { localSoundPlay } from "@/content/localSoundPlay";
 import CategoryLabel from './CategoryLabel';
 import {soundCategoryOptions, soundCategorySelectionKey, type SoundCategorySelection} from './SoundPlayModePicker';
-import ShareCategories from './ShareCategories';
+import ShareCategories, {ShareSoundPlay} from './ShareCategories';
 import {selectionIds, type SharedSignSettings} from '@/utils/categorySharing';
 import {Fragment, useId, useMemo, useState} from 'react';
 import {ArrowDown, ArrowRight, Check, ChevronDown, Puzzle, Search, X} from 'lucide-react';
@@ -107,6 +107,8 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
    </div>
   </div>
  );
+ const sharedSounds:SoundCategorySelection[]=draftBeginner?[{mode:'beginner'}]:draftSoundCustom?draftSoundCategories:[];
+ const sharedSoundLabel=draftBeginner?beginnerLabel:draftSoundCustom&&draftSoundCategories.length?draftSoundCategories.map(c=>soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label).filter(Boolean).join(', '):soundPlayName;
  const signGroup = showSignGroup && (
    <section className="category-picker-all mt-3" aria-label={text.signs}>
       <h3 className="mb-1 text-sm font-semibold">{text.signs}</h3>
@@ -169,9 +171,9 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
    <div className="category-picker-footer" data-share-open={shareOpen}>
     <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{draftSoundPlay&&!draftSoundCustom&&<span className="category-picker-chip">{draftBeginner ? beginnerLabel : soundPlayName}</span>}{draftSoundPlay&&draftSoundCustom&&draftSoundCategories.map(c=><button type="button" className="category-picker-chip" key={soundCategorySelectionKey(c)} onClick={()=>toggleSound(c)} aria-label={text.remove+": "+soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label}>{soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label}<X size={15} aria-hidden="true"/></button>)}{(draftSoundPlay?[]:custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
     <button type="button" className="category-picker-apply" disabled={draftSoundPlay?draftSoundCustom&&!draftSoundCategories.length:custom&&draft.type==='all'} style={{background:"#00796b",color:"#fff",fontWeight:700,opacity:(draftSoundPlay?draftSoundCustom&&!draftSoundCategories.length:custom&&draft.type==='all') ? 0.5 : 1}} onClick={()=>{if(draftSoundPlay){if(draftSoundCustom){onSoundCategories?.(draftSoundCategories);}else if(draftBeginner){onSoundCategories?.([{mode:'beginner'}]);}else{onSoundPlay?.();}}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?(draftSoundCustom?text.apply:draftBeginner?beginnerStartLabel:soundPlayName):custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
-    {!draftSoundPlay&&<section aria-labelledby={shareHeadingId} className="mt-2 grid min-w-0 gap-3 rounded-2xl border border-[#dcc6ec] bg-[#f7effb] p-3 dark:border-purple-800 dark:bg-purple-950">
+    {<section aria-labelledby={shareHeadingId} className="mt-2 grid min-w-0 gap-3 rounded-2xl border border-[#dcc6ec] bg-[#f7effb] p-3 dark:border-purple-800 dark:bg-purple-950">
      <button type="button" id={shareHeadingId} className="category-share-toggle" aria-expanded={shareOpen} onClick={()=>setShareOpen(v=>!v)}>{language === 'sv' ? 'Dela övningen' : 'Share the exercise'}<ChevronDown size={18}/></button><div hidden={!shareOpen}>
-     <ShareCategories signDefaults={signShareDefaults} key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={sharePath ?? (reduced ? '/dela' : undefined)} label={label(draft)} disabled={custom&&draft.type==='all'}/></div>
+     {draftSoundPlay?<ShareSoundPlay key={JSON.stringify(sharedSounds)} language={language} selections={sharedSounds} label={sharedSoundLabel} disabled={draftSoundCustom&&!draftSoundCategories.length} destinationPath={sharePath}/>:<ShareCategories signDefaults={signShareDefaults} key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={sharePath ?? (reduced ? '/dela' : undefined)} label={label(draft)} disabled={custom&&draft.type==='all'}/>}</div>
     </section>}
    </div>
    </Dialog.Content>
