@@ -24,7 +24,7 @@ Skriven 26 december på Joakims uppdrag. Ett paket har **ett** nummer och **en**
 |---|---|---:|---|
 | **:16, jämna timmar** (12 per dygn) | Blomkampen och Nybörjare: B001–B086, N01–N06 | 92 | Cirka 8 dygn |
 | **:46, udda timmar** (12 per dygn) | Språklekar: S01–S59, E01–E11 | 70 | Cirka 6 dygn |
-| **:00, udda timmar** (12 per dygn) | Bilder, fem per körning: först 2–10 och 57, sedan 58–190 i BILDLISTA.md | 29 | Cirka 3 dygn |
+| **:00, udda timmar** (12 per dygn) | Bilder, fem per körning: först 2–10, sedan 58–190 i BILDLISTA.md | 29 | Cirka 3 dygn |
 | **07:55** | Dagsrapport, högst en skärmsida: klart, kvar, stopp | | Varje dag |
 
 Tiderna gäller om varje körning blir klar med ett paket. Kvalitet går före fart: blir ett paket inte bra på en körning fortsätter nästa körning med samma paket. Alla arbetar **bara med svenska och engelska**.
@@ -100,12 +100,12 @@ I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar pass
 | Paket | Vad | Ger | ChatGPT klar | Claude inlagt |
 |---|---|---|:---:|:---:|
 | P01 | Gör om bild 2–10, originalen är borta (ZIP med manifest). Bild 1 finns i #775 | 8 ljud som redan finns kan användas | ☐ | ☐ |
-| P02 | 21 av 22 finns redan i #764, #765, #775 och #776, granskade av Claude 26/12. **Gör bara bild 57**, spraklekar-door-open | 22 effektljud som redan är inspelade | ☐ | Pågår |
+| P02 | KLAR 26/12: 21 bilder fanns i #764, #765, #775 och #776. 15 används, 6 används inte och bild 57 utgår | 16 tydligare ljud i spelet | ☑ | Pågår |
 | P03 | Bild 58–190 | Upp till 133 nya engelska Sätt ihop ord | ☐ | ☐ |
 | P04 | Bilderna som S19 visar | Fler svenska Sätt ihop ord | ☐ | ☐ |
 | L01 | Förslag på 50 nya effektljud: namn på svenska och engelska, beställningstext enligt ljudreglerna och vilken bild som behövs | Fler uppgifter i Vad är det som låter? | ☐ | ☐ |
 
-L01 är bara en lista. Inga ljud tillverkas förrän Joakim har sagt ja, och inga krediter köps. Uppläst tal görs av Claude i Azure.
+**Vilka ljud (Joakim 26 december kl. 20.50):** djur, instrument, fordon, natur och annat som barn känner igen direkt. Inga köksmaskiner, tvättljud eller svaga skrap- och prasselljud. De 16 borttagna ljuden läggs inte in igen utan ny beställning. L01 är bara en lista. Inga ljud tillverkas förrän Joakim har sagt ja, och inga krediter köps. Uppläst tal görs av Claude i Azure.
 
 ### Blomkampen för nybörjare (:16, efter B062)
 

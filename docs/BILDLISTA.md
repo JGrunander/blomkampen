@@ -45,22 +45,22 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 39 | spraklekar-cuckoo | Gök på en gren | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
 | 40 | spraklekar-donkey | Åsna | FINNS, från #764. Granskad av Claude 26/12. Görs inte om |
 | 41 | spraklekar-doorbell | Finger som trycker på en dörrklocka | FINNS, från #776. Granskad av Claude 26/12. Görs inte om |
-| 42 | spraklekar-footsteps | Skor som går på ett trägolv | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
-| 43 | spraklekar-hairdryer | Hårfön som blåser | FINNS, från #765. Granskad av Claude 26/12. Görs inte om |
+| 42 | spraklekar-footsteps | Skor som går på ett trägolv | FINNS men används inte: ljudet är för svårt för barn (Joakim 26/12) |
+| 43 | spraklekar-hairdryer | Hårfön som blåser | FINNS men används inte: ljudet är för svårt för barn (Joakim 26/12) |
 | 44 | spraklekar-leaves | Stövlar som går i torra höstlöv | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
 | 45 | spraklekar-maracas | Två maracas | FINNS, från #765. Granskad av Claude 26/12. Görs inte om |
-| 46 | spraklekar-microwave | Mikrovågsugn med mat i | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
-| 47 | spraklekar-scissors | Barnsax med runda spetsar som klipper papper | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
+| 46 | spraklekar-microwave | Mikrovågsugn med mat i | FINNS men används inte: ljudet är för svårt för barn (Joakim 26/12) |
+| 47 | spraklekar-scissors | Barnsax med runda spetsar som klipper papper | FINNS men används inte: ljudet är för svårt för barn (Joakim 26/12) |
 | 48 | spraklekar-seagull | Mås | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
 | 49 | spraklekar-stream | Bäck som rinner mellan stenar | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
-| 50 | spraklekar-tearing-paper | Två händer som river ett papper | FINNS, från #776. Granskad av Claude 26/12. Görs inte om |
+| 50 | spraklekar-tearing-paper | Två händer som river ett papper | FINNS men används inte: ljudet är för svårt för barn (Joakim 26/12) |
 | 51 | spraklekar-tractor | Traktor | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
 | 52 | spraklekar-trumpet | Trumpet | FINNS, från #765. Granskad av Claude 26/12. Görs inte om |
 | 53 | spraklekar-vacuum | Dammsugare | FINNS, från #765. Granskad av Claude 26/12. Görs inte om |
 | 54 | spraklekar-wind | Träd som böjer sig i blåsten | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
 | 55 | spraklekar-woodpecker | Hackspett på en trädstam | FINNS, från #775. Granskad av Claude 26/12. Görs inte om |
-| 56 | spraklekar-zipper | Dragkedja på en jacka, halvöppen | FINNS, från #776. Granskad av Claude 26/12. Görs inte om |
-| 57 | spraklekar-door-open | Dörr som står på glänt | SAKNAS. Görs nu |
+| 56 | spraklekar-zipper | Dragkedja på en jacka, halvöppen | FINNS men används inte: ljudet är för svårt för barn (Joakim 26/12) |
+| 57 | spraklekar-door-open | Dörr som står på glänt | UTGÅR. Behövs inte |
 | 58 | spraklekar-surfboard | surfboard (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
 | 59 | spraklekar-hairbrush | hairbrush (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
 | 60 | spraklekar-shoelace | shoelace (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
@@ -211,4 +211,4 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. Efter ja: en ZIP med WebP-filerna och ett manifest med filnamn och sha256.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** bild 2–10, vars original är borta, och bild 57. Sedan 58 och framåt. Bild 1 och 36–56 finns redan. **Lämna filerna samma dag de görs**, så att de inte försvinner igen. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.
+Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** bild 2–10, vars original är borta, med instrumenten 3–6 först. Sedan 58 och framåt. Bild 1 och 36–56 finns redan. **Lämna filerna samma dag de görs**, så att de inte försvinner igen. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.
