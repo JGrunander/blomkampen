@@ -1,6 +1,6 @@
 # Blomkampen – navet
 
-Senast uppdaterad: 26 december 2026, kl. 13.35. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 26 december 2026, kl. 13.36. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
 
 **Mål:** svenska och engelska blir helt klara först. Sedan får alla språk samma utbud, ett i taget.
 
@@ -40,6 +40,8 @@ Räkna inte de här som väntande. Gör inte om dem.
 
 Allt här är beslutat av Joakim. Inget annat tillverkas.
 
+**Fortsätt alltid utan att vänta.** Inget nummer här väntar på Claude, Joakim, en mottagare, en PR eller ett test. Står något still för dig tar du nästa nummer och skriver det i rapporten. Ett sparat paket är klart för din del. Claude hämtar det, granskar, bygger det som behövs och lägger in det.
+
 | Nr | Vad | Omfattning | Klart när |
 |---:|---|---|---|
 | 1 | Klart: de 12 engelska ledtrådarna är sparade | 12 texter | KLART 26/12 kl. 13 |
@@ -53,7 +55,8 @@ Allt här är beslutat av Joakim. Inget annat tillverkas.
 | 9 | Engelska: Rim och Slutljud | Från 1 024 mot 1 089, från 1 096 mot 1 146 | Samma |
 | 10 | Vanliga uttryck: Hej och Hello, i båda riktningarna | 1 pilot | Piloten är sparad |
 | 11 | ElevenLabs: de 17 ljud som är kvar på 100-listan | 17 ljud, inom Starter-planens krediter | Filer och manifest ligger i det privata arkivet |
-| 12 | Azure: svenska ljud enligt `docs/ljud/azure-sv-001.json` | 556 ljud | **Startad av Claude 26/12 kl. 13.22. Starta den inte igen** |
+| 12 | Azure: 556 svenska ljud enligt `docs/ljud/azure-sv-001.json` | 556 ljud | **KLAR 26/12 kl. 13.29.** Alla 556 finns och är kontrollerade. 107 528 av 1 000 000 tecken använda i december |
+| 13 | Azure: resten av svenska och engelska | Ungefär 5 000 korta delar till Språklekar, sedan Blomkampen | Claude tar fram beställningarna ur spelets texter. **ChatGPT gör inget här och väntar inte på den** |
 
 Svenskans antal är riktmärken, inte krav. En engelsk övning ska fungera på engelska och får inte vara en översättning av ett svenskt ljud, rim eller en svensk stavelse. Hellre färre och rätt.
 
@@ -64,6 +67,16 @@ Gör inte: sortera ledtrådsgrenar (klart), föreslå nytt till de 42 ledtrådar
 ### Arbetspass: flera paket i rad
 
 När Joakim skriver **"Kör arbetspass"** tar ChatGPT nästa rad i listan, sparar ett paket, kontrollerar att det finns på GitHub och går direkt vidare till nästa. Fråga inte mellan paketen. Sluta bara när listan är klar, utrymmet i chatten är slut eller GitHub inte går att spara till. Avsluta med vilket nummer och vilken rad nästa pass börjar på.
+
+### Läget för mottagarna
+
+| Sort | Mottagare | Vad ChatGPT gör |
+|---|---|---|
+| Ledtrådar | Automatisk, i drift | Sparar paketet |
+| Bilder | Automatisk efter att Claude fått filerna | Lämnar ZIP med manifest till Joakim |
+| Nya ord | Byggs av Claude. Till dess lägger Claude in paketen själv | Sparar paketet, väntar inte |
+| Språklekars övningar | Byggs av Claude. Till dess lägger Claude in paketen själv | Sparar paketet, väntar inte |
+| Ljud | Hämtas från det privata arkivet när spelet byggs, testas nu | Lägger effektljud i det privata arkivet |
 
 ### Format som mottagarna ska kunna läsa
 
@@ -127,7 +140,7 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 - [x] Säga ja eller nej till de 111 stavelseorden
 - [x] Säga ja eller nej till de 37 omskrivna ledtrådarna
 - [ ] Titta på de 10 första bilderna
-- [x] Azure: uppgraderat och bytt till S0, 26 december
+- [x] Azure: uppgraderat och bytt till S0, budget med larm, 26 december
 - [ ] Lägga in en läsnyckel i Cloudflare för ljudarkivet, när Claude säger till
 
 ## Läget i siffror
