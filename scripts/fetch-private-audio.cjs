@@ -10,10 +10,12 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
+const { gunzipSync } = require('node:zlib');
 
 const REPOSITORY = 'JGrunander/blomkampen-audio';
 const demand = (ok, message) => { if (!ok) throw Error(message); };
-const speechKey = text => text.normalize('NFC').trim().toLocaleLowerCase('sv');
+// "Banan." in one exercise and "banan" in another are the same recording.
+const speechKey = text => text.normalize('NFC').trim().toLocaleLowerCase('sv').replace(/^([^\s.]+)\.$/, '$1');
 
 function readList(value) {
   demand(value && Array.isArray(value.sources) && Object.keys(value).join() === 'sources', 'Invalid private audio list');
@@ -37,24 +39,41 @@ function readList(value) {
   return files;
 }
 
-async function fetchFile(file, key, fetcher) {
-  const url = `https://api.github.com/repos/${REPOSITORY}/contents/${file.path}?ref=${file.commit}`;
+// GitHub allows 5 000 requests an hour. One package for each commit is one request,
+// however many recordings the game uses.
+function unpack(archive) {
+  const files = new Map(), tar = gunzipSync(archive);
+  const text = (from, length) => tar.toString('utf8', from, from + length).replace(/\0[\s\S]*$/, '');
+  for (let at = 0, long; at + 512 <= tar.length && tar[at];) {
+    const size = Number.parseInt(text(at + 124, 12).trim() || '0', 8), type = text(at + 156, 1), prefix = text(at + 345, 155);
+    demand(Number.isSafeInteger(size) && size >= 0 && at + 512 + size <= tar.length, 'Private audio package is damaged');
+    const body = tar.subarray(at + 512, at + 512 + size);
+    if (type === 'x') long = /^\d+ path=(.*)$/m.exec(body.toString('utf8'))?.[1];
+    else {
+      const name = long ?? (prefix ? prefix + '/' : '') + text(at, 100);
+      // The first folder is named by GitHub and is not part of the path.
+      if (type === '0' || type === '') files.set(name.slice(name.indexOf('/') + 1), body);
+      if (type !== 'g') long = undefined;
+    }
+    at += 512 + Math.ceil(size / 512) * 512;
+  }
+  return files;
+}
+
+async function fetchPackage(commit, key, fetcher) {
+  const url = `https://api.github.com/repos/${REPOSITORY}/tarball/${commit}`;
   for (let attempt = 1; ; attempt++) {
     let problem;
     try {
-      const response = await fetcher(url, { headers: { authorization: 'Bearer ' + key, accept: 'application/vnd.github.raw+json', 'user-agent': 'Blomkampen' }, signal: AbortSignal.timeout(30000) });
-      if (response.ok) {
-        const bytes = Buffer.from(await response.arrayBuffer());
-        demand(createHash('sha256').update(bytes).digest('hex') === file.sha256, 'Private audio differs from the approved file: ' + file.path);
-        return bytes;
-      }
+      const response = await fetcher(url, { headers: { authorization: 'Bearer ' + key, accept: 'application/vnd.github+json', 'user-agent': 'Blomkampen' }, signal: AbortSignal.timeout(120000) });
+      if (response.ok) return unpack(Buffer.from(await response.arrayBuffer()));
       problem = 'HTTP ' + response.status;
-      demand(response.status >= 500 || response.status === 429, `Private audio not available (${problem}): ${file.path}`);
+      demand(response.status >= 500 || response.status === 429, `Private audio not available (${problem}): ${commit}`);
     } catch (error) {
       if (/^Private audio/.test(error.message)) throw error;
       problem = error.name;
     }
-    demand(attempt < 4, `Private audio not available (${problem}): ${file.path}`);
+    demand(attempt < 4, `Private audio not available (${problem}): ${commit}`);
     await new Promise(resolve => setTimeout(resolve, 500 * attempt));
   }
 }
@@ -67,16 +86,17 @@ async function build({ root, key, fetcher = fetch, log = console.log }) {
   if (!key) { log(`Private audio: no read key, building without ${files.length} recordings`); return { state: 'without-key' }; }
   const result = { effects: {}, speech: { sv: {}, en: {} } };
   fs.mkdirSync(folder, { recursive: true });
-  const queue = [...files];
-  await Promise.all(Array.from({ length: 8 }, async () => {
-    for (let file; (file = queue.shift());) {
-      const bytes = await fetchFile(file, key, fetcher).catch(error => { queue.length = 0; throw error; });
-      const name = file.sha256.slice(0, 20) + '.mp3';
+  for (const commit of new Set(files.map(file => file.commit))) {
+    const found = await fetchPackage(commit, key, fetcher);
+    for (const file of files.filter(item => item.commit === commit)) {
+      const bytes = found.get(file.path), name = file.sha256.slice(0, 20) + '.mp3';
+      demand(bytes, 'Private audio is missing: ' + file.path);
+      demand(createHash('sha256').update(bytes).digest('hex') === file.sha256, 'Private audio differs from the approved file: ' + file.path);
       fs.writeFileSync(path.join(folder, name), bytes);
       if (file.effect) result.effects[file.effect] = '/ljud/' + name;
       else result.speech[file.language][speechKey(file.text)] = '/ljud/' + name;
     }
-  }));
+  }
   fs.writeFileSync(index, JSON.stringify(result));
   log(`Private audio: ${files.length} recordings fetched and verified`);
   return { state: 'fetched', files: files.length };
@@ -84,4 +104,4 @@ async function build({ root, key, fetcher = fetch, log = console.log }) {
 
 if (require.main === module) build({ root: path.resolve(__dirname, '..'), key: process.env.BLOMKAMPEN_AUDIO_READ_KEY })
   .catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { build, readList, speechKey };
+module.exports = { build, readList, speechKey, unpack };

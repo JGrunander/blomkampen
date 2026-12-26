@@ -12,9 +12,12 @@ const own = <T,>(map: Record<string, T> | undefined, key: string): T | undefined
 
 export const recordedEffect = (id: string) => own(recordings.effects, id);
 
-/** Only an exact text has a recording. The same key as in fetch-private-audio.cjs. */
+/** The same key as speechKey in fetch-private-audio.cjs: a full stop after a single word is not heard. */
+export const speechKey = (text: string) => text.normalize("NFC").trim().toLocaleLowerCase("sv").replace(/^([^\s.]+)\.$/, "$1");
+
+/** Only an exact text has a recording. */
 export const recordedSpeech = (text: string, language: string, list = recordings) =>
-  own(own(list.speech, language), text.normalize("NFC").trim().toLocaleLowerCase("sv"));
+  own(own(list.speech, language), speechKey(text));
 
 /**
  * The recordings of a text, in order. "Vilket rimmar? … katt" may be one recording or
