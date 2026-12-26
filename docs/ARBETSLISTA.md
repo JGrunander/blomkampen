@@ -140,6 +140,11 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 | 15 | Ljuden hämtas som ett paket (#837) | KLART 26/12 kl. 16.24 |
 | 16 | **Filmer och förklaringar, stora förbättringar** (se eget avsnitt) | Efter allt beslutat material och när utbyggnaden har börjat. **Får inte glömmas** |
 
+## Uppläsning i Språklekar (Joakim 26 december kl. 16.38, gäller före äldre önskemål)
+
+- En ny övning läser hela meningen första gången i en kategori ("Vad är det som låter?" och ljudet). Sedan spelas bara ljudet eller orden, tills kategorin byts.
+- **Hör-knappen läser alltid hela meningen och ljudet.** Så är det i spelet. Ändra det inte. Grenen `design/hor-kort-20261226` används inte.
+
 ## Filmer och förklaringar (Joakim 26 december kl. 16.07)
 
 Ska göras när allt annat beslutat material är inne och den bestämda utbyggnaden har börjat. Texter, bilder och manus visas för Joakim innan något byts.
