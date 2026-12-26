@@ -130,13 +130,13 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 | 6 | Flödet: en ledtråd kan bytas flera gånger (#827), och paketen kastas inte när main flyttas (#830) | KLART |
 | 7 | Ljudkoppling mot det privata arkivet (#829) | I SPELET sedan 26/12 kl. 14.57 |
 | 8 | 10 bättre effektljud: bi, fågel, ko, anka, motor, häst, får, hund, katt, siren | I SPELET sedan 26/12 kl. 14.57 |
-| 9 | 45 nya effektljud som har bild, och 26 av bilderna till dem | Godkända utan lyssning, efter automatisk kontroll |
+| 9 | 30 äldre effektljud med bild, och bilderna 11–20 | Klart att läggas in, testas. Väntar på Joakims ja. Båten väntar på bild 35 |
 | 10 | 100 engelska Nybörjarövningar | Ska granskas och kopplas in |
 | 11 | Mottagare för Språklekars övningar och för nya ord | Ska byggas |
 | 12 | Mottagare för fler språk | Efter svenska och engelska |
 | 13 | Resten av designlistan | Löpande |
-| 14 | 1 370 engelska övningar från ChatGPT (#836) och 121 engelska ord | Granskade, testas. Gör inte om |
-| 14b | 2 000 nya svenska talljud (#839) | Testas |
+| 14 | 1 370 engelska övningar från ChatGPT (#836) och 121 engelska ord | I SPELET 26/12. Gör inte om |
+| 14b | 4 904 talljud på svenska och engelska | I SPELET 26/12 |
 | 15 | Ljuden hämtas som ett paket (#837) | KLART 26/12 kl. 16.24 |
 | 16 | **Filmer och förklaringar, stora förbättringar** (se eget avsnitt) | Efter allt beslutat material och när utbyggnaden har börjat. **Får inte glömmas** |
 
