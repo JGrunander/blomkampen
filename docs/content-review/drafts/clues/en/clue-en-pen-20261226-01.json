@@ -1,0 +1,32 @@
+{
+  "packageId": "clue-en-pen-20261226-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "3f1f945b65528c3f5903d4b45cf8d96c9ba1f728",
+  "source": {
+    "path": "content/source/existing-review/en.json",
+    "blob": "bae018d2f79c25a41b1bff51dcb61b55e2e9b119",
+    "reviewEvidence": "https://github.com/JGrunander/blomkampen/issues/731#issuecomment-8080416749",
+    "navBlob": "74c5cb21ea59dc874b73fcc47d70dbadb68dc912"
+  },
+  "target": "content/source/existing-review/en.json",
+  "changes": [
+    {
+      "entryId": "legacy.en.0202",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "You write with it.",
+      "next": "A tool you use to write or draw with ink.",
+      "reason": "Define pen generally, not a ballpoint mechanism. Separate due to locked build text."
+    },
+    {
+      "entryId": "legacy.en.0202",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Its tip leaves lines as you move your hand across paper.",
+      "next": "As you move its tip across a page, ink forms letters or drawings.",
+      "reason": "Avoid ballpoint-specific mechanism; separate due to locked build text."
+    }
+  ]
+}
