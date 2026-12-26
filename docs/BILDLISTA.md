@@ -39,6 +39,161 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 33 | spraklekar-pouring-milk | Mjölk som hälls ur en tillbringare i ett glas | GODKÄND 26/12, filen kontrollerad, läggs in med sitt ljud |
 | 34 | spraklekar-toaster | Brödrost med två skivor bröd som hoppar upp | GODKÄND 26/12, filen kontrollerad, läggs in med sitt ljud |
 | 35 | spraklekar-motorboat | Liten motorbåt från sidan, utan text eller märke | GODKÄND 26/12, filen kontrollerad, läggs in med sitt ljud |
+| 36 | spraklekar-accordion | Dragspel | BESTÄLLD 26/12. Ljudet finns redan |
+| 37 | spraklekar-bicycle-bell | Ringklocka på ett cykelstyre | BESTÄLLD 26/12. Ljudet finns redan |
+| 38 | spraklekar-crow | Kråka | BESTÄLLD 26/12. Ljudet finns redan |
+| 39 | spraklekar-cuckoo | Gök på en gren | BESTÄLLD 26/12. Ljudet finns redan |
+| 40 | spraklekar-donkey | Åsna | BESTÄLLD 26/12. Ljudet finns redan |
+| 41 | spraklekar-doorbell | Finger som trycker på en dörrklocka | BESTÄLLD 26/12. Ljudet finns redan |
+| 42 | spraklekar-footsteps | Skor som går på ett trägolv | BESTÄLLD 26/12. Ljudet finns redan |
+| 43 | spraklekar-hairdryer | Hårfön som blåser | BESTÄLLD 26/12. Ljudet finns redan |
+| 44 | spraklekar-leaves | Stövlar som går i torra höstlöv | BESTÄLLD 26/12. Ljudet finns redan |
+| 45 | spraklekar-maracas | Två maracas | BESTÄLLD 26/12. Ljudet finns redan |
+| 46 | spraklekar-microwave | Mikrovågsugn med mat i | BESTÄLLD 26/12. Ljudet finns redan |
+| 47 | spraklekar-scissors | Barnsax med runda spetsar som klipper papper | BESTÄLLD 26/12. Ljudet finns redan |
+| 48 | spraklekar-seagull | Mås | BESTÄLLD 26/12. Ljudet finns redan |
+| 49 | spraklekar-stream | Bäck som rinner mellan stenar | BESTÄLLD 26/12. Ljudet finns redan |
+| 50 | spraklekar-tearing-paper | Två händer som river ett papper | BESTÄLLD 26/12. Ljudet finns redan |
+| 51 | spraklekar-tractor | Traktor | BESTÄLLD 26/12. Ljudet finns redan |
+| 52 | spraklekar-trumpet | Trumpet | BESTÄLLD 26/12. Ljudet finns redan |
+| 53 | spraklekar-vacuum | Dammsugare | BESTÄLLD 26/12. Ljudet finns redan |
+| 54 | spraklekar-wind | Träd som böjer sig i blåsten | BESTÄLLD 26/12. Ljudet finns redan |
+| 55 | spraklekar-woodpecker | Hackspett på en trädstam | BESTÄLLD 26/12. Ljudet finns redan |
+| 56 | spraklekar-zipper | Dragkedja på en jacka, halvöppen | BESTÄLLD 26/12. Ljudet finns redan |
+| 57 | spraklekar-door-open | Dörr som står på glänt | BESTÄLLD 26/12. Ljudet finns redan |
+| 58 | spraklekar-surfboard | surfboard (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 59 | spraklekar-hairbrush | hairbrush (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 60 | spraklekar-shoelace | shoelace (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 61 | spraklekar-schoolbag | schoolbag (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 62 | spraklekar-lunchbox | lunchbox (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 63 | spraklekar-milkshake | milkshake (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 64 | spraklekar-seashell | seashell (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 65 | spraklekar-seahorse | seahorse (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 66 | spraklekar-dragonfly | dragonfly (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 67 | spraklekar-grasshopper | grasshopper (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 68 | spraklekar-doormat | doormat (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 69 | spraklekar-dishcloth | dishcloth (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 70 | spraklekar-bathroom | bathroom (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 71 | spraklekar-bookshelf | bookshelf (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 72 | spraklekar-sandcastle | sandcastle (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 73 | spraklekar-snowball | snowball (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 74 | spraklekar-snowboard | snowboard (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 75 | spraklekar-playground | playground (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 76 | spraklekar-treehouse | treehouse (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 77 | spraklekar-birdcage | birdcage (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 78 | spraklekar-goldfish | goldfish (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 79 | spraklekar-sunhat | sunhat (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 80 | spraklekar-toothpaste | toothpaste (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 81 | spraklekar-dish-rack | dish rack (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 82 | spraklekar-doorstep | doorstep (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 83 | spraklekar-birdbath | birdbath (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 84 | spraklekar-pencil-case | pencil case (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 85 | spraklekar-water-bottle | water bottle (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 86 | spraklekar-traffic-light | traffic light (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 87 | spraklekar-pine-cone | pine cone (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 88 | spraklekar-anthill | anthill (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 89 | spraklekar-beehive | beehive (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 90 | spraklekar-honeycomb | honeycomb (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 91 | spraklekar-nest-box | nest box (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 92 | spraklekar-butterfly-net | butterfly net (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 93 | spraklekar-mousetrap | mousetrap (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 94 | spraklekar-cricket-bat | cricket bat (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 95 | spraklekar-tennis-racket | tennis racket (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 96 | spraklekar-skipping-rope | skipping rope (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 97 | spraklekar-swimming-cap | swimming cap (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 98 | spraklekar-swimming-pool | swimming pool (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 99 | spraklekar-goalpost | goalpost (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 100 | spraklekar-bike-helmet | bike helmet (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 101 | spraklekar-bike-pump | bike pump (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 102 | spraklekar-beach-towel | beach towel (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 103 | spraklekar-fishing-rod | fishing rod (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 104 | spraklekar-dog-kennel | dog kennel (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 105 | spraklekar-clothesline | clothesline (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 106 | spraklekar-clothes-peg | clothes peg (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 107 | spraklekar-coat-hanger | coat hanger (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 108 | spraklekar-shoe-rack | shoe rack (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 109 | spraklekar-door-handle | door handle (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 110 | spraklekar-windowsill | windowsill (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 111 | spraklekar-tablecloth | tablecloth (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 112 | spraklekar-placemat | placemat (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 113 | spraklekar-mixing-bowl | mixing bowl (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 114 | spraklekar-chopping-board | chopping board (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 115 | spraklekar-rolling-pin | rolling pin (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 116 | spraklekar-oven-mitt | oven mitt (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 117 | spraklekar-tea-towel | tea towel (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 118 | spraklekar-salt-shaker | salt shaker (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 119 | spraklekar-cheese-grater | cheese grater (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 120 | spraklekar-egg-cup | egg cup (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 121 | spraklekar-recycling-bin | recycling bin (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 122 | spraklekar-scarecrow | scarecrow (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 123 | spraklekar-wheelbarrow | wheelbarrow (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 124 | spraklekar-watering-can | watering can (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 125 | spraklekar-flowerpot | flowerpot (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 126 | spraklekar-garden-shed | garden shed (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 127 | spraklekar-bird-feeder | bird feeder (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 128 | spraklekar-fish-tank | fish tank (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 129 | spraklekar-fishing-net | fishing net (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 130 | spraklekar-lifeboat | lifeboat (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 131 | spraklekar-rowing-boat | rowing boat (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 132 | spraklekar-sailboat | sailboat (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 133 | spraklekar-paddleboard | paddleboard (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 134 | spraklekar-rain-gauge | rain gauge (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 135 | spraklekar-windmill | windmill (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 136 | spraklekar-lighthouse | lighthouse (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 137 | spraklekar-drawbridge | drawbridge (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 138 | spraklekar-railway-crossing | railway crossing (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 139 | spraklekar-tow-truck | tow truck (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 140 | spraklekar-tip-truck | tip truck (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 141 | spraklekar-road-roller | road roller (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 142 | spraklekar-fire-hydrant | fire hydrant (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 143 | spraklekar-fire-hose | fire hose (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 144 | spraklekar-smoke-alarm | smoke alarm (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 145 | spraklekar-car-park | car park (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 146 | spraklekar-steering-wheel | steering wheel (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 147 | spraklekar-windscreen | windscreen (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 148 | spraklekar-car-seat | car seat (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 149 | spraklekar-roof-rack | roof rack (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 150 | spraklekar-bicycle-lock | bicycle lock (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 151 | spraklekar-kickstand | kickstand (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 152 | spraklekar-streetlight | streetlight (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 153 | spraklekar-pedestrian-crossing | pedestrian crossing (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 154 | spraklekar-blackberry | blackberry (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 155 | spraklekar-blueberry | blueberry (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 156 | spraklekar-grapefruit | grapefruit (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 157 | spraklekar-dragon-fruit | dragon fruit (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 158 | spraklekar-fruit-salad | fruit salad (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 159 | spraklekar-fruit-bowl | fruit bowl (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 160 | spraklekar-ice-cube | ice cube (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 161 | spraklekar-bread-roll | bread roll (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 162 | spraklekar-fish-finger | fish finger (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 163 | spraklekar-chicken-nugget | chicken nugget (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 164 | spraklekar-corn-cob | corn cob (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 165 | spraklekar-cornflakes | cornflakes (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 166 | spraklekar-meatball | meatball (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 167 | spraklekar-gingerbread | gingerbread (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 168 | spraklekar-jelly-bean | jelly bean (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 169 | spraklekar-coffee-cup | coffee cup (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 170 | spraklekar-tea-bag | tea bag (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 171 | spraklekar-tea-strainer | tea strainer (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 172 | spraklekar-egg-timer | egg timer (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 173 | spraklekar-oven-tray | oven tray (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 174 | spraklekar-bread-bin | bread bin (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 175 | spraklekar-butter-knife | butter knife (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 176 | spraklekar-soup-spoon | soup spoon (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 177 | spraklekar-bath-mat | bath mat (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 178 | spraklekar-shower-curtain | shower curtain (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 179 | spraklekar-bath-towel | bath towel (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 180 | spraklekar-hand-towel | hand towel (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 181 | spraklekar-soap-dish | soap dish (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 182 | spraklekar-shower-cap | shower cap (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 183 | spraklekar-hair-clip | hair clip (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 184 | spraklekar-hairband | hairband (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 185 | spraklekar-hair-dryer | hair dryer (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 186 | spraklekar-nailbrush | nailbrush (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 187 | spraklekar-nail-clippers | nail clippers (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 188 | spraklekar-hand-cream | hand cream (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 189 | spraklekar-bathrobe | bathrobe (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 190 | spraklekar-toilet-roll | toilet roll (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
 
 ## Krav
 
@@ -56,4 +211,4 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. Efter ja: en ZIP med WebP-filerna och ett manifest med filnamn och sha256.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-Nummer 21–35 får göras klara utan att vänta på svar. Uppdatera inte status här, det gör Claude. Är alla 35 gjorda görs inget mer förrän Joakim beställer.
+Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** filerna till bild 1–10, som är gjorda men inte lämnade. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.

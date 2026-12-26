@@ -1,6 +1,6 @@
 # Blomkampen – navet
 
-Senast uppdaterad: 26 december 2026, kl. 20.05. Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 26 december 2026, kl. 20.30. Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
 **Mål (Joakim 26 december kl. 19.35):** all kraft på att göra svenska och engelska **helt klara** i Språklekar, Blomkampen och Blomkampen för nybörjare. Först när det är nått tas nya språk, **två i taget**.
 
@@ -24,10 +24,12 @@ Skriven 26 december på Joakims uppdrag. Ett paket har **ett** nummer och **en**
 |---|---|---:|---|
 | **:16, jämna timmar** (12 per dygn) | Blomkampen och Nybörjare: B001–B086, N01–N06 | 92 | Cirka 8 dygn |
 | **:46, udda timmar** (12 per dygn) | Språklekar: S01–S59, E01–E11 | 70 | Cirka 6 dygn |
-| **:00, udda timmar** | Bilder, högst fem per körning, bara från BILDLISTA.md | När S19 är granskad | |
+| **:00, udda timmar** (12 per dygn) | Bilder, fem per körning: först filerna till bild 1–10, sedan 36–190 i BILDLISTA.md | 32 | Cirka 3 dygn |
 | **07:55** | Dagsrapport, högst en skärmsida: klart, kvar, stopp | | Varje dag |
 
-Tiderna gäller om varje körning blir klar med ett paket. Kvalitet går före fart: blir ett paket inte bra på en körning fortsätter nästa körning med samma paket. Båda arbetar **bara med svenska och engelska**.
+Tiderna gäller om varje körning blir klar med ett paket. Kvalitet går före fart: blir ett paket inte bra på en körning fortsätter nästa körning med samma paket. Alla arbetar **bara med svenska och engelska**.
+
+**Text, bilder och ljud går sida vid sida (Joakim 26 december kl. 20.16).** Textkörningarna :16 och :46 ersätter inte bild- och ljudarbetet och tar inte deras tider.
 
 ### Blomkampen: en att göra-lista för varje kategori (:16)
 
@@ -93,6 +95,18 @@ I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar pass
 
 **Lämna:** två filer per paket i samma format som tidigare, `drafts/clues/sv/B001` och `drafts/clues/en/B001`. Kopiera `previous` exakt ur paketfilen. Behöver inget ändras sparar du ändå filen med tom `changes`, så att paketet räknas som läst. Nya ord och ordpar skrivs i `drafts/words/B001`.
 
+### Bilder och ljud (:00)
+
+| Paket | Vad | Ger | ChatGPT klar | Claude inlagt |
+|---|---|---|:---:|:---:|
+| P01 | Lämna filerna till bild 1–10 (ZIP med manifest) | Ljud som redan finns kan användas | ☐ | ☐ |
+| P02 | Bild 36–57 | 22 effektljud som redan är inspelade men saknar bild | ☐ | ☐ |
+| P03 | Bild 58–190 | Upp till 133 nya engelska Sätt ihop ord | ☐ | ☐ |
+| P04 | Bilderna som S19 visar | Fler svenska Sätt ihop ord | ☐ | ☐ |
+| L01 | Förslag på 50 nya effektljud: namn på svenska och engelska, beställningstext enligt ljudreglerna och vilken bild som behövs | Fler uppgifter i Vad är det som låter? | ☐ | ☐ |
+
+L01 är bara en lista. Inga ljud tillverkas förrän Joakim har sagt ja, och inga krediter köps. Uppläst tal görs av Claude i Azure.
+
 ### Blomkampen för nybörjare (:16, efter B062)
 
 | Paket | Nivå | Språk | ChatGPT klar | Claude inlagt |
@@ -114,13 +128,13 @@ Paketfilerna N01–N06 ligger också i `docs/blomkampen/paket/`. Granska: rätt 
 | Klappa stavelser | 635 | 635 | Antalet klart. Claude kontrollerar kvaliteten |
 | Lyssningsminne | 5 559 | 5 306 | Antalet klart. Claude kontrollerar kvaliteten |
 | Första ljudet | 56 | 263 | S01–04, S20–24. Engelska: Claudes utkast, sedan E02 |
-| Sätt ihop ord | 66 | 48 | S05–08, S45–49. Engelska: E04–11, kräver nya bilder |
+| Sätt ihop ord | 66 | 48 | S05–08, S45–49. Engelska: E04–11, bilderna görs i P03 |
 | Hitta rim | 86 | 89 | S09–12, S35–39. Engelska: Claudes utkast, sedan E01 |
 | Börjar annorlunda | 113 | 113 | S13–15, S25–29. Engelska: Claudes utkast |
 | Ta bort en del | 181 | 181 | S16–17, S40–44. Engelska: Claudes utkast |
 | Sista ljudet | 146 | 146 | S18, S30–34. Engelska: Claudes utkast, sedan E03 |
 | Ljuda ihop | 14 | 5 682 | S50–59, först när Claude har bestämt hur ljuden läses |
-| Vad är det som låter? | 65 | 65 | Stannar här tills Joakim vill köpa fler ljud |
+| Vad är det som låter? | 65 | 65 | P01, P02 och L01 |
 
 **Etapp 1: svenska till 250**
 
@@ -281,7 +295,7 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 |---|---|
 | :16 Blomkampen och Nybörjare, paket B och N, bara svenska och engelska | jämna timmar |
 | :46 Språklekar, paket S och E, bara svenska och engelska | udda timmar |
-| :00 bilder, högst fem per timkörning, bara från BILDLISTA.md | udda timmar |
+| :00 bilder, fem per körning, bara från BILDLISTA.md. Paket P01–P04 och L01 | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
 
