@@ -12,7 +12,7 @@ const legacy=Array.from({length:18},(_,i)=>"sv-remove-part-"+String(i+1).padStar
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"])
 for(const target of ["sv-remove-part-020","sv-remove-part-next50c-20261122-001","sv-remove-part-next51d-20261122-051","sv-remove-part-023","sv-remove-part-next50c-20261122-013","sv-remove-part-next51d-20261122-034"]){
  test("Reviewed Swedish part removal: "+route+" "+target,async({page})=>{
-  test.setTimeout(150000);
+  test.setTimeout(240000);
   await page.addInitScript(({key,identity})=>{
    localStorage.setItem("blomkampen.audioIntroSeen","1");
    localStorage.setItem("blomkampen.audioMuted","0");

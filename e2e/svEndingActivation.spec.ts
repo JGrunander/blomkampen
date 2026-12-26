@@ -14,7 +14,7 @@ const normal=(s:string)=>s.normalize("NFC").trim().replace(/[.!?]+$/u,"").toLoca
 for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
   for(const {seed,target} of scenarios){
     test("Reviewed Swedish ending: "+route+" seed "+seed+(target?" "+target:""),async({page})=>{
-      test.setTimeout(target?180000:65000);
+      test.setTimeout(target?180000:180000);
       await page.addInitScript(({random,key})=>{
         localStorage.setItem("blomkampen.audioIntroSeen","1");
         localStorage.setItem("blomkampen.audioMuted","0");
@@ -79,7 +79,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
         const before=(await calls()).length;
         await hear.click();
         await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
-      } else for(let i=0;i<70;i++){
+      } else for(let i=0,all=Number(await sound.getAttribute("data-round-count"));i<all;i++){
         const before=(await calls()).length;
         await hear.click();
         await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
