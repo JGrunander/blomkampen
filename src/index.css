@@ -2681,13 +2681,17 @@ button.round-graphite:hover { background: #373841; color: white; }
   padding:0;
 }
 /* Typing (owner decision 26 December): exactly the letter well of the main game,
-   only in the agreed smaller size. Its look lives in WordDisplay.css. */
+   as tall as the round drag target. Its look lives in WordDisplay.css. */
+.word-game-shell[data-sign-tablet-layout] .sign-tablet-answer:has(.word-letter-well) {
+  flex-basis:calc(var(--sign-answer-width) * 1.15);
+  width:calc(var(--sign-answer-width) * 1.15); height:calc(var(--sign-answer-height) * 1.15);
+}
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well {
-  width:var(--sign-answer-width); height:var(--sign-answer-height);
+  width:calc(var(--sign-answer-width) * 1.15); height:calc(var(--sign-answer-height) * 1.15);
   min-width:0; min-height:0; margin:0;
 }
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer-host .word-letter-well > span {
-  font-size:1.75rem; line-height:1;
+  font-size:2rem; line-height:1;
 }
 /* Dragging has its own round target, centred on the same point. */
 .word-game-shell[data-sign-tablet-layout] .sign-tablet-answer:has([data-sign-drop-slot]) {
@@ -2757,6 +2761,9 @@ button.round-graphite:hover { background: #373841; color: white; }
 .word-game-shell .game-area:has(> .sign-answer-group) > [data-game-keyboard] { margin-top:0 !important; }
 /* The drag panel is drawn a little above its own box. */
 .word-game-shell .game-area [data-drag-keyboard]:has(> .sign-answer-group) > :last-child { margin-top:11px; }
+/* Phones: the typing box is as tall as the round drag target below. */
+.word-game-shell .sign-answer-group [data-sign-round-answer] .word-letter-well.word-letter-well { width:3.02rem; height:3.45rem; }
+.word-game-shell .sign-answer-group [data-sign-round-answer] .word-letter-well.word-letter-well > span { font-size:1.87rem; line-height:1; }
 .sign-drop-target {
   display:grid;
   place-items:center;
