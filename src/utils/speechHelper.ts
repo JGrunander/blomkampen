@@ -1,3 +1,4 @@
+import { speechSpeedFactor } from "./speechSpeed";
 /**
  * Helper to find the best available TTS voice for a given language.
  * Prioritizes high-quality / natural voices when available.
@@ -175,7 +176,7 @@ export async function speakText(
     utterance.onstart = () => { started = true; };
     utterance.voice = selectedVoice;
     utterance.lang = selectedVoice.lang;
-    utterance.rate = options?.rate ?? 0.85;
+    utterance.rate = (options?.rate ?? 0.85) * speechSpeedFactor();
     utterance.pitch = options?.pitch ?? 1;
     utterance.volume = options?.volume ?? 1;
 
