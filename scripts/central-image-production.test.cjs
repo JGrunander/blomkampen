@@ -160,7 +160,7 @@ test('a picture is never confused with another picture whose name starts the sam
   const mouse={id:'mouse'};
   assert.equal(isExactSource(origin+'/assets/spraklekar-mouse-aB3_-x9Z.webp',mouse,origin),true);
   assert.equal(isExactSource(origin+'/assets/spraklekar-mouse-animal-aB3_-x9Z.webp',mouse,origin),false);
-  const code='x="/assets/spraklekar-mouse-animal-aB3dEx9Z.webp",y="/assets/spraklekar-mouse-Q1w2E3r4.webp",z="/assets/spraklekar-mouse-Q1w2E3r4.webp"';
+  const code='"./bildbank/spraklekar-mouse.webp",x="/assets/spraklekar-mouse-animal-aB3dEx9Z.webp",y="/assets/spraklekar-mouse-Q1w2E3r4.webp",z="/assets/spraklekar-mouse-Q1w2E3r4.webp"';
   assert.equal(findPublishedSource([code],mouse,origin),origin+'/assets/spraklekar-mouse-Q1w2E3r4.webp');
   assert.throws(()=>findPublishedSource([code,'spraklekar-mouse-00000000.webp'],mouse,origin),/exactly once/);
   assert.throws(()=>findPublishedSource([''],mouse,origin),/exactly once/);

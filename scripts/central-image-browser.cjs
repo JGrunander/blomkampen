@@ -19,7 +19,8 @@ function isExactSource(src,image,site){
     new RegExp('/spraklekar-'+image.id+'(?:-[A-Za-z0-9_-]{8})?\\.webp$').test(new URL(src).pathname);
 }
 function findPublishedSource(scripts,image,site){
-  const name=new RegExp('spraklekar-'+image.id+'(?:-[A-Za-z0-9_-]{8})?\\.webp','g');
+  // The code also holds the source name without a hash; only the hashed file is published.
+  const name=new RegExp('spraklekar-'+image.id+'-[A-Za-z0-9_-]{8}\\.webp','g');
   const names=new Set(scripts.flatMap(text=>text.match(name)??[]));
   if(names.size!==1)throw Error('Image is not published exactly once: '+image.id);
   return site+'/assets/'+[...names][0];
