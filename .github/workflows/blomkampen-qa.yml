@@ -239,7 +239,7 @@ jobs:
         run: node --test scripts/ui-text-policy.test.cjs
 
       - name: Test clue draft receiver contracts
-        run: node --test scripts/clue-draft-receiver.test.cjs scripts/clue-publication.test.cjs scripts/klocka.test.cjs scripts/content-publication.test.cjs scripts/exercise-intake.test.cjs
+        run: node --test scripts/clue-draft-receiver.test.cjs scripts/clue-publication.test.cjs scripts/klocka.test.cjs scripts/content-publication.test.cjs scripts/exercise-intake.test.cjs scripts/clue-review.test.cjs
 
       - name: Test browser shard assignment
         run: node --test scripts/qa-browser-shards.test.cjs scripts/qa-merge-unit-reports.test.cjs scripts/qa-fast-workflow.test.cjs
