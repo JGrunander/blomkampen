@@ -1,0 +1,4121 @@
+{
+  "packageId": "english-ending-20261226-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "e1e1bbc7ea6b1e4946a21913e2fc2392a2ed182b",
+  "sourceRuntime": {
+    "path": "src/content/englishListeningPath.json",
+    "blob": "687fdd900f262d31f368119ba7a7b5e02ea54189",
+    "field": "ending"
+  },
+  "pictureBank": {
+    "path": "src/content/englishSoundPlayPictures.json",
+    "blob": "658193b306c0b690234961d9b123e5994ac80183"
+  },
+  "notes": [
+    "Recovered existing English final-sound contrasts. Current finalSounds.shell is incorrectly recorded as ʃ; actual final phoneme is /l/. Claude must address this before generating variants (otherwise ambiguous /l/ choices). No runtime change or activation."
+  ],
+  "exercises": [
+    {
+      "id": "en-ending-nav-20261226-001",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "basket",
+        "answer": "cat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "dog",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "mouse",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /t/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as basket?",
+      "cue": "basket",
+      "answer": "cat",
+      "options": [
+        "cat",
+        "dog",
+        "mouse"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "basket and cat both finish with /t/.",
+      "spokenPrompt": "Which word ends with the same sound as basket?",
+      "round": [
+        "Which word ends with the same sound as basket?",
+        "cat",
+        [
+          "cat",
+          "dog",
+          "mouse"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "basket",
+        "answer": "cat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "dog",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "mouse",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /t/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.101",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-002",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "helmet",
+        "answer": "boat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "pig",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "ice",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /t/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as helmet?",
+      "cue": "helmet",
+      "answer": "boat",
+      "options": [
+        "pig",
+        "boat",
+        "ice"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "helmet and boat both finish with /t/.",
+      "spokenPrompt": "Which word ends with the same sound as helmet?",
+      "round": [
+        "Which word ends with the same sound as helmet?",
+        "boat",
+        [
+          "pig",
+          "boat",
+          "ice"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "helmet",
+        "answer": "boat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "pig",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "ice",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /t/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.102",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-003",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "robot",
+        "answer": "goat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "frog",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "dress",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /t/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as robot?",
+      "cue": "robot",
+      "answer": "goat",
+      "options": [
+        "frog",
+        "dress",
+        "goat"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "robot and goat both finish with /t/.",
+      "spokenPrompt": "Which word ends with the same sound as robot?",
+      "round": [
+        "Which word ends with the same sound as robot?",
+        "goat",
+        [
+          "frog",
+          "dress",
+          "goat"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "robot",
+        "answer": "goat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "frog",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "dress",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /t/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.103",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-004",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "biscuit",
+        "answer": "rat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "bug",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "house",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /t/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as biscuit?",
+      "cue": "biscuit",
+      "answer": "rat",
+      "options": [
+        "rat",
+        "bug",
+        "house"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "biscuit and rat both finish with /t/.",
+      "spokenPrompt": "Which word ends with the same sound as biscuit?",
+      "round": [
+        "Which word ends with the same sound as biscuit?",
+        "rat",
+        [
+          "rat",
+          "bug",
+          "house"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "biscuit",
+        "answer": "rat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "bug",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "house",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /t/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.104",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-005",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "pocket",
+        "answer": "kite",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "leg",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "bus",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /t/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as pocket?",
+      "cue": "pocket",
+      "answer": "kite",
+      "options": [
+        "leg",
+        "kite",
+        "bus"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "pocket and kite both finish with /t/.",
+      "spokenPrompt": "Which word ends with the same sound as pocket?",
+      "round": [
+        "Which word ends with the same sound as pocket?",
+        "kite",
+        [
+          "leg",
+          "kite",
+          "bus"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "pocket",
+        "answer": "kite",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "leg",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "bus",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /t/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.105",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-006",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "lamp",
+        "answer": "ship",
+        "finalSound": "p",
+        "distractors": [
+          {
+            "word": "sun",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /p/."
+          },
+          {
+            "word": "shell",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /p/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as lamp?",
+      "cue": "lamp",
+      "answer": "ship",
+      "options": [
+        "sun",
+        "shell",
+        "ship"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "lamp and ship both finish with /p/.",
+      "spokenPrompt": "Which word ends with the same sound as lamp?",
+      "round": [
+        "Which word ends with the same sound as lamp?",
+        "ship",
+        [
+          "sun",
+          "shell",
+          "ship"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "lamp",
+        "answer": "ship",
+        "finalSound": "p",
+        "distractors": [
+          {
+            "word": "sun",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /p/."
+          },
+          {
+            "word": "shell",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /p/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /p/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.106",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-007",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "jump",
+        "answer": "laptop",
+        "finalSound": "p",
+        "distractors": [
+          {
+            "word": "pen",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /p/."
+          },
+          {
+            "word": "wheel",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /p/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as jump?",
+      "cue": "jump",
+      "answer": "laptop",
+      "options": [
+        "pen",
+        "laptop",
+        "wheel"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "jump and laptop both finish with /p/.",
+      "spokenPrompt": "Which word ends with the same sound as jump?",
+      "round": [
+        "Which word ends with the same sound as jump?",
+        "laptop",
+        [
+          "pen",
+          "laptop",
+          "wheel"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "jump",
+        "answer": "laptop",
+        "finalSound": "p",
+        "distractors": [
+          {
+            "word": "pen",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /p/."
+          },
+          {
+            "word": "wheel",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /p/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /p/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.108",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-008",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "picnic",
+        "answer": "duck",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "ram",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /k/."
+          },
+          {
+            "word": "wolf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /k/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as picnic?",
+      "cue": "picnic",
+      "answer": "duck",
+      "options": [
+        "ram",
+        "duck",
+        "wolf"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "picnic and duck both finish with /k/.",
+      "spokenPrompt": "Which word ends with the same sound as picnic?",
+      "round": [
+        "Which word ends with the same sound as picnic?",
+        "duck",
+        [
+          "ram",
+          "duck",
+          "wolf"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "picnic",
+        "answer": "duck",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "ram",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /k/."
+          },
+          {
+            "word": "wolf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /k/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /k/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.111",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-009",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "brick",
+        "answer": "rock",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "drum",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /k/."
+          },
+          {
+            "word": "scarf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /k/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as brick?",
+      "cue": "brick",
+      "answer": "rock",
+      "options": [
+        "drum",
+        "scarf",
+        "rock"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "brick and rock both finish with /k/.",
+      "spokenPrompt": "Which word ends with the same sound as brick?",
+      "round": [
+        "Which word ends with the same sound as brick?",
+        "rock",
+        [
+          "drum",
+          "scarf",
+          "rock"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "brick",
+        "answer": "rock",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "drum",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /k/."
+          },
+          {
+            "word": "scarf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /k/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /k/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.112",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-010",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "shark",
+        "answer": "book",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "worm",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /k/."
+          },
+          {
+            "word": "giraffe",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /k/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as shark?",
+      "cue": "shark",
+      "answer": "book",
+      "options": [
+        "book",
+        "worm",
+        "giraffe"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "shark and book both finish with /k/.",
+      "spokenPrompt": "Which word ends with the same sound as shark?",
+      "round": [
+        "Which word ends with the same sound as shark?",
+        "book",
+        [
+          "book",
+          "worm",
+          "giraffe"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "shark",
+        "answer": "book",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "worm",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /k/."
+          },
+          {
+            "word": "giraffe",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /k/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /k/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.113",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-011",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "music",
+        "answer": "sock",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "mushroom",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /k/."
+          },
+          {
+            "word": "leaf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /k/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as music?",
+      "cue": "music",
+      "answer": "sock",
+      "options": [
+        "mushroom",
+        "sock",
+        "leaf"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "music and sock both finish with /k/.",
+      "spokenPrompt": "Which word ends with the same sound as music?",
+      "round": [
+        "Which word ends with the same sound as music?",
+        "sock",
+        [
+          "mushroom",
+          "sock",
+          "leaf"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "music",
+        "answer": "sock",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "mushroom",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /k/."
+          },
+          {
+            "word": "leaf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /k/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /k/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.114",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-012",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "hug",
+        "answer": "dog",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "bus",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          },
+          {
+            "word": "cloud",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /g/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as hug?",
+      "cue": "hug",
+      "answer": "dog",
+      "options": [
+        "dog",
+        "bus",
+        "cloud"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "hug and dog both finish with /g/.",
+      "spokenPrompt": "Which word ends with the same sound as hug?",
+      "round": [
+        "Which word ends with the same sound as hug?",
+        "dog",
+        [
+          "dog",
+          "bus",
+          "cloud"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "hug",
+        "answer": "dog",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "bus",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          },
+          {
+            "word": "cloud",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /g/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /g/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.116",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-013",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "plug",
+        "answer": "pig",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "mouse",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          },
+          {
+            "word": "bread",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /g/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as plug?",
+      "cue": "plug",
+      "answer": "pig",
+      "options": [
+        "mouse",
+        "pig",
+        "bread"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "plug and pig both finish with /g/.",
+      "spokenPrompt": "Which word ends with the same sound as plug?",
+      "round": [
+        "Which word ends with the same sound as plug?",
+        "pig",
+        [
+          "mouse",
+          "pig",
+          "bread"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "plug",
+        "answer": "pig",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "mouse",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          },
+          {
+            "word": "bread",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /g/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /g/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.117",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-014",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "rug",
+        "answer": "frog",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "ice",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          },
+          {
+            "word": "wood",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /g/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as rug?",
+      "cue": "rug",
+      "answer": "frog",
+      "options": [
+        "ice",
+        "wood",
+        "frog"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "rug and frog both finish with /g/.",
+      "spokenPrompt": "Which word ends with the same sound as rug?",
+      "round": [
+        "Which word ends with the same sound as rug?",
+        "frog",
+        [
+          "ice",
+          "wood",
+          "frog"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "rug",
+        "answer": "frog",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "ice",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          },
+          {
+            "word": "wood",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /g/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /g/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.118",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-015",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "wig",
+        "answer": "bug",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "dress",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          },
+          {
+            "word": "bird",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /g/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as wig?",
+      "cue": "wig",
+      "answer": "bug",
+      "options": [
+        "bug",
+        "dress",
+        "bird"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "wig and bug both finish with /g/.",
+      "spokenPrompt": "Which word ends with the same sound as wig?",
+      "round": [
+        "Which word ends with the same sound as wig?",
+        "bug",
+        [
+          "bug",
+          "dress",
+          "bird"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "wig",
+        "answer": "bug",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "dress",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          },
+          {
+            "word": "bird",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /g/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /g/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.119",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-016",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "ribbon",
+        "answer": "sun",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "bell",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /n/."
+          },
+          {
+            "word": "boat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /n/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as ribbon?",
+      "cue": "ribbon",
+      "answer": "sun",
+      "options": [
+        "bell",
+        "boat",
+        "sun"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "ribbon and sun both finish with /n/.",
+      "spokenPrompt": "Which word ends with the same sound as ribbon?",
+      "round": [
+        "Which word ends with the same sound as ribbon?",
+        "sun",
+        [
+          "bell",
+          "boat",
+          "sun"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "ribbon",
+        "answer": "sun",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "bell",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /n/."
+          },
+          {
+            "word": "boat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /n/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /n/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.121",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-017",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "seven",
+        "answer": "moon",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "shell",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /n/."
+          },
+          {
+            "word": "goat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /n/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as seven?",
+      "cue": "seven",
+      "answer": "moon",
+      "options": [
+        "moon",
+        "shell",
+        "goat"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "seven and moon both finish with /n/.",
+      "spokenPrompt": "Which word ends with the same sound as seven?",
+      "round": [
+        "Which word ends with the same sound as seven?",
+        "moon",
+        [
+          "moon",
+          "shell",
+          "goat"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "seven",
+        "answer": "moon",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "shell",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /n/."
+          },
+          {
+            "word": "goat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /n/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /n/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.122",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-018",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "oven",
+        "answer": "lion",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "wheel",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /n/."
+          },
+          {
+            "word": "kite",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /n/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as oven?",
+      "cue": "oven",
+      "answer": "lion",
+      "options": [
+        "wheel",
+        "kite",
+        "lion"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "oven and lion both finish with /n/.",
+      "spokenPrompt": "Which word ends with the same sound as oven?",
+      "round": [
+        "Which word ends with the same sound as oven?",
+        "lion",
+        [
+          "wheel",
+          "kite",
+          "lion"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "oven",
+        "answer": "lion",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "wheel",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /n/."
+          },
+          {
+            "word": "kite",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /n/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /n/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.124",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-019",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "garden",
+        "answer": "train",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "snail",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /n/."
+          },
+          {
+            "word": "cat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /n/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as garden?",
+      "cue": "garden",
+      "answer": "train",
+      "options": [
+        "train",
+        "snail",
+        "cat"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "garden and train both finish with /n/.",
+      "spokenPrompt": "Which word ends with the same sound as garden?",
+      "round": [
+        "Which word ends with the same sound as garden?",
+        "train",
+        [
+          "train",
+          "snail",
+          "cat"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "garden",
+        "answer": "train",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "snail",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /n/."
+          },
+          {
+            "word": "cat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /n/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /n/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.125",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-020",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "bottom",
+        "answer": "ram",
+        "finalSound": "m",
+        "distractors": [
+          {
+            "word": "leaf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /m/."
+          },
+          {
+            "word": "soap",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /m/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as bottom?",
+      "cue": "bottom",
+      "answer": "ram",
+      "options": [
+        "leaf",
+        "ram",
+        "soap"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "bottom and ram both finish with /m/.",
+      "spokenPrompt": "Which word ends with the same sound as bottom?",
+      "round": [
+        "Which word ends with the same sound as bottom?",
+        "ram",
+        [
+          "leaf",
+          "ram",
+          "soap"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "bottom",
+        "answer": "ram",
+        "finalSound": "m",
+        "distractors": [
+          {
+            "word": "leaf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /m/."
+          },
+          {
+            "word": "soap",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /m/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /m/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.126",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-021",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "dream",
+        "answer": "drum",
+        "finalSound": "m",
+        "distractors": [
+          {
+            "word": "wolf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /m/."
+          },
+          {
+            "word": "laptop",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /m/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as dream?",
+      "cue": "dream",
+      "answer": "drum",
+      "options": [
+        "wolf",
+        "laptop",
+        "drum"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "dream and drum both finish with /m/.",
+      "spokenPrompt": "Which word ends with the same sound as dream?",
+      "round": [
+        "Which word ends with the same sound as dream?",
+        "drum",
+        [
+          "wolf",
+          "laptop",
+          "drum"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "dream",
+        "answer": "drum",
+        "finalSound": "m",
+        "distractors": [
+          {
+            "word": "wolf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /m/."
+          },
+          {
+            "word": "laptop",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /m/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /m/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.127",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-022",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "broom",
+        "answer": "worm",
+        "finalSound": "m",
+        "distractors": [
+          {
+            "word": "scarf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /m/."
+          },
+          {
+            "word": "clamp",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /m/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as broom?",
+      "cue": "broom",
+      "answer": "worm",
+      "options": [
+        "worm",
+        "scarf",
+        "clamp"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "broom and worm both finish with /m/.",
+      "spokenPrompt": "Which word ends with the same sound as broom?",
+      "round": [
+        "Which word ends with the same sound as broom?",
+        "worm",
+        [
+          "worm",
+          "scarf",
+          "clamp"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "broom",
+        "answer": "worm",
+        "finalSound": "m",
+        "distractors": [
+          {
+            "word": "scarf",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /m/."
+          },
+          {
+            "word": "clamp",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /m/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /m/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.128",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-023",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "cream",
+        "answer": "mushroom",
+        "finalSound": "m",
+        "distractors": [
+          {
+            "word": "giraffe",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /m/."
+          },
+          {
+            "word": "envelope",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /m/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as cream?",
+      "cue": "cream",
+      "answer": "mushroom",
+      "options": [
+        "giraffe",
+        "mushroom",
+        "envelope"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "cream and mushroom both finish with /m/.",
+      "spokenPrompt": "Which word ends with the same sound as cream?",
+      "round": [
+        "Which word ends with the same sound as cream?",
+        "mushroom",
+        [
+          "giraffe",
+          "mushroom",
+          "envelope"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "cream",
+        "answer": "mushroom",
+        "finalSound": "m",
+        "distractors": [
+          {
+            "word": "giraffe",
+            "finalSound": "f",
+            "whyWrong": "/f/ is not /m/."
+          },
+          {
+            "word": "envelope",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /m/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /m/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.129",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-024",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "necklace",
+        "answer": "bus",
+        "finalSound": "s",
+        "distractors": [
+          {
+            "word": "bed",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /s/."
+          },
+          {
+            "word": "rock",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /s/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as necklace?",
+      "cue": "necklace",
+      "answer": "bus",
+      "options": [
+        "bus",
+        "bed",
+        "rock"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "necklace and bus both finish with /s/.",
+      "spokenPrompt": "Which word ends with the same sound as necklace?",
+      "round": [
+        "Which word ends with the same sound as necklace?",
+        "bus",
+        [
+          "bus",
+          "bed",
+          "rock"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "necklace",
+        "answer": "bus",
+        "finalSound": "s",
+        "distractors": [
+          {
+            "word": "bed",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /s/."
+          },
+          {
+            "word": "rock",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /s/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /s/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.131",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-025",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "palace",
+        "answer": "mouse",
+        "finalSound": "s",
+        "distractors": [
+          {
+            "word": "cloud",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /s/."
+          },
+          {
+            "word": "book",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /s/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as palace?",
+      "cue": "palace",
+      "answer": "mouse",
+      "options": [
+        "cloud",
+        "mouse",
+        "book"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "palace and mouse both finish with /s/.",
+      "spokenPrompt": "Which word ends with the same sound as palace?",
+      "round": [
+        "Which word ends with the same sound as palace?",
+        "mouse",
+        [
+          "cloud",
+          "mouse",
+          "book"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "palace",
+        "answer": "mouse",
+        "finalSound": "s",
+        "distractors": [
+          {
+            "word": "cloud",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /s/."
+          },
+          {
+            "word": "book",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /s/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /s/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.132",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-026",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "lettuce",
+        "answer": "ice",
+        "finalSound": "s",
+        "distractors": [
+          {
+            "word": "bread",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /s/."
+          },
+          {
+            "word": "sock",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /s/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as lettuce?",
+      "cue": "lettuce",
+      "answer": "ice",
+      "options": [
+        "bread",
+        "sock",
+        "ice"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "lettuce and ice both finish with /s/.",
+      "spokenPrompt": "Which word ends with the same sound as lettuce?",
+      "round": [
+        "Which word ends with the same sound as lettuce?",
+        "ice",
+        [
+          "bread",
+          "sock",
+          "ice"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "lettuce",
+        "answer": "ice",
+        "finalSound": "s",
+        "distractors": [
+          {
+            "word": "bread",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /s/."
+          },
+          {
+            "word": "sock",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /s/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /s/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.133",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-027",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "promise",
+        "answer": "dress",
+        "finalSound": "s",
+        "distractors": [
+          {
+            "word": "wood",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /s/."
+          },
+          {
+            "word": "hook",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /s/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as promise?",
+      "cue": "promise",
+      "answer": "dress",
+      "options": [
+        "dress",
+        "wood",
+        "hook"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "promise and dress both finish with /s/.",
+      "spokenPrompt": "Which word ends with the same sound as promise?",
+      "round": [
+        "Which word ends with the same sound as promise?",
+        "dress",
+        [
+          "dress",
+          "wood",
+          "hook"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "promise",
+        "answer": "dress",
+        "finalSound": "s",
+        "distractors": [
+          {
+            "word": "wood",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /s/."
+          },
+          {
+            "word": "hook",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /s/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /s/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.134",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-028",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "tunnel",
+        "answer": "bell",
+        "finalSound": "l",
+        "distractors": [
+          {
+            "word": "cat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /l/."
+          },
+          {
+            "word": "pig",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /l/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as tunnel?",
+      "cue": "tunnel",
+      "answer": "bell",
+      "options": [
+        "cat",
+        "pig",
+        "bell"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "tunnel and bell both finish with /l/.",
+      "spokenPrompt": "Which word ends with the same sound as tunnel?",
+      "round": [
+        "Which word ends with the same sound as tunnel?",
+        "bell",
+        [
+          "cat",
+          "pig",
+          "bell"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "tunnel",
+        "answer": "bell",
+        "finalSound": "l",
+        "distractors": [
+          {
+            "word": "cat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /l/."
+          },
+          {
+            "word": "pig",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /l/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /l/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.136",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-029",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "towel",
+        "answer": "seal",
+        "finalSound": "l",
+        "distractors": [
+          {
+            "word": "goat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /l/."
+          },
+          {
+            "word": "bug",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /l/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as towel?",
+      "cue": "towel",
+      "answer": "seal",
+      "options": [
+        "goat",
+        "seal",
+        "bug"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "towel and seal both finish with /l/.",
+      "spokenPrompt": "Which word ends with the same sound as towel?",
+      "round": [
+        "Which word ends with the same sound as towel?",
+        "seal",
+        [
+          "goat",
+          "seal",
+          "bug"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "towel",
+        "answer": "seal",
+        "finalSound": "l",
+        "distractors": [
+          {
+            "word": "goat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /l/."
+          },
+          {
+            "word": "bug",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /l/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /l/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.138",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-030",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "travel",
+        "answer": "wheel",
+        "finalSound": "l",
+        "distractors": [
+          {
+            "word": "rat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /l/."
+          },
+          {
+            "word": "leg",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /l/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as travel?",
+      "cue": "travel",
+      "answer": "wheel",
+      "options": [
+        "rat",
+        "leg",
+        "wheel"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "travel and wheel both finish with /l/.",
+      "spokenPrompt": "Which word ends with the same sound as travel?",
+      "round": [
+        "Which word ends with the same sound as travel?",
+        "wheel",
+        [
+          "rat",
+          "leg",
+          "wheel"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "travel",
+        "answer": "wheel",
+        "finalSound": "l",
+        "distractors": [
+          {
+            "word": "rat",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /l/."
+          },
+          {
+            "word": "leg",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /l/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /l/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.139",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-031",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "pencil",
+        "answer": "snail",
+        "finalSound": "l",
+        "distractors": [
+          {
+            "word": "kite",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /l/."
+          },
+          {
+            "word": "dog",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /l/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as pencil?",
+      "cue": "pencil",
+      "answer": "snail",
+      "options": [
+        "snail",
+        "kite",
+        "dog"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "pencil and snail both finish with /l/.",
+      "spokenPrompt": "Which word ends with the same sound as pencil?",
+      "round": [
+        "Which word ends with the same sound as pencil?",
+        "snail",
+        [
+          "snail",
+          "kite",
+          "dog"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "pencil",
+        "answer": "snail",
+        "finalSound": "l",
+        "distractors": [
+          {
+            "word": "kite",
+            "finalSound": "t",
+            "whyWrong": "/t/ is not /l/."
+          },
+          {
+            "word": "dog",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /l/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /l/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.140",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-032",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "cliff",
+        "answer": "leaf",
+        "finalSound": "f",
+        "distractors": [
+          {
+            "word": "ship",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /f/."
+          },
+          {
+            "word": "moon",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /f/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as cliff?",
+      "cue": "cliff",
+      "answer": "leaf",
+      "options": [
+        "ship",
+        "leaf",
+        "moon"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "cliff and leaf both finish with /f/.",
+      "spokenPrompt": "Which word ends with the same sound as cliff?",
+      "round": [
+        "Which word ends with the same sound as cliff?",
+        "leaf",
+        [
+          "ship",
+          "leaf",
+          "moon"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "cliff",
+        "answer": "leaf",
+        "finalSound": "f",
+        "distractors": [
+          {
+            "word": "ship",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /f/."
+          },
+          {
+            "word": "moon",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /f/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /f/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.141",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-033",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "golf",
+        "answer": "wolf",
+        "finalSound": "f",
+        "distractors": [
+          {
+            "word": "soap",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /f/."
+          },
+          {
+            "word": "pen",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /f/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as golf?",
+      "cue": "golf",
+      "answer": "wolf",
+      "options": [
+        "soap",
+        "pen",
+        "wolf"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "golf and wolf both finish with /f/.",
+      "spokenPrompt": "Which word ends with the same sound as golf?",
+      "round": [
+        "Which word ends with the same sound as golf?",
+        "wolf",
+        [
+          "soap",
+          "pen",
+          "wolf"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "golf",
+        "answer": "wolf",
+        "finalSound": "f",
+        "distractors": [
+          {
+            "word": "soap",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /f/."
+          },
+          {
+            "word": "pen",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /f/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /f/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.142",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-034",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "safe",
+        "answer": "leaf",
+        "finalSound": "f",
+        "distractors": [
+          {
+            "word": "envelope",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /f/."
+          },
+          {
+            "word": "sun",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /f/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as safe?",
+      "cue": "safe",
+      "answer": "leaf",
+      "options": [
+        "envelope",
+        "sun",
+        "leaf"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "safe and leaf both finish with /f/.",
+      "spokenPrompt": "Which word ends with the same sound as safe?",
+      "round": [
+        "Which word ends with the same sound as safe?",
+        "leaf",
+        [
+          "envelope",
+          "sun",
+          "leaf"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "safe",
+        "answer": "leaf",
+        "finalSound": "f",
+        "distractors": [
+          {
+            "word": "envelope",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /f/."
+          },
+          {
+            "word": "sun",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /f/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /f/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.145",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-035",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "sword",
+        "answer": "bed",
+        "finalSound": "d",
+        "distractors": [
+          {
+            "word": "duck",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /d/."
+          },
+          {
+            "word": "drum",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /d/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as sword?",
+      "cue": "sword",
+      "answer": "bed",
+      "options": [
+        "bed",
+        "duck",
+        "drum"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "sword and bed both finish with /d/.",
+      "spokenPrompt": "Which word ends with the same sound as sword?",
+      "round": [
+        "Which word ends with the same sound as sword?",
+        "bed",
+        [
+          "bed",
+          "duck",
+          "drum"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "sword",
+        "answer": "bed",
+        "finalSound": "d",
+        "distractors": [
+          {
+            "word": "duck",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /d/."
+          },
+          {
+            "word": "drum",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /d/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /d/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.146",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-036",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "slide",
+        "answer": "cloud",
+        "finalSound": "d",
+        "distractors": [
+          {
+            "word": "rock",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /d/."
+          },
+          {
+            "word": "worm",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /d/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as slide?",
+      "cue": "slide",
+      "answer": "cloud",
+      "options": [
+        "rock",
+        "cloud",
+        "worm"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "slide and cloud both finish with /d/.",
+      "spokenPrompt": "Which word ends with the same sound as slide?",
+      "round": [
+        "Which word ends with the same sound as slide?",
+        "cloud",
+        [
+          "rock",
+          "cloud",
+          "worm"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "slide",
+        "answer": "cloud",
+        "finalSound": "d",
+        "distractors": [
+          {
+            "word": "rock",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /d/."
+          },
+          {
+            "word": "worm",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /d/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /d/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.147",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-037",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "kid",
+        "answer": "bread",
+        "finalSound": "d",
+        "distractors": [
+          {
+            "word": "book",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /d/."
+          },
+          {
+            "word": "mushroom",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /d/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as kid?",
+      "cue": "kid",
+      "answer": "bread",
+      "options": [
+        "book",
+        "mushroom",
+        "bread"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "kid and bread both finish with /d/.",
+      "spokenPrompt": "Which word ends with the same sound as kid?",
+      "round": [
+        "Which word ends with the same sound as kid?",
+        "bread",
+        [
+          "book",
+          "mushroom",
+          "bread"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "kid",
+        "answer": "bread",
+        "finalSound": "d",
+        "distractors": [
+          {
+            "word": "book",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /d/."
+          },
+          {
+            "word": "mushroom",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /d/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /d/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-101-150-20261123-1846",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "blob": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "id": "soundplay.en-AU.ending.source.148",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-038",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "peanut",
+        "answer": "cat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "frog",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "lion",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /t/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as peanut?",
+      "cue": "peanut",
+      "answer": "cat",
+      "options": [
+        "cat",
+        "frog",
+        "lion"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "peanut and cat both finish with /t/.",
+      "spokenPrompt": "Which word ends with the same sound as peanut?",
+      "round": [
+        "Which word ends with the same sound as peanut?",
+        "cat",
+        [
+          "cat",
+          "frog",
+          "lion"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "peanut",
+        "answer": "cat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "frog",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "lion",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /t/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.151",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-039",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "jacket",
+        "answer": "boat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "bug",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "train",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /t/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as jacket?",
+      "cue": "jacket",
+      "answer": "boat",
+      "options": [
+        "bug",
+        "boat",
+        "train"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "jacket and boat both finish with /t/.",
+      "spokenPrompt": "Which word ends with the same sound as jacket?",
+      "round": [
+        "Which word ends with the same sound as jacket?",
+        "boat",
+        [
+          "bug",
+          "boat",
+          "train"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "jacket",
+        "answer": "boat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "bug",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "train",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /t/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.152",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-040",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "carpet",
+        "answer": "goat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "leg",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "sun",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /t/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as carpet?",
+      "cue": "carpet",
+      "answer": "goat",
+      "options": [
+        "leg",
+        "sun",
+        "goat"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "carpet and goat both finish with /t/.",
+      "spokenPrompt": "Which word ends with the same sound as carpet?",
+      "round": [
+        "Which word ends with the same sound as carpet?",
+        "goat",
+        [
+          "leg",
+          "sun",
+          "goat"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "carpet",
+        "answer": "goat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "leg",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "sun",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /t/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.153",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-041",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "sunset",
+        "answer": "rat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "dog",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "moon",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /t/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as sunset?",
+      "cue": "sunset",
+      "answer": "rat",
+      "options": [
+        "rat",
+        "dog",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "sunset and rat both finish with /t/.",
+      "spokenPrompt": "Which word ends with the same sound as sunset?",
+      "round": [
+        "Which word ends with the same sound as sunset?",
+        "rat",
+        [
+          "rat",
+          "dog",
+          "moon"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "sunset",
+        "answer": "rat",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "dog",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "moon",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /t/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.154",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-042",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "cricket",
+        "answer": "kite",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "pig",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "pen",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /t/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as cricket?",
+      "cue": "cricket",
+      "answer": "kite",
+      "options": [
+        "pig",
+        "kite",
+        "pen"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "cricket and kite both finish with /t/.",
+      "spokenPrompt": "Which word ends with the same sound as cricket?",
+      "round": [
+        "Which word ends with the same sound as cricket?",
+        "kite",
+        [
+          "pig",
+          "kite",
+          "pen"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "cricket",
+        "answer": "kite",
+        "finalSound": "t",
+        "distractors": [
+          {
+            "word": "pig",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /t/."
+          },
+          {
+            "word": "pen",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /t/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /t/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.155",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-043",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "soup",
+        "answer": "ship",
+        "finalSound": "p",
+        "distractors": [
+          {
+            "word": "ice",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /p/."
+          },
+          {
+            "word": "broom",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /p/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as soup?",
+      "cue": "soup",
+      "answer": "ship",
+      "options": [
+        "ice",
+        "broom",
+        "ship"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "soup and ship both finish with /p/.",
+      "spokenPrompt": "Which word ends with the same sound as soup?",
+      "round": [
+        "Which word ends with the same sound as soup?",
+        "ship",
+        [
+          "ice",
+          "broom",
+          "ship"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "soup",
+        "answer": "ship",
+        "finalSound": "p",
+        "distractors": [
+          {
+            "word": "ice",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /p/."
+          },
+          {
+            "word": "broom",
+            "finalSound": "m",
+            "whyWrong": "/m/ is not /p/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /p/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.156",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-044",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "milk",
+        "answer": "duck",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "cloud",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /k/."
+          },
+          {
+            "word": "lion",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /k/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as milk?",
+      "cue": "milk",
+      "answer": "duck",
+      "options": [
+        "cloud",
+        "duck",
+        "lion"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "milk and duck both finish with /k/.",
+      "spokenPrompt": "Which word ends with the same sound as milk?",
+      "round": [
+        "Which word ends with the same sound as milk?",
+        "duck",
+        [
+          "cloud",
+          "duck",
+          "lion"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "milk",
+        "answer": "duck",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "cloud",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /k/."
+          },
+          {
+            "word": "lion",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /k/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /k/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.161",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-045",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "park",
+        "answer": "book",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "wood",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /k/."
+          },
+          {
+            "word": "train",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /k/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as park?",
+      "cue": "park",
+      "answer": "book",
+      "options": [
+        "wood",
+        "train",
+        "book"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "park and book both finish with /k/.",
+      "spokenPrompt": "Which word ends with the same sound as park?",
+      "round": [
+        "Which word ends with the same sound as park?",
+        "book",
+        [
+          "wood",
+          "train",
+          "book"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "park",
+        "answer": "book",
+        "finalSound": "k",
+        "distractors": [
+          {
+            "word": "wood",
+            "finalSound": "d",
+            "whyWrong": "/d/ is not /k/."
+          },
+          {
+            "word": "train",
+            "finalSound": "n",
+            "whyWrong": "/n/ is not /k/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /k/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.162",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-046",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "egg",
+        "answer": "dog",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "sock",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /g/."
+          },
+          {
+            "word": "dress",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as egg?",
+      "cue": "egg",
+      "answer": "dog",
+      "options": [
+        "dog",
+        "sock",
+        "dress"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "egg and dog both finish with /g/.",
+      "spokenPrompt": "Which word ends with the same sound as egg?",
+      "round": [
+        "Which word ends with the same sound as egg?",
+        "dog",
+        [
+          "dog",
+          "sock",
+          "dress"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "egg",
+        "answer": "dog",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "sock",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /g/."
+          },
+          {
+            "word": "dress",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /g/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.166",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-047",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "slug",
+        "answer": "pig",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "rock",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /g/."
+          },
+          {
+            "word": "goose",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as slug?",
+      "cue": "slug",
+      "answer": "pig",
+      "options": [
+        "rock",
+        "pig",
+        "goose"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "slug and pig both finish with /g/.",
+      "spokenPrompt": "Which word ends with the same sound as slug?",
+      "round": [
+        "Which word ends with the same sound as slug?",
+        "pig",
+        [
+          "rock",
+          "pig",
+          "goose"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "slug",
+        "answer": "pig",
+        "finalSound": "g",
+        "distractors": [
+          {
+            "word": "rock",
+            "finalSound": "k",
+            "whyWrong": "/k/ is not /g/."
+          },
+          {
+            "word": "goose",
+            "finalSound": "s",
+            "whyWrong": "/s/ is not /g/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /g/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.167",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-048",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "corn",
+        "answer": "sun",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "tulip",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /n/."
+          },
+          {
+            "word": "bug",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /n/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as corn?",
+      "cue": "corn",
+      "answer": "sun",
+      "options": [
+        "tulip",
+        "bug",
+        "sun"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "corn and sun both finish with /n/.",
+      "spokenPrompt": "Which word ends with the same sound as corn?",
+      "round": [
+        "Which word ends with the same sound as corn?",
+        "sun",
+        [
+          "tulip",
+          "bug",
+          "sun"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "corn",
+        "answer": "sun",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "tulip",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /n/."
+          },
+          {
+            "word": "bug",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /n/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /n/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.171",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-049",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "queen",
+        "answer": "lion",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "ship",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /n/."
+          },
+          {
+            "word": "pig",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /n/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as queen?",
+      "cue": "queen",
+      "answer": "lion",
+      "options": [
+        "ship",
+        "pig",
+        "lion"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "queen and lion both finish with /n/.",
+      "spokenPrompt": "Which word ends with the same sound as queen?",
+      "round": [
+        "Which word ends with the same sound as queen?",
+        "lion",
+        [
+          "ship",
+          "pig",
+          "lion"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "queen",
+        "answer": "lion",
+        "finalSound": "n",
+        "distractors": [
+          {
+            "word": "ship",
+            "finalSound": "p",
+            "whyWrong": "/p/ is not /n/."
+          },
+          {
+            "word": "pig",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /n/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /n/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.174",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-ending-nav-20261226-050",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishListeningPath.json",
+      "field": "ending",
+      "previous": null,
+      "next": {
+        "cue": "octopus",
+        "answer": "goose",
+        "finalSound": "s",
+        "distractors": [
+          {
+            "word": "pig",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /s/."
+          },
+          {
+            "word": "wheel",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /s/."
+          }
+        ]
+      },
+      "question": "Which word ends with the same sound as octopus?",
+      "cue": "octopus",
+      "answer": "goose",
+      "options": [
+        "pig",
+        "goose",
+        "wheel"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "octopus and goose both finish with /s/.",
+      "spokenPrompt": "Which word ends with the same sound as octopus?",
+      "round": [
+        "Which word ends with the same sound as octopus?",
+        "goose",
+        [
+          "pig",
+          "goose",
+          "wheel"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "octopus",
+        "answer": "goose",
+        "finalSound": "s",
+        "distractors": [
+          {
+            "word": "pig",
+            "finalSound": "g",
+            "whyWrong": "/g/ is not /s/."
+          },
+          {
+            "word": "wheel",
+            "finalSound": "l",
+            "whyWrong": "/l/ is not /s/."
+          }
+        ]
+      },
+      "pronunciationCheck": {
+        "editorial": "The intended standard British English final phoneme is /s/; distractors do not match. Existing picture keys available and the three image values differ; actual Sonia audio and picture naming still need review.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-151-200-20261123-1946",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "blob": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "id": "soundplay.en-AU.ending.source.185",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover independent existing English source-only contrast, unique cue and answer combination versus active base and earlier selected rows.",
+      "status": "UTKAST"
+    }
+  ]
+}
