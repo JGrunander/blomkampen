@@ -1,0 +1,4071 @@
+{
+  "packageId": "sv-ending-20261226-02",
+  "language": "sv",
+  "mode": "ending",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "948fd7eebc5019afe315446ea98764d93c42d7a8",
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "updated": "2026-12-26 20.05",
+    "row": "S30"
+  },
+  "notes": [
+    "Etapp 2 Sista ljudet, 250–500. 64 äldre utkast ägs av Claude och räknas inte som nyskrivna; nya facit högst tre inklusive tidigare. Inga nya ljud eller kodändringar.",
+    "Redaktionell kontroll av fonem, ingen TTS-provlyssning; Claude granskar före aktivering."
+  ],
+  "exercises": [
+    {
+      "id": "sv-ending-nav-20261226-041",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "lök",
+        "cueFinalPhoneme": "k",
+        "answer": "kock",
+        "answerFinalPhoneme": "k",
+        "choices": [
+          "orm",
+          "haj",
+          "kock"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som lök?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som lök?",
+      "cueWord": "lök",
+      "cueFinalPhoneme": "k",
+      "answer": "kock",
+      "answerFinalPhoneme": "k",
+      "options": [
+        "orm",
+        "haj",
+        "kock"
+      ],
+      "choices": [
+        "orm",
+        "haj",
+        "kock"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "lök och kock slutar båda med /k/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som lök?",
+        "kock",
+        [
+          "orm",
+          "haj",
+          "kock"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "lök och kock slutar båda med /k/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "orm",
+          "finalPhoneme": "m",
+          "whyIncorrect": "Slutar med /m/, inte /k/."
+        },
+        {
+          "word": "haj",
+          "finalPhoneme": "j",
+          "whyIncorrect": "Slutar med /j/, inte /k/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /k/ i frågeord och facit. De andra svaren har /m/ respektive /j/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-042",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "våg",
+        "cueFinalPhoneme": "g",
+        "answer": "snabbtåg",
+        "answerFinalPhoneme": "g",
+        "choices": [
+          "banan",
+          "snabbtåg",
+          "paraply"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som våg?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som våg?",
+      "cueWord": "våg",
+      "cueFinalPhoneme": "g",
+      "answer": "snabbtåg",
+      "answerFinalPhoneme": "g",
+      "options": [
+        "banan",
+        "snabbtåg",
+        "paraply"
+      ],
+      "choices": [
+        "banan",
+        "snabbtåg",
+        "paraply"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "våg och snabbtåg slutar båda med /g/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som våg?",
+        "snabbtåg",
+        [
+          "banan",
+          "snabbtåg",
+          "paraply"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "våg och snabbtåg slutar båda med /g/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /g/."
+        },
+        {
+          "word": "banan",
+          "finalPhoneme": "n",
+          "whyIncorrect": "Slutar med /n/, inte /g/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /g/ i frågeord och facit. De andra svaren har /y/ respektive /n/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-043",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "skratt",
+        "cueFinalPhoneme": "t",
+        "answer": "astronaut",
+        "answerFinalPhoneme": "t",
+        "choices": [
+          "astronaut",
+          "mus",
+          "bröd"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som skratt?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som skratt?",
+      "cueWord": "skratt",
+      "cueFinalPhoneme": "t",
+      "answer": "astronaut",
+      "answerFinalPhoneme": "t",
+      "options": [
+        "astronaut",
+        "mus",
+        "bröd"
+      ],
+      "choices": [
+        "astronaut",
+        "mus",
+        "bröd"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "skratt och astronaut slutar båda med /t/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som skratt?",
+        "astronaut",
+        [
+          "astronaut",
+          "mus",
+          "bröd"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "skratt och astronaut slutar båda med /t/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "mus",
+          "finalPhoneme": "s",
+          "whyIncorrect": "Slutar med /s/, inte /t/."
+        },
+        {
+          "word": "bröd",
+          "finalPhoneme": "d",
+          "whyIncorrect": "Slutar med /d/, inte /t/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /t/ i frågeord och facit. De andra svaren har /s/ respektive /d/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-044",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "ros",
+        "cueFinalPhoneme": "s",
+        "answer": "ambulans",
+        "answerFinalPhoneme": "s",
+        "choices": [
+          "ägg",
+          "katt",
+          "ambulans"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som ros?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som ros?",
+      "cueWord": "ros",
+      "cueFinalPhoneme": "s",
+      "answer": "ambulans",
+      "answerFinalPhoneme": "s",
+      "options": [
+        "ägg",
+        "katt",
+        "ambulans"
+      ],
+      "choices": [
+        "ägg",
+        "katt",
+        "ambulans"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "ros och ambulans slutar båda med /s/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som ros?",
+        "ambulans",
+        [
+          "ägg",
+          "katt",
+          "ambulans"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "ros och ambulans slutar båda med /s/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "ägg",
+          "finalPhoneme": "g",
+          "whyIncorrect": "Slutar med /g/, inte /s/."
+        },
+        {
+          "word": "katt",
+          "finalPhoneme": "t",
+          "whyIncorrect": "Slutar med /t/, inte /s/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /s/ i frågeord och facit. De andra svaren har /g/ respektive /t/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-045",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "mun",
+        "cueFinalPhoneme": "n",
+        "answer": "ben",
+        "answerFinalPhoneme": "n",
+        "choices": [
+          "tiger",
+          "ben",
+          "äpple"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som mun?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som mun?",
+      "cueWord": "mun",
+      "cueFinalPhoneme": "n",
+      "answer": "ben",
+      "answerFinalPhoneme": "n",
+      "options": [
+        "tiger",
+        "ben",
+        "äpple"
+      ],
+      "choices": [
+        "tiger",
+        "ben",
+        "äpple"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "mun och ben slutar båda med /n/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som mun?",
+        "ben",
+        [
+          "tiger",
+          "ben",
+          "äpple"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "mun och ben slutar båda med /n/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "äpple",
+          "finalPhoneme": "e",
+          "whyIncorrect": "Slutar med /e/, inte /n/."
+        },
+        {
+          "word": "tiger",
+          "finalPhoneme": "r",
+          "whyIncorrect": "Slutar med /r/, inte /n/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /n/ i frågeord och facit. De andra svaren har /e/ respektive /r/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-046",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "säng",
+        "cueFinalPhoneme": "ŋ",
+        "answer": "grävling",
+        "answerFinalPhoneme": "ŋ",
+        "choices": [
+          "grävling",
+          "ko",
+          "snö"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som säng?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som säng?",
+      "cueWord": "säng",
+      "cueFinalPhoneme": "ŋ",
+      "answer": "grävling",
+      "answerFinalPhoneme": "ŋ",
+      "options": [
+        "grävling",
+        "ko",
+        "snö"
+      ],
+      "choices": [
+        "grävling",
+        "ko",
+        "snö"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "säng och grävling slutar båda med /ŋ/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som säng?",
+        "grävling",
+        [
+          "grävling",
+          "ko",
+          "snö"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "säng och grävling slutar båda med /ŋ/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "ko",
+          "finalPhoneme": "u",
+          "whyIncorrect": "Slutar med /u/, inte /ŋ/."
+        },
+        {
+          "word": "snö",
+          "finalPhoneme": "ø",
+          "whyIncorrect": "Slutar med /ø/, inte /ŋ/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /ŋ/ i frågeord och facit. De andra svaren har /u/ respektive /ø/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-047",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "säl",
+        "cueFinalPhoneme": "l",
+        "answer": "badboll",
+        "answerFinalPhoneme": "l",
+        "choices": [
+          "orm",
+          "ägg",
+          "badboll"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som säl?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som säl?",
+      "cueWord": "säl",
+      "cueFinalPhoneme": "l",
+      "answer": "badboll",
+      "answerFinalPhoneme": "l",
+      "options": [
+        "orm",
+        "ägg",
+        "badboll"
+      ],
+      "choices": [
+        "orm",
+        "ägg",
+        "badboll"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "säl och badboll slutar båda med /l/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som säl?",
+        "badboll",
+        [
+          "orm",
+          "ägg",
+          "badboll"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "säl och badboll slutar båda med /l/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "orm",
+          "finalPhoneme": "m",
+          "whyIncorrect": "Slutar med /m/, inte /l/."
+        },
+        {
+          "word": "ägg",
+          "finalPhoneme": "g",
+          "whyIncorrect": "Slutar med /g/, inte /l/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /l/ i frågeord och facit. De andra svaren har /m/ respektive /g/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-048",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "anka",
+        "cueFinalPhoneme": "a",
+        "answer": "tårta",
+        "answerFinalPhoneme": "a",
+        "choices": [
+          "bröd",
+          "tårta",
+          "paraply"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som anka?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som anka?",
+      "cueWord": "anka",
+      "cueFinalPhoneme": "a",
+      "answer": "tårta",
+      "answerFinalPhoneme": "a",
+      "options": [
+        "bröd",
+        "tårta",
+        "paraply"
+      ],
+      "choices": [
+        "bröd",
+        "tårta",
+        "paraply"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "anka och tårta slutar båda med /a/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som anka?",
+        "tårta",
+        [
+          "bröd",
+          "tårta",
+          "paraply"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "anka och tårta slutar båda med /a/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /a/."
+        },
+        {
+          "word": "bröd",
+          "finalPhoneme": "d",
+          "whyIncorrect": "Slutar med /d/, inte /a/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /a/ i frågeord och facit. De andra svaren har /y/ respektive /d/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-049",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "äpple",
+        "cueFinalPhoneme": "e",
+        "answer": "ande",
+        "answerFinalPhoneme": "e",
+        "choices": [
+          "ande",
+          "fisk",
+          "mus"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som äpple?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som äpple?",
+      "cueWord": "äpple",
+      "cueFinalPhoneme": "e",
+      "answer": "ande",
+      "answerFinalPhoneme": "e",
+      "options": [
+        "ande",
+        "fisk",
+        "mus"
+      ],
+      "choices": [
+        "ande",
+        "fisk",
+        "mus"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "äpple och ande slutar båda med /e/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som äpple?",
+        "ande",
+        [
+          "ande",
+          "fisk",
+          "mus"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "äpple och ande slutar båda med /e/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "fisk",
+          "finalPhoneme": "k",
+          "whyIncorrect": "Slutar med /k/, inte /e/."
+        },
+        {
+          "word": "mus",
+          "finalPhoneme": "s",
+          "whyIncorrect": "Slutar med /s/, inte /e/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /e/ i frågeord och facit. De andra svaren har /k/ respektive /s/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-050",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "badkar",
+        "cueFinalPhoneme": "r",
+        "answer": "blåbär",
+        "answerFinalPhoneme": "r",
+        "choices": [
+          "lampa",
+          "löv",
+          "blåbär"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som badkar?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som badkar?",
+      "cueWord": "badkar",
+      "cueFinalPhoneme": "r",
+      "answer": "blåbär",
+      "answerFinalPhoneme": "r",
+      "options": [
+        "lampa",
+        "löv",
+        "blåbär"
+      ],
+      "choices": [
+        "lampa",
+        "löv",
+        "blåbär"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "badkar och blåbär slutar båda med /r/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som badkar?",
+        "blåbär",
+        [
+          "lampa",
+          "löv",
+          "blåbär"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "badkar och blåbär slutar båda med /r/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "lampa",
+          "finalPhoneme": "a",
+          "whyIncorrect": "Slutar med /a/, inte /r/."
+        },
+        {
+          "word": "löv",
+          "finalPhoneme": "v",
+          "whyIncorrect": "Slutar med /v/, inte /r/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /r/ i frågeord och facit. De andra svaren har /a/ respektive /v/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-051",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "skepp",
+        "cueFinalPhoneme": "p",
+        "answer": "mikroskop",
+        "answerFinalPhoneme": "p",
+        "choices": [
+          "paraply",
+          "mikroskop",
+          "giraff"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som skepp?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som skepp?",
+      "cueWord": "skepp",
+      "cueFinalPhoneme": "p",
+      "answer": "mikroskop",
+      "answerFinalPhoneme": "p",
+      "options": [
+        "paraply",
+        "mikroskop",
+        "giraff"
+      ],
+      "choices": [
+        "paraply",
+        "mikroskop",
+        "giraff"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "skepp och mikroskop slutar båda med /p/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som skepp?",
+        "mikroskop",
+        [
+          "paraply",
+          "mikroskop",
+          "giraff"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "skepp och mikroskop slutar båda med /p/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "giraff",
+          "finalPhoneme": "f",
+          "whyIncorrect": "Slutar med /f/, inte /p/."
+        },
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /p/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /p/ i frågeord och facit. De andra svaren har /f/ respektive /y/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-052",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "orm",
+        "cueFinalPhoneme": "m",
+        "answer": "fallskärm",
+        "answerFinalPhoneme": "m",
+        "choices": [
+          "fallskärm",
+          "löv",
+          "ägg"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som orm?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som orm?",
+      "cueWord": "orm",
+      "cueFinalPhoneme": "m",
+      "answer": "fallskärm",
+      "answerFinalPhoneme": "m",
+      "options": [
+        "fallskärm",
+        "löv",
+        "ägg"
+      ],
+      "choices": [
+        "fallskärm",
+        "löv",
+        "ägg"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "orm och fallskärm slutar båda med /m/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som orm?",
+        "fallskärm",
+        [
+          "fallskärm",
+          "löv",
+          "ägg"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "orm och fallskärm slutar båda med /m/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "löv",
+          "finalPhoneme": "v",
+          "whyIncorrect": "Slutar med /v/, inte /m/."
+        },
+        {
+          "word": "ägg",
+          "finalPhoneme": "g",
+          "whyIncorrect": "Slutar med /g/, inte /m/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /m/ i frågeord och facit. De andra svaren har /v/ respektive /g/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-053",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "haj",
+        "cueFinalPhoneme": "j",
+        "answer": "paj",
+        "answerFinalPhoneme": "j",
+        "choices": [
+          "skepp",
+          "bröd",
+          "paj"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som haj?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som haj?",
+      "cueWord": "haj",
+      "cueFinalPhoneme": "j",
+      "answer": "paj",
+      "answerFinalPhoneme": "j",
+      "options": [
+        "skepp",
+        "bröd",
+        "paj"
+      ],
+      "choices": [
+        "skepp",
+        "bröd",
+        "paj"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "haj och paj slutar båda med /j/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som haj?",
+        "paj",
+        [
+          "skepp",
+          "bröd",
+          "paj"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "haj och paj slutar båda med /j/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "skepp",
+          "finalPhoneme": "p",
+          "whyIncorrect": "Slutar med /p/, inte /j/."
+        },
+        {
+          "word": "bröd",
+          "finalPhoneme": "d",
+          "whyIncorrect": "Slutar med /d/, inte /j/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /j/ i frågeord och facit. De andra svaren har /p/ respektive /d/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-054",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "larv",
+        "cueFinalPhoneme": "v",
+        "answer": "korv",
+        "answerFinalPhoneme": "v",
+        "choices": [
+          "mus",
+          "korv",
+          "paraply"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som larv?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som larv?",
+      "cueWord": "larv",
+      "cueFinalPhoneme": "v",
+      "answer": "korv",
+      "answerFinalPhoneme": "v",
+      "options": [
+        "mus",
+        "korv",
+        "paraply"
+      ],
+      "choices": [
+        "mus",
+        "korv",
+        "paraply"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "larv och korv slutar båda med /v/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som larv?",
+        "korv",
+        [
+          "mus",
+          "korv",
+          "paraply"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "larv och korv slutar båda med /v/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /v/."
+        },
+        {
+          "word": "mus",
+          "finalPhoneme": "s",
+          "whyIncorrect": "Slutar med /s/, inte /v/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /v/ i frågeord och facit. De andra svaren har /y/ respektive /s/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-055",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "snö",
+        "cueFinalPhoneme": "ø",
+        "answer": "fiskespö",
+        "answerFinalPhoneme": "ø",
+        "choices": [
+          "fiskespö",
+          "fisk",
+          "löv"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som snö?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som snö?",
+      "cueWord": "snö",
+      "cueFinalPhoneme": "ø",
+      "answer": "fiskespö",
+      "answerFinalPhoneme": "ø",
+      "options": [
+        "fiskespö",
+        "fisk",
+        "löv"
+      ],
+      "choices": [
+        "fiskespö",
+        "fisk",
+        "löv"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "snö och fiskespö slutar båda med /ø/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som snö?",
+        "fiskespö",
+        [
+          "fiskespö",
+          "fisk",
+          "löv"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "snö och fiskespö slutar båda med /ø/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "fisk",
+          "finalPhoneme": "k",
+          "whyIncorrect": "Slutar med /k/, inte /ø/."
+        },
+        {
+          "word": "löv",
+          "finalPhoneme": "v",
+          "whyIncorrect": "Slutar med /v/, inte /ø/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /ø/ i frågeord och facit. De andra svaren har /k/ respektive /v/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-056",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "ny",
+        "cueFinalPhoneme": "y",
+        "answer": "paraply",
+        "answerFinalPhoneme": "y",
+        "choices": [
+          "lampa",
+          "sol",
+          "paraply"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som ny?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som ny?",
+      "cueWord": "ny",
+      "cueFinalPhoneme": "y",
+      "answer": "paraply",
+      "answerFinalPhoneme": "y",
+      "options": [
+        "lampa",
+        "sol",
+        "paraply"
+      ],
+      "choices": [
+        "lampa",
+        "sol",
+        "paraply"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "ny och paraply slutar båda med /y/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som ny?",
+        "paraply",
+        [
+          "lampa",
+          "sol",
+          "paraply"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "ny och paraply slutar båda med /y/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "lampa",
+          "finalPhoneme": "a",
+          "whyIncorrect": "Slutar med /a/, inte /y/."
+        },
+        {
+          "word": "sol",
+          "finalPhoneme": "l",
+          "whyIncorrect": "Slutar med /l/, inte /y/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /y/ i frågeord och facit. De andra svaren har /a/ respektive /l/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-057",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "ko",
+        "cueFinalPhoneme": "u",
+        "answer": "bro",
+        "answerFinalPhoneme": "u",
+        "choices": [
+          "ring",
+          "bro",
+          "giraff"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som ko?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som ko?",
+      "cueWord": "ko",
+      "cueFinalPhoneme": "u",
+      "answer": "bro",
+      "answerFinalPhoneme": "u",
+      "options": [
+        "ring",
+        "bro",
+        "giraff"
+      ],
+      "choices": [
+        "ring",
+        "bro",
+        "giraff"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "ko och bro slutar båda med /u/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som ko?",
+        "bro",
+        [
+          "ring",
+          "bro",
+          "giraff"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "ko och bro slutar båda med /u/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "giraff",
+          "finalPhoneme": "f",
+          "whyIncorrect": "Slutar med /f/, inte /u/."
+        },
+        {
+          "word": "ring",
+          "finalPhoneme": "ŋ",
+          "whyIncorrect": "Slutar med /ŋ/, inte /u/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /u/ i frågeord och facit. De andra svaren har /f/ respektive /ŋ/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-058",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "kock",
+        "cueFinalPhoneme": "k",
+        "answer": "krok",
+        "answerFinalPhoneme": "k",
+        "choices": [
+          "krok",
+          "ko",
+          "haj"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som kock?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som kock?",
+      "cueWord": "kock",
+      "cueFinalPhoneme": "k",
+      "answer": "krok",
+      "answerFinalPhoneme": "k",
+      "options": [
+        "krok",
+        "ko",
+        "haj"
+      ],
+      "choices": [
+        "krok",
+        "ko",
+        "haj"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "kock och krok slutar båda med /k/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som kock?",
+        "krok",
+        [
+          "krok",
+          "ko",
+          "haj"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "kock och krok slutar båda med /k/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "ko",
+          "finalPhoneme": "u",
+          "whyIncorrect": "Slutar med /u/, inte /k/."
+        },
+        {
+          "word": "haj",
+          "finalPhoneme": "j",
+          "whyIncorrect": "Slutar med /j/, inte /k/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /k/ i frågeord och facit. De andra svaren har /u/ respektive /j/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-059",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "snabbtåg",
+        "cueFinalPhoneme": "g",
+        "answer": "skog",
+        "answerFinalPhoneme": "g",
+        "choices": [
+          "orm",
+          "banan",
+          "skog"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som snabbtåg?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som snabbtåg?",
+      "cueWord": "snabbtåg",
+      "cueFinalPhoneme": "g",
+      "answer": "skog",
+      "answerFinalPhoneme": "g",
+      "options": [
+        "orm",
+        "banan",
+        "skog"
+      ],
+      "choices": [
+        "orm",
+        "banan",
+        "skog"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "snabbtåg och skog slutar båda med /g/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som snabbtåg?",
+        "skog",
+        [
+          "orm",
+          "banan",
+          "skog"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "snabbtåg och skog slutar båda med /g/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "orm",
+          "finalPhoneme": "m",
+          "whyIncorrect": "Slutar med /m/, inte /g/."
+        },
+        {
+          "word": "banan",
+          "finalPhoneme": "n",
+          "whyIncorrect": "Slutar med /n/, inte /g/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /g/ i frågeord och facit. De andra svaren har /m/ respektive /n/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-060",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "slott",
+        "cueFinalPhoneme": "t",
+        "answer": "baddräkt",
+        "answerFinalPhoneme": "t",
+        "choices": [
+          "ko",
+          "baddräkt",
+          "paraply"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som slott?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som slott?",
+      "cueWord": "slott",
+      "cueFinalPhoneme": "t",
+      "answer": "baddräkt",
+      "answerFinalPhoneme": "t",
+      "options": [
+        "ko",
+        "baddräkt",
+        "paraply"
+      ],
+      "choices": [
+        "ko",
+        "baddräkt",
+        "paraply"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "slott och baddräkt slutar båda med /t/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som slott?",
+        "baddräkt",
+        [
+          "ko",
+          "baddräkt",
+          "paraply"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "slott och baddräkt slutar båda med /t/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /t/."
+        },
+        {
+          "word": "ko",
+          "finalPhoneme": "u",
+          "whyIncorrect": "Slutar med /u/, inte /t/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /t/ i frågeord och facit. De andra svaren har /y/ respektive /u/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-061",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "gås",
+        "cueFinalPhoneme": "s",
+        "answer": "ananas",
+        "answerFinalPhoneme": "s",
+        "choices": [
+          "ananas",
+          "fisk",
+          "katt"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som gås?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som gås?",
+      "cueWord": "gås",
+      "cueFinalPhoneme": "s",
+      "answer": "ananas",
+      "answerFinalPhoneme": "s",
+      "options": [
+        "ananas",
+        "fisk",
+        "katt"
+      ],
+      "choices": [
+        "ananas",
+        "fisk",
+        "katt"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "gås och ananas slutar båda med /s/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som gås?",
+        "ananas",
+        [
+          "ananas",
+          "fisk",
+          "katt"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "gås och ananas slutar båda med /s/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "fisk",
+          "finalPhoneme": "k",
+          "whyIncorrect": "Slutar med /k/, inte /s/."
+        },
+        {
+          "word": "katt",
+          "finalPhoneme": "t",
+          "whyIncorrect": "Slutar med /t/, inte /s/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /s/ i frågeord och facit. De andra svaren har /k/ respektive /t/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-062",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "telefon",
+        "cueFinalPhoneme": "n",
+        "answer": "flygplan",
+        "answerFinalPhoneme": "n",
+        "choices": [
+          "ägg",
+          "tiger",
+          "flygplan"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som telefon?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som telefon?",
+      "cueWord": "telefon",
+      "cueFinalPhoneme": "n",
+      "answer": "flygplan",
+      "answerFinalPhoneme": "n",
+      "options": [
+        "ägg",
+        "tiger",
+        "flygplan"
+      ],
+      "choices": [
+        "ägg",
+        "tiger",
+        "flygplan"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "telefon och flygplan slutar båda med /n/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som telefon?",
+        "flygplan",
+        [
+          "ägg",
+          "tiger",
+          "flygplan"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "telefon och flygplan slutar båda med /n/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "ägg",
+          "finalPhoneme": "g",
+          "whyIncorrect": "Slutar med /g/, inte /n/."
+        },
+        {
+          "word": "tiger",
+          "finalPhoneme": "r",
+          "whyIncorrect": "Slutar med /r/, inte /n/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /n/ i frågeord och facit. De andra svaren har /g/ respektive /r/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-063",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "ring",
+        "cueFinalPhoneme": "ŋ",
+        "answer": "handskakning",
+        "answerFinalPhoneme": "ŋ",
+        "choices": [
+          "snö",
+          "handskakning",
+          "äpple"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som ring?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som ring?",
+      "cueWord": "ring",
+      "cueFinalPhoneme": "ŋ",
+      "answer": "handskakning",
+      "answerFinalPhoneme": "ŋ",
+      "options": [
+        "snö",
+        "handskakning",
+        "äpple"
+      ],
+      "choices": [
+        "snö",
+        "handskakning",
+        "äpple"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "ring och handskakning slutar båda med /ŋ/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som ring?",
+        "handskakning",
+        [
+          "snö",
+          "handskakning",
+          "äpple"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "ring och handskakning slutar båda med /ŋ/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "äpple",
+          "finalPhoneme": "e",
+          "whyIncorrect": "Slutar med /e/, inte /ŋ/."
+        },
+        {
+          "word": "snö",
+          "finalPhoneme": "ø",
+          "whyIncorrect": "Slutar med /ø/, inte /ŋ/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /ŋ/ i frågeord och facit. De andra svaren har /e/ respektive /ø/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-064",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "fiol",
+        "cueFinalPhoneme": "l",
+        "answer": "basketboll",
+        "answerFinalPhoneme": "l",
+        "choices": [
+          "basketboll",
+          "ko",
+          "ägg"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som fiol?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som fiol?",
+      "cueWord": "fiol",
+      "cueFinalPhoneme": "l",
+      "answer": "basketboll",
+      "answerFinalPhoneme": "l",
+      "options": [
+        "basketboll",
+        "ko",
+        "ägg"
+      ],
+      "choices": [
+        "basketboll",
+        "ko",
+        "ägg"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "fiol och basketboll slutar båda med /l/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som fiol?",
+        "basketboll",
+        [
+          "basketboll",
+          "ko",
+          "ägg"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "fiol och basketboll slutar båda med /l/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "ko",
+          "finalPhoneme": "u",
+          "whyIncorrect": "Slutar med /u/, inte /l/."
+        },
+        {
+          "word": "ägg",
+          "finalPhoneme": "g",
+          "whyIncorrect": "Slutar med /g/, inte /l/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /l/ i frågeord och facit. De andra svaren har /u/ respektive /g/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-065",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "tårta",
+        "cueFinalPhoneme": "a",
+        "answer": "bergbana",
+        "answerFinalPhoneme": "a",
+        "choices": [
+          "orm",
+          "bröd",
+          "bergbana"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som tårta?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som tårta?",
+      "cueWord": "tårta",
+      "cueFinalPhoneme": "a",
+      "answer": "bergbana",
+      "answerFinalPhoneme": "a",
+      "options": [
+        "orm",
+        "bröd",
+        "bergbana"
+      ],
+      "choices": [
+        "orm",
+        "bröd",
+        "bergbana"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "tårta och bergbana slutar båda med /a/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som tårta?",
+        "bergbana",
+        [
+          "orm",
+          "bröd",
+          "bergbana"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "tårta och bergbana slutar båda med /a/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "orm",
+          "finalPhoneme": "m",
+          "whyIncorrect": "Slutar med /m/, inte /a/."
+        },
+        {
+          "word": "bröd",
+          "finalPhoneme": "d",
+          "whyIncorrect": "Slutar med /d/, inte /a/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /a/ i frågeord och facit. De andra svaren har /m/ respektive /d/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-066",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "nalle",
+        "cueFinalPhoneme": "e",
+        "answer": "ankare",
+        "answerFinalPhoneme": "e",
+        "choices": [
+          "fisk",
+          "ankare",
+          "paraply"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som nalle?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som nalle?",
+      "cueWord": "nalle",
+      "cueFinalPhoneme": "e",
+      "answer": "ankare",
+      "answerFinalPhoneme": "e",
+      "options": [
+        "fisk",
+        "ankare",
+        "paraply"
+      ],
+      "choices": [
+        "fisk",
+        "ankare",
+        "paraply"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "nalle och ankare slutar båda med /e/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som nalle?",
+        "ankare",
+        [
+          "fisk",
+          "ankare",
+          "paraply"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "nalle och ankare slutar båda med /e/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /e/."
+        },
+        {
+          "word": "fisk",
+          "finalPhoneme": "k",
+          "whyIncorrect": "Slutar med /k/, inte /e/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /e/ i frågeord och facit. De andra svaren har /y/ respektive /k/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-067",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "blåbär",
+        "cueFinalPhoneme": "r",
+        "answer": "bubblor",
+        "answerFinalPhoneme": "r",
+        "choices": [
+          "bubblor",
+          "fisk",
+          "löv"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som blåbär?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som blåbär?",
+      "cueWord": "blåbär",
+      "cueFinalPhoneme": "r",
+      "answer": "bubblor",
+      "answerFinalPhoneme": "r",
+      "options": [
+        "bubblor",
+        "fisk",
+        "löv"
+      ],
+      "choices": [
+        "bubblor",
+        "fisk",
+        "löv"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "blåbär och bubblor slutar båda med /r/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som blåbär?",
+        "bubblor",
+        [
+          "bubblor",
+          "fisk",
+          "löv"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "blåbär och bubblor slutar båda med /r/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "fisk",
+          "finalPhoneme": "k",
+          "whyIncorrect": "Slutar med /k/, inte /r/."
+        },
+        {
+          "word": "löv",
+          "finalPhoneme": "v",
+          "whyIncorrect": "Slutar med /v/, inte /r/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /r/ i frågeord och facit. De andra svaren har /k/ respektive /v/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-068",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "svamp",
+        "cueFinalPhoneme": "p",
+        "answer": "skepp",
+        "answerFinalPhoneme": "p",
+        "choices": [
+          "lampa",
+          "paraply",
+          "skepp"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som svamp?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som svamp?",
+      "cueWord": "svamp",
+      "cueFinalPhoneme": "p",
+      "answer": "skepp",
+      "answerFinalPhoneme": "p",
+      "options": [
+        "lampa",
+        "paraply",
+        "skepp"
+      ],
+      "choices": [
+        "lampa",
+        "paraply",
+        "skepp"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "svamp och skepp slutar båda med /p/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som svamp?",
+        "skepp",
+        [
+          "lampa",
+          "paraply",
+          "skepp"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "svamp och skepp slutar båda med /p/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "lampa",
+          "finalPhoneme": "a",
+          "whyIncorrect": "Slutar med /a/, inte /p/."
+        },
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /p/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /p/ i frågeord och facit. De andra svaren har /a/ respektive /y/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-069",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "palm",
+        "cueFinalPhoneme": "m",
+        "answer": "gem",
+        "answerFinalPhoneme": "m",
+        "choices": [
+          "ägg",
+          "gem",
+          "giraff"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som palm?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som palm?",
+      "cueWord": "palm",
+      "cueFinalPhoneme": "m",
+      "answer": "gem",
+      "answerFinalPhoneme": "m",
+      "options": [
+        "ägg",
+        "gem",
+        "giraff"
+      ],
+      "choices": [
+        "ägg",
+        "gem",
+        "giraff"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "palm och gem slutar båda med /m/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som palm?",
+        "gem",
+        [
+          "ägg",
+          "gem",
+          "giraff"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "palm och gem slutar båda med /m/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "giraff",
+          "finalPhoneme": "f",
+          "whyIncorrect": "Slutar med /f/, inte /m/."
+        },
+        {
+          "word": "ägg",
+          "finalPhoneme": "g",
+          "whyIncorrect": "Slutar med /g/, inte /m/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /m/ i frågeord och facit. De andra svaren har /f/ respektive /g/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-070",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "paj",
+        "cueFinalPhoneme": "j",
+        "answer": "guldmedalj",
+        "answerFinalPhoneme": "j",
+        "choices": [
+          "guldmedalj",
+          "löv",
+          "skepp"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som paj?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som paj?",
+      "cueWord": "paj",
+      "cueFinalPhoneme": "j",
+      "answer": "guldmedalj",
+      "answerFinalPhoneme": "j",
+      "options": [
+        "guldmedalj",
+        "löv",
+        "skepp"
+      ],
+      "choices": [
+        "guldmedalj",
+        "löv",
+        "skepp"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "paj och guldmedalj slutar båda med /j/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som paj?",
+        "guldmedalj",
+        [
+          "guldmedalj",
+          "löv",
+          "skepp"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "paj och guldmedalj slutar båda med /j/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "löv",
+          "finalPhoneme": "v",
+          "whyIncorrect": "Slutar med /v/, inte /j/."
+        },
+        {
+          "word": "skepp",
+          "finalPhoneme": "p",
+          "whyIncorrect": "Slutar med /p/, inte /j/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /j/ i frågeord och facit. De andra svaren har /v/ respektive /p/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-071",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "arv",
+        "cueFinalPhoneme": "v",
+        "answer": "korv",
+        "answerFinalPhoneme": "v",
+        "choices": [
+          "orm",
+          "mus",
+          "korv"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som arv?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som arv?",
+      "cueWord": "arv",
+      "cueFinalPhoneme": "v",
+      "answer": "korv",
+      "answerFinalPhoneme": "v",
+      "options": [
+        "orm",
+        "mus",
+        "korv"
+      ],
+      "choices": [
+        "orm",
+        "mus",
+        "korv"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "arv och korv slutar båda med /v/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som arv?",
+        "korv",
+        [
+          "orm",
+          "mus",
+          "korv"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "arv och korv slutar båda med /v/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "orm",
+          "finalPhoneme": "m",
+          "whyIncorrect": "Slutar med /m/, inte /v/."
+        },
+        {
+          "word": "mus",
+          "finalPhoneme": "s",
+          "whyIncorrect": "Slutar med /s/, inte /v/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /v/ i frågeord och facit. De andra svaren har /m/ respektive /s/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-072",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "fiskespö",
+        "cueFinalPhoneme": "ø",
+        "answer": "trollspö",
+        "answerFinalPhoneme": "ø",
+        "choices": [
+          "tiger",
+          "trollspö",
+          "paraply"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som fiskespö?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som fiskespö?",
+      "cueWord": "fiskespö",
+      "cueFinalPhoneme": "ø",
+      "answer": "trollspö",
+      "answerFinalPhoneme": "ø",
+      "options": [
+        "tiger",
+        "trollspö",
+        "paraply"
+      ],
+      "choices": [
+        "tiger",
+        "trollspö",
+        "paraply"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "fiskespö och trollspö slutar båda med /ø/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som fiskespö?",
+        "trollspö",
+        [
+          "tiger",
+          "trollspö",
+          "paraply"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "fiskespö och trollspö slutar båda med /ø/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /ø/."
+        },
+        {
+          "word": "tiger",
+          "finalPhoneme": "r",
+          "whyIncorrect": "Slutar med /r/, inte /ø/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /ø/ i frågeord och facit. De andra svaren har /y/ respektive /r/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-073",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "by",
+        "cueFinalPhoneme": "y",
+        "answer": "paraply",
+        "answerFinalPhoneme": "y",
+        "choices": [
+          "paraply",
+          "fisk",
+          "sol"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som by?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som by?",
+      "cueWord": "by",
+      "cueFinalPhoneme": "y",
+      "answer": "paraply",
+      "answerFinalPhoneme": "y",
+      "options": [
+        "paraply",
+        "fisk",
+        "sol"
+      ],
+      "choices": [
+        "paraply",
+        "fisk",
+        "sol"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "by och paraply slutar båda med /y/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som by?",
+        "paraply",
+        [
+          "paraply",
+          "fisk",
+          "sol"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "by och paraply slutar båda med /y/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "fisk",
+          "finalPhoneme": "k",
+          "whyIncorrect": "Slutar med /k/, inte /y/."
+        },
+        {
+          "word": "sol",
+          "finalPhoneme": "l",
+          "whyIncorrect": "Slutar med /l/, inte /y/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /y/ i frågeord och facit. De andra svaren har /k/ respektive /l/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-074",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "bro",
+        "cueFinalPhoneme": "u",
+        "answer": "sko",
+        "answerFinalPhoneme": "u",
+        "choices": [
+          "lampa",
+          "giraff",
+          "sko"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som bro?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som bro?",
+      "cueWord": "bro",
+      "cueFinalPhoneme": "u",
+      "answer": "sko",
+      "answerFinalPhoneme": "u",
+      "options": [
+        "lampa",
+        "giraff",
+        "sko"
+      ],
+      "choices": [
+        "lampa",
+        "giraff",
+        "sko"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "bro och sko slutar båda med /u/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som bro?",
+        "sko",
+        [
+          "lampa",
+          "giraff",
+          "sko"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "bro och sko slutar båda med /u/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "lampa",
+          "finalPhoneme": "a",
+          "whyIncorrect": "Slutar med /a/, inte /u/."
+        },
+        {
+          "word": "giraff",
+          "finalPhoneme": "f",
+          "whyIncorrect": "Slutar med /f/, inte /u/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /u/ i frågeord och facit. De andra svaren har /a/ respektive /f/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-075",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "krok",
+        "cueFinalPhoneme": "k",
+        "answer": "bank",
+        "answerFinalPhoneme": "k",
+        "choices": [
+          "haj",
+          "bank",
+          "äpple"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som krok?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som krok?",
+      "cueWord": "krok",
+      "cueFinalPhoneme": "k",
+      "answer": "bank",
+      "answerFinalPhoneme": "k",
+      "options": [
+        "haj",
+        "bank",
+        "äpple"
+      ],
+      "choices": [
+        "haj",
+        "bank",
+        "äpple"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "krok och bank slutar båda med /k/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som krok?",
+        "bank",
+        [
+          "haj",
+          "bank",
+          "äpple"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "krok och bank slutar båda med /k/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "äpple",
+          "finalPhoneme": "e",
+          "whyIncorrect": "Slutar med /e/, inte /k/."
+        },
+        {
+          "word": "haj",
+          "finalPhoneme": "j",
+          "whyIncorrect": "Slutar med /j/, inte /k/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /k/ i frågeord och facit. De andra svaren har /e/ respektive /j/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-076",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "lägg",
+        "cueFinalPhoneme": "g",
+        "answer": "snabbtåg",
+        "answerFinalPhoneme": "g",
+        "choices": [
+          "snabbtåg",
+          "ko",
+          "banan"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som lägg?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som lägg?",
+      "cueWord": "lägg",
+      "cueFinalPhoneme": "g",
+      "answer": "snabbtåg",
+      "answerFinalPhoneme": "g",
+      "options": [
+        "snabbtåg",
+        "ko",
+        "banan"
+      ],
+      "choices": [
+        "snabbtåg",
+        "ko",
+        "banan"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "lägg och snabbtåg slutar båda med /g/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som lägg?",
+        "snabbtåg",
+        [
+          "snabbtåg",
+          "ko",
+          "banan"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "lägg och snabbtåg slutar båda med /g/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "ko",
+          "finalPhoneme": "u",
+          "whyIncorrect": "Slutar med /u/, inte /g/."
+        },
+        {
+          "word": "banan",
+          "finalPhoneme": "n",
+          "whyIncorrect": "Slutar med /n/, inte /g/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /g/ i frågeord och facit. De andra svaren har /u/ respektive /n/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-077",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "trumpet",
+        "cueFinalPhoneme": "t",
+        "answer": "biljett",
+        "answerFinalPhoneme": "t",
+        "choices": [
+          "orm",
+          "ko",
+          "biljett"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som trumpet?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som trumpet?",
+      "cueWord": "trumpet",
+      "cueFinalPhoneme": "t",
+      "answer": "biljett",
+      "answerFinalPhoneme": "t",
+      "options": [
+        "orm",
+        "ko",
+        "biljett"
+      ],
+      "choices": [
+        "orm",
+        "ko",
+        "biljett"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "trumpet och biljett slutar båda med /t/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som trumpet?",
+        "biljett",
+        [
+          "orm",
+          "ko",
+          "biljett"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "trumpet och biljett slutar båda med /t/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "orm",
+          "finalPhoneme": "m",
+          "whyIncorrect": "Slutar med /m/, inte /t/."
+        },
+        {
+          "word": "ko",
+          "finalPhoneme": "u",
+          "whyIncorrect": "Slutar med /u/, inte /t/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /t/ i frågeord och facit. De andra svaren har /m/ respektive /u/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-078",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "sax",
+        "cueFinalPhoneme": "s",
+        "answer": "bebis",
+        "answerFinalPhoneme": "s",
+        "choices": [
+          "katt",
+          "bebis",
+          "paraply"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som sax?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som sax?",
+      "cueWord": "sax",
+      "cueFinalPhoneme": "s",
+      "answer": "bebis",
+      "answerFinalPhoneme": "s",
+      "options": [
+        "katt",
+        "bebis",
+        "paraply"
+      ],
+      "choices": [
+        "katt",
+        "bebis",
+        "paraply"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "sax och bebis slutar båda med /s/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som sax?",
+        "bebis",
+        [
+          "katt",
+          "bebis",
+          "paraply"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "sax och bebis slutar båda med /s/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /s/."
+        },
+        {
+          "word": "katt",
+          "finalPhoneme": "t",
+          "whyIncorrect": "Slutar med /t/, inte /s/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /s/ i frågeord och facit. De andra svaren har /y/ respektive /t/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-079",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "apelsin",
+        "cueFinalPhoneme": "n",
+        "answer": "fontän",
+        "answerFinalPhoneme": "n",
+        "choices": [
+          "fontän",
+          "fisk",
+          "tiger"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som apelsin?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som apelsin?",
+      "cueWord": "apelsin",
+      "cueFinalPhoneme": "n",
+      "answer": "fontän",
+      "answerFinalPhoneme": "n",
+      "options": [
+        "fontän",
+        "fisk",
+        "tiger"
+      ],
+      "choices": [
+        "fontän",
+        "fisk",
+        "tiger"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "apelsin och fontän slutar båda med /n/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som apelsin?",
+        "fontän",
+        [
+          "fontän",
+          "fisk",
+          "tiger"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "apelsin och fontän slutar båda med /n/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "fisk",
+          "finalPhoneme": "k",
+          "whyIncorrect": "Slutar med /k/, inte /n/."
+        },
+        {
+          "word": "tiger",
+          "finalPhoneme": "r",
+          "whyIncorrect": "Slutar med /r/, inte /n/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /n/ i frågeord och facit. De andra svaren har /k/ respektive /r/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-080",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "ballong",
+        "cueFinalPhoneme": "ŋ",
+        "answer": "honung",
+        "answerFinalPhoneme": "ŋ",
+        "choices": [
+          "lampa",
+          "snö",
+          "honung"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som ballong?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som ballong?",
+      "cueWord": "ballong",
+      "cueFinalPhoneme": "ŋ",
+      "answer": "honung",
+      "answerFinalPhoneme": "ŋ",
+      "options": [
+        "lampa",
+        "snö",
+        "honung"
+      ],
+      "choices": [
+        "lampa",
+        "snö",
+        "honung"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "ballong och honung slutar båda med /ŋ/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som ballong?",
+        "honung",
+        [
+          "lampa",
+          "snö",
+          "honung"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "ballong och honung slutar båda med /ŋ/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "lampa",
+          "finalPhoneme": "a",
+          "whyIncorrect": "Slutar med /a/, inte /ŋ/."
+        },
+        {
+          "word": "snö",
+          "finalPhoneme": "ø",
+          "whyIncorrect": "Slutar med /ø/, inte /ŋ/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /ŋ/ i frågeord och facit. De andra svaren har /a/ respektive /ø/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-081",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "fjäril",
+        "cueFinalPhoneme": "l",
+        "answer": "säl",
+        "answerFinalPhoneme": "l",
+        "choices": [
+          "ägg",
+          "säl",
+          "äpple"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som fjäril?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som fjäril?",
+      "cueWord": "fjäril",
+      "cueFinalPhoneme": "l",
+      "answer": "säl",
+      "answerFinalPhoneme": "l",
+      "options": [
+        "ägg",
+        "säl",
+        "äpple"
+      ],
+      "choices": [
+        "ägg",
+        "säl",
+        "äpple"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "fjäril och säl slutar båda med /l/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som fjäril?",
+        "säl",
+        [
+          "ägg",
+          "säl",
+          "äpple"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "fjäril och säl slutar båda med /l/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "äpple",
+          "finalPhoneme": "e",
+          "whyIncorrect": "Slutar med /e/, inte /l/."
+        },
+        {
+          "word": "ägg",
+          "finalPhoneme": "g",
+          "whyIncorrect": "Slutar med /g/, inte /l/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /l/ i frågeord och facit. De andra svaren har /e/ respektive /g/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-082",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "lampa",
+        "cueFinalPhoneme": "a",
+        "answer": "blomma",
+        "answerFinalPhoneme": "a",
+        "choices": [
+          "blomma",
+          "ko",
+          "skepp"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som lampa?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som lampa?",
+      "cueWord": "lampa",
+      "cueFinalPhoneme": "a",
+      "answer": "blomma",
+      "answerFinalPhoneme": "a",
+      "options": [
+        "blomma",
+        "ko",
+        "skepp"
+      ],
+      "choices": [
+        "blomma",
+        "ko",
+        "skepp"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "lampa och blomma slutar båda med /a/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som lampa?",
+        "blomma",
+        [
+          "blomma",
+          "ko",
+          "skepp"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "lampa och blomma slutar båda med /a/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "ko",
+          "finalPhoneme": "u",
+          "whyIncorrect": "Slutar med /u/, inte /a/."
+        },
+        {
+          "word": "skepp",
+          "finalPhoneme": "p",
+          "whyIncorrect": "Slutar med /p/, inte /a/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /a/ i frågeord och facit. De andra svaren har /u/ respektive /p/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-083",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "stege",
+        "cueFinalPhoneme": "e",
+        "answer": "bokmärke",
+        "answerFinalPhoneme": "e",
+        "choices": [
+          "orm",
+          "fisk",
+          "bokmärke"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som stege?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som stege?",
+      "cueWord": "stege",
+      "cueFinalPhoneme": "e",
+      "answer": "bokmärke",
+      "answerFinalPhoneme": "e",
+      "options": [
+        "orm",
+        "fisk",
+        "bokmärke"
+      ],
+      "choices": [
+        "orm",
+        "fisk",
+        "bokmärke"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "stege och bokmärke slutar båda med /e/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som stege?",
+        "bokmärke",
+        [
+          "orm",
+          "fisk",
+          "bokmärke"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "stege och bokmärke slutar båda med /e/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "orm",
+          "finalPhoneme": "m",
+          "whyIncorrect": "Slutar med /m/, inte /e/."
+        },
+        {
+          "word": "fisk",
+          "finalPhoneme": "k",
+          "whyIncorrect": "Slutar med /k/, inte /e/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /e/ i frågeord och facit. De andra svaren har /m/ respektive /k/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-084",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "bubblor",
+        "cueFinalPhoneme": "r",
+        "answer": "badkar",
+        "answerFinalPhoneme": "r",
+        "choices": [
+          "äpple",
+          "badkar",
+          "paraply"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som bubblor?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som bubblor?",
+      "cueWord": "bubblor",
+      "cueFinalPhoneme": "r",
+      "answer": "badkar",
+      "answerFinalPhoneme": "r",
+      "options": [
+        "äpple",
+        "badkar",
+        "paraply"
+      ],
+      "choices": [
+        "äpple",
+        "badkar",
+        "paraply"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "bubblor och badkar slutar båda med /r/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som bubblor?",
+        "badkar",
+        [
+          "äpple",
+          "badkar",
+          "paraply"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "bubblor och badkar slutar båda med /r/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /r/."
+        },
+        {
+          "word": "äpple",
+          "finalPhoneme": "e",
+          "whyIncorrect": "Slutar med /e/, inte /r/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /r/ i frågeord och facit. De andra svaren har /y/ respektive /e/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-085",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "tupp",
+        "cueFinalPhoneme": "p",
+        "answer": "svamp",
+        "answerFinalPhoneme": "p",
+        "choices": [
+          "svamp",
+          "fisk",
+          "paraply"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som tupp?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som tupp?",
+      "cueWord": "tupp",
+      "cueFinalPhoneme": "p",
+      "answer": "svamp",
+      "answerFinalPhoneme": "p",
+      "options": [
+        "svamp",
+        "fisk",
+        "paraply"
+      ],
+      "choices": [
+        "svamp",
+        "fisk",
+        "paraply"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "tupp och svamp slutar båda med /p/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som tupp?",
+        "svamp",
+        [
+          "svamp",
+          "fisk",
+          "paraply"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "tupp och svamp slutar båda med /p/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "fisk",
+          "finalPhoneme": "k",
+          "whyIncorrect": "Slutar med /k/, inte /p/."
+        },
+        {
+          "word": "paraply",
+          "finalPhoneme": "y",
+          "whyIncorrect": "Slutar med /y/, inte /p/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /p/ i frågeord och facit. De andra svaren har /k/ respektive /y/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-086",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "fallskärm",
+        "cueFinalPhoneme": "m",
+        "answer": "palm",
+        "answerFinalPhoneme": "m",
+        "choices": [
+          "lampa",
+          "ring",
+          "palm"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som fallskärm?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som fallskärm?",
+      "cueWord": "fallskärm",
+      "cueFinalPhoneme": "m",
+      "answer": "palm",
+      "answerFinalPhoneme": "m",
+      "options": [
+        "lampa",
+        "ring",
+        "palm"
+      ],
+      "choices": [
+        "lampa",
+        "ring",
+        "palm"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "fallskärm och palm slutar båda med /m/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som fallskärm?",
+        "palm",
+        [
+          "lampa",
+          "ring",
+          "palm"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "fallskärm och palm slutar båda med /m/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "lampa",
+          "finalPhoneme": "a",
+          "whyIncorrect": "Slutar med /a/, inte /m/."
+        },
+        {
+          "word": "ring",
+          "finalPhoneme": "ŋ",
+          "whyIncorrect": "Slutar med /ŋ/, inte /m/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /m/ i frågeord och facit. De andra svaren har /a/ respektive /ŋ/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-087",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "livboj",
+        "cueFinalPhoneme": "j",
+        "answer": "haj",
+        "answerFinalPhoneme": "j",
+        "choices": [
+          "skepp",
+          "haj",
+          "giraff"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som livboj?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som livboj?",
+      "cueWord": "livboj",
+      "cueFinalPhoneme": "j",
+      "answer": "haj",
+      "answerFinalPhoneme": "j",
+      "options": [
+        "skepp",
+        "haj",
+        "giraff"
+      ],
+      "choices": [
+        "skepp",
+        "haj",
+        "giraff"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "livboj och haj slutar båda med /j/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som livboj?",
+        "haj",
+        [
+          "skepp",
+          "haj",
+          "giraff"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "livboj och haj slutar båda med /j/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "giraff",
+          "finalPhoneme": "f",
+          "whyIncorrect": "Slutar med /f/, inte /j/."
+        },
+        {
+          "word": "skepp",
+          "finalPhoneme": "p",
+          "whyIncorrect": "Slutar med /p/, inte /j/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /j/ i frågeord och facit. De andra svaren har /f/ respektive /p/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-088",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "varv",
+        "cueFinalPhoneme": "v",
+        "answer": "korv",
+        "answerFinalPhoneme": "v",
+        "choices": [
+          "korv",
+          "ko",
+          "mus"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som varv?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som varv?",
+      "cueWord": "varv",
+      "cueFinalPhoneme": "v",
+      "answer": "korv",
+      "answerFinalPhoneme": "v",
+      "options": [
+        "korv",
+        "ko",
+        "mus"
+      ],
+      "choices": [
+        "korv",
+        "ko",
+        "mus"
+      ],
+      "correctIndex": 0,
+      "correctPosition": 0,
+      "answerExplanation": "varv och korv slutar båda med /v/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som varv?",
+        "korv",
+        [
+          "korv",
+          "ko",
+          "mus"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "varv och korv slutar båda med /v/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "ko",
+          "finalPhoneme": "u",
+          "whyIncorrect": "Slutar med /u/, inte /v/."
+        },
+        {
+          "word": "mus",
+          "finalPhoneme": "s",
+          "whyIncorrect": "Slutar med /s/, inte /v/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /v/ i frågeord och facit. De andra svaren har /u/ respektive /s/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-089",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "trollspö",
+        "cueFinalPhoneme": "ø",
+        "answer": "snö",
+        "answerFinalPhoneme": "ø",
+        "choices": [
+          "skepp",
+          "tiger",
+          "snö"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som trollspö?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som trollspö?",
+      "cueWord": "trollspö",
+      "cueFinalPhoneme": "ø",
+      "answer": "snö",
+      "answerFinalPhoneme": "ø",
+      "options": [
+        "skepp",
+        "tiger",
+        "snö"
+      ],
+      "choices": [
+        "skepp",
+        "tiger",
+        "snö"
+      ],
+      "correctIndex": 2,
+      "correctPosition": 2,
+      "answerExplanation": "trollspö och snö slutar båda med /ø/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som trollspö?",
+        "snö",
+        [
+          "skepp",
+          "tiger",
+          "snö"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "trollspö och snö slutar båda med /ø/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "skepp",
+          "finalPhoneme": "p",
+          "whyIncorrect": "Slutar med /p/, inte /ø/."
+        },
+        {
+          "word": "tiger",
+          "finalPhoneme": "r",
+          "whyIncorrect": "Slutar med /r/, inte /ø/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /ø/ i frågeord och facit. De andra svaren har /p/ respektive /r/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-ending-nav-20261226-090",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "sy",
+        "cueFinalPhoneme": "y",
+        "answer": "paraply",
+        "answerFinalPhoneme": "y",
+        "choices": [
+          "sol",
+          "paraply",
+          "snö"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som sy?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som sy?",
+      "cueWord": "sy",
+      "cueFinalPhoneme": "y",
+      "answer": "paraply",
+      "answerFinalPhoneme": "y",
+      "options": [
+        "sol",
+        "paraply",
+        "snö"
+      ],
+      "choices": [
+        "sol",
+        "paraply",
+        "snö"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "sy och paraply slutar båda med /y/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som sy?",
+        "paraply",
+        [
+          "sol",
+          "paraply",
+          "snö"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "sy och paraply slutar båda med /y/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "snö",
+          "finalPhoneme": "ø",
+          "whyIncorrect": "Slutar med /ø/, inte /y/."
+        },
+        {
+          "word": "sol",
+          "finalPhoneme": "l",
+          "whyIncorrect": "Slutar med /l/, inte /y/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Samma avslutande fonem /y/ i frågeord och facit. De andra svaren har /ø/ respektive /l/. /ŋ/ betecknar ng-ljudet; /ø/ ö-ljudet.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk slutljudskontrast. Äldre källutkast uteslutna."
+      },
+      "reason": "Unikt frågeord och oordnat par mot aktiva, äldre källutkast och rad 6; tre separata bildmotiv; max tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    }
+  ],
+  "planPackage": "S30"
+}
