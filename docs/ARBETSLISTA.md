@@ -57,6 +57,7 @@ Allt här är beslutat av Joakim. Inget annat tillverkas.
 | 11 | ElevenLabs: de 17 ljud som är kvar på 100-listan | 17 ljud, inom Starter-planens krediter | Filer och manifest ligger i det privata arkivet |
 | 12 | Azure: 556 svenska ljud enligt `docs/ljud/azure-sv-001.json` | 556 ljud | **KLAR 26/12 kl. 13.29.** Alla 556 finns och är kontrollerade. 107 528 av 1 000 000 tecken använda i december |
 | 13 | Azure: resten av svenska och engelska | Språklekar: 2 554 svenska och 1 794 engelska delar, beställda i fem delar. Sedan Blomkampen | Claude tar fram beställningarna ur spelets texter. **ChatGPT gör inget här och väntar inte på den** |
+| 14 | Uttalslista till Azure. Läs beställningarna `content/audio-orders/azure-sv-002`, `-003`, `-004` och `azure-en-001`, `-002` på grenen `audio/bestallningar-20261226`. Lista bara texter som en datorröst kan läsa fel: ord med två uttal (till exempel bow, lead, tear), lånord, förkortningar och namn. Skriv rätt uttal i IPA. Skriv också IPA för de lösa stavelserna i Sätt ihop ord, som ka-nin och ba-nan | 4 348 texter, bara de osäkra | `drafts/audio/shared/uttal-20261226`, en JSON-fil med `language`, `text`, `ipa`, `reason` |
 
 Svenskans antal är riktmärken, inte krav. En engelsk övning ska fungera på engelska och får inte vara en översättning av ett svenskt ljud, rim eller en svensk stavelse. Hellre färre och rätt.
 
