@@ -1,52 +1,81 @@
 # Blomkampen – navet
 
-Senast uppdaterad: 26 december 2026, kl. 19.45. Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 26 december 2026, kl. 20.05. Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
 **Mål (Joakim 26 december kl. 19.35):** all kraft på att göra svenska och engelska **helt klara** i Språklekar, Blomkampen och Blomkampen för nybörjare. Först när det är nått tas nya språk, **två i taget**.
 
-## STORA LISTAN: när är svenska och engelska klara?
+## PLANEN: svenska och engelska helt klara
+
+Skriven 26 december på Joakims uppdrag. Ett paket har **ett** nummer och **en** ägare, så att inget görs dubbelt. Ta alltid lägsta numret i din del som inte finns på GitHub. Bara Claude bockar av.
+
+### Vad som är klart, och när
 
 | Del | Klart när | Läge 26 december |
 |---|---|---|
-| **Språklekar** | 500 olika uppgifter per övning (250 är första etappen). Rätt röst till allt | 3 av 10 övningar klara på svenska, 4 på engelska. "Vad är det som låter" får 65 ljud |
-| **Blomkampen** | Samma ord och betydelser på båda språken. Alla godkända ledtrådar inne. Röst till ord och ledtrådar | Orden nästan lika många. 87 svenska och 135 engelska saknar koppling till det andra språket, många är samma ord i olika former |
-| **Blomkampen för nybörjare** | 150 ord per språk: 50 lätta, 50 medel, 50 svåra. Röst till alla | Svenska 150. Engelska 50, och 100 färdiga väntar på granskning |
+| **Blomkampen** | Alla 26 kategorier nedan är avbockade: rätt ord, bra ledtrådar och samma betydelse på båda språken. Röst till allt | 1058 svenska och 1106 engelska ord. Ledtrådarna ska granskas |
+| **Blomkampen för nybörjare** | 150 ord per språk: 50 lätta, 50 medel, 50 svåra. Granskade, med röst | Svenska 150. Engelska 50, och 100 väntar på granskning |
+| **Språklekar** | 500 olika uppgifter per övning och språk. 250 är första etappen. Med röst | Se tabellen under Språklekar |
 | **Teckenspråk** | Handalfabetet och Vanliga tecken provade | Alfabetet klart. Utökas inte nu |
-| **Gemensamt** | Filmer och förklaringar nya, egen film om glosor i Lärarläget | Efter innehållet |
+| **Gemensamt** | Nya filmer och förklaringar, egen film om glosor i Lärarläget | Sist, men får inte glömmas |
 
-**Därefter:** två nya språk i taget. Joakim väljer vilka när målet är nått.
+### Körtider
 
-## LILLA LISTAN: det här görs nu
+| Körning | Gör | Paket | Klart tidigast |
+|---|---|---:|---|
+| **:16, jämna timmar** (12 per dygn) | Blomkampen och Nybörjare: B001–B086, N01–N06 | 92 | Cirka 8 dygn |
+| **:46, udda timmar** (12 per dygn) | Språklekar: S01–S59, E01–E11 | 70 | Cirka 6 dygn |
+| **:00, udda timmar** | Bilder, högst fem per körning, bara från BILDLISTA.md | När S19 är granskad | |
+| **07:55** | Dagsrapport, högst en skärmsida: klart, kvar, stopp | | Varje dag |
 
-Ta alltid första raden med ditt namn som inte är klar. En rad har **en** ägare, så att inget görs dubbelt. Bara Claude ändrar läget.
+Tiderna gäller om varje körning blir klar med ett paket. Kvalitet går före fart: blir ett paket inte bra på en körning fortsätter nästa körning med samma paket. Båda arbetar **bara med svenska och engelska**.
 
-| Nr | Del | Vad | Ägare | Läge |
-|---:|---|---|---|---|
-| 1 | Språklekar | Svenska Första ljudet: 194 nya | **ChatGPT :46** | Börja här |
-| 2 | Språklekar | Svenska Sätt ihop ord: 184 nya | **ChatGPT :46** | |
-| 3 | Språklekar | Svenska Hitta rim: 164 nya | **ChatGPT :46** | |
-| 4 | Språklekar | Svenska Börjar annorlunda: 124 nya | **ChatGPT :46** | |
-| 5 | Språklekar | Svenska Ta bort en del: 69 nya | **ChatGPT :46** | |
-| 6 | Språklekar | Svenska Sista ljudet: 40 nya | **ChatGPT :46** | |
-| 7 | Språklekar | Lista på bilder som saknas för fler sammansatta ord, svenska och engelska. Bara listan, inga bilder | **ChatGPT :46** | |
-| 8 | Språklekar | Svenska övningar från 250 till 500, samma ordning som 1–6 | **ChatGPT :46** | |
-| 21 | Blomkampen | Ledtrådar som maskinen har flaggat, `docs/blomkampen/ledtradar-att-titta-pa.json`: rätta dem som avslöjar svaret, är för korta eller för långa | **ChatGPT :16** | Börja här |
-| 22 | Blomkampen | Läs **alla** svenska ledtrådar, direkt och vag, 50 ord per paket. Följ "Så ska en ledtråd vara" | **ChatGPT :16** | 1 058 ord |
-| 23 | Blomkampen | Samma sak för alla engelska | **ChatGPT :16** | 1 106 ord |
-| 24 | Nybörjare | Jämför de 150 svenska och 150 engelska orden (50 engelska i spelet, 100 i #750). Rätta fel, för svåra ord och svaga ledtrådar | **ChatGPT :16** | |
-| 25 | Blomkampen | Gå igenom `docs/blomkampen/ord-utan-par.json`: vilka är samma ord på båda språken, till exempel SPRANG och RAN? Skriv ordet på det andra språket för resten | **ChatGPT :16** | |
-| 26 | Alla | Slutkontroll: läsa stickprov ur varje paket, provspela och bocka av mot stora listan | **Claude** | Löpande |
-| 11 | Språklekar | Engelska äldre utkast: granska och lägga in (upp till cirka 1 800) | **Claude** | Näst på tur |
-| 12 | Språklekar | 77 svenska äldre utkast: granska och lägga in | **Claude** | |
-| 13 | Nybörjare | 100 engelska övningar: granska och lägga in | **Claude** | |
-| 15 | Blomkampen | Resten av de godkända ledtrådarna, går in automatiskt | **Claude** | 144 inne |
-| 16 | Alla | Röst till nya övningar, ord och ledtrådar, högst 300 kr i månaden | **Claude** | Från 1 januari |
-| 17 | Alla | Automatisk mottagare för övningar och ord | **Claude** | |
-| 18 | Språklekar | Svenska Ljuda ihop: bestämma hur ljuden ska läsas. Sedan skriver ChatGPT 236 | **Claude** | |
+### Blomkampen: en att göra-lista för varje kategori (:16)
 
-**ChatGPT:s två körningar behålls (Joakim 26 december kl. 19.40):** :16 arbetar med Blomkampen och Nybörjare, :46 med Språklekar. Båda arbetar **bara med svenska och engelska** tills de är helt klara. Inget arbete på andra språk, inte ens utkast.
+Varje paket är en färdig fil i `docs/blomkampen/paket/`, till exempel `B001-djur.json`, med ungefär 25 betydelser på svenska och engelska sida vid sida.
 
-### Så ska en ledtråd vara (Joakim 26 december kl. 19.42: hög nivå, så att barnen förstår)
+**Gör så här med varje ord:**
+
+1. **Ordet:** rätt stavat, rätt kategori och ett ord som barn har nytta av?
+2. **Svenska ledtrådar:** läs den direkta och den vaga mot reglerna nedan. Rätta bara det som blir tydligt bättre.
+3. **Engelska ledtrådar:** samma sak. Skriv naturlig engelska, inte översatt svenska.
+4. **Samma betydelse** på båda språken?
+5. **Flaggade ord** (`flagga`): maskinen misstänker att ledtråden avslöjar svaret, är för kort eller för lång. Läs och bedöm, flaggan är inget facit.
+6. **`SAKNAS`:** finns ordet redan i en annan form, till exempel SPRANG och RAN? Skriv vilka som hör ihop. Annars skriver du ordet på det andra språket med direkt och vag ledtråd. Vissa ord ska bara finnas på ett språk. Skriv det då.
+
+| Paket | Kategori | Svenska ord | Engelska ord | Flaggade | Saknar svenska | Saknar engelska | ChatGPT klar | Claude inlagt |
+|---|---|---:|---:|---:|---:|---:|:---:|:---:|
+| B001–004 | Djur | 78 | 80 | 8 | 2 | 0 | ☐ | ☐ |
+| B005–008 | Mat | 74 | 79 | 11 | 6 | 1 | ☐ | ☐ |
+| B009–010 | Familj och människor | 31 | 31 | 21 | 0 | 0 | ☐ | ☐ |
+| B011–012 | Kroppen | 37 | 37 | 3 | 0 | 0 | ☐ | ☐ |
+| B013–014 | Kläder | 30 | 28 | 1 | 0 | 2 | ☐ | ☐ |
+| B015–016 | Färger | 27 | 27 | 3 | 0 | 0 | ☐ | ☐ |
+| B017–018 | Hemma | 50 | 50 | 22 | 0 | 0 | ☐ | ☐ |
+| B019–022 | Saker | 80 | 82 | 19 | 3 | 1 | ☐ | ☐ |
+| B023–025 | Skola | 62 | 62 | 21 | 0 | 0 | ☐ | ☐ |
+| B026–028 | Natur | 57 | 59 | 17 | 2 | 0 | ☐ | ☐ |
+| B029 | Känslor | 24 | 24 | 3 | 0 | 0 | ☐ | ☐ |
+| B030–032 | Handlingar | 46 | 63 | 3 | 27 | 10 | ☐ | ☐ |
+| B033–036 | Egenskaper | 35 | 55 | 3 | 43 | 23 | ☐ | ☐ |
+| B037–038 | Sport | 35 | 36 | 14 | 1 | 0 | ☐ | ☐ |
+| B039–040 | Yrken | 26 | 26 | 6 | 0 | 0 | ☐ | ☐ |
+| B041–042 | Högtider | 31 | 31 | 9 | 0 | 0 | ☐ | ☐ |
+| B043 | Barnvisor | 21 | 22 | 2 | 1 | 0 | ☐ | ☐ |
+| B044–045 | Räkneord | 47 | 47 | 0 | 0 | 0 | ☐ | ☐ |
+| B046–047 | Film, tv och musik | 44 | 45 | 6 | 1 | 0 | ☐ | ☐ |
+| B048–049 | Särskrivningar | 30 | 0 | 9 | 0 | 30 | ☐ | ☐ |
+| B050–051 | Sammansatta ord | 0 | 30 | 12 | 30 | 0 | ☐ | ☐ |
+| B052–053 | Tempus | 20 | 19 | 15 | 19 | 20 | ☐ | ☐ |
+| B054 | Franska uttryck | 14 | 14 | 5 | 0 | 0 | ☐ | ☐ |
+| B055–058 | Europa | 90 | 90 | 11 | 0 | 0 | ☐ | ☐ |
+| B059–060 | Afrika | 40 | 40 | 5 | 0 | 0 | ☐ | ☐ |
+| B061–062 | Övriga världsdelar | 29 | 29 | 1 | 0 | 0 | ☐ | ☐ |
+| B063–066 | Figurer och byggnader (bilder) | 98 | 98 | – | 0 | 0 | ☐ | ☐ |
+| B067–086 | Ordklasser och grammatik: 50 meningar per paket | 444 | 547 | – | – | – | ☐ | ☐ |
+
+B063–086 har ännu ingen paketfil. Claude lägger dit dem innan :16 kommer dit. Särskrivningar och Sammansatta ord är olika övningar på svenska och engelska och ska inte paras ihop. Högskoleprovet och SAT ingår inte.
+
+### Så ska en ledtråd vara (hög nivå, så att barnen förstår)
 
 | | Direkt (lätt) | Vag (svårare) |
 |---|---|---|
@@ -54,14 +83,94 @@ Ta alltid första raden med ditt namn som inte är klar. En rad har **en** ägar
 | **Exempel, HUND** | Ett djur som skäller och viftar på svansen. | Den vill gärna följa med ut och nosa på allt. |
 
 - Ett barn på 7–9 år ska förstå varje ord i ledtråden. Är ledtråden svårare än svaret är den fel.
-- En mening, ungefär 5–14 ord. Inga poetiska gåtor och ingen faktakunskap som barn inte har.
+- Ungefär 5–14 ord. Inga poetiska gåtor och ingen faktakunskap som barn inte har.
 - Ledtråden får inte innehålla svaret, en del av det eller ett ord med samma stam.
-- Den ska peka på **ett** ord. Passar ledtråden lika bra på ett annat vanligt ord är den fel.
+- Den ska peka på **ett** ord. Passar den lika bra på ett annat vanligt ord är den fel.
 - Direkt och vag ska säga olika saker. Den vaga ska gå att lösa med några bokstäver på plats.
 - Sakligt rätt, naturligt språk, och samma betydelse på svenska och engelska.
-- Ändra bara det som blir tydligt bättre. En bra ledtråd ska stå kvar.
+- En bra ledtråd ska stå kvar.
 
-Reglerna för nya uppgifter står under "Vägen till 500".
+**Lämna:** två filer per paket i samma format som tidigare, `drafts/clues/sv/B001` och `drafts/clues/en/B001`. Kopiera `previous` exakt ur paketfilen. Behöver inget ändras sparar du ändå filen med tom `changes`, så att paketet räknas som läst. Nya ord och ordpar skrivs i `drafts/words/B001`.
+
+### Blomkampen för nybörjare (:16, efter B062)
+
+| Paket | Nivå | Språk | ChatGPT klar | Claude inlagt |
+|---|---|---|:---:|:---:|
+| N01 | Lätt, 50 ord | Svenska | ☐ | ☐ |
+| N02 | Lätt, 50 ord | Engelska | ☐ | ☐ |
+| N03 | Medel, 50 ord | Svenska | ☐ | ☐ |
+| N04 | Medel, 50 ord (ur #750) | Engelska | ☐ | ☐ |
+| N05 | Svår, 50 ord | Svenska | ☐ | ☐ |
+| N06 | Svår, 50 ord (ur #750) | Engelska | ☐ | ☐ |
+
+Granska: rätt nivå för nybörjare, vanliga ord, enkel ledtråd, och att de tre nivåerna verkligen blir svårare. Föreslå ersättning för ord som inte passar.
+
+### Språklekar: en att göra-lista för varje övning (:46)
+
+| Övning | Svenska nu | Engelska nu | Vad som ska göras |
+|---|---:|---:|---|
+| Räkna ord i meningen | 632 | 632 | Antalet klart. Claude kontrollerar kvaliteten |
+| Klappa stavelser | 635 | 635 | Antalet klart. Claude kontrollerar kvaliteten |
+| Lyssningsminne | 5 559 | 5 306 | Antalet klart. Claude kontrollerar kvaliteten |
+| Första ljudet | 56 | 263 | S01–04, S20–24. Engelska: Claudes utkast, sedan E02 |
+| Sätt ihop ord | 66 | 48 | S05–08, S45–49. Engelska: E04–11, kräver nya bilder |
+| Hitta rim | 86 | 89 | S09–12, S35–39. Engelska: Claudes utkast, sedan E01 |
+| Börjar annorlunda | 113 | 113 | S13–15, S25–29. Engelska: Claudes utkast |
+| Ta bort en del | 181 | 181 | S16–17, S40–44. Engelska: Claudes utkast |
+| Sista ljudet | 146 | 146 | S18, S30–34. Engelska: Claudes utkast, sedan E03 |
+| Ljuda ihop | 14 | 5 682 | S50–59, först när Claude har bestämt hur ljuden läses |
+| Vad är det som låter? | 65 | 65 | Stannar här tills Joakim vill köpa fler ljud |
+
+**Etapp 1: svenska till 250**
+
+| Paket | Övning | Nya | ChatGPT klar | Claude inlagt |
+|---|---|---:|:---:|:---:|
+| S01–04 | Första ljudet | 194 | ☐ | ☐ |
+| S05–08 | Sätt ihop ord | 184 | ☐ | ☐ |
+| S09–12 | Hitta rim | 164 | ☐ | ☐ |
+| S13–15 | Börjar annorlunda | 124 | ☐ | ☐ |
+| S16–17 | Ta bort en del | 69 | ☐ | ☐ |
+| S18 | Sista ljudet | 40 | ☐ | ☐ |
+| S19 | Lista på bilder som saknas för fler sammansatta ord, svenska och engelska. Bara listan | – | ☐ | ☐ |
+
+**Etapp 2: svenska till 500**
+
+| Paket | Övning | Nya | ChatGPT klar | Claude inlagt |
+|---|---|---:|:---:|:---:|
+| S20–24 | Första ljudet | 250 | ☐ | ☐ |
+| S25–29 | Börjar annorlunda | 250 | ☐ | ☐ |
+| S30–34 | Sista ljudet | 250 | ☐ | ☐ |
+| S35–39 | Hitta rim | 250 | ☐ | ☐ |
+| S40–44 | Ta bort en del | 250 | ☐ | ☐ |
+| S45–49 | Sätt ihop ord, när bilderna från S19 finns | 250 | ☐ | ☐ |
+| S50–59 | Ljuda ihop, när Claude har sagt till | 486 | ☐ | ☐ |
+
+**Etapp 3: det som fattas på engelska.** Antalen justeras när Claude har granskat de äldre utkasten.
+
+| Paket | Övning | Nya | ChatGPT klar | Claude inlagt |
+|---|---|---:|:---:|:---:|
+| E01 | Hitta rim | cirka 23 | ☐ | ☐ |
+| E02 | Första ljudet | cirka 18 | ☐ | ☐ |
+| E03 | Sista ljudet | cirka 49 | ☐ | ☐ |
+| E04–11 | Sätt ihop ord, när bilderna finns | cirka 400 | ☐ | ☐ |
+
+Reglerna för nya uppgifter står under "Vägen till 500". 500 är målet, men **hellre färre och rätt**. Räcker inte bra ord och bilder skriver du hur långt det går och tar nästa paket.
+
+### Claudes del
+
+| Nr | Vad | Läge |
+|---:|---|---|
+| C1 | Granska och lägga in varje paket från ChatGPT, bocka av här | Löpande |
+| C2 | Engelska äldre utkast i Språklekar, upp till cirka 1 800 | Näst på tur |
+| C3 | 77 svenska äldre utkast i Språklekar | ☐ |
+| C4 | 100 engelska Nybörjarord ur #750 | ☐ |
+| C5 | Paketfiler för B063–086 och de sex Nybörjarpaketen | ☐ |
+| C6 | Bestämma hur svenska Ljuda ihop ska läsas | ☐ |
+| C7 | Automatisk mottagare för övningar och ord | ☐ |
+| C8 | Röst till allt nytt, högst 300 kr i månaden | Från 1 januari, ungefär två månader |
+| C9 | Slutkontroll av varje kategori: stickprov och provspelning | ☐ |
+
+**Därefter:** två nya språk i taget. Joakim väljer.
 
 ## Vem gör vad
 
@@ -97,7 +206,7 @@ Räkna inte de här som väntande. Gör inte om dem.
 
 ## Historik: beställningar som redan är klara
 
-**Arbeta inte efter den här tabellen.** Den visar bara vad som är gjort. Det som ska göras står i LILLA LISTAN överst.
+**Arbeta inte efter den här tabellen.** Den visar bara vad som är gjort. Det som ska göras står i PLANEN överst.
 
 Allt här är beslutat av Joakim. Inget annat tillverkas.
 
@@ -169,8 +278,8 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 
 | Körning | Tid |
 |---|---|
-| :16 Blomkampen och Nybörjare, rad 21–25, bara svenska och engelska | jämna timmar |
-| :46 Språklekar, rad 1–8, bara svenska och engelska | udda timmar |
+| :16 Blomkampen och Nybörjare, paket B och N, bara svenska och engelska | jämna timmar |
+| :46 Språklekar, paket S och E, bara svenska och engelska | udda timmar |
 | :00 bilder, högst fem per timkörning, bara från BILDLISTA.md | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
@@ -240,7 +349,7 @@ Så mycket finns i de äldre utkasten från november, jämfört med spelet. Siff
 | Ta bort en del | 181, 69, 319 | 181, upp till 458 |
 | Ljuda ihop | 14, 236, 486 | klart |
 
-Vem som gör vad och i vilken ordning står i LILLA LISTAN överst.
+Vem som gör vad och i vilken ordning står i PLANEN överst.
 
 ### Regler för nya svenska uppgifter
 
