@@ -194,6 +194,13 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 188 | spraklekar-hand-cream | hand cream (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
 | 189 | spraklekar-bathrobe | bathrobe (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
 | 190 | spraklekar-toilet-roll | toilet roll (engelska, till Sätt ihop ord) | BESTÄLLD 26/12 |
+| 191 | spraklekar-saxophone | En gyllene saxofon | BESTÄLLD 26/12 **FÖRST**: till ett ljud som redan används |
+| 192 | spraklekar-harp | En harpa med tydliga strängar | BESTÄLLD 26/12 **FÖRST**: till ljudet väntar på bilden |
+| 193 | spraklekar-car-horn | En bil sedd snett framifrån med tre korta ljudstreck vid fronten | BESTÄLLD 26/12 **FÖRST**: till ett ljud som redan används |
+| 194 | spraklekar-sneeze | Ett barn som nyser i armvecket | BESTÄLLD 26/12 **FÖRST**: till ett ljud som redan används |
+| 195 | spraklekar-snoring | En person som sover med huvudet på en kudde, utan bokstäver | BESTÄLLD 26/12 **FÖRST**: till ett ljud som redan används |
+| 196 | spraklekar-baby-crying | En bebis som gråter lite, inte förtvivlat | BESTÄLLD 26/12 **FÖRST**: till ett ljud som redan används |
+| 197 | spraklekar-church-bell | En stor kyrkklocka i ett klocktorn | BESTÄLLD 26/12 **FÖRST**: till ett ljud som redan används |
 
 ## Krav
 
@@ -210,5 +217,7 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 3. Fortsätt med nästa fem utan att vänta. Joakim säger ja eller vad som ska göras om. Bara ändrade bilder görs om.
 4. Efter ja: en ZIP med WebP-filerna och ett manifest med filnamn och sha256.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
+
+**Gör 191–197 i de närmaste två körningarna** (ljud ur L01, Joakims ja 26/12 kl. 23.06). Fortsätt sedan P03 där den är. Pågående bilder görs klart först.
 
 Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** bild 1–57 är klara. Fortsätt med bild 58 och framåt. Bild 1 och 36–56 finns redan. **Lämna filerna samma dag de görs**, så att de inte försvinner igen. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.

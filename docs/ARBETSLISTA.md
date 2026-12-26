@@ -103,7 +103,7 @@ I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar pass
 | P02 | KLAR 26/12: 21 bilder fanns i #764, #765, #775 och #776. 15 används, 6 används inte och bild 57 utgår | 16 tydligare ljud i spelet | ☑ | Pågår |
 | P03 | Bild 58–190 | Upp till 133 nya engelska Sätt ihop ord | ☐ | ☐ |
 | P04 | Bilderna som S19 visar | Fler svenska Sätt ihop ord | ☐ | ☐ |
-| L01 | Förslag på 50 nya effektljud: namn på svenska och engelska, beställningstext enligt ljudreglerna och vilken bild som behövs | Fler uppgifter i Vad är det som låter? | ☐ | ☐ |
+| L01 | Förslag på 50 nya effektljud: namn på svenska och engelska, beställningstext enligt ljudreglerna och vilken bild som behövs | Fler uppgifter i Vad är det som låter? | ☑ | Granskad 26/12: 24 rekommenderas. 9 läggs in nu, harpan väntar på bild. 14 väntar på Joakims ja |
 
 **Vilka ljud (Joakim 26 december kl. 20.50):** djur, instrument, fordon, natur och annat som barn känner igen direkt. Inga köksmaskiner, tvättljud eller svaga skrap- och prasselljud. De 16 borttagna ljuden läggs inte in igen utan ny beställning. L01 är bara en lista. Inga ljud tillverkas förrän Joakim har sagt ja, och inga krediter köps. Uppläst tal görs av Claude i Azure.
 
