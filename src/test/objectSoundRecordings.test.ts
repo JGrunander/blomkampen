@@ -21,13 +21,14 @@ const alike = [
 describe("sounds from the private archive", () => {
   for (const language of ["sv", "en"] as ContentLanguage[]) it(`${language}: every recording has a name, a picture and distinct answers`, () => {
     const names = play.objectSoundRounds(language).map(round => round[1]);
-    expect(names).toHaveLength(87);
-    expect(new Set(names).size).toBe(87);
+    expect(names).toHaveLength(65);
+    expect(new Set(names).size).toBe(65);
     const clips = new Set(play.objectSoundRounds(language).map(round => round[3]?.clip));
     for (const effect of effects) {
       expect(clips.has(effect), effect).toBe(true);
       expect(existsSync(`src/assets/bornholmslek/bildbank/spraklekar-${effect}.webp`), effect).toBe(true);
     }
+    for (const hard of ["fridge", "kettle", "cutlery", "pencil-writing"]) expect(clips.has(hard as never), hard).toBe(false);
     let seed = 41;
     const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     for (const rounds of [play.objectSoundRounds(language), ...Array.from({ length: 40 }, () => play.objectSoundRounds(language, random))]) {
