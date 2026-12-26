@@ -1,0 +1,926 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B001-sv",
+  "planPackage": "B001",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "draft-awaiting-Claude",
+  "activationApproved": false,
+  "base": "dd10f7638b20f085ad3b474265c49f17f905d186",
+  "source": {
+    "ref": "dd10f7638b20f085ad3b474265c49f17f905d186",
+    "path": "content/source/existing-review/sv.json",
+    "blob": "6fc3cceeb2ceb110fe6e651f13d4698bb9cff654"
+  },
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "4724e2fd0c4a812acb9ba6f627864a40009ca592",
+    "path": "docs/blomkampen/paket/B001-djur.json",
+    "blob": "5d847878d67b18ab5d258d67e8d7336d845d4caf",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "731fbad77e2d6b4eb085ed6165bb3b01256703dd"
+  },
+  "baselineCatalog": {
+    "path": "src/content/catalog/entries-00.json",
+    "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+  },
+  "reviewSummary": {
+    "entries": 20,
+    "fields": 40,
+    "changedFields": 33,
+    "unchangedFields": 7,
+    "missingWords": 0,
+    "newWords": 0,
+    "exactPriorReuses": 14,
+    "adaptedPriorCandidates": 7,
+    "reviewedFieldsAndMeaning": "20 betydelser, ord, kategori, stavning och båda ledtrådarna per språk. Samtliga previous kommer exakt ur navets paketfil och matchar aktuell redaktionell källa. Ingen ny betydelse behövs.",
+    "olderPr": "Överlappande öppet äldre #733: återanvändning och avgränsade bättre varianter dokumenterade per fält; Claude måste samordna. Ingen PR ändrad."
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.sv.0000",
+      "conceptId": "core.cat",
+      "displayWord": "KATT",
+      "pairedEntryId": "legacy.en.0000",
+      "pairedWord": "CAT",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0001",
+      "conceptId": "core.dog",
+      "displayWord": "HUND",
+      "pairedEntryId": "legacy.en.0001",
+      "pairedWord": "DOG",
+      "meaning": "same-concept",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0002",
+      "conceptId": "core.horse",
+      "displayWord": "HÄST",
+      "pairedEntryId": "legacy.en.0002",
+      "pairedWord": "HORSE",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0003",
+      "conceptId": "core.fish",
+      "displayWord": "FISK",
+      "pairedEntryId": "legacy.en.0003",
+      "pairedWord": "FISH",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0004",
+      "conceptId": "subject.animal.duck",
+      "displayWord": "ANKA",
+      "pairedEntryId": "legacy.en.0004",
+      "pairedWord": "DUCK",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0005",
+      "conceptId": "core.cow",
+      "displayWord": "KO",
+      "pairedEntryId": "legacy.en.0005",
+      "pairedWord": "COW",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0006",
+      "conceptId": "core.pig",
+      "displayWord": "GRIS",
+      "pairedEntryId": "legacy.en.0006",
+      "pairedWord": "PIG",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0007",
+      "conceptId": "core.sheep",
+      "displayWord": "FÅR",
+      "pairedEntryId": "legacy.en.0007",
+      "pairedWord": "SHEEP",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0008",
+      "conceptId": "subject.animal.hen",
+      "displayWord": "HÖNA",
+      "pairedEntryId": "legacy.en.0008",
+      "pairedWord": "HEN",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0009",
+      "conceptId": "subject.animal.rooster",
+      "displayWord": "TUPP",
+      "pairedEntryId": "legacy.en.0009",
+      "pairedWord": "ROOSTER",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0010",
+      "conceptId": "core.goat",
+      "displayWord": "GET",
+      "pairedEntryId": "legacy.en.0010",
+      "pairedWord": "GOAT",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0011",
+      "conceptId": "subject.animal.mouse",
+      "displayWord": "MUS",
+      "pairedEntryId": "legacy.en.0011",
+      "pairedWord": "MOUSE",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0012",
+      "conceptId": "subject.animal.bee",
+      "displayWord": "BI",
+      "pairedEntryId": "legacy.en.0012",
+      "pairedWord": "BEE",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0013",
+      "conceptId": "completed.animal.earthworm",
+      "displayWord": "DAGGMASK",
+      "pairedEntryId": "legacy.en.0013",
+      "pairedWord": "EARTHWORM",
+      "meaning": "same-concept",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ]
+    },
+    {
+      "entryId": "legacy.sv.0014",
+      "conceptId": "subject.animal.ant",
+      "displayWord": "MYRA",
+      "pairedEntryId": "legacy.en.0014",
+      "pairedWord": "ANT",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0015",
+      "conceptId": "core.lion",
+      "displayWord": "LEJON",
+      "pairedEntryId": "legacy.en.0015",
+      "pairedWord": "LION",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0016",
+      "conceptId": "core.elephant",
+      "displayWord": "ELEFANT",
+      "pairedEntryId": "legacy.en.0016",
+      "pairedWord": "ELEPHANT",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0017",
+      "conceptId": "subject.animal.giraffe",
+      "displayWord": "GIRAFF",
+      "pairedEntryId": "legacy.en.0017",
+      "pairedWord": "GIRAFFE",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0018",
+      "conceptId": "subject.animal.zebra",
+      "displayWord": "ZEBRA",
+      "pairedEntryId": "legacy.en.0018",
+      "pairedWord": "ZEBRA",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": []
+    },
+    {
+      "entryId": "legacy.sv.0019",
+      "conceptId": "subject.animal.monkey",
+      "displayWord": "APA",
+      "pairedEntryId": "legacy.en.0019",
+      "pairedWord": "MONKEY",
+      "meaning": "same-concept",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "APA är ett något bredare samlingsord än MONKEY; samma vardagliga djurbetydelse i detta paket, inget nytt ord föreslås."
+    }
+  ],
+  "changes": [
+    {
+      "contentId": "legacy.sv.0000:vague",
+      "entryId": "legacy.sv.0000",
+      "conceptId": "core.cat",
+      "displayWord": "KATT",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Garnnystanet får plötsligt en egen liten jägare i vardagsrummet.",
+      "next": "När ett garnnystan rullar över golvet hoppar någon fram och fångar det med tassarna.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Garnnystanet får plötsligt en egen liten jägare i vardagsrummet.",
+        "next": "När ett garnnystan rullar över golvet hoppar någon fram och fångar det med tassarna.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0002:direct",
+      "entryId": "legacy.sv.0002",
+      "conceptId": "core.horse",
+      "displayWord": "HÄST",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett stort hovdjur med man och lång svans som människor bland annat rider på.",
+      "next": "Ett djur med hovar och lång man som människor kan rida på.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Ett stort hovdjur med man och lång svans som människor bland annat rider på.",
+        "next": "Ett djur med hovar och lång man som människor kan rida på.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0002:vague",
+      "entryId": "legacy.sv.0002",
+      "conceptId": "core.horse",
+      "displayWord": "HÄST",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Ryttaren tar på hjälmen innan hovarna börjar klappra på vägen.",
+      "next": "Den äter hö i stallet och har ofta skor av järn.",
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0003:direct",
+      "entryId": "legacy.sv.0003",
+      "conceptId": "core.fish",
+      "displayWord": "FISK",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett vattenlevande djur med gälar och fenor.",
+      "next": "Ett djur som simmar med fenor och andas med gälar.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Ett vattenlevande djur med gälar och fenor.",
+        "next": "Ett djur som simmar med fenor och andas med gälar.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0003:vague",
+      "entryId": "legacy.sv.0003",
+      "conceptId": "core.fish",
+      "displayWord": "FISK",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Ett akvariums invånare kan vila bakom glaset utan att lägga sig på en kudde.",
+      "next": "Bakom glaset i akvariet glider någon mellan växterna.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Ett akvariums invånare kan vila bakom glaset utan att lägga sig på en kudde.",
+        "next": "Bakom glaset i akvariet glider någon mellan växterna.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0004:direct",
+      "entryId": "legacy.sv.0004",
+      "conceptId": "subject.animal.duck",
+      "displayWord": "ANKA",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En vattenfågel med bred, platt näbb som ofta hålls som tamfågel.",
+      "next": "En fågel som simmar, kvackar och har en bred, platt näbb.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "En vattenfågel med bred, platt näbb som ofta hålls som tamfågel.",
+        "next": "En fågel som simmar, kvackar och har en bred, platt näbb.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0004:vague",
+      "entryId": "legacy.sv.0004",
+      "conceptId": "subject.animal.duck",
+      "displayWord": "ANKA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Vid dammkanten kan ett brödlöst besök ändå mötas av ivrigt kvackande.",
+      "next": "Vid dammen simmar en rad ungar efter en fågel.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Vid dammkanten kan ett brödlöst besök ändå mötas av ivrigt kvackande.",
+        "next": "Vid dammen simmar en rad ungar efter en fågel.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0005:vague",
+      "entryId": "legacy.sv.0005",
+      "conceptId": "core.cow",
+      "displayWord": "KO",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "På gården följer kalven sin mamma ut mot betet.",
+      "next": "På gården följer kalven sin mamma ut i hagen."
+    },
+    {
+      "contentId": "legacy.sv.0006:vague",
+      "entryId": "legacy.sv.0006",
+      "conceptId": "core.pig",
+      "displayWord": "GRIS",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "En lerig grop kan vara svalkande en varm dag i hagen.",
+      "next": "I hagen bökar den gärna i jord och lera."
+    },
+    {
+      "contentId": "legacy.sv.0007:direct",
+      "entryId": "legacy.sv.0007",
+      "conceptId": "core.sheep",
+      "displayWord": "FÅR",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ulligt djur på ängen",
+      "next": "Ett gårdsdjur med tjock ull som ofta säger bä.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Ulligt djur på ängen",
+        "next": "Ett gårdsdjur med tjock ull som ofta säger bä.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0007:vague",
+      "entryId": "legacy.sv.0007",
+      "conceptId": "core.sheep",
+      "displayWord": "FÅR",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "En varm tröja kan börja sin resa när djurets päls klipps.",
+      "next": "När pälsen klipps kan den bli garn till varma tröjor.",
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0008:direct",
+      "entryId": "legacy.sv.0008",
+      "conceptId": "subject.animal.hen",
+      "displayWord": "HÖNA",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En vuxen honfågel på gården som kacklar och lägger ägg.",
+      "next": "En fågel på gården som kacklar och lägger ägg.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "En vuxen honfågel på gården som kacklar och lägger ägg.",
+        "next": "En fågel på gården som kacklar och lägger ägg.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0008:vague",
+      "entryId": "legacy.sv.0008",
+      "conceptId": "subject.animal.hen",
+      "displayWord": "HÖNA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "I ett rede på gården kan dagens ägg vänta på att bli hämtat.",
+      "next": "Den pickar efter frön på marken och sover på en pinne.",
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0009:direct",
+      "entryId": "legacy.sv.0009",
+      "conceptId": "subject.animal.rooster",
+      "displayWord": "TUPP",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Den väcker oss på morgonen",
+      "next": "En fågel på gården som är hönans hane och galer.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Den väcker oss på morgonen",
+        "next": "En fågel på gården som galer och ofta har en röd kam.",
+        "disposition": "adapted-to-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0009:vague",
+      "entryId": "legacy.sv.0009",
+      "conceptId": "subject.animal.rooster",
+      "displayWord": "TUPP",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "På gården kan väckarklockan ibland ha fjädrar och en röd kam.",
+      "next": "Den har ofta en röd kam och långa, böjda stjärtfjädrar.",
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0010:direct",
+      "entryId": "legacy.sv.0010",
+      "conceptId": "core.goat",
+      "displayWord": "GET",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett mindre klövdjur som ofta hålls på gårdar",
+      "next": "Ett gårdsdjur med horn som ofta har skägg under hakan.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Ett mindre klövdjur som ofta hålls på gårdar",
+        "next": "Ett gårdsdjur med klövar som ofta har horn och gärna klättrar.",
+        "disposition": "adapted-to-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0010:vague",
+      "entryId": "legacy.sv.0010",
+      "conceptId": "core.goat",
+      "displayWord": "GET",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "En matgäst med klövar kan välja en smal klippavsats framför en bekväm stig.",
+      "next": "Den klättrar gärna där en stig går längs branta klippor.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "En matgäst med klövar kan välja en smal klippavsats framför en bekväm stig.",
+        "next": "På berget tar sig djuret fram där stigen bara är en smal kant.",
+        "disposition": "adapted-to-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0011:vague",
+      "entryId": "legacy.sv.0011",
+      "conceptId": "subject.animal.mouse",
+      "displayWord": "MUS",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Ett litet prassel bakom skåpet kan komma från en oväntad gnagande gäst.",
+      "next": "Bakom skåpet hörs ett prassel. Någon liten har gnagt på en påse.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Ett litet prassel bakom skåpet kan komma från en oväntad gnagande gäst.",
+        "next": "Bakom skåpet hörs ett prassel. Någon liten har gnagt på en påse.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0012:direct",
+      "entryId": "legacy.sv.0012",
+      "conceptId": "subject.animal.bee",
+      "displayWord": "BI",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En insekt som surrar och besöker blommor; vissa arter gör honung.",
+      "next": "En liten insekt som surrar. Vissa sorter gör honung.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "En insekt som surrar och besöker blommor; vissa arter gör honung.",
+        "next": "En insekt som surrar när den besöker blommor. En del sorter gör honung.",
+        "disposition": "adapted-to-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0012:vague",
+      "entryId": "legacy.sv.0012",
+      "conceptId": "subject.animal.bee",
+      "displayWord": "BI",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Utan de små besökarna kan trädgårdens fruktskörd bli mindre.",
+      "next": "Den lilla besökaren flyger från blomma till blomma med gult damm på benen.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Utan de små besökarna kan trädgårdens fruktskörd bli mindre.",
+        "next": "Den lilla besökaren flyger från blomma till blomma med gult damm på benen.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0013:vague",
+      "entryId": "legacy.sv.0013",
+      "conceptId": "completed.animal.earthworm",
+      "displayWord": "DAGGMASK",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Efter regnet kan en rosa liten grävare ligga på gångvägen.",
+      "next": "Efter regnet kan den ligga på marken eller krypa över gångvägen."
+    },
+    {
+      "contentId": "legacy.sv.0014:direct",
+      "entryId": "legacy.sv.0014",
+      "conceptId": "subject.animal.ant",
+      "displayWord": "MYRA",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Liten och stark insekt",
+      "next": "En liten insekt som ofta går på led och bor i en stack.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Liten och stark insekt",
+        "next": "En liten insekt som ofta går på led och bor med många andra i en stack.",
+        "disposition": "adapted-to-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0014:vague",
+      "entryId": "legacy.sv.0014",
+      "conceptId": "subject.animal.ant",
+      "displayWord": "MYRA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "En tappad brödsmula kan bli ett tungt transportuppdrag för ett helt litet arbetslag.",
+      "next": "Flera små kryp hjälps åt att bära en brödsmula.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "En tappad brödsmula kan bli ett tungt transportuppdrag för ett helt litet arbetslag.",
+        "next": "En tappad brödsmula kan bli mat åt ett helt litet arbetslag.",
+        "disposition": "adapted-to-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0015:direct",
+      "entryId": "legacy.sv.0015",
+      "conceptId": "core.lion",
+      "displayWord": "LEJON",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett stort kattdjur där hanen ofta har man runt huvudet.",
+      "next": "Ett stort kattdjur. Hanen har ofta en tjock krans av hår runt huvudet.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Ett stort kattdjur där hanen ofta har man runt huvudet.",
+        "next": "Ett stort kattdjur. Hanen har ofta en tjock krans av hår runt huvudet.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0015:vague",
+      "entryId": "legacy.sv.0015",
+      "conceptId": "core.lion",
+      "displayWord": "LEJON",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "I en saga om savannen kan en kunglig familj ryta i stället för att tala.",
+      "next": "Ett högt rytande hörs över gräset där djurets flock vilar.",
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0016:direct",
+      "entryId": "legacy.sv.0016",
+      "conceptId": "core.elephant",
+      "displayWord": "ELEFANT",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Stort djur med snabel",
+      "next": "Ett stort djur med lång snabel och stora öron.",
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0016:vague",
+      "entryId": "legacy.sv.0016",
+      "conceptId": "core.elephant",
+      "displayWord": "ELEFANT",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Vatten kan sprutas över ryggen med ett redskap som sitter mitt i ansiktet.",
+      "next": "När det badar kan det spruta vatten över sin egen rygg.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Vatten kan sprutas över ryggen med ett redskap som sitter mitt i ansiktet.",
+        "next": "När djuret badar sprutar det vatten över ryggen utan att använda benen.",
+        "disposition": "adapted-to-current-nav"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0017:direct",
+      "entryId": "legacy.sv.0017",
+      "conceptId": "subject.animal.giraffe",
+      "displayWord": "GIRAFF",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Djuret med lång hals",
+      "next": "Ett djur med mycket lång hals och långa ben."
+    },
+    {
+      "contentId": "legacy.sv.0017:vague",
+      "entryId": "legacy.sv.0017",
+      "conceptId": "subject.animal.giraffe",
+      "displayWord": "GIRAFF",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "De översta bladen sitter högt, men den här matgästen behöver ingen stege.",
+      "next": "Den kan äta blad högt uppe i träden utan att klättra."
+    },
+    {
+      "contentId": "legacy.sv.0018:direct",
+      "entryId": "legacy.sv.0018",
+      "conceptId": "subject.animal.zebra",
+      "displayWord": "ZEBRA",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Ett afrikanskt hovdjur med svartvita ränder.",
+      "next": "Ett djur från Afrika som har hovar och svartvita ränder.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "Ett afrikanskt hovdjur med svartvita ränder.",
+        "next": "Ett djur från Afrika som har hovar och svartvita ränder.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0018:vague",
+      "entryId": "legacy.sv.0018",
+      "conceptId": "subject.animal.zebra",
+      "displayWord": "ZEBRA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "När flocken rör sig kan de många randiga kropparna vara svåra att skilja åt.",
+      "next": "Den liknar en häst och lever i flock på Afrikas gräsmarker.",
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0019:direct",
+      "entryId": "legacy.sv.0019",
+      "conceptId": "subject.animal.monkey",
+      "displayWord": "APA",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "En primat som använder händerna för att gripa och ofta klättra.",
+      "next": "Ett djur som kan gripa tag med händerna och ofta klättrar i träd.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "En primat som använder händerna för att gripa och ofta klättra.",
+        "next": "Ett djur som kan gripa tag med händerna och ofta klättrar i träd.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    },
+    {
+      "contentId": "legacy.sv.0019:vague",
+      "entryId": "legacy.sv.0019",
+      "conceptId": "subject.animal.monkey",
+      "displayWord": "APA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "I ett djuräventyr kan en banan försvinna upp bland grenarna i två gripande händer.",
+      "next": "Högt uppe bland grenarna syns två händer som skalar en banan.",
+      "priorCandidate": {
+        "pr": 733,
+        "head": "77edf26b7b1f121a65230ea3b185ce9f3fa264c9",
+        "path": "content/source/launch-sv-clue-revisions.json",
+        "blob": "8a9171fac52ed0492cddf949c1f13767cdaa9f1f",
+        "previous": "I ett djuräventyr kan en banan försvinna upp bland grenarna i två gripande händer.",
+        "next": "Högt uppe bland grenarna syns två händer som skalar en banan.",
+        "disposition": "reused-exact"
+      },
+      "reconciliationNote": "Äldre #733 överlappar detta entryId. Claude väljer en enda exakt sluttext; ingen separat dubbelinföring."
+    }
+  ]
+}
