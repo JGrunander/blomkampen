@@ -1,3 +1,4 @@
+import {isSwedishAddedRound} from '@/content/swedishSoundPlayAdditions';
 import {it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {playableSoundRounds} from '@/content/playableSoundRounds';
@@ -13,7 +14,7 @@ it('counts active sound identities without treating shuffled distractors as new 
 });
 import {swedishFinalSound} from '@/content/swedishFinalSounds';
 import {swedishSentenceCounts,swedishSyllableCounts} from '@/content/swedishListeningPath';
-it('retains152 explicitly keyed spoken counts and checks every final-sound distractor',()=>{expect(swedishSentenceCounts).toHaveLength(72);expect(swedishSyllableCounts).toHaveLength(80);expect(swedishSentenceCounts.find(([s])=>s==='En liten krabba går sidledes')?.[1]).toBe(5);expect(swedishSyllableCounts.find(([s])=>s==='potatisen')?.[1]).toBe(4);for(const r of playableSoundRounds('sv','ending')){const prompt=r[0].match(/som (.+)\?$/)![1];expect(swedishFinalSound(prompt)).toBe(swedishFinalSound(r[1]));for(const other of r[2].filter(w=>w!==r[1]))expect(swedishFinalSound(other)).not.toBe(swedishFinalSound(r[1]));}});
+it('retains152 explicitly keyed spoken counts and checks every final-sound distractor',()=>{expect(swedishSentenceCounts).toHaveLength(72);expect(swedishSyllableCounts).toHaveLength(80);expect(swedishSentenceCounts.find(([s])=>s==='En liten krabba går sidledes')?.[1]).toBe(5);expect(swedishSyllableCounts.find(([s])=>s==='potatisen')?.[1]).toBe(4);for(const r of playableSoundRounds('sv','ending').filter(r=>!isSwedishAddedRound(r))){const prompt=r[0].match(/som (.+)\?$/)![1];expect(swedishFinalSound(prompt)).toBe(swedishFinalSound(r[1]));for(const other of r[2].filter(w=>w!==r[1]))expect(swedishFinalSound(other)).not.toBe(swedishFinalSound(r[1]));}});
 it('has an actual nonempty audio file for every active reference clip',()=>{const clips=new Set(playableSoundRounds('sv','all').map(r=>r[3]?.clip).filter(Boolean));expect(clips.size).toBe(33);
 expect([...clips].some(clip=>["rain","snowstorm","ticking","knock"].includes(clip!))).toBe(false);for(const clip of clips){const bytes=readFileSync('src/assets/bornholmslek/ljud/'+clip+(clip==='snowstorm'?'.wav':'.mp3'));expect(bytes.length,clip).toBeGreaterThan(100);expect(bytes.subarray(0,3).toString()==='ID3'||bytes[0]===255||(clip==='snowstorm'&&bytes.subarray(0,4).toString()==='RIFF'),clip).toBe(true);}});
 

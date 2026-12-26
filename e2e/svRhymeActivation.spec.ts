@@ -44,7 +44,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       };
       await open();
       if(target)await reachExactSoundTask(page,sound,open,target,sound.getByRole("button",{name:"Nästa",exact:true}));
-      await expect(sound).toHaveAttribute("data-round-count","86");
+      await expect(sound).toHaveAttribute("data-round-count","424");
       const liveIds=(await sound.getAttribute("data-oral-task-ids")??"").split(/\s+/u).filter(Boolean);
       expect(liveIds.sort()).toEqual([...selected].sort());
       console.log("Actual rhyme deck on "+route+": 86 unique rounds, "+selected.size+" reviewed IDs");
@@ -62,7 +62,7 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
         await hear.click();
         await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);
       } else {
-        for(let i=0;i<20;i++){
+        for(let i=0;i<70;i++){
           const before=(await calls()).length;
           await hear.click();
           await expect.poll(async()=> (await calls()).length).toBeGreaterThan(before);

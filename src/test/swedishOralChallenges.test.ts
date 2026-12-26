@@ -5,9 +5,12 @@ import {reviewedSwedishOddOnsetIds} from "../content/swedishOddOnsetReviewed";
 import {shortSoundPrompt} from "../content/soundPlayAdaptive";
 import {describe,expect,it} from "vitest";
 import {swedishOddOnsetRounds,swedishRemovePartRounds,swedishChallengeSourceIntegrity,swedishChallengeSpokenPrompt} from "../content/swedishOralChallenges";
-import {playableSoundRounds} from "../content/playableSoundRounds";
+import {playableSoundRounds as everySoundRound} from "../content/playableSoundRounds";
+import {isSwedishAddedRound} from "@/content/swedishSoundPlayAdditions";
 import {createSoundPlayDeck,soundRoundStage} from "../content/soundRoundQueue";
 import {swedishPracticeModes} from "../content/swedishListeningPath";
+// These checks describe the earlier banks; swedishSoundPlayAdditions.test.ts covers the exercises added later.
+const playableSoundRounds: typeof everySoundRound = (...args) => everySoundRound(...args).filter(round => !isSwedishAddedRound(round));
 describe("svenska nya muntliga moment",()=>{
  it("has 113 distinct odd-sound trios and reads the shuffled words in displayed order",()=>{
   expect(swedishChallengeSourceIntegrity()).toEqual({odd:113,removal:181});

@@ -1,12 +1,15 @@
 import {describe,it,expect} from "vitest";
 import {reviewedSwedishRhymeIds,reviewedSwedishRhymeKeys,reviewedSwedishRhymeRounds} from "../content/swedishRhymeReviewed";
-import {playableSoundRounds} from "../content/playableSoundRounds";
+import {playableSoundRounds as everySoundRound} from "../content/playableSoundRounds";
+import {isSwedishAddedRound} from "@/content/swedishSoundPlayAdditions";
 import {createSoundPlayDeck,soundRoundIdentity,soundRoundStage} from "../content/soundRoundQueue";
 import {soundPlayPictures,soundPictureContrastKey,soundPlayRounds} from "../content/swedishSoundPlayWords";
 import {shortSoundPrompt} from "../content/soundPlayAdaptive";
 import {questionForSoundRound,replayLabelForSoundRound} from "../content/soundPlayQuestionCopy";
 import source from "../content/soundPlay/sv-rhyme-20261123-draft.json";
 import replacements from "../content/soundPlay/sv-rhyme-20261127-reviewed-replacements.json";
+// These checks describe the earlier banks; swedishSoundPlayAdditions.test.ts covers the exercises added later.
+const playableSoundRounds: typeof everySoundRound = (...args) => everySoundRound(...args).filter(round => !isSwedishAddedRound(round));
 const newerIds = ["sv-rhyme-20261123-009","sv-rhyme-20261123-026","sv-rhyme-20261123-036","sv-rhyme-20261123-038"];
 describe("Reviewed Swedish rhyme source integration",()=>{
   const selected=new Set(reviewedSwedishRhymeIds),added=reviewedSwedishRhymeRounds();

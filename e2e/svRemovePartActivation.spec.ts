@@ -37,9 +37,9 @@ for(const target of ["sv-remove-part-020","sv-remove-part-next50c-20261122-001",
   await open();
   const next=sound.getByRole("button",{name:"Nästa",exact:true}),hear=sound.getByRole("button",{name:"Hör orden",exact:true});
   await expect(sound).toHaveAttribute("data-answer-kind","pictures");
-  await expect(sound).toHaveAttribute("data-round-count","181");
+  await expect(sound).toHaveAttribute("data-round-count","419");
   const live=(await sound.getAttribute("data-oral-task-ids")??"").split(/\s+/u).filter(Boolean);
-  expect(live.sort()).toEqual([...legacy,...selection.ids].sort());
+  expect(live.filter(id=>!id.includes("-added-")).sort()).toEqual([...legacy,...selection.ids].sort());
   await reachExactSoundTask(page,sound,open,target,next);
   const row=selection.rows.find(r=>r.id===target)!;
   await expect(sound.getByRole("heading",{name:"Vad blir kvar?",exact:true})).toBeVisible();

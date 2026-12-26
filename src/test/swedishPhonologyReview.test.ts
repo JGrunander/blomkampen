@@ -1,9 +1,12 @@
 import {expect,it} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {playableSoundRounds} from '@/content/playableSoundRounds';
+import {playableSoundRounds as everySoundRound} from "@/content/playableSoundRounds";
+import {isSwedishAddedRound} from "@/content/swedishSoundPlayAdditions";
 import {createSoundPlayDeck,soundRoundIdentity} from '@/content/soundRoundQueue';
 import {reviewedSwedishRhymeRounds} from '@/content/swedishRhymeReviewed';
 import refresh from '../../docs/content-review/sound-play-sv-03-distractors-20261203.json';
+// These checks describe the earlier banks; swedishSoundPlayAdditions.test.ts covers the exercises added later.
+const playableSoundRounds: typeof everySoundRound = (...args) => everySoundRound(...args).filter(round => !isSwedishAddedRound(round));
 it('keeps all94 recorded sound assessments aligned with current tasks and distractors',()=>{
  const review=JSON.parse(readFileSync('docs/content-review/sound-play-sv-03.json','utf8'));
  expect(review.tasks).toHaveLength(94);
