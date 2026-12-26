@@ -24,7 +24,7 @@ Skriven 26 december på Joakims uppdrag. Ett paket har **ett** nummer och **en**
 |---|---|---:|---|
 | **:16, jämna timmar** (12 per dygn) | Blomkampen och Nybörjare: B001–B086, N01–N06 | 92 | Cirka 8 dygn |
 | **:46, udda timmar** (12 per dygn) | Språklekar: S01–S59, E01–E11 | 70 | Cirka 6 dygn |
-| **:00, udda timmar** (12 per dygn) | Bilder, fem per körning: först 2–10, sedan 58–190 i BILDLISTA.md | 29 | Cirka 3 dygn |
+| **:00, udda timmar** (12 per dygn) | Bilder, fem per körning: 58–190 i BILDLISTA.md | 29 | Cirka 3 dygn |
 | **07:55** | Dagsrapport, högst en skärmsida: klart, kvar, stopp | | Varje dag |
 
 Tiderna gäller om varje körning blir klar med ett paket. Kvalitet går före fart: blir ett paket inte bra på en körning fortsätter nästa körning med samma paket. Alla arbetar **bara med svenska och engelska**.
@@ -99,7 +99,7 @@ I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar pass
 
 | Paket | Vad | Ger | ChatGPT klar | Claude inlagt |
 |---|---|---|:---:|:---:|
-| P01 | Gör om bild 2–10, originalen är borta (ZIP med manifest). Bild 1 finns i #775 | 8 ljud som redan finns kan användas | ☐ | ☐ |
+| P01 | KLAR 26/12: bild 2–10 lämnade och granskade, bild 1 från #775 | 7 ljud till: fyra instrument, lastbil, bil och eld | ☑ | Pågår |
 | P02 | KLAR 26/12: 21 bilder fanns i #764, #765, #775 och #776. 15 används, 6 används inte och bild 57 utgår | 16 tydligare ljud i spelet | ☑ | Pågår |
 | P03 | Bild 58–190 | Upp till 133 nya engelska Sätt ihop ord | ☐ | ☐ |
 | P04 | Bilderna som S19 visar | Fler svenska Sätt ihop ord | ☐ | ☐ |

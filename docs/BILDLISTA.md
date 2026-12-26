@@ -5,15 +5,15 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | Nr | Filnamn | Motiv | Status |
 |---:|---|---|---|
 | 1 | spraklekar-ball | Boll, enkel och färgglad, inte fotboll eller badboll | FINNS, `spraklekar-bouncing_ball` från #775. Granskad av Claude 26/12. Görs inte om |
-| 2 | spraklekar-knife | Bordskniv med rundad spets, inget vasst | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
-| 3 | spraklekar-xylophone | Xylofon med två klubbor | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
-| 4 | spraklekar-harmonica | Munspel | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
-| 5 | spraklekar-tambourine | Tamburin | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
-| 6 | spraklekar-ukulele | Ukulele, liten, fyra strängar, tydligt olik gitarren | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
-| 7 | spraklekar-truck | Lastbil | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
-| 8 | spraklekar-car-pass | Bil som kör förbi, med fartstreck | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
-| 9 | spraklekar-fire | Liten lägereld med ved | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
-| 10 | spraklekar-swing | Gunga på ställning | SAKNAS. Originalet finns inte hos ChatGPT, Claude eller på GitHub. Görs om nu |
+| 2 | spraklekar-knife | Bordskniv med rundad spets, inget vasst | LÄMNAD 26/12 och granskad. Sparas till kommande ord, har inget ljud |
+| 3 | spraklekar-xylophone | Xylofon med två klubbor | LÄMNAD 26/12 och granskad. Läggs in med sitt ljud |
+| 4 | spraklekar-harmonica | Munspel | LÄMNAD 26/12 och granskad. Läggs in med sitt ljud |
+| 5 | spraklekar-tambourine | Tamburin | LÄMNAD 26/12 och granskad. Läggs in med sitt ljud |
+| 6 | spraklekar-ukulele | Ukulele, liten, fyra strängar, tydligt olik gitarren | LÄMNAD 26/12 och granskad. Läggs in med sitt ljud |
+| 7 | spraklekar-truck | Lastbil | LÄMNAD 26/12 och granskad. Läggs in med sitt ljud |
+| 8 | spraklekar-car-pass | Bil som kör förbi, med fartstreck | LÄMNAD 26/12 och granskad. Läggs in med sitt ljud |
+| 9 | spraklekar-fire | Liten lägereld med ved | LÄMNAD 26/12 och granskad. Läggs in med sitt ljud |
+| 10 | spraklekar-swing | Gunga på ställning | LÄMNAD 26/12 och granskad. Används inte: gungans ljud är svårt att känna igen |
 | 11 | spraklekar-children-laughing | Två barn som skrattar | GODKÄND 26/12, kopplas in med sitt ljud |
 | 12 | spraklekar-drinking | Barn som dricker ur ett glas | GODKÄND 26/12, kopplas in med sitt ljud |
 | 13 | spraklekar-football-kick | Fot som sparkar en fotboll | GODKÄND 26/12, kopplas in med sitt ljud |
@@ -211,4 +211,4 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. Efter ja: en ZIP med WebP-filerna och ett manifest med filnamn och sha256.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** bild 2–10, vars original är borta, med instrumenten 3–6 först. Sedan 58 och framåt. Bild 1 och 36–56 finns redan. **Lämna filerna samma dag de görs**, så att de inte försvinner igen. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.
+Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** bild 1–57 är klara. Fortsätt med bild 58 och framåt. Bild 1 och 36–56 finns redan. **Lämna filerna samma dag de görs**, så att de inte försvinner igen. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.
