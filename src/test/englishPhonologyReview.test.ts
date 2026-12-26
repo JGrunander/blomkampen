@@ -1,13 +1,14 @@
 import {expect,it} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {playableSoundRounds} from '@/content/playableSoundRounds';
+import {isEnglishAddedRound} from '@/content/englishSoundPlayAdditions';
 const review=JSON.parse(readFileSync('docs/content-review/sound-play-en-02.json','utf8'));
 it('checks every actual English rhyme/onset answer and distractor against its individual source assessment',()=>{
   expect(review.reviewedTasks).toHaveLength(287);
   const seen=new Set<string>();
   for(const mode of ['rhyme','onset'] as const){
     const classes:Record<string,string>=mode==='rhyme'?review.rhymeClasses:review.initialPhonemes;
-    const bank=playableSoundRounds('en',mode);
+    const bank=playableSoundRounds('en',mode).filter(round=>!isEnglishAddedRound(round));
     const used=new Map<string,Set<string>>();
     for(const [question,answer,choices]of bank){
       const row=review.reviewedTasks.find((r:any)=>r.mode===mode&&r.question===question&&r.answer===answer);

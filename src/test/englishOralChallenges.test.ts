@@ -25,11 +25,11 @@ describe("English oral challenges",()=>{
  it("makes both modes selectable, mixed and ordered after simpler modes",()=>{
   expect(englishModes.map(x=>x.value)).toContain("oddOnset");
   expect(englishModes.map(x=>x.value)).toContain("removePart");
-  expect(playableSoundRounds("en","oddOnset")).toEqual(englishOddOnsetRounds);
-  expect(playableSoundRounds("en","removePart")).toEqual(englishRemovePartRounds);
+  expect(playableSoundRounds("en","oddOnset").slice(0,16)).toEqual(englishOddOnsetRounds);
+  expect(playableSoundRounds("en","removePart").slice(0,18)).toEqual(englishRemovePartRounds);
   const mixed=createSoundPlayDeck(playableSoundRounds("en","all"),"all",()=>0.4);
-  expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(16);
-  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(18);
+  expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(113);
+  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(181);
   const course=createSoundPlayDeck(playableSoundRounds("en","course"),"course",()=>0.4);
   const stages=[...new Set(course.map(soundRoundStage))];
   expect(stages.indexOf("oddOnset")).toBeGreaterThan(stages.indexOf("onset"));
