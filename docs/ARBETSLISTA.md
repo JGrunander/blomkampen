@@ -159,6 +159,15 @@ Alla lägen ska gå att dela, inte bara Blomkampen. Bilder visas för Joakim inn
 - [ ] **Två val i rutan (Joakim kl. 17.29):** hela läget, till exempel hela Språklekar, eller en eller flera kategorier. Inte hela spelet på en gång
 - [ ] **Samma väg som i Alla ord (Joakim kl. 17.27):** man klickar på en kategori och får upp delningsrutan, där man ställer in reglerna för det man delar. Ingen egen delaknapp på andra ställen.
 
+## Regler för anpassning i Språklekar med bilder som svar (Joakims ja 26 december kl. 17.32)
+
+Ordning: 1) blomman, 2) frågan, 3) Hör, Hastighet, Nästa och Ångra, 4) bilderna.
+
+1. **Zooma först.** Bilder och ord blir så stora som får plats utan rullning. Bildrutorna är lika stora i alla övningar på samma skärm. Blomman är mindre så att bilderna får platsen. Ord står på en rad och delas aldrig mitt i. Långa ord blir mindre eller går över två rader mellan stavelser.
+2. **Fördela bara det som blir över.** Tomrummet delas lika mellan de fyra raderna. Bilderna ligger kvar längst ner. Hör och Nästa står centrerade tillsammans och hoppar inte när Ångra visas.
+
+Räknas om vid vridning, byte av övning eller språk och helskärm. Egen zoom gäller tills man väljer "Anpassa till skärmen". Gäller inte Blomkampen (Alla ord).
+
 ## Design, beslut 26 december kl. 17.26
 
 - [ ] Texten "Röst för språket saknas på enheten …" ska aldrig visas för barnen.
