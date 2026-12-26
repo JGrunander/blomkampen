@@ -5,13 +5,25 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const { build, readList } = require('./fetch-private-audio.cjs');
+const { build, readList, speechKey, unpack } = require('./fetch-private-audio.cjs');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const commit = 'a'.repeat(40), bytes = Buffer.from('ljud');
 const effect = { effect: 'cow', path: 'spel/effekter/cow.mp3', sha256: sha(bytes) };
 const speech = { language: 'sv', text: 'Hunden sover.', path: 'azure/sv-SE/sv-1.mp3', sha256: sha(Buffer.from('tal')) };
-const answers = async url => ({ ok: true, status: 200, arrayBuffer: async () => (url.includes('cow') ? bytes : Buffer.from('tal')) });
-const ok = async (url, options) => { assert(url.endsWith('?ref=' + commit)); assert.equal(options.headers.authorization, 'Bearer nyckel'); return answers(url); };
+const { execFileSync } = require('node:child_process');
+// A real package, packed like the one from GitHub.
+const pack = files => {
+  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'package-'));
+  try {
+    for (const [name, content] of files) { const target = path.join(folder, 'owner-repo-abc', name); fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, content); }
+    return execFileSync('tar', ['--format=pax', '-cz', '-C', folder, 'owner-repo-abc'], { maxBuffer: 1e8 });
+  } finally { fs.rmSync(folder, { recursive: true, force: true }); }
+};
+const archive = pack([[effect.path, bytes], [speech.path, 'tal'], ['another.zip', 'x']]);
+const ok = async (url, options) => {
+  assert(url.endsWith('/tarball/' + commit)); assert.equal(options.headers.authorization, 'Bearer nyckel');
+  return { ok: true, status: 200, arrayBuffer: async () => archive };
+};
 function project(files, run) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'private-audio-'));
   fs.mkdirSync(path.join(root, 'content/audio'), { recursive: true }); fs.mkdirSync(path.join(root, 'src/content'), { recursive: true });
@@ -32,6 +44,22 @@ test('without the key the game is built without recordings, also after an earlie
   assert.deepEqual(await run({ key: undefined, fetcher: () => assert.fail('fetched') }), { state: 'without-key' });
   assert(!fs.existsSync(index(root)) && !fs.existsSync(path.join(root, 'public/ljud')));
 }));
+test('thousands of recordings are one request, also with long names', () => {
+  const long = 'azure/' + 'mapp/'.repeat(30) + 'ljud.mp3';
+  assert.equal(unpack(pack([[long, 'x'], ['tom.mp3', '']])).get(long).toString(), 'x');
+  return project([effect, speech], async (root, run) => {
+    let calls = 0;
+    await run({ key: 'nyckel', fetcher: (...input) => { calls++; return ok(...input); } });
+    assert.equal(calls, 1);
+  });
+});
+test('a missing recording stops the build', () => project([{ ...effect, path: 'spel/effekter/horse.mp3' }], async (root, run) => {
+  await assert.rejects(run({ key: 'nyckel', fetcher: ok }), /missing/);
+}));
+test('a full stop after one word is the same recording, in a sentence it is not', () => {
+  assert.equal(speechKey(' Banan. '), 'banan');
+  assert.equal(speechKey('Hunden sover.'), 'hunden sover.');
+});
 test('another file than the approved one stops the build', () => project([{ ...effect, sha256: 'b'.repeat(64) }], async (root, run) => {
   await assert.rejects(run({ key: 'nyckel', fetcher: ok }), /differs from the approved/);
   assert(!fs.existsSync(index(root)));
