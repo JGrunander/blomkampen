@@ -1,6 +1,6 @@
 # Blomkampen – navet
 
-Senast uppdaterad: 26 december 2026, kl. 13.02. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 26 december 2026, kl. 13.12. Claude håller listan aktuell. Den ersätter alla tidigare arbetslistor och körinstruktioner. Budget, licenser och integritet i #731 gäller fortfarande.
 
 **Mål:** svenska och engelska blir helt klara först. Sedan får alla språk samma utbud, ett i taget.
 
@@ -20,10 +20,10 @@ Räkna inte de här som väntande. Gör inte om dem.
 
 | Paket | Läge |
 |---|---|
-| 25 svenska omskrivna ledtrådar | Granskade av Claude. Väntar på Joakims ja |
-| 12 engelska omskrivna ledtrådar | Texterna är granskade och ska inte skrivas om. De ska sparas som paket, se nr 1 nedan |
+| 25 svenska omskrivna ledtrådar | Godkända av Joakim kl. 13.06, fyra justerade. Märkta |
+| 12 engelska omskrivna ledtrådar | Godkända av Joakim kl. 13.06. Tio märkta, PEN (två) väntar på en teknisk spärr |
 | 100 engelska Nybörjarövningar (50 Medel, 50 Svår) | Hittade. Claude granskar och kopplar in dem från #750 och kandidatgrenen |
-| 10 nya bilder | Väntar på Joakims ja |
+| 10 nya bilder | Joakim godkänner dem om de klarar Claudes granskning. Filerna saknas på GitHub och behöver lämnas |
 | 111 stavelseord, Hastighet och Ångra-pil | Claudes arbete. Räknas aldrig mot ChatGPT:s gräns |
 
 ## ChatGPT tillverkar, i den här ordningen
@@ -32,7 +32,7 @@ Allt här är beslutat av Joakim. Inget annat tillverkas.
 
 | Nr | Vad | Omfattning | Klart när |
 |---:|---|---|---|
-| 1 | Spara de 12 engelska omskrivna ledtrådarna som paket. PEN i ett eget paket | 12 texter | Paketen finns på GitHub |
+| 1 | Klart: de 12 engelska ledtrådarna är sparade | 12 texter | KLART 26/12 kl. 13 |
 | 2 | Bilderna 11–20 i BILDLISTA.md | 10 bilder | Översiktsbilden är visad för Joakim |
 | 3 | Jämför svenska och engelska ord på betydelse (`conceptId`), inte på stavning | Svenska 1 357, engelska 1 085 | Listan över saknade engelska ord är sparad |
 | 4 | Skriv de engelska orden i listan, med direkt och vag ledtråd | Hela listan, 50 per paket | Varje ord har ett paket eller ett skäl till varför det hoppas över |
@@ -114,8 +114,8 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 
 ## Joakim
 
-- [ ] Säga ja eller nej till de 111 stavelseorden
-- [ ] Säga ja eller nej till de 37 omskrivna ledtrådarna
+- [x] Säga ja eller nej till de 111 stavelseorden
+- [x] Säga ja eller nej till de 37 omskrivna ledtrådarna
 - [ ] Titta på de 10 första bilderna
 - [x] Azure: uppgraderat och bytt till S0, 26 december
 - [ ] Lägga in en läsnyckel i Cloudflare för ljudarkivet, när Claude säger till
