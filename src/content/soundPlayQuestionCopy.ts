@@ -4,7 +4,7 @@ import { soundRoundStage } from "./soundRoundQueue";
 import {soundPlayHelp} from './soundPlayHelpCopy';
 
 // Only display the exercise question; the source prompt remains intact for speech and scoring.
-const stages = ["listen","rhyme","sentence","syllables","quantity","compounds","removePart","onset","oddOnset","ending","phonemes","first","middle","last"] as const;
+const stages = ["listen","rhyme","sentence","syllables","quantity","compounds","removePart","onset","oddOnset","ending","phonemes","first","middle","last","letter","readWord"] as const;
 type Stage = typeof stages[number];
 const questions: Record<ContentLanguage, readonly string[]> = {
   "sv": [
@@ -21,7 +21,9 @@ const questions: Record<ContentLanguage, readonly string[]> = {
     "Vilket ord bildar ljuden?",
     "Vilket ord hörde du först?",
     "Vilket ord hörde du i mitten?",
-    "Vilket ord hörde du sist?"
+    "Vilket ord hörde du sist?",
+    "Vilken bokstav börjar ordet på?",
+    "Läs ordet och välj rätt bild"
   ],
   "en": [
     "What is making that sound?",
@@ -37,7 +39,9 @@ const questions: Record<ContentLanguage, readonly string[]> = {
     "What word do the sounds make?",
     "Which word did you hear first?",
     "Which word did you hear in the middle?",
-    "Which word did you hear last?"
+    "Which word did you hear last?",
+    "Which letter does the word start with?",
+    "Read the word and choose the picture"
   ],
   "fi": [
     "Mikä pitää ääntä?",
@@ -314,6 +318,7 @@ export function helpForSoundRound(language: ContentLanguage, round: SoundPlayRou
 
 export function replayLabelForSoundRound(language: ContentLanguage, round: SoundPlayRound, trainingMode: string): string {
   const stage = visibleStage(round, trainingMode);
+  if (stage === "readWord") return language === "sv" ? "Hör frågan" : "Listen to the task";
   const type = stage === "listen" ? 0
     : stage === "sentence" ? 2
     : stage === "compounds" || stage === "removePart" || stage === "oddOnset" || stage === "first" || stage === "middle" || stage === "last" ? 3

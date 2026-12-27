@@ -23,6 +23,7 @@ import {koreanEndingRounds} from "./koreanFinalSounds";
 import {koreanOddOnsetRounds,koreanRemovePartRounds} from "./koreanOralChallenges";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
+import {letterRounds, readWordRounds} from "./letterAndReading";
 import {swedishOddOnsetRounds,swedishRemovePartRounds} from "./swedishOralChallenges";
 import {swedishProgressiveBlendRounds} from "./soundPlayAdaptive";
 import {englishOddOnsetRounds,englishRemovePartRounds} from "./englishOralChallenges";
@@ -137,6 +138,9 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
 
 function existingSoundPlayRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
   if (language === "sv" && mode === "compounds") return [...guidedRounds("compounds"),...swedishProgressiveBlendRounds()];
+  // Letters on the cards: chosen on their own, never part of the mixed listening practice.
+  if (mode === "letter") return language === "sv" || language === "en" ? letterRounds(language) : [];
+  if (mode === "readWord") return language === "sv" || language === "en" ? readWordRounds(language) : [];
   if (language === "sv" && mode === "oddOnset") return swedishOddOnsetRounds;
   if (language === "sv" && mode === "removePart") return swedishRemovePartRounds;
   if (language === "en" && mode === "oddOnset") return englishOddOnsetRounds;

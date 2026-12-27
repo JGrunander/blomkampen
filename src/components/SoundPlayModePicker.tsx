@@ -23,6 +23,8 @@ const details: Partial<Record<SoundPlayMode, [string, string, string, string]>> 
   oddOnset: ["Vilket ord börjar annorlunda?", "Vilket börjar annorlunda?", "Find the different first sound", "Which starts differently?"],
   ending: ["Sista ljudet", "Vilket slutar med samma ljud?", "Last sounds", "Which ends with the same sound?"],
   phonemes: ["Ljuda ihop", "Vilket ord bildar ljuden?", "Blend sounds", "What word do the sounds make?"],
+  letter: ["Hitta bokstaven", "Vilken bokstav börjar ordet på?", "Find the letter", "Which letter does the word start with?"],
+  readWord: ["Läs ordet", "Läs ett ord och välj rätt bild.", "Read the word", "Read a word and choose the picture."],
   memory: ["Lyssningsminne", "Kom ihåg det du hör. En separat minneslek.", "Listening memory", "Remember what you hear. A separate memory game."],
   first: ["Lyssna – först", "Vilket ord hörde du först?", "Listen – first", "Which word did you hear first?"],
   middle: ["Lyssna – i mitten", "Vilket ord hörde du i mitten?", "Listen – middle", "Which word did you hear in the middle?"],
@@ -30,7 +32,7 @@ const details: Partial<Record<SoundPlayMode, [string, string, string, string]>> 
 };
 const icons: Partial<Record<SoundPlayMode, string>> = {
   beginner: "🌸", course: "👣", all: "🔀", listen: "👂", rhyme: "💬", sentence: "🔢", syllables: "👏", quantity: "⏱️",
-  compounds: "🧩", removePart: "✂️", onset: "🔊", oddOnset: "🔍", ending: "🔊", phonemes: "👂", memory: "🧠", first: "👂", middle: "👂", last: "👂",
+  compounds: "🧩", removePart: "✂️", onset: "🔊", oddOnset: "🔍", ending: "🔊", phonemes: "👂", letter: "🔤", readWord: "📖", memory: "🧠", first: "👂", middle: "👂", last: "👂",
 };
 const norwegianDescriptions: Partial<Record<SoundPlayMode, string>> = {
   sentence: "Lytt og tell ordene du hører. Sammensatte ord teller som ett ord.",
