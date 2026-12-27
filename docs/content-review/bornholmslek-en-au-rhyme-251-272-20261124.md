@@ -1,0 +1,5 @@
+# Bornholmslek :46 – en-AU Hitta rim, nästa 22 hörord
+
+24 november 2026. 22 nya distinkta hörord; 250 i exakt normaliserad jämförd union (228 föregående), 250 till 500. ID 251–272 fortsätter #125:s ID-serie; ID-numret är inte bankens storlek. Fem rimfamiljer (INE, ARK, AIL, AIR, ITE), 8/7/7 facitpositioner, 66 befintliga bildnycklar i svarskort; inga nya bilder/ljud. Förebilder park–shark, sail–snail, care–pear. Australiskt icke-rhotiskt uttal för ARK och AIR; PRICE och FACE anges i bred konventionell fonemnotation, inte exakt inspelat ljud. Skyltbilden måste sakna läsbart facit och vara entydigt benämnd sign. Individuell röst-/bildacceptans fortfarande öppen.
+
+Main 680038a38095b8ec3ec9e719a72831d280d42e8d, #88/#99/#107/#120/#125 jämförda på exakta SHA, även main:s 24 aktiva rim-cues och 24 källgranskade. Äldre lokala paket ej helt jämförda. 314 V8-källkontroller, 8 avvisade mutationer; sparad Node-audit inte körd i Node CLI. 0 nya i main, 0 verifierat spelbara, 0 publicerade. Ingen runtime-import. Nästa: en-AU.removePart (247 olika sammansättningar, tre kvar till 250), därefter jämför övriga öppna 500-mål.
