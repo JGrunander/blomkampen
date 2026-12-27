@@ -65,6 +65,29 @@ jobs:
           BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
           BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED: ${{ vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED }}
           BLOMKAMPEN_CLUE_RECEIVER_ENABLED: ${{ vars.BLOMKAMPEN_CLUE_RECEIVER_ENABLED }}
+  # Pictures from the owner's list and the voice become a package without anybody starting it
+  # (owner's yes 27 December 2026). It only opens a pull request; the job above merges it when the full QA is green.
+  prepare-package:
+    needs: publish
+    if: ${{ !cancelled() && github.event_name != 'workflow_run' && github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main' && vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node --test scripts/auto-intake.test.cjs scripts/picture-intake.test.cjs scripts/voice-intake.test.cjs
+      - name: Open at most one content package
+        run: node scripts/auto-intake.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOMKAMPEN_PUBLICATION_TOKEN: ${{ secrets.BLOMKAMPEN_PUBLICATION_TOKEN }}
+          BLOMKAMPEN_AUDIO_TOKEN: ${{ secrets.BLOMKAMPEN_AUDIO_TOKEN }}
+          BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED: ${{ vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED }}
   verify-production:
     if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository && github.repository == 'JGrunander/blomkampen' && github.ref == 'refs/heads/main' && vars.BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED == 'true'
     runs-on: ubuntu-latest

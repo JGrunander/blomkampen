@@ -21,7 +21,8 @@ const keyOf = (language, text) => language + ':' + speechKey(text);
 // Only plain words and sentences. Digits, signs and markup need a person who decides how they are read.
 const readable = text => text.length <= 300 && /^[\p{L}\p{M}][\p{L}\p{M}\s'’,.!?:;–-]*$/u.test(text);
 // A clue has been read as a whole before it is published, so it may also have numbers, quotation marks and a pause for a gap.
-const readableClue = text => text.length <= 300 && /[\p{L}]/u.test(text) && /^[\p{L}\p{M}\p{N}\s'’‘,.!?:;–…«»“”"()/%-]*$/u.test(text) && text.split(/\s*…\s*/).every(Boolean);
+// Only Latin letters: these voices cannot read a name in Cyrillic, Chinese, Japanese or Korean.
+const readableClue = text => text.length <= 300 && /\p{Script=Latin}/u.test(text) && /^[\p{Script=Latin}\p{M}\p{N}\s'’‘,.!?:;–…«»“”"()/%-]*$/u.test(text) && text.split(/\s*…\s*/).every(Boolean);
 // Cloudflare takes 20 000 files. The rest of the game is about 1 100 and needs room to grow.
 const MAX_RECORDINGS = 18000;
 const plain = text => text.trim().replace(/^([^\s.]+)\.$/, '$1');
@@ -66,20 +67,21 @@ function readFacts() {
   return JSON.parse(fs.readFileSync(output, 'utf8'));
 }
 // The ledger row tells the publication who has reviewed the package.
-function record(kind, name, details) {
+function record(kind, name, details, reviewer = 'claude') {
   const ledger = readJson(intake.LEDGER);
-  ledger.packages.push({ package: name, kind, ...details, accepted: [], rejected: {}, reviewer: 'claude', reviewedAt: new Date().toISOString().slice(0, 10) });
+  ledger.packages.push({ package: name, kind, ...details, accepted: [], rejected: {}, reviewer, reviewedAt: new Date().toISOString().slice(0, 10) });
   fs.writeFileSync(path.join(root, intake.LEDGER), intake.serializeLedger(ledger));
 }
 
-function main([mode, value]) {
+function main([mode, value, reviewer]) {
+  demand([undefined, 'claude', 'automatisk'].includes(reviewer), 'Unknown reviewer');
   if (mode === '--order') {
     const ids = orderIds(), numbers = {};
     for (const id of ids) { const match = AUTO.exec(id); if (match) numbers[match[1]] = Math.max(numbers[match[1]] ?? 0, Number(match[2])); }
     const recorded = recordedKeys(), ordered = orderedKeys(ids), room = MAX_RECORDINGS - new Set([...recorded, ...ordered]).size;
     const result = plan({ facts: readFacts(), recorded, ordered, budget: Number(value), numbers, room });
     for (const order of result.orders) fs.writeFileSync(path.join(root, ORDERS, order.orderId + '.json'), JSON.stringify(order, null, 1) + '\n');
-    if (result.orders.length) record('voice-order', result.orders.map(order => order.orderId).join('+'), { clips: result.orders.reduce((sum, order) => sum + order.clips.length, 0), characters: result.characters });
+    if (result.orders.length) record('voice-order', result.orders.map(order => order.orderId).join('+'), { clips: result.orders.reduce((sum, order) => sum + order.clips.length, 0), characters: result.characters }, reviewer);
     console.log(result.orders.map(order => order.orderId + ': ' + order.clips.length + ' ljud').join('\n') || 'Alla texter har röst eller är beställda');
     console.log(result.characters + ' tecken. Hoppade över: ' + (result.skipped.join(' | ') || 'inget'));
   } else if (mode === '--list' && value) {
@@ -94,7 +96,7 @@ function main([mode, value]) {
     const published = execFileSync('git', ['-C', audio, 'ls-remote', 'origin', 'refs/heads/audio/azure'], { encoding: 'utf8' }).split(/\s/)[0];
     demand(commit === published, 'Fetch the newest audio/azure first: the build must be able to find the commit');
     const count = list({ root, audio, orders: ready, commit });
-    record('voice', ready.join('+') + '-inlagd', { clips: count });
+    record('voice', ready.join('+') + '-inlagd', { clips: count }, reviewer);
     console.log(count + ' inspelningar från ' + ready.join(', '));
   } else throw Error('Usage: --order <characters> | --list <checkout of audio/azure>');
 }

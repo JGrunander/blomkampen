@@ -12,7 +12,7 @@ const intake = require('./exercise-intake.cjs');
 
 const root = path.resolve(__dirname, '..');
 const BANK = 'src/assets/bornholmslek/bildbank', WORDS = 'src/content/addedPictureWords.json', LINKS = 'src/content/soundPlayWordPictureIds.ts';
-const LIMIT = 25, MAX_BYTES = 160000, SIZE = 384;
+const LIMIT = 25, MAX_BYTES = 170000, SIZE = 384;
 const demand = (ok, message) => { if (!ok) throw Error(message); };
 const git = (args, encoding = 'utf8') => execFileSync('git', args, { cwd: root, encoding, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 
@@ -56,7 +56,7 @@ function select({ drafts, bank, ledger }) {
 }
 
 function apply({ pictures, stopped, refused, words, bankWords, links, reviewer, date, ledger }) {
-  demand(['claude', 'joakim'].includes(reviewer), 'The reviewer must be claude or joakim');
+  demand(['claude', 'joakim', 'automatisk'].includes(reviewer), 'The reviewer must be claude, joakim or automatisk');
   const result = { files: [], words: structuredClone(links), ledger: structuredClone(ledger) }, numbers = new Set(Object.keys(refused)), packages = new Map();
   const rowFor = item => {
     if (!packages.has(item.commit)) packages.set(item.commit, { package: item.ref.split('/').at(-1), kind: 'pictures', ref: item.ref, commit: item.commit, reviewer, reviewedAt: date, accepted: [], rejected: {} });
@@ -95,12 +95,22 @@ function reviewedWords() {
 function readDrafts() {
   git(['fetch', '-q', '--no-tags', '--prune', 'origin', '+refs/heads/drafts/images/shared/*:refs/remotes/origin/drafts/images/shared/*']);
   return git(['for-each-ref', '--sort=committerdate', '--format=%(refname:short)', 'refs/remotes/origin/drafts/images/shared']).trim().split('\n').filter(Boolean).map(name => {
-    const ref = name.replace(/^origin\//, ''), folder = 'docs/content-review/drafts/images/shared/' + ref.split('/').at(-1) + '/';
-    const names = git(['ls-tree', '--name-only', name, '--', folder]).trim().split('\n').filter(Boolean).map(file => file.slice(folder.length));
+    const ref = name.replace(/^origin\//, ''), home = 'docs/content-review/drafts/images/', own = ref.split('/').at(-1) + '/';
+    const list = folder => git(['ls-tree', '--name-only', name, '--', folder]).trim().split('\n').filter(Boolean).map(file => file.slice(folder.length));
+    // The deliveries use both places: with and without shared/.
+    const folder = [home + 'shared/' + own, home + own].find(place => list(place).length) ?? home + 'shared/' + own, names = list(folder);
     let expected = new Map();
-    try { expected = new Map(JSON.parse(git(['show', name + ':' + folder + 'manifest.json'])).files.map(row => [row.filename, row.sha256])); } catch { /* every picture is then stopped as missing in the manifest */ }
+    try { const manifest = JSON.parse(git(['show', name + ':' + folder + 'manifest.json'])); expected = new Map((manifest.files ?? manifest.images).map(row => [row.filename, row.sha256])); } catch { /* every picture is then stopped as missing in the manifest */ }
     return { ref, commit: git(['rev-parse', name]).trim(), files: names.filter(file => file.endsWith('.webp')).map(file => ({ name: file, expected: expected.get(file), bytes: git(['show', name + ':' + folder + file], 'buffer') })) };
   });
+}
+
+const readState = () => ({ bank: bankIds(), ledger: readJson(intake.LEDGER), links: readJson(WORDS), bankWords: reviewedWords() });
+/** Writes what apply() has decided. A picture never replaces another. */
+function save(result) {
+  for (const item of result.files) fs.writeFileSync(path.join(root, BANK, item.name), item.bytes, { flag: 'wx' });
+  fs.writeFileSync(path.join(root, WORDS), JSON.stringify(result.words, null, 1) + '\n');
+  fs.writeFileSync(path.join(root, intake.LEDGER), intake.serializeLedger(result.ledger));
 }
 
 function main(args) {
@@ -129,4 +139,4 @@ function main(args) {
   } else throw Error('Usage: --plan <directory> | --apply <directory> --reviewer <who>');
 }
 if (require.main === module) { try { main(process.argv.slice(2)); } catch (error) { console.error(error.message); process.exitCode = 1; } }
-module.exports = { apply, problem, select, webpSize };
+module.exports = { apply, problem, readDrafts, readState, save, select, webpSize };
