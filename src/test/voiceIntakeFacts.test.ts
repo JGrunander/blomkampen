@@ -5,7 +5,11 @@ import { playableSoundRounds } from "@/content/playableSoundRounds";
 import { shortSoundPrompt } from "@/content/soundPlayAdaptive";
 import { questionForSoundRound } from "@/content/soundPlayQuestionCopy";
 import { swedishChallengeSpokenPrompt } from "@/content/swedishOralChallenges";
+import { publishedWords } from "@/content/runtime";
+import { getHintInLanguage } from "@/utils/hintLanguageHelper";
+import { transformHintData } from "@/utils/hintTransformer";
 import { speechKey } from "@/utils/privateAudio";
+import { spokenCategories, spokenClueParts } from "@/utils/spokenClue";
 
 // Facts for scripts/voice-intake.cjs: every text that Språklekar reads aloud, in the order
 // it should be recorded. In ordinary test runs it only checks that the facts can be read.
@@ -29,6 +33,20 @@ export function spokenTexts(language: "sv" | "en"): string[] {
   return [...texts.values()];
 }
 
+/** Every clue that Blomkampen shows for Swedish and English words, part by part, after the category names. */
+export function clueTexts(): Record<"sv" | "en", string[]> {
+  const texts = { sv: new Set(spokenCategories("sv")), en: new Set(spokenCategories("en")) };
+  for (const clueLanguage of ["sv", "en"] as const) for (const wordLanguage of ["sv", "en"] as const) for (const word of publishedWords(wordLanguage)) {
+    const clue = getHintInLanguage(word, wordLanguage, clueLanguage);
+    if (!clue.translationAvailable) continue;
+    for (const level of ["easy", "hard"] as const) {
+      const shown = transformHintData(clue.hint, clue.category, word.word, level, clueLanguage, clue.vagueHint).hint;
+      for (const part of spokenClueParts(shown, clueLanguage, wordLanguage)) texts[part.language as "sv" | "en"].add(part.text);
+    }
+  }
+  return { sv: [...texts.sv], en: [...texts.en] };
+}
+
 it("gives the voice intake every spoken text", () => {
   const facts = { sv: spokenTexts("sv"), en: spokenTexts("en") };
   expect(facts.sv.length).toBeGreaterThan(2000);
@@ -38,5 +56,9 @@ it("gives the voice intake every spoken text", () => {
       .flatMap(source => source.files).filter(file => file.text).map(file => file.language + ":" + speechKey(file.text!))) : new Set();
   // Most of the game already has its voice. A big drop means that the texts are read wrongly here.
   expect(facts.en.filter(text => recorded.has("en:" + speechKey(text))).length / facts.en.length).toBeGreaterThan(0.6);
-  if (process.env.VOICE_FACTS) writeFileSync(process.env.VOICE_FACTS, JSON.stringify(facts));
+  const clues = clueTexts();
+  expect(clues.sv.length).toBeGreaterThan(3500);
+  expect(clues.en.length).toBeGreaterThan(3500);
+  expect([...clues.sv, ...clues.en].filter(text => /[_\n·—]/.test(text))).toEqual([]);
+  if (process.env.VOICE_FACTS) writeFileSync(process.env.VOICE_FACTS, JSON.stringify({ ...facts, clues }));
 });

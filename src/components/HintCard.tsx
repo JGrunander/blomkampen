@@ -16,6 +16,7 @@ import type { HintLanguage } from "@/utils/hintLanguageHelper";
 import { isAudioMuted } from "@/utils/audioMute";
 import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { thematicCategories } from "@/utils/wordClassHelper";
+import { spokenCategory, spokenClueParts } from "@/utils/spokenClue";
 import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 
 const clueLabels = {
@@ -106,11 +107,13 @@ const HintCard = ({
       category?.includes(item.sr)
     );
     const speechLanguage = icelandic?.selected ? 'is' : (hintLanguage ?? language);
-    const categoryLabel = (categoryData?.[speechLanguage as "sv"|"en"|"sr"] ?? "")
-      .replace(/^[^\p{L}\p{N}]+/u, "")
-      .trim();
+    const categoryLabel = spokenCategory(categoryData?.[speechLanguage as "sv"|"en"|"sr"] ?? "");
     const textToRead = categoryLabel ? `${categoryLabel}. ${hint}` : hint;
-    speakText(textToRead, speechLanguage);
+    // The recordings are one for the category and one for each part of the clue; the device voice reads the text itself.
+    if (speechLanguage === "sv" || speechLanguage === "en") speakText(textToRead, speechLanguage, {
+      recorded: [...(categoryLabel ? [{ text: categoryLabel, language: speechLanguage }] : []), ...spokenClueParts(hint, speechLanguage, language)],
+    });
+    else speakText(textToRead, speechLanguage);
   };
   const getNewWordLabel = () => {
     if (canUndoNewWord) return "↶ " + gameText(language, "Ångra", "Undo", "Поништи");

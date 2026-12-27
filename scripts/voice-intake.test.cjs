@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { plan, readable } = require('./voice-intake.cjs');
+const { plan, readable, readableClue } = require('./voice-intake.cjs');
 const { cost } = require('./azure-audio.cjs');
 const base = { facts: { sv: ['sol', 'Solen skiner.', 'sol.', 'måne'], en: ['sun'] }, recorded: new Set(['sv:måne']), ordered: new Set(), budget: 100000 };
 
@@ -23,4 +23,15 @@ test('never plans for more than the characters it was given', () => {
 test('leaves digits and signs to a person', () => {
   assert(readable('Vad rimmar på?') && readable("don't") && !readable('4 katter') && !readable('a + b') && !readable('<break/>'));
   assert.deepEqual(plan({ ...base, facts: { sv: ['3 + 4'], en: [] } }), { orders: [], skipped: ['sv: 3 + 4'], characters: 0 });
+});
+test('orders clues after the exercises, in orders of at most a thousand', () => {
+  const clues = { sv: ['Djur', 'Skriv talet 18 med bokstäver.', 'I går … jag till bussen.', '<break/>'], en: Array.from({ length: 1001 }, (_, n) => 'Clue number ' + n) };
+  const { orders, skipped } = plan({ ...base, budget: 1000000, facts: { sv: ['sol'], en: [], clues } });
+  assert.deepEqual(orders.map(order => [order.orderId, order.clips.length]), [['azure-sv-auto-001', 4], ['azure-en-auto-001', 1000], ['azure-en-auto-002', 1]]);
+  assert.equal(orders[2].clips[0].id, 'en-auto-002-0001');
+  assert.deepEqual(skipped, ['sv: <break/>']);
+  assert(readableClue('Den 13 december: ”Lucia”.') && !readableClue('a … '));
+});
+test('stops when the game has room for no more files', () => {
+  assert.equal(plan({ ...base, room: 2 }).orders.flatMap(order => order.clips).length, 2);
 });

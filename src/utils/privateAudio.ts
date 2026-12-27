@@ -31,6 +31,12 @@ export function recordedParts(text: string, language: string, list = recordings)
   return parts.length > 1 && parts.every((url): url is string => !!url) ? parts : undefined;
 }
 
+/** One recording for each text, or none at all: a recording is never mixed with the device voice. */
+export function recordedAll(texts: readonly { text: string; language: string }[], list = recordings): string[] | undefined {
+  const urls = texts.map(({ text, language }) => recordedSpeech(text, language, list));
+  return urls.length > 0 && urls.every((url): url is string => !!url) ? urls : undefined;
+}
+
 export const PART_PAUSE = 450;
 
 /** Plays recordings at the chosen speed. "failed" means that something could not be heard. */
