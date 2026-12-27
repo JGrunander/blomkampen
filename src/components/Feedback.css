@@ -1,0 +1,35 @@
+.feedback-button { position: fixed; top: 4px; left: 48px; z-index: 9998; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px; border: 2px solid #fff; border-radius: 99px;
+  background: #6b21a8; color: #fff; font-size: 17px; font-weight: 800; box-shadow: 0 3px 8px rgb(0 0 0 / 20%); }
+.feedback-button[data-game="sound"] { left: 4px; }
+.feedback-button:hover { background: #7e22ce; }
+.feedback-button:focus-visible, .feedback-box button:focus-visible, .feedback-box textarea:focus-visible { outline: 4px solid #c084fc; outline-offset: 2px; }
+.feedback-shade { position: fixed; inset: 0; z-index: 22000; background: rgb(59 7 100 / 69%); }
+.feedback-box { position: fixed; top: 50%; left: 50%; z-index: 22001; width: min(92vw, 520px); max-height: 92dvh; overflow-y: auto; transform: translate(-50%, -50%); padding: 22px; border-radius: 28px;
+  background: #fffdf5; color: #3b0764; font-size: 16px; font-weight: 600; line-height: 1.45; box-shadow: 0 20px 50px rgb(0 0 0 / 30%); }
+.feedback-box h2 { font-size: 26px; font-weight: 900; }
+.feedback-kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 12px; }
+.feedback-kinds button { min-height: 76px; padding: 8px 4px; border: 3px solid #f3e8ff; border-radius: 18px; background: #fff; font-size: 15px; font-weight: 800; line-height: 1.2; }
+.feedback-kinds button span { display: block; margin-bottom: 4px; font-size: 26px; }
+.feedback-kinds button[aria-pressed="true"] { border-color: #7e22ce; background: #f3e8ff; }
+.feedback-box textarea { display: block; width: 100%; height: 120px; padding: 12px 14px; resize: none; border: 2px solid #d8b4fe; border-radius: 16px; background: #fff; font-size: 16px; }
+.feedback-box textarea::placeholder { color: #7c6a8d; }
+.feedback-note { margin: 10px 0 14px; color: #6b4a86; font-size: 14px; }
+.feedback-failed { margin-bottom: 14px; padding: 10px 14px; border-radius: 14px; background: #fee2e2; color: #991b1b; font-weight: 800; }
+.feedback-actions { display: flex; gap: 10px; }
+.feedback-cancel, .feedback-send { min-height: 48px; padding: 0 20px; border-radius: 99px; font-weight: 800; }
+.feedback-cancel { border: 2px solid #d8b4fe; background: #fff; }
+.feedback-send { flex: 1; background: #6b21a8; color: #fff; font-size: 18px; }
+.feedback-send:disabled { background: #a78bba; }
+.feedback-thanks { text-align: center; }
+.feedback-thanks > span { font-size: 54px; line-height: 1.2; }
+.feedback-thanks .feedback-send { width: 100%; margin-top: 18px; }
+/* Small screens: only the bubble. It is under the sound button, or in the corner when there is none (owner decision 27 December). */
+@media (max-width: 1099px), (max-height: 500px) {
+  .feedback-button { top: 46px; left: 4px; justify-content: center; width: 36px; height: 36px; padding: 0; font-size: 17px; }
+  .feedback-button[data-game="sound"] { top: 4px; }
+  .feedback-button::after { content: ""; position: absolute; inset: -2px -8px -12px -6px; }
+  .feedback-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 767px) {
+  .feedback-button { top: 37px; width: 30px; height: 30px; font-size: 15px; }
+}

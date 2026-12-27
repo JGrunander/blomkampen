@@ -12,6 +12,7 @@ import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {readSharedSignSettings, sharedSelection} from '@/utils/categorySharing';
 import {buildCategoryMenu,menuGroupOrder,sharedEditionWords} from '@/content/categoryMenu';
 import GameTools from './GameTools';
+import Feedback, { useFeedbackReady } from '@/components/Feedback';
 import { isLaunchEdition, LAUNCH_PATH } from '@/utils/launchEdition';
 import { GameAbout } from './GameAbout';
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
@@ -191,6 +192,7 @@ const signAlphabetNextLabels: Record<ContentLanguage, string> = {
 
 const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailure, initialMistakeSettingsLocked, initialAllowDifficultyChange, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel, sharedEdition }: HangmanGameProps = {}) => {
   const launchEdition = isLaunchEdition(window.location);
+  const feedbackAddress = useFeedbackReady();
   const launchLanguage = (value: Language): Language => launchEdition && value !== 'sv' && value !== 'en' ? 'en' : value;
   const hasCustomWords = !!customWords && customWords.length > 0;
   const signAlphabet = { type: 'category', categoryKey: 'Teckenspråk Alfabet' } as const;
@@ -1499,6 +1501,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           )}
         </button>
       </div>}
+      {feedbackAddress && !isPupilAssignment && <Feedback language={language} game={soundPlay ? 'sound' : 'word'} address={feedbackAddress} />}
       {/* Fullscreen toggle button - fixed top right */}
       <button
         onClick={() => fullscreenActive() ? setConfirmFullscreenExit(v => !v) : void toggleFullscreen()}
