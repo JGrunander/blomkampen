@@ -12,6 +12,8 @@ test('a message is saved as an issue in the private archive', async () => {
   const reply = await feedback(post(good), { FEEDBACK_KEY: 'k' }, async (to, options) => { sent.push([to, options]); return { status: 201 }; });
   assert.deepEqual([reply.status, await reply.json(), reply.headers.get('access-control-allow-origin')], [200, { sent: true }, players]);
   assert.equal(sent[0][0], 'https://api.github.com/repos/JGrunander/blomkampen-audio/issues');
+  // Cloudflare refuses redirect: 'error', and then no message at all was saved.
+  assert.equal(sent[0][1].redirect, 'manual');
   assert.deepEqual(JSON.parse(sent[0][1].body), { title: 'Feedback: Förslag', labels: ['feedback'],
     body: '    Fler djur!\n    Tack\n\n- Spel: word\n- Språk: sv\n- Skärm: 390x844\n- Version: abcdef1' });
 });
