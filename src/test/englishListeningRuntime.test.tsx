@@ -32,7 +32,7 @@ it('shows the reviewed English card labels, names each picture aloud and retains
   expect(speakText).toHaveBeenLastCalledWith(label(task[2][0]),'en');
   hear(label(task[2].find(w=>w!==task[1])!));
   expect(positions(view.container)).toEqual(before);
-  hear('Hear the word');expect(speakText).toHaveBeenLastCalledWith('Which ends with the same sound? … '+cue,'en');
+  hear('Listen to the word');expect(speakText).toHaveBeenLastCalledWith('Which ends with the same sound? … '+cue,'en');
   expect(positions(view.container)).toEqual(before);
 });
 
@@ -50,7 +50,7 @@ it('counts and retries the same English sentence without showing its text',async
   expect(counter(view.container)).toHaveTextContent('0 times');
   expect(screen.getByText('Try again')).toBeVisible();
   expect(screen.queryByTestId('sound-play-revealed-answer')).toBeNull();
-  hear('Hear the sentence');expect(speakText).toHaveBeenLastCalledWith(expect.stringMatching(/^.+ … Dogs bark\.$/),'en');
+  hear('Listen to the sentence');expect(speakText).toHaveBeenLastCalledWith(expect.stringMatching(/^.+ … Dogs bark\.$/),'en');
   await flush();
   tap();tap();const calls=vi.mocked(speakText).mock.calls.length;done();
   const reveal=screen.getByTestId('sound-play-revealed-answer');
@@ -72,7 +72,7 @@ it('plays an English instruction before the same environmental clip on replay',a
   expect(speakText).toHaveBeenCalledWith('What is making that sound?','en');
   await act(async()=>finish('spoken'));
   expect(play).toHaveBeenCalledTimes(1);
-  hear('Hear the sound');
+  hear('Listen to the sound');
   await act(async()=>finish('spoken'));
   await waitFor(()=>expect(play).toHaveBeenCalledTimes(2));
   expect(speakText).toHaveBeenCalledTimes(2); // manual replay includes the instruction
@@ -83,7 +83,7 @@ it('handles missing English speech and mute without silently passing the task',a
   vi.mocked(speakText).mockResolvedValue('unavailable');const view=render(<SwedishSoundPlay language="en" trainingMode="syllables"/>);
   await waitFor(()=>expect(screen.getByText(/Check the English voice/)).toBeTruthy());
   view.rerender(<SwedishSoundPlay language="en" trainingMode="syllables" muted/>);vi.mocked(speakText).mockClear();
-  hear('Hear the word');expect(speakText).not.toHaveBeenCalled();
+  hear('Listen to the word');expect(speakText).not.toHaveBeenCalled();
   expect(screen.getByText(/Turn on sound/)).toBeTruthy();
   expect(screen.queryByTestId('sound-play-revealed-answer')).toBeNull();
 });
@@ -108,7 +108,7 @@ it('replays the unchanged multiword memory sequence and card placements after an
   const before=positions(view.container);expect(before).toHaveLength(3);
   const wrong=task[2].find(w=>w!==task[1])!;
   hear(label(wrong));expect(positions(view.container)).toEqual(before);
-  hear('Hear the words');
+  hear('Listen to the words');
   expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining(' … '+task[3]!.sequence!.join(' … ')),'en');expect(positions(view.container)).toEqual(before);
   hear('Play: Bald man');
   expect(speakText).toHaveBeenLastCalledWith('Bald man','en');expect(positions(view.container)).toEqual(before);

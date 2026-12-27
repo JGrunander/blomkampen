@@ -209,11 +209,11 @@ const replay: Record<ContentLanguage, readonly [string,string,string,string,stri
     "Hör ljuden"
   ],
   "en": [
-    "Hear the sound",
-    "Hear the word",
-    "Hear the sentence",
-    "Hear the words",
-    "Hear the sounds"
+    "Listen to the sound",
+    "Listen to the word",
+    "Listen to the sentence",
+    "Listen to the words",
+    "Listen to the sounds"
   ],
   "fi": [
     "Kuuntele ääni",
