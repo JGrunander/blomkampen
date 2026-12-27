@@ -215,7 +215,7 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 1. En timkörning gör högst fem bilder. Ett arbetspass får göra alla som är kvar.
 2. ChatGPT visar en översiktsbild med namnen under.
 3. Fortsätt med nästa fem utan att vänta. Joakim säger ja eller vad som ska göras om. Bara ändrade bilder görs om.
-4. **Spara bilderna direkt på GitHub om du kan** (Joakim 27/12: innehåll ska gå in automatiskt): gren `drafts/pictures/shared/<paketnamn>`, WebP-filerna i `docs/content-review/drafts/pictures/<paketnamn>/` och `manifest.json` med filnamn, nummer i listan och sha256. Vänta inte på ja. Går det inte: en ZIP med samma innehåll till Joakim, varje dag.
+4. **Spara bilderna direkt på GitHub om du kan** (Joakim 27/12: innehåll ska gå in automatiskt): gren `drafts/images/shared/<paketnamn>`, WebP-filerna i `docs/content-review/drafts/pictures/<paketnamn>/` och `manifest.json` med filnamn, nummer i listan och sha256. Vänta inte på ja. Går det inte: en ZIP med samma innehåll till Joakim, varje dag.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
 **Gör 191–197 i de närmaste två körningarna** (ljud ur L01, Joakims ja 26/12 kl. 23.06). Fortsätt sedan P03 där den är. Pågående bilder görs klart först.
