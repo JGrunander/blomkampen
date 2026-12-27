@@ -50,7 +50,6 @@ it('restores the original portrait scale and keeps the menu connected to size se
  expect(document.querySelector('.size-magnifier')).toBeNull();
  fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
  fireEvent.click(screen.getByRole('button',{name:'Zooma spelet'}));
- fireEvent.click(screen.getAllByRole('button',{name:'Zooma spelet'})[1]);
   fireEvent.click(screen.getByRole('button',{name:'Helsida'}));
  const slider=screen.getByRole('slider');
  fireEvent.change(slider,{target:{value:'110'}});

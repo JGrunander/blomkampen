@@ -16,6 +16,8 @@ const real = fs.readFileSync(path.join(__dirname, '../src/assets/bornholmslek/bi
 
 test('reads what is ordered, and which word each picture belongs to', () => {
   assert.deepEqual([...orderedPictures(list)], [['surfboard', { en: 'surfboard' }], ['dish-rack', { en: 'dish rack' }], ['ship-horn', {}]]);
+  const both = '| 240 | spraklekar-key | nyckel (svenska), key (engelska): En ensam nyckel | BESTÄLLD 27/12 ny stil |';
+  assert.deepEqual([...orderedPictures(both)], [['key', { sv: 'nyckel', en: 'key' }]]);
 });
 test('every picture in the game is transparent, and a picture without it is stopped', () => {
   assert.equal(hasTransparency(real), true);

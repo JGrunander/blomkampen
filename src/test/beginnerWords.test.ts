@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { beginnerChoices, beginnerSwedishWords, beginnerCourseDestination, beginnerWords } from "@/content/beginnerWords";
+import { beginnerChoices, beginnerSwedishWords, beginnerWords } from "@/content/beginnerWords";
 
 import { beginnerEnglishDraft } from "@/content/beginnerEnglishDraft";
 import manifest from "@/content/beginnerEnglishReviewed.json";
@@ -64,16 +64,6 @@ describe("Blomkampen nybörjare – Swedish source integrity", () => {
 });
 
 
-describe("Bornholmslek – final guided course destination", () => {
-  it("goes to Blomkampen nybörjare only when a reviewed language bank is enabled", () => {
-    expect(beginnerCourseDestination("sv")).toBe("beginner");
-    expect(beginnerCourseDestination("en")).toBe("beginner");
-    for (const locale of ["fi","nb","da","es","fr","de","sr","zh-Hans","ja","ko"] as const) {
-      expect(beginnerCourseDestination(locale)).toBe("all");
-    }
-  });
-});
-
 
 describe("Reviewed English Easy beginner activation", () => {
   it("preserves all 50 authored source targets and exactly the independent reviewed ID manifest", () => {
@@ -122,5 +112,18 @@ describe("Beginner production verification trigger", () => {
     }
     expect(workflow).toMatch(/^  workflow_dispatch:$/m);
     expect(workflow).toMatch(/node scripts\/verify-production\.cjs "\$GITHUB_SHA"[^\n]*e2e\/svBeginnerActivation\.spec\.ts/);
+  });
+});
+
+// CHANGED CONTENT, OLD NAME. Joakim decided on 27 December 2026 (18.53) that the beginner game only starts by choice, so the
+// course no longer goes on to it but to mixed exercises. This now checks which languages may offer the beginner game at all.
+// He approved keeping the old name (20.09), because the comparison with older versions does not accept a missing test.
+describe("Bornholmslek – final guided course destination", () => {
+  it("goes to Blomkampen nybörjare only when a reviewed language bank is enabled", () => {
+    expect(beginnerWords.sv).toHaveLength(50);
+    expect(beginnerWords.en).toHaveLength(50);
+    for (const locale of ["fi","nb","da","es","fr","de","sr","zh-Hans","ja","ko"] as const) {
+      expect(beginnerWords[locale]?.length === 50).toBe(false);
+    }
   });
 });

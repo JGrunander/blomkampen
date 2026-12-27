@@ -1,3 +1,4 @@
+import { savedMenuLanguage } from "@/utils/menuLanguage";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import QRCode from "qrcode";
@@ -40,15 +41,12 @@ import {
 } from "@/utils/teacherCatalog";
 import { isLaunchTeacher, teacherReturnPath } from "@/utils/launchEdition";
 import { normalizeLetter } from "@/utils/letterInput";
+/** The menu language is chosen in the menu of the game and comes with the link from there. */
 function initialLanguage(): ContentLanguage {
+  const saved = savedMenuLanguage();
+  if (saved) return saved;
   const q = new URLSearchParams(window.location.search).get("lang");
   if (isContentLanguage(q)) return q;
-  try {
-    const v = localStorage.getItem("blomkampen.teacher.ui");
-    if (isContentLanguage(v)) return v;
-  } catch {
-    /* Use browser preference. */
-  }
   const l = navigator.language.split("-")[0];
   return l === "zh" ? "zh-Hans" : isContentLanguage(l) ? l : "en";
 }
@@ -65,7 +63,7 @@ function backup(value: unknown) {
 export default function Larare() {
   // Players choose between the two finished languages; the others say that they are coming.
   const [launchEdition] = useState(() => isLaunchTeacher(window.location));
-  const [ui, setUi] = useState<ContentLanguage>(() => {
+  const [ui] = useState<ContentLanguage>(() => {
       const chosen = initialLanguage();
       return launchEdition && chosen !== "sv" && chosen !== "en" ? "en" : chosen;
     }),
@@ -93,11 +91,6 @@ export default function Larare() {
   const t = (key: TeacherText, n?: number) => teacherText(ui, key, n);
   useEffect(() => {
     document.documentElement.lang = ui;
-    try {
-      localStorage.setItem("blomkampen.teacher.ui", ui);
-    } catch {
-      /* Visit preference remains. */
-    }
   }, [ui]);
   const suggestions = useMemo(() => {
     const q = normalizeLetter(query.trim());
@@ -351,15 +344,6 @@ export default function Larare() {
             </Link>
           </Button>
         </header>
-        <div className="flex justify-start">
-          <LanguageFlagSelector
-            launchEdition={launchEdition}
-            flagStyle="code"
-            label={t("ui")}
-            language={ui}
-            onChange={setUi}
-          />
-        </div>
         <p className="rounded-xl border bg-card p-3 text-sm">
           {t("anonymous")}
         </p>

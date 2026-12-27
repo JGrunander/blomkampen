@@ -20,15 +20,15 @@ const copy = {
  ko: ['선택한 카테고리 공유', '링크 복사', '링크가 복사되었어요!', '아래 칸의 링크를 복사해 주세요.', '힌트로 단어를 맞히고 철자와 언어를 배워요. 이 카테고리로 함께 해요:'],
 } satisfies Partial<Record<ContentLanguage, string[]>>;
 
-export default function ShareCategories({language, support, ids, label, disabled, destinationPath, signDefaults}: {
- language: ContentLanguage; support: ContentLanguage; ids: string[]; label: string; disabled?: boolean; destinationPath?: string; signDefaults?: SharedSignSettings;
+export default function ShareCategories({language, uiLanguage = language, support, ids, label, disabled, destinationPath, signDefaults}: {
+ language: ContentLanguage; uiLanguage?: ContentLanguage; support: ContentLanguage; ids: string[]; label: string; disabled?: boolean; destinationPath?: string; signDefaults?: SharedSignSettings;
 }) {
  const [signSettings, setSignSettings] = useState(signDefaults);
  const chosen = signDefaults ? signSettings ?? signDefaults : undefined;
  // One lock: a player who may not change the settings may not change the mistakes either.
  const settings = chosen && {...chosen, locked: !chosen.allowDifficultyChange};
  const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids, destinationPath, settings) : '';
- const sv = language === 'sv';
+ const sv = uiLanguage === 'sv';
  return <>
   {settings && <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
    <legend className="px-1 font-semibold">{sv ? 'Inställningar som följer med vid delning' : 'Settings included when sharing'}</legend>
@@ -52,16 +52,16 @@ export default function ShareCategories({language, support, ids, label, disabled
     ? shareCategoryCopy.texts.difficultyHelp.sv
     : shareCategoryCopy.texts.difficultyHelp.en}</p>
   </fieldset>}
-  <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>
+  <ShareCategoryLink key={url} language={uiLanguage} url={url} label={label} disabled={disabled}/>
  </>;
 }
 
 /** The same share box for Språklekar. It counts no mistakes, so its only rule is the lock. */
-export function ShareSoundPlay({language, selections, label, disabled, destinationPath}: {
- language: ContentLanguage; selections: SoundCategorySelection[]; label: string; disabled?: boolean; destinationPath?: string;
+export function ShareSoundPlay({language, uiLanguage = language, selections, label, disabled, destinationPath}: {
+ language: ContentLanguage; uiLanguage?: ContentLanguage; selections: SoundCategorySelection[]; label: string; disabled?: boolean; destinationPath?: string;
 }) {
  const [locked, setLocked] = useState(false);
- const sv = language === 'sv';
+ const sv = uiLanguage === 'sv';
  const url = soundShareUrl(window.location.origin, language, {selections, locked}, destinationPath);
  return <>
   <fieldset className="w-full space-y-2 rounded-xl border p-3 text-sm">
@@ -74,7 +74,7 @@ export function ShareSoundPlay({language, selections, label, disabled, destinati
     ? 'Eleven kan då inte byta övning eller språk.'
     : 'The pupil cannot change the exercise or language.'}</p>
   </fieldset>
-  <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>
+  <ShareCategoryLink key={url} language={uiLanguage} url={url} label={label} disabled={disabled}/>
  </>;
 }
 

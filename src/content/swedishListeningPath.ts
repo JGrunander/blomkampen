@@ -24,7 +24,7 @@ export const swedishPracticeModes = [
   { value: "memory", label: "Separat lek · Lyssningsminne" },
 ] as const;
 
-export type PracticeMode = "beginner" | "quantity" | SoundPlayMode | typeof swedishPracticeModes[number]["value"];
+export type PracticeMode = "beginner" | "expressions" | "quantity" | SoundPlayMode | typeof swedishPracticeModes[number]["value"];
 type GuidedMode = "listen" | "phonemes" | "compounds" | "ending";
 
 // The answer sits between two reviewed distractors in each authored row.

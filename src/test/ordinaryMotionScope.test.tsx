@@ -27,7 +27,6 @@ describe('ordinary game reduced motion scope', () => {
     const content = container.querySelector<HTMLElement>('.game-content')!;
     fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
   fireEvent.click(screen.getByRole('button',{name:'Zooma spelet'}));
-  fireEvent.click(screen.getAllByRole('button',{name:'Zooma spelet'})[1]);
     fireEvent.click(screen.getByRole('button', { name: 'Helsida' }));
     fireEvent.change(screen.getByRole('slider', { name: 'Helsidans storlek' }), { target: { value: '95' } });
     const zoom = content.style.transform;

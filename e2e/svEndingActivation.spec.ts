@@ -55,20 +55,20 @@ for(const route of ["/?lang=sv","/dela/spraklekar?lang=sv"]){
       if(target && ["sv-ending-20261122-120","sv-ending-20261117-015","sv-ending-20261117-018","sv-ending-20261117-025"].includes(target)){
         const ren=sound.getByRole("button",{name:/^ren$/i});
         await expect(ren).toBeVisible();
-        const glyph=ren.locator("[data-sound-picture-glyph-count]");
-        await expect(glyph).toHaveAttribute("data-sound-picture-glyph-count","2");
-        await expect(glyph).toHaveText("🦌❄️");
+        // Ren has had its own picture in the decided style since 27 December 2026, instead of two symbols.
+        const glyph=ren.locator(".sound-play-picture-art img");
+        await expect(glyph).toHaveAttribute("src",/spraklekar-reindeer/);
         await expect.poll(async()=>glyph.evaluate(element=>{
           const box=element.getBoundingClientRect();
           const parent=element.closest(".sound-play-picture-art")?.getBoundingClientRect();
           return !!parent&&box.width>0&&box.height>0&&element.scrollWidth<=element.clientWidth+2&&element.scrollHeight<=element.clientHeight+2&&box.left>=parent.left-2&&box.right<=parent.right+2&&box.top>=parent.top-2&&box.bottom<=parent.bottom+2&&getComputedStyle(element).pointerEvents==="none";
-        }),{message:"Ren fallback must fit the actual picture square without capturing pointer input"}).toBe(true);
+        }),{message:"The picture of Ren must fit the actual picture square without capturing pointer input"}).toBe(true);
         await expect.poll(async()=>hear.evaluate(button=>{
           const b=button.getBoundingClientRect();
           const hit=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);
           return b.width>0&&b.height>0&&!!hit&&button.contains(hit);
         }),{message:"Hör ordet must remain an unobstructed hit target with Ren visible"}).toBe(true);
-        console.log("Ren fallback reached and checked on "+route+" at "+target);
+        console.log("Ren picture reached and checked on "+route+" at "+target);
       }
       let task:Row|undefined;
       if(target){

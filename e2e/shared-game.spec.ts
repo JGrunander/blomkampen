@@ -173,7 +173,6 @@ for (const route of ['/', '/dela/alla-ord'])
       await expect(settings).toBeVisible();
       await settings.click();
       await page.getByRole('button',{name:'Zooma spelet',exact:true}).click();
-      await page.getByRole('region',{name:'Zooma spelet',exact:true}).getByRole('button',{name:'Zooma spelet',exact:true}).click();
       await expect(page.locator('.size-panel').getByRole('button',{name:'Anpassa till skärmen',exact:true})).toBeVisible();
       expect(await page.evaluate(()=>localStorage.getItem('blomkampen.hideSizeText'))).toBe('1');
     });

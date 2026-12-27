@@ -50,6 +50,7 @@ export async function reachExactSoundTask(page: Page, sound: Locator, open: ()=>
   const start=async(seed: number)=>{
     await page.evaluate(({key,seed})=>{
       localStorage.clear();
+      localStorage.setItem('blomkampen.qa.wholeBank','1'); // the checks open the whole bank, see src/content/pictureStyle.ts
       sessionStorage.clear();
       sessionStorage.setItem(key,String(seed));
     },{key:deckSeedStorageKey,seed});

@@ -25,8 +25,10 @@ function orderedPictures(markdown) {
   for (const line of markdown.split('\n')) {
     const row = /^\| *\d+ *\| *spraklekar-([a-z0-9]+(?:-[a-z0-9]+)*) *\| *(.+?) *\| *(.*?) *\| *$/.exec(line);
     if (!row || !row[3].startsWith('BESTÄLLD')) continue;
-    const word = /^(\p{Ll}[\p{Ll} -]*) \((engelska|svenska)[,)]/u.exec(row[2]);
-    ordered.set(row[1], word ? { [word[2] === 'svenska' ? 'sv' : 'en']: word[1] } : {});
+    // "boll (svenska), ball (engelska): description": one picture may belong to a word in each language.
+    const words = {};
+    for (let rest = row[2], word; (word = /^(\p{Ll}[\p{Ll} -]*) \((engelska|svenska)[,)]/u.exec(rest)); rest = rest.slice(word[0].length).replace(/^,? /, '')) words[word[2] === 'svenska' ? 'sv' : 'en'] = word[1];
+    ordered.set(row[1], words);
   }
   return ordered;
 }
@@ -41,12 +43,11 @@ function reviewPictures({ found, ordered, links, bankWords }) {
   const refused = {}, words = {}, used = new Set();
   found.forEach((item, index) => {
     const number = String(index + 1), order = ordered.get(item.id);
-    const [language, word] = Object.entries(order ?? {})[0] ?? [];
-    const key = language + ':' + word;
+    const entries = Object.entries(order ?? {}).map(([language, word]) => ({ language, word, key: language + ':' + word }));
     if (!order) refused[number] = 'står inte på bildlistan';
     else if (!hasTransparency(item.bytes)) refused[number] = 'saknar genomskinlig bakgrund';
-    else if (word && (used.has(key) || Object.hasOwn(links[language], word) || bankWords[language].has(word))) refused[number] = 'ordet har redan en bild';
-    else { words[number] = order; if (word) used.add(key); }
+    else if (entries.some(({ language, word, key }) => used.has(key) || Object.hasOwn(links[language], word) || bankWords[language].has(word))) refused[number] = 'ordet har redan en bild';
+    else { words[number] = order; for (const { key } of entries) used.add(key); }
   });
   return { refused, words };
 }

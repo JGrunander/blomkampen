@@ -118,7 +118,6 @@ test('first-visit size settings and normal controls fit on a landscape tablet', 
   await expect(sizeSettings).toHaveAttribute('aria-expanded', 'false');
   await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
   await page.getByRole('button',{name:'Zooma spelet',exact:true}).click();
-  await page.getByRole('region',{name:'Zooma spelet',exact:true}).getByRole('button',{name:'Zooma spelet',exact:true}).click();
   await expect(page.locator('.size-panel').getByRole('button', { name: 'Anpassa till skärmen', exact: true })).toBeVisible();
   await sizeSettings.click();
   await expect(sizeSettings).toHaveAttribute('aria-expanded', 'false');
@@ -134,7 +133,6 @@ test('manual size, automatic return, keyboard choice and guesses survive resizin
   const keyboardChoice = await page.getByRole('button', { name: /ABCD.*Tangentbord/ }).textContent();
   await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
   await page.getByRole('button',{name:'Zooma spelet',exact:true}).click();
-  await page.getByRole('region',{name:'Zooma spelet',exact:true}).getByRole('button',{name:'Zooma spelet',exact:true}).click();
   await page.locator('.size-panel').getByRole('button', { name: 'Helsida', exact: true }).click();
   const input = page.locator('.size-panel input[type="number"]');
   await input.fill('150'); await input.press('Enter');

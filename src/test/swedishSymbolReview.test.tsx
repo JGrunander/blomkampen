@@ -3,12 +3,16 @@ import {render,cleanup} from '@testing-library/react';
 import {readFileSync} from 'node:fs';
 import {Picture} from '@/pages/SwedishSoundPlay';
 import {swedishPictureOverrides} from '@/content/swedishPictureOverrides';
+import {soundPlayIllustration} from '@/content/soundPlayPictureBank';
+import {soundPlayWordPictureIds} from '@/content/soundPlayWordPictureIds';
 import {soundPlayWords,soundPictureContrastKey} from '@/content/swedishSoundPlayWords';
 import {playableSoundRounds} from '@/content/playableSoundRounds';
 afterEach(cleanup);
 it.each(['simbassäng','badboll','gaffel','kastrull'])('renders the reviewed concrete drawing for %s without revealing its name',word=>{
  const {container}=render(<Picture word={word}/>);const img=container.querySelector('img')!;
- expect(img.getAttribute('src')).toBe(swedishPictureOverrides[word]);expect(img.getAttribute('alt')).toBe('');expect(img.getAttribute('aria-hidden')).toBe('true');expect(container.textContent).toBe('');
+ // These words now have a picture in the decided style (27 December 2026), which goes before the older drawing.
+ const picture=soundPlayIllustration(soundPlayWordPictureIds.sv[word]);expect(picture).toBeTruthy();
+ expect(img.getAttribute('src')).toBe(picture);expect(img.getAttribute('alt')).toBe('');expect(img.getAttribute('aria-hidden')).toBe('true');expect(container.textContent).toBe('');
  const svg=readFileSync('public'+swedishPictureOverrides[word],'utf8');expect(svg).toContain('viewBox="0 0 96 96"');expect(svg).not.toMatch(/<text|<script|<foreignObject|href=/);
 });
 it('keeps all 300 legacy words and sound parts, applying only the later reviewed lamb and forest symbols',()=>{
