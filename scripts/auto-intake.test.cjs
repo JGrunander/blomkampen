@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { finishedOrders, hasTransparency, orderedPictures, prepare, reviewPictures } = require('./auto-intake.cjs');
+const { finishedOrders, hasTransparency, orderedPictures, prepare, reviewPictures, soundPlan, wantedSounds } = require('./auto-intake.cjs');
 const { reviewProblem } = require('./content-publication.cjs');
 const { readableClue } = require('./voice-intake.cjs');
 
@@ -47,10 +47,22 @@ test('a voice is ordered only for Latin letters', () => {
   assert.equal(readableClue('Det här ordet är “tre” på 100 %.'), true);
   for (const text of ['слово', '这个词', 'Ordet は här', '한국어']) assert.equal(readableClue(text), false);
 });
+test('a sound gets the same level as the others, or waits', () => {
+  assert.deepEqual(soundPlan({ seconds: 3, lufs: -20.1, peak: -9 }), { gain: 0 });
+  assert.deepEqual(soundPlan({ seconds: 3, lufs: -26, peak: -15 }), { gain: 6 });
+  assert.deepEqual(soundPlan({ seconds: 3, lufs: -20, peak: -3 }), { gain: -1.5 });
+  assert.match(soundPlan({ seconds: 3, lufs: -30, peak: -5 }).problem, /ojämn/);
+  assert.match(soundPlan({ seconds: 0.8, lufs: -20, peak: -9 }).problem, /längd/);
+  assert.match(soundPlan({ seconds: 3, lufs: NaN, peak: -9 }).problem, /mäta/);
+});
+test('only sounds with the yes of the owner and a picture are fetched', () => {
+  const audio = { sources: [{ files: [{ effect: 'dog' }, { text: 'hej' }] }] }, approved = [{ clip: 'dog', approved: 'x' }, { clip: 'harp', approved: 'x' }, { clip: 'bear' }, { clip: 'seal', approved: 'x' }];
+  assert.deepEqual(wantedSounds({ approved, audio, hasPicture: clip => clip !== 'seal' }), ['harp']);
+});
 test('only the clock starts it, and the keys are the ones that already exist', () => {
   const workflow = fs.readFileSync(path.join(__dirname, '../.github/workflows/central-publication-live.yml'), 'utf8');
   const job = workflow.slice(workflow.indexOf('  prepare-package:'), workflow.indexOf('  verify-production:'));
   assert.match(job, /github\.event_name != 'workflow_run'/);
   assert(!/permissions:/.test(job));
-  assert.deepEqual([...job.matchAll(/secrets\.(\w+)/g)].map(match => match[1]), ['BLOMKAMPEN_PUBLICATION_TOKEN', 'BLOMKAMPEN_AUDIO_TOKEN']);
+  assert.deepEqual([...job.matchAll(/secrets\.(\w+)/g)].map(match => match[1]), ['BLOMKAMPEN_PUBLICATION_TOKEN', 'BLOMKAMPEN_AUDIO_TOKEN', 'BLOMKAMPEN_CHECKPOINT_TOKEN']);
 });
