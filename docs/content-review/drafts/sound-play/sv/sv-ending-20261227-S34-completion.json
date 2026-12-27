@@ -1,0 +1,101 @@
+{
+  "packageId": "sv-ending-20261227-S34-completion",
+  "language": "sv",
+  "mode": "ending",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "row": "S34"
+  },
+  "notes": [
+    "Kompletterar sv-ending-20261226-06; ersätter endast ending|sex|blus, tidigare paket lämnas oförändrat.",
+    "Redaktionell uttalskontroll; ingen TTS eller aktivering."
+  ],
+  "exercises": [
+    {
+      "id": "sv-ending-nav-20261227-S34-001",
+      "operation": "add",
+      "mode": "ending",
+      "language": "sv",
+      "target": "src/content/swedishEndingReviewed.ts",
+      "field": "ending source rows",
+      "previous": null,
+      "next": {
+        "cueWord": "hand",
+        "cueFinalPhoneme": "d",
+        "answer": "hund",
+        "answerFinalPhoneme": "d",
+        "choices": [
+          "sol",
+          "hund",
+          "mus"
+        ]
+      },
+      "question": "Vilket ord slutar med samma ljud som hand?",
+      "visibleQuestion": "Vilket ord slutar med samma ljud?",
+      "spokenPrompt": "Vilket ord slutar med samma ljud som hand?",
+      "cueWord": "hand",
+      "cueFinalPhoneme": "d",
+      "answer": "hund",
+      "answerFinalPhoneme": "d",
+      "options": [
+        "sol",
+        "hund",
+        "mus"
+      ],
+      "choices": [
+        "sol",
+        "hund",
+        "mus"
+      ],
+      "correctIndex": 1,
+      "correctPosition": 1,
+      "answerExplanation": "hand och hund slutar båda med /d/.",
+      "round": [
+        "Vilket ord slutar med samma ljud som hand?",
+        "hund",
+        [
+          "sol",
+          "hund",
+          "mus"
+        ],
+        {
+          "stage": "ending",
+          "answerExplanation": "hand och hund slutar båda med /d/."
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "sol",
+          "finalPhoneme": "l",
+          "whyIncorrect": "Slutar med /l/, inte /d/."
+        },
+        {
+          "word": "mus",
+          "finalPhoneme": "s",
+          "whyIncorrect": "Slutar med /s/, inte /d/."
+        }
+      ],
+      "pronunciationCheck": {
+        "editorial": "Hand och hund har avslutande /d/ efter /n/ i tydligt standardsvenskt uttal.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven ersättning för underkänd ending|sex|blus i sv-ending-20261226-06."
+      },
+      "reason": "Inget omkastat par i navets spelregister, äldre huvudkällor eller sex tidigare slutljudspaket; facit förekommer färre än tre gånger; tre olika bildord.",
+      "status": "UTKAST"
+    }
+  ],
+  "planPackage": "S34"
+}
