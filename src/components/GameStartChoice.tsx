@@ -52,8 +52,20 @@ export function readStartChoice(): StartGame | null {
   } catch { return null; }
 }
 
-export default function GameStartChoice({ language, onChoose, onOpenChange }: {
+/** Already set by the country. The names are written in their own language, so everybody finds theirs. */
+function StartLanguage({ language, onLanguage }: { language: ContentLanguage; onLanguage: (language: ContentLanguage) => void }) {
+  return <div role="group" aria-label={language === 'sv' ? 'Språk' : 'Language'} className="mx-auto mb-4 flex w-max max-w-full gap-1 rounded-full border-2 border-purple-200 bg-white p-1">
+    {([['sv', 'Svenska'], ['en', 'English']] as const).map(([code, name]) => <button key={code} type="button" lang={code} data-start-language={code}
+      aria-pressed={language === code} onClick={() => { if (language !== code) onLanguage(code); }}
+      className="group flex min-h-11 items-center gap-2 rounded-full px-3.5 text-lg font-extrabold text-purple-950 aria-pressed:bg-purple-800 aria-pressed:text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-purple-400">
+      <span aria-hidden="true" className="inline-flex h-7 min-w-9 items-center justify-center rounded-lg bg-[#503952] px-1.5 text-sm tracking-wide text-white group-aria-pressed:bg-white group-aria-pressed:text-purple-800">{code.toUpperCase()}</span>{name}
+    </button>)}
+  </div>;
+}
+
+export default function GameStartChoice({ language, onLanguage, onChoose, onOpenChange }: {
   language: ContentLanguage;
+  onLanguage?: (language: ContentLanguage) => void;
   onChoose: (game: StartGame) => void;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -86,7 +98,8 @@ export default function GameStartChoice({ language, onChoose, onOpenChange }: {
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-[21000] bg-[#fff8e7]/90 backdrop-blur-sm" />
       <Dialog.Content lang={language} onOpenAutoFocus={event => { event.preventDefault(); firstAge.current?.focus(); }} className="fixed left-1/2 top-1/2 z-[21001] max-h-[90dvh] w-[min(94vw,720px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border-2 border-purple-100 bg-[#fffdf5] p-5 text-center text-purple-950 shadow-xl sm:p-8 [@media(min-width:1024px)_and_(min-height:600px)_and_(orientation:landscape)]:[zoom:1.25] [@media(min-width:1024px)_and_(min-height:600px)_and_(orientation:landscape)]:max-h-[72dvh]">
-        {film && <StartFilm film={film} />}
+        {onLanguage && <StartLanguage language={language} onLanguage={onLanguage} />}
+        {film && <StartFilm key={language} film={film} />}
         <Dialog.Title className="text-2xl font-black sm:text-3xl">{copy.title}</Dialog.Title>
         <Dialog.Description className="mx-auto mt-3 max-w-lg text-base leading-relaxed">{copy.description}</Dialog.Description>
         <div className="my-5 flex flex-wrap justify-center gap-3">

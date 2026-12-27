@@ -226,3 +226,27 @@ test(`ordinary Dela opens teacher mode and its real pupil QR has no teacher cont
   await expect(settings.getByRole('button',{name:'Lärarläge',exact:true})).toHaveCount(0);
 });
 }
+
+test('the language at the start follows the country and sets the menus, the words and the clues', async ({ page }) => {
+  await page.goto(launchPath);
+  await expect(page.locator('[data-start-language="sv"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('[data-start-language="en"]').click();
+  await expect(page.getByRole('heading', { name: 'How old are you?' })).toBeVisible();
+  await page.locator('[data-start-game="word"]').click();
+  await expect(page.getByRole('button', { name: 'Word in: English', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Hint in: English', exact: true })).toBeVisible();
+  // Later each of them is changed on its own.
+  await page.getByRole('button', { name: 'Game settings', exact: true }).click();
+  await page.getByRole('button', { name: /^Menu language/ }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Svenska', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Ord på: English', exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Ord på: English', exact: true })).toBeVisible();
+});
+
+test('outside Sweden the game starts in English', async ({ page }) => {
+  await page.route('**/cdn-cgi/trace', route => route.fulfill({ body: 'h=test\nloc=NO\n' }));
+  await page.goto(launchPath);
+  await expect(page.locator('[data-start-language="en"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('heading', { name: 'How old are you?' })).toBeVisible();
+});

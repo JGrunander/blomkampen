@@ -1446,6 +1446,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     <div data-sign-alphabet={isSignAlphabet || undefined} data-sign-tablet-layout={tabletSignLayout || undefined} data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {!signFilter && sharedEdition !== 'sound' && !hasCustomWords && !isSharedCategory && !isSharedSound && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && startLanguage && <GameStartChoice
         language={startLanguage ? (chosenMenuLanguage || country ? uiLanguage : startLanguage) : null}
+        onLanguage={value => {
+          // The choice at the start sets everything: the menus, Ord på and Ledtråd på.
+          changeMenuLanguage(value);
+          if (value !== language) handleLanguageChange(value);
+          setHintLanguage(value);
+        }}
         onOpenChange={setStartDialogOpen}
         onChoose={game => {
           setSoundPlaySelected(game === 'sound');
@@ -1599,11 +1605,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
         {/* Action Buttons - smaller on mobile */}
         <motion.div ref={gameSettingsRowRef} style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-[100] pointer-events-auto mb-1 sm:mb-2 flex w-full ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} justify-center items-center gap-1.5 sm:gap-3`}>
-              {!hasCustomWords && !signFilter && !soundPlay && <LanguageSelector launchEdition={launchEdition} language={language} uiLanguage={uiLanguage} icelandic={pilotWordChoice} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value, value === 'sv' && icelandicClue ? 'sv-is' : null); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
+              {!hasCustomWords && !signFilter && !soundPlay && <LanguageSelector launchEdition={launchEdition} language={language} uiLanguage={uiLanguage} icelandic={pilotWordChoice} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value, value === 'sv' && icelandicClue ? 'sv-is' : null); if (!pilotMode) setHintLanguage(hintLanguage); /* Ledtråd på decides the clues (owner's decision 27 December 2026). */ }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
               {!hasCustomWords && soundPlay && !isLockedSound && <LanguageSelector launchEdition={launchEdition} language={language} uiLanguage={uiLanguage} onLanguageChange={value => {
                 setMobileGameSettingsOpen(false);
                 if (value === language) return;
                 handleLanguageChange(value);
+                setHintLanguage(hintLanguage);
                 // Vanliga uttryck goes on in the new language, with the same group of phrases.
                 if (expressions && hasCommonExpressions(value)) { if (soundCategoryId) setSoundCategory({ language: value, mode: "expressions", id: soundCategoryId }); return; }
                 setSoundPlayMode(value === "sv" || value === "en" || value === "fi" ? "course" : "all");
