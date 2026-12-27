@@ -1,0 +1,1216 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B024-sv",
+  "planPackage": "B024",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B024-skola.json",
+    "blob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "source": {
+    "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+    "path": "content/source/existing-review/sv.json",
+    "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+  },
+  "reviewSummary": {
+    "entries": 20,
+    "fields": 40,
+    "changedFields": 24,
+    "automaticCandidateFields": 22,
+    "manualSourceFields": 2,
+    "unchangedFields": 16,
+    "heldFields": 0,
+    "missingWords": 0,
+    "newWords": 0,
+    "reviewedFieldsAndMeaning": "Fältvis kontroll mot aktuell main och exakt nav-previous; tidigare oberoende godkännanden bevaras. Manuella mål och avvikelser hålls för Claude.",
+    "retainedPriorApprovalFields": [
+      {
+        "entryId": "legacy.sv.0287",
+        "field": "hint",
+        "sourceRef": "drafts/clues/sv/clue-sv-b06-b07-20261221",
+        "sourceBlob": "1eec1a3fe78a854e63f07e6bc8878fd828af890c",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "legacy.sv.0287",
+        "field": "vagueHint",
+        "sourceRef": "drafts/clues/sv/clue-sv-b06-b07-20261221",
+        "sourceBlob": "1eec1a3fe78a854e63f07e6bc8878fd828af890c",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "shared.school.mathematics.sv",
+        "field": "hint",
+        "sourceRef": "drafts/clues/sv/clue-sv-school-recovery-20261222-0716",
+        "sourceBlob": "205644b629c3981906f7e5a934c709b9e26d0801",
+        "disposition": "prior-approved-pending"
+      },
+      {
+        "entryId": "shared.expression.childbook.sv",
+        "field": "hint",
+        "sourceRef": "drafts/clues/sv/clue-sv-omskrivna-20261226",
+        "sourceBlob": "84445441226a18cf0f99c09cff806fec40f7faf8",
+        "disposition": "already-in-source"
+      }
+    ]
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.sv.0283",
+      "conceptId": "legacy.sv.0283",
+      "displayWord": "SCHEMA",
+      "pairedEntryId": "legacy.en.0283",
+      "pairedWord": "SCHEDULE",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0284",
+      "conceptId": "legacy.sv.0284",
+      "displayWord": "KLASSBOK",
+      "pairedEntryId": "legacy.en.0284",
+      "pairedWord": "GRADEBOOK",
+      "meaning": "KLASSBOK avser traditionellt klassens uppgifter/närvaro, GRADEBOOK främst betygsregister. Olika avgränsning: ingen automatisk ommappning; Claude behöver besluta om engelska CLASS REGISTER eller svenskt BETYGSREGISTER.",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [
+        "del av svaret: klass"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0285",
+      "conceptId": "legacy.sv.0285",
+      "displayWord": "LÄROBOK",
+      "pairedEntryId": "legacy.en.0285",
+      "pairedWord": "TEXTBOOK",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0286",
+      "conceptId": "legacy.sv.0286",
+      "displayWord": "ORDBOK",
+      "pairedEntryId": "legacy.en.0286",
+      "pairedWord": "DICTIONARY",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0287",
+      "conceptId": "legacy.sv.0287",
+      "displayWord": "ATLAS",
+      "pairedEntryId": "legacy.en.0287",
+      "pairedWord": "ATLAS",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0288",
+      "conceptId": "legacy.sv.0288",
+      "displayWord": "KAPITEL",
+      "pairedEntryId": "legacy.en.0288",
+      "pairedWord": "CHAPTER",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0289",
+      "conceptId": "legacy.sv.0289",
+      "displayWord": "PROV",
+      "pairedEntryId": "legacy.en.0289",
+      "pairedWord": "TEST",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0290",
+      "conceptId": "legacy.sv.0290",
+      "displayWord": "DIKTAMEN",
+      "pairedEntryId": "legacy.en.0290",
+      "pairedWord": "DICTATION",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0291",
+      "conceptId": "legacy.sv.0291",
+      "displayWord": "GLOSOR",
+      "pairedEntryId": "shared.school.vocabulary.en",
+      "pairedWord": "VOCABULARY WORDS",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0292",
+      "conceptId": "legacy.sv.0292",
+      "displayWord": "UTFLYKT",
+      "pairedEntryId": "legacy.en.0292",
+      "pairedWord": "FIELD TRIP",
+      "meaning": "FIELD TRIP är skolutflykt medan UTFLYKT är bredare. Skolkontexten stöder paret.",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0293",
+      "conceptId": "legacy.sv.0293",
+      "displayWord": "FRITIDS",
+      "pairedEntryId": "legacy.en.0293",
+      "pairedWord": "AFTER-SCHOOL CARE",
+      "meaning": "FRITIDS omfattar även före lektioner, AFTER-SCHOOL CARE specifikt efter skolan. Överlappande men inte exakt full betydelse; Claude bedömer.",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0294",
+      "conceptId": "legacy.sv.0294",
+      "displayWord": "PASSARE",
+      "pairedEntryId": "shared.school.drawing-compass.en",
+      "pairedWord": "DRAWING COMPASS",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0295",
+      "conceptId": "legacy.sv.0295",
+      "displayWord": "GRADSKIVA",
+      "pairedEntryId": "legacy.en.0294",
+      "pairedWord": "PROTRACTOR",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0296",
+      "conceptId": "legacy.sv.0296",
+      "displayWord": "MINIRÄKNARE",
+      "pairedEntryId": "legacy.en.0296",
+      "pairedWord": "CALCULATOR",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.school.wax-crayons.sv",
+      "conceptId": "shared.school.wax-crayons.sv",
+      "displayWord": "VAXKRITOR",
+      "pairedEntryId": "legacy.en.0270",
+      "pairedWord": "CRAYONS",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.school.mathematics.sv",
+      "conceptId": "shared.school.mathematics.sv",
+      "displayWord": "MATEMATIK",
+      "pairedEntryId": "legacy.en.0271",
+      "pairedWord": "MATH",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [
+        "för lång"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.school.number.sv",
+      "conceptId": "shared.school.number.sv",
+      "displayWord": "ANTAL",
+      "pairedEntryId": "legacy.en.0277",
+      "pairedWord": "NUMBER",
+      "meaning": "NUMBER kan beteckna tal eller antal; här antalsbetydelse. Behåll koppling i skolkontext.",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.school.short-test.sv",
+      "conceptId": "shared.school.short-test.sv",
+      "displayWord": "KORTPROV",
+      "pairedEntryId": "legacy.en.0291",
+      "pairedWord": "QUIZ",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [
+        "del av svaret: kort"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.school.written-test.sv",
+      "conceptId": "shared.school.written-test.sv",
+      "displayWord": "SKRIFTLIGT PROV",
+      "pairedEntryId": "shared.school.written-test.en",
+      "pairedWord": "WRITTEN TEST",
+      "meaning": "Svensk och engelsk motsvarighet, båda flerordsform; manuell mottagning.",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.expression.childbook.sv",
+      "conceptId": "shared.expression.childbook",
+      "displayWord": "BARNBOK",
+      "pairedEntryId": "shared.expression.childbook.en",
+      "pairedWord": "BOOK FOR CHILDREN",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    }
+  ],
+  "holds": [],
+  "changes": [
+    {
+      "id": "legacy.sv.0283:direct",
+      "contentId": "legacy.sv.0283:direct",
+      "entryId": "legacy.sv.0283",
+      "conceptId": "legacy.sv.0283",
+      "displayWord": "SCHEMA",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Visar vilka lektioner vi har vilken dag",
+      "next": "En lista som visar vilka lektioner du har varje dag.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0284:direct",
+      "contentId": "legacy.sv.0284:direct",
+      "entryId": "legacy.sv.0284",
+      "conceptId": "legacy.sv.0284",
+      "displayWord": "KLASSBOK",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Bok där läraren antecknar uppgifter om eleverna i en klass.",
+      "next": "En samling sidor där läraren skriver uppgifter om eleverna.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0285:direct",
+      "contentId": "legacy.sv.0285:direct",
+      "entryId": "legacy.sv.0285",
+      "conceptId": "legacy.sv.0285",
+      "displayWord": "LÄROBOK",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En bok som förklarar innehållet i ett skolämne.",
+      "next": "Sidor som förklarar vad man ska kunna i ett skolämne.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0285:vague",
+      "contentId": "legacy.sv.0285:vague",
+      "entryId": "legacy.sv.0285",
+      "conceptId": "legacy.sv.0285",
+      "displayWord": "LÄROBOK",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Läraren säger ett sidnummer och flera elever öppnar likadana böcker.",
+      "next": "Läraren säger ett sidnummer och alla slår upp samma sida.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0286:direct",
+      "contentId": "legacy.sv.0286:direct",
+      "entryId": "legacy.sv.0286",
+      "conceptId": "legacy.sv.0286",
+      "displayWord": "ORDBOK",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Bok för att hitta betydelsen av ord",
+      "next": "En samling förklaringar till uttryck, sorterade från A till Ö.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0286:vague",
+      "contentId": "legacy.sv.0286:vague",
+      "entryId": "legacy.sv.0286",
+      "conceptId": "legacy.sv.0286",
+      "displayWord": "ORDBOK",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Du har fastnat på ett svårt uttryck i berättelsen och tar hjälp av en annan bok.",
+      "next": "Du stöter på något svårt i en berättelse och slår upp betydelsen.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0288:vague",
+      "contentId": "legacy.sv.0288:vague",
+      "entryId": "legacy.sv.0288",
+      "conceptId": "legacy.sv.0288",
+      "displayWord": "KAPITEL",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Du lovar att släcka lampan efter nästa del, men berättelsen är så spännande.",
+      "next": "Du lovar att släcka lampan efter nästa del av berättelsen.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0289:direct",
+      "contentId": "legacy.sv.0289:direct",
+      "entryId": "legacy.sv.0289",
+      "conceptId": "legacy.sv.0289",
+      "displayWord": "PROV",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En uppgift eller flera frågor som används för att kontrollera vad du har lärt dig.",
+      "next": "Frågor och uppgifter som visar vad du har lärt dig.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0289:vague",
+      "contentId": "legacy.sv.0289:vague",
+      "entryId": "legacy.sv.0289",
+      "conceptId": "legacy.sv.0289",
+      "displayWord": "PROV",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Du repeterar kvällen före och hoppas att minnet räcker när frågorna kommer.",
+      "next": "Du övar kvällen före och hoppas att du kommer ihåg allt.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0290:vague",
+      "contentId": "legacy.sv.0290:vague",
+      "entryId": "legacy.sv.0290",
+      "conceptId": "legacy.sv.0290",
+      "displayWord": "DIKTAMEN",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "När rösten tystnar hörs pennorna mot papperet; nästa mening kommer snart.",
+      "next": "När rösten pausar hörs pennorna innan nästa mening kommer.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0291:vague",
+      "contentId": "legacy.sv.0291:vague",
+      "entryId": "legacy.sv.0291",
+      "conceptId": "legacy.sv.0291",
+      "displayWord": "GLOSOR",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "På små kort finns något på ena språket framtill och på ett annat språk baktill.",
+      "next": "På små kort står svenska på ena sidan och engelska på andra.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0292:direct",
+      "contentId": "legacy.sv.0292:direct",
+      "entryId": "legacy.sv.0292",
+      "conceptId": "legacy.sv.0292",
+      "displayWord": "UTFLYKT",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En planerad tur till en plats utanför den vanliga miljön, till exempel med klassen.",
+      "next": "En tur där man besöker en annan plats, ofta tillsammans med klassen.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0293:direct",
+      "contentId": "legacy.sv.0293:direct",
+      "entryId": "legacy.sv.0293",
+      "conceptId": "legacy.sv.0293",
+      "displayWord": "FRITIDS",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Omsorg och aktiviteter för skolbarn före eller efter lektionerna.",
+      "next": "Här tas skolbarn om hand utanför tiden för lektioner.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0293:vague",
+      "contentId": "legacy.sv.0293:vague",
+      "entryId": "legacy.sv.0293",
+      "conceptId": "legacy.sv.0293",
+      "displayWord": "FRITIDS",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Föräldrarna arbetar fortfarande, men barnen kan leka med kompisar och vuxna finns nära.",
+      "next": "När dagens lektioner är slut väntar mellanmål och kompisar här.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0295:direct",
+      "contentId": "legacy.sv.0295:direct",
+      "entryId": "legacy.sv.0295",
+      "conceptId": "legacy.sv.0295",
+      "displayWord": "GRADSKIVA",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Redskap med grader som används för att mäta vinklar.",
+      "next": "Ett halvrunt redskap med siffror för att mäta vinklar.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0295:vague",
+      "contentId": "legacy.sv.0295:vague",
+      "entryId": "legacy.sv.0295",
+      "conceptId": "legacy.sv.0295",
+      "displayWord": "GRADSKIVA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Med det här verktyget kan du kontrollera om ett hörn är nittio grader.",
+      "next": "Du kan hålla det mot ett hörn för att se om vinkeln är rät.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0296:direct",
+      "contentId": "legacy.sv.0296:direct",
+      "entryId": "legacy.sv.0296",
+      "conceptId": "legacy.sv.0296",
+      "displayWord": "MINIRÄKNARE",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En apparat som utför beräkningar med tal.",
+      "next": "En liten apparat som hjälper dig att hitta svaret på mattetal.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0296:vague",
+      "contentId": "legacy.sv.0296:vague",
+      "entryId": "legacy.sv.0296",
+      "conceptId": "legacy.sv.0296",
+      "displayWord": "MINIRÄKNARE",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Du matar in priserna från kvittot och får snabbt hjälp att kontrollera summan.",
+      "next": "Du trycker in priserna från kvittot för att kontrollera summan.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "shared.school.wax-crayons.sv:direct",
+      "contentId": "shared.school.wax-crayons.sv:direct",
+      "entryId": "shared.school.wax-crayons.sv",
+      "conceptId": "shared.school.wax-crayons.sv",
+      "displayWord": "VAXKRITOR",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Små stavar av färgat vax som används för att rita.",
+      "next": "Små färgpinnar som lämnar märken utan att behöva vässas.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+      }
+    },
+    {
+      "id": "shared.school.mathematics.sv:vague",
+      "contentId": "shared.school.mathematics.sv:vague",
+      "entryId": "shared.school.mathematics.sv",
+      "conceptId": "shared.school.mathematics.sv",
+      "displayWord": "MATEMATIK",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Det du lär dig här hjälper dig att dela en pizza rättvist och planera hur mycket golv som ska täckas.",
+      "next": "Det här ämnet hjälper dig att dela en pizza rättvist.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+      }
+    },
+    {
+      "id": "shared.school.number.sv:vague",
+      "contentId": "shared.school.number.sv:vague",
+      "entryId": "shared.school.number.sv",
+      "conceptId": "shared.school.number.sv",
+      "displayWord": "ANTAL",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "När fler gäster tackar ja behöver du ändra detta för tallrikarna på bordet.",
+      "next": "En extra gäst betyder att du behöver en tallrik till.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+      }
+    },
+    {
+      "id": "shared.school.short-test.sv:direct",
+      "contentId": "shared.school.short-test.sv:direct",
+      "entryId": "shared.school.short-test.sv",
+      "conceptId": "shared.school.short-test.sv",
+      "displayWord": "KORTPROV",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Ett kort test med några frågor om något man har lärt sig.",
+      "next": "Ett litet test med några frågor om vad du lärt dig.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+      }
+    },
+    {
+      "id": "shared.school.written-test.sv:direct",
+      "contentId": "shared.school.written-test.sv:direct",
+      "entryId": "shared.school.written-test.sv",
+      "conceptId": "shared.school.written-test.sv",
+      "displayWord": "SKRIFTLIGT PROV",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En kunskapskontroll där man skriver sina svar.",
+      "next": "Frågor som visar vad du kan genom svar på papper.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång.",
+      "priorCandidates": [
+        {
+          "ref": "drafts/clues/sv/clue-sv-school-recovery-20261222-0716",
+          "head": "7e22936aa84d482babc509ac041f414d0b447532",
+          "path": "docs/content-review/drafts/clues/sv/clue-sv-school-recovery-20261222-0716.json",
+          "blob": "205644b629c3981906f7e5a934c709b9e26d0801",
+          "previous": "En kunskapskontroll där man skriver sina svar.",
+          "next": "En skoluppgift där man visar vad man kan genom att skriva svar på frågor.",
+          "approved": false,
+          "disposition": "considered-not-current-proposal"
+        }
+      ]
+    },
+    {
+      "id": "shared.school.written-test.sv:vague",
+      "contentId": "shared.school.written-test.sv:vague",
+      "entryId": "shared.school.written-test.sv",
+      "conceptId": "shared.school.written-test.sv",
+      "displayWord": "SKRIFTLIGT PROV",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Det är tyst i rummet medan pennorna rör sig; läraren samlar in bladen efteråt.",
+      "next": "Pennorna rör sig i tystnad tills läraren samlar in bladen.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B024-skola.json",
+        "navBlob": "549863cc9fc8060850b9a55fdc4c8aa524a8eebe"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-04.json",
+        "blob": "eac8e6550b14d404d1b8f8a97df8f8d1136dd1de"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    }
+  ]
+}
