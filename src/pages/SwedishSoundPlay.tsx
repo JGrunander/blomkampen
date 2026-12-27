@@ -32,6 +32,7 @@ import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPa
 import { createSoundPlayDeck, soundRoundIdentity, soundRoundStage } from "@/content/soundRoundQueue";
 import {advanceBlendProgress,blendLevelForRound,initialBlendProgress,shortSoundPrompt,type BlendLevel} from "@/content/soundPlayAdaptive";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
+import { inNewStyle, shownRounds } from "@/content/pictureStyle";
 import { approvedSoundPlayBankEntries } from "@/content/approvedSoundPlayBanks";
 import type { SoundCategorySelection } from "@/components/SoundPlayModePicker";
 const approvedCategoryByTask = new Map(approvedSoundPlayBankEntries.filter(e=>e.category).map(e=>[e.round[3]?.oralTaskId,e.category!.id] as const));
@@ -210,7 +211,7 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
   const lastRoundBeforeShuffle=useRef<string | null>(null);
   const lastRhymePosition = useRef<{ session: string; position: number } | null>(null);
   const generatedRounds=useMemo(()=>{
-    const bank=categorySelections?.length ? categorySelections.flatMap(selection=>playableSoundRounds(language,selection.mode,selection.categoryId)) : categoryId === undefined ? playableSoundRounds(language,trainingMode) : playableSoundRounds(language,trainingMode,categoryId);
+    const bank=shownRounds(language, categorySelections?.length ? categorySelections.flatMap(selection=>playableSoundRounds(language,selection.mode,selection.categoryId)) : categoryId === undefined ? playableSoundRounds(language,trainingMode) : playableSoundRounds(language,trainingMode,categoryId));
     // Choose the child's actual level before shuffling, otherwise a different
     // level may occupy the full deck's first position and bypass repeat protection
     // for the first *visible* question in the adaptive level.
@@ -224,7 +225,7 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
     const varied = eligible.map((round): SoundPlayRound => {
       if (soundRoundStage(round) !== "listen" || !round[3]?.clip) return round;
       const variant = soundVariants.get(round[3].clip);
-      return variant && variant[1] === round[1] ? [round[0], round[1], variant[2], round[3]] : round;
+      return variant && variant[1] === round[1] && (inNewStyle(language, [round[0], round[1], variant[2], round[3]]) || !inNewStyle(language, round)) ? [round[0], round[1], variant[2], round[3]] : round;
     });
     const deck = createSoundPlayDeck(varied, trainingMode, Math.random, lastRoundBeforeShuffle.current);
     let previousPosition = lastRhymePosition.current?.session === sessionKey
