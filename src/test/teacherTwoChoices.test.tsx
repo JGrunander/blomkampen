@@ -17,9 +17,10 @@ it("teacher mode has the same two choices as the share box", () => {
   expect(mistakes).toHaveValue("3");
 });
 
-it("each language choice has its own flag", () => {
+it("the menu language shows its code, and only the words and the clues have flags", () => {
   render(<MemoryRouter initialEntries={["/larare?lang=sv"]}><Larare /></MemoryRouter>);
   fireEvent.click(screen.getByRole("button", { name: /Skapa ordlista|Create a word list/ }));
   const styles = [...document.querySelectorAll("[data-flag-style]")].map(node => node.getAttribute("data-flag-style"));
-  expect(styles).toEqual(["classic", "plain", "crayon"]);
+  expect(styles).toEqual(["code", "plain", "crayon"]);
+  expect(document.querySelectorAll("[data-language-code]")).toHaveLength(1);
 });

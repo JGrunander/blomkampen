@@ -348,7 +348,7 @@ export default function Larare() {
         </header>
         <div className="flex justify-start">
           <LanguageFlagSelector
-            flagStyle="classic"
+            flagStyle="code"
             label={t("ui")}
             language={ui}
             onChange={setUi}
