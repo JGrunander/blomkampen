@@ -1,0 +1,91 @@
+{
+  "packageId": "sv-remove-part-20261227-S40-replacement",
+  "planPackage": "S40",
+  "language": "sv",
+  "mode": "removePart",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "b5bcafc3601ec7d88c60153dc7043465faac75c9",
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "blob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "notes": [
+    "Ersätter endast den underkända uppgiften removepart|påskris-påsk|ris; originalpaketet lämnas orört.",
+    "Kontrollerat 181 basuppgifter och 319 levererade kandidater, aktuellt granskningsprotokoll, tillgängliga äldre svenska delborttagningsunderlag samt aktuell bildkarta. En äldre QA-fil kunde inte läsas; ingen påstådd fullständig historisk täckning.",
+    "Textuell fonologisk kontroll. Ingen provlyssning, aktivering eller publicering."
+  ],
+  "exercises": [
+    {
+      "id": "sv-remove-part-nav-20261227-S40-replacement-001",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "handdocka",
+        "removedPart": "hand",
+        "answer": "docka",
+        "choices": [
+          "tåg",
+          "docka",
+          "äpple"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "handdocka",
+      "removedPart": "hand",
+      "answer": "docka",
+      "options": [
+        "tåg",
+        "docka",
+        "äpple"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Handdocka utan hand blir docka.",
+      "spokenPrompt": "Hör ordet handdocka. Ta bort hand. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "docka",
+        [
+          "tåg",
+          "docka",
+          "äpple"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "handdocka",
+          "removedPart": "hand",
+          "answerExplanation": "Handdocka utan hand blir docka."
+        }
+      ],
+      "runtimeSourceRow": [
+        "handdocka",
+        "hand",
+        "docka",
+        "tåg",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny ersättningskandidat efter Claudes avslag på påskris utan påsk."
+      },
+      "reason": "Exakt ordgräns, vanligt barnnära ord, tre distinkta bildmotiv. Docka förekom en gång som facit i de 500 lästa bas- och kandidatposterna.",
+      "status": "UTKAST"
+    }
+  ],
+  "supplements": "sv-remove-part-20261226-03"
+}
