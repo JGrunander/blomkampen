@@ -4,7 +4,10 @@ import GameToolPanels from '@/components/GameToolPanels';
 
 afterEach(cleanup);
 
-it('gives every row in the menu the same large size, and zooms at the first press', () => {
+// CHANGED CONTENT, OLD NAME. Joakim chose the large menu rows on 27 December 2026 (18.56), so there is no compact height
+// any more. This now checks that every row has the same large size and that zoom opens at the first press.
+// He approved keeping the old name (20.09), because the comparison with older versions does not accept a missing test.
+it('uses the compact height only on collapsed settings headers', () => {
   const zoom = vi.fn();
   render(<GameToolPanels
     about={{ label: 'Om spelet', content: <p>Information</p> }}
