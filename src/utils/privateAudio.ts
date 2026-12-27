@@ -39,6 +39,14 @@ export function recordedAll(texts: readonly { text: string; language: string }[]
 
 export const PART_PAUSE = 450;
 
+/**
+ * The English voice was recorded much slower than the Swedish one (-35 % against -10 %, see azure-audio.cjs).
+ * The owner's decision 28 December 2026: it plays 5 % faster, and the speed control makes it slower when needed.
+ */
+export const ENGLISH_PACE = 1.05;
+const englishRecordings = new Set(Object.values(recordings.speech.en ?? {}));
+export const recordingPace = (url: string, english: ReadonlySet<string> = englishRecordings) => english.has(url) ? ENGLISH_PACE : 1;
+
 /** Plays recordings at the chosen speed. "failed" means that something could not be heard. */
 export function playRecordedSpeech(urls: readonly string[], volume = 1): { done: Promise<"spoken" | "failed" | "blocked">; stop: () => void } {
   // One player for all parts: a phone lets it continue without a new tap.
@@ -48,10 +56,10 @@ export function playRecordedSpeech(urls: readonly string[], volume = 1): { done:
   const done = new Promise<"spoken" | "failed" | "blocked">(resolve => {
     const play = (index: number) => {
       if (index) audio.src = urls[index];
-      const speed = speechSpeedFactor();
+      const speed = speechSpeedFactor(), pace = speed * recordingPace(urls[index]);
       audio.preservesPitch = true;
-      audio.defaultPlaybackRate = speed;
-      audio.playbackRate = speed;
+      audio.defaultPlaybackRate = pace;
+      audio.playbackRate = pace;
       audio.volume = volume;
       audio.onended = () => {
         if (index + 1 === urls.length) resolve("spoken");
