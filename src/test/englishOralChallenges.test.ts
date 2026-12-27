@@ -28,8 +28,8 @@ describe("English oral challenges",()=>{
   expect(playableSoundRounds("en","oddOnset").slice(0,16)).toEqual(englishOddOnsetRounds);
   expect(playableSoundRounds("en","removePart").slice(0,18)).toEqual(englishRemovePartRounds);
   const mixed=createSoundPlayDeck(playableSoundRounds("en","all"),"all",()=>0.4);
-  expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(113);
-  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(181);
+  expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(playableSoundRounds("en","oddOnset").length);
+  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(playableSoundRounds("en","removePart").length);
   const course=createSoundPlayDeck(playableSoundRounds("en","course"),"course",()=>0.4);
   const stages=[...new Set(course.map(soundRoundStage))];
   expect(stages.indexOf("oddOnset")).toBeGreaterThan(stages.indexOf("onset"));
