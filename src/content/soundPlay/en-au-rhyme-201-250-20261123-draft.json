@@ -1,0 +1,2869 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "en-AU",
+  "mode": "rhyme",
+  "owner": ":46",
+  "scheduledPass": "2026-11-23T19:46:00+01:00",
+  "baseMainSha": "8cd1a6bdc0f2c4bb701572e99b2458e792f45670",
+  "sourceStatus": "isolated-unactivated-editorial-draft",
+  "sourceComparison": {
+    "mainReview": {
+      "file": "docs/content-review/sound-play-en-02.json",
+      "blobSha": "433ed7e1167379eb3e62e01a2a034ba7886d19c5",
+      "rhymeTaskCount": 24
+    },
+    "priorDrafts": [
+      {
+        "pr": 88,
+        "file": "src/content/soundPlay/en-AU-rhyme-onset-20261122-extra-draft.json",
+        "blobSha": "d0cbc5370490fbe40cfd2ab9c1795fee868c0d46"
+      },
+      {
+        "pr": 99,
+        "file": "src/content/soundPlay/en-AU-rhyme-20261122-draft.json",
+        "blobSha": "bfe7e137dd496cce57ea3b292d111a755aac8d16"
+      },
+      {
+        "pr": 107,
+        "file": "src/content/soundPlay/en-AU-rhyme-101-150-20261123-draft.json",
+        "blobSha": "4e33594f3d037523089c8a3d4562998ebbd1c54e"
+      },
+      {
+        "pr": 120,
+        "file": "src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json",
+        "blobSha": "c66a87db5a028c61baedd2919f5c46ceec186313"
+      }
+    ],
+    "previousCueWordUnionCount": 178,
+    "identicalNewCueOverlaps": 0
+  },
+  "counts": {
+    "sourceCandidates": 50,
+    "confirmedPlayableAdded": 0,
+    "mediaAdded": 0,
+    "rimeFamilies": 10,
+    "correctPositions": [
+      17,
+      17,
+      16
+    ]
+  },
+  "acceptance": {
+    "sourceStructure": true,
+    "preliminaryEditorialPhonology": true,
+    "nativeEnAUSpeaker": false,
+    "actualEnAUTTS": false,
+    "visualPictureAssetReview": false,
+    "reactVitest": false,
+    "nodeAuditInRepo": false,
+    "typeCheck": false,
+    "productionBuild": false,
+    "realBrowser": false,
+    "physicalIPad": false,
+    "playable": false
+  },
+  "countingPolicy": "One distinct cue and explicit rhyme-answer mapping counts as one isolated source candidate; option permutations are not extra tasks.",
+  "entries": [
+    {
+      "id": "soundplay.en-AU.rhyme.source.201",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "noon",
+      "spokenPrompt": "Listen to \"noon\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "moon",
+      "phoneticFocus": "/uːn/",
+      "rhymeFamily": "OON",
+      "phonologyEditorialNote": "One stressed-syllable /uːn/ matches moon.",
+      "options": [
+        {
+          "word": "moon",
+          "pictureKey": "moon",
+          "rimeClass": "OON",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "wing",
+          "pictureKey": "wing",
+          "rimeClass": "ING",
+          "emoji": "🪽",
+          "pictureApproved": false
+        },
+        {
+          "word": "cupcake",
+          "pictureKey": "cupcake",
+          "rimeClass": "AKE",
+          "emoji": "🧁",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "wing",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"wing\" has the ING rime, not the /uːn/ rime of \"noon\"."
+        },
+        {
+          "word": "cupcake",
+          "rimeFamily": "AKE",
+          "whyIncorrect": "\"cupcake\" has the AKE rime, not the /uːn/ rime of \"noon\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.202",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "soon",
+      "spokenPrompt": "Listen to \"soon\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "balloon",
+      "phoneticFocus": "/uːn/",
+      "rhymeFamily": "OON",
+      "phonologyEditorialNote": "Long vowel /uː/ plus /n/ rhymes with balloon.",
+      "options": [
+        {
+          "word": "ring",
+          "pictureKey": "ring",
+          "rimeClass": "ING",
+          "emoji": "💍",
+          "pictureApproved": false
+        },
+        {
+          "word": "balloon",
+          "pictureKey": "balloon",
+          "rimeClass": "OON",
+          "emoji": "🎈",
+          "pictureApproved": false
+        },
+        {
+          "word": "snowflake",
+          "pictureKey": "snowflake",
+          "rimeClass": "AKE",
+          "emoji": "❄️",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "ring",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"ring\" has the ING rime, not the /uːn/ rime of \"soon\"."
+        },
+        {
+          "word": "snowflake",
+          "rimeFamily": "AKE",
+          "whyIncorrect": "\"snowflake\" has the AKE rime, not the /uːn/ rime of \"soon\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.203",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "baboon",
+      "spokenPrompt": "Listen to \"baboon\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "raccoon",
+      "phoneticFocus": "/uːn/",
+      "rhymeFamily": "OON",
+      "phonologyEditorialNote": "Final-stressed /uːn/ in baboon rhymes with moon.",
+      "options": [
+        {
+          "word": "wing",
+          "pictureKey": "wing",
+          "rimeClass": "ING",
+          "emoji": "🪽",
+          "pictureApproved": false
+        },
+        {
+          "word": "snake",
+          "pictureKey": "snake",
+          "rimeClass": "AKE",
+          "emoji": "🐍",
+          "pictureApproved": false
+        },
+        {
+          "word": "raccoon",
+          "pictureKey": "raccoon",
+          "rimeClass": "OON",
+          "emoji": "🦝",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "wing",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"wing\" has the ING rime, not the /uːn/ rime of \"baboon\"."
+        },
+        {
+          "word": "snake",
+          "rimeFamily": "AKE",
+          "whyIncorrect": "\"snake\" has the AKE rime, not the /uːn/ rime of \"baboon\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.204",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "cartoon",
+      "spokenPrompt": "Listen to \"cartoon\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "moon",
+      "phoneticFocus": "/uːn/",
+      "rhymeFamily": "OON",
+      "phonologyEditorialNote": "Cartoon has final primary stress and /uːn/ rhyme.",
+      "options": [
+        {
+          "word": "moon",
+          "pictureKey": "moon",
+          "rimeClass": "OON",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "ring",
+          "pictureKey": "ring",
+          "rimeClass": "ING",
+          "emoji": "💍",
+          "pictureApproved": false
+        },
+        {
+          "word": "pancake",
+          "pictureKey": "pancake",
+          "rimeClass": "AKE",
+          "emoji": "🥞",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "ring",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"ring\" has the ING rime, not the /uːn/ rime of \"cartoon\"."
+        },
+        {
+          "word": "pancake",
+          "rimeFamily": "AKE",
+          "whyIncorrect": "\"pancake\" has the AKE rime, not the /uːn/ rime of \"cartoon\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.205",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "lagoon",
+      "spokenPrompt": "Listen to \"lagoon\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "balloon",
+      "phoneticFocus": "/uːn/",
+      "rhymeFamily": "OON",
+      "phonologyEditorialNote": "Lagoon ends with stressed /uːn/ as in raccoon.",
+      "options": [
+        {
+          "word": "wing",
+          "pictureKey": "wing",
+          "rimeClass": "ING",
+          "emoji": "🪽",
+          "pictureApproved": false
+        },
+        {
+          "word": "balloon",
+          "pictureKey": "balloon",
+          "rimeClass": "OON",
+          "emoji": "🎈",
+          "pictureApproved": false
+        },
+        {
+          "word": "cupcake",
+          "pictureKey": "cupcake",
+          "rimeClass": "AKE",
+          "emoji": "🧁",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "wing",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"wing\" has the ING rime, not the /uːn/ rime of \"lagoon\"."
+        },
+        {
+          "word": "cupcake",
+          "rimeFamily": "AKE",
+          "whyIncorrect": "\"cupcake\" has the AKE rime, not the /uːn/ rime of \"lagoon\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.206",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "bring",
+      "spokenPrompt": "Listen to \"bring\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "ring",
+      "phoneticFocus": "/ɪŋ/",
+      "rhymeFamily": "ING",
+      "phonologyEditorialNote": "Bring has /ɪŋ/ ending exactly like ring.",
+      "options": [
+        {
+          "word": "key",
+          "pictureKey": "key",
+          "rimeClass": "EE",
+          "emoji": "🔑",
+          "pictureApproved": false
+        },
+        {
+          "word": "ox",
+          "pictureKey": "ox",
+          "rimeClass": "OX",
+          "emoji": "🐂",
+          "pictureApproved": false
+        },
+        {
+          "word": "ring",
+          "pictureKey": "ring",
+          "rimeClass": "ING",
+          "emoji": "💍",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "key",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"key\" has the EE rime, not the /ɪŋ/ rime of \"bring\"."
+        },
+        {
+          "word": "ox",
+          "rimeFamily": "OX",
+          "whyIncorrect": "\"ox\" has the OX rime, not the /ɪŋ/ rime of \"bring\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.207",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "string",
+      "spokenPrompt": "Listen to \"string\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "wing",
+      "phoneticFocus": "/ɪŋ/",
+      "rhymeFamily": "ING",
+      "phonologyEditorialNote": "String begins with /str/ but its rime is /ɪŋ/.",
+      "options": [
+        {
+          "word": "wing",
+          "pictureKey": "wing",
+          "rimeClass": "ING",
+          "emoji": "🪽",
+          "pictureApproved": false
+        },
+        {
+          "word": "bee",
+          "pictureKey": "bee",
+          "rimeClass": "EE",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "fox",
+          "pictureKey": "fox",
+          "rimeClass": "OX",
+          "emoji": "🦊",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "bee",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"bee\" has the EE rime, not the /ɪŋ/ rime of \"string\"."
+        },
+        {
+          "word": "fox",
+          "rimeFamily": "OX",
+          "whyIncorrect": "\"fox\" has the OX rime, not the /ɪŋ/ rime of \"string\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.208",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "cling",
+      "spokenPrompt": "Listen to \"cling\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "ring",
+      "phoneticFocus": "/ɪŋ/",
+      "rhymeFamily": "ING",
+      "phonologyEditorialNote": "Cling begins with /kl/ and ends with /ɪŋ/.",
+      "options": [
+        {
+          "word": "key",
+          "pictureKey": "key",
+          "rimeClass": "EE",
+          "emoji": "🔑",
+          "pictureApproved": false
+        },
+        {
+          "word": "ring",
+          "pictureKey": "ring",
+          "rimeClass": "ING",
+          "emoji": "💍",
+          "pictureApproved": false
+        },
+        {
+          "word": "box",
+          "pictureKey": "box",
+          "rimeClass": "OX",
+          "emoji": "📦",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "key",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"key\" has the EE rime, not the /ɪŋ/ rime of \"cling\"."
+        },
+        {
+          "word": "box",
+          "rimeFamily": "OX",
+          "whyIncorrect": "\"box\" has the OX rime, not the /ɪŋ/ rime of \"cling\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.209",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "sting",
+      "spokenPrompt": "Listen to \"sting\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "wing",
+      "phoneticFocus": "/ɪŋ/",
+      "rhymeFamily": "ING",
+      "phonologyEditorialNote": "Sting begins /st/ and rhymes with wing.",
+      "options": [
+        {
+          "word": "bee",
+          "pictureKey": "bee",
+          "rimeClass": "EE",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "ox",
+          "pictureKey": "ox",
+          "rimeClass": "OX",
+          "emoji": "🐂",
+          "pictureApproved": false
+        },
+        {
+          "word": "wing",
+          "pictureKey": "wing",
+          "rimeClass": "ING",
+          "emoji": "🪽",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "bee",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"bee\" has the EE rime, not the /ɪŋ/ rime of \"sting\"."
+        },
+        {
+          "word": "ox",
+          "rimeFamily": "OX",
+          "whyIncorrect": "\"ox\" has the OX rime, not the /ɪŋ/ rime of \"sting\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.210",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "fling",
+      "spokenPrompt": "Listen to \"fling\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "ring",
+      "phoneticFocus": "/ɪŋ/",
+      "rhymeFamily": "ING",
+      "phonologyEditorialNote": "Fling begins /fl/ and ends with /ɪŋ/.",
+      "options": [
+        {
+          "word": "ring",
+          "pictureKey": "ring",
+          "rimeClass": "ING",
+          "emoji": "💍",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "pictureKey": "key",
+          "rimeClass": "EE",
+          "emoji": "🔑",
+          "pictureApproved": false
+        },
+        {
+          "word": "fox",
+          "pictureKey": "fox",
+          "rimeClass": "OX",
+          "emoji": "🦊",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "key",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"key\" has the EE rime, not the /ɪŋ/ rime of \"fling\"."
+        },
+        {
+          "word": "fox",
+          "rimeFamily": "OX",
+          "whyIncorrect": "\"fox\" has the OX rime, not the /ɪŋ/ rime of \"fling\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.211",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "rake",
+      "spokenPrompt": "Listen to \"rake\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "snake",
+      "phoneticFocus": "/eɪk/",
+      "rhymeFamily": "AKE",
+      "phonologyEditorialNote": "Rake and snake share stressed /eɪk/.",
+      "options": [
+        {
+          "word": "goat",
+          "pictureKey": "goat",
+          "rimeClass": "OAT",
+          "emoji": "🐐",
+          "pictureApproved": false
+        },
+        {
+          "word": "snake",
+          "pictureKey": "snake",
+          "rimeClass": "AKE",
+          "emoji": "🐍",
+          "pictureApproved": false
+        },
+        {
+          "word": "hotel",
+          "pictureKey": "hotel",
+          "rimeClass": "ELL",
+          "emoji": "🏨",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "goat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"goat\" has the OAT rime, not the /eɪk/ rime of \"rake\"."
+        },
+        {
+          "word": "hotel",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"hotel\" has the ELL rime, not the /eɪk/ rime of \"rake\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.212",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "wake",
+      "spokenPrompt": "Listen to \"wake\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "pancake",
+      "phoneticFocus": "/eɪk/",
+      "rhymeFamily": "AKE",
+      "phonologyEditorialNote": "Wake ends with /eɪk/ as in pancake.",
+      "options": [
+        {
+          "word": "coat",
+          "pictureKey": "coat",
+          "rimeClass": "OAT",
+          "emoji": "🧥",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "pictureKey": "bell",
+          "rimeClass": "ELL",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "pancake",
+          "pictureKey": "pancake",
+          "rimeClass": "AKE",
+          "emoji": "🥞",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "coat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"coat\" has the OAT rime, not the /eɪk/ rime of \"wake\"."
+        },
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" has the ELL rime, not the /eɪk/ rime of \"wake\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.213",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "flake",
+      "spokenPrompt": "Listen to \"flake\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "cupcake",
+      "phoneticFocus": "/eɪk/",
+      "rhymeFamily": "AKE",
+      "phonologyEditorialNote": "Flake has initial /fl/ followed by /eɪk/.",
+      "options": [
+        {
+          "word": "cupcake",
+          "pictureKey": "cupcake",
+          "rimeClass": "AKE",
+          "emoji": "🧁",
+          "pictureApproved": false
+        },
+        {
+          "word": "boat",
+          "pictureKey": "boat",
+          "rimeClass": "OAT",
+          "emoji": "⛵",
+          "pictureApproved": false
+        },
+        {
+          "word": "shell",
+          "pictureKey": "shell",
+          "rimeClass": "ELL",
+          "emoji": "🐚",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "boat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"boat\" has the OAT rime, not the /eɪk/ rime of \"flake\"."
+        },
+        {
+          "word": "shell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"shell\" has the ELL rime, not the /eɪk/ rime of \"flake\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.214",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "break",
+      "spokenPrompt": "Listen to \"break\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "snowflake",
+      "phoneticFocus": "/eɪk/",
+      "rhymeFamily": "AKE",
+      "phonologyEditorialNote": "Break is spelled ea but has /eɪk/ rhyme.",
+      "options": [
+        {
+          "word": "goat",
+          "pictureKey": "goat",
+          "rimeClass": "OAT",
+          "emoji": "🐐",
+          "pictureApproved": false
+        },
+        {
+          "word": "snowflake",
+          "pictureKey": "snowflake",
+          "rimeClass": "AKE",
+          "emoji": "❄️",
+          "pictureApproved": false
+        },
+        {
+          "word": "hotel",
+          "pictureKey": "hotel",
+          "rimeClass": "ELL",
+          "emoji": "🏨",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "goat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"goat\" has the OAT rime, not the /eɪk/ rime of \"break\"."
+        },
+        {
+          "word": "hotel",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"hotel\" has the ELL rime, not the /eɪk/ rime of \"break\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.215",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "quake",
+      "spokenPrompt": "Listen to \"quake\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "snake",
+      "phoneticFocus": "/eɪk/",
+      "rhymeFamily": "AKE",
+      "phonologyEditorialNote": "Quake begins /kw/ and rhymes with snowflake.",
+      "options": [
+        {
+          "word": "coat",
+          "pictureKey": "coat",
+          "rimeClass": "OAT",
+          "emoji": "🧥",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "pictureKey": "bell",
+          "rimeClass": "ELL",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "snake",
+          "pictureKey": "snake",
+          "rimeClass": "AKE",
+          "emoji": "🐍",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "coat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"coat\" has the OAT rime, not the /eɪk/ rime of \"quake\"."
+        },
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" has the ELL rime, not the /eɪk/ rime of \"quake\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.216",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "flea",
+      "spokenPrompt": "Listen to \"flea\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bee",
+      "phoneticFocus": "/iː/",
+      "rhymeFamily": "EE",
+      "phonologyEditorialNote": "Flea and bee rhyme on long stressed /iː/.",
+      "options": [
+        {
+          "word": "bee",
+          "pictureKey": "bee",
+          "rimeClass": "EE",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "seat",
+          "pictureKey": "seat",
+          "rimeClass": "EAT",
+          "emoji": "💺",
+          "pictureApproved": false
+        },
+        {
+          "word": "brick",
+          "pictureKey": "brick",
+          "rimeClass": "ICK",
+          "emoji": "🧱",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "seat",
+          "rimeFamily": "EAT",
+          "whyIncorrect": "\"seat\" has the EAT rime, not the /iː/ rime of \"flea\"."
+        },
+        {
+          "word": "brick",
+          "rimeFamily": "ICK",
+          "whyIncorrect": "\"brick\" has the ICK rime, not the /iː/ rime of \"flea\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.217",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "knee",
+      "spokenPrompt": "Listen to \"knee\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "key",
+      "phoneticFocus": "/iː/",
+      "rhymeFamily": "EE",
+      "phonologyEditorialNote": "Knee has silent written k and rhymes with key.",
+      "options": [
+        {
+          "word": "seat",
+          "pictureKey": "seat",
+          "rimeClass": "EAT",
+          "emoji": "💺",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "pictureKey": "key",
+          "rimeClass": "EE",
+          "emoji": "🔑",
+          "pictureApproved": false
+        },
+        {
+          "word": "pick",
+          "pictureKey": "pick",
+          "rimeClass": "ICK",
+          "emoji": "⛏",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "seat",
+          "rimeFamily": "EAT",
+          "whyIncorrect": "\"seat\" has the EAT rime, not the /iː/ rime of \"knee\"."
+        },
+        {
+          "word": "pick",
+          "rimeFamily": "ICK",
+          "whyIncorrect": "\"pick\" has the ICK rime, not the /iː/ rime of \"knee\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.218",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "tea",
+      "spokenPrompt": "Listen to \"tea\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bee",
+      "phoneticFocus": "/iː/",
+      "rhymeFamily": "EE",
+      "phonologyEditorialNote": "Tea and bee both end on long /iː/.",
+      "options": [
+        {
+          "word": "seat",
+          "pictureKey": "seat",
+          "rimeClass": "EAT",
+          "emoji": "💺",
+          "pictureApproved": false
+        },
+        {
+          "word": "brick",
+          "pictureKey": "brick",
+          "rimeClass": "ICK",
+          "emoji": "🧱",
+          "pictureApproved": false
+        },
+        {
+          "word": "bee",
+          "pictureKey": "bee",
+          "rimeClass": "EE",
+          "emoji": "🐝",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "seat",
+          "rimeFamily": "EAT",
+          "whyIncorrect": "\"seat\" has the EAT rime, not the /iː/ rime of \"tea\"."
+        },
+        {
+          "word": "brick",
+          "rimeFamily": "ICK",
+          "whyIncorrect": "\"brick\" has the ICK rime, not the /iː/ rime of \"tea\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.219",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "ski",
+      "spokenPrompt": "Listen to \"ski\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "key",
+      "phoneticFocus": "/iː/",
+      "rhymeFamily": "EE",
+      "phonologyEditorialNote": "Ski shares /iː/ with key despite its written i.",
+      "options": [
+        {
+          "word": "key",
+          "pictureKey": "key",
+          "rimeClass": "EE",
+          "emoji": "🔑",
+          "pictureApproved": false
+        },
+        {
+          "word": "seat",
+          "pictureKey": "seat",
+          "rimeClass": "EAT",
+          "emoji": "💺",
+          "pictureApproved": false
+        },
+        {
+          "word": "pick",
+          "pictureKey": "pick",
+          "rimeClass": "ICK",
+          "emoji": "⛏",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "seat",
+          "rimeFamily": "EAT",
+          "whyIncorrect": "\"seat\" has the EAT rime, not the /iː/ rime of \"ski\"."
+        },
+        {
+          "word": "pick",
+          "rimeFamily": "ICK",
+          "whyIncorrect": "\"pick\" has the ICK rime, not the /iː/ rime of \"ski\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.220",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "me",
+      "spokenPrompt": "Listen to \"me\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bee",
+      "phoneticFocus": "/iː/",
+      "rhymeFamily": "EE",
+      "phonologyEditorialNote": "Me and bee rhyme exactly on /iː/.",
+      "options": [
+        {
+          "word": "seat",
+          "pictureKey": "seat",
+          "rimeClass": "EAT",
+          "emoji": "💺",
+          "pictureApproved": false
+        },
+        {
+          "word": "bee",
+          "pictureKey": "bee",
+          "rimeClass": "EE",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "brick",
+          "pictureKey": "brick",
+          "rimeClass": "ICK",
+          "emoji": "🧱",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "seat",
+          "rimeFamily": "EAT",
+          "whyIncorrect": "\"seat\" has the EAT rime, not the /iː/ rime of \"me\"."
+        },
+        {
+          "word": "brick",
+          "rimeFamily": "ICK",
+          "whyIncorrect": "\"brick\" has the ICK rime, not the /iː/ rime of \"me\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.221",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "sick",
+      "spokenPrompt": "Listen to \"sick\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "brick",
+      "phoneticFocus": "/ɪk/",
+      "rhymeFamily": "ICK",
+      "phonologyEditorialNote": "Sick and brick share the stressed /ɪk/ rime.",
+      "options": [
+        {
+          "word": "wing",
+          "pictureKey": "wing",
+          "rimeClass": "ING",
+          "emoji": "🪽",
+          "pictureApproved": false
+        },
+        {
+          "word": "raccoon",
+          "pictureKey": "raccoon",
+          "rimeClass": "OON",
+          "emoji": "🦝",
+          "pictureApproved": false
+        },
+        {
+          "word": "brick",
+          "pictureKey": "brick",
+          "rimeClass": "ICK",
+          "emoji": "🧱",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "wing",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"wing\" has the ING rime, not the /ɪk/ rime of \"sick\"."
+        },
+        {
+          "word": "raccoon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"raccoon\" has the OON rime, not the /ɪk/ rime of \"sick\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.222",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "lick",
+      "spokenPrompt": "Listen to \"lick\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "pick",
+      "phoneticFocus": "/ɪk/",
+      "rhymeFamily": "ICK",
+      "phonologyEditorialNote": "Lick and pick end in /ɪk/.",
+      "options": [
+        {
+          "word": "pick",
+          "pictureKey": "pick",
+          "rimeClass": "ICK",
+          "emoji": "⛏",
+          "pictureApproved": false
+        },
+        {
+          "word": "ring",
+          "pictureKey": "ring",
+          "rimeClass": "ING",
+          "emoji": "💍",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "pictureKey": "moon",
+          "rimeClass": "OON",
+          "emoji": "🌙",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "ring",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"ring\" has the ING rime, not the /ɪk/ rime of \"lick\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" has the OON rime, not the /ɪk/ rime of \"lick\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.223",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "brick",
+      "spokenPrompt": "Listen to \"brick\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "pick",
+      "phoneticFocus": "/ɪk/",
+      "rhymeFamily": "ICK",
+      "phonologyEditorialNote": "Brick and pick rhyme through /ɪk/; answer must not copy the heard word.",
+      "options": [
+        {
+          "word": "wing",
+          "pictureKey": "wing",
+          "rimeClass": "ING",
+          "emoji": "🪽",
+          "pictureApproved": false
+        },
+        {
+          "word": "pick",
+          "pictureKey": "pick",
+          "rimeClass": "ICK",
+          "emoji": "⛏",
+          "pictureApproved": false
+        },
+        {
+          "word": "balloon",
+          "pictureKey": "balloon",
+          "rimeClass": "OON",
+          "emoji": "🎈",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "wing",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"wing\" has the ING rime, not the /ɪk/ rime of \"brick\"."
+        },
+        {
+          "word": "balloon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"balloon\" has the OON rime, not the /ɪk/ rime of \"brick\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.224",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "quick",
+      "spokenPrompt": "Listen to \"quick\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "pick",
+      "phoneticFocus": "/ɪk/",
+      "rhymeFamily": "ICK",
+      "phonologyEditorialNote": "Quick starts /kw/ but ends with /ɪk/.",
+      "options": [
+        {
+          "word": "ring",
+          "pictureKey": "ring",
+          "rimeClass": "ING",
+          "emoji": "💍",
+          "pictureApproved": false
+        },
+        {
+          "word": "raccoon",
+          "pictureKey": "raccoon",
+          "rimeClass": "OON",
+          "emoji": "🦝",
+          "pictureApproved": false
+        },
+        {
+          "word": "pick",
+          "pictureKey": "pick",
+          "rimeClass": "ICK",
+          "emoji": "⛏",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "ring",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"ring\" has the ING rime, not the /ɪk/ rime of \"quick\"."
+        },
+        {
+          "word": "raccoon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"raccoon\" has the OON rime, not the /ɪk/ rime of \"quick\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.225",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "stick",
+      "spokenPrompt": "Listen to \"stick\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "brick",
+      "phoneticFocus": "/ɪk/",
+      "rhymeFamily": "ICK",
+      "phonologyEditorialNote": "Stick begins /st/ then shares /ɪk/ with pick.",
+      "options": [
+        {
+          "word": "brick",
+          "pictureKey": "brick",
+          "rimeClass": "ICK",
+          "emoji": "🧱",
+          "pictureApproved": false
+        },
+        {
+          "word": "wing",
+          "pictureKey": "wing",
+          "rimeClass": "ING",
+          "emoji": "🪽",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "pictureKey": "moon",
+          "rimeClass": "OON",
+          "emoji": "🌙",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "wing",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"wing\" has the ING rime, not the /ɪk/ rime of \"stick\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" has the OON rime, not the /ɪk/ rime of \"stick\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.226",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "oat",
+      "spokenPrompt": "Listen to \"oat\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "boat",
+      "phoneticFocus": "/əʊt/",
+      "rhymeFamily": "OAT",
+      "phonologyEditorialNote": "Oat and boat have Australian GOAT vowel plus final /t/.",
+      "options": [
+        {
+          "word": "pancake",
+          "pictureKey": "pancake",
+          "rimeClass": "AKE",
+          "emoji": "🥞",
+          "pictureApproved": false
+        },
+        {
+          "word": "boat",
+          "pictureKey": "boat",
+          "rimeClass": "OAT",
+          "emoji": "⛵",
+          "pictureApproved": false
+        },
+        {
+          "word": "airplane",
+          "pictureKey": "airplane",
+          "rimeClass": "AIN",
+          "emoji": "✈",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "pancake",
+          "rimeFamily": "AKE",
+          "whyIncorrect": "\"pancake\" has the AKE rime, not the /əʊt/ rime of \"oat\"."
+        },
+        {
+          "word": "airplane",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"airplane\" has the AIN rime, not the /əʊt/ rime of \"oat\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.227",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "moat",
+      "spokenPrompt": "Listen to \"moat\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "goat",
+      "phoneticFocus": "/əʊt/",
+      "rhymeFamily": "OAT",
+      "phonologyEditorialNote": "Moat and goat rhyme in /əʊt/ with en-AU voice to confirm.",
+      "options": [
+        {
+          "word": "cupcake",
+          "pictureKey": "cupcake",
+          "rimeClass": "AKE",
+          "emoji": "🧁",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "pictureKey": "train",
+          "rimeClass": "AIN",
+          "emoji": "🚆",
+          "pictureApproved": false
+        },
+        {
+          "word": "goat",
+          "pictureKey": "goat",
+          "rimeClass": "OAT",
+          "emoji": "🐐",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "cupcake",
+          "rimeFamily": "AKE",
+          "whyIncorrect": "\"cupcake\" has the AKE rime, not the /əʊt/ rime of \"moat\"."
+        },
+        {
+          "word": "train",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"train\" has the AIN rime, not the /əʊt/ rime of \"moat\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.228",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "throat",
+      "spokenPrompt": "Listen to \"throat\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "coat",
+      "phoneticFocus": "/əʊt/",
+      "rhymeFamily": "OAT",
+      "phonologyEditorialNote": "Throat begins /θr/ but rhymes with coat through /əʊt/.",
+      "options": [
+        {
+          "word": "coat",
+          "pictureKey": "coat",
+          "rimeClass": "OAT",
+          "emoji": "🧥",
+          "pictureApproved": false
+        },
+        {
+          "word": "snowflake",
+          "pictureKey": "snowflake",
+          "rimeClass": "AKE",
+          "emoji": "❄️",
+          "pictureApproved": false
+        },
+        {
+          "word": "brain",
+          "pictureKey": "brain",
+          "rimeClass": "AIN",
+          "emoji": "🧠",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "snowflake",
+          "rimeFamily": "AKE",
+          "whyIncorrect": "\"snowflake\" has the AKE rime, not the /əʊt/ rime of \"throat\"."
+        },
+        {
+          "word": "brain",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"brain\" has the AIN rime, not the /əʊt/ rime of \"throat\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.229",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "quote",
+      "spokenPrompt": "Listen to \"quote\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "boat",
+      "phoneticFocus": "/əʊt/",
+      "rhymeFamily": "OAT",
+      "phonologyEditorialNote": "Quote starts /kw/ and rhymes with boat through /əʊt/.",
+      "options": [
+        {
+          "word": "snake",
+          "pictureKey": "snake",
+          "rimeClass": "AKE",
+          "emoji": "🐍",
+          "pictureApproved": false
+        },
+        {
+          "word": "boat",
+          "pictureKey": "boat",
+          "rimeClass": "OAT",
+          "emoji": "⛵",
+          "pictureApproved": false
+        },
+        {
+          "word": "airplane",
+          "pictureKey": "airplane",
+          "rimeClass": "AIN",
+          "emoji": "✈",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "snake",
+          "rimeFamily": "AKE",
+          "whyIncorrect": "\"snake\" has the AKE rime, not the /əʊt/ rime of \"quote\"."
+        },
+        {
+          "word": "airplane",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"airplane\" has the AIN rime, not the /əʊt/ rime of \"quote\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.230",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "remote",
+      "spokenPrompt": "Listen to \"remote\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "goat",
+      "phoneticFocus": "/əʊt/",
+      "rhymeFamily": "OAT",
+      "phonologyEditorialNote": "Remote has the final stressed syllable /məʊt/, rhyming with goat.",
+      "options": [
+        {
+          "word": "pancake",
+          "pictureKey": "pancake",
+          "rimeClass": "AKE",
+          "emoji": "🥞",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "pictureKey": "train",
+          "rimeClass": "AIN",
+          "emoji": "🚆",
+          "pictureApproved": false
+        },
+        {
+          "word": "goat",
+          "pictureKey": "goat",
+          "rimeClass": "OAT",
+          "emoji": "🐐",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "pancake",
+          "rimeFamily": "AKE",
+          "whyIncorrect": "\"pancake\" has the AKE rime, not the /əʊt/ rime of \"remote\"."
+        },
+        {
+          "word": "train",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"train\" has the AIN rime, not the /əʊt/ rime of \"remote\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.231",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "spell",
+      "spokenPrompt": "Listen to \"spell\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bell",
+      "phoneticFocus": "/ɛl/",
+      "rhymeFamily": "ELL",
+      "phonologyEditorialNote": "Spell rhymes with bell through stressed /ɛl/.",
+      "options": [
+        {
+          "word": "bell",
+          "pictureKey": "bell",
+          "rimeClass": "ELL",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "balloon",
+          "pictureKey": "balloon",
+          "rimeClass": "OON",
+          "emoji": "🎈",
+          "pictureApproved": false
+        },
+        {
+          "word": "ox",
+          "pictureKey": "ox",
+          "rimeClass": "OX",
+          "emoji": "🐂",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "balloon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"balloon\" has the OON rime, not the /ɛl/ rime of \"spell\"."
+        },
+        {
+          "word": "ox",
+          "rimeFamily": "OX",
+          "whyIncorrect": "\"ox\" has the OX rime, not the /ɛl/ rime of \"spell\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.232",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "sell",
+      "spokenPrompt": "Listen to \"sell\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "shell",
+      "phoneticFocus": "/ɛl/",
+      "rhymeFamily": "ELL",
+      "phonologyEditorialNote": "Sell has the /ɛl/ rime of shell.",
+      "options": [
+        {
+          "word": "raccoon",
+          "pictureKey": "raccoon",
+          "rimeClass": "OON",
+          "emoji": "🦝",
+          "pictureApproved": false
+        },
+        {
+          "word": "shell",
+          "pictureKey": "shell",
+          "rimeClass": "ELL",
+          "emoji": "🐚",
+          "pictureApproved": false
+        },
+        {
+          "word": "fox",
+          "pictureKey": "fox",
+          "rimeClass": "OX",
+          "emoji": "🦊",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "raccoon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"raccoon\" has the OON rime, not the /ɛl/ rime of \"sell\"."
+        },
+        {
+          "word": "fox",
+          "rimeFamily": "OX",
+          "whyIncorrect": "\"fox\" has the OX rime, not the /ɛl/ rime of \"sell\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.233",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "fell",
+      "spokenPrompt": "Listen to \"fell\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "hotel",
+      "phoneticFocus": "/ɛl/",
+      "rhymeFamily": "ELL",
+      "phonologyEditorialNote": "Fell and bell rhyme through /ɛl/.",
+      "options": [
+        {
+          "word": "moon",
+          "pictureKey": "moon",
+          "rimeClass": "OON",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "box",
+          "pictureKey": "box",
+          "rimeClass": "OX",
+          "emoji": "📦",
+          "pictureApproved": false
+        },
+        {
+          "word": "hotel",
+          "pictureKey": "hotel",
+          "rimeClass": "ELL",
+          "emoji": "🏨",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" has the OON rime, not the /ɛl/ rime of \"fell\"."
+        },
+        {
+          "word": "box",
+          "rimeFamily": "OX",
+          "whyIncorrect": "\"box\" has the OX rime, not the /ɛl/ rime of \"fell\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.234",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "swell",
+      "spokenPrompt": "Listen to \"swell\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bell",
+      "phoneticFocus": "/ɛl/",
+      "rhymeFamily": "ELL",
+      "phonologyEditorialNote": "Swell begins /sw/ but rhymes with bell through /ɛl/.",
+      "options": [
+        {
+          "word": "bell",
+          "pictureKey": "bell",
+          "rimeClass": "ELL",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "balloon",
+          "pictureKey": "balloon",
+          "rimeClass": "OON",
+          "emoji": "🎈",
+          "pictureApproved": false
+        },
+        {
+          "word": "ox",
+          "pictureKey": "ox",
+          "rimeClass": "OX",
+          "emoji": "🐂",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "balloon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"balloon\" has the OON rime, not the /ɛl/ rime of \"swell\"."
+        },
+        {
+          "word": "ox",
+          "rimeFamily": "OX",
+          "whyIncorrect": "\"ox\" has the OX rime, not the /ɛl/ rime of \"swell\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.235",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "gel",
+      "spokenPrompt": "Listen to \"gel\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "shell",
+      "phoneticFocus": "/ɛl/",
+      "rhymeFamily": "ELL",
+      "phonologyEditorialNote": "Gel begins /dʒ/ but ends in /ɛl/.",
+      "options": [
+        {
+          "word": "raccoon",
+          "pictureKey": "raccoon",
+          "rimeClass": "OON",
+          "emoji": "🦝",
+          "pictureApproved": false
+        },
+        {
+          "word": "shell",
+          "pictureKey": "shell",
+          "rimeClass": "ELL",
+          "emoji": "🐚",
+          "pictureApproved": false
+        },
+        {
+          "word": "fox",
+          "pictureKey": "fox",
+          "rimeClass": "OX",
+          "emoji": "🦊",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "raccoon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"raccoon\" has the OON rime, not the /ɛl/ rime of \"gel\"."
+        },
+        {
+          "word": "fox",
+          "rimeFamily": "OX",
+          "whyIncorrect": "\"fox\" has the OX rime, not the /ɛl/ rime of \"gel\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.236",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "sweet",
+      "spokenPrompt": "Listen to \"sweet\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "seat",
+      "phoneticFocus": "/iːt/",
+      "rhymeFamily": "EAT",
+      "phonologyEditorialNote": "Sweet rhymes with seat on /iːt/.",
+      "options": [
+        {
+          "word": "key",
+          "pictureKey": "key",
+          "rimeClass": "EE",
+          "emoji": "🔑",
+          "pictureApproved": false
+        },
+        {
+          "word": "ring",
+          "pictureKey": "ring",
+          "rimeClass": "ING",
+          "emoji": "💍",
+          "pictureApproved": false
+        },
+        {
+          "word": "seat",
+          "pictureKey": "seat",
+          "rimeClass": "EAT",
+          "emoji": "💺",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "key",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"key\" has the EE rime, not the /iːt/ rime of \"sweet\"."
+        },
+        {
+          "word": "ring",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"ring\" has the ING rime, not the /iːt/ rime of \"sweet\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.237",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "treat",
+      "spokenPrompt": "Listen to \"treat\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "seat",
+      "phoneticFocus": "/iːt/",
+      "rhymeFamily": "EAT",
+      "phonologyEditorialNote": "Treat starts /tr/ and rhymes with seat through /iːt/.",
+      "options": [
+        {
+          "word": "seat",
+          "pictureKey": "seat",
+          "rimeClass": "EAT",
+          "emoji": "💺",
+          "pictureApproved": false
+        },
+        {
+          "word": "bee",
+          "pictureKey": "bee",
+          "rimeClass": "EE",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "wing",
+          "pictureKey": "wing",
+          "rimeClass": "ING",
+          "emoji": "🪽",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "bee",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"bee\" has the EE rime, not the /iːt/ rime of \"treat\"."
+        },
+        {
+          "word": "wing",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"wing\" has the ING rime, not the /iːt/ rime of \"treat\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.238",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "sheet",
+      "spokenPrompt": "Listen to \"sheet\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "seat",
+      "phoneticFocus": "/iːt/",
+      "rhymeFamily": "EAT",
+      "phonologyEditorialNote": "Sheet and seat share the stressed /iːt/ ending.",
+      "options": [
+        {
+          "word": "key",
+          "pictureKey": "key",
+          "rimeClass": "EE",
+          "emoji": "🔑",
+          "pictureApproved": false
+        },
+        {
+          "word": "seat",
+          "pictureKey": "seat",
+          "rimeClass": "EAT",
+          "emoji": "💺",
+          "pictureApproved": false
+        },
+        {
+          "word": "ring",
+          "pictureKey": "ring",
+          "rimeClass": "ING",
+          "emoji": "💍",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "key",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"key\" has the EE rime, not the /iːt/ rime of \"sheet\"."
+        },
+        {
+          "word": "ring",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"ring\" has the ING rime, not the /iːt/ rime of \"sheet\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.239",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "wheat",
+      "spokenPrompt": "Listen to \"wheat\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "seat",
+      "phoneticFocus": "/iːt/",
+      "rhymeFamily": "EAT",
+      "phonologyEditorialNote": "Wheat and seat share /iːt/ despite different spelling.",
+      "options": [
+        {
+          "word": "bee",
+          "pictureKey": "bee",
+          "rimeClass": "EE",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "wing",
+          "pictureKey": "wing",
+          "rimeClass": "ING",
+          "emoji": "🪽",
+          "pictureApproved": false
+        },
+        {
+          "word": "seat",
+          "pictureKey": "seat",
+          "rimeClass": "EAT",
+          "emoji": "💺",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "bee",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"bee\" has the EE rime, not the /iːt/ rime of \"wheat\"."
+        },
+        {
+          "word": "wing",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"wing\" has the ING rime, not the /iːt/ rime of \"wheat\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.240",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "repeat",
+      "spokenPrompt": "Listen to \"repeat\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "seat",
+      "phoneticFocus": "/iːt/",
+      "rhymeFamily": "EAT",
+      "phonologyEditorialNote": "Repeat has primary stress on the final /piːt/ syllable.",
+      "options": [
+        {
+          "word": "seat",
+          "pictureKey": "seat",
+          "rimeClass": "EAT",
+          "emoji": "💺",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "pictureKey": "key",
+          "rimeClass": "EE",
+          "emoji": "🔑",
+          "pictureApproved": false
+        },
+        {
+          "word": "ring",
+          "pictureKey": "ring",
+          "rimeClass": "ING",
+          "emoji": "💍",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "key",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"key\" has the EE rime, not the /iːt/ rime of \"repeat\"."
+        },
+        {
+          "word": "ring",
+          "rimeFamily": "ING",
+          "whyIncorrect": "\"ring\" has the ING rime, not the /iːt/ rime of \"repeat\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.241",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "socks",
+      "spokenPrompt": "Listen to \"socks\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "fox",
+      "phoneticFocus": "/ɒks/",
+      "rhymeFamily": "OX",
+      "phonologyEditorialNote": "Socks and fox rhyme through /ɒks/ in typical en-AU.",
+      "options": [
+        {
+          "word": "pick",
+          "pictureKey": "pick",
+          "rimeClass": "ICK",
+          "emoji": "⛏",
+          "pictureApproved": false
+        },
+        {
+          "word": "fox",
+          "pictureKey": "fox",
+          "rimeClass": "OX",
+          "emoji": "🦊",
+          "pictureApproved": false
+        },
+        {
+          "word": "raccoon",
+          "pictureKey": "raccoon",
+          "rimeClass": "OON",
+          "emoji": "🦝",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "pick",
+          "rimeFamily": "ICK",
+          "whyIncorrect": "\"pick\" has the ICK rime, not the /ɒks/ rime of \"socks\"."
+        },
+        {
+          "word": "raccoon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"raccoon\" has the OON rime, not the /ɒks/ rime of \"socks\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.242",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "rocks",
+      "spokenPrompt": "Listen to \"rocks\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "box",
+      "phoneticFocus": "/ɒks/",
+      "rhymeFamily": "OX",
+      "phonologyEditorialNote": "Rocks and box share the /ɒks/ rime.",
+      "options": [
+        {
+          "word": "brick",
+          "pictureKey": "brick",
+          "rimeClass": "ICK",
+          "emoji": "🧱",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "pictureKey": "moon",
+          "rimeClass": "OON",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "box",
+          "pictureKey": "box",
+          "rimeClass": "OX",
+          "emoji": "📦",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "brick",
+          "rimeFamily": "ICK",
+          "whyIncorrect": "\"brick\" has the ICK rime, not the /ɒks/ rime of \"rocks\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" has the OON rime, not the /ɒks/ rime of \"rocks\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.243",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "blocks",
+      "spokenPrompt": "Listen to \"blocks\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "ox",
+      "phoneticFocus": "/ɒks/",
+      "rhymeFamily": "OX",
+      "phonologyEditorialNote": "Blocks starts /bl/ and ends with /ɒks/.",
+      "options": [
+        {
+          "word": "ox",
+          "pictureKey": "ox",
+          "rimeClass": "OX",
+          "emoji": "🐂",
+          "pictureApproved": false
+        },
+        {
+          "word": "pick",
+          "pictureKey": "pick",
+          "rimeClass": "ICK",
+          "emoji": "⛏",
+          "pictureApproved": false
+        },
+        {
+          "word": "balloon",
+          "pictureKey": "balloon",
+          "rimeClass": "OON",
+          "emoji": "🎈",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "pick",
+          "rimeFamily": "ICK",
+          "whyIncorrect": "\"pick\" has the ICK rime, not the /ɒks/ rime of \"blocks\"."
+        },
+        {
+          "word": "balloon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"balloon\" has the OON rime, not the /ɒks/ rime of \"blocks\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.244",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "locks",
+      "spokenPrompt": "Listen to \"locks\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "fox",
+      "phoneticFocus": "/ɒks/",
+      "rhymeFamily": "OX",
+      "phonologyEditorialNote": "Locks starts /l/ and rhymes with fox through /ɒks/.",
+      "options": [
+        {
+          "word": "brick",
+          "pictureKey": "brick",
+          "rimeClass": "ICK",
+          "emoji": "🧱",
+          "pictureApproved": false
+        },
+        {
+          "word": "fox",
+          "pictureKey": "fox",
+          "rimeClass": "OX",
+          "emoji": "🦊",
+          "pictureApproved": false
+        },
+        {
+          "word": "raccoon",
+          "pictureKey": "raccoon",
+          "rimeClass": "OON",
+          "emoji": "🦝",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "brick",
+          "rimeFamily": "ICK",
+          "whyIncorrect": "\"brick\" has the ICK rime, not the /ɒks/ rime of \"locks\"."
+        },
+        {
+          "word": "raccoon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"raccoon\" has the OON rime, not the /ɒks/ rime of \"locks\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.245",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "clocks",
+      "spokenPrompt": "Listen to \"clocks\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "box",
+      "phoneticFocus": "/ɒks/",
+      "rhymeFamily": "OX",
+      "phonologyEditorialNote": "Clocks starts /kl/ but has the /ɒks/ rime of box.",
+      "options": [
+        {
+          "word": "pick",
+          "pictureKey": "pick",
+          "rimeClass": "ICK",
+          "emoji": "⛏",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "pictureKey": "moon",
+          "rimeClass": "OON",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "box",
+          "pictureKey": "box",
+          "rimeClass": "OX",
+          "emoji": "📦",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "pick",
+          "rimeFamily": "ICK",
+          "whyIncorrect": "\"pick\" has the ICK rime, not the /ɒks/ rime of \"clocks\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" has the OON rime, not the /ɒks/ rime of \"clocks\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.246",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "pain",
+      "spokenPrompt": "Listen to \"pain\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "train",
+      "phoneticFocus": "/eɪn/",
+      "rhymeFamily": "AIN",
+      "phonologyEditorialNote": "Pain and train both end in stressed /eɪn/.",
+      "options": [
+        {
+          "word": "train",
+          "pictureKey": "train",
+          "rimeClass": "AIN",
+          "emoji": "🚆",
+          "pictureApproved": false
+        },
+        {
+          "word": "shell",
+          "pictureKey": "shell",
+          "rimeClass": "ELL",
+          "emoji": "🐚",
+          "pictureApproved": false
+        },
+        {
+          "word": "bee",
+          "pictureKey": "bee",
+          "rimeClass": "EE",
+          "emoji": "🐝",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "shell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"shell\" has the ELL rime, not the /eɪn/ rime of \"pain\"."
+        },
+        {
+          "word": "bee",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"bee\" has the EE rime, not the /eɪn/ rime of \"pain\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.247",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "lane",
+      "spokenPrompt": "Listen to \"lane\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "brain",
+      "phoneticFocus": "/eɪn/",
+      "rhymeFamily": "AIN",
+      "phonologyEditorialNote": "Lane and brain share the same /eɪn/ rime.",
+      "options": [
+        {
+          "word": "hotel",
+          "pictureKey": "hotel",
+          "rimeClass": "ELL",
+          "emoji": "🏨",
+          "pictureApproved": false
+        },
+        {
+          "word": "brain",
+          "pictureKey": "brain",
+          "rimeClass": "AIN",
+          "emoji": "🧠",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "pictureKey": "key",
+          "rimeClass": "EE",
+          "emoji": "🔑",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "hotel",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"hotel\" has the ELL rime, not the /eɪn/ rime of \"lane\"."
+        },
+        {
+          "word": "key",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"key\" has the EE rime, not the /eɪn/ rime of \"lane\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.248",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "stain",
+      "spokenPrompt": "Listen to \"stain\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "airplane",
+      "phoneticFocus": "/eɪn/",
+      "rhymeFamily": "AIN",
+      "phonologyEditorialNote": "Stain starts /st/ and ends in /eɪn/.",
+      "options": [
+        {
+          "word": "bell",
+          "pictureKey": "bell",
+          "rimeClass": "ELL",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "bee",
+          "pictureKey": "bee",
+          "rimeClass": "EE",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "airplane",
+          "pictureKey": "airplane",
+          "rimeClass": "AIN",
+          "emoji": "✈",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" has the ELL rime, not the /eɪn/ rime of \"stain\"."
+        },
+        {
+          "word": "bee",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"bee\" has the EE rime, not the /eɪn/ rime of \"stain\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.249",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "grain",
+      "spokenPrompt": "Listen to \"grain\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "train",
+      "phoneticFocus": "/eɪn/",
+      "rhymeFamily": "AIN",
+      "phonologyEditorialNote": "Grain starts /gr/ and rhymes with train.",
+      "options": [
+        {
+          "word": "train",
+          "pictureKey": "train",
+          "rimeClass": "AIN",
+          "emoji": "🚆",
+          "pictureApproved": false
+        },
+        {
+          "word": "shell",
+          "pictureKey": "shell",
+          "rimeClass": "ELL",
+          "emoji": "🐚",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "pictureKey": "key",
+          "rimeClass": "EE",
+          "emoji": "🔑",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "shell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"shell\" has the ELL rime, not the /eɪn/ rime of \"grain\"."
+        },
+        {
+          "word": "key",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"key\" has the EE rime, not the /eɪn/ rime of \"grain\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.250",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "drain",
+      "spokenPrompt": "Listen to \"drain\". Which picture word rhymes with it?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "brain",
+      "phoneticFocus": "/eɪn/",
+      "rhymeFamily": "AIN",
+      "phonologyEditorialNote": "Drain begins /dr/ but shares /eɪn/ with brain.",
+      "options": [
+        {
+          "word": "hotel",
+          "pictureKey": "hotel",
+          "rimeClass": "ELL",
+          "emoji": "🏨",
+          "pictureApproved": false
+        },
+        {
+          "word": "brain",
+          "pictureKey": "brain",
+          "rimeClass": "AIN",
+          "emoji": "🧠",
+          "pictureApproved": false
+        },
+        {
+          "word": "bee",
+          "pictureKey": "bee",
+          "rimeClass": "EE",
+          "emoji": "🐝",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "hotel",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"hotel\" has the ELL rime, not the /eɪn/ rime of \"drain\"."
+        },
+        {
+          "word": "bee",
+          "rimeFamily": "EE",
+          "whyIncorrect": "\"bee\" has the EE rime, not the /eɪn/ rime of \"drain\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    }
+  ]
+}
