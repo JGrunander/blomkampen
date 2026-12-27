@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B038-words",
+  "planPackage": "B038",
+  "category": "vocabulary",
+  "language": "sv-en",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B038-sport.json",
+    "blob": "5e51d53355a00a80da55c169426a69124c027d06",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "wordPairs": [
+    {
+      "svEntryId": "legacy.sv.0461",
+      "enEntryId": "legacy.en.0614",
+      "swedishWord": "FOTBOLL",
+      "englishWord": "FOOTBALL",
+      "canonicalEnglishId": "legacy.en.0461",
+      "disposition": "existing-equivalent-mapping-review-no-new-word",
+      "reason": "FOOTBALL är här brittisk benämning på SOCCER och har samma betydelse och ledtrådar. FOTBOLL är redan i B037; ingen ny svensk post.",
+      "existingEntries": [
+        {
+          "entryId": "legacy.sv.0461",
+          "conceptId": "legacy.sv.0461",
+          "word": "FOTBOLL",
+          "hint": "Lagsport där man främst sparkar en boll mot motståndarnas mål.",
+          "vagueHint": "Hörnan slås in framför mål. En spelare nickar, och publiken jublar.",
+          "difficulty": "easy",
+          "source": {
+            "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+            "path": "content/source/existing-review/sv.json",
+            "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+          },
+          "baselineCatalog": {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+          }
+        },
+        {
+          "entryId": "legacy.en.0614",
+          "conceptId": "legacy.variant.legacy.en.0614",
+          "word": "FOOTBALL",
+          "hint": "A team sport in which players mainly kick a ball towards the opposing goal.",
+          "vagueHint": "A corner is sent towards the goal. A player heads it in, and the crowd cheers.",
+          "difficulty": "easy",
+          "source": {
+            "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+            "path": "content/source/existing-review/en.json",
+            "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+          },
+          "baselineCatalog": {
+            "path": "src/content/catalog/entries-01.json",
+            "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+          }
+        },
+        {
+          "entryId": "legacy.en.0461",
+          "conceptId": "legacy.sv.0461",
+          "word": "SOCCER",
+          "hint": "A team sport in which players mainly kick a ball towards the opposing goal.",
+          "vagueHint": "A corner is sent towards the goal. A player heads it in, and the crowd cheers.",
+          "difficulty": "easy",
+          "source": {
+            "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+            "path": "content/source/existing-review/en.json",
+            "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+          },
+          "baselineCatalog": {
+            "path": "src/content/catalog/entries-01.json",
+            "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+          }
+        }
+      ]
+    }
+  ],
+  "changes": [],
+  "reviewSummary": {
+    "existingEquivalentFound": 1,
+    "newEntries": 0,
+    "mappingReviewRequired": 1
+  },
+  "entries": [],
+  "mode": "alla-ord"
+}
