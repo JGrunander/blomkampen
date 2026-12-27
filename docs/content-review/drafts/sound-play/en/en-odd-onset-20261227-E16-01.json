@@ -1,0 +1,222 @@
+{
+  "packageId": "en-odd-onset-20261227-E16-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "plan": "E16",
+  "sourceRuntime": {
+    "bank": "b52a898067057a7a52d71b3201694f076335cbb0",
+    "oral": "ee8c7b4e5efda7c72e8c017131150d03935cee74",
+    "ledger": "e1bfd7007df701fd43c8cbd43987ae34caa5128e",
+    "priorE13Replacement": "970b5057a1223e93af0d46ce0e4bdeacde9bef69",
+    "priorE14": "ab9ab9cc50634830af6223ce2635a807350e3c6e",
+    "priorE15": "bb6874272242397592caac2788d45df99c112b36"
+  },
+  "pictureBank": {
+    "path": "src/content/englishSoundPlayPictures.json",
+    "blob": "658193b306c0b690234961d9b123e5994ac80183",
+    "contrastBlob": "67775b665d704603aca490134ff0f5199c2e0f7d"
+  },
+  "notes": {
+    "historicalRowsCompared": 434,
+    "reused": 0,
+    "new": 3,
+    "notAudioVerified": true,
+    "shortfall": 0,
+    "navBlob": "95b0e1121dda96cbf521b7b43271477bd8e986a8"
+  },
+  "exercises": [
+    {
+      "id": "en-odd-onset-E16-001",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "dolphin",
+      "options": [
+        "peacock",
+        "pencil",
+        "dolphin"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E16-001",
+      "answerExplanation": "Peacock and pencil begin with the /p/ sound. Dolphin begins with the /d/ sound.",
+      "spokenPrompt": "Peacock … Pencil … Dolphin. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "dolphin",
+        [
+          "peacock",
+          "pencil",
+          "dolphin"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E16-001",
+          "answerExplanation": "Peacock and pencil begin with the /p/ sound. Dolphin begins with the /d/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "peacock",
+        "pencil",
+        "dolphin",
+        "/p/",
+        "/d/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /p/, /p/, /d/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/englishSoundPlayPictures.json",
+        "pictureBlob": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct pictures, new matching pair and unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "peacock",
+        "second": "pencil",
+        "odd": "dolphin",
+        "same": "/p/",
+        "different": "/d/",
+        "answerExplanation": "Peacock and pencil begin with the /p/ sound. Dolphin begins with the /d/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E16-002",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "camel",
+      "options": [
+        "fish",
+        "fountain",
+        "camel"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E16-002",
+      "answerExplanation": "Fish and fountain begin with the /f/ sound. Camel begins with the /k/ sound.",
+      "spokenPrompt": "Fish … Fountain … Camel. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "camel",
+        [
+          "fish",
+          "fountain",
+          "camel"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E16-002",
+          "answerExplanation": "Fish and fountain begin with the /f/ sound. Camel begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fish",
+        "fountain",
+        "camel",
+        "/f/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /f/, /f/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/englishSoundPlayPictures.json",
+        "pictureBlob": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct pictures, new matching pair and unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "fish",
+        "second": "fountain",
+        "odd": "camel",
+        "same": "/f/",
+        "different": "/k/",
+        "answerExplanation": "Fish and fountain begin with the /f/ sound. Camel begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E16-003",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "whale",
+      "options": [
+        "cat",
+        "cucumber",
+        "whale"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E16-003",
+      "answerExplanation": "Cat and cucumber begin with the /k/ sound. Whale begins with the /w/ sound.",
+      "spokenPrompt": "Cat … Cucumber … Whale. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "whale",
+        [
+          "cat",
+          "cucumber",
+          "whale"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E16-003",
+          "answerExplanation": "Cat and cucumber begin with the /k/ sound. Whale begins with the /w/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "cat",
+        "cucumber",
+        "whale",
+        "/k/",
+        "/w/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /k/, /k/, /w/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/englishSoundPlayPictures.json",
+        "pictureBlob": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct pictures, new matching pair and unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "cat",
+        "second": "cucumber",
+        "odd": "whale",
+        "same": "/k/",
+        "different": "/w/",
+        "answerExplanation": "Cat and cucumber begin with the /k/ sound. Whale begins with the /w/ sound."
+      }
+    }
+  ]
+}
