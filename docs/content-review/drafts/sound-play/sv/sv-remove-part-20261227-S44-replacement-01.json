@@ -1,0 +1,228 @@
+{
+  "packageId": "sv-remove-part-20261227-S44-replacement-01",
+  "planPackage": "S44",
+  "language": "sv",
+  "mode": "removePart",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "2aa2a7a8711bc0505537666881bf087b28443d20",
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "blob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "replaces": "sv-remove-part-20261227-02-S44 (endast tre underkända rader)",
+  "reviewSource": "docs/content-review/granskade-paket.json",
+  "notes": [
+    "Kontrollerat 501 tidigare rader inklusive samtliga nio levererade svenska delborttagningspaket och 181 ursprungliga uppgifter. Tidigare urvalsfil med parkerade poster kontrollerad. Inga nya sammansättningar återkommer där; facit före denna leverans: pannkaka 0, slott 0, svamp 1. Redaktionell kontroll, ej provlyssnat eller integrerat."
+  ],
+  "exercises": [
+    {
+      "id": "sv-remove-part-nav-20261227-S44-replacement-1",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "bananpannkaka",
+        "removedPart": "banan",
+        "answer": "pannkaka",
+        "choices": [
+          "pannkaka",
+          "katt",
+          "stol"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "bananpannkaka",
+      "removedPart": "banan",
+      "answer": "pannkaka",
+      "options": [
+        "pannkaka",
+        "katt",
+        "stol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Bananpannkaka utan banan blir pannkaka.",
+      "spokenPrompt": "Hör ordet bananpannkaka. Ta bort banan. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "pannkaka",
+        [
+          "pannkaka",
+          "katt",
+          "stol"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "bananpannkaka",
+          "removedPart": "banan",
+          "answerExplanation": "Bananpannkaka utan banan blir pannkaka."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bananpannkaka",
+        "banan",
+        "pannkaka",
+        "katt",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny ersättningskandidat efter jämförelse med befintliga och sparade delborttagningsrader samt tidigare urval inklusive parkerade poster."
+      },
+      "reason": "Ersätter underkänd kandidat solparaply i S44; tidigare paket orört.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-replacement-2",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "sandslott",
+        "removedPart": "sand",
+        "answer": "slott",
+        "choices": [
+          "äpple",
+          "slott",
+          "hund"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "sandslott",
+      "removedPart": "sand",
+      "answer": "slott",
+      "options": [
+        "äpple",
+        "slott",
+        "hund"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Sandslott utan sand blir slott.",
+      "spokenPrompt": "Hör ordet sandslott. Ta bort sand. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "slott",
+        [
+          "äpple",
+          "slott",
+          "hund"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "sandslott",
+          "removedPart": "sand",
+          "answerExplanation": "Sandslott utan sand blir slott."
+        }
+      ],
+      "runtimeSourceRow": [
+        "sandslott",
+        "sand",
+        "slott",
+        "äpple",
+        "hund"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny ersättningskandidat efter jämförelse med befintliga och sparade delborttagningsrader samt tidigare urval inklusive parkerade poster."
+      },
+      "reason": "Ersätter underkänd kandidat fotokamera i S44; tidigare paket orört.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-replacement-3",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "disksvamp",
+        "removedPart": "disk",
+        "answer": "svamp",
+        "choices": [
+          "bil",
+          "boll",
+          "svamp"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "disksvamp",
+      "removedPart": "disk",
+      "answer": "svamp",
+      "options": [
+        "bil",
+        "boll",
+        "svamp"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Disksvamp utan disk blir svamp.",
+      "spokenPrompt": "Hör ordet disksvamp. Ta bort disk. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "svamp",
+        [
+          "bil",
+          "boll",
+          "svamp"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "disksvamp",
+          "removedPart": "disk",
+          "answerExplanation": "Disksvamp utan disk blir svamp."
+        }
+      ],
+      "runtimeSourceRow": [
+        "disksvamp",
+        "disk",
+        "svamp",
+        "bil",
+        "boll"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny ersättningskandidat efter jämförelse med befintliga och sparade delborttagningsrader samt tidigare urval inklusive parkerade poster."
+      },
+      "reason": "Ersätter underkänd kandidat kalkonunge i S44; tidigare paket orört.",
+      "status": "UTKAST"
+    }
+  ]
+}
