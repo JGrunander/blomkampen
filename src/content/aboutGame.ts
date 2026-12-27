@@ -129,46 +129,134 @@ export const aboutBornholmslek: Record<string, AboutGameCopy> = {
   "sv": {
     "title": "Om Språklekar",
     "back": "Tillbaka till Språklekar",
-    "intro": "Lek med rim, ord, stavelser och första eller sista ljudet i ord.",
+    "intro": "Öppna Spelinställningar och välj träning. Lyssna på frågan. Tryck på Hör om du vill höra igen. Välj en bild eller räkna. Nästa tar dig till en ny fråga. Om du behöver hjälp kan du be en vuxen. I räknelekarna kan du få en ledtråd och se antalet och ordens delar när du svarat rätt.",
     "sections": [
       [
-        "Så leker du",
-        "Öppna Spelinställningar och välj träning. Tryck på ljudknappen och lyssna. Välj en bild eller räkna ord och stavelser. Tryck på Nästa för att fortsätta."
+        "Träna steg för steg",
+        "Gör lekarna i den ordning spelet visar. Fortsätt med Nästa."
       ],
       [
-        "Ledtråd och facit",
-        "Visa ledtråden om du behöver hjälp. När du svarat rätt visas facit direkt på bakgrunden. I räkneövningar visas också antalet."
+        "Blanda övningar",
+        "Du får olika språklekar. Läs frågan och lyssna innan du svarar."
+      ],
+      [
+        "Lyssna på ljud",
+        "Lyssna på ljudet. Vilken bild visar det som låter?"
+      ],
+      [
+        "Hitta rim",
+        "Lyssna på ordet. Välj bilden vars ord rimmar på det. Tänk på hur orden låter, inte hur de stavas."
+      ],
+      [
+        "Räkna ord",
+        "Lyssna på hela meningen. Tryck en gång för varje ord. Tryck på Kolla svaret när du räknat klart."
+      ],
+      [
+        "Klappa stavelser",
+        "Säg ordet långsamt och klappa en gång för varje stavelse. Tryck lika många gånger och kolla svaret."
+      ],
+      [
+        "Sätt ihop ord",
+        "Lyssna på två ord. Välj bilden som visar vad orden blir tillsammans."
+      ],
+      [
+        "Ta bort en del",
+        "Lyssna på hela ordet. Ta bort den del du får höra och välj bilden av det som blir kvar."
+      ],
+      [
+        "Första ljudet",
+        "Lyssna på ordets första ljud. Välj bilden vars ord börjar med samma ljud."
+      ],
+      [
+        "Vilket ord börjar annorlunda?",
+        "Två bildord börjar med samma ljud. Välj bilden vars ord börjar med ett annat ljud."
+      ],
+      [
+        "Sista ljudet",
+        "Lyssna på det sista ljudet i ordet. Välj bilden vars ord slutar med samma ljud."
+      ],
+      [
+        "Ljuda ihop",
+        "Lyssna på de enskilda språkljuden. Sätt ihop dem och välj bilden av ordet du hör."
+      ],
+      [
+        "Lyssningsminne",
+        "Lyssna på orden och kom ihåg ordningen. Svara på frågan om vilket ord du hörde på en viss plats."
       ],
       [
         "Blomkampen nybörjare",
-        "Lyssna på en enkel ledtråd och gissa ett ord med tre bokstäver."
-      ],
-      [
-        "Lek tillsammans",
-        "Turas om att svara och klappa stavelser."
+        "Lyssna på ledtråden. Hitta de tre bokstäverna bland fem val. På Lätt får du första bokstaven. På Medel och Svår börjar rutorna tomma. Du får försöka igen utan att blomman räknar fel."
       ]
     ]
   },
   "en": {
     "title": "About Language Play",
     "back": "Back to Language Play",
-    "intro": "Explore rhymes, words, syllables and the first or last sounds in words.",
+    "intro": "Open Game settings and choose your practice. Listen to the question. Press the audio button to listen again. Choose a picture or count. Use Next game to move on. Ask an adult for help if you need it. In counting activities, a hint may be available; after a correct answer, you can see the count and the word or sentence parts.",
     "sections": [
       [
-        "How to play",
-        "Open Game settings and choose an activity. Press the audio button and listen. Choose a picture or count words and syllables. Press Next to continue."
+        "Step by step",
+        "Follow the activities in the order shown. Use Next to continue."
       ],
       [
-        "Hints and answers",
-        "Show a hint if you need help. After a correct answer, the solution appears directly on the background. Counting activities also show the total."
+        "Mixed practice",
+        "Try different language activities. Read the question and listen before answering."
+      ],
+      [
+        "Recognise sounds",
+        "Listen to the sound. Choose the picture of what is making it."
+      ],
+      [
+        "Count words",
+        "Listen to the whole sentence. Tap once for each spoken word. Choose Check answer when you finish."
+      ],
+      [
+        "Clap syllables",
+        "Say the word slowly. Clap once for each syllable, tap the same number of times, then check your answer."
+      ],
+      [
+        "Put words together",
+        "Listen to two words. Choose the picture of the word they make together."
+      ],
+      [
+        "Remove a part",
+        "Listen to the whole word. Take away the part you hear and choose the picture of what remains."
+      ],
+      [
+        "Last sounds",
+        "Listen to the last sound in the word. Choose the picture whose name ends with the same sound."
+      ],
+      [
+        "Listening memory",
+        "Listen to the words and remember their order. Answer the question about a word's position."
+      ],
+      [
+        "Find rhymes",
+        "Listen to the word. Choose the picture whose name rhymes with it. Listen to the sounds, not the spelling."
+      ],
+      [
+        "First sounds",
+        "Listen to the first sound in the word. Choose the picture whose name starts with the same sound."
+      ],
+      [
+        "Find the different first sound",
+        "Two picture words start with the same sound. Choose the picture whose name starts with a different sound."
+      ],
+      [
+        "Listen – first",
+        "Listen to the words in order. Choose the picture of the word you heard first."
+      ],
+      [
+        "Listen – middle",
+        "Listen to the words in order. Choose the picture of the word you heard in the middle."
+      ],
+      [
+        "Listen – last",
+        "Listen to the words in order. Choose the picture of the word you heard last."
       ],
       [
         "Blomkampen beginner",
-        "Listen to a simple clue and guess a three-letter word."
-      ],
-      [
-        "Play together",
-        "Take turns answering and clapping syllables."
+        "Listen to the clue. Find the three letters among five choices. On Easy, the first letter is already shown. Choose an available level. You can try again without losing petals."
       ]
     ]
   },

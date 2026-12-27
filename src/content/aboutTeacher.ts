@@ -16,10 +16,81 @@ const rows = {
  saveTitle: ['Spara dina listor','Save your lists','Сачувај своје спискове','Listen speichern','Guardar las listas','保存列表','リストを保存する','목록 저장하기','Conserver vos listes'],
  save: ['Listorna sparas i webbläsaren på den här enheten. Använd export och import för säkerhetskopia eller för att flytta listor till en annan enhet. Lärarläget synkar inte listorna automatiskt mellan enheter.','Lists are saved in the browser on this device. Use export and import for a backup or to move lists to another device. Teacher mode does not automatically sync lists between devices.','Спискови се чувају у прегледачу на овом уређају. Користи извоз и увоз за резервну копију или пренос на други уређај. Нема аутоматске синхронизације између уређаја.','Listen werden im Browser auf diesem Gerät gespeichert. Nutze Export und Import zur Sicherung oder Übertragung auf ein anderes Gerät. Listen werden nicht automatisch zwischen Geräten synchronisiert.','Las listas se guardan en el navegador de este dispositivo. Usa exportar e importar para hacer una copia o trasladarlas a otro dispositivo. No se sincronizan automáticamente entre dispositivos.','列表保存在当前设备的浏览器中。可以导出备份，再导入到其他设备。教师模式不会自动在设备之间同步列表。','リストはこの端末のブラウザーに保存されます。エクスポートとインポートでバックアップや別の端末への移動ができます。端末間で自動的には同期されません。','목록은 이 기기의 브라우저에 저장돼요. 내보내기와 가져오기로 백업하거나 다른 기기로 옮길 수 있어요. 기기 간에 자동으로 동기화되지는 않아요.','Les listes sont enregistrées dans le navigateur de cet appareil. Utilisez l’export et l’import pour les sauvegarder ou les transférer. Elles ne sont pas synchronisées automatiquement entre appareils.'],
 } satisfies Record<string, string[]>;
+const teacherGuideSections: Record<'sv' | 'en', InfoCopy['sections']> = {
+  "sv": [
+    [
+      "Syfte och rekommenderad ålder",
+      "Språklekar tränar fonologisk medvetenhet: att uppmärksamma ordens ljud, stavelser och ordgränser innan eller tillsammans med läsinlärningen. Rekommenderad ingång är ungefär 4–8 år, med en vuxen som stöd för yngre barn. Äldre elever och nybörjare i svenska kan också ha nytta av lekarna. Utgå från elevens språkliga färdighet, inte ålder ensam."
+    ],
+    [
+      "Välj en lagom nivå",
+      "Börja med ljudigenkänning och välbekanta ord. Gå vidare till rim, ord- och stavelseuppdelning, första och sista ljud samt ljudsyntes när barnet är redo. I Nybörjare ger Lätt första bokstaven; Medel har tomma rutor och tydliga felval; Svår har ett ljud- eller formnära felval. Välj en tillgänglig nivå. Felval i Nybörjare räknas inte mot blomman. Barnet ska få lyckas utan tidspress."
+    ],
+    [
+      "Ljud och rim",
+      "Låt barnen först lyssna utan att se en vuxens svar. Exempel för muntlig övning: hundskall – hund; rim hus–mus; första ljudet i sol och säl är /s/; sista ljudet i sol och bil är /l/. I Börjar annorlunda har sol och säl samma första ljud, medan mus börjar annorlunda. Säg ljudet, inte bokstavens namn. Låt barnet motivera sitt val muntligt."
+    ],
+    [
+      "Ord, stavelser och ljudsyntes",
+      "Räkna ord i ”Jag ser en hund” (fyra ord). Klappa ba-nan (två stavelser). Sätt ihop sol + ros till solros; ta bort sol från solros så blir ros kvar. Ljuda /s/ /uː/ /l/ och säg sol. Exemplen är för undervisningen, inte en garanti att just dessa exempel slumpas fram i spelet. Låt eleverna använda ångra vid ett extra tryck och jämföra facit efteråt."
+    ],
+    [
+      "Lyssningsminne",
+      "Säg tre välbekanta ord, till exempel boll, katt, hus, och fråga vilket som kom först, i mitten eller sist. Börja med korta sekvenser och upprepa vid behov. Öka en svårighet i taget. Skilj minnesbelastning från okända ord."
+    ],
+    [
+      "Ett lektionspass på 10 minuter",
+      "Visa en gemensam uppgift i cirka två minuter. Låt eleverna öva i par eller enskilt i fem minuter. Avsluta med tre minuters muntlig reflektion: vilket ljud lyssnade du efter, hur många delar hörde du, vad hjälpte dig? I par turas eleverna om att styra spelet och förklara svaret."
+    ],
+    [
+      "Anpassning och observation",
+      "Kontrollera ljudet på enheten före lektionen, använd lugn miljö och ge tid för omlyssning. Om rösten saknas, läs frågan själv utan att visa facit. Vid språkinlärning: förklara okända bildord först och skilj ordförråd från ljudmedvetenhet. Notera vilka färdigheter eleven klarar själv, med stöd eller behöver öva mer. Använd inte spelet som ensamt underlag för diagnostik eller betyg."
+    ],
+    [
+      "Dela och följ upp",
+      "Lärarens QR-kod och elevlänk gäller den ordlista som delas. Kontrollera språk, ledtrådar och inställningar på elevens enhet. Dela en ny länk om du ändrar ordlistan. Använd export för säkerhetskopia. För Språklekar väljer eleven en tillgänglig lek och nivå på spelytan. Elevens delade yta visar inte lärarhandledningen."
+    ]
+  ],
+  "en": [
+    [
+      "Purpose and suggested age",
+      "Language Play develops phonological awareness: noticing sounds, syllables and word boundaries before and alongside learning to read. A suggested starting range is about ages 4–8, with adult support for younger children. Older pupils and learners of English may benefit as well. Choose activities according to language skills rather than age alone."
+    ],
+    [
+      "Choose an appropriate level",
+      "Begin with familiar sounds and words. Move on to rhymes, word and syllable counting, initial and final sounds, and blending where available. In Beginner, Easy shows the first letter. Select a level offered by the game. Incorrect letter choices do not cost petals in Beginner. Allow time to listen and try again."
+    ],
+    [
+      "Sounds and rhymes",
+      "Let pupils listen before giving any answer. Examples for spoken classroom practice: a barking sound – dog; cat–hat rhyme; sun and sock start with /s/; cat and hat end with /t/. In a different-first-sound task, sun and sock start alike, while dog starts differently. Say the speech sound, not the letter name. Ask pupils to explain their choices."
+    ],
+    [
+      "Words, syllables and word parts",
+      "Count the words in ‘I see a dog’ (four words). Clap ap-ple (two syllables). Put sun + flower together to make sunflower; remove sun from sunflower to leave flower. Blend /s/ /ʌ/ /n/ to make sun. These are classroom examples, not a promise that those exact questions appear in the game. Use undo if a pupil taps once too often, and compare the revealed answer afterwards."
+    ],
+    [
+      "Listening memory",
+      "Say three familiar words, for example ball, cat, house. Ask which came first, in the middle or last. Begin with short sequences and repeat if needed. Increase one difficulty at a time; distinguish unfamiliar vocabulary from memory demands."
+    ],
+    [
+      "A ten-minute lesson",
+      "Model an activity together for about two minutes. Let pupils practise in pairs or independently for five minutes. Finish with three minutes of oral reflection: which sound did you notice, how many parts did you hear, and what helped? In pairs, alternate between using the controls and explaining the answer."
+    ],
+    [
+      "Adaptation and observation",
+      "Check device audio before class. Use a quiet setting and allow replay. If no suitable voice is available, read the prompt aloud without revealing the answer. For language learners, explain unfamiliar picture words first and distinguish vocabulary knowledge from sound awareness. Note whether pupils respond independently, with support or need more practice. Do not use the game as a sole diagnostic or grading tool."
+    ],
+    [
+      "Sharing and follow-up",
+      "The teacher QR code and pupil link refer to the word list being shared. Check the languages, clues and settings on the pupil's device. Share a new link after editing the list. Export a backup. For Language Play, pupils choose an available activity and level on the game screen. The pupil's shared view does not display the teacher guide."
+    ]
+  ]
+};
 export function teacherInfo(language: ContentLanguage): InfoCopy & { open: string } {
  const index = languages.indexOf(language);
  const t = (key: keyof typeof rows) => rows[key][index] ?? rows[key][languages.indexOf('en')];
  return { title: t('title'), back: (aboutGame[language] ?? aboutGame.en).back, open: t('open'), intro: t('intro'), sections: [
   [t('createTitle'),t('create')], [t('settingsTitle'),t('settings')], [t('shareTitle'),t('share')], [t('saveTitle'),t('save')],
+  ...(language === 'sv' || language === 'en' ? teacherGuideSections[language] : []),
  ] };
 }

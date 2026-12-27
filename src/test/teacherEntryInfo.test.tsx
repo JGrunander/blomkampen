@@ -18,7 +18,10 @@ describe('teacher entry information and navigation', () => {
   fireEvent.click(screen.getByRole('button',{name:copy.title}));
   const dialog=screen.getByRole('dialog',{name:copy.title});
   expect(dialog).toHaveAttribute('lang',code);
-  expect(dialog.querySelectorAll('section')).toHaveLength(4);
+  expect(dialog.querySelectorAll('section')).toHaveLength(code === 'sv' || code === 'en' ? 12 : 4);
+  if (code === 'sv' || code === 'en') {
+   expect(screen.getByRole('heading', {name: code === 'sv' ? 'Ett lektionspass på 10 minuter' : 'A ten-minute lesson'})).toBeVisible();
+  }
   expect(change).toHaveBeenLastCalledWith(true);
   expect(screen.queryByRole('link',{name:copy.open})).toBeNull();
   fireEvent.keyDown(dialog,{key:'Escape'});
