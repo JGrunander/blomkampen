@@ -2,7 +2,8 @@
 // The only way to make Azure speech for Blomkampen.
 //   --check <orderId>   read-only: validate the order and show characters and cost
 //   --run <orderId>     make the clips and save them in the private audio repository
-// Owner decisions: at most 300 SEK a month (26 December 2026), 1 400 000 characters (27 December). Azure has no hard stop
+// Owner decisions: at most 300 SEK a month (26 December 2026), 1 400 000 characters (27 December), and 600 SEK
+// in December 2026 only, for every clue in Swedish and English (27 December, 14.31). Azure has no hard stop
 // of its own for pay-as-you-go, so characters are counted and reserved here, in the
 // private ledger, BEFORE anything is sent. A reservation is never given back.
 const fs = require('node:fs');
@@ -11,6 +12,8 @@ const { createHash } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 
 const MONTHLY_CHARACTERS = 1400000; // about 280 SEK with VAT at 15 USD per million
+const RAISED_MONTHS = { '2026-12': 2900000 }; // about 580 SEK, never more than 600
+const limitFor = month => Object.hasOwn(RAISED_MONTHS, month) ? RAISED_MONTHS[month] : MONTHLY_CHARACTERS;
 const TRIAL = 10, BATCH = 25, MAX_ORDER = 1000, MAX_TEXT = 300;
 const PRIVATE = 'JGrunander/blomkampen-audio', BRANCH = 'audio/azure';
 const FORMAT = 'audio-24khz-96kbitrate-mono-mp3';
@@ -35,8 +38,9 @@ function ssml({ voice, text, say }) {
   const spoken = text.split(/\s*…\s*/).map(part => speakWords(part, say)).join('<break time="450ms"/>');
   return `<speak version="1.0" xml:lang="${locale}" xmlns="http://www.w3.org/2001/10/synthesis"><voice name="${name}"><prosody rate="${rate}">${spoken}</prosody></voice></speak>`;
 }
-// Azure bills most of the markup too. Count all of it, so the estimate is never too low.
-const cost = clip => [...ssml(clip)].length;
+// Azure bills the text and all markup except the <speak> and <voice> tags
+// (learn.microsoft.com, Text to speech overview, Billable characters).
+const cost = clip => [...ssml(clip).replace(/<\/?(?:speak|voice)\b[^>]*>/g, '')].length;
 
 function readOrder(value, id) {
   demand(value?.orderId === id && Array.isArray(value.clips) && value.clips.length > 0 && value.clips.length <= MAX_ORDER, 'Invalid audio order');
@@ -60,7 +64,7 @@ function readLedger(text) {
     Object.entries(ledger.months).every(([month, used]) => /^\d{4}-\d{2}$/.test(month) && Number.isSafeInteger(used) && used >= 0), 'Unreadable cost ledger; nothing made');
   return ledger;
 }
-function reserve(ledger, month, clips, limit = MONTHLY_CHARACTERS) {
+function reserve(ledger, month, clips, limit = limitFor(month)) {
   const used = ledger.months[month] ?? 0, next = used + clips.reduce((sum, clip) => sum + cost(clip), 0);
   demand(next <= limit, `Monthly cost stop: ${used} of ${limit} characters used, this would make ${next}`);
   return { ...ledger, months: { ...ledger.months, [month]: next } };
@@ -76,7 +80,7 @@ function checkAudio(bytes, clip) {
 
 // store: { read(name) -> Buffer|null, save({name: Buffer}, message) }. save must be durable
 // when it returns, and must fail if somebody else has changed the store.
-async function run({ orderId, clips, store, speak, now = () => new Date(), limit = MONTHLY_CHARACTERS, log = console.log }) {
+async function run({ orderId, clips, store, speak, now = () => new Date(), limit, log = console.log }) {
   const folder = clip => 'azure/' + VOICES[clip.voice].locale + '/' + clip.id;
   const missing = clips.filter(clip => {
     const saved = store.read(folder(clip) + '.json');
@@ -148,7 +152,7 @@ async function main([mode, orderId], env = process.env) {
   const file = path.resolve(__dirname, '../content/audio-orders', orderId + '.json');
   const clips = readOrder(JSON.parse(fs.readFileSync(file, 'utf8')), orderId);
   const characters = clips.reduce((sum, clip) => sum + cost(clip), 0);
-  console.log(JSON.stringify({ orderId, clips: clips.length, characters, monthlyLimit: MONTHLY_CHARACTERS }));
+  console.log(JSON.stringify({ orderId, clips: clips.length, characters, monthlyLimit: limitFor(new Date().toISOString().slice(0, 7)) }));
   if (mode === '--check') return;
   demand(env.GITHUB_REPOSITORY === 'JGrunander/blomkampen' && env.GITHUB_REF === 'refs/heads/main', 'Audio is made only by the workflow on main');
   demand(env.AUDIO_TOKEN, 'Missing private storage access');
@@ -157,4 +161,4 @@ async function main([mode, orderId], env = process.env) {
   console.log(JSON.stringify(await run({ orderId, clips, store, speak })));
 }
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { MONTHLY_CHARACTERS, TRIAL, VOICES, azure, checkAudio, cost, gitStore, readLedger, readOrder, reserve, run, ssml };
+module.exports = { MONTHLY_CHARACTERS, limitFor, TRIAL, VOICES, azure, checkAudio, cost, gitStore, readLedger, readOrder, reserve, run, ssml };
