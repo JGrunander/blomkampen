@@ -1,4 +1,5 @@
 import { objectSound } from "./objectSoundPlay";
+import { soundRoundStage } from "./soundRoundQueue";
 import { soundPlayIllustration } from "./soundPlayPictureBank";
 import { soundPlayWordPictureIds } from "./soundPlayWordPictureIds";
 import { soundPictureContrastKey, type SoundPlayRound } from "./swedishSoundPlayWords";
@@ -23,7 +24,8 @@ export function inNewStyle(language: ContentLanguage, round: SoundPlayRound): bo
   if (language !== "sv" && language !== "en") return true;
   const [question, , options, meta] = round;
   if (meta?.taps) return true;
-  if (meta?.clip) return options.every(name => hasNewSoundPicture(language, name));
+  // Ljuda ihop has recordings too, but its choices are ordinary words.
+  if (meta?.clip && soundRoundStage(round) === "listen") return options.every(name => hasNewSoundPicture(language, name));
   // On the letter cards the picture belongs to the question.
   if (meta?.stage === "letter") return hasNewPicture(language, question);
   return options.every(word => hasNewPicture(language, word));

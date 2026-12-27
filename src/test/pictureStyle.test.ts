@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it } from "vitest";
 import { inNewStyle, shownRounds } from "@/content/pictureStyle";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
+import { soundRoundStage } from "@/content/soundRoundQueue";
 import { soundPlayIllustration } from "@/content/soundPlayPictureBank";
 import { soundPlayWordPictureIds } from "@/content/soundPlayWordPictureIds";
 
@@ -10,11 +11,11 @@ afterEach(() => localStorage.setItem(KEY, "1"));
 
 for (const language of ["sv", "en"] as const) {
   it(`${language}: players only see pictures in the decided style, and no exercise is empty`, () => {
-    for (const mode of ["rhyme", "compounds", "removePart", "onset", "oddOnset", "ending", "memory", "letter", "readWord", "course", "all"] as const) {
+    for (const mode of ["rhyme", "compounds", "removePart", "onset", "oddOnset", "ending", "phonemes", "memory", "letter", "readWord", "course", "all"] as const) {
       const shown = shownRounds(language, playableSoundRounds(language, mode));
       expect(shown.length, mode).toBeGreaterThan(8);
       for (const [question, answer, options, meta] of shown) {
-        if (meta?.taps || meta?.clip) continue;
+        if (meta?.taps || soundRoundStage([question, answer, options, meta]) === "listen") continue;
         expect(options).toContain(answer);
         for (const word of meta?.stage === "letter" ? [question] : options) {
           const id = soundPlayWordPictureIds[language][word];
