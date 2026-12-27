@@ -2,7 +2,7 @@
 // The only way to make Azure speech for Blomkampen.
 //   --check <orderId>   read-only: validate the order and show characters and cost
 //   --run <orderId>     make the clips and save them in the private audio repository
-// Owner decision 26 December 2026: at most 300 SEK a month. Azure has no hard stop
+// Owner decisions: at most 300 SEK a month (26 December 2026), 1 400 000 characters (27 December). Azure has no hard stop
 // of its own for pay-as-you-go, so characters are counted and reserved here, in the
 // private ledger, BEFORE anything is sent. A reservation is never given back.
 const fs = require('node:fs');
@@ -10,7 +10,7 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const { execFileSync } = require('node:child_process');
 
-const MONTHLY_CHARACTERS = 1000000; // about 200 SEK with VAT at 15 USD per million
+const MONTHLY_CHARACTERS = 1400000; // about 280 SEK with VAT at 15 USD per million
 const TRIAL = 10, BATCH = 25, MAX_ORDER = 1000, MAX_TEXT = 300;
 const PRIVATE = 'JGrunander/blomkampen-audio', BRANCH = 'audio/azure';
 const FORMAT = 'audio-24khz-96kbitrate-mono-mp3';

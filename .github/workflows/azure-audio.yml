@@ -1,9 +1,13 @@
 name: Azure audio (monthly cost stop)
 
-# The only way to make Azure speech. Started by hand or by ChatGPT, from main.
+# The only way to make Azure speech. Started from main, by hand or when a reviewed voice
+# order (azure-<language>-auto-<number>) has been merged by the central publication.
 # scripts/azure-audio.cjs reserves the characters before anything is sent and
-# refuses above the monthly limit (owner decision 26 December 2026: 300 SEK).
+# refuses above the monthly limit (owner decisions 26 and 27 December 2026: 300 SEK, 1 400 000 characters).
 on:
+  push:
+    branches: [main]
+    paths: ['content/audio-orders/azure-*-auto-*.json']
   workflow_dispatch:
     inputs:
       order:
@@ -32,7 +36,16 @@ jobs:
           node-version: '22'
       - run: node --test scripts/azure-audio.test.cjs
       - name: Make the missing clips
-        run: node scripts/azure-audio.cjs --run "$ORDER"
+        # An order is safe to run again: finished clips are never made twice. After a merge
+        # every automatic order is checked, so that one that was stopped earlier is finished.
+        run: |
+          if [ -n "$ORDER" ]; then node scripts/azure-audio.cjs --run "$ORDER"; exit; fi
+          failed=0
+          for file in content/audio-orders/azure-*-auto-*.json; do
+            [ -e "$file" ] || continue
+            node scripts/azure-audio.cjs --run "$(basename "$file" .json)" || failed=1
+          done
+          exit $failed
         env:
           ORDER: ${{ inputs.order }}
           AZURE_KEY: ${{ secrets.AZURE_SPEECH_KEY }}

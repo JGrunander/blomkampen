@@ -1,0 +1,26 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { plan, readable } = require('./voice-intake.cjs');
+const { cost } = require('./azure-audio.cjs');
+const base = { facts: { sv: ['sol', 'Solen skiner.', 'sol.', 'måne'], en: ['sun'] }, recorded: new Set(['sv:måne']), ordered: new Set(), budget: 100000 };
+
+test('orders each missing text once, with the decided voices', () => {
+  const { orders, characters } = plan(base);
+  assert.deepEqual(orders.map(order => [order.orderId, order.clips.map(clip => clip.text + '/' + clip.voice)]),
+    [['azure-sv-auto-001', ['sol/sofie', 'Solen skiner./sofie']], ['azure-en-auto-001', ['sun/sonia']]]);
+  assert.equal(characters, orders.flatMap(order => order.clips).reduce((sum, clip) => sum + cost(clip), 0));
+  assert.deepEqual(plan({ ...base, ordered: new Set(['sv:sol', 'sv:solen skiner.', 'en:sun']) }).orders, []);
+  assert.equal(plan({ ...base, numbers: { sv: 4 } }).orders[0].orderId, 'azure-sv-auto-005');
+});
+test('never plans for more than the characters it was given', () => {
+  const one = cost({ text: 'sol', voice: 'sofie' });
+  const { orders, characters } = plan({ ...base, budget: one });
+  assert.equal(orders.flatMap(order => order.clips).length, 1);
+  assert(characters <= one);
+  assert.throws(() => plan({ ...base, budget: NaN }));
+});
+test('leaves digits and signs to a person', () => {
+  assert(readable('Vad rimmar på?') && readable("don't") && !readable('4 katter') && !readable('a + b') && !readable('<break/>'));
+  assert.deepEqual(plan({ ...base, facts: { sv: ['3 + 4'], en: [] } }), { orders: [], skipped: ['sv: 3 + 4'], characters: 0 });
+});

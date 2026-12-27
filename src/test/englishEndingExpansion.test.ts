@@ -1,3 +1,4 @@
+import { englishGrowth } from "./englishAdditionsGrowth";
 import {expect,it} from 'vitest';
 import {readFileSync} from 'node:fs';
 import source from '@/content/englishListeningPath.json';
@@ -21,6 +22,6 @@ it('checks silent letters, clusters and audible endings with explicit sound orac
  expect(f.horse).toBe('s');expect(f.fox).toBe('s');expect(f.egg).toBe('g');
  expect(f.toothbrush).toBe('ʃ');expect(f.jellyfish).toBe('ʃ');expect(f.crocodile).toBe('l');expect(f.elephant).toBe('t');
  for(const [,answer,options]of playableSoundRounds('en','ending')) for(const wrong of options.filter(w=>w!==answer))expect(f[wrong]).not.toBe(f[answer]);
- expect(new Set(playableSoundRounds('en','all').map(soundRoundIdentity)).size).toBe(2126);
+ expect(new Set(playableSoundRounds('en','all').map(soundRoundIdentity)).size).toBe(2126 + englishGrowth);
  expect(playableSoundRounds('en','memory')).toHaveLength(5306);
 });

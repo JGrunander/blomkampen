@@ -1,9 +1,10 @@
 import type {ContentLanguage} from "./validation";
 import type {SoundPlayRound} from "./swedishSoundPlayWords";
 import {recordedEffect} from "@/utils/privateAudio";
+import additions from "./objectSoundAdditions.json";
 
 // Stable concept order: names are localized explicitly, never inferred from pictures.
-const concepts = [
+const reviewedConcepts = [
   ["knock", "🚪"], ["phone", "☎️"], ["piano", "🎹"], ["drum", "🥁"],
   ["clock", "⏰"], ["flute", "🪈"], ["siren", "🚑"], ["engine", "🏍️"],
   ["rain", "🌧️"], ["guitar", "🎸"], ["ticking", "🕰️"], ["dog", "🐕"],
@@ -97,6 +98,10 @@ const concepts = [
   ["baby-crying", "👶"],
   ["church-bell", "⛪"],
 ] as const;
+// Later effects are plain rows in objectSoundAdditions.json, approved by the owner in his sound list.
+type AddedSound = { clip: string; symbol: string; sv: string; en: string; distractors: [string, string]; alike: string[] };
+const added = additions as unknown as AddedSound[];
+const concepts: readonly (readonly [string, string])[] = [...reviewedConcepts, ...added.map(row => [row.clip, row.symbol] as const)];
 // Household and faint scratching sounds were too hard for children and have no recording in the
 // build any more (owner decision 26 December): fridge, coffee-maker, kettle, frying, whisk, toaster, cutlery, opening-can, pouring-milk, chopping, washing-machine, washing-hands, chalkboard, pencil-writing, book-pages, blocks.
 const BUNDLED = concepts.findIndex(([clip]) => clip === "airplane");
@@ -119,6 +124,7 @@ const labels: Record<ContentLanguage, string[]> = {
   ja: ["ドア","電話","ピアノ","太鼓","目覚まし時計","フルート","救急車","オートバイ","雨","ギター","時計","犬","吹雪","猫", "牛", "羊", "馬", "アヒル", "鳥", "海", "鍵", "拍手", "ハチ"],
   ko: ["문","전화기","피아노","북","알람 시계","플루트","구급차","오토바이","비","기타","시계","개","눈보라","고양이", "소", "양", "말", "오리", "새", "바다", "열쇠", "박수", "벌"],
 };
+for (const row of added) { labels.sv.push(row.sv); labels.en.push(row.en); }
 export const objectSoundCopy: Record<ContentLanguage, {mode: string; play: string; question: string; error: string; muted: string}> = {
   sv: {mode:"Lyssna på ljud",play:"Hör ljudet",question:"Vad hör du?",error:"Ljudet kunde inte spelas. Tryck på Hör ljudet igen.",muted:"Ljudet är avstängt. Slå på ljudet och tryck på Hör ljudet igen."},
   en: {mode:"Recognise sounds",play:"Hear the sound",question:"What can you hear?",error:"The sound could not play. Press Hear the sound again.",muted:"Sound is off. Turn it on and press Hear the sound again."},
@@ -245,8 +251,9 @@ const distractorClips: Record<string, readonly [string, string]> = {
   rain: ["dog", "guitar"],
   knock: ["cow", "flute"],
 };
+for (const row of added) distractorClips[row.clip] = row.distractors;
 // Apply exclusions between every pair, including the two wrong answers.
-const confusable = [
+const confusable: string[][] = [
   ["phone", "clock", "siren"], ["engine", "bee"], ["clap", "drum"],
   ["flute", "bird"], ["guitar", "piano"], ["keys", "phone", "clock"],
   ["bird", "duck", "goose", "hen", "rooster", "pigeon", "owl", "cricket", "mouse-animal", "frog", "crow", "cuckoo", "seagull", "turkey", "monkey"],
@@ -269,8 +276,9 @@ const confusable = [
     "whisk", "cutlery", "toaster", "opening-can", "popcorn", "fridge",
     "woodpecker", "bouncing-ball", "maracas", "leaves"],
 ];
+const alikeAdded = (a: string, b: string) => added.some(row => row.clip === a && row.alike.includes(b));
 function compatible(a: string, b: string) {
-  return a !== b && !confusable.some(group => group.includes(a) && group.includes(b));
+  return a !== b && !alikeAdded(a, b) && !alikeAdded(b, a) && !confusable.some(group => group.includes(a) && group.includes(b));
 }
 function chooseOthers(clip: string, pool: string[], uses: Map<string, number>, random: () => number) {
   const candidates = shuffled(pool.filter(other => compatible(clip, other)), random)

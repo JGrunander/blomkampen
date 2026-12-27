@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { existsSync } from "node:fs";
+import additions from "../content/objectSoundAdditions.json";
 import privateAudio from "../../content/audio/private-audio.json";
 import type { ContentLanguage } from "../content/validation";
 
@@ -24,8 +25,8 @@ const symbolUntilPicture = ["saxophone", "sneeze", "snoring", "baby-crying", "ch
 describe("sounds from the private archive", () => {
   for (const language of ["sv", "en"] as ContentLanguage[]) it(`${language}: every recording has a name, a picture and distinct answers`, () => {
     const names = play.objectSoundRounds(language).map(round => round[1]);
-    expect(names).toHaveLength(81);
-    expect(new Set(names).size).toBe(81);
+    expect(names).toHaveLength(81 + additions.length);
+    expect(new Set(names).size).toBe(81 + additions.length);
     const clips = new Set(play.objectSoundRounds(language).map(round => round[3]?.clip));
     for (const effect of effects) {
       expect(clips.has(effect), effect).toBe(true);
