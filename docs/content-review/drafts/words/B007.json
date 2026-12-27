@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B007-words",
+  "planPackage": "B007",
+  "category": "vocabulary",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B007-mat.json",
+    "blob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "entries": [],
+  "wordPairs": [
+    {
+      "svEntryId": "legacy.sv.0125",
+      "enEntryId": "legacy.en.0125",
+      "swedishWord": "SMÖRGÅS",
+      "englishWord": "SANDWICH",
+      "disposition": "already-delivered-B006",
+      "canonicalEnglishId": "legacy.en.0125",
+      "reason": "Båda orden finns i main. Navets SAKNAS betyder inte att ett nytt svenskt ord behövs. Bevara ordformer och alla befintliga varianter; Claude samordnar paren.",
+      "existingEntries": [
+        {
+          "entryId": "legacy.sv.0125",
+          "conceptId": "legacy.sv.0125",
+          "word": "SMÖRGÅS",
+          "difficulty": "hard",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "En brödskiva med pålägg, till exempel ost eller skinka.",
+          "translationEntryIds": {
+            "en": "legacy.en.0125",
+            "sr": "legacy.sr.0125",
+            "fr": "extension.fr.sv.0125",
+            "de": "shared.food.legacy.sv.0125.de",
+            "es": "shared.food.legacy.sv.0125.es"
+          },
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+          }
+        },
+        {
+          "entryId": "legacy.en.0125",
+          "conceptId": "legacy.sv.0125",
+          "word": "SANDWICH",
+          "difficulty": "hard",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "Bread with a filling, such as cheese or ham, usually between two slices.",
+          "translationEntryIds": {
+            "sv": "legacy.sv.0125",
+            "sr": "legacy.sr.0125",
+            "fr": "extension.fr.sv.0125",
+            "de": "shared.food.legacy.sv.0125.de",
+            "es": "shared.food.legacy.sv.0125.es"
+          },
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+          }
+        }
+      ],
+      "relatedB006": {
+        "ref": "drafts/words/B006",
+        "head": "cd17b32b64c228fac4620cce33cefbf055a44afa",
+        "path": "docs/content-review/drafts/words/B006.json",
+        "blob": "c173112d3a22166a3661345ae01a6613ea45c7a9"
+      }
+    },
+    {
+      "svEntryId": "legacy.sv.0123",
+      "enEntryId": "legacy.en.0588",
+      "swedishWord": "PANNKAKA",
+      "englishWord": "PANCAKE",
+      "disposition": "existing-variant-no-new-word",
+      "canonicalEnglishId": "legacy.en.0123",
+      "reason": "Båda orden finns i main. Navets SAKNAS betyder inte att ett nytt svenskt ord behövs. Bevara ordformer och alla befintliga varianter; Claude samordnar paren.",
+      "existingEntries": [
+        {
+          "entryId": "legacy.sv.0123",
+          "conceptId": "legacy.sv.0123",
+          "word": "PANNKAKA",
+          "difficulty": "easy",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "En tunn, platt maträtt som gräddas av smet i en panna.",
+          "translationEntryIds": {
+            "en": "legacy.en.0123",
+            "sr": "legacy.sr.0123",
+            "fr": "extension.fr.sv.0123",
+            "de": "shared.food.legacy.sv.0123.de",
+            "es": "shared.food.legacy.sv.0123.es"
+          },
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+          }
+        },
+        {
+          "entryId": "legacy.en.0588",
+          "conceptId": "legacy.variant.legacy.en.0588",
+          "word": "PANCAKE",
+          "difficulty": "easy",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "A flat food made by cooking a thin mixture in a pan.",
+          "translationEntryIds": {
+            "fr": "extension.fr.sv.0123",
+            "sv": "legacy.sv.0123"
+          },
+          "supportCluesFromEntryId": "legacy.en.0123",
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-01.json",
+            "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+          }
+        }
+      ],
+      "relatedB006": {
+        "ref": "drafts/clues/en/B006",
+        "head": "f50ba43ec73985506380a219fa0c973c792e7215",
+        "path": "docs/content-review/drafts/clues/en/B006.json",
+        "blob": "39488c3eefd30d0d40b74fdf43315d4af938b9dd"
+      }
+    },
+    {
+      "svEntryId": "legacy.sv.0126",
+      "enEntryId": "legacy.en.0589",
+      "swedishWord": "JORDGUBBE",
+      "englishWord": "STRAWBERRY",
+      "disposition": "existing-variant-no-new-word",
+      "canonicalEnglishId": "legacy.en.0126",
+      "reason": "Båda orden finns i main. Navets SAKNAS betyder inte att ett nytt svenskt ord behövs. Bevara ordformer och alla befintliga varianter; Claude samordnar paren.",
+      "existingEntries": [
+        {
+          "entryId": "legacy.sv.0126",
+          "conceptId": "shared-game.strawberry",
+          "word": "JORDGUBBE",
+          "difficulty": "hard",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "Ett ofta rött bär med små fröliknande prickar på ytan.",
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+          }
+        },
+        {
+          "entryId": "legacy.en.0589",
+          "conceptId": "legacy.variant.legacy.en.0589",
+          "word": "STRAWBERRY",
+          "difficulty": "hard",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "A fruit that is often red, with tiny seed-like dots on its surface.",
+          "supportCluesFromEntryId": "legacy.en.0126",
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-01.json",
+            "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+          }
+        }
+      ],
+      "relatedB006": {
+        "ref": "drafts/clues/en/B006",
+        "head": "f50ba43ec73985506380a219fa0c973c792e7215",
+        "path": "docs/content-review/drafts/clues/en/B006.json",
+        "blob": "39488c3eefd30d0d40b74fdf43315d4af938b9dd"
+      }
+    },
+    {
+      "svEntryId": "legacy.sv.0125",
+      "enEntryId": "legacy.en.0591",
+      "swedishWord": "SMÖRGÅS",
+      "englishWord": "SANDWICH",
+      "disposition": "existing-variant-no-new-word",
+      "canonicalEnglishId": "legacy.en.0125",
+      "reason": "Båda orden finns i main. Navets SAKNAS betyder inte att ett nytt svenskt ord behövs. Bevara ordformer och alla befintliga varianter; Claude samordnar paren.",
+      "existingEntries": [
+        {
+          "entryId": "legacy.sv.0125",
+          "conceptId": "legacy.sv.0125",
+          "word": "SMÖRGÅS",
+          "difficulty": "hard",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "En brödskiva med pålägg, till exempel ost eller skinka.",
+          "translationEntryIds": {
+            "en": "legacy.en.0125",
+            "sr": "legacy.sr.0125",
+            "fr": "extension.fr.sv.0125",
+            "de": "shared.food.legacy.sv.0125.de",
+            "es": "shared.food.legacy.sv.0125.es"
+          },
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+          }
+        },
+        {
+          "entryId": "legacy.en.0591",
+          "conceptId": "legacy.variant.legacy.en.0591",
+          "word": "SANDWICH",
+          "difficulty": "hard",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "Bread with a filling, such as cheese or ham, usually between two slices.",
+          "translationEntryIds": {
+            "fr": "extension.fr.sv.0125",
+            "sv": "legacy.sv.0125"
+          },
+          "supportCluesFromEntryId": "legacy.en.0125",
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-01.json",
+            "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+          }
+        }
+      ],
+      "relatedB006": {
+        "ref": "drafts/words/B006",
+        "head": "cd17b32b64c228fac4620cce33cefbf055a44afa",
+        "path": "docs/content-review/drafts/words/B006.json",
+        "blob": "c173112d3a22166a3661345ae01a6613ea45c7a9"
+      }
+    }
+  ],
+  "reviewSummary": {
+    "navMissingSwedish": 4,
+    "alreadyDeliveredPair": 1,
+    "existingVariants": 3,
+    "newEntries": 0
+  }
+}
