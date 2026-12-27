@@ -19,6 +19,8 @@ export const swedishPracticeModes = [
   { value: "oddOnset", label: "Vilket ord börjar annorlunda?" },
   { value: "ending", label: "Sista ljudet" },
   { value: "phonemes", label: "Ljuda ihop" },
+  { value: "letter", label: "Hitta bokstaven" },
+  { value: "readWord", label: "Läs ordet" },
   { value: "memory", label: "Separat lek · Lyssningsminne" },
 ] as const;
 
