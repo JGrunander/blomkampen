@@ -321,16 +321,18 @@
   margin-right: -2px;
 }
 
-.parklek-title span:nth-child(1){ color:#6BCB77; }
-.parklek-title span:nth-child(2){ color:#FFD93D; }
-.parklek-title span:nth-child(3){ color:#FF6B6B; }
-.parklek-title span:nth-child(4){ color:#4D96FF; }
-.parklek-title span:nth-child(5){ color:#C77DFF; }
-.parklek-title span:nth-child(6){ color:#FF9F68; }
-.parklek-title span:nth-child(7){ color:#6BCB77; }
-.parklek-title span:nth-child(8){ color:#FF6B6B; }
-.parklek-title span:nth-child(9){ color:#4D96FF; }
-.parklek-title span:nth-child(10){ color:#C77DFF; }
+.parklek-title span:nth-child(10n+1){ color:#6BCB77; }
+.parklek-title span:nth-child(10n+2){ color:#FFD93D; }
+.parklek-title span:nth-child(10n+3){ color:#FF6B6B; }
+.parklek-title span:nth-child(10n+4){ color:#4D96FF; }
+.parklek-title span:nth-child(10n+5){ color:#C77DFF; }
+.parklek-title span:nth-child(10n+6){ color:#FF9F68; }
+.parklek-title span:nth-child(10n+7){ color:#6BCB77; }
+.parklek-title span:nth-child(10n+8){ color:#FF6B6B; }
+.parklek-title span:nth-child(10n+9){ color:#4D96FF; }
+.parklek-title span:nth-child(10n+10){ color:#C77DFF; }
+/* The space between two words, so that LANGUAGE PLAY reads as two words. */
+.parklek-title span.title-space { width: .26em; }
 
 @keyframes subtleFloat {
   0%,100% { transform: translateY(0px); }

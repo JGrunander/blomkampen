@@ -11,7 +11,7 @@ export function GameAbout({ language, soundPlay = false }: {
  const titleRef = usePortraitTitleFit<HTMLHeadingElement>(title, soundPlay);
  return <div className="parklek-title game-about-trigger game-about-title">
   <h1 ref={titleRef} aria-label={title}>
-   {Array.from(title).map((ch,i) => <span key={i} aria-hidden="true">{ch}</span>)}
+   {Array.from(title).map((ch,i) => <span key={i} aria-hidden="true" className={ch === ' ' ? 'title-space' : undefined}>{ch}</span>)}
   </h1>
  </div>;
 }
