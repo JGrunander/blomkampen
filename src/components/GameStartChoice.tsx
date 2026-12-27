@@ -1,6 +1,8 @@
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
+import posterSv from '@/assets/om-spelet/om-sv-film-game.webp';
+import posterEn from '@/assets/om-spelet/om-en-film-game.webp';
 import { WordGameDemo, wordGameDemoLabel } from './WordGameDemo';
 import type { ContentLanguage } from '@/content/validation';
 
@@ -8,8 +10,8 @@ export type StartGame = 'word' | 'sound';
 export const START_CHOICE_KEY = 'blomkampen.startChoice.v1';
 type Copy = { title: string; description: string; young: string; older: string; soundHelp: string; word: string; wordHelp: string; suggested: string; remember: string };
 const copies: Record<string, Copy> = {
-  sv: { title: 'Hur gammal är du?', description: 'Välj hur du vill börja. Du kan alltid byta spel i kategorimenyn.', young: 'Under 7 år', older: '7 år eller äldre', soundHelp: 'Lyssna och välj. Börja med enklare lekar.', word: 'Blomkampen Lätt', wordHelp: 'Gissa ord med bokstäver.', suggested: 'Förslag för dig', remember: 'Kom ihåg mitt spelval på den här enheten' },
-  en: { title: 'How old are you?', description: 'Choose where to start. You can always switch games in the category menu.', young: 'Under 7', older: '7 or older', soundHelp: 'Listen and choose. Start with easier activities.', word: 'Bloombattle Easy', wordHelp: 'Guess words with letters.', suggested: 'Suggested for you', remember: 'Remember my game choice on this device' },
+  sv: { title: 'Hur gammal är du?', description: 'Välj hur du vill börja. Du kan alltid byta spel i kategorimenyn.', young: 'Under 7 år', older: '7 år eller äldre', soundHelp: 'Lyssna och välj. Börja med enklare lekar.', word: 'Blomkampen Lätt', wordHelp: 'Gissa ord med bokstäver.', suggested: 'Förslag för dig', remember: 'Visa inte igen på den här enheten' },
+  en: { title: 'How old are you?', description: 'Choose where to start. You can always switch games in the category menu.', young: 'Under 7', older: '7 or older', soundHelp: 'Listen and choose. Start with easier activities.', word: 'Bloombattle Easy', wordHelp: 'Guess words with letters.', suggested: 'Suggested for you', remember: 'Don’t show this again on this device' },
   fi: { title: 'Kuinka vanha olet?', description: 'Valitse peli. Voit vaihtaa peliä luokkavalikosta.', young: 'Alle 7 vuotta', older: '7 vuotta tai vanhempi', soundHelp: 'Kuuntele ja valitse. Aloita helpoista leikeistä.', word: 'Blomkampen – Helppo', wordHelp: 'Arvaa sanoja kirjaimilla.', suggested: 'Ehdotus sinulle', remember: 'Muista pelivalintani tällä laitteella' },
   nb: { title: 'Hvor gammel er du?', description: 'Velg hvor du vil begynne. Du kan bytte spill i kategorimenyen.', young: 'Under 7 år', older: '7 år eller eldre', soundHelp: 'Lytt og velg. Begynn med enklere leker.', word: 'Blomkampen – Lett', wordHelp: 'Gjett ord med bokstaver.', suggested: 'Forslag til deg', remember: 'Husk spillvalget mitt på denne enheten' },
   da: { title: 'Hvor gammel er du?', description: 'Vælg, hvor du vil begynde. Du kan skifte spil i kategorimenuen.', young: 'Under 7 år', older: '7 år eller ældre', soundHelp: 'Lyt og vælg. Begynd med lettere lege.', word: 'Blomkampen – Let', wordHelp: 'Gæt ord med bogstaver.', suggested: 'Forslag til dig', remember: 'Husk mit spilvalg på denne enhed' },
@@ -21,6 +23,27 @@ const copies: Record<string, Copy> = {
   ja: { title: 'なんさいですか？', description: 'はじめるゲームをえらぼう。カテゴリーのメニューでいつでもかえられるよ。', young: '7さいみまん', older: '7さいいじょう', soundHelp: 'きいて、えらぼう。やさしいあそびからはじめよう。', word: 'Blomkampen – かんたん', wordHelp: 'もじをえらんで、ことばをあてよう。', suggested: 'おすすめ', remember: 'このたんまつでゲームのえらびかたをおぼえる' },
   ko: { title: '몇 살인가요?', description: '시작할 게임을 골라요. 분류 메뉴에서 언제든 바꿀 수 있어요.', young: '7세 미만', older: '7세 이상', soundHelp: '듣고 골라요. 쉬운 놀이부터 시작해요.', word: 'Blomkampen – 쉬움', wordHelp: '글자를 골라 낱말을 맞혀요.', suggested: '추천해요', remember: '이 기기에서 선택한 게임 기억하기' },
 };
+
+/** The most complete film, playable here without leaving the choice. */
+const films: Partial<Record<ContentLanguage, { video: string; poster: string; title: string; help: string }>> = {
+  sv: { video: 'blomkampen-demo.mp4', poster: posterSv, title: 'Se filmen först', help: 'Så fungerar hela spelet' },
+  en: { video: 'blomkampen-demo.mp4', poster: posterEn, title: 'Watch the film first', help: 'How the whole game works' },
+};
+function StartFilm({ film }: { film: NonNullable<(typeof films)[ContentLanguage]> }) {
+  const [playing, setPlaying] = useState(false);
+  if (playing) return <video controls autoPlay playsInline aria-label={film.title} poster={film.poster}
+    src={`${import.meta.env.BASE_URL}${film.video}`} className="mb-5 aspect-video w-full rounded-2xl bg-[#fff8ed]" />;
+  return <button type="button" onClick={() => setPlaying(true)}
+    className="mb-5 flex w-full items-center gap-4 rounded-3xl border-[3px] border-purple-100 bg-white p-3 text-left shadow-sm hover:border-purple-300 focus-visible:outline focus-visible:outline-4 focus-visible:outline-purple-500">
+    <span className="relative block aspect-video w-32 shrink-0 overflow-hidden rounded-2xl sm:w-44">
+      <img src={film.poster} alt="" className="h-full w-full object-cover object-top" />
+      <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-purple-950/10">
+        <span className="grid h-11 w-11 place-items-center rounded-full bg-purple-800 text-white shadow-lg"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+      </span>
+    </span>
+    <span><strong className="block text-lg leading-tight">{film.title}</strong><span className="mt-1 block text-base">{film.help}</span></span>
+  </button>;
+}
 
 export function readStartChoice(): StartGame | null {
   try {
@@ -38,9 +61,11 @@ export default function GameStartChoice({ language, onChoose, onOpenChange }: {
   const [age, setAge] = useState<'young' | 'older' | null>(null);
   const [remember, setRemember] = useState(false);
   const initialized = useRef(false);
+  const firstAge = useRef<HTMLButtonElement>(null);
   const chooseRef = useRef(onChoose);
   chooseRef.current = onChoose;
   const copy = copies[language] ?? copies.en;
+  const film = films[language];
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
@@ -60,17 +85,18 @@ export default function GameStartChoice({ language, onChoose, onOpenChange }: {
   return <Dialog.Root open={open} onOpenChange={setOpen}>
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-[21000] bg-[#fff8e7]/90 backdrop-blur-sm" />
-      <Dialog.Content lang={language} className="fixed left-1/2 top-1/2 z-[21001] max-h-[90dvh] w-[min(94vw,720px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border-2 border-purple-100 bg-[#fffdf5] p-5 text-center text-purple-950 shadow-xl sm:p-8 [@media(min-width:1024px)_and_(min-height:600px)_and_(orientation:landscape)]:[zoom:1.25] [@media(min-width:1024px)_and_(min-height:600px)_and_(orientation:landscape)]:max-h-[72dvh]">
+      <Dialog.Content lang={language} onOpenAutoFocus={event => { event.preventDefault(); firstAge.current?.focus(); }} className="fixed left-1/2 top-1/2 z-[21001] max-h-[90dvh] w-[min(94vw,720px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border-2 border-purple-100 bg-[#fffdf5] p-5 text-center text-purple-950 shadow-xl sm:p-8 [@media(min-width:1024px)_and_(min-height:600px)_and_(orientation:landscape)]:[zoom:1.25] [@media(min-width:1024px)_and_(min-height:600px)_and_(orientation:landscape)]:max-h-[72dvh]">
+        {film && <StartFilm film={film} />}
         <Dialog.Title className="text-2xl font-black sm:text-3xl">{copy.title}</Dialog.Title>
         <Dialog.Description className="mx-auto mt-3 max-w-lg text-base leading-relaxed">{copy.description}</Dialog.Description>
         <div className="my-5 flex flex-wrap justify-center gap-3">
-          <button type="button" aria-pressed={age === 'young'} onClick={() => setAge('young')} className="min-h-12 rounded-2xl border-2 border-purple-200 bg-white px-5 py-3 font-bold aria-pressed:border-purple-600 aria-pressed:bg-purple-100">{copy.young}</button>
+          <button ref={firstAge} type="button" aria-pressed={age === 'young'} onClick={() => setAge('young')} className="min-h-12 rounded-2xl border-2 border-purple-200 bg-white px-5 py-3 font-bold aria-pressed:border-purple-600 aria-pressed:bg-purple-100">{copy.young}</button>
           <button type="button" aria-pressed={age === 'older'} onClick={() => setAge('older')} className="min-h-12 rounded-2xl border-2 border-purple-200 bg-white px-5 py-3 font-bold aria-pressed:border-purple-600 aria-pressed:bg-purple-100">{copy.older}</button>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className={film ? "grid grid-cols-2 gap-3 sm:gap-4" : "grid gap-4 sm:grid-cols-2"}>
           {(['sound', 'word'] as const).map(game => {
             const suggested = age === (game === 'sound' ? 'young' : 'older');
-            return <button key={game} type="button" data-start-game={game} data-recommended={suggested} onClick={() => choose(game)} className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-3xl border-[3px] border-purple-100 bg-white p-5 shadow-sm hover:border-purple-400 data-[recommended=true]:border-emerald-600 data-[recommended=true]:bg-emerald-50">
+            return <button key={game} type="button" data-start-game={game} data-recommended={suggested} onClick={() => choose(game)} className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-3xl border-[3px] border-purple-100 bg-white p-3 sm:p-5 shadow-sm hover:border-purple-400 data-[recommended=true]:border-emerald-600 data-[recommended=true]:bg-emerald-50">
               <span aria-hidden="true" className="text-4xl">{game === 'sound' ? '👂' : '🌸'}</span>
               <strong className="text-xl">{game === 'sound' ? soundPlayDisplayName(language) : copy.word}</strong>
               <span>{game === 'sound' ? copy.soundHelp : copy.wordHelp}</span>
@@ -78,11 +104,11 @@ export default function GameStartChoice({ language, onChoose, onOpenChange }: {
             </button>;
           })}
         </div>
-        <WordGameDemo language={language}>
+        {!film && <WordGameDemo language={language}>
           <button type="button" className="mt-4 min-h-11 rounded-xl border border-purple-300 bg-white px-4 py-2 font-bold text-purple-900 hover:bg-purple-50">
             {wordGameDemoLabel(language)}
           </button>
-        </WordGameDemo>
+        </WordGameDemo>}
         <label className="mt-5 flex min-h-11 cursor-pointer items-center justify-center gap-3 text-sm font-semibold">
           <input type="checkbox" checked={remember} onChange={event => setRemember(event.target.checked)} className="h-5 w-5" />
           {copy.remember}
