@@ -1702,7 +1702,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 </label>
               )}
               {sharedExercise ? (
-                <button type="button" className="category-picker-trigger" onClick={() => setLeavingShared(true)}>
+                <button type="button" className="category-picker-trigger leave-shared-trigger" onClick={() => setLeavingShared(true)}>
                   <ArrowLeft size={18} aria-hidden="true" />
                   {teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
                 </button>
