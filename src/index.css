@@ -3041,3 +3041,11 @@ button.round-graphite:hover { background: #373841; color: white; }
   letter-spacing: .06em;
   color: #3b0764;
 }
+
+/* The way back from a shared exercise: the whole text fits inside the button on a phone. */
+.word-game-shell[data-game-mode] .menu-row .category-picker-trigger.leave-shared-trigger {
+  max-width: 100%;
+  padding-inline: 16px;
+  gap: 6px;
+  font-size: max(14px, .9rem);
+}
