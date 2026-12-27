@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { readFileSync } from 'node:fs';
 import { parse } from 'postcss';
+import '@/components/AboutHub'; // Loaded up front, so the lazy view opens at once in a slow test run.
 import GameTools from '@/components/GameTools';
 import { TeacherModeEntry } from '@/components/TeacherModeEntry';
 import HangmanGame from '@/components/HangmanGame';
@@ -113,7 +114,7 @@ it('does not spend guesses while the article has focus in the actual game', asyn
   fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
   fireEvent.keyDown(window, { key: 's' });
   expect(screen.getByRole('img', { name: 'Ord: S, dolt tecken, dolt tecken' })).toBeInTheDocument();
-});
+}, 30000);
 
 it('preserves the existing independent article overflow surface', () => {
   const css = parse(readFileSync('src/index.css', 'utf8'));

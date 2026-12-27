@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { existsSync } from 'node:fs';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import '@/components/AboutHub'; // Loaded up front, so the lazy view opens at once in a slow test run.
 import GameTools from '@/components/GameTools';
 import { aboutLabels, aboutPages, filmPicture, stepPicture, type AboutLanguage, type AboutPage } from '@/content/aboutPages';
 
