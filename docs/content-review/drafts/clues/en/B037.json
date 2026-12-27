@@ -1,0 +1,1125 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B037-en",
+  "planPackage": "B037",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B037-sport.json",
+    "blob": "4faa7a954691c55cd28881941ebb9f46beca41b3",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "source": {
+    "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+    "path": "content/source/existing-review/en.json",
+    "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+  },
+  "reviewSummary": {
+    "entries": 18,
+    "fields": 36,
+    "changedFields": 22,
+    "automaticCandidateFields": 17,
+    "manualSourceFields": 5,
+    "unchangedFields": 14,
+    "heldFields": 0,
+    "missingWords": 0,
+    "newWords": 0,
+    "reviewedFieldsAndMeaning": "Fältvis kontroll mot aktuell main och exakt nav-previous; tidigare oberoende godkännanden bevaras. Manuella mål och avvikelser hålls för Claude.",
+    "retainedPriorApprovalFields": [
+      {
+        "entryId": "legacy.en.0471",
+        "field": "hint",
+        "sourceRef": "drafts/clues/en/clue-en-rewrite-20261226-01",
+        "sourceBlob": "43ac97d743bcad2ee96d21c651572e0d393cf5de",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "legacy.en.0475",
+        "field": "hint",
+        "sourceRef": "drafts/clues/en/clue-en-sports-17-20261222",
+        "sourceBlob": "baf8ff1f6fd5200d0f752f7f91b379dcb7b40fdb",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "legacy.en.0476",
+        "field": "hint",
+        "sourceRef": "drafts/clues/en/clue-en-sports-18-20261222",
+        "sourceBlob": "fe305e4079534c0beaedcbef4ab8224f9529cb3a",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "legacy.en.0477",
+        "field": "hint",
+        "sourceRef": "drafts/clues/en/clue-en-sports-17-20261222",
+        "sourceBlob": "baf8ff1f6fd5200d0f752f7f91b379dcb7b40fdb",
+        "disposition": "already-in-source"
+      }
+    ]
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.en.0461",
+      "conceptId": "legacy.sv.0461",
+      "displayWord": "SOCCER",
+      "pairedEntryId": "legacy.sv.0461",
+      "pairedWord": "FOTBOLL",
+      "meaning": "Fotboll/soccer är samma sport. Engelska SOCCER amerikanskt/vanligt internationellt; behåll etablerat facit.",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0462",
+      "conceptId": "legacy.sv.0462",
+      "displayWord": "ICE HOCKEY",
+      "pairedEntryId": "legacy.sv.0462",
+      "pairedWord": "ISHOCKEY",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0463",
+      "conceptId": "legacy.sv.0463",
+      "displayWord": "BASKETBALL",
+      "pairedEntryId": "legacy.sv.0463",
+      "pairedWord": "BASKET",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [
+        "del av svaret: ball"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0464",
+      "conceptId": "legacy.sv.0464",
+      "displayWord": "TENNIS",
+      "pairedEntryId": "legacy.sv.0464",
+      "pairedWord": "TENNIS",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0465",
+      "conceptId": "legacy.sv.0465",
+      "displayWord": "SWIMMING",
+      "pairedEntryId": "legacy.sv.0465",
+      "pairedWord": "SIMNING",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0466",
+      "conceptId": "legacy.sv.0466",
+      "displayWord": "GYMNASTICS",
+      "pairedEntryId": "legacy.sv.0466",
+      "pairedWord": "GYMNASTIK",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0467",
+      "conceptId": "legacy.sv.0467",
+      "displayWord": "SKIING",
+      "pairedEntryId": "legacy.sv.0467",
+      "pairedWord": "SKIDÅKNING",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0468",
+      "conceptId": "legacy.sv.0468",
+      "displayWord": "ICE SKATING",
+      "pairedEntryId": "legacy.sv.0468",
+      "pairedWord": "SKRIDSKOÅKNING",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0469",
+      "conceptId": "legacy.sv.0469",
+      "displayWord": "RUNNING",
+      "pairedEntryId": "legacy.sv.0469",
+      "pairedWord": "LÖPNING",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0470",
+      "conceptId": "legacy.sv.0470",
+      "displayWord": "KARATE",
+      "pairedEntryId": "legacy.sv.0470",
+      "pairedWord": "KARATE",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0471",
+      "conceptId": "legacy.sv.0471",
+      "displayWord": "HANDBALL",
+      "pairedEntryId": "legacy.sv.0471",
+      "pairedWord": "HANDBOLL",
+      "meaning": "Tidigare beslutad direkt ledtråd bevaras; förkorta endast vagas oberoende fält.",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [
+        "för lång"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0472",
+      "conceptId": "legacy.sv.0472",
+      "displayWord": "DANCING",
+      "pairedEntryId": "legacy.sv.0472",
+      "pairedWord": "DANS",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0473",
+      "conceptId": "legacy.sv.0473",
+      "displayWord": "HORSE RIDING",
+      "pairedEntryId": "legacy.sv.0473",
+      "pairedWord": "RIDNING",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [
+        "del av svaret: horse"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.next.0474.en",
+      "conceptId": "legacy.sv.0474",
+      "displayWord": "FLOORBALL",
+      "pairedEntryId": "legacy.sv.0474",
+      "pairedWord": "INNEBANDY",
+      "meaning": "FLOORBALL har annan källtyp; Claude materialiserar manuellt.",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [
+        "del av svaret: ball"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0475",
+      "conceptId": "legacy.sv.0475",
+      "displayWord": "BOWLING",
+      "pairedEntryId": "legacy.sv.0475",
+      "pairedWord": "BOWLING",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0476",
+      "conceptId": "legacy.sv.0476",
+      "displayWord": "BADMINTON",
+      "pairedEntryId": "legacy.sv.0476",
+      "pairedWord": "BADMINTON",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0477",
+      "conceptId": "legacy.sv.0477",
+      "displayWord": "FENCING",
+      "pairedEntryId": "legacy.sv.0477",
+      "pairedWord": "FÄKTNING",
+      "meaning": "Nivå hard sv och medium en rimlig som separat ordstavning.",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "legacy.en.0478",
+      "conceptId": "legacy.sv.0478",
+      "displayWord": "CLIMBING",
+      "pairedEntryId": "legacy.sv.0478",
+      "pairedWord": "KLÄTTRING",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [
+        "för lång"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    }
+  ],
+  "holds": [],
+  "changes": [
+    {
+      "id": "legacy.en.0461:vague",
+      "contentId": "legacy.en.0461:vague",
+      "entryId": "legacy.en.0461",
+      "conceptId": "legacy.sv.0461",
+      "displayWord": "SOCCER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A corner is sent towards the goal. A player heads it in, and the crowd cheers.",
+      "next": "A player scores with a header and the crowd cheers.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0462:direct",
+      "contentId": "legacy.en.0462:direct",
+      "entryId": "legacy.en.0462",
+      "conceptId": "legacy.sv.0462",
+      "displayWord": "ICE HOCKEY",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Sport on ice with sticks and a puck",
+      "next": "A team sport on skates using sticks and a puck.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "legacy.en.0463:direct",
+      "contentId": "legacy.en.0463:direct",
+      "entryId": "legacy.en.0463",
+      "conceptId": "legacy.sv.0463",
+      "displayWord": "BASKETBALL",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A team sport in which players throw a ball through a raised hoop with a net.",
+      "next": "A team sport where players score by throwing through a raised hoop.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0463:vague",
+      "contentId": "legacy.en.0463:vague",
+      "entryId": "legacy.en.0463",
+      "conceptId": "legacy.sv.0463",
+      "displayWord": "BASKETBALL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Players bounce the ball as they move and aim for a raised hoop.",
+      "next": "For three points, players shoot from behind a curved line.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0464:direct",
+      "contentId": "legacy.en.0464:direct",
+      "entryId": "legacy.en.0464",
+      "conceptId": "legacy.sv.0464",
+      "displayWord": "TENNIS",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Sport with racket and ball over a net.",
+      "next": "A sport where players hit a ball with rackets over a net.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0466:vague",
+      "contentId": "legacy.en.0466:vague",
+      "entryId": "legacy.en.0466",
+      "conceptId": "legacy.sv.0466",
+      "displayWord": "GYMNASTICS",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A forward roll is followed by a handstand, then a controlled landing on the mat.",
+      "next": "On a mat, you practise forward rolls and handstands.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0467:vague",
+      "contentId": "legacy.en.0467:vague",
+      "entryId": "legacy.en.0467",
+      "conceptId": "legacy.sv.0467",
+      "displayWord": "SKIING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "You can follow prepared tracks or descend snowy slopes.",
+      "next": "Some people race along tracks while others go down snowy slopes.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0468:direct",
+      "contentId": "legacy.en.0468:direct",
+      "entryId": "legacy.en.0468",
+      "conceptId": "legacy.sv.0468",
+      "displayWord": "ICE SKATING",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Gliding on ice with blades under feet",
+      "next": "Moving across a frozen surface with metal blades on your feet.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "legacy.en.0468:vague",
+      "contentId": "legacy.en.0468:vague",
+      "entryId": "legacy.en.0468",
+      "conceptId": "legacy.sv.0468",
+      "displayWord": "ICE SKATING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Narrow steel blades leave tracks as you glide over the frozen surface.",
+      "next": "At the rink, you can practise turns or glide in circles.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "legacy.en.0469:direct",
+      "contentId": "legacy.en.0469:direct",
+      "entryId": "legacy.en.0469",
+      "conceptId": "legacy.sv.0469",
+      "displayWord": "RUNNING",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Moving on foot with strides that briefly lift both feet off the ground.",
+      "next": "Moving on foot with both feet briefly off the ground.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0469:vague",
+      "contentId": "legacy.en.0469:vague",
+      "entryId": "legacy.en.0469",
+      "conceptId": "legacy.sv.0469",
+      "displayWord": "RUNNING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "The pace may be fast in a sprint or sustained over a long distance.",
+      "next": "You may race for one lap or go several kilometres.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0470:vague",
+      "contentId": "legacy.en.0470:vague",
+      "entryId": "legacy.en.0470",
+      "conceptId": "legacy.sv.0470",
+      "displayWord": "KARATE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Empty hands, controlled kicks and practised movement patterns feature in training.",
+      "next": "You may earn different coloured belts by learning set movements.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0471:vague",
+      "contentId": "legacy.en.0471:vague",
+      "entryId": "legacy.en.0471",
+      "conceptId": "legacy.sv.0471",
+      "displayWord": "HANDBALL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "You jump towards the goal and throw while still airborne, before landing inside the goal-area line.",
+      "next": "You jump towards the goal and throw before landing.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0472:vague",
+      "contentId": "legacy.en.0472:vague",
+      "entryId": "legacy.en.0472",
+      "conceptId": "legacy.sv.0472",
+      "displayWord": "DANCING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Steps, rhythm and body movements can be combined alone or with others.",
+      "next": "At a party, you may do this with a partner.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0473:direct",
+      "contentId": "legacy.en.0473:direct",
+      "entryId": "legacy.en.0473",
+      "conceptId": "legacy.sv.0473",
+      "displayWord": "HORSE RIDING",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Sitting on a horse and steering",
+      "next": "An activity where you sit in a saddle and guide an animal.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång.",
+      "priorCandidates": [
+        {
+          "ref": "drafts/clues/en/clue-en-sports-17-20261222",
+          "head": "7e7321f0ce4e600d31d6a2d51bab7357976be9ac",
+          "path": "docs/content-review/drafts/clues/en/clue-en-sports-17-20261222.json",
+          "blob": "baf8ff1f6fd5200d0f752f7f91b379dcb7b40fdb",
+          "previous": "Sitting on a horse and steering",
+          "next": "A sport or activity in which a person sits on a horse and guides it.",
+          "approved": false,
+          "disposition": "considered-not-current-proposal"
+        }
+      ]
+    },
+    {
+      "id": "legacy.en.0473:vague",
+      "contentId": "legacy.en.0473:vague",
+      "entryId": "legacy.en.0473",
+      "conceptId": "legacy.sv.0473",
+      "displayWord": "HORSE RIDING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A saddle and reins can help the partnership between a person and a horse.",
+      "next": "In a stable, you put on a helmet before taking the reins.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "shared.next.0474.en:direct",
+      "contentId": "shared.next.0474.en:direct",
+      "entryId": "shared.next.0474.en",
+      "conceptId": "legacy.sv.0474",
+      "displayWord": "FLOORBALL",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Indoor team sport with light sticks and a perforated plastic ball.",
+      "next": "Indoor team sport with sticks and a round plastic object with holes.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f"
+      }
+    },
+    {
+      "id": "shared.next.0474.en:vague",
+      "contentId": "shared.next.0474.en:vague",
+      "entryId": "shared.next.0474.en",
+      "conceptId": "legacy.sv.0474",
+      "displayWord": "FLOORBALL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A light perforated plastic ball is played with sticks inside a sports hall.",
+      "next": "Unlike ice hockey, you wear indoor shoes and carry a light stick.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-05.json",
+        "blob": "cfb72ef969f70367f4c874ffb04988e912d7da5f"
+      }
+    },
+    {
+      "id": "legacy.en.0475:vague",
+      "contentId": "legacy.en.0475:vague",
+      "entryId": "legacy.en.0475",
+      "conceptId": "legacy.sv.0475",
+      "displayWord": "BOWLING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "After the roll comes a crash, and the player hopes not a single pin is left standing.",
+      "next": "After the roll, you hope not one of the ten pins remains.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0476:vague",
+      "contentId": "legacy.en.0476:vague",
+      "entryId": "legacy.en.0476",
+      "conceptId": "legacy.sv.0476",
+      "displayWord": "BADMINTON",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "What you hit over the net has a light skirt of feathers or plastic.",
+      "next": "Feathers or a plastic skirt help slow the object in flight.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0477:vague",
+      "contentId": "legacy.en.0477:vague",
+      "entryId": "legacy.en.0477",
+      "conceptId": "legacy.sv.0477",
+      "displayWord": "FENCING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A protective mask and a slender weapon are used as two opponents try to score touches.",
+      "next": "Both opponents wear protective masks and try to score touches.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0478:vague",
+      "contentId": "legacy.en.0478:vague",
+      "entryId": "legacy.en.0478",
+      "conceptId": "legacy.sv.0478",
+      "displayWord": "CLIMBING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "The next hold is just above your hand. You move a foot onto a small ledge and reach higher.",
+      "next": "You move a foot onto a small ledge and reach higher.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B037-sport.json",
+        "navBlob": "4faa7a954691c55cd28881941ebb9f46beca41b3"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    }
+  ]
+}
