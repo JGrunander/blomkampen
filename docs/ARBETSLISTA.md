@@ -2,8 +2,8 @@
 
 ## Vad som går in automatiskt (Joakim 27 december kl. 00.53, gäller före äldre regler)
 
-- **Design:** kommer från Joakim med tydliga premisser. När han har beställt den och sagt ja till bilden kan han lämna den. Claude bygger, testar och lägger in den när allt är grönt, och visar bilder efteråt. Inget andra ja behövs om det färdiga stämmer med bilden. Avviker något frågar Claude först.
-- **Spelinnehåll av en sort som redan finns** och uppfyller kraven går in automatiskt, utan att Joakim tillfrågas.
+- **Design och spelinställningar:** kommer från Joakim med tydliga premisser. De ska alltid vara testade och tydligt genomgångna med honom, med bilder av den färdiga versionen, innan de läggs in (Joakim 27 december kl. 01.11). Efter hans ja går de in när allt är grönt.
+- **Spelinnehåll av en sort som redan finns** och uppfyller kraven går in automatiskt, utan att Joakim tillfrågas. Fel i ljud och bilder rättas i efterhand.
 - **Flöden, behörigheter, kostnader och helt nya sorters innehåll** kräver fortfarande Joakims ja.
 
 | Sort | Läge 27/12 | Kvar |
