@@ -1,0 +1,3023 @@
+{
+  "packageId": "en-odd-onset-20261227-E13-02",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "plan": "E13",
+  "complements": "en-odd-onset-20261227-E13-01",
+  "sourceRuntime": {
+    "bank": "c7602db039594e3df15013912261839103bae17b",
+    "oral": "ee8c7b4e5efda7c72e8c017131150d03935cee74",
+    "ledger": "be3da8e8e7dad4894981c38b229060d2a2dd1eca",
+    "priorE12": "536ce8c6e98efb18dc0f93461c0daee8d171f231",
+    "priorE13": "86f9bfeb0761a44908dad65f2becffda5dfc35cc"
+  },
+  "pictureBank": {
+    "path": "src/content/englishSoundPlayPictures.json",
+    "blob": "658193b306c0b690234961d9b123e5994ac80183",
+    "contrastBlob": "67775b665d704603aca490134ff0f5199c2e0f7d"
+  },
+  "notes": {
+    "historicalRowsCompared": 434,
+    "reused": 11,
+    "new": 36,
+    "notAudioVerified": true,
+    "shortfall": 0
+  },
+  "exercises": [
+    {
+      "id": "en-odd-onset-E13-004",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "violin",
+      "options": [
+        "clamp",
+        "cloud",
+        "violin"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-004",
+      "answerExplanation": "Clamp and cloud begin with the /k/ sound. Violin begins with the /v/ sound.",
+      "spokenPrompt": "Clamp … Cloud … Violin. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "violin",
+        [
+          "clamp",
+          "cloud",
+          "violin"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-004",
+          "answerExplanation": "Clamp and cloud begin with the /k/ sound. Violin begins with the /v/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "clamp",
+        "cloud",
+        "violin",
+        "/k/",
+        "/v/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /k/, /k/, /v/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-51-100-20261123-2246",
+        "path": "src/content/soundPlay/en-au-odd-onset-51-100-20261123-draft.json",
+        "blob": "93cdd09987b2125a2debb54931d55a7b5655564d",
+        "id": "soundplay.en-AU.oddOnset.source.20261123-2246.060",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "clamp",
+        "second": "cloud",
+        "odd": "violin",
+        "same": "/k/",
+        "different": "/v/",
+        "answerExplanation": "Clamp and cloud begin with the /k/ sound. Violin begins with the /v/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-005",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "crab",
+      "options": [
+        "jellyfish",
+        "joystick",
+        "crab"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-005",
+      "answerExplanation": "Jellyfish and joystick begin with the /dʒ/ sound. Crab begins with the /k/ sound.",
+      "spokenPrompt": "Jellyfish … Joystick … Crab. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "crab",
+        [
+          "jellyfish",
+          "joystick",
+          "crab"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-005",
+          "answerExplanation": "Jellyfish and joystick begin with the /dʒ/ sound. Crab begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "jellyfish",
+        "joystick",
+        "crab",
+        "/dʒ/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /dʒ/, /dʒ/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-51-100-20261123-2246",
+        "path": "src/content/soundPlay/en-au-odd-onset-51-100-20261123-draft.json",
+        "blob": "93cdd09987b2125a2debb54931d55a7b5655564d",
+        "id": "soundplay.en-AU.oddOnset.source.20261123-2246.076",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "jellyfish",
+        "second": "joystick",
+        "odd": "crab",
+        "same": "/dʒ/",
+        "different": "/k/",
+        "answerExplanation": "Jellyfish and joystick begin with the /dʒ/ sound. Crab begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-006",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "train",
+      "options": [
+        "butter",
+        "badger",
+        "train"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-006",
+      "answerExplanation": "Butter and badger begin with the /b/ sound. Train begins with the /t/ sound.",
+      "spokenPrompt": "Butter … Badger … Train. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "train",
+        [
+          "butter",
+          "badger",
+          "train"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-006",
+          "answerExplanation": "Butter and badger begin with the /b/ sound. Train begins with the /t/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "butter",
+        "badger",
+        "train",
+        "/b/",
+        "/t/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /b/, /b/, /t/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-101-150-20261124-0646",
+        "path": "src/content/soundPlay/en-au-odd-onset-101-150-20261124-draft.json",
+        "blob": "9810220c3abf914ac54315ee071a73ec44a3560d",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-0646.105",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "butter",
+        "second": "badger",
+        "odd": "train",
+        "same": "/b/",
+        "different": "/t/",
+        "answerExplanation": "Butter and badger begin with the /b/ sound. Train begins with the /t/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-007",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "key",
+      "options": [
+        "flamingo",
+        "fox",
+        "key"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-007",
+      "answerExplanation": "Flamingo and fox begin with the /f/ sound. Key begins with the /k/ sound.",
+      "spokenPrompt": "Flamingo … Fox … Key. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "key",
+        [
+          "flamingo",
+          "fox",
+          "key"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-007",
+          "answerExplanation": "Flamingo and fox begin with the /f/ sound. Key begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "flamingo",
+        "fox",
+        "key",
+        "/f/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /f/, /f/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-251-300-20261124-1046",
+        "path": "src/content/soundPlay/en-au-odd-onset-251-300-20261124-draft.json",
+        "blob": "d943869b3ad3a282bed803f5584709a39f6064fc",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-1046.291",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "flamingo",
+        "second": "fox",
+        "odd": "key",
+        "same": "/f/",
+        "different": "/k/",
+        "answerExplanation": "Flamingo and fox begin with the /f/ sound. Key begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-008",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bee",
+      "options": [
+        "duck",
+        "dumpling",
+        "bee"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-008",
+      "answerExplanation": "Duck and dumpling begin with the /d/ sound. Bee begins with the /b/ sound.",
+      "spokenPrompt": "Duck … Dumpling … Bee. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bee",
+        [
+          "duck",
+          "dumpling",
+          "bee"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-008",
+          "answerExplanation": "Duck and dumpling begin with the /d/ sound. Bee begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "duck",
+        "dumpling",
+        "bee",
+        "/d/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /d/, /d/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-301-350-20261124-1246",
+        "path": "src/content/soundPlay/en-au-odd-onset-301-350-20261124-draft.json",
+        "blob": "801d535cc3a25318912a9b2ad4c07defdf7cbf7c",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-1246.318",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "duck",
+        "second": "dumpling",
+        "odd": "bee",
+        "same": "/d/",
+        "different": "/b/",
+        "answerExplanation": "Duck and dumpling begin with the /d/ sound. Bee begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-009",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "banana",
+      "options": [
+        "donkey",
+        "dumpling",
+        "banana"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-009",
+      "answerExplanation": "Donkey and dumpling begin with the /d/ sound. Banana begins with the /b/ sound.",
+      "spokenPrompt": "Donkey … Dumpling … Banana. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "banana",
+        [
+          "donkey",
+          "dumpling",
+          "banana"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-009",
+          "answerExplanation": "Donkey and dumpling begin with the /d/ sound. Banana begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "donkey",
+        "dumpling",
+        "banana",
+        "/d/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /d/, /d/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-451-500-20261124-2046",
+        "path": "src/content/soundPlay/en-au-odd-onset-451-500-20261124-draft.json",
+        "blob": "f632125aa2f5cad2b75284b2bbc30d2888f50984",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-2046.459",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "donkey",
+        "second": "dumpling",
+        "odd": "banana",
+        "same": "/d/",
+        "different": "/b/",
+        "answerExplanation": "Donkey and dumpling begin with the /d/ sound. Banana begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-010",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "guitar",
+      "options": [
+        "fountain",
+        "flamingo",
+        "guitar"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-010",
+      "answerExplanation": "Fountain and flamingo begin with the /f/ sound. Guitar begins with the /g/ sound.",
+      "spokenPrompt": "Fountain … Flamingo … Guitar. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "guitar",
+        [
+          "fountain",
+          "flamingo",
+          "guitar"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-010",
+          "answerExplanation": "Fountain and flamingo begin with the /f/ sound. Guitar begins with the /g/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fountain",
+        "flamingo",
+        "guitar",
+        "/f/",
+        "/g/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /f/, /f/, /g/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-451-500-20261124-2046",
+        "path": "src/content/soundPlay/en-au-odd-onset-451-500-20261124-draft.json",
+        "blob": "f632125aa2f5cad2b75284b2bbc30d2888f50984",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-2046.466",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "fountain",
+        "second": "flamingo",
+        "odd": "guitar",
+        "same": "/f/",
+        "different": "/g/",
+        "answerExplanation": "Fountain and flamingo begin with the /f/ sound. Guitar begins with the /g/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-011",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "train",
+      "options": [
+        "lobster",
+        "lipstick",
+        "train"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-011",
+      "answerExplanation": "Lobster and lipstick begin with the /l/ sound. Train begins with the /t/ sound.",
+      "spokenPrompt": "Lobster … Lipstick … Train. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "train",
+        [
+          "lobster",
+          "lipstick",
+          "train"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-011",
+          "answerExplanation": "Lobster and lipstick begin with the /l/ sound. Train begins with the /t/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "lobster",
+        "lipstick",
+        "train",
+        "/l/",
+        "/t/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /l/, /l/, /t/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-451-500-20261124-2046",
+        "path": "src/content/soundPlay/en-au-odd-onset-451-500-20261124-draft.json",
+        "blob": "f632125aa2f5cad2b75284b2bbc30d2888f50984",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-2046.478",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "lobster",
+        "second": "lipstick",
+        "odd": "train",
+        "same": "/l/",
+        "different": "/t/",
+        "answerExplanation": "Lobster and lipstick begin with the /l/ sound. Train begins with the /t/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-012",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "horse",
+      "options": [
+        "mountain",
+        "mosquito",
+        "horse"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-012",
+      "answerExplanation": "Mountain and mosquito begin with the /m/ sound. Horse begins with the /h/ sound.",
+      "spokenPrompt": "Mountain … Mosquito … Horse. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "horse",
+        [
+          "mountain",
+          "mosquito",
+          "horse"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-012",
+          "answerExplanation": "Mountain and mosquito begin with the /m/ sound. Horse begins with the /h/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "mountain",
+        "mosquito",
+        "horse",
+        "/m/",
+        "/h/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /m/, /m/, /h/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-451-500-20261124-2046",
+        "path": "src/content/soundPlay/en-au-odd-onset-451-500-20261124-draft.json",
+        "blob": "f632125aa2f5cad2b75284b2bbc30d2888f50984",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-2046.482",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "mountain",
+        "second": "mosquito",
+        "odd": "horse",
+        "same": "/m/",
+        "different": "/h/",
+        "answerExplanation": "Mountain and mosquito begin with the /m/ sound. Horse begins with the /h/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-013",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "window",
+      "options": [
+        "potato",
+        "printer",
+        "window"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-013",
+      "answerExplanation": "Potato and printer begin with the /p/ sound. Window begins with the /w/ sound.",
+      "spokenPrompt": "Potato … Printer … Window. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "window",
+        [
+          "potato",
+          "printer",
+          "window"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-013",
+          "answerExplanation": "Potato and printer begin with the /p/ sound. Window begins with the /w/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "potato",
+        "printer",
+        "window",
+        "/p/",
+        "/w/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /p/, /p/, /w/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-451-500-20261124-2046",
+        "path": "src/content/soundPlay/en-au-odd-onset-451-500-20261124-draft.json",
+        "blob": "f632125aa2f5cad2b75284b2bbc30d2888f50984",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-2046.484",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "potato",
+        "second": "printer",
+        "odd": "window",
+        "same": "/p/",
+        "different": "/w/",
+        "answerExplanation": "Potato and printer begin with the /p/ sound. Window begins with the /w/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-014",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "book",
+      "options": [
+        "tiger",
+        "toilet",
+        "book"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-014",
+      "answerExplanation": "Tiger and toilet begin with the /t/ sound. Book begins with the /b/ sound.",
+      "spokenPrompt": "Tiger … Toilet … Book. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "book",
+        [
+          "tiger",
+          "toilet",
+          "book"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-014",
+          "answerExplanation": "Tiger and toilet begin with the /t/ sound. Book begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "tiger",
+        "toilet",
+        "book",
+        "/t/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /t/, /t/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-451-500-20261124-2046",
+        "path": "src/content/soundPlay/en-au-odd-onset-451-500-20261124-draft.json",
+        "blob": "f632125aa2f5cad2b75284b2bbc30d2888f50984",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-2046.496",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "tiger",
+        "second": "toilet",
+        "odd": "book",
+        "same": "/t/",
+        "different": "/b/",
+        "answerExplanation": "Tiger and toilet begin with the /t/ sound. Book begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-015",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "camera",
+      "options": [
+        "baby",
+        "bacon",
+        "camera"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-015",
+      "answerExplanation": "Baby and bacon begin with the /b/ sound. Camera begins with the /k/ sound.",
+      "spokenPrompt": "Baby … Bacon … Camera. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "camera",
+        [
+          "baby",
+          "bacon",
+          "camera"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-015",
+          "answerExplanation": "Baby and bacon begin with the /b/ sound. Camera begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "baby",
+        "bacon",
+        "camera",
+        "/b/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /b/, /b/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "baby",
+        "second": "bacon",
+        "odd": "camera",
+        "same": "/b/",
+        "different": "/k/",
+        "answerExplanation": "Baby and bacon begin with the /b/ sound. Camera begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-016",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bagel",
+      "options": [
+        "cactus",
+        "camel",
+        "bagel"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-016",
+      "answerExplanation": "Cactus and camel begin with the /k/ sound. Bagel begins with the /b/ sound.",
+      "spokenPrompt": "Cactus … Camel … Bagel. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bagel",
+        [
+          "cactus",
+          "camel",
+          "bagel"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-016",
+          "answerExplanation": "Cactus and camel begin with the /k/ sound. Bagel begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "cactus",
+        "camel",
+        "bagel",
+        "/k/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /k/, /k/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "cactus",
+        "second": "camel",
+        "odd": "bagel",
+        "same": "/k/",
+        "different": "/b/",
+        "answerExplanation": "Cactus and camel begin with the /k/ sound. Bagel begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-017",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "banjo",
+      "options": [
+        "deer",
+        "door",
+        "banjo"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-017",
+      "answerExplanation": "Deer and door begin with the /d/ sound. Banjo begins with the /b/ sound.",
+      "spokenPrompt": "Deer … Door … Banjo. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "banjo",
+        [
+          "deer",
+          "door",
+          "banjo"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-017",
+          "answerExplanation": "Deer and door begin with the /d/ sound. Banjo begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "deer",
+        "door",
+        "banjo",
+        "/d/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /d/, /d/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "deer",
+        "second": "door",
+        "odd": "banjo",
+        "same": "/d/",
+        "different": "/b/",
+        "answerExplanation": "Deer and door begin with the /d/ sound. Banjo begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-018",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "basket",
+      "options": [
+        "fairy",
+        "farmer",
+        "basket"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-018",
+      "answerExplanation": "Fairy and farmer begin with the /f/ sound. Basket begins with the /b/ sound.",
+      "spokenPrompt": "Fairy … Farmer … Basket. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "basket",
+        [
+          "fairy",
+          "farmer",
+          "basket"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-018",
+          "answerExplanation": "Fairy and farmer begin with the /f/ sound. Basket begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fairy",
+        "farmer",
+        "basket",
+        "/f/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /f/, /f/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "fairy",
+        "second": "farmer",
+        "odd": "basket",
+        "same": "/f/",
+        "different": "/b/",
+        "answerExplanation": "Fairy and farmer begin with the /f/ sound. Basket begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-019",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bat",
+      "options": [
+        "garlic",
+        "ghost",
+        "bat"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-019",
+      "answerExplanation": "Garlic and ghost begin with the /g/ sound. Bat begins with the /b/ sound.",
+      "spokenPrompt": "Garlic … Ghost … Bat. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bat",
+        [
+          "garlic",
+          "ghost",
+          "bat"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-019",
+          "answerExplanation": "Garlic and ghost begin with the /g/ sound. Bat begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "garlic",
+        "ghost",
+        "bat",
+        "/g/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /g/, /g/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "garlic",
+        "second": "ghost",
+        "odd": "bat",
+        "same": "/g/",
+        "different": "/b/",
+        "answerExplanation": "Garlic and ghost begin with the /g/ sound. Bat begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-020",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bathtub",
+      "options": [
+        "hammer",
+        "handbag",
+        "bathtub"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-020",
+      "answerExplanation": "Hammer and handbag begin with the /h/ sound. Bathtub begins with the /b/ sound.",
+      "spokenPrompt": "Hammer … Handbag … Bathtub. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bathtub",
+        [
+          "hammer",
+          "handbag",
+          "bathtub"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-020",
+          "answerExplanation": "Hammer and handbag begin with the /h/ sound. Bathtub begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hammer",
+        "handbag",
+        "bathtub",
+        "/h/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /h/, /h/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "hammer",
+        "second": "handbag",
+        "odd": "bathtub",
+        "same": "/h/",
+        "different": "/b/",
+        "answerExplanation": "Hammer and handbag begin with the /h/ sound. Bathtub begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-021",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bed",
+      "options": [
+        "ladder",
+        "laptop",
+        "bed"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-021",
+      "answerExplanation": "Ladder and laptop begin with the /l/ sound. Bed begins with the /b/ sound.",
+      "spokenPrompt": "Ladder … Laptop … Bed. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bed",
+        [
+          "ladder",
+          "laptop",
+          "bed"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-021",
+          "answerExplanation": "Ladder and laptop begin with the /l/ sound. Bed begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ladder",
+        "laptop",
+        "bed",
+        "/l/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /l/, /l/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "ladder",
+        "second": "laptop",
+        "odd": "bed",
+        "same": "/l/",
+        "different": "/b/",
+        "answerExplanation": "Ladder and laptop begin with the /l/ sound. Bed begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-022",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "beetle",
+      "options": [
+        "magnet",
+        "man",
+        "beetle"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-022",
+      "answerExplanation": "Magnet and man begin with the /m/ sound. Beetle begins with the /b/ sound.",
+      "spokenPrompt": "Magnet … Man … Beetle. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "beetle",
+        [
+          "magnet",
+          "man",
+          "beetle"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-022",
+          "answerExplanation": "Magnet and man begin with the /m/ sound. Beetle begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "magnet",
+        "man",
+        "beetle",
+        "/m/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /m/, /m/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "magnet",
+        "second": "man",
+        "odd": "beetle",
+        "same": "/m/",
+        "different": "/b/",
+        "answerExplanation": "Magnet and man begin with the /m/ sound. Beetle begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-023",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bell",
+      "options": [
+        "nose",
+        "necktie",
+        "bell"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-023",
+      "answerExplanation": "Nose and necktie begin with the /n/ sound. Bell begins with the /b/ sound.",
+      "spokenPrompt": "Nose … Necktie … Bell. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bell",
+        [
+          "nose",
+          "necktie",
+          "bell"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-023",
+          "answerExplanation": "Nose and necktie begin with the /n/ sound. Bell begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "nose",
+        "necktie",
+        "bell",
+        "/n/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /n/, /n/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "nose",
+        "second": "necktie",
+        "odd": "bell",
+        "same": "/n/",
+        "different": "/b/",
+        "answerExplanation": "Nose and necktie begin with the /n/ sound. Bell begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-024",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bicycle",
+      "options": [
+        "pancake",
+        "panda",
+        "bicycle"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-024",
+      "answerExplanation": "Pancake and panda begin with the /p/ sound. Bicycle begins with the /b/ sound.",
+      "spokenPrompt": "Pancake … Panda … Bicycle. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bicycle",
+        [
+          "pancake",
+          "panda",
+          "bicycle"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-024",
+          "answerExplanation": "Pancake and panda begin with the /p/ sound. Bicycle begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "pancake",
+        "panda",
+        "bicycle",
+        "/p/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /p/, /p/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "pancake",
+        "second": "panda",
+        "odd": "bicycle",
+        "same": "/p/",
+        "different": "/b/",
+        "answerExplanation": "Pancake and panda begin with the /p/ sound. Bicycle begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-025",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bison",
+      "options": [
+        "rabbit",
+        "rainbow",
+        "bison"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-025",
+      "answerExplanation": "Rabbit and rainbow begin with the /r/ sound. Bison begins with the /b/ sound.",
+      "spokenPrompt": "Rabbit … Rainbow … Bison. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bison",
+        [
+          "rabbit",
+          "rainbow",
+          "bison"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-025",
+          "answerExplanation": "Rabbit and rainbow begin with the /r/ sound. Bison begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "rabbit",
+        "rainbow",
+        "bison",
+        "/r/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /r/, /r/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "rabbit",
+        "second": "rainbow",
+        "odd": "bison",
+        "same": "/r/",
+        "different": "/b/",
+        "answerExplanation": "Rabbit and rainbow begin with the /r/ sound. Bison begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-026",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "box",
+      "options": [
+        "sandwich",
+        "scarf",
+        "box"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-026",
+      "answerExplanation": "Sandwich and scarf begin with the /s/ sound. Box begins with the /b/ sound.",
+      "spokenPrompt": "Sandwich … Scarf … Box. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "box",
+        [
+          "sandwich",
+          "scarf",
+          "box"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-026",
+          "answerExplanation": "Sandwich and scarf begin with the /s/ sound. Box begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "sandwich",
+        "scarf",
+        "box",
+        "/s/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /s/, /s/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "sandwich",
+        "second": "scarf",
+        "odd": "box",
+        "same": "/s/",
+        "different": "/b/",
+        "answerExplanation": "Sandwich and scarf begin with the /s/ sound. Box begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-027",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "boy",
+      "options": [
+        "taco",
+        "taxi",
+        "boy"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-027",
+      "answerExplanation": "Taco and taxi begin with the /t/ sound. Boy begins with the /b/ sound.",
+      "spokenPrompt": "Taco … Taxi … Boy. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "boy",
+        [
+          "taco",
+          "taxi",
+          "boy"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-027",
+          "answerExplanation": "Taco and taxi begin with the /t/ sound. Boy begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "taco",
+        "taxi",
+        "boy",
+        "/t/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /t/, /t/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "taco",
+        "second": "taxi",
+        "odd": "boy",
+        "same": "/t/",
+        "different": "/b/",
+        "answerExplanation": "Taco and taxi begin with the /t/ sound. Boy begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-028",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bread",
+      "options": [
+        "waffle",
+        "watch",
+        "bread"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-028",
+      "answerExplanation": "Waffle and watch begin with the /w/ sound. Bread begins with the /b/ sound.",
+      "spokenPrompt": "Waffle … Watch … Bread. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bread",
+        [
+          "waffle",
+          "watch",
+          "bread"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-028",
+          "answerExplanation": "Waffle and watch begin with the /w/ sound. Bread begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "waffle",
+        "watch",
+        "bread",
+        "/w/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /w/, /w/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "waffle",
+        "second": "watch",
+        "odd": "bread",
+        "same": "/w/",
+        "different": "/b/",
+        "answerExplanation": "Waffle and watch begin with the /w/ sound. Bread begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-029",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "brick",
+      "options": [
+        "shark",
+        "shell",
+        "brick"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-029",
+      "answerExplanation": "Shark and shell begin with the /ʃ/ sound. Brick begins with the /b/ sound.",
+      "spokenPrompt": "Shark … Shell … Brick. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "brick",
+        [
+          "shark",
+          "shell",
+          "brick"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-029",
+          "answerExplanation": "Shark and shell begin with the /ʃ/ sound. Brick begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "shark",
+        "shell",
+        "brick",
+        "/ʃ/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /ʃ/, /ʃ/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "shark",
+        "second": "shell",
+        "odd": "brick",
+        "same": "/ʃ/",
+        "different": "/b/",
+        "answerExplanation": "Shark and shell begin with the /ʃ/ sound. Brick begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-030",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "broom",
+      "options": [
+        "chair",
+        "cherries",
+        "broom"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-030",
+      "answerExplanation": "Chair and cherries begin with the /tʃ/ sound. Broom begins with the /b/ sound.",
+      "spokenPrompt": "Chair … Cherries … Broom. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "broom",
+        [
+          "chair",
+          "cherries",
+          "broom"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-030",
+          "answerExplanation": "Chair and cherries begin with the /tʃ/ sound. Broom begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "chair",
+        "cherries",
+        "broom",
+        "/tʃ/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /tʃ/, /tʃ/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "chair",
+        "second": "cherries",
+        "odd": "broom",
+        "same": "/tʃ/",
+        "different": "/b/",
+        "answerExplanation": "Chair and cherries begin with the /tʃ/ sound. Broom begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-031",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bug",
+      "options": [
+        "jar",
+        "jeans",
+        "bug"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-031",
+      "answerExplanation": "Jar and jeans begin with the /dʒ/ sound. Bug begins with the /b/ sound.",
+      "spokenPrompt": "Jar … Jeans … Bug. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bug",
+        [
+          "jar",
+          "jeans",
+          "bug"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-031",
+          "answerExplanation": "Jar and jeans begin with the /dʒ/ sound. Bug begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "jar",
+        "jeans",
+        "bug",
+        "/dʒ/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /dʒ/, /dʒ/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "jar",
+        "second": "jeans",
+        "odd": "bug",
+        "same": "/dʒ/",
+        "different": "/b/",
+        "answerExplanation": "Jar and jeans begin with the /dʒ/ sound. Bug begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-032",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "candy",
+      "options": [
+        "yarn",
+        "yo-yo",
+        "candy"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-032",
+      "answerExplanation": "Yarn and yo-yo begin with the /j/ sound. Candy begins with the /k/ sound.",
+      "spokenPrompt": "Yarn … Yo-yo … Candy. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "candy",
+        [
+          "yarn",
+          "yo-yo",
+          "candy"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-032",
+          "answerExplanation": "Yarn and yo-yo begin with the /j/ sound. Candy begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "yarn",
+        "yo-yo",
+        "candy",
+        "/j/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /j/, /j/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "yarn",
+        "second": "yo-yo",
+        "odd": "candy",
+        "same": "/j/",
+        "different": "/k/",
+        "answerExplanation": "Yarn and yo-yo begin with the /j/ sound. Candy begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-033",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "coat",
+      "options": [
+        "ant",
+        "axe",
+        "coat"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-033",
+      "answerExplanation": "Ant and axe begin with the /æ/ sound. Coat begins with the /k/ sound.",
+      "spokenPrompt": "Ant … Axe … Coat. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "coat",
+        [
+          "ant",
+          "axe",
+          "coat"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-033",
+          "answerExplanation": "Ant and axe begin with the /æ/ sound. Coat begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ant",
+        "axe",
+        "coat",
+        "/æ/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /æ/, /æ/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "ant",
+        "second": "axe",
+        "odd": "coat",
+        "same": "/æ/",
+        "different": "/k/",
+        "answerExplanation": "Ant and axe begin with the /æ/ sound. Coat begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-034",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "coconut",
+      "options": [
+        "egg",
+        "elf",
+        "coconut"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-034",
+      "answerExplanation": "Egg and elf begin with the /ɛ/ sound. Coconut begins with the /k/ sound.",
+      "spokenPrompt": "Egg … Elf … Coconut. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "coconut",
+        [
+          "egg",
+          "elf",
+          "coconut"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-034",
+          "answerExplanation": "Egg and elf begin with the /ɛ/ sound. Coconut begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "egg",
+        "elf",
+        "coconut",
+        "/ɛ/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /ɛ/, /ɛ/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "egg",
+        "second": "elf",
+        "odd": "coconut",
+        "same": "/ɛ/",
+        "different": "/k/",
+        "answerExplanation": "Egg and elf begin with the /ɛ/ sound. Coconut begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-035",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "coin",
+      "options": [
+        "eye",
+        "ice",
+        "coin"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-035",
+      "answerExplanation": "Eye and ice begin with the /aɪ/ sound. Coin begins with the /k/ sound.",
+      "spokenPrompt": "Eye … Ice … Coin. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "coin",
+        [
+          "eye",
+          "ice",
+          "coin"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-035",
+          "answerExplanation": "Eye and ice begin with the /aɪ/ sound. Coin begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "eye",
+        "ice",
+        "coin",
+        "/aɪ/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /aɪ/, /aɪ/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "eye",
+        "second": "ice",
+        "odd": "coin",
+        "same": "/aɪ/",
+        "different": "/k/",
+        "answerExplanation": "Eye and ice begin with the /aɪ/ sound. Coin begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-036",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "compass",
+      "options": [
+        "octopus",
+        "olive",
+        "compass"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-036",
+      "answerExplanation": "Octopus and olive begin with the /ɒ/ sound. Compass begins with the /k/ sound.",
+      "spokenPrompt": "Octopus … Olive … Compass. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "compass",
+        [
+          "octopus",
+          "olive",
+          "compass"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-036",
+          "answerExplanation": "Octopus and olive begin with the /ɒ/ sound. Compass begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "octopus",
+        "olive",
+        "compass",
+        "/ɒ/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /ɒ/, /ɒ/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "octopus",
+        "second": "olive",
+        "odd": "compass",
+        "same": "/ɒ/",
+        "different": "/k/",
+        "answerExplanation": "Octopus and olive begin with the /ɒ/ sound. Compass begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-037",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "cookie",
+      "options": [
+        "balloon",
+        "bird",
+        "cookie"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-037",
+      "answerExplanation": "Balloon and bird begin with the /b/ sound. Cookie begins with the /k/ sound.",
+      "spokenPrompt": "Balloon … Bird … Cookie. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "cookie",
+        [
+          "balloon",
+          "bird",
+          "cookie"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-037",
+          "answerExplanation": "Balloon and bird begin with the /b/ sound. Cookie begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "balloon",
+        "bird",
+        "cookie",
+        "/b/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /b/, /b/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "balloon",
+        "second": "bird",
+        "odd": "cookie",
+        "same": "/b/",
+        "different": "/k/",
+        "answerExplanation": "Balloon and bird begin with the /b/ sound. Cookie begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-038",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "dolphin",
+      "options": [
+        "candle",
+        "carrot",
+        "dolphin"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-038",
+      "answerExplanation": "Candle and carrot begin with the /k/ sound. Dolphin begins with the /d/ sound.",
+      "spokenPrompt": "Candle … Carrot … Dolphin. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "dolphin",
+        [
+          "candle",
+          "carrot",
+          "dolphin"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-038",
+          "answerExplanation": "Candle and carrot begin with the /k/ sound. Dolphin begins with the /d/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "candle",
+        "carrot",
+        "dolphin",
+        "/k/",
+        "/d/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /k/, /k/, /d/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "candle",
+        "second": "carrot",
+        "odd": "dolphin",
+        "same": "/k/",
+        "different": "/d/",
+        "answerExplanation": "Candle and carrot begin with the /k/ sound. Dolphin begins with the /d/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-039",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "crayon",
+      "options": [
+        "dove",
+        "dragon",
+        "crayon"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-039",
+      "answerExplanation": "Dove and dragon begin with the /d/ sound. Crayon begins with the /k/ sound.",
+      "spokenPrompt": "Dove … Dragon … Crayon. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "crayon",
+        [
+          "dove",
+          "dragon",
+          "crayon"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-039",
+          "answerExplanation": "Dove and dragon begin with the /d/ sound. Crayon begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "dove",
+        "dragon",
+        "crayon",
+        "/d/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /d/, /d/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "dove",
+        "second": "dragon",
+        "odd": "crayon",
+        "same": "/d/",
+        "different": "/k/",
+        "answerExplanation": "Dove and dragon begin with the /d/ sound. Crayon begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-040",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "crocodile",
+      "options": [
+        "feather",
+        "fire",
+        "crocodile"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-040",
+      "answerExplanation": "Feather and fire begin with the /f/ sound. Crocodile begins with the /k/ sound.",
+      "spokenPrompt": "Feather … Fire … Crocodile. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "crocodile",
+        [
+          "feather",
+          "fire",
+          "crocodile"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-040",
+          "answerExplanation": "Feather and fire begin with the /f/ sound. Crocodile begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "feather",
+        "fire",
+        "crocodile",
+        "/f/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /f/, /f/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "feather",
+        "second": "fire",
+        "odd": "crocodile",
+        "same": "/f/",
+        "different": "/k/",
+        "answerExplanation": "Feather and fire begin with the /f/ sound. Crocodile begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-041",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "crown",
+      "options": [
+        "glasses",
+        "goat",
+        "crown"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-041",
+      "answerExplanation": "Glasses and goat begin with the /g/ sound. Crown begins with the /k/ sound.",
+      "spokenPrompt": "Glasses … Goat … Crown. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "crown",
+        [
+          "glasses",
+          "goat",
+          "crown"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-041",
+          "answerExplanation": "Glasses and goat begin with the /g/ sound. Crown begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "glasses",
+        "goat",
+        "crown",
+        "/g/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /g/, /g/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "glasses",
+        "second": "goat",
+        "odd": "crown",
+        "same": "/g/",
+        "different": "/k/",
+        "answerExplanation": "Glasses and goat begin with the /g/ sound. Crown begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-042",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "cucumber",
+      "options": [
+        "hamster",
+        "hedgehog",
+        "cucumber"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-042",
+      "answerExplanation": "Hamster and hedgehog begin with the /h/ sound. Cucumber begins with the /k/ sound.",
+      "spokenPrompt": "Hamster … Hedgehog … Cucumber. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "cucumber",
+        [
+          "hamster",
+          "hedgehog",
+          "cucumber"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-042",
+          "answerExplanation": "Hamster and hedgehog begin with the /h/ sound. Cucumber begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hamster",
+        "hedgehog",
+        "cucumber",
+        "/h/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /h/, /h/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "hamster",
+        "second": "hedgehog",
+        "odd": "cucumber",
+        "same": "/h/",
+        "different": "/k/",
+        "answerExplanation": "Hamster and hedgehog begin with the /h/ sound. Cucumber begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-043",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "keyboard",
+      "options": [
+        "leaf",
+        "lemon",
+        "keyboard"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-043",
+      "answerExplanation": "Leaf and lemon begin with the /l/ sound. Keyboard begins with the /k/ sound.",
+      "spokenPrompt": "Leaf … Lemon … Keyboard. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "keyboard",
+        [
+          "leaf",
+          "lemon",
+          "keyboard"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-043",
+          "answerExplanation": "Leaf and lemon begin with the /l/ sound. Keyboard begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "leaf",
+        "lemon",
+        "keyboard",
+        "/l/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /l/, /l/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "leaf",
+        "second": "lemon",
+        "odd": "keyboard",
+        "same": "/l/",
+        "different": "/k/",
+        "answerExplanation": "Leaf and lemon begin with the /l/ sound. Keyboard begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-044",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "kangaroo",
+      "options": [
+        "mango",
+        "melon",
+        "kangaroo"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-044",
+      "answerExplanation": "Mango and melon begin with the /m/ sound. Kangaroo begins with the /k/ sound.",
+      "spokenPrompt": "Mango … Melon … Kangaroo. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "kangaroo",
+        [
+          "mango",
+          "melon",
+          "kangaroo"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-044",
+          "answerExplanation": "Mango and melon begin with the /m/ sound. Kangaroo begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "mango",
+        "melon",
+        "kangaroo",
+        "/m/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /m/, /m/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "mango",
+        "second": "melon",
+        "odd": "kangaroo",
+        "same": "/m/",
+        "different": "/k/",
+        "answerExplanation": "Mango and melon begin with the /m/ sound. Kangaroo begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-045",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "dress",
+      "options": [
+        "notebook",
+        "newspaper",
+        "dress"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-045",
+      "answerExplanation": "Notebook and newspaper begin with the /n/ sound. Dress begins with the /d/ sound.",
+      "spokenPrompt": "Notebook … Newspaper … Dress. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "dress",
+        [
+          "notebook",
+          "newspaper",
+          "dress"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-045",
+          "answerExplanation": "Notebook and newspaper begin with the /n/ sound. Dress begins with the /d/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "notebook",
+        "newspaper",
+        "dress",
+        "/n/",
+        "/d/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /n/, /n/, /d/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "notebook",
+        "second": "newspaper",
+        "odd": "dress",
+        "same": "/n/",
+        "different": "/d/",
+        "answerExplanation": "Notebook and newspaper begin with the /n/ sound. Dress begins with the /d/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-046",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "flute",
+      "options": [
+        "parrot",
+        "peach",
+        "flute"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-046",
+      "answerExplanation": "Parrot and peach begin with the /p/ sound. Flute begins with the /f/ sound.",
+      "spokenPrompt": "Parrot … Peach … Flute. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "flute",
+        [
+          "parrot",
+          "peach",
+          "flute"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-046",
+          "answerExplanation": "Parrot and peach begin with the /p/ sound. Flute begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "parrot",
+        "peach",
+        "flute",
+        "/p/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /p/, /p/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "parrot",
+        "second": "peach",
+        "odd": "flute",
+        "same": "/p/",
+        "different": "/f/",
+        "answerExplanation": "Parrot and peach begin with the /p/ sound. Flute begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-047",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "fly",
+      "options": [
+        "radio",
+        "raincoat",
+        "fly"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-047",
+      "answerExplanation": "Radio and raincoat begin with the /r/ sound. Fly begins with the /f/ sound.",
+      "spokenPrompt": "Radio … Raincoat … Fly. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "fly",
+        [
+          "radio",
+          "raincoat",
+          "fly"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-047",
+          "answerExplanation": "Radio and raincoat begin with the /r/ sound. Fly begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "radio",
+        "raincoat",
+        "fly",
+        "/r/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /r/, /r/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "radio",
+        "second": "raincoat",
+        "odd": "fly",
+        "same": "/r/",
+        "different": "/f/",
+        "answerExplanation": "Radio and raincoat begin with the /r/ sound. Fly begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-048",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "fog",
+      "options": [
+        "school",
+        "scissors",
+        "fog"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-048",
+      "answerExplanation": "School and scissors begin with the /s/ sound. Fog begins with the /f/ sound.",
+      "spokenPrompt": "School … Scissors … Fog. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "fog",
+        [
+          "school",
+          "scissors",
+          "fog"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-048",
+          "answerExplanation": "School and scissors begin with the /s/ sound. Fog begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "school",
+        "scissors",
+        "fog",
+        "/s/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /s/, /s/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "school",
+        "second": "scissors",
+        "odd": "fog",
+        "same": "/s/",
+        "different": "/f/",
+        "answerExplanation": "School and scissors begin with the /s/ sound. Fog begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-049",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "football",
+      "options": [
+        "teacher",
+        "teapot",
+        "football"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-049",
+      "answerExplanation": "Teacher and teapot begin with the /t/ sound. Football begins with the /f/ sound.",
+      "spokenPrompt": "Teacher … Teapot … Football. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "football",
+        [
+          "teacher",
+          "teapot",
+          "football"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-049",
+          "answerExplanation": "Teacher and teapot begin with the /t/ sound. Football begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "teacher",
+        "teapot",
+        "football",
+        "/t/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /t/, /t/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "teacher",
+        "second": "teapot",
+        "odd": "football",
+        "same": "/t/",
+        "different": "/f/",
+        "answerExplanation": "Teacher and teapot begin with the /t/ sound. Football begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-050",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "gloves",
+      "options": [
+        "watermelon",
+        "whale",
+        "gloves"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-050",
+      "answerExplanation": "Watermelon and whale begin with the /w/ sound. Gloves begins with the /g/ sound.",
+      "spokenPrompt": "Watermelon … Whale … Gloves. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "gloves",
+        [
+          "watermelon",
+          "whale",
+          "gloves"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-050",
+          "answerExplanation": "Watermelon and whale begin with the /w/ sound. Gloves begins with the /g/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "watermelon",
+        "whale",
+        "gloves",
+        "/w/",
+        "/g/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /w/, /w/, /g/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "type": "original-editorial",
+        "language": "en-GB",
+        "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "Two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "watermelon",
+        "second": "whale",
+        "odd": "gloves",
+        "same": "/w/",
+        "different": "/g/",
+        "answerExplanation": "Watermelon and whale begin with the /w/ sound. Gloves begins with the /g/ sound."
+      }
+    }
+  ]
+}
