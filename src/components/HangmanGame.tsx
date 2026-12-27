@@ -12,7 +12,7 @@ import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {readSharedSignSettings, sharedSelection} from '@/utils/categorySharing';
 import {buildCategoryMenu,menuGroupOrder,sharedEditionWords} from '@/content/categoryMenu';
 import GameTools from './GameTools';
-import { isLaunchPath, LAUNCH_PATH } from '@/utils/launchEdition';
+import { isLaunchEdition, LAUNCH_PATH } from '@/utils/launchEdition';
 import { GameAbout } from './GameAbout';
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
 import {ICELANDIC_ORDINARY_ACTIVATION} from '@/content/icelandicOrdinaryActivation';
@@ -190,7 +190,7 @@ const signAlphabetNextLabels: Record<ContentLanguage, string> = {
 };
 
 const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailure, initialMistakeSettingsLocked, initialAllowDifficultyChange, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel, sharedEdition }: HangmanGameProps = {}) => {
-  const launchEdition = isLaunchPath(window.location.pathname);
+  const launchEdition = isLaunchEdition(window.location);
   const launchLanguage = (value: Language): Language => launchEdition && value !== 'sv' && value !== 'en' ? 'en' : value;
   const hasCustomWords = !!customWords && customWords.length > 0;
   const signAlphabet = { type: 'category', categoryKey: 'Teckenspråk Alfabet' } as const;
