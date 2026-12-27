@@ -127,7 +127,7 @@ const labels: Record<ContentLanguage, string[]> = {
 for (const row of added) { labels.sv.push(row.sv); labels.en.push(row.en); }
 export const objectSoundCopy: Record<ContentLanguage, {mode: string; play: string; question: string; error: string; muted: string}> = {
   sv: {mode:"Lyssna på ljud",play:"Hör ljudet",question:"Vad hör du?",error:"Ljudet kunde inte spelas. Tryck på Hör ljudet igen.",muted:"Ljudet är avstängt. Slå på ljudet och tryck på Hör ljudet igen."},
-  en: {mode:"Recognise sounds",play:"Hear the sound",question:"What can you hear?",error:"The sound could not play. Press Hear the sound again.",muted:"Sound is off. Turn it on and press Hear the sound again."},
+  en: {mode:"Recognise sounds",play:"Listen to the sound",question:"What can you hear?",error:"The sound could not play. Press Listen to the sound again.",muted:"Sound is off. Turn it on and press Listen to the sound again."},
   fi: {mode:"Tunnista ääni",play:"Kuuntele ääni",question:"Mitä kuulet?",error:"Ääntä ei voitu toistaa. Paina Kuuntele ääni uudelleen.",muted:"Ääni on pois päältä. Laita ääni päälle ja paina Kuuntele ääni uudelleen."},
   nb: {mode:"Kjenn igjen lyden",play:"Hør lyden",question:"Hva hører du?",error:"Lyden kunne ikke spilles av. Trykk Hør lyden igjen.",muted:"Lyden er slått av. Slå den på og trykk Hør lyden igjen."},
   da: {mode:"Genkend lyden",play:"Hør lyden",question:"Hvad hører du?",error:"Lyden kunne ikke afspilles. Tryk Hør lyden igen.",muted:"Lyden er slået fra. Slå den til, og tryk Hør lyden igen."},
