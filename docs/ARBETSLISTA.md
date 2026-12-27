@@ -10,10 +10,10 @@
 |---|---|---|
 | Ledtrådar, svenska och engelska | AUTOMATISKT. Svenska bevisat (#866) | Engelska på tur |
 | Övningar i Språklekar | AUTOMATISKT. Svenska bevisat (#865) | Engelska genom samma väg |
-| Bilder | Spärren släpper igenom dem, men ZIP och inkoppling görs för hand | Mottagare för `drafts/pictures/`, först i tur |
+| Bilder | AUTOMATISKT sedan 27/12 kl. 18.10 för bilder som står som BESTÄLLD i BILDLISTA.md | – |
 | Nya ord och Nybörjare | För hand | Mottagare för `drafts/vocabulary/` |
-| Effektljud | För hand (#864) | Mottagare för ljud som Joakim har godkänt i listan |
-| Uppläst röst | Tillverkas i körningen med kostnadstak, läggs in för hand | Automatisk beställning av det som saknar röst, högst 300 kr i månaden |
+| Effektljud | Automatiken är byggd 27/12, i kontroll. Ljud med Joakims ja och bild går in av sig självt | – |
+| Uppläst röst | AUTOMATISKT sedan 27/12 kl. 18.10: beställs, tillverkas under kostnadstaket och kopplas in | – |
 | Texter i Om spelet och filmer | För hand | Efter det nya utseendet |
 
 **Ordning:** flödet för bilder, ord, ljud och röst byggs före det nya Om spelet.
@@ -462,7 +462,7 @@ Räknas om vid vridning, byte av övning eller språk och helskärm. Egen zoom g
 
 ### L02: 14 nya effektljud (Joakims ja 27 december kl. 17.09)
 
-Görs av ChatGPT i ElevenLabs på samma sätt som de senaste (`elevenlabs-sfx-remaining-17`): gren `drafts/elevenlabs/shared/L02-20261227` i det privata arkivet, original och färdig MP3 per ljud, manifest med ljud-id och sha256. Beställningstexten finns färdig i `L01-20261226.json` på grenen `drafts/sfx-proposals/shared/L01-20261226`. Ljudreglerna ovan gäller.
+Görs av ChatGPT i ElevenLabs på samma sätt som de senaste (`elevenlabs-sfx-remaining-17`): gren `drafts/elevenlabs/shared/L02-20261227` i det privata arkivet, precis samma filer som i `L01-pilot-10-20261226`: `elevenlabs/sv/<ljud-id>.mp3`, `elevenlabs/sv/<ljud-id>.manifest.json` där `sha256` är den färdiga filens, och originalet i `elevenlabs/sv/originals/`. Ljud-id med bindestreck, precis som i tabellen. Då går ljudet in av sig självt. Beställningstexten finns färdig i `L01-20261226.json` på grenen `drafts/sfx-proposals/shared/L01-20261226`. Ljudreglerna ovan gäller.
 
 | Nr i L01 | Ljud-id | Svenska / engelska | Bild |
 |---|---|---|---|
