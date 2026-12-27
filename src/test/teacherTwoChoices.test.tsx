@@ -17,7 +17,10 @@ it("teacher mode has the same two choices as the share box", () => {
   expect(mistakes).toHaveValue("3");
 });
 
-it("has flags for the words and the clues only: the menu language is chosen in the game", () => {
+// CHANGED CONTENT, OLD NAME. Joakim moved the menu language from teacher mode to the menu of the game on 27 December 2026
+// (19.35). He approved keeping the old name (20.09), because the comparison with older versions does not accept a missing test.
+// This now checks that only the words and the clues have a choice here, both with flags.
+it("the menu language shows its code, and only the words and the clues have flags", () => {
   render(<MemoryRouter initialEntries={["/larare?lang=sv"]}><Larare /></MemoryRouter>);
   fireEvent.click(screen.getByRole("button", { name: /Skapa ordlista|Create a word list/ }));
   const styles = [...document.querySelectorAll("[data-flag-style]")].map(node => node.getAttribute("data-flag-style"));

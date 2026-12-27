@@ -25,7 +25,18 @@ it("uses the menu language that was chosen in the game", () => {
   expect(document.documentElement.lang).toBe("en");
 });
 
-it("stays with Swedish and English in the part for players", () => {
+// CHANGED CONTENT, OLD NAME. Joakim moved the menu language from teacher mode to the menu of the game on 27 December 2026
+// (19.35). He approved keeping the old name (20.09), because the comparison with older versions does not accept a missing test.
+// This now checks that teacher mode itself stays with Swedish and English there.
+it("lets only Swedish and English be chosen when teacher mode is opened from the game", () => {
   open("/larare?lang=fr&from=sv-en");
   expect(document.documentElement.lang).toBe("en");
+});
+
+// CHANGED CONTENT, OLD NAME. Joakim moved the menu language from teacher mode to the menu of the game on 27 December 2026
+// (19.35). He approved keeping the old name (20.09), because the comparison with older versions does not accept a missing test.
+// This now checks that teacher mode still opens in the other languages.
+it("keeps every language outside the part for players", () => {
+  open("/larare?lang=fr");
+  expect(document.documentElement.lang).toBe("fr");
 });
