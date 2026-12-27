@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { beginnerChoices, beginnerSwedishWords, beginnerCourseDestination, beginnerWords } from "@/content/beginnerWords";
+import { beginnerChoices, beginnerSwedishWords, beginnerWords } from "@/content/beginnerWords";
 
 import { beginnerEnglishDraft } from "@/content/beginnerEnglishDraft";
 import manifest from "@/content/beginnerEnglishReviewed.json";
@@ -63,16 +63,6 @@ describe("Blomkampen nybörjare – Swedish source integrity", () => {
   });
 });
 
-
-describe("Bornholmslek – final guided course destination", () => {
-  it("goes to Blomkampen nybörjare only when a reviewed language bank is enabled", () => {
-    expect(beginnerCourseDestination("sv")).toBe("beginner");
-    expect(beginnerCourseDestination("en")).toBe("beginner");
-    for (const locale of ["fi","nb","da","es","fr","de","sr","zh-Hans","ja","ko"] as const) {
-      expect(beginnerCourseDestination(locale)).toBe("all");
-    }
-  });
-});
 
 
 describe("Reviewed English Easy beginner activation", () => {

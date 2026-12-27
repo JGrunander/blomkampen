@@ -228,8 +228,4 @@ export function beginnerChoices(word:string, alphabet:readonly string[], variant
  return new Set([...correct,first,second]);
 }
 
-/** Route only reviewed, actually enabled beginner banks from the last course step. */
-export function beginnerCourseDestination(language: ContentLanguage): "beginner" | "all" {
-  return beginnerWords[language]?.length === 50 ? "beginner" : "all";
-}
 

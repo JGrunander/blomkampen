@@ -1,5 +1,6 @@
 import { gameTitles } from '@/content/gameLocale';
 import { beginnerWords } from '@/content/beginnerWords';
+import { hasCommonExpressions } from '@/content/commonExpressions';
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { localSoundPlay } from "@/content/localSoundPlay";
 import CategoryLabel from './CategoryLabel';
@@ -15,7 +16,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import './GameCategorySelector.css';
 import './GameMenu.css';
 
-type Props={signShareDefaults?:SharedSignSettings;reduced?:boolean;sharePath?:string;soundPlay?:boolean;beginnerActive?:boolean;onSoundPlay?:()=>void;onSoundCategories?:(selections:SoundCategorySelection[])=>void;soundCategories?:readonly SoundCategorySelection[];language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
+type Props={signShareDefaults?:SharedSignSettings;reduced?:boolean;sharePath?:string;soundPlay?:boolean;beginnerActive?:boolean;expressionsActive?:boolean;onSoundPlay?:()=>void;onSoundCategories?:(selections:SoundCategorySelection[])=>void;soundCategories?:readonly SoundCategorySelection[];language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
 /** One choice in the list. `young` belongs to the column for children under seven. */
 type Mode = {id?:string;young?:boolean;active:boolean;title:string;notice:string;activate:()=>void};
 
@@ -24,12 +25,13 @@ export default function GameCategorySelector(props:Props){
  return <CategoryPicker key={props.language} {...props}/>;
 }
 const soundModeColors = {background:'#ffead8', border:'#dba77d', activeBorder:'#9f552d', text:'#5b321e'};
+const expressionModeColors = {background:'#dff5ec', border:'#1f8a63', activeBorder:'#0c5a3d', text:'#0c3b2b'};
 const beginnerModeColors = {background:'#fff2c3', border:'#ad791e', activeBorder:'#75460b', text:'#4e2c13'};
 const wordModeColors = {background:'#eee1fa', border:'#bb9ad3', activeBorder:'#7844a0', text:'#4c3066'};
 
 const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 
-function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,beginnerActive,onSoundPlay,onSoundCategories,soundCategories,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
+function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,beginnerActive,expressionsActive,onSoundPlay,onSoundCategories,soundCategories,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
  const [query,setQuery]=useState('');
  const [soundQuery,setSoundQuery]=useState('');
@@ -43,6 +45,9 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
  const beginnerStartLabel = language === 'sv' ? 'Starta Blomkampen för nybörjare' : 'Start Bloombattle for beginners';
  const menuLabels = language === 'sv' ? {game:'Spel',words:'Ord'} : {game:'Game',words:'Words'};
  const showBeginner = !!onSoundCategories && beginnerWords[language]?.length === 50;
+ const showExpressions = !!onSoundCategories && hasCommonExpressions(language);
+ const expressionsLabel = language === 'sv' ? 'Vanliga uttryck' : 'Common phrases';
+ const [draftExpressions,setDraftExpressions]=useState(false);
  const [draftBeginner,setDraftBeginner]=useState(false);
  const [draftSoundPlay,setDraftSoundPlay]=useState(false);
  const [draftSoundCustom,setDraftSoundCustom]=useState(false);
@@ -63,7 +68,7 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
  const showSignGroup = groups.signs.some(matches);
  const selected=(filter:WordFilter,value:WordFilter=draft)=>value.type==='multi'?value.selections.some(f=>sameMenuFilter(f,filter)):sameMenuFilter(value,filter);
  const label=(filter:WordFilter):string=>sameMenuFilter(filter,shuffleThemes)?text.themeMode:filter.type==='multi'?filter.selections.map(f=>label(f)).join(', '):options.find(o=>sameMenuFilter(o.filter,filter))?.label??text.all;
- const changeOpen=(value:boolean)=>{if(value){setQuery('');setSoundQuery('');setShareOpen(false);setDraftSoundPlay(!!soundPlay);setDraftBeginner(showBeginner&&!!beginnerActive);setDraftSoundCustom(!!soundPlay&&!!soundCategories?.length);setDraftSoundCategories(soundPlay?[...(soundCategories??[])]:[]);setDraft(wordFilter);setCustom(!soundPlay&&wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));}setOpen(value);};
+ const changeOpen=(value:boolean)=>{if(value){setQuery('');setSoundQuery('');setShareOpen(false);setDraftSoundPlay(!!soundPlay);setDraftBeginner(showBeginner&&!!beginnerActive);setDraftExpressions(showExpressions&&!!expressionsActive);setDraftSoundCustom(!!soundPlay&&!!soundCategories?.length);setDraftSoundCategories(soundPlay?[...(soundCategories??[])]:[]);setDraft(wordFilter);setCustom(!soundPlay&&wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));}setOpen(value);};
  const choose=(filter:MenuOption['filter'])=>{
   const isSign = (value: WordFilter) => groups.signs.some(option => sameMenuFilter(option.filter,value));
   if (isSign(filter)) {
@@ -112,8 +117,8 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
    </div>
   </div>
  );
- const sharedSounds:SoundCategorySelection[]=draftBeginner?[{mode:'beginner'}]:draftSoundCustom?draftSoundCategories:[];
- const sharedSoundLabel=draftBeginner?beginnerLabel:draftSoundCustom&&draftSoundCategories.length?draftSoundCategories.map(c=>soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label).filter(Boolean).join(', '):soundPlayName;
+ const sharedSounds:SoundCategorySelection[]=draftExpressions?[{mode:'expressions'}]:draftBeginner?[{mode:'beginner'}]:draftSoundCustom?draftSoundCategories:[];
+ const sharedSoundLabel=draftExpressions?expressionsLabel:draftBeginner?beginnerLabel:draftSoundCustom&&draftSoundCategories.length?draftSoundCategories.map(c=>soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label).filter(Boolean).join(', '):soundPlayName;
  const signGroup = showSignGroup && (
    <section className="category-picker-all category-picker-signs mt-3" aria-label={text.signs}>
       <h3 className="mb-1 text-base font-bold">{text.signs}</h3>
@@ -121,17 +126,20 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
     </section>
  );
  const signsBesideChoices = !custom || groups.signs.some(option => selected(option.filter));
- const modes: Mode[] = [...(onSoundPlay?[{id:'sound',young:true,active:draftSoundPlay&&!draftSoundCustom&&!draftBeginner,title:soundPlayName,notice:local?.ui[5] ?? (language==='en'?'Listen and choose the matching picture.':'Lyssna och välj bilden som passar.'),activate:()=>{setDraftSoundPlay(true);setDraftSoundCustom(false);setDraftBeginner(false);setCustom(false);}}]:[]), ...(onSoundCategories&&soundOptions.length?[{id:'sound-custom',young:true,active:draftSoundPlay&&draftSoundCustom,title:soundCustomLabel,notice:'',activate:()=>{setDraftSoundPlay(true);setDraftSoundCustom(true);setDraftBeginner(false);setCustom(false);}}]:[]), ...(showBeginner ? [{id:'beginner',young:true,active:draftSoundPlay&&draftBeginner,title:beginnerLabel,notice:language === 'sv' ? 'Ord med tre bokstäver' : 'Three-letter words',activate:()=>{setDraftSoundPlay(true);setDraftSoundCustom(false);setDraftBeginner(true);setCustom(false);}}] : []), {id:'all',active:!draftSoundPlay&&!custom&&!shuffle,title:text.all,notice:text.allNotice,activate:()=>{setDraftSoundPlay(false);setCustom(false);setDraft({type:'all'});}}, ...(!reduced ? [{active:!draftSoundPlay&&shuffle,title:text.themeMode,notice:text.themeNotice,activate:()=>{setDraftSoundPlay(false);setCustom(false);setDraft(shuffleThemes);}}] : []), {id:'custom',active:!draftSoundPlay&&custom,title:reduced && language === 'sv' ? 'Välj en kategori inom Alla ord' : text.multiple,notice:reduced && language === 'sv' ? 'Träna på en eller flera kategorier av vanliga ord.' : text.trainingNotice,activate:()=>{setDraftSoundPlay(false);if(!custom)setDraft({type:'all'});setCustom(true);}}];
+ const modes: Mode[] = [...(onSoundPlay?[{id:'sound',young:true,active:draftSoundPlay&&!draftSoundCustom&&!draftBeginner&&!draftExpressions,title:soundPlayName,notice:local?.ui[5] ?? (language==='en'?'Listen and choose the matching picture.':'Lyssna och välj bilden som passar.'),activate:()=>{setDraftSoundPlay(true);setDraftSoundCustom(false);setDraftBeginner(false);setDraftExpressions(false);setCustom(false);}}]:[]), ...(onSoundCategories&&soundOptions.length?[{id:'sound-custom',young:true,active:draftSoundPlay&&draftSoundCustom,title:soundCustomLabel,notice:'',activate:()=>{setDraftSoundPlay(true);setDraftSoundCustom(true);setDraftBeginner(false);setDraftExpressions(false);setCustom(false);}}]:[]), ...(showExpressions ? [{id:'expressions',young:true,active:draftSoundPlay&&draftExpressions,title:expressionsLabel,notice:language === 'sv' ? 'Fraser man använder varje dag' : 'Phrases for every day',activate:()=>{setDraftSoundPlay(true);setDraftSoundCustom(false);setDraftBeginner(false);setDraftExpressions(true);setCustom(false);}}] : []), ...(showBeginner ? [{id:'beginner',young:true,active:draftSoundPlay&&draftBeginner,title:beginnerLabel,notice:language === 'sv' ? 'Ord med tre bokstäver' : 'Three-letter words',activate:()=>{setDraftSoundPlay(true);setDraftSoundCustom(false);setDraftBeginner(true);setDraftExpressions(false);setCustom(false);}}] : []), {id:'all',active:!draftSoundPlay&&!custom&&!shuffle,title:text.all,notice:text.allNotice,activate:()=>{setDraftSoundPlay(false);setCustom(false);setDraft({type:'all'});}}, ...(!reduced ? [{active:!draftSoundPlay&&shuffle,title:text.themeMode,notice:text.themeNotice,activate:()=>{setDraftSoundPlay(false);setCustom(false);setDraft(shuffleThemes);}}] : []), {id:'custom',active:!draftSoundPlay&&custom,title:reduced && language === 'sv' ? 'Välj en kategori inom Alla ord' : text.multiple,notice:reduced && language === 'sv' ? 'Träna på en eller flera kategorier av vanliga ord.' : text.trainingNotice,activate:()=>{setDraftSoundPlay(false);if(!custom)setDraft({type:'all'});setCustom(true);}}];
  const renderMode=(mode: Mode,index: number)=>{
      const soundOption = 'id' in mode && mode.id === 'sound-custom';
      const modeId = 'id' in mode ? mode.id : undefined;
      const beginnerOption = modeId === 'beginner';
-     const colors = beginnerOption ? beginnerModeColors : modeId === 'sound' || modeId === 'sound-custom' ? soundModeColors
+     const expressionOption = modeId === 'expressions';
+     const separate = beginnerOption || expressionOption;
+     const descriptionId = beginnerDescriptionId + modeId;
+     const colors = expressionOption ? expressionModeColors : beginnerOption ? beginnerModeColors : modeId === 'sound' || modeId === 'sound-custom' ? soundModeColors
       : modeId === 'all' || modeId === 'custom' ? wordModeColors : undefined;
-     const compact = 'id' in mode && (mode.id === 'sound' || mode.id === 'all' || mode.id === 'sound-custom' || mode.id === 'beginner');
+     const compact = 'id' in mode && (mode.id === 'sound' || mode.id === 'all' || mode.id === 'sound-custom' || separate);
      const categoryOption = soundOption || reduced && 'id' in mode && mode.id === 'custom';
      return <Fragment key={index}>
-     {beginnerOption && <div role="presentation" className="mt-4 border-t border-border" />}
+     {(expressionOption || beginnerOption && !showExpressions) && <div role="presentation" className="mt-4 border-t border-border" />}
      {modeId === 'sound' && <h3 className="mb-1 text-center text-base font-bold">{ageLabels[0]}</h3>}
      {modeId === 'all' && (
       <div className="mt-3 text-center" style={{color:wordModeColors.text}}>
@@ -139,11 +147,11 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
        <p className="text-sm font-bold">{ageLabels[1]}</p>
       </div>
      )}
-     <button type="button" role="radio" aria-checked={mode.active} onClick={mode.activate} aria-label={beginnerOption ? mode.title : undefined} aria-describedby={beginnerOption ? beginnerDescriptionId : undefined} className={`category-choice${beginnerOption?' category-beginner-option':''}${compact?' category-mode-compact':''}${soundOption?' category-sound-custom':''}`} style={{width:reduced && 'id' in mode && mode.id==='custom' ? 'calc(100% - 1.25rem)' : '100%',marginInlineStart:reduced && 'id' in mode && mode.id==='custom' ? '1.25rem' : undefined,marginTop:index?10:0,padding:compact?10:14,borderWidth:2,borderColor:colors ? (mode.active ? colors.activeBorder : colors.border) : mode.active?'hsl(var(--category-accent))':'hsl(var(--border))',background:colors?.background ?? (mode.active?'hsl(var(--category-accent))':'hsl(var(--card))'),color:colors?.text ?? (mode.active?'hsl(var(--category-on-accent))':'hsl(var(--foreground))')}}><span style={{display:'flex',gap:12,alignItems:'center',justifyContent:compact?'center':undefined,width:compact?'100%':undefined,textAlign:compact?'center':undefined}}>{soundOption&&<Puzzle size={20} aria-hidden="true"/>}<span aria-hidden="true" style={{width:22,height:22,border:'2px solid currentColor',borderRadius:categoryOption ? 4 : '50%',display:'grid',placeItems:'center',flexShrink:0}}>{mode.active && (categoryOption ? <ArrowDown size={16} strokeWidth={2.5} color="currentColor" style={{color:'inherit'}} /> : <span style={{width:10,height:10,borderRadius:'50%',background:'currentColor'}}/>)}</span>{beginnerOption && <span aria-hidden="true" className="shrink-0 text-2xl leading-none">🌸</span>}
-     <span className={beginnerOption ? "category-choice-copy text-start" : "category-choice-copy"}>
+     <button type="button" role="radio" aria-checked={mode.active} onClick={mode.activate} aria-label={separate ? mode.title : undefined} aria-describedby={separate ? descriptionId : undefined} className={`category-choice${separate?' category-beginner-option':''}${compact?' category-mode-compact':''}${soundOption?' category-sound-custom':''}`} style={{width:reduced && 'id' in mode && mode.id==='custom' ? 'calc(100% - 1.25rem)' : '100%',marginInlineStart:reduced && 'id' in mode && mode.id==='custom' ? '1.25rem' : undefined,marginTop:index?10:0,padding:compact?10:14,borderWidth:2,borderColor:colors ? (mode.active ? colors.activeBorder : colors.border) : mode.active?'hsl(var(--category-accent))':'hsl(var(--border))',background:colors?.background ?? (mode.active?'hsl(var(--category-accent))':'hsl(var(--card))'),color:colors?.text ?? (mode.active?'hsl(var(--category-on-accent))':'hsl(var(--foreground))')}}><span style={{display:'flex',gap:12,alignItems:'center',justifyContent:compact?'center':undefined,width:compact?'100%':undefined,textAlign:compact?'center':undefined}}>{soundOption&&<Puzzle size={20} aria-hidden="true"/>}<span aria-hidden="true" style={{width:22,height:22,border:'2px solid currentColor',borderRadius:categoryOption ? 4 : '50%',display:'grid',placeItems:'center',flexShrink:0}}>{mode.active && (categoryOption ? <ArrowDown size={16} strokeWidth={2.5} color="currentColor" style={{color:'inherit'}} /> : <span style={{width:10,height:10,borderRadius:'50%',background:'currentColor'}}/>)}</span>{separate && <span aria-hidden="true" className="shrink-0 text-2xl leading-none">{expressionOption ? "💬" : "🌸"}</span>}
+     <span className={separate ? "category-choice-copy text-start" : "category-choice-copy"}>
       <strong>{mode.title}</strong>
-      {(!compact || beginnerOption) && (
-       <small id={beginnerOption ? beginnerDescriptionId : undefined} style={{color:'inherit',opacity:.9}}>{mode.notice}</small>
+      {(!compact || separate) && (
+       <small id={separate ? descriptionId : undefined} style={{color:'inherit',opacity:.9}}>{mode.notice}</small>
       )}
      </span></span></button>
      {!reduced&&"id" in mode&&mode.id==='all'&&!draftSoundPlay&&!custom&&draft.type==='all'&&<label className="category-picker-include-themes">
@@ -154,7 +162,7 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
     </Fragment>;
  };
  return <Dialog.Root open={open} onOpenChange={changeOpen}>
-  <Dialog.Trigger asChild><button type="button" className="category-picker-trigger menu-choice"><span aria-hidden="true" className="menu-choice-icon">{soundPlay && !beginnerActive ? "👂" : "🌸"}</span><span className="menu-choice-copy"><small aria-hidden="true">{menuLabels.game}</small><span>{soundPlay ? (showBeginner&&beginnerActive ? beginnerLabel : soundPlayName) : (language === 'sv' ? 'Blomkampen' : gameTitles[language])}</span></span><ChevronDown size={24} aria-hidden="true"/></button></Dialog.Trigger>
+  <Dialog.Trigger asChild><button type="button" className="category-picker-trigger menu-choice"><span aria-hidden="true" className="menu-choice-icon">{expressionsActive && soundPlay ? "💬" : soundPlay && !beginnerActive ? "👂" : "🌸"}</span><span className="menu-choice-copy"><small aria-hidden="true">{menuLabels.game}</small><span>{soundPlay ? (expressionsActive ? expressionsLabel : showBeginner&&beginnerActive ? beginnerLabel : soundPlayName) : (language === 'sv' ? 'Blomkampen' : gameTitles[language])}</span></span><ChevronDown size={24} aria-hidden="true"/></button></Dialog.Trigger>
   {!soundPlay && <button type="button" className="category-picker-trigger menu-choice" aria-haspopup="dialog" aria-expanded={open} onClick={() => changeOpen(true)}><span aria-hidden="true" className="menu-choice-icon">🗂️</span><span className="menu-choice-copy"><small aria-hidden="true">{menuLabels.words}</small><span>{label(wordFilter)}</span></span><ChevronDown size={24} aria-hidden="true"/></button>}
   <Dialog.Portal>
    <Dialog.Content className="category-picker-panel" style={{position: "fixed", inset: 0, margin: "auto", height: "fit-content"}}>
@@ -179,8 +187,8 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
     {!signsBesideChoices && signGroup}
    </div>
    <div className="category-picker-footer" data-share-open={shareOpen}>
-    <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{draftSoundPlay&&!draftSoundCustom&&<span className="category-picker-chip">{draftBeginner ? beginnerLabel : soundPlayName}</span>}{draftSoundPlay&&draftSoundCustom&&draftSoundCategories.map(c=><button type="button" className="category-picker-chip" key={soundCategorySelectionKey(c)} onClick={()=>toggleSound(c)} aria-label={text.remove+": "+soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label}>{soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label}<X size={15} aria-hidden="true"/></button>)}{(draftSoundPlay?[]:custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
-    <button type="button" className="category-picker-apply" disabled={draftSoundPlay?draftSoundCustom&&!draftSoundCategories.length:custom&&draft.type==='all'} style={{fontWeight:800}} onClick={()=>{if(draftSoundPlay){if(draftSoundCustom){onSoundCategories?.(draftSoundCategories);}else if(draftBeginner){onSoundCategories?.([{mode:'beginner'}]);}else{onSoundPlay?.();}}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?(draftSoundCustom?text.apply:draftBeginner?beginnerStartLabel:soundPlayName):custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
+    <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{draftSoundPlay&&!draftSoundCustom&&<span className="category-picker-chip">{draftExpressions ? expressionsLabel : draftBeginner ? beginnerLabel : soundPlayName}</span>}{draftSoundPlay&&draftSoundCustom&&draftSoundCategories.map(c=><button type="button" className="category-picker-chip" key={soundCategorySelectionKey(c)} onClick={()=>toggleSound(c)} aria-label={text.remove+": "+soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label}>{soundOptions.find(o=>soundCategorySelectionKey(o)===soundCategorySelectionKey(c))?.label}<X size={15} aria-hidden="true"/></button>)}{(draftSoundPlay?[]:custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
+    <button type="button" className="category-picker-apply" disabled={draftSoundPlay?draftSoundCustom&&!draftSoundCategories.length:custom&&draft.type==='all'} style={{fontWeight:800}} onClick={()=>{if(draftSoundPlay){if(draftSoundCustom){onSoundCategories?.(draftSoundCategories);}else if(draftExpressions){onSoundCategories?.([{mode:'expressions'}]);}else if(draftBeginner){onSoundCategories?.([{mode:'beginner'}]);}else{onSoundPlay?.();}}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?(draftSoundCustom?text.apply:draftExpressions?expressionsLabel:draftBeginner?beginnerStartLabel:soundPlayName):custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
     {<section aria-labelledby={shareHeadingId} className="mt-2 grid min-w-0 gap-3 rounded-2xl border border-[#dcc6ec] bg-[#f7effb] p-3 dark:border-purple-800 dark:bg-purple-950">
      <button type="button" id={shareHeadingId} className="category-share-toggle" aria-expanded={shareOpen} onClick={()=>setShareOpen(v=>!v)}>{language === 'sv' ? 'Dela övningen' : 'Share the exercise'}<ChevronDown size={18}/></button><div hidden={!shareOpen}>
      {draftSoundPlay?<ShareSoundPlay key={JSON.stringify(sharedSounds)} language={language} selections={sharedSounds} label={sharedSoundLabel} disabled={draftSoundCustom&&!draftSoundCategories.length} destinationPath={sharePath}/>:<ShareCategories signDefaults={signShareDefaults} key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={sharePath ?? (reduced ? '/dela' : undefined)} label={label(draft)} disabled={custom&&draft.type==='all'}/>}</div>

@@ -5,6 +5,7 @@ import { approvedCategoriesFor } from '@/content/approvedSoundPlayBanks';
 import { localSoundPlay } from '@/content/localSoundPlay';
 import { englishModes } from '@/content/englishSoundPlay';
 import { beginnerWords } from '@/content/beginnerWords';
+import { expressionGroups, hasCommonExpressions } from '@/content/commonExpressions';
 import { swedishPracticeModes, type PracticeMode } from '@/content/swedishListeningPath';
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { soundPracticeDescription, soundPracticeLabel } from './SoundPlayModePicker';
@@ -35,6 +36,10 @@ export default function WholeGameSearch({ language, reduced, onSelect }: {
     const available = new Set<PracticeMode>(modes.map(mode => mode.value));
     if (beginnerWords[language]?.length === 50) available.add('beginner');
     else available.delete('beginner');
+    if (hasCommonExpressions(language)) {
+      rows.push({ label: soundPracticeLabel(language, 'expressions'), path: sound, keywords: sv ? 'fraser' : 'expressions', target: { mode: 'expressions' } });
+      for (const group of expressionGroups) rows.push({ label: group[language], path: sound + ' › ' + soundPracticeLabel(language, 'expressions'), keywords: '', target: { mode: 'expressions', categoryId: group.id } });
+    }
     for (const mode of available) rows.push({ label: soundPracticeLabel(language, mode), path: sound, keywords: soundPracticeDescription(language, mode), target: { mode } });
     for (const category of approvedCategoriesFor(language)) {
       if (available.has(category.mode)) rows.push({ label: category.label, path: sound + ' › ' + soundPracticeLabel(language, category.mode), keywords: soundPracticeDescription(language, category.mode), target: { mode: category.mode, categoryId: category.id } });

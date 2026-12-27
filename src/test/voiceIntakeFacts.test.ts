@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import { commonExpressions } from "@/content/commonExpressions";
 import { englishChallengeSpokenPrompt } from "@/content/englishOralChallenges";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
 import { shortSoundPrompt } from "@/content/soundPlayAdaptive";
@@ -35,6 +36,8 @@ export function spokenTexts(language: "sv" | "en"): string[] {
     add(questionForSoundRound(language, round, mode));
     add(round[0]);
   }
+  // Vanliga uttryck is recorded before its pictures are finished.
+  commonExpressions.forEach(phrase => add(phrase[language]));
   return [...texts.values()];
 }
 

@@ -144,6 +144,7 @@ const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
   oddOnset: "Vaikeampi alkuäännetehtävä: kaksi alkaa samalla äänteellä, yksi eri äänteellä.",
 };
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
+  if (mode === "expressions") return language === "sv" ? "Vanliga uttryck" : "Common phrases";
   if (mode === "beginner") return language === "en" ? "Blomkampen beginner" : "Blomkampen nybörjare";
   const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
   // Local compound tasks use the "compounds" stage, while their selector uses "blend".
