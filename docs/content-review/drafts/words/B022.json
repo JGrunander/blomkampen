@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B022-words",
+  "planPackage": "B022",
+  "category": "vocabulary",
+  "language": "sv-en",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B022-saker.json",
+    "blob": "f3a2accd2ce316bd3942d271f2180472cf05d992",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "wordPairs": [
+    {
+      "svEntryId": "beginner.sv.20261104.noun.57",
+      "enEntryId": "legacy.en.0204",
+      "swedishWord": "PÅSE",
+      "englishWord": "BAG",
+      "disposition": "existing-equivalent-mapping-review-no-new-word",
+      "canonicalEnglishId": "legacy.en.0204",
+      "reason": "BAG betyder både påse (paper bag, plastic bag) och väska. Spelets BAG är redan länkat till VÄSKA; Claude bedömer flervägsmappning/avgränsning av betydelsen. Inget dubblerat BAG eller för snävt nyord.",
+      "existingEntries": [
+        {
+          "entryId": "beginner.sv.20261104.noun.57",
+          "conceptId": "beginner.sv.20261104.noun.57",
+          "word": "PÅSE",
+          "hint": "En mjuk behållare av papper, tyg eller plast.",
+          "vagueHint": "Du kan bära hem frukt i den från affären.",
+          "difficulty": "easy",
+          "source": {
+            "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+            "path": "content/source/swedish-beginner-400-2026-11-04.json",
+            "blob": "35220ecdf3a2050cea68cee3473f9a7b4f978cef"
+          },
+          "baselineCatalog": {
+            "path": "src/content/catalog/entries-15.json",
+            "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58"
+          }
+        },
+        {
+          "entryId": "legacy.en.0204",
+          "conceptId": "legacy.sv.0204",
+          "word": "BAG",
+          "hint": "You carry things in it.",
+          "vagueHint": "Pack it before taking your belongings out with you.",
+          "difficulty": "easy",
+          "source": {
+            "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+            "path": "content/source/existing-review/en.json",
+            "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+          },
+          "baselineCatalog": {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+          }
+        },
+        {
+          "entryId": "legacy.sv.0204",
+          "conceptId": "legacy.sv.0204",
+          "word": "VÄSKA",
+          "hint": "Man bär saker i den",
+          "vagueHint": "Du packar den innan du tar med dina saker hemifrån.",
+          "difficulty": "easy",
+          "source": {
+            "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+            "path": "content/source/existing-review/sv.json",
+            "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+          },
+          "baselineCatalog": {
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+          }
+        }
+      ]
+    }
+  ],
+  "changes": [],
+  "reviewSummary": {
+    "existingEquivalentFound": 1,
+    "newEntries": 0,
+    "mappingReviewRequired": 1
+  },
+  "entries": [],
+  "mode": "alla-ord"
+}
