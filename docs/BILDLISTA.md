@@ -545,6 +545,8 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. **Spara bilderna direkt på GitHub om du kan** (Joakim 27/12: innehåll ska gå in automatiskt): gren `drafts/images/shared/<paketnamn>`, WebP-filerna i `docs/content-review/drafts/pictures/<paketnamn>/` och `manifest.json` med filnamn, nummer i listan och sha256. Vänta inte på ja. Går det inte: en ZIP med samma innehåll till Joakim, varje dag.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
+**NU (28/12 kl. 00.10): 198–432 är lämnade. Nästa är 433–524, i nummerordning. Först därefter fortsätter 112–190.**
+
 **Gör 198–206 i de närmaste två körningarna** (till ljuden i L02, Joakims ja 27/12 kl. 17.09). 191–197 är klara. **Gör sedan 237–238** (de två sista ljuden utan ny bild) **och 207–236** (Vanliga uttryck, Joakims ja 27/12 kl. 18.56): vardagsscener med barn, som ska gå att skilja åt utan text, samma stil och samma krav som övriga. **Därefter 239–524** i nummerordning: de ersätter gamla bilder som redan syns i Hitta rim och de andra lekarna (Joakim 27/12 kl. 19.36: allt ska ha den nya stilen). **Sist P03** där den är. Pågående bilder görs klart först.
 
 Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** bild 1–57 är klara. Fortsätt med bild 58 och framåt. Bild 1 och 36–56 finns redan. **Lämna filerna samma dag de görs**, så att de inte försvinner igen. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.
