@@ -54,6 +54,8 @@ export default function GameTools({language, onActiveChange, zoom, canTeach, lau
  const title = teacherText(language,"title");
  const opener = useRef<HTMLButtonElement | null>(null);
  const [hub,setHub] = useState(false);
+ // While Om spelet is open the settings menu must not close itself: that would close the page too.
+ const changeHub = (open:boolean) => { setHub(open); onActiveChange(open); };
  const [article,setArticle] = useState<number|null>(null);
  const [intro,beginner,first,sign,gesture,settings] = guides[language] ?? guides.en;
  // Swedish and English open AboutHub; the rows below belong to the other languages.
@@ -70,9 +72,9 @@ export default function GameTools({language, onActiveChange, zoom, canTeach, lau
  ];
  return <GameToolPanels onActiveChange={key=>onActiveChange(key!==null)}
   about={language==="sv" || language==="en" ? {label:about,onOpen:()=>{opener.current=document.activeElement as HTMLButtonElement;setHub(true)},
-   content:<Dialog.Root open={hub} onOpenChange={setHub}>{hub && <Suspense fallback={null}>
-    <AboutHub language={language} canTeach={canTeach} teacherLink={teacherPath(language,launchEdition)} onStart={onStart ?? (()=>setHub(false))}
-     onClose={()=>setHub(false)} onCloseAutoFocus={event=>{event.preventDefault();opener.current?.focus()}}/>
+   content:<Dialog.Root open={hub} onOpenChange={changeHub}>{hub && <Suspense fallback={null}>
+    <AboutHub language={language} canTeach={canTeach} teacherLink={teacherPath(language,launchEdition)} onStart={onStart ?? (()=>changeHub(false))}
+     onClose={()=>changeHub(false)} onCloseAutoFocus={event=>{event.preventDefault();opener.current?.focus()}}/>
    </Suspense>}</Dialog.Root>} : {label:about,content:<Dialog.Root open={article!==null} onOpenChange={open=>{if(!open)setArticle(null)}}>
    {rows.map(({name,copy},i)=><div key={i} className="flex flex-wrap items-center gap-2 border-t px-2 text-sm">
     <strong className="flex-1">{name}</strong>
