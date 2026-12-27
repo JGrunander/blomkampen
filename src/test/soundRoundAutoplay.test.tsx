@@ -1,3 +1,5 @@
+import {soundPlayIllustration} from '@/content/soundPlayPictureBank';
+import {soundPlayWordPictureIds} from '@/content/soundPlayWordPictureIds';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
 import SwedishSoundPlay,{Picture} from '../pages/SwedishSoundPlay';
@@ -54,7 +56,9 @@ it('shows retry feedback on unavailable autoplay and retries the introduction',a
  fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound('sv',playableSoundRounds('sv','rhyme')[0],'rhyme')}));await act(async()=>{});expect(vi.mocked(speakText).mock.calls[1][0]).toBe(first);
 });
 it('renders one lamb drawing with no plant or extra symbol',()=>{
- const {container}=render(<Picture word="lamm"/>);expect(container.querySelector('img')?.getAttribute('src')).toBe('/sound-play/lamb.svg');expect(container.textContent).toBe('');
+ const {container}=render(<Picture word="lamm"/>);const picture=soundPlayIllustration(soundPlayWordPictureIds.sv.lamm);
+ // The picture in the decided style (27 December 2026) goes before the older drawing.
+ expect(picture).toBeTruthy();expect(container.querySelectorAll('img')).toHaveLength(1);expect(container.querySelector('img')?.getAttribute('src')).toBe(picture);expect(container.textContent).toBe('');
 });
 
 
