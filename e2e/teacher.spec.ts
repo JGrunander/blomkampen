@@ -178,8 +178,8 @@ test("teacher game locks word/clue difficulty and moves the return icon above ke
   await openSettings(page);
   await expect(locked).toContainText("Vaga");
   // Leaving a shared exercise asks first; confirm it.
-  page.once("dialog",dialog=>dialog.accept());
   await back.click();
+  await page.getByRole("button",{name:"Lämna",exact:true}).click();
   await expect(page).toHaveURL(/lang=sv$/);
   await openSettings(page);
   await expect(page.getByRole("button",{name:/Ändra svårighetsgrad/})).toBeVisible();
