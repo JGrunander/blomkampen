@@ -87,8 +87,10 @@ export function createSoundPlayDeck(
     const round = variants[Math.floor(random() * variants.length)];
     return [round[0], round[1], shuffled(round[2], random), round[3]] as SoundPlayRound;
   });
-  const stages = ['listen', 'rhyme', 'sentence', 'syllables', 'quantity', 'compounds', 'removePart', 'onset', 'oddOnset', 'ending', 'phonemes', 'memory'];
-  const deck = separateAnswers(mode === 'all' ? mixedByStage(chosen, random) : mode !== 'course' ? shuffled(chosen, random) : stages.flatMap(stage => {
+  const stages = ['listen', 'rhyme', 'sentence', 'syllables', 'quantity', 'compounds', 'removePart', 'onset', 'oddOnset', 'ending', 'phonemes', 'memory', 'letter', 'readWord'];
+  // Short words come first, and longer ones later.
+  const letters = (round: SoundPlayRound) => Math.max(3, Math.min(6, [...round[0]].length));
+  const deck = separateAnswers(mode === 'readWord' ? shuffled(chosen, random).sort((a, b) => letters(a) - letters(b)) : mode === 'all' ? mixedByStage(chosen, random) : mode !== 'course' ? shuffled(chosen, random) : stages.flatMap(stage => {
     const tasks = shuffled(chosen.filter(round => soundRoundStage(round) === stage), random);
     // In the course, progress from shorter spoken examples to longer ones.
     // Mixed practice deliberately keeps all lengths shuffled together.

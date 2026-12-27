@@ -16,6 +16,8 @@ export const englishModes = [
   { value: "rhyme", label: "Rhyming words" },
   { value: "onset", label: "First sounds" },
   { value: "oddOnset", label: "Which word begins differently?" },
+  { value: "letter", label: "Find the letter" },
+  { value: "readWord", label: "Read the word" },
   { value: "first", label: "Listen – first" },
   { value: "middle", label: "Listen – middle" },
   { value: "last", label: "Listen – last" },

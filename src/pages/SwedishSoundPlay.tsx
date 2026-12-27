@@ -51,7 +51,7 @@ import {koreanChallengeSpokenPrompt,koreanChallengePictureOverrides} from "@/con
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
 import { isAudioMuted } from "@/utils/audioMute";
-import { recordedEffect } from "@/utils/privateAudio";
+import { recordedEffect, recordedSpeech } from "@/utils/privateAudio";
 import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { englishPictures } from "@/content/englishSoundPlay";
 import { swedishPictureOverrides } from "@/content/swedishPictureOverrides";
@@ -111,6 +111,8 @@ export function Picture({ word }: { word: string }) {
   }} />;
 }
 type Word = string;
+// After the success tone.
+const READ_CONFIRMATION_MS = 900;
 
 const sentenceHintPictures: Partial<Record<string, string>> = {
   "Hunden sover": "🐕💤",
@@ -262,6 +264,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const countHintRef = useRef<HTMLDivElement>(null);
   const [audioIssue, setAudioIssue] = useState("");
   const playbackGeneration = useRef(0);
+  const confirmRead = useRef<ReturnType<typeof setTimeout>>();
   function stopPlayback(rememberIntroduction = false) {
     if (rememberIntroduction && pendingIntroduction.current !== null) {
       introducedCategories.current.add(pendingIntroduction.current);
@@ -269,6 +272,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     pendingIntroduction.current = null;
     stopBornholmslekSuccessTone();
     playbackGeneration.current++;
+    clearTimeout(confirmRead.current);
     if (audio.current) {
       audio.current.onerror = null;
       audio.current.pause();
@@ -330,6 +334,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const activity = item[3];
     const categoryKey=enterIntroductionCategory(item);
     const firstInstruction=fullReplay || !introducedCategories.current.has(categoryKey);
+    const readsItself = activity?.stage === "readWord";
+    if (readsItself && !firstInstruction) return;
     const question = oral ? questionForSoundRound(language, item, trainingMode) : item[0];
     if (activity?.clip) {
       const generation = playbackGeneration.current;
@@ -384,7 +390,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const reviewedCount = (finnish || swedish) && activity?.oralTaskId && activity?.taps &&
         (activity.stage === "sentence" || activity.stage === "syllables");
       const cue = reviewedCount ? item[0] : syllableParts ?? brief ?? spokenQuestion;
-      const spoken = firstInstruction && question !== cue ? question + " … " + cue : cue;
+      const spoken = readsItself ? question : firstInstruction && question !== cue ? question + " … " + cue : cue;
       if (firstInstruction) pendingIntroduction.current = categoryKey;
       void Promise.resolve(speakText(spoken,language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
@@ -544,7 +550,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     ? sentenceHintPictures[countDetails.spokenText] : undefined;
   const environmental = activity?.stage === "listen";
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
-  const concealAnswers=challenge||adaptiveBlend;
+  const lettered = activity?.stage === "letter";
+  // Reading: neither the voice nor a word on a card may give the answer away before it is chosen.
+  const reading = activity?.stage === "readWord";
+  const concealAnswers=challenge||adaptiveBlend||reading;
   const taskLabel = questionForSoundRound(language, round, trainingMode);
   const replayLabel = replayLabelForSoundRound(language, round, trainingMode);
   const retryLabel = oral && feedback ? (challenge ? challengeVoice.retry : danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : korean ? "다시 해 보세요" : "Försök igen") : feedback;
@@ -613,6 +622,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setWrongPick(correct ? "" : word);
     setFeedback(adaptiveBlend&&!correct?"Försök igen.":reply);
     // Feedback is visual only; never start speech automatically after an answer.
+    // The one exception is a word that the child has read: then the voice confirms it, after the tone.
+    if (correct && !solved && reading) {
+      const generation = playbackGeneration.current;
+      confirmRead.current = setTimeout(() => {
+        if (generation === playbackGeneration.current && !muted && !isAudioMuted()) void speakText(word, language);
+      }, READ_CONFIRMATION_MS);
+    }
   }
 
   const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[word];
@@ -653,10 +669,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             )}
           </div>
         ) : (
-          <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
+          <div className={lettered ? "sound-play-flower sound-play-flower-beside col-start-1 row-start-1 justify-self-end" : "sound-play-flower col-start-2 row-start-1 justify-self-center"}>
             <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} />
           </div>
         )}
+        {lettered && <div className="sound-play-letter-picture col-start-2 row-start-1">
+          <img src={wordIllustration(language as "sv" | "en", round[0])} alt="" aria-hidden="true" />
+        </div>}
         <div className="sound-play-count-hint-offer col-start-3 row-start-1 ml-2 min-w-0 max-w-full justify-self-start sm:ml-3">
           <HintOffer show={canShowCountHint && !countHintOpen} type="revealLetter" language={language}
             buttonLabel={countHintButton[language]} onAccept={() => setCountHintOpen("picture")}
@@ -664,7 +683,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
       </div>
       <>
-        <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
+        <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}{reading && " "}
+          {reading && <span lang={language} className="sound-play-read-word">{round[0]}</span>}</h2>
       <div className="sound-play-compact-actions mx-auto grid items-center [--hear-height:3rem] sm:[--hear-height:3.5rem]">
         <div className="relative min-w-0 w-full">
           {/* The answer cards and the flower show the result; the words are kept for screen readers. */}
@@ -741,12 +761,12 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               boxShadow: "0 3px 0 #f59e0b",
             } : undefined}>
             {solved && word === round[1] && <Check aria-hidden="true" className="absolute right-1 top-1 z-10 h-6 w-6 rounded-full bg-green-700 p-1 text-white" />}
-            <span className="sound-play-picture-art pointer-events-none grid aspect-square w-[85%] max-w-36 shrink-0 grid-cols-1 grid-rows-1 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>img]:object-center [&>span]:min-w-0 [&>span]:min-h-0 [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
+            {lettered ? <span aria-hidden="true" className="sound-play-letter"><span>{word.toLocaleUpperCase("sv")}</span><span>{word}</span></span> : <span className="sound-play-picture-art pointer-events-none grid aspect-square w-[85%] max-w-36 shrink-0 grid-cols-1 grid-rows-1 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>img]:object-center [&>span]:min-w-0 [&>span]:min-h-0 [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
             {environmental ? <ObjectSoundPicture language={language} word={word} /> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language === "en" && wordIllustration("en", word) ? <img src={wordIllustration("en", word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <SoundPictureGlyph picture={pictureFor(word)} />) : <Picture word={word} />}
-            </span>
-            {(!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
+            </span>}
+            {!lettered && (!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
           </button>
-          {(!adaptiveBlend||solved)&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
+          {(!adaptiveBlend&&!reading||solved)&&(!lettered||recordedSpeech(word, language))&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
           </button>}
           </div>)}</div>}
