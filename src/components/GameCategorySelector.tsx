@@ -35,15 +35,15 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
  const local = localSoundPlay(language);
  const soundPlayName = soundPlayDisplayName(language);
  const ageLabels = ({sv:["Under 7 år","7 år och uppåt"],en:["Under 7 years","Over 7 years"],sr:["Млађи од 7 година","Старији од 7 година"],de:["Unter 7 Jahren","Über 7 Jahren"],es:["Menores de 7 años","Mayores de 7 años"],fr:["Moins de 7 ans","Plus de 7 ans"],fi:["Alle 7 vuotta","Yli 7 vuotta"],no:["Under 7 år","Over 7 år"],da:["Under 7 år","Over 7 år"],is:["Undir 7 ára","Yfir 7 ára"],it:["Sotto i 7 anni","Sopra i 7 anni"],uk:["До 7 років","Старше 7 років"],"zh-Hans":["7岁以下","7岁以上"],ja:["7歳未満","7歳以上"],ko:["7세 미만","7세 이상"]} as Record<string,string[]>)[language] ?? ["Under 7 years","Over 7 years"];
- const beginnerLabel = language === 'sv' ? 'Blomkampen för nybörjare' : 'Blomkampen for beginners';
- const beginnerStartLabel = language === 'sv' ? 'Starta Blomkampen för nybörjare' : 'Start Blomkampen for beginners';
+ const beginnerLabel = language === 'sv' ? 'Blomkampen för nybörjare' : 'Bloombattle for beginners';
+ const beginnerStartLabel = language === 'sv' ? 'Starta Blomkampen för nybörjare' : 'Start Bloombattle for beginners';
  const showBeginner = !!onSoundCategories && beginnerWords[language]?.length === 50;
  const [draftBeginner,setDraftBeginner]=useState(false);
  const [draftSoundPlay,setDraftSoundPlay]=useState(false);
  const [draftSoundCustom,setDraftSoundCustom]=useState(false);
  const [draftSoundCategories,setDraftSoundCategories]=useState<SoundCategorySelection[]>([]);
  const soundOptions=onSoundCategories?soundCategoryOptions(language):[];
- const soundCustomLabel=({sv:'Välj en kategori inom Språklekar',en:'Choose a category in Sound games',fi:'Valitse äänileikkien luokka',nb:'Velg en kategori i språklekene',da:'Vælg en kategori i sproglege',de:'Wähle eine Kategorie der Sprachspiele',es:'Elige una categoría de juegos de sonidos',fr:'Choisir une catégorie de jeux de langage',sr:'Изабери категорију језичких игара','zh-Hans':'选择语言游戏类别',ja:'ことばあそびのカテゴリーをえらぶ',ko:'언어 놀이의 범주 고르기'} as Record<ContentLanguage,string>)[language];
+ const soundCustomLabel=({sv:'Välj en kategori inom Språklekar',en:'Choose a category in Language Play',fi:'Valitse äänileikkien luokka',nb:'Velg en kategori i språklekene',da:'Vælg en kategori i sproglege',de:'Wähle eine Kategorie der Sprachspiele',es:'Elige una categoría de juegos de sonidos',fr:'Choisir une catégorie de jeux de langage',sr:'Изабери категорију језичких игара','zh-Hans':'选择语言游戏类别',ja:'ことばあそびのカテゴリーをえらぶ',ko:'언어 놀이의 범주 고르기'} as Record<ContentLanguage,string>)[language];
  const toggleSound=(selection:SoundCategorySelection)=>setDraftSoundCategories(current=>current.some(c=>soundCategorySelectionKey(c)===soundCategorySelectionKey(selection))?current.filter(c=>soundCategorySelectionKey(c)!==soundCategorySelectionKey(selection)):[...current,{mode:selection.mode,...(selection.categoryId?{categoryId:selection.categoryId}:{})}]);
  const [draft,setDraft]=useState<WordFilter>(wordFilter);
  const [custom,setCustom]=useState(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));

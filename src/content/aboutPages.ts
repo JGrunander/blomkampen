@@ -36,7 +36,7 @@ export const aboutLabels = {
     step: 'Step', of: 'of', filmNote: 'The film is in Swedish.',
     pages: {
       game: ['How to play Bloombattle', 'Age 7 and up'], soundPlay: ['How to play Language Play', 'Under 7'],
-      beginner: ['Blomkampen for beginners', 'Three-letter words'], sign: ['Swedish Sign Language', 'Alphabet and signs'],
+      beginner: ['Bloombattle for beginners', 'Three-letter words'], sign: ['Swedish Sign Language', 'Alphabet and signs'],
       teacher: ['How to use Teacher mode', 'Make word lists for your class'], settings: ['Settings and sharing', 'Level, topic, link and QR code'],
     },
   },
