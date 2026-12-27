@@ -1,0 +1,160 @@
+{
+  "packageId": "sv-rhyme-20261227-S09-S12-completion",
+  "planPackage": "S09–S12",
+  "language": "sv",
+  "mode": "rhyme",
+  "status": "hold-F-receiver",
+  "sourceMain": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "blob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "reviewSource": {
+    "path": "docs/content-review/granskade-paket.json",
+    "blob": "ca5a5afdf575e69674ceb8ba49067fc747d51309"
+  },
+  "replaces": [
+    "sv-rhyme-20261226-02: rhyme|ton|telefon",
+    "sv-rhyme-20261226-03: rhyme|pol|stol"
+  ],
+  "notes": [
+    "Separat komplettering, originalpaketen ändras inte. Nya par kontrollerade mot bildlista, navets grunduppgifter, tio tidigare rimutkast, äldre rimkällor och aktuella svenska tillägg. Max tre facit även med tidigare kandidater. Redaktionell uttalskontroll; ej provlyssnat eller provspelat."
+  ],
+  "exercises": [
+    {
+      "id": "sv-rhyme-nav-20261227-S09-S12-replacement-1",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "kran",
+        "answer": "banan",
+        "distractors": [
+          "äpple",
+          "bil"
+        ],
+        "oralRimeEditorial": "ɑːn",
+        "wrongRimes": [
+          "ɛpːlɛ",
+          "iːl"
+        ]
+      },
+      "question": "Vad rimmar på kran?",
+      "cue": "kran",
+      "answer": "banan",
+      "options": [
+        "äpple",
+        "banan",
+        "bil"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "kran och banan rimmar; samma betonade rimdel /ɑːn/.",
+      "spokenPrompt": "Vad rimmar på kran?",
+      "round": [
+        "Vad rimmar på kran?",
+        "banan",
+        [
+          "äpple",
+          "banan",
+          "bil"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "kran",
+        "answer": "banan",
+        "distractors": [
+          "äpple",
+          "bil"
+        ],
+        "oralRimeEditorial": "ɑːn",
+        "wrongRimes": [
+          "ɛpːlɛ",
+          "iːl"
+        ]
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny ersättningskandidat efter Claudes avvisning."
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-rhyme-nav-20261227-S09-S12-replacement-2",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "sv",
+      "target": "src/content/swedishRhymeReviewed.ts",
+      "field": "reviewedSwedishRhymeRounds",
+      "previous": null,
+      "next": {
+        "cue": "maj",
+        "answer": "haj",
+        "distractors": [
+          "lampa",
+          "stol"
+        ],
+        "oralRimeEditorial": "aj",
+        "wrongRimes": [
+          "amːpa",
+          "uːl"
+        ]
+      },
+      "question": "Vad rimmar på maj?",
+      "cue": "maj",
+      "answer": "haj",
+      "options": [
+        "lampa",
+        "stol",
+        "haj"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "maj och haj rimmar; samma betonade rimdel /aj/.",
+      "spokenPrompt": "Vad rimmar på maj?",
+      "round": [
+        "Vad rimmar på maj?",
+        "haj",
+        [
+          "lampa",
+          "stol",
+          "haj"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": {
+        "cue": "maj",
+        "answer": "haj",
+        "distractors": [
+          "lampa",
+          "stol"
+        ],
+        "oralRimeEditorial": "aj",
+        "wrongRimes": [
+          "amːpa",
+          "uːl"
+        ]
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny ersättningskandidat efter Claudes avvisning."
+      },
+      "status": "UTKAST"
+    }
+  ]
+}
