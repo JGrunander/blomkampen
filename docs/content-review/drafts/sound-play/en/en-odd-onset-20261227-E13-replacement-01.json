@@ -1,0 +1,95 @@
+{
+  "packageId": "en-odd-onset-20261227-E13-replacement-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "plan": "E13",
+  "complements": "en-odd-onset-20261227-E13-02",
+  "replacesRejected": [
+    "oddonset|clamp+cloud+violin|violin"
+  ],
+  "sourceRuntime": {
+    "bank": "b52a898067057a7a52d71b3201694f076335cbb0",
+    "oral": "ee8c7b4e5efda7c72e8c017131150d03935cee74",
+    "ledger": "e1bfd7007df701fd43c8cbd43987ae34caa5128e"
+  },
+  "pictureBank": {
+    "path": "src/content/englishSoundPlayPictures.json",
+    "blob": "658193b306c0b690234961d9b123e5994ac80183",
+    "contrastBlob": "67775b665d704603aca490134ff0f5199c2e0f7d"
+  },
+  "notes": {
+    "historicalRowsCompared": 434,
+    "reused": 1,
+    "new": 0,
+    "notAudioVerified": true
+  },
+  "exercises": [
+    {
+      "id": "en-odd-onset-E13-replacement-001",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "violin",
+      "options": [
+        "swan",
+        "skateboard",
+        "violin"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-replacement-001",
+      "answerExplanation": "Swan and skateboard begin with the /s/ sound. Violin begins with the /v/ sound.",
+      "spokenPrompt": "Swan … Skateboard … Violin. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "violin",
+        [
+          "swan",
+          "skateboard",
+          "violin"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-replacement-001",
+          "answerExplanation": "Swan and skateboard begin with the /s/ sound. Violin begins with the /v/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "swan",
+        "skateboard",
+        "violin",
+        "/s/",
+        "/v/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "UK English initial phonemes /s/, /s/, /v/; /sw/ and /sk/ share the initial /s/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-451-500-20261124-2046",
+        "path": "src/content/soundPlay/en-au-odd-onset-451-500-20261124-draft.json",
+        "blob": "f632125aa2f5cad2b75284b2bbc30d2888f50984",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-2046.492",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Replaces rejected clamp/cloud/violin; familiar distinct pictures, new matching pair and unordered trio; same initial phoneme, one odd sound, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "swan",
+        "second": "skateboard",
+        "odd": "violin",
+        "same": "/s/",
+        "different": "/v/",
+        "answerExplanation": "Swan and skateboard begin with the /s/ sound. Violin begins with the /v/ sound."
+      }
+    }
+  ]
+}
