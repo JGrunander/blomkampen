@@ -1,0 +1,915 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B014-sv",
+  "planPackage": "B014",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B014-klader.json",
+    "blob": "088e45aec794bc49b2cf5da9b6d33702eda733f5",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "source": {
+    "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+    "path": "content/source/existing-review/sv.json",
+    "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+  },
+  "reviewSummary": {
+    "entries": 15,
+    "fields": 30,
+    "changedFields": 16,
+    "automaticCandidateFields": 10,
+    "manualSourceFields": 6,
+    "unchangedFields": 14,
+    "heldFields": 0,
+    "missingWords": 0,
+    "newWords": 0,
+    "reviewedFieldsAndMeaning": "Fältvis jämförelse av navets previous mot aktuella källor. Befintliga godkännanden bevaras; avvikelser hålls och andra källtyper lämnas för Claudes manuella materialisering.",
+    "retainedPriorApprovalFields": [
+      {
+        "entryId": "legacy.sv.0508",
+        "field": "hint",
+        "sourceRef": "drafts/clues/sv/clue-sv-b22-20261221",
+        "sourceBlob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "legacy.sv.0509",
+        "field": "hint",
+        "sourceRef": "drafts/clues/sv/clue-sv-b22-20261221",
+        "sourceBlob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "legacy.sv.0510",
+        "field": "hint",
+        "sourceRef": "drafts/clues/sv/clue-sv-b22-20261221",
+        "sourceBlob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "legacy.sv.0511",
+        "field": "hint",
+        "sourceRef": "drafts/clues/sv/clue-sv-b22-20261221",
+        "sourceBlob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "legacy.sv.0512",
+        "field": "vagueHint",
+        "sourceRef": "drafts/clues/sv/clue-sv-b22-20261221",
+        "sourceBlob": "ff5739d5a590a1778b3ca8c85077a2979e408e28",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "legacy.sv.0514",
+        "field": "hint",
+        "sourceRef": "drafts/clues/sv/clue-sv-omskrivna-20261226",
+        "sourceBlob": "84445441226a18cf0f99c09cff806fec40f7faf8",
+        "disposition": "already-in-source"
+      }
+    ]
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.sv.0506",
+      "conceptId": "subject.clothing.tuxedo",
+      "displayWord": "SMOKING",
+      "pairedEntryId": "legacy.en.0506",
+      "pairedWord": "TUXEDO",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0507",
+      "conceptId": "subject.clothing.necktie",
+      "displayWord": "KRAVATT",
+      "pairedEntryId": "legacy.en.0507",
+      "pairedWord": "NECKTIE",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelsen är nära NECKTIE men kravatt är en mer specifik äldre halsprydnad. Modern SLIPS är exakt motsvarighet till engelska NECKTIE; se B014-words. Ingen felaktig ny länk skapas.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0508",
+      "conceptId": "subject.clothing.belt",
+      "displayWord": "BÄLTE",
+      "pairedEntryId": "legacy.en.0508",
+      "pairedWord": "BELT",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0509",
+      "conceptId": "subject.clothing.blazer",
+      "displayWord": "KAVAJ",
+      "pairedEntryId": "legacy.en.0509",
+      "pairedWord": "BLAZER",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0510",
+      "conceptId": "subject.clothing.waistcoat",
+      "displayWord": "VÄST",
+      "pairedEntryId": "legacy.en.0510",
+      "pairedWord": "WAISTCOAT",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0511",
+      "conceptId": "subject.clothing.sandals",
+      "displayWord": "SANDALER",
+      "pairedEntryId": "legacy.en.0511",
+      "pairedWord": "SANDALS",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0512",
+      "conceptId": "subject.clothing.poncho",
+      "displayWord": "PONCHO",
+      "pairedEntryId": "legacy.en.0512",
+      "pairedWord": "PONCHO",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0513",
+      "conceptId": "subject.clothing.cuffs",
+      "displayWord": "MANCHETTER",
+      "pairedEntryId": "subject.clothing.cuffs.en",
+      "pairedWord": "CUFFS",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0514",
+      "conceptId": "subject.clothing.rain-jacket",
+      "displayWord": "REGNJACKA",
+      "pairedEntryId": "legacy.en.0514",
+      "pairedWord": "RAIN JACKET",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "legacy.sv.0515",
+      "conceptId": "subject.clothing.bathrobe",
+      "displayWord": "MORGONROCK",
+      "pairedEntryId": "legacy.en.0515",
+      "pairedWord": "BATHROBE",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "subject.clothing.suspenders.sv",
+      "conceptId": "subject.clothing.suspenders",
+      "displayWord": "HÄNGSLEN",
+      "pairedEntryId": "legacy.en.0513",
+      "pairedWord": "SUSPENDERS",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.expression.tshirt.sv",
+      "conceptId": "shared.expression.tshirt",
+      "displayWord": "T-SHIRT",
+      "pairedEntryId": "shared.expression.tshirt.en",
+      "pairedWord": "T-SHIRT",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "beginner.sv.20261104.noun.01",
+      "conceptId": "beginner.sv.20261104.noun.01",
+      "displayWord": "HATT",
+      "pairedEntryId": "beginner.sv.20261104.noun.01.en",
+      "pairedWord": "HAT",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/swedish-beginner-400-2026-11-04.json",
+        "blob": "35220ecdf3a2050cea68cee3473f9a7b4f978cef"
+      }
+    },
+    {
+      "entryId": "subject.clothing.finger-gloves.sv",
+      "conceptId": "subject.clothing.finger-gloves",
+      "displayWord": "HANDSKAR",
+      "pairedEntryId": "legacy.en.0495",
+      "pairedWord": "GLOVES",
+      "meaning": "existing-equivalent-nav-missing",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Navet anger SAKNAS, men GLOVES finns och omfattar begreppet. Se separat ordpar med nuvarande VANTAR-koppling.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306"
+      }
+    },
+    {
+      "entryId": "subject.clothing.long-necktie.sv",
+      "conceptId": "subject.clothing.long-necktie",
+      "displayWord": "SLIPS",
+      "pairedEntryId": "legacy.en.0507",
+      "pairedWord": "NECKTIE",
+      "meaning": "existing-equivalent-nav-missing",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Navet anger SAKNAS, men NECKTIE finns och motsvarar exakt modern slips. Se separat ordpar för befintlig KRAVATT-koppling.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306"
+      }
+    }
+  ],
+  "holds": [],
+  "changes": [
+    {
+      "id": "legacy.sv.0506:direct",
+      "contentId": "legacy.sv.0506:direct",
+      "entryId": "legacy.sv.0506",
+      "conceptId": "subject.clothing.tuxedo",
+      "displayWord": "SMOKING",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En formell kvällskostym som ofta bärs med fluga.",
+      "next": "En fin kostym för fest på kvällen, ofta med fluga.",
+      "reason": "Enklare än formell kvällskostym.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0506:vague",
+      "contentId": "legacy.sv.0506:vague",
+      "entryId": "legacy.sv.0506",
+      "conceptId": "subject.clothing.tuxedo",
+      "displayWord": "SMOKING",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "På kvällsfesten fångar de blanka slagen ljuset medan flugan sitter på plats.",
+      "next": "Vid en fin middag kan jackans blanka kanter glänsa i lamporna.",
+      "reason": "Undviker det svåra ordet slag och ger visuell ledtråd.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0507:direct",
+      "contentId": "legacy.sv.0507:direct",
+      "entryId": "legacy.sv.0507",
+      "conceptId": "subject.clothing.necktie",
+      "displayWord": "KRAVATT",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En finare halsprydnad av tyg, som en äldre typ av slips.",
+      "next": "Ett fint tyg som knyts under skjortkragen, som en gammaldags slips.",
+      "reason": "Mer begriplig än halsprydnad; behåller den specifika kravattbetydelsen.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0509:vague",
+      "contentId": "legacy.sv.0509:vague",
+      "entryId": "legacy.sv.0509",
+      "conceptId": "subject.clothing.blazer",
+      "displayWord": "KAVAJ",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Till mötet väljs en mer uppklädd överdel med vikta slag över skjortan.",
+      "next": "Den kan göra jeans finare när du ska på en fest.",
+      "reason": "Barnnära, tar bort vikta slag och upprepad definition.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0510:vague",
+      "contentId": "legacy.sv.0510:vague",
+      "entryId": "legacy.sv.0510",
+      "conceptId": "subject.clothing.waistcoat",
+      "displayWord": "VÄST",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Skjortans ärmar syns hela vägen trots ett extra lager över bröstet.",
+      "next": "Du ser hela skjortans ärmar även när det extra plagget är knäppt.",
+      "reason": "Konkret detalj utan abstrakt över bröstet.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0511:vague",
+      "contentId": "legacy.sv.0511:vague",
+      "entryId": "legacy.sv.0511",
+      "conceptId": "subject.clothing.sandals",
+      "displayWord": "SANDALER",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Under sommarpromenaden får tårna se dagsljus genom remmarna.",
+      "next": "Du kan ofta se dina tår när du har dem på dig.",
+      "reason": "Tar bort poetiskt se dagsljus.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0513:vague",
+      "contentId": "legacy.sv.0513:vague",
+      "entryId": "legacy.sv.0513",
+      "conceptId": "subject.clothing.cuffs",
+      "displayWord": "MANCHETTER",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Före middagen fästs ett litet smycke vid skjortans ärmslut.",
+      "next": "På en fin skjorta kan små speciella knappar hålla ihop dem.",
+      "reason": "Mer konkret än ett smycke vid ärmslut.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0514:vague",
+      "contentId": "legacy.sv.0514:vague",
+      "entryId": "legacy.sv.0514",
+      "conceptId": "subject.clothing.rain-jacket",
+      "displayWord": "REGNJACKA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "När molnen tornar upp sig kan paraplyet få stanna hemma och ett vattentåligt lager följa med.",
+      "next": "Med den på kan du låta paraplyet ligga kvar i väskan.",
+      "reason": "Kortare och tydlig situation.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.sv.0515:direct",
+      "contentId": "legacy.sv.0515:direct",
+      "entryId": "legacy.sv.0515",
+      "conceptId": "subject.clothing.bathrobe",
+      "displayWord": "MORGONROCK",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Mjukt plagg man har hemma efter duschen",
+      "next": "Ett mjukt, löst plagg med band runt midjan, ofta efter duschen.",
+      "reason": "Hel mening som skiljer det från andra mjuka plagg.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "subject.clothing.suspenders.sv:vague",
+      "contentId": "subject.clothing.suspenders.sv:vague",
+      "entryId": "subject.clothing.suspenders.sv",
+      "conceptId": "subject.clothing.suspenders",
+      "displayWord": "HÄNGSLEN",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Två band tar vägen över axlarna när midjan behöver hjälp att hålla upp byxorna.",
+      "next": "När barnet klär upp sig knäpps två remmar fast både fram och bak vid midjan.",
+      "reason": "Återanvänder exakt tidigare kandidat.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-03.json",
+        "blob": "7290f1c46eefa73d4a7f4b2a7f7fe5219fc317bd"
+      },
+      "reuse": {
+        "ref": "drafts/clues/sv/clue-sv-home-clothing-recovery-20261222-0516"
+      },
+      "priorCandidates": [
+        {
+          "ref": "drafts/clues/sv/clue-sv-home-clothing-recovery-20261222-0516",
+          "head": "43a72fddd114cb8dafd5c3ab170ce98c93b5b884",
+          "path": "docs/content-review/drafts/clues/sv/clue-sv-home-clothing-recovery-20261222-0516.json",
+          "blob": "eeaffe6f0be72641ab6535bdadc1adaec87afb99",
+          "previous": "Två band tar vägen över axlarna när midjan behöver hjälp att hålla upp byxorna.",
+          "next": "När barnet klär upp sig knäpps två remmar fast både fram och bak vid midjan.",
+          "disposition": "reused-exact"
+        }
+      ]
+    },
+    {
+      "id": "shared.expression.tshirt.sv:direct",
+      "contentId": "shared.expression.tshirt.sv:direct",
+      "entryId": "shared.expression.tshirt.sv",
+      "conceptId": "shared.expression.tshirt",
+      "displayWord": "T-SHIRT",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+      "next": "En tunn tröja med korta ärmar, utan knappar framtill.",
+      "reason": "Återanvänder exakt tidigare kandidat.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "outside-native-clue-contract; Claude hanterar separat",
+      "reuse": {
+        "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316"
+      },
+      "priorCandidates": [
+        {
+          "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+          "head": "eef0b798f2082540cce7d998bf38db0aed7f38ba",
+          "path": "docs/content-review/drafts/clues/sv/clue-sv-school-coordinated-20261222-1316.json",
+          "blob": "2dbd9286216729afeb2ff635081f39c65f55bb33",
+          "previous": "Tunt kortärmat plagg för överkroppen utan knäppning.",
+          "next": "En tunn tröja med korta ärmar, utan knappar framtill.",
+          "disposition": "reused-exact"
+        }
+      ]
+    },
+    {
+      "id": "shared.expression.tshirt.sv:vague",
+      "contentId": "shared.expression.tshirt.sv:vague",
+      "entryId": "shared.expression.tshirt.sv",
+      "conceptId": "shared.expression.tshirt",
+      "displayWord": "T-SHIRT",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen.",
+      "next": "På sommaren tar barnet på sig något tunt med ett stort tryck på bröstet.",
+      "reason": "Återanvänder exakt tidigare kandidat.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "outside-native-clue-contract; Claude hanterar separat",
+      "reuse": {
+        "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316"
+      },
+      "priorCandidates": [
+        {
+          "ref": "drafts/clues/sv/clue-sv-school-coordinated-20261222-1316",
+          "head": "eef0b798f2082540cce7d998bf38db0aed7f38ba",
+          "path": "docs/content-review/drafts/clues/sv/clue-sv-school-coordinated-20261222-1316.json",
+          "blob": "2dbd9286216729afeb2ff635081f39c65f55bb33",
+          "previous": "Barnet väljer en tunn kortärmad överdel med ett tryck på bröstet till sommardagen.",
+          "next": "På sommaren tar barnet på sig något tunt med ett stort tryck på bröstet.",
+          "disposition": "reused-exact"
+        }
+      ]
+    },
+    {
+      "id": "beginner.sv.20261104.noun.01:direct",
+      "contentId": "beginner.sv.20261104.noun.01:direct",
+      "entryId": "beginner.sv.20261104.noun.01",
+      "conceptId": "beginner.sv.20261104.noun.01",
+      "displayWord": "HATT",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/swedish-beginner-400-2026-11-04.json",
+      "previous": "En huvudbonad med brätte runt kanten.",
+      "next": "Något du bär på huvudet med en kant runt om.",
+      "reason": "Enklare än huvudbonad och brätte.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/swedish-beginner-400-2026-11-04.json",
+        "blob": "35220ecdf3a2050cea68cee3473f9a7b4f978cef",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-15.json",
+        "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58"
+      },
+      "holdReason": "no-editorial-source; Claude materialiserar exakt delta i angiven källa"
+    },
+    {
+      "id": "subject.clothing.finger-gloves.sv:direct",
+      "contentId": "subject.clothing.finger-gloves.sv:direct",
+      "entryId": "subject.clothing.finger-gloves.sv",
+      "conceptId": "subject.clothing.finger-gloves",
+      "displayWord": "HANDSKAR",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "docs/content-review/icelandic-ordinary-swedish-links.json",
+      "previous": "Plagg för händerna med ett eget fack för varje finger.",
+      "next": "Mjuka plagg med ett eget fack för varje finger och tummen.",
+      "reason": "Undviker svarsdelen hand och skiljer från tumvantar.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306",
+        "jsonLocation": "swedishLinks.is.ordinary.07.17.reviewedClues.hintTranslations.sv",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "holdReason": "no-editorial-source; Claude materialiserar exakt delta i angiven källa"
+    },
+    {
+      "id": "subject.clothing.finger-gloves.sv:vague",
+      "contentId": "subject.clothing.finger-gloves.sv:vague",
+      "entryId": "subject.clothing.finger-gloves.sv",
+      "conceptId": "subject.clothing.finger-gloves",
+      "displayWord": "HANDSKAR",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "docs/content-review/icelandic-ordinary-swedish-links.json",
+      "previous": "När du cyklar i kyla håller de händerna varma medan du böjer fingrarna ett i taget runt styret.",
+      "next": "De håller fingrarna varma när du håller i ett kallt cykelstyre.",
+      "reason": "Kortare utan svarsdelen händer.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306",
+        "jsonLocation": "swedishLinks.is.ordinary.07.17.reviewedClues.hintTranslations.sv",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "holdReason": "no-editorial-source; Claude materialiserar exakt delta i angiven källa"
+    },
+    {
+      "id": "subject.clothing.long-necktie.sv:direct",
+      "contentId": "subject.clothing.long-necktie.sv:direct",
+      "entryId": "subject.clothing.long-necktie.sv",
+      "conceptId": "subject.clothing.long-necktie",
+      "displayWord": "SLIPS",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "docs/content-review/icelandic-ordinary-swedish-links.json",
+      "previous": "En lång, smal tygremsa med knut under skjortkragen som hänger ned framför bröstet.",
+      "next": "En lång, smal tygremsa med knut som hänger ned från skjortkragen.",
+      "reason": "Kortare och konkret.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306",
+        "jsonLocation": "swedishLinks.is.ordinary.19.12.reviewedClues.hintTranslations.sv",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B014-klader.json",
+        "navBlob": "088e45aec794bc49b2cf5da9b6d33702eda733f5"
+      },
+      "holdReason": "no-editorial-source; Claude materialiserar exakt delta i angiven källa"
+    }
+  ]
+}
