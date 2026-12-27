@@ -1,0 +1,3014 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "en-AU",
+  "mode": "rhyme",
+  "createdDate": "2026-11-23",
+  "scheduledPass": "2026-11-23T18:46:00+01:00",
+  "owner": ":46",
+  "baseMainSha": "06fc544822c4979dde468b6ad294612c014c8d27",
+  "sourceStatus": "isolated-unactivated-editorial-draft",
+  "sourceComparison": {
+    "mainReferenceFile": "docs/content-review/sound-play-en-02.json",
+    "mainReferenceBlobSha": "433ed7e1167379eb3e62e01a2a034ba7886d19c5",
+    "mainRhymeReviewed": 24,
+    "comparedDrafts": [
+      {
+        "pr": 88,
+        "file": "src/content/soundPlay/en-AU-rhyme-onset-20261122-extra-draft.json",
+        "blobSha": "d0cbc5370490fbe40cfd2ab9c1795fee868c0d46",
+        "rows": 35
+      },
+      {
+        "pr": 99,
+        "file": "src/content/soundPlay/en-AU-rhyme-20261122-draft.json",
+        "blobSha": "bfe7e137dd496cce57ea3b292d111a755aac8d16",
+        "rows": 30
+      },
+      {
+        "pr": 107,
+        "file": "src/content/soundPlay/en-AU-rhyme-101-150-20261123-draft.json",
+        "blobSha": "4e33594f3d037523089c8a3d4562998ebbd1c54e",
+        "rows": 50
+      }
+    ],
+    "priorCueSnapshot": [
+      "ball",
+      "bed",
+      "bee",
+      "bell",
+      "bent",
+      "berry",
+      "big",
+      "blue",
+      "boat",
+      "bog",
+      "boot",
+      "box",
+      "cake",
+      "car",
+      "cat",
+      "chain",
+      "chair",
+      "cheer",
+      "clock",
+      "clog",
+      "coat",
+      "cook",
+      "course",
+      "dairy",
+      "dish",
+      "dog",
+      "door",
+      "duck",
+      "egg",
+      "far",
+      "feel",
+      "feet",
+      "fish",
+      "flat",
+      "float",
+      "floor",
+      "fly",
+      "fog",
+      "fox",
+      "free",
+      "frog",
+      "fuss",
+      "gate",
+      "glove",
+      "goat",
+      "good",
+      "ham",
+      "handy",
+      "hat",
+      "hear",
+      "hen",
+      "hill",
+      "hook",
+      "hot",
+      "house",
+      "jam",
+      "jar",
+      "join",
+      "june",
+      "kick",
+      "kid",
+      "king",
+      "kite",
+      "lab",
+      "light",
+      "lock",
+      "log",
+      "look",
+      "loud",
+      "luck",
+      "mammal",
+      "map",
+      "mat",
+      "mice",
+      "moon",
+      "mouse",
+      "near",
+      "nest",
+      "nose",
+      "now",
+      "nut",
+      "pail",
+      "pan",
+      "pat",
+      "peach",
+      "phone",
+      "pink",
+      "plane",
+      "pool",
+      "potter",
+      "press",
+      "rain",
+      "red",
+      "roar",
+      "rope",
+      "rose",
+      "sand",
+      "sea",
+      "seal",
+      "sharp",
+      "sheep",
+      "sigh",
+      "sing",
+      "sky",
+      "sock",
+      "south",
+      "spoon",
+      "stair",
+      "star",
+      "sun",
+      "table",
+      "tail",
+      "tale",
+      "tango",
+      "term",
+      "thief",
+      "tie",
+      "time",
+      "toes",
+      "town",
+      "tree",
+      "trick",
+      "truck",
+      "tyre",
+      "wig",
+      "wild",
+      "zip",
+      "zoom"
+    ],
+    "differentNewSpokenCues": 50
+  },
+  "counts": {
+    "sourceCandidates": 50,
+    "confirmedPlayableAdded": 0,
+    "mediaAdded": 0,
+    "rhymeFamilies": 17,
+    "byFamily": {
+      "AT": 2,
+      "OG": 2,
+      "UN": 4,
+      "ELL": 4,
+      "OAT": 2,
+      "ING": 3,
+      "UCK": 3,
+      "ISH": 3,
+      "EE": 3,
+      "OCK": 3,
+      "AKE": 4,
+      "OOK": 3,
+      "AIN": 3,
+      "EYE": 3,
+      "ED": 4,
+      "IG": 3,
+      "AR_AU": 1
+    },
+    "correctPositions": [
+      17,
+      17,
+      16
+    ]
+  },
+  "acceptance": {
+    "sourceStructuralQA": true,
+    "phonologicalEditorialPreScreen": true,
+    "nativeEnAU": false,
+    "realTts": false,
+    "childPictures": false,
+    "nodeTestExecuted": false,
+    "vitest": false,
+    "typescript": false,
+    "productionBuild": false,
+    "browser": false,
+    "physicalIPad": false,
+    "playable": false
+  },
+  "countingPolicy": "One distinct spoken cue with an explicit rhyming picture answer and two independently wrong pictured words is one source task; alternate positions are not extra tasks.",
+  "entries": [
+    {
+      "id": "soundplay.en-AU.rhyme.source.151",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "chat",
+      "spokenPrompt": "What rhymes with \"chat\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "cat",
+      "phoneticFocus": "/æt/",
+      "rhymeFamily": "AT",
+      "phonologyEditorialNote": "Short TRAP vowel followed by /t/. For \"chat\" and \"cat\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "rimeClass": "OON",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "fish",
+          "rimeFamily": "ISH",
+          "whyIncorrect": "\"fish\" does not share the /æt/ stressed ending of \"chat\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" does not share the /æt/ stressed ending of \"chat\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.152",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "sat",
+      "spokenPrompt": "What rhymes with \"sat\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bat",
+      "phoneticFocus": "/æt/",
+      "rhymeFamily": "AT",
+      "phonologyEditorialNote": "Short TRAP vowel followed by /t/. For \"sat\" and \"bat\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "goat",
+          "rimeClass": "OAT",
+          "pictureKey": "goat",
+          "emoji": "🐐",
+          "pictureApproved": false
+        },
+        {
+          "word": "bat",
+          "rimeClass": "AT",
+          "pictureKey": "bat",
+          "emoji": "🦇",
+          "pictureApproved": false
+        },
+        {
+          "word": "pen",
+          "rimeClass": "EN",
+          "pictureKey": "pen",
+          "emoji": "🖊",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "goat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"goat\" does not share the /æt/ stressed ending of \"sat\"."
+        },
+        {
+          "word": "pen",
+          "rimeFamily": "EN",
+          "whyIncorrect": "\"pen\" does not share the /æt/ stressed ending of \"sat\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.153",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "hog",
+      "spokenPrompt": "What rhymes with \"hog\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "dog",
+      "phoneticFocus": "/ɒɡ/",
+      "rhymeFamily": "OG",
+      "phonologyEditorialNote": "Australian LOT vowel followed by voiced /ɡ/; check native pronunciation. For \"hog\" and \"dog\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "bus",
+          "rimeClass": "US",
+          "pictureKey": "bus",
+          "emoji": "🚌",
+          "pictureApproved": false
+        },
+        {
+          "word": "house",
+          "rimeClass": "OUSE",
+          "pictureKey": "house",
+          "emoji": "🏠",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "rimeClass": "OG",
+          "pictureKey": "dog",
+          "emoji": "🐕",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "bus",
+          "rimeFamily": "US",
+          "whyIncorrect": "\"bus\" does not share the /ɒɡ/ stressed ending of \"hog\"."
+        },
+        {
+          "word": "house",
+          "rimeFamily": "OUSE",
+          "whyIncorrect": "\"house\" does not share the /ɒɡ/ stressed ending of \"hog\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.154",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "jog",
+      "spokenPrompt": "What rhymes with \"jog\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "frog",
+      "phoneticFocus": "/ɒɡ/",
+      "rhymeFamily": "OG",
+      "phonologyEditorialNote": "Australian LOT vowel followed by voiced /ɡ/; check native pronunciation. For \"jog\" and \"frog\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "frog",
+          "rimeClass": "OG",
+          "pictureKey": "frog",
+          "emoji": "🐸",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "rimeClass": "AIN",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        },
+        {
+          "word": "pig",
+          "rimeClass": "IG",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "train",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"train\" does not share the /ɒɡ/ stressed ending of \"jog\"."
+        },
+        {
+          "word": "pig",
+          "rimeFamily": "IG",
+          "whyIncorrect": "\"pig\" does not share the /ɒɡ/ stressed ending of \"jog\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.155",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "fun",
+      "spokenPrompt": "What rhymes with \"fun\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "sun",
+      "phoneticFocus": "/ʌn/",
+      "rhymeFamily": "UN",
+      "phonologyEditorialNote": "STRUT vowel plus /n/, not a spelling match. For \"fun\" and \"sun\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "sun",
+          "rimeClass": "UN",
+          "pictureKey": "sun",
+          "emoji": "☀️",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /ʌn/ stressed ending of \"fun\"."
+        },
+        {
+          "word": "rock",
+          "rimeFamily": "OCK",
+          "whyIncorrect": "\"rock\" does not share the /ʌn/ stressed ending of \"fun\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.156",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "bun",
+      "spokenPrompt": "What rhymes with \"bun\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "sun",
+      "phoneticFocus": "/ʌn/",
+      "rhymeFamily": "UN",
+      "phonologyEditorialNote": "STRUT vowel plus /n/, not a spelling match. For \"bun\" and \"sun\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "rimeClass": "OON",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "sun",
+          "rimeClass": "UN",
+          "pictureKey": "sun",
+          "emoji": "☀️",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "fish",
+          "rimeFamily": "ISH",
+          "whyIncorrect": "\"fish\" does not share the /ʌn/ stressed ending of \"bun\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" does not share the /ʌn/ stressed ending of \"bun\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.157",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "run",
+      "spokenPrompt": "What rhymes with \"run\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "sun",
+      "phoneticFocus": "/ʌn/",
+      "rhymeFamily": "UN",
+      "phonologyEditorialNote": "STRUT vowel plus /n/, not a spelling match. For \"run\" and \"sun\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "sun",
+          "rimeClass": "UN",
+          "pictureKey": "sun",
+          "emoji": "☀️",
+          "pictureApproved": false
+        },
+        {
+          "word": "goat",
+          "rimeClass": "OAT",
+          "pictureKey": "goat",
+          "emoji": "🐐",
+          "pictureApproved": false
+        },
+        {
+          "word": "pen",
+          "rimeClass": "EN",
+          "pictureKey": "pen",
+          "emoji": "🖊",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "goat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"goat\" does not share the /ʌn/ stressed ending of \"run\"."
+        },
+        {
+          "word": "pen",
+          "rimeFamily": "EN",
+          "whyIncorrect": "\"pen\" does not share the /ʌn/ stressed ending of \"run\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.158",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "done",
+      "spokenPrompt": "What rhymes with \"done\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "sun",
+      "phoneticFocus": "/ʌn/",
+      "rhymeFamily": "UN",
+      "phonologyEditorialNote": "STRUT vowel plus /n/, not a spelling match. For \"done\" and \"sun\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "leaf",
+          "rimeClass": "EEF",
+          "pictureKey": "leaf",
+          "emoji": "🍃",
+          "pictureApproved": false
+        },
+        {
+          "word": "sun",
+          "rimeClass": "UN",
+          "pictureKey": "sun",
+          "emoji": "☀️",
+          "pictureApproved": false
+        },
+        {
+          "word": "bus",
+          "rimeClass": "US",
+          "pictureKey": "bus",
+          "emoji": "🚌",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "leaf",
+          "rimeFamily": "EEF",
+          "whyIncorrect": "\"leaf\" does not share the /ʌn/ stressed ending of \"done\"."
+        },
+        {
+          "word": "bus",
+          "rimeFamily": "US",
+          "whyIncorrect": "\"bus\" does not share the /ʌn/ stressed ending of \"done\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.159",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "smell",
+      "spokenPrompt": "What rhymes with \"smell\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bell",
+      "phoneticFocus": "/ɛl/",
+      "rhymeFamily": "ELL",
+      "phonologyEditorialNote": "DRESS vowel followed by /l/. For \"smell\" and \"bell\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "pig",
+          "rimeClass": "IG",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        },
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "rimeClass": "ELL",
+          "pictureKey": "bell",
+          "emoji": "🔔",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "pig",
+          "rimeFamily": "IG",
+          "whyIncorrect": "\"pig\" does not share the /ɛl/ stressed ending of \"smell\"."
+        },
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /ɛl/ stressed ending of \"smell\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.160",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "well",
+      "spokenPrompt": "What rhymes with \"well\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "shell",
+      "phoneticFocus": "/ɛl/",
+      "rhymeFamily": "ELL",
+      "phonologyEditorialNote": "DRESS vowel followed by /l/. For \"well\" and \"shell\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "shell",
+          "rimeClass": "ELL",
+          "pictureKey": "shell",
+          "emoji": "🐚",
+          "pictureApproved": false
+        },
+        {
+          "word": "pie",
+          "rimeClass": "EYE",
+          "pictureKey": "pie",
+          "emoji": "🥧",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "pie",
+          "rimeFamily": "EYE",
+          "whyIncorrect": "\"pie\" does not share the /ɛl/ stressed ending of \"well\"."
+        },
+        {
+          "word": "fish",
+          "rimeFamily": "ISH",
+          "whyIncorrect": "\"fish\" does not share the /ɛl/ stressed ending of \"well\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.161",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "tell",
+      "spokenPrompt": "What rhymes with \"tell\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bell",
+      "phoneticFocus": "/ɛl/",
+      "rhymeFamily": "ELL",
+      "phonologyEditorialNote": "DRESS vowel followed by /l/. For \"tell\" and \"bell\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "drum",
+          "rimeClass": "UM",
+          "pictureKey": "drum",
+          "emoji": "🥁",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "rimeClass": "ELL",
+          "pictureKey": "bell",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "goat",
+          "rimeClass": "OAT",
+          "pictureKey": "goat",
+          "emoji": "🐐",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "drum",
+          "rimeFamily": "UM",
+          "whyIncorrect": "\"drum\" does not share the /ɛl/ stressed ending of \"tell\"."
+        },
+        {
+          "word": "goat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"goat\" does not share the /ɛl/ stressed ending of \"tell\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.162",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "yell",
+      "spokenPrompt": "What rhymes with \"yell\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "shell",
+      "phoneticFocus": "/ɛl/",
+      "rhymeFamily": "ELL",
+      "phonologyEditorialNote": "DRESS vowel followed by /l/. For \"yell\" and \"shell\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "frog",
+          "rimeClass": "OG",
+          "pictureKey": "frog",
+          "emoji": "🐸",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "rimeClass": "EEF",
+          "pictureKey": "leaf",
+          "emoji": "🍃",
+          "pictureApproved": false
+        },
+        {
+          "word": "shell",
+          "rimeClass": "ELL",
+          "pictureKey": "shell",
+          "emoji": "🐚",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "frog",
+          "rimeFamily": "OG",
+          "whyIncorrect": "\"frog\" does not share the /ɛl/ stressed ending of \"yell\"."
+        },
+        {
+          "word": "leaf",
+          "rimeFamily": "EEF",
+          "whyIncorrect": "\"leaf\" does not share the /ɛl/ stressed ending of \"yell\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.163",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "note",
+      "spokenPrompt": "What rhymes with \"note\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "boat",
+      "phoneticFocus": "GOAT+/t/",
+      "rhymeFamily": "OAT",
+      "phonologyEditorialNote": "Australian GOAT diphthong followed by /t/; silent letters do not add sounds. For \"note\" and \"boat\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "boat",
+          "rimeClass": "OAT",
+          "pictureKey": "boat",
+          "emoji": "⛵",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "rimeClass": "ELL",
+          "pictureKey": "bell",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "rimeClass": "AIN",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" does not share the GOAT+/t/ stressed ending of \"note\"."
+        },
+        {
+          "word": "train",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"train\" does not share the GOAT+/t/ stressed ending of \"note\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.164",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "wrote",
+      "spokenPrompt": "What rhymes with \"wrote\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "coat",
+      "phoneticFocus": "GOAT+/t/",
+      "rhymeFamily": "OAT",
+      "phonologyEditorialNote": "Australian GOAT diphthong followed by /t/; silent letters do not add sounds. For \"wrote\" and \"coat\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "coat",
+          "rimeClass": "OAT",
+          "pictureKey": "coat",
+          "emoji": "🧥",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the GOAT+/t/ stressed ending of \"wrote\"."
+        },
+        {
+          "word": "rock",
+          "rimeFamily": "OCK",
+          "whyIncorrect": "\"rock\" does not share the GOAT+/t/ stressed ending of \"wrote\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.165",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "swing",
+      "spokenPrompt": "What rhymes with \"swing\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "ring",
+      "phoneticFocus": "/ɪŋ/",
+      "rhymeFamily": "ING",
+      "phonologyEditorialNote": "KIT vowel with velar nasal /ŋ/; no final /ɡ/ should be added. For \"swing\" and \"ring\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        },
+        {
+          "word": "ring",
+          "rimeClass": "ING",
+          "pictureKey": "ring",
+          "emoji": "💍",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /ɪŋ/ stressed ending of \"swing\"."
+        },
+        {
+          "word": "rock",
+          "rimeFamily": "OCK",
+          "whyIncorrect": "\"rock\" does not share the /ɪŋ/ stressed ending of \"swing\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.166",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "spring",
+      "spokenPrompt": "What rhymes with \"spring\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "wing",
+      "phoneticFocus": "/ɪŋ/",
+      "rhymeFamily": "ING",
+      "phonologyEditorialNote": "KIT vowel with velar nasal /ŋ/; no final /ɡ/ should be added. For \"spring\" and \"wing\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "wing",
+          "rimeClass": "ING",
+          "pictureKey": "wing",
+          "emoji": "🪽",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "rimeClass": "OON",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "fish",
+          "rimeFamily": "ISH",
+          "whyIncorrect": "\"fish\" does not share the /ɪŋ/ stressed ending of \"spring\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" does not share the /ɪŋ/ stressed ending of \"spring\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.167",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "thing",
+      "spokenPrompt": "What rhymes with \"thing\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "ring",
+      "phoneticFocus": "/ɪŋ/",
+      "rhymeFamily": "ING",
+      "phonologyEditorialNote": "KIT vowel with velar nasal /ŋ/; no final /ɡ/ should be added. For \"thing\" and \"ring\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "goat",
+          "rimeClass": "OAT",
+          "pictureKey": "goat",
+          "emoji": "🐐",
+          "pictureApproved": false
+        },
+        {
+          "word": "ring",
+          "rimeClass": "ING",
+          "pictureKey": "ring",
+          "emoji": "💍",
+          "pictureApproved": false
+        },
+        {
+          "word": "pen",
+          "rimeClass": "EN",
+          "pictureKey": "pen",
+          "emoji": "🖊",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "goat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"goat\" does not share the /ɪŋ/ stressed ending of \"thing\"."
+        },
+        {
+          "word": "pen",
+          "rimeFamily": "EN",
+          "whyIncorrect": "\"pen\" does not share the /ɪŋ/ stressed ending of \"thing\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.168",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "stuck",
+      "spokenPrompt": "What rhymes with \"stuck\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "duck",
+      "phoneticFocus": "/ʌk/",
+      "rhymeFamily": "UCK",
+      "phonologyEditorialNote": "STRUT vowel plus /k/. For \"stuck\" and \"duck\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "leaf",
+          "rimeClass": "EEF",
+          "pictureKey": "leaf",
+          "emoji": "🍃",
+          "pictureApproved": false
+        },
+        {
+          "word": "bus",
+          "rimeClass": "US",
+          "pictureKey": "bus",
+          "emoji": "🚌",
+          "pictureApproved": false
+        },
+        {
+          "word": "duck",
+          "rimeClass": "UCK",
+          "pictureKey": "duck",
+          "emoji": "🦆",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "leaf",
+          "rimeFamily": "EEF",
+          "whyIncorrect": "\"leaf\" does not share the /ʌk/ stressed ending of \"stuck\"."
+        },
+        {
+          "word": "bus",
+          "rimeFamily": "US",
+          "whyIncorrect": "\"bus\" does not share the /ʌk/ stressed ending of \"stuck\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.169",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "puck",
+      "spokenPrompt": "What rhymes with \"puck\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "duck",
+      "phoneticFocus": "/ʌk/",
+      "rhymeFamily": "UCK",
+      "phonologyEditorialNote": "STRUT vowel plus /k/. For \"puck\" and \"duck\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "duck",
+          "rimeClass": "UCK",
+          "pictureKey": "duck",
+          "emoji": "🦆",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "rimeClass": "ELL",
+          "pictureKey": "bell",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "rimeClass": "AIN",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" does not share the /ʌk/ stressed ending of \"puck\"."
+        },
+        {
+          "word": "train",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"train\" does not share the /ʌk/ stressed ending of \"puck\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.170",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "tuck",
+      "spokenPrompt": "What rhymes with \"tuck\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "duck",
+      "phoneticFocus": "/ʌk/",
+      "rhymeFamily": "UCK",
+      "phonologyEditorialNote": "STRUT vowel plus /k/. For \"tuck\" and \"duck\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "duck",
+          "rimeClass": "UCK",
+          "pictureKey": "duck",
+          "emoji": "🦆",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /ʌk/ stressed ending of \"tuck\"."
+        },
+        {
+          "word": "rock",
+          "rimeFamily": "OCK",
+          "whyIncorrect": "\"rock\" does not share the /ʌk/ stressed ending of \"tuck\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.171",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "wish",
+      "spokenPrompt": "What rhymes with \"wish\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "fish",
+      "phoneticFocus": "/ɪʃ/",
+      "rhymeFamily": "ISH",
+      "phonologyEditorialNote": "KIT vowel followed by /ʃ/. For \"wish\" and \"fish\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "frog",
+          "rimeClass": "OG",
+          "pictureKey": "frog",
+          "emoji": "🐸",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "rimeClass": "EEF",
+          "pictureKey": "leaf",
+          "emoji": "🍃",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "frog",
+          "rimeFamily": "OG",
+          "whyIncorrect": "\"frog\" does not share the /ɪʃ/ stressed ending of \"wish\"."
+        },
+        {
+          "word": "leaf",
+          "rimeFamily": "EEF",
+          "whyIncorrect": "\"leaf\" does not share the /ɪʃ/ stressed ending of \"wish\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.172",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "swish",
+      "spokenPrompt": "What rhymes with \"swish\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "fish",
+      "phoneticFocus": "/ɪʃ/",
+      "rhymeFamily": "ISH",
+      "phonologyEditorialNote": "KIT vowel followed by /ʃ/. For \"swish\" and \"fish\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        },
+        {
+          "word": "house",
+          "rimeClass": "OUSE",
+          "pictureKey": "house",
+          "emoji": "🏠",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "rimeClass": "ELL",
+          "pictureKey": "bell",
+          "emoji": "🔔",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "house",
+          "rimeFamily": "OUSE",
+          "whyIncorrect": "\"house\" does not share the /ɪʃ/ stressed ending of \"swish\"."
+        },
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" does not share the /ɪʃ/ stressed ending of \"swish\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.173",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "squish",
+      "spokenPrompt": "What rhymes with \"squish\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "fish",
+      "phoneticFocus": "/ɪʃ/",
+      "rhymeFamily": "ISH",
+      "phonologyEditorialNote": "KIT vowel followed by /ʃ/. For \"squish\" and \"fish\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "pig",
+          "rimeClass": "IG",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        },
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "pig",
+          "rimeFamily": "IG",
+          "whyIncorrect": "\"pig\" does not share the /ɪʃ/ stressed ending of \"squish\"."
+        },
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /ɪʃ/ stressed ending of \"squish\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.174",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "see",
+      "spokenPrompt": "What rhymes with \"see\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bee",
+      "phoneticFocus": "/iː/",
+      "rhymeFamily": "EE",
+      "phonologyEditorialNote": "FLEECE vowel /iː/; no final consonant. For \"see\" and \"bee\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "bell",
+          "rimeClass": "ELL",
+          "pictureKey": "bell",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "rimeClass": "AIN",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        },
+        {
+          "word": "bee",
+          "rimeClass": "EE",
+          "pictureKey": "bee",
+          "emoji": "🐝",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" does not share the /iː/ stressed ending of \"see\"."
+        },
+        {
+          "word": "train",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"train\" does not share the /iː/ stressed ending of \"see\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.175",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "three",
+      "spokenPrompt": "What rhymes with \"three\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bee",
+      "phoneticFocus": "/iː/",
+      "rhymeFamily": "EE",
+      "phonologyEditorialNote": "FLEECE vowel /iː/; no final consonant. For \"three\" and \"bee\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "bee",
+          "rimeClass": "EE",
+          "pictureKey": "bee",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /iː/ stressed ending of \"three\"."
+        },
+        {
+          "word": "rock",
+          "rimeFamily": "OCK",
+          "whyIncorrect": "\"rock\" does not share the /iː/ stressed ending of \"three\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.176",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "pea",
+      "spokenPrompt": "What rhymes with \"pea\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bee",
+      "phoneticFocus": "/iː/",
+      "rhymeFamily": "EE",
+      "phonologyEditorialNote": "FLEECE vowel /iː/; no final consonant. For \"pea\" and \"bee\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        },
+        {
+          "word": "bee",
+          "rimeClass": "EE",
+          "pictureKey": "bee",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "rimeClass": "OON",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "fish",
+          "rimeFamily": "ISH",
+          "whyIncorrect": "\"fish\" does not share the /iː/ stressed ending of \"pea\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" does not share the /iː/ stressed ending of \"pea\"."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.177",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "block",
+      "spokenPrompt": "What rhymes with \"block\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "rock",
+      "phoneticFocus": "/ɒk/",
+      "rhymeFamily": "OCK",
+      "phonologyEditorialNote": "Australian LOT vowel with final /k/. For \"block\" and \"rock\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "house",
+          "rimeClass": "OUSE",
+          "pictureKey": "house",
+          "emoji": "🏠",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "rimeClass": "ELL",
+          "pictureKey": "bell",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "house",
+          "rimeFamily": "OUSE",
+          "whyIncorrect": "\"house\" does not share the /ɒk/ stressed ending of \"block\"."
+        },
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" does not share the /ɒk/ stressed ending of \"block\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.178",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "dock",
+      "spokenPrompt": "What rhymes with \"dock\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "sock",
+      "phoneticFocus": "/ɒk/",
+      "rhymeFamily": "OCK",
+      "phonologyEditorialNote": "Australian LOT vowel with final /k/. For \"dock\" and \"sock\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "sock",
+          "rimeClass": "OCK",
+          "pictureKey": "sock",
+          "emoji": "🧦",
+          "pictureApproved": false
+        },
+        {
+          "word": "pig",
+          "rimeClass": "IG",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        },
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "pig",
+          "rimeFamily": "IG",
+          "whyIncorrect": "\"pig\" does not share the /ɒk/ stressed ending of \"dock\"."
+        },
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /ɒk/ stressed ending of \"dock\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.179",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "stock",
+      "spokenPrompt": "What rhymes with \"stock\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "rock",
+      "phoneticFocus": "/ɒk/",
+      "rhymeFamily": "OCK",
+      "phonologyEditorialNote": "Australian LOT vowel with final /k/. For \"stock\" and \"rock\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "rimeClass": "OON",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "fish",
+          "rimeFamily": "ISH",
+          "whyIncorrect": "\"fish\" does not share the /ɒk/ stressed ending of \"stock\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" does not share the /ɒk/ stressed ending of \"stock\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.180",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "bake",
+      "spokenPrompt": "What rhymes with \"bake\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "snake",
+      "phoneticFocus": "/eɪk/",
+      "rhymeFamily": "AKE",
+      "phonologyEditorialNote": "FACE diphthong plus /k/. For \"bake\" and \"snake\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        },
+        {
+          "word": "snake",
+          "rimeClass": "AKE",
+          "pictureKey": "snake",
+          "emoji": "🐍",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /eɪk/ stressed ending of \"bake\"."
+        },
+        {
+          "word": "rock",
+          "rimeFamily": "OCK",
+          "whyIncorrect": "\"rock\" does not share the /eɪk/ stressed ending of \"bake\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.181",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "lake",
+      "spokenPrompt": "What rhymes with \"lake\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "snake",
+      "phoneticFocus": "/eɪk/",
+      "rhymeFamily": "AKE",
+      "phonologyEditorialNote": "FACE diphthong plus /k/. For \"lake\" and \"snake\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "snake",
+          "rimeClass": "AKE",
+          "pictureKey": "snake",
+          "emoji": "🐍",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "rimeClass": "OON",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "fish",
+          "rimeFamily": "ISH",
+          "whyIncorrect": "\"fish\" does not share the /eɪk/ stressed ending of \"lake\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" does not share the /eɪk/ stressed ending of \"lake\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.182",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "take",
+      "spokenPrompt": "What rhymes with \"take\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "snake",
+      "phoneticFocus": "/eɪk/",
+      "rhymeFamily": "AKE",
+      "phonologyEditorialNote": "FACE diphthong plus /k/. For \"take\" and \"snake\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "goat",
+          "rimeClass": "OAT",
+          "pictureKey": "goat",
+          "emoji": "🐐",
+          "pictureApproved": false
+        },
+        {
+          "word": "snake",
+          "rimeClass": "AKE",
+          "pictureKey": "snake",
+          "emoji": "🐍",
+          "pictureApproved": false
+        },
+        {
+          "word": "pen",
+          "rimeClass": "EN",
+          "pictureKey": "pen",
+          "emoji": "🖊",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "goat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"goat\" does not share the /eɪk/ stressed ending of \"take\"."
+        },
+        {
+          "word": "pen",
+          "rimeFamily": "EN",
+          "whyIncorrect": "\"pen\" does not share the /eɪk/ stressed ending of \"take\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.183",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "shake",
+      "spokenPrompt": "What rhymes with \"shake\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "snake",
+      "phoneticFocus": "/eɪk/",
+      "rhymeFamily": "AKE",
+      "phonologyEditorialNote": "FACE diphthong plus /k/. For \"shake\" and \"snake\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "leaf",
+          "rimeClass": "EEF",
+          "pictureKey": "leaf",
+          "emoji": "🍃",
+          "pictureApproved": false
+        },
+        {
+          "word": "bus",
+          "rimeClass": "US",
+          "pictureKey": "bus",
+          "emoji": "🚌",
+          "pictureApproved": false
+        },
+        {
+          "word": "snake",
+          "rimeClass": "AKE",
+          "pictureKey": "snake",
+          "emoji": "🐍",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "leaf",
+          "rimeFamily": "EEF",
+          "whyIncorrect": "\"leaf\" does not share the /eɪk/ stressed ending of \"shake\"."
+        },
+        {
+          "word": "bus",
+          "rimeFamily": "US",
+          "whyIncorrect": "\"bus\" does not share the /eɪk/ stressed ending of \"shake\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.184",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "took",
+      "spokenPrompt": "What rhymes with \"took\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "book",
+      "phoneticFocus": "/ʊk/",
+      "rhymeFamily": "OOK",
+      "phonologyEditorialNote": "FOOT vowel plus /k/; deliberately not GOOSE. For \"took\" and \"book\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "book",
+          "rimeClass": "OOK",
+          "pictureKey": "book",
+          "emoji": "📕",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "rimeClass": "ELL",
+          "pictureKey": "bell",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "rimeClass": "AIN",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" does not share the /ʊk/ stressed ending of \"took\"."
+        },
+        {
+          "word": "train",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"train\" does not share the /ʊk/ stressed ending of \"took\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.185",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "shook",
+      "spokenPrompt": "What rhymes with \"shook\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "hook",
+      "phoneticFocus": "/ʊk/",
+      "rhymeFamily": "OOK",
+      "phonologyEditorialNote": "FOOT vowel plus /k/; deliberately not GOOSE. For \"shook\" and \"hook\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "hook",
+          "rimeClass": "OOK",
+          "pictureKey": "hook",
+          "emoji": "🪝",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /ʊk/ stressed ending of \"shook\"."
+        },
+        {
+          "word": "rock",
+          "rimeFamily": "OCK",
+          "whyIncorrect": "\"rock\" does not share the /ʊk/ stressed ending of \"shook\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.186",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "nook",
+      "spokenPrompt": "What rhymes with \"nook\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "book",
+      "phoneticFocus": "/ʊk/",
+      "rhymeFamily": "OOK",
+      "phonologyEditorialNote": "FOOT vowel plus /k/; deliberately not GOOSE. For \"nook\" and \"book\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "rimeClass": "OON",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "book",
+          "rimeClass": "OOK",
+          "pictureKey": "book",
+          "emoji": "📕",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "fish",
+          "rimeFamily": "ISH",
+          "whyIncorrect": "\"fish\" does not share the /ʊk/ stressed ending of \"nook\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" does not share the /ʊk/ stressed ending of \"nook\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.187",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "brain",
+      "spokenPrompt": "What rhymes with \"brain\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "train",
+      "phoneticFocus": "/eɪn/",
+      "rhymeFamily": "AIN",
+      "phonologyEditorialNote": "FACE diphthong plus /n/. For \"brain\" and \"train\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "train",
+          "rimeClass": "AIN",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        },
+        {
+          "word": "pig",
+          "rimeClass": "IG",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        },
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "pig",
+          "rimeFamily": "IG",
+          "whyIncorrect": "\"pig\" does not share the /eɪn/ stressed ending of \"brain\"."
+        },
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /eɪn/ stressed ending of \"brain\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.188",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "plain",
+      "spokenPrompt": "What rhymes with \"plain\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "train",
+      "phoneticFocus": "/eɪn/",
+      "rhymeFamily": "AIN",
+      "phonologyEditorialNote": "FACE diphthong plus /n/. For \"plain\" and \"train\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "pie",
+          "rimeClass": "EYE",
+          "pictureKey": "pie",
+          "emoji": "🥧",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "rimeClass": "AIN",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "pie",
+          "rimeFamily": "EYE",
+          "whyIncorrect": "\"pie\" does not share the /eɪn/ stressed ending of \"plain\"."
+        },
+        {
+          "word": "fish",
+          "rimeFamily": "ISH",
+          "whyIncorrect": "\"fish\" does not share the /eɪn/ stressed ending of \"plain\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.189",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "gain",
+      "spokenPrompt": "What rhymes with \"gain\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "train",
+      "phoneticFocus": "/eɪn/",
+      "rhymeFamily": "AIN",
+      "phonologyEditorialNote": "FACE diphthong plus /n/. For \"gain\" and \"train\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "drum",
+          "rimeClass": "UM",
+          "pictureKey": "drum",
+          "emoji": "🥁",
+          "pictureApproved": false
+        },
+        {
+          "word": "goat",
+          "rimeClass": "OAT",
+          "pictureKey": "goat",
+          "emoji": "🐐",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "rimeClass": "AIN",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "drum",
+          "rimeFamily": "UM",
+          "whyIncorrect": "\"drum\" does not share the /eɪn/ stressed ending of \"gain\"."
+        },
+        {
+          "word": "goat",
+          "rimeFamily": "OAT",
+          "whyIncorrect": "\"goat\" does not share the /eɪn/ stressed ending of \"gain\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.190",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "cry",
+      "spokenPrompt": "What rhymes with \"cry\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "pie",
+      "phoneticFocus": "/aɪ/",
+      "rhymeFamily": "EYE",
+      "phonologyEditorialNote": "PRICE diphthong; spellings differ. For \"cry\" and \"pie\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "pie",
+          "rimeClass": "EYE",
+          "pictureKey": "pie",
+          "emoji": "🥧",
+          "pictureApproved": false
+        },
+        {
+          "word": "frog",
+          "rimeClass": "OG",
+          "pictureKey": "frog",
+          "emoji": "🐸",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "rimeClass": "EEF",
+          "pictureKey": "leaf",
+          "emoji": "🍃",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "frog",
+          "rimeFamily": "OG",
+          "whyIncorrect": "\"frog\" does not share the /aɪ/ stressed ending of \"cry\"."
+        },
+        {
+          "word": "leaf",
+          "rimeFamily": "EEF",
+          "whyIncorrect": "\"leaf\" does not share the /aɪ/ stressed ending of \"cry\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.191",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "high",
+      "spokenPrompt": "What rhymes with \"high\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "pie",
+      "phoneticFocus": "/aɪ/",
+      "rhymeFamily": "EYE",
+      "phonologyEditorialNote": "PRICE diphthong; spellings differ. For \"high\" and \"pie\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "house",
+          "rimeClass": "OUSE",
+          "pictureKey": "house",
+          "emoji": "🏠",
+          "pictureApproved": false
+        },
+        {
+          "word": "pie",
+          "rimeClass": "EYE",
+          "pictureKey": "pie",
+          "emoji": "🥧",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "rimeClass": "ELL",
+          "pictureKey": "bell",
+          "emoji": "🔔",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "house",
+          "rimeFamily": "OUSE",
+          "whyIncorrect": "\"house\" does not share the /aɪ/ stressed ending of \"high\"."
+        },
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" does not share the /aɪ/ stressed ending of \"high\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.192",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "shy",
+      "spokenPrompt": "What rhymes with \"shy\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "pie",
+      "phoneticFocus": "/aɪ/",
+      "rhymeFamily": "EYE",
+      "phonologyEditorialNote": "PRICE diphthong; spellings differ. For \"shy\" and \"pie\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "pig",
+          "rimeClass": "IG",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        },
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "pie",
+          "rimeClass": "EYE",
+          "pictureKey": "pie",
+          "emoji": "🥧",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "pig",
+          "rimeFamily": "IG",
+          "whyIncorrect": "\"pig\" does not share the /aɪ/ stressed ending of \"shy\"."
+        },
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /aɪ/ stressed ending of \"shy\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.193",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "head",
+      "spokenPrompt": "What rhymes with \"head\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bed",
+      "phoneticFocus": "/ɛd/",
+      "rhymeFamily": "ED",
+      "phonologyEditorialNote": "DRESS vowel followed by voiced /d/. For \"head\" and \"bed\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "bed",
+          "rimeClass": "ED",
+          "pictureKey": "bed",
+          "emoji": "🛏",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "rimeClass": "EEF",
+          "pictureKey": "leaf",
+          "emoji": "🍃",
+          "pictureApproved": false
+        },
+        {
+          "word": "bus",
+          "rimeClass": "US",
+          "pictureKey": "bus",
+          "emoji": "🚌",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "leaf",
+          "rimeFamily": "EEF",
+          "whyIncorrect": "\"leaf\" does not share the /ɛd/ stressed ending of \"head\"."
+        },
+        {
+          "word": "bus",
+          "rimeFamily": "US",
+          "whyIncorrect": "\"bus\" does not share the /ɛd/ stressed ending of \"head\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.194",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "fed",
+      "spokenPrompt": "What rhymes with \"fed\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bed",
+      "phoneticFocus": "/ɛd/",
+      "rhymeFamily": "ED",
+      "phonologyEditorialNote": "DRESS vowel followed by voiced /d/. For \"fed\" and \"bed\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "bell",
+          "rimeClass": "ELL",
+          "pictureKey": "bell",
+          "emoji": "🔔",
+          "pictureApproved": false
+        },
+        {
+          "word": "bed",
+          "rimeClass": "ED",
+          "pictureKey": "bed",
+          "emoji": "🛏",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "rimeClass": "AIN",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "bell",
+          "rimeFamily": "ELL",
+          "whyIncorrect": "\"bell\" does not share the /ɛd/ stressed ending of \"fed\"."
+        },
+        {
+          "word": "train",
+          "rimeFamily": "AIN",
+          "whyIncorrect": "\"train\" does not share the /ɛd/ stressed ending of \"fed\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.195",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "said",
+      "spokenPrompt": "What rhymes with \"said\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bed",
+      "phoneticFocus": "/ɛd/",
+      "rhymeFamily": "ED",
+      "phonologyEditorialNote": "DRESS vowel followed by voiced /d/. For \"said\" and \"bed\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        },
+        {
+          "word": "bed",
+          "rimeClass": "ED",
+          "pictureKey": "bed",
+          "emoji": "🛏",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /ɛd/ stressed ending of \"said\"."
+        },
+        {
+          "word": "rock",
+          "rimeFamily": "OCK",
+          "whyIncorrect": "\"rock\" does not share the /ɛd/ stressed ending of \"said\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.196",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "shed",
+      "spokenPrompt": "What rhymes with \"shed\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "bed",
+      "phoneticFocus": "/ɛd/",
+      "rhymeFamily": "ED",
+      "phonologyEditorialNote": "DRESS vowel followed by voiced /d/. For \"shed\" and \"bed\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "bed",
+          "rimeClass": "ED",
+          "pictureKey": "bed",
+          "emoji": "🛏",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "rimeClass": "ISH",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "rimeClass": "OON",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "fish",
+          "rimeFamily": "ISH",
+          "whyIncorrect": "\"fish\" does not share the /ɛd/ stressed ending of \"shed\"."
+        },
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" does not share the /ɛd/ stressed ending of \"shed\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.197",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "dig",
+      "spokenPrompt": "What rhymes with \"dig\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "pig",
+      "phoneticFocus": "/ɪɡ/",
+      "rhymeFamily": "IG",
+      "phonologyEditorialNote": "KIT vowel plus voiced /ɡ/. For \"dig\" and \"pig\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        },
+        {
+          "word": "pig",
+          "rimeClass": "IG",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        },
+        {
+          "word": "pie",
+          "rimeClass": "EYE",
+          "pictureKey": "pie",
+          "emoji": "🥧",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "rock",
+          "rimeFamily": "OCK",
+          "whyIncorrect": "\"rock\" does not share the /ɪɡ/ stressed ending of \"dig\"."
+        },
+        {
+          "word": "pie",
+          "rimeFamily": "EYE",
+          "whyIncorrect": "\"pie\" does not share the /ɪɡ/ stressed ending of \"dig\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.198",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "jig",
+      "spokenPrompt": "What rhymes with \"jig\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "pig",
+      "phoneticFocus": "/ɪɡ/",
+      "rhymeFamily": "IG",
+      "phonologyEditorialNote": "KIT vowel plus voiced /ɡ/. For \"jig\" and \"pig\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "moon",
+          "rimeClass": "OON",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "drum",
+          "rimeClass": "UM",
+          "pictureKey": "drum",
+          "emoji": "🥁",
+          "pictureApproved": false
+        },
+        {
+          "word": "pig",
+          "rimeClass": "IG",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "distractorReview": [
+        {
+          "word": "moon",
+          "rimeFamily": "OON",
+          "whyIncorrect": "\"moon\" does not share the /ɪɡ/ stressed ending of \"jig\"."
+        },
+        {
+          "word": "drum",
+          "rimeFamily": "UM",
+          "whyIncorrect": "\"drum\" does not share the /ɪɡ/ stressed ending of \"jig\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.199",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "fig",
+      "spokenPrompt": "What rhymes with \"fig\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "pig",
+      "phoneticFocus": "/ɪɡ/",
+      "rhymeFamily": "IG",
+      "phonologyEditorialNote": "KIT vowel plus voiced /ɡ/. For \"fig\" and \"pig\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "pig",
+          "rimeClass": "IG",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        },
+        {
+          "word": "pen",
+          "rimeClass": "EN",
+          "pictureKey": "pen",
+          "emoji": "🖊",
+          "pictureApproved": false
+        },
+        {
+          "word": "frog",
+          "rimeClass": "OG",
+          "pictureKey": "frog",
+          "emoji": "🐸",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "distractorReview": [
+        {
+          "word": "pen",
+          "rimeFamily": "EN",
+          "whyIncorrect": "\"pen\" does not share the /ɪɡ/ stressed ending of \"fig\"."
+        },
+        {
+          "word": "frog",
+          "rimeFamily": "OG",
+          "whyIncorrect": "\"frog\" does not share the /ɪɡ/ stressed ending of \"fig\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.200",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "rhyme",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "bar",
+      "spokenPrompt": "What rhymes with \"bar\"?",
+      "visibleQuestion": "What rhymes with?",
+      "answer": "star",
+      "phoneticFocus": "/ɑː/",
+      "rhymeFamily": "AR_AU",
+      "phonologyEditorialNote": "Australian non-rhotic START vowel; /r/ is not an audible final consonant. For \"bar\" and \"star\", check both spoken endings in an en-AU voice.",
+      "options": [
+        {
+          "word": "cat",
+          "rimeClass": "AT",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "star",
+          "rimeClass": "AR_AU",
+          "pictureKey": "star",
+          "emoji": "⭐",
+          "pictureApproved": false
+        },
+        {
+          "word": "rock",
+          "rimeClass": "OCK",
+          "pictureKey": "rock",
+          "emoji": "🪨",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "distractorReview": [
+        {
+          "word": "cat",
+          "rimeFamily": "AT",
+          "whyIncorrect": "\"cat\" does not share the /ɑː/ stressed ending of \"bar\"."
+        },
+        {
+          "word": "rock",
+          "rimeFamily": "OCK",
+          "whyIncorrect": "\"rock\" does not share the /ɑː/ stressed ending of \"bar\"."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    }
+  ]
+}
