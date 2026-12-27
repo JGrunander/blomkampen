@@ -18,6 +18,8 @@ const ALLOWED = [
 const NEW_ONLY = [/^content\/audio-orders\/azure-(sv|en)-auto-\d{3}\.json$/];
 const MAX_FILES = 200;
 const REVIEWERS = ['claude', 'joakim'];
+// Pictures from the owner's list and the voice are checked by scripts/auto-intake.cjs. Language never is.
+const AUTOMATIC = ['pictures', 'voice', 'voice-order'];
 const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
 const demand = (ok, message) => { if (!ok) throw Error(message); };
 
@@ -49,7 +51,7 @@ function reviewProblem(before, after) {
   if (after?.version !== 1 || !Array.isArray(after.packages)) return 'invalid-review-ledger';
   const changed = after.packages.filter(row => !known.has(JSON.stringify(row)));
   if (!changed.length) return 'no-reviewed-package';
-  return changed.every(row => row.package && REVIEWERS.includes(row.reviewer) && /^\d{4}-\d{2}-\d{2}$/.test(row.reviewedAt ?? '')) ? null : 'incomplete-review';
+  return changed.every(row => row.package && (REVIEWERS.includes(row.reviewer) || row.reviewer === 'automatisk' && AUTOMATIC.includes(row.kind)) && /^\d{4}-\d{2}-\d{2}$/.test(row.reviewedAt ?? '')) ? null : 'incomplete-review';
 }
 
 async function judge(io, pull, main) {
@@ -101,4 +103,4 @@ async function publishContent(io) {
   return { state: 'nothing-ready', skipped, wroteMain: false };
 }
 
-module.exports = { ALLOWED, BRANCH_PREFIX, LEDGER, fileProblem, publishContent, reviewProblem };
+module.exports = { ALLOWED, BRANCH_PREFIX, LEDGER, fileProblem, isPackage, pages, publishContent, reviewProblem };

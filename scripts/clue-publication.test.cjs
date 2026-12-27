@@ -214,7 +214,7 @@ test('the browser probe gets no credentials and covers every route', () => {
 
 test('every new workflow step is behind the owner switch and adds no permission', () => {
   const text = fs.readFileSync(path.join(__dirname, '../.github/workflows/central-publication-live.yml'), 'utf8');
-  const job = text.slice(text.indexOf('  publish:'), text.indexOf('  verify-production:'));
+  const job = text.slice(text.indexOf('  publish:'), text.indexOf('  # Pictures from the owner'));
   const added = job.slice(job.indexOf('# Reviewed clue packages')).split(/\n {6}- /).slice(1);
   assert.equal(added.length, 3);
   for (const step of added) assert.match(step, /\n {8}if: vars\.BLOMKAMPEN_CLUE_RECEIVER_ENABLED == 'true'\n/);
