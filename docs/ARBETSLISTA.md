@@ -36,7 +36,7 @@ Skriven 26 december på Joakims uppdrag. Ett paket har **ett** nummer och **en**
 |---|---|---|
 | **Blomkampen** | Alla 26 kategorier nedan är avbockade: rätt ord, bra ledtrådar och samma betydelse på båda språken. Röst till allt | 1058 svenska och 1106 engelska ord. Ledtrådarna ska granskas |
 | **Blomkampen för nybörjare** | 150 ord per språk: 50 lätta, 50 medel, 50 svåra. Granskade, med röst | Svenska 150. Engelska 50, och 100 väntar på granskning |
-| **Språklekar** | 500 olika uppgifter per övning och språk. 250 är första etappen. Med röst | Se tabellen under Språklekar |
+| **Språklekar** | Eget mål för varje övning och språk, se "Målen i Språklekar". Med röst | Se tabellen under Målen i Språklekar |
 | **Teckenspråk** | Handalfabetet och Vanliga tecken provade | Alfabetet klart. Utökas inte nu |
 | **Gemensamt** | Nya filmer och förklaringar, egen film om glosor i Lärarläget | BESTÄLLT 27/12, paket F01 |
 
@@ -45,7 +45,7 @@ Skriven 26 december på Joakims uppdrag. Ett paket har **ett** nummer och **en**
 | Körning | Gör | Paket | Klart tidigast |
 |---|---|---:|---|
 | **:16, jämna timmar** (12 per dygn) | Blomkampen och Nybörjare: B001–B086, N01–N06 | 92 | Cirka 8 dygn |
-| **:46, udda timmar** (12 per dygn) | Språklekar: S01–S59, E01–E11 | 70 | Cirka 6 dygn |
+| **:46, udda timmar** (12 per dygn) | Språklekar: E12–E28 och S60 | 18 | Cirka 2 dygn |
 | **:00, udda timmar** (12 per dygn) | Bilder, fem per körning: först 191–197, sedan 58–190 i BILDLISTA.md | 29 | Cirka 3 dygn |
 | **07:55** | Dagsrapport, högst en skärmsida: klart, kvar, stopp | | Varje dag |
 
@@ -124,7 +124,7 @@ I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar pass
 | P01 | KLAR 26/12: bild 2–10 lämnade och granskade, bild 1 från #775 | 7 ljud till: fyra instrument, lastbil, bil och eld | ☑ | Pågår |
 | P02 | KLAR 26/12: 21 bilder fanns i #764, #765, #775 och #776. 15 används, 6 används inte och bild 57 utgår | 16 tydligare ljud i spelet | ☑ | Pågår |
 | P03 | Bild 58–190 | Upp till 133 nya engelska Sätt ihop ord | ☐ | ☐ |
-| P04 | Bilderna som S19 visar | Fler svenska Sätt ihop ord | ☐ | ☐ |
+| P04 | Bilder som saknas till E24–26 | Engelska Sätt ihop ord | ☐ | ☐ |
 | L01 | Förslag på 50 nya effektljud: namn på svenska och engelska, beställningstext enligt ljudreglerna och vilken bild som behövs | Fler uppgifter i Vad är det som låter? | ☑ | Granskad 26/12: 24 rekommenderas. 9 läggs in nu, harpan väntar på bild. 14 väntar på Joakims ja |
 
 **Vilka ljud (Joakim 26 december kl. 20.50):** djur, instrument, fordon, natur och annat som barn känner igen direkt. Inga köksmaskiner, tvättljud eller svaga skrap- och prasselljud. De 16 borttagna ljuden läggs inte in igen utan ny beställning. L01 är bara en lista. Inga ljud tillverkas förrän Joakim har sagt ja, och inga krediter köps. Uppläst tal görs av Claude i Azure.
@@ -144,54 +144,21 @@ Paketfilerna N01–N06 ligger också i `docs/blomkampen/paket/`. Granska: rätt 
 
 ### Språklekar: en att göra-lista för varje övning (:46)
 
-| Övning | Svenska nu | Engelska nu | Vad som ska göras |
-|---|---:|---:|---|
-| Räkna ord i meningen | 632 | 632 | Antalet klart. Claude kontrollerar kvaliteten |
-| Klappa stavelser | 635 | 635 | Antalet klart. Claude kontrollerar kvaliteten |
-| Lyssningsminne | 5 559 | 5 306 | Antalet klart. Claude kontrollerar kvaliteten |
-| Första ljudet | 56 | 263 | S01–04, S20–24. Engelska: Claudes utkast, sedan E02 |
-| Sätt ihop ord | 66 | 48 | S05–08, S45–49. Engelska: E04–11, bilderna görs i P03 |
-| Hitta rim | 86 | 89 | S09–12, S35–39. Engelska: Claudes utkast, sedan E01 |
-| Börjar annorlunda | 113 | 113 | S13–15, S25–29. Engelska: Claudes utkast |
-| Ta bort en del | 181 | 181 | S16–17, S40–44. Engelska: Claudes utkast |
-| Sista ljudet | 146 | 146 | S18, S30–34. Engelska: Claudes utkast, sedan E03 |
-| Ljuda ihop | 14 | 5 682 | S50–59, först när Claude har bestämt hur ljuden läses |
-| Vad är det som låter? | 65 | 65 | P01, P02 och L01 |
-
-**Etapp 1: svenska till 250**
+Gäller från 27 december kl. 16.18. **S01–S59 och E01–E11 är ersatta och ska inte göras.** Det som redan är inlagt blir kvar i spelet. Engelska går först, eftersom det är där uppgifterna saknas.
 
 | Paket | Övning | Nya | ChatGPT klar | Claude inlagt |
 |---|---|---:|:---:|:---:|
-| S01–04 | Första ljudet | 194 | ☐ | ☐ |
-| S05–08 | Sätt ihop ord | 184 | ☐ | ☐ |
-| S09–12 | Hitta rim | 164 | ☐ | ☐ |
-| S13–15 | Börjar annorlunda | 124 | ☐ | ☐ |
-| S16–17 | Ta bort en del | 69 | ☐ | ☐ |
-| S18 | Sista ljudet | 40 | ☐ | ☐ |
-| S19 | Lista på bilder som saknas för fler sammansatta ord, svenska och engelska. Bara listan | – | ☐ | ☐ |
+| E12–16 | Engelska: Börjar annorlunda | 203 | ☐ | ☐ |
+| E17–20 | Engelska: Hitta rim | 161 | ☐ | ☐ |
+| E21–23 | Engelska: Sista ljudet | 104 | ☐ | ☐ |
+| E24–26 | Engelska: Sätt ihop ord, bara ord med bild | 102 | ☐ | ☐ |
+| E27 | Engelska: Ta bort en del | 38 | ☐ | ☐ |
+| E28 | Engelska: Första ljudet | 37 | ☐ | ☐ |
+| S60 | Svenska: Ta bort en del | 9 | ☐ | ☐ |
 
-**Etapp 2: svenska till 500**
+Granska och återanvänd äldre utkast i `docs/content-review/` innan något nytt skrivs. Räcker inte bra ord och bilder skriver du hur långt det går och tar nästa paket.
 
-| Paket | Övning | Nya | ChatGPT klar | Claude inlagt |
-|---|---|---:|:---:|:---:|
-| S20–24 | Första ljudet | 250 | ☐ | ☐ |
-| S25–29 | Börjar annorlunda | 250 | ☐ | ☐ |
-| S30–34 | Sista ljudet | 250 | ☐ | ☐ |
-| S35–39 | Hitta rim | 250 | ☐ | ☐ |
-| S40–44 | Ta bort en del | 250 | ☐ | ☐ |
-| S45–49 | Sätt ihop ord, när bilderna från S19 finns | 250 | ☐ | ☐ |
-| S50–59 | Ljuda ihop, när Claude har sagt till | 486 | ☐ | ☐ |
-
-**Etapp 3: det som fattas på engelska.** Antalen justeras när Claude har granskat de äldre utkasten.
-
-| Paket | Övning | Nya | ChatGPT klar | Claude inlagt |
-|---|---|---:|:---:|:---:|
-| E01 | Hitta rim | cirka 23 | ☐ | ☐ |
-| E02 | Första ljudet | cirka 18 | ☐ | ☐ |
-| E03 | Sista ljudet | cirka 49 | ☐ | ☐ |
-| E04–11 | Sätt ihop ord, när bilderna finns | cirka 400 | ☐ | ☐ |
-
-Reglerna för nya uppgifter står under "Vägen till 500". 500 är målet, men **hellre färre och rätt**. Räcker inte bra ord och bilder skriver du hur långt det går och tar nästa paket.
+Claude gör själv **Hitta bokstaven**, **Läs ordet** (nya övningar, Joakims ja 27 december kl. 16.15) och **Ljuda ihop**.
 
 ### Claudes del
 
@@ -352,41 +319,35 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 - En ny övning läser hela meningen första gången i en kategori ("Vad är det som låter?" och ljudet). Sedan spelas bara ljudet eller orden, tills kategorin byts.
 - **Hör-knappen läser alltid hela meningen och ljudet.** Så är det i spelet. Ändra det inte. Grenen `design/hor-kort-20261226` används inte.
 
-## Målet i Språklekar: 500 olika uppgifter per övning och språk (Joakim, bekräftat 26 december kl. 19.26)
+## Målen i Språklekar (Joakims ja 27 december kl. 16.18, ersätter 500 per övning)
 
-Först 250, sedan 500. Bara olika uppgifter räknas, inte samma uppgift med andra svarsbilder. Rätt innehåll går före antal.
+Varje övning har ett eget mål efter sina förutsättningar. Antalen "nu" är **unika uppgifter** i spelet, räknade 27 december i version 21eee3db.
 
-| Övning | Svenska | Engelska |
-|---|---:|---:|
-| Räkna ord | 632 | 632 |
-| Klappa stavelser | 635 | 635 |
-| Lyssningsminne | 5 559 | 5 306 |
-| Ljuda ihop | 14 | 5 682 |
-| Ta bort en del | 181 | 181 |
-| Sista ljudet | 146 | 146 |
-| Börjar annorlunda | 113 | 113 |
-| Första ljudet | 56 | 263 |
-| Hitta rim | 86 | 89 |
-| Sätt ihop ord | 66 | 48 |
-| Vad är det som låter | 65 när alla ljud är inne | 65 |
+| Övning | Mål sv / en | Nu sv / en | Vad som styr målet |
+|---|---:|---:|---|
+| Räkna ord | 500 / 500 | 632 / 632 | Kräver bara korta meningar |
+| Klappa stavelser | 500 / 500 | 635 / 635 | Kräver bara ord |
+| Första ljudet | 300 / 300 | 500 / 263 | Samma ord kan paras på flera sätt |
+| Hitta rim | 250 / 250 | 496 / 89 | Bra rim tar slut |
+| Sista ljudet | 250 / 250 | 435 / 146 | Kräver tydliga ord |
+| Börjar annorlunda | 250 / 250 | 329 / 47 | Byggs av orden i Första ljudet |
+| Sätt ihop ord | 250 / 150 | 250 / 48 | Engelskan har färre enkla sammansatta ord |
+| Ta bort en del | 200 / 100 | 191 / 62 | Bygger på samma sammansatta ord |
+| Hitta bokstaven (ny) | 150 / 100 | 0 / 0 | Kräver bild och tydlig första bokstav |
+| Läs ordet (ny) | 100 / 60 | 0 / 0 | Kräver bild och ett kort ord |
+| Ljuda ihop | 50 / 50 | 14 / 0 | Varje ord spelas in för sig |
+| Vad är det som låter? | 100 / 100 | cirka 85 / cirka 85 | Varje ljud måste gå att skilja från de andra |
+| Lyssningsminne | inget mål | – | Blandas fram av ord som finns |
 
-Äldre utkast finns i `docs/content-review/` (sv-*, en-au-*) och ska granskas och återanvändas innan något nytt skrivs. "Vad är det som låter" kan inte nå 500, eftersom varje uppgift kräver ett eget ljud.
+1. **Bara unika uppgifter räknas.** Samma fråga med andra svarsbilder räknas som en. Äldre siffror i listan räknade varianter och gäller inte som mått.
+2. **Kvalitet före antal.** Inga ovanliga ord eller krystade rim, även om målet då inte nås.
+3. **Målen är lägsta nivå.** Allt som finns behålls, och mer får komma till om det håller.
+4. **Det som är längst ifrån målet görs först.**
+5. **Nya språk får egna mål** på samma sätt, efter språkets förutsättningar.
 
-## Vägen till 500 (Claude, 26 december kl. 19.40, på Joakims uppdrag)
+## Efter försäljningsstart: uppdatering varje år (Joakim 27 december kl. 16.19)
 
-Så mycket finns i de äldre utkasten från november, jämfört med spelet. Siffrorna är övre gränser, eftersom en del kan vara samma uppgift med annan formulering.
-
-| Övning | Svenska: i spelet, fattas till 250, till 500 | Engelska: i spelet, äldre utkast med bild |
-|---|---|---|
-| Hitta rim | 86, 164, 414 | 89, upp till 388 |
-| Sätt ihop ord | 66, 184, 434 | 48, upp till 51 (400 till saknar bild) |
-| Första ljudet | 56, 194, 444 | 263, upp till 219 |
-| Börjar annorlunda | 113, 137, 387 (13 finns i utkast) | 113, upp till 387 |
-| Sista ljudet | 146, 104, 354 (64 finns i utkast) | 146, upp till 305 |
-| Ta bort en del | 181, 69, 319 | 181, upp till 458 |
-| Ljuda ihop | 14, 236, 486 | klart |
-
-Vem som gör vad och i vilken ordning står i PLANEN överst.
+När spelet säljs kan det få nytt innehåll varje år. Det som håller kvaliteten men inte behövs för målen sparas till dess.
 
 ### Regler för nya svenska uppgifter
 
