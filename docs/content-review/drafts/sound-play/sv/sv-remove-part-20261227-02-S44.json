@@ -1,0 +1,3470 @@
+{
+  "packageId": "sv-remove-part-20261227-02-S44",
+  "planPackage": "S44",
+  "language": "sv",
+  "mode": "removePart",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "c96087a6b61a22062e2d23712d7c9316ea2f3d17",
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "blob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "notes": [
+    "Kontrollerat 181 befintliga och 269 sparade rader samt parkerade äldre kandidater. Tidigare leveranser innehåller omvända eller redan förekommande sammansättningar; Claude behöver räkna netto efter deduplicering.",
+    "Redaktionell kontroll; ingen uppläsning, integration eller publicering."
+  ],
+  "exercises": [
+    {
+      "id": "sv-remove-part-nav-20261227-S44-001",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "potatisgratäng",
+        "removedPart": "gratäng",
+        "answer": "potatis",
+        "choices": [
+          "potatis",
+          "banan",
+          "stol"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "potatisgratäng",
+      "removedPart": "gratäng",
+      "answer": "potatis",
+      "options": [
+        "potatis",
+        "banan",
+        "stol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Potatisgratäng utan gratäng blir potatis.",
+      "spokenPrompt": "Hör ordet potatisgratäng. Ta bort gratäng. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "potatis",
+        [
+          "potatis",
+          "banan",
+          "stol"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "potatisgratäng",
+          "removedPart": "gratäng",
+          "answerExplanation": "Potatisgratäng utan gratäng blir potatis."
+        }
+      ],
+      "runtimeSourceRow": [
+        "potatisgratäng",
+        "gratäng",
+        "potatis",
+        "banan",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-002",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "potatisskal",
+        "removedPart": "skal",
+        "answer": "potatis",
+        "choices": [
+          "äpple",
+          "potatis",
+          "katt"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "potatisskal",
+      "removedPart": "skal",
+      "answer": "potatis",
+      "options": [
+        "äpple",
+        "potatis",
+        "katt"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Potatisskal utan skal blir potatis.",
+      "spokenPrompt": "Hör ordet potatisskal. Ta bort skal. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "potatis",
+        [
+          "äpple",
+          "potatis",
+          "katt"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "potatisskal",
+          "removedPart": "skal",
+          "answerExplanation": "Potatisskal utan skal blir potatis."
+        }
+      ],
+      "runtimeSourceRow": [
+        "potatisskal",
+        "skal",
+        "potatis",
+        "äpple",
+        "katt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-003",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "pizzakartong",
+        "removedPart": "kartong",
+        "answer": "pizza",
+        "choices": [
+          "sko",
+          "sol",
+          "pizza"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "pizzakartong",
+      "removedPart": "kartong",
+      "answer": "pizza",
+      "options": [
+        "sko",
+        "sol",
+        "pizza"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Pizzakartong utan kartong blir pizza.",
+      "spokenPrompt": "Hör ordet pizzakartong. Ta bort kartong. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "pizza",
+        [
+          "sko",
+          "sol",
+          "pizza"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "pizzakartong",
+          "removedPart": "kartong",
+          "answerExplanation": "Pizzakartong utan kartong blir pizza."
+        }
+      ],
+      "runtimeSourceRow": [
+        "pizzakartong",
+        "kartong",
+        "pizza",
+        "sko",
+        "sol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-004",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "pizzaugn",
+        "removedPart": "ugn",
+        "answer": "pizza",
+        "choices": [
+          "pizza",
+          "hatt",
+          "snö"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "pizzaugn",
+      "removedPart": "ugn",
+      "answer": "pizza",
+      "options": [
+        "pizza",
+        "hatt",
+        "snö"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Pizzaugn utan ugn blir pizza.",
+      "spokenPrompt": "Hör ordet pizzaugn. Ta bort ugn. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "pizza",
+        [
+          "pizza",
+          "hatt",
+          "snö"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "pizzaugn",
+          "removedPart": "ugn",
+          "answerExplanation": "Pizzaugn utan ugn blir pizza."
+        }
+      ],
+      "runtimeSourceRow": [
+        "pizzaugn",
+        "ugn",
+        "pizza",
+        "hatt",
+        "snö"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-005",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "glasögonbåge",
+        "removedPart": "båge",
+        "answer": "glasögon",
+        "choices": [
+          "fisk",
+          "glasögon",
+          "båt"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "glasögonbåge",
+      "removedPart": "båge",
+      "answer": "glasögon",
+      "options": [
+        "fisk",
+        "glasögon",
+        "båt"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Glasögonbåge utan båge blir glasögon.",
+      "spokenPrompt": "Hör ordet glasögonbåge. Ta bort båge. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "glasögon",
+        [
+          "fisk",
+          "glasögon",
+          "båt"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "glasögonbåge",
+          "removedPart": "båge",
+          "answerExplanation": "Glasögonbåge utan båge blir glasögon."
+        }
+      ],
+      "runtimeSourceRow": [
+        "glasögonbåge",
+        "båge",
+        "glasögon",
+        "fisk",
+        "båt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-006",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "plasttallrik",
+        "removedPart": "plast",
+        "answer": "tallrik",
+        "choices": [
+          "klocka",
+          "tält",
+          "tallrik"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "plasttallrik",
+      "removedPart": "plast",
+      "answer": "tallrik",
+      "options": [
+        "klocka",
+        "tält",
+        "tallrik"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Plasttallrik utan plast blir tallrik.",
+      "spokenPrompt": "Hör ordet plasttallrik. Ta bort plast. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "tallrik",
+        [
+          "klocka",
+          "tält",
+          "tallrik"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "plasttallrik",
+          "removedPart": "plast",
+          "answerExplanation": "Plasttallrik utan plast blir tallrik."
+        }
+      ],
+      "runtimeSourceRow": [
+        "plasttallrik",
+        "plast",
+        "tallrik",
+        "klocka",
+        "tält"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-007",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "getmjölk",
+        "removedPart": "mjölk",
+        "answer": "get",
+        "choices": [
+          "get",
+          "trumma",
+          "banan"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "getmjölk",
+      "removedPart": "mjölk",
+      "answer": "get",
+      "options": [
+        "get",
+        "trumma",
+        "banan"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Getmjölk utan mjölk blir get.",
+      "spokenPrompt": "Hör ordet getmjölk. Ta bort mjölk. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "get",
+        [
+          "get",
+          "trumma",
+          "banan"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "getmjölk",
+          "removedPart": "mjölk",
+          "answerExplanation": "Getmjölk utan mjölk blir get."
+        }
+      ],
+      "runtimeSourceRow": [
+        "getmjölk",
+        "mjölk",
+        "get",
+        "trumma",
+        "banan"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-008",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "valunge",
+        "removedPart": "unge",
+        "answer": "val",
+        "choices": [
+          "tåg",
+          "val",
+          "äpple"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "valunge",
+      "removedPart": "unge",
+      "answer": "val",
+      "options": [
+        "tåg",
+        "val",
+        "äpple"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Valunge utan unge blir val.",
+      "spokenPrompt": "Hör ordet valunge. Ta bort unge. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "val",
+        [
+          "tåg",
+          "val",
+          "äpple"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "valunge",
+          "removedPart": "unge",
+          "answerExplanation": "Valunge utan unge blir val."
+        }
+      ],
+      "runtimeSourceRow": [
+        "valunge",
+        "unge",
+        "val",
+        "tåg",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-009",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "solparaply",
+        "removedPart": "sol",
+        "answer": "paraply",
+        "choices": [
+          "gitarr",
+          "sko",
+          "paraply"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "solparaply",
+      "removedPart": "sol",
+      "answer": "paraply",
+      "options": [
+        "gitarr",
+        "sko",
+        "paraply"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Solparaply utan sol blir paraply.",
+      "spokenPrompt": "Hör ordet solparaply. Ta bort sol. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "paraply",
+        [
+          "gitarr",
+          "sko",
+          "paraply"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "solparaply",
+          "removedPart": "sol",
+          "answerExplanation": "Solparaply utan sol blir paraply."
+        }
+      ],
+      "runtimeSourceRow": [
+        "solparaply",
+        "sol",
+        "paraply",
+        "gitarr",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-010",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "strandväska",
+        "removedPart": "väska",
+        "answer": "strand",
+        "choices": [
+          "strand",
+          "bil",
+          "hatt"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "strandväska",
+      "removedPart": "väska",
+      "answer": "strand",
+      "options": [
+        "strand",
+        "bil",
+        "hatt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Strandväska utan väska blir strand.",
+      "spokenPrompt": "Hör ordet strandväska. Ta bort väska. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "strand",
+        [
+          "strand",
+          "bil",
+          "hatt"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "strandväska",
+          "removedPart": "väska",
+          "answerExplanation": "Strandväska utan väska blir strand."
+        }
+      ],
+      "runtimeSourceRow": [
+        "strandväska",
+        "väska",
+        "strand",
+        "bil",
+        "hatt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-011",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "taxikö",
+        "removedPart": "kö",
+        "answer": "taxi",
+        "choices": [
+          "bok",
+          "taxi",
+          "fisk"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "taxikö",
+      "removedPart": "kö",
+      "answer": "taxi",
+      "options": [
+        "bok",
+        "taxi",
+        "fisk"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Taxikö utan kö blir taxi.",
+      "spokenPrompt": "Hör ordet taxikö. Ta bort kö. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "taxi",
+        [
+          "bok",
+          "taxi",
+          "fisk"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "taxikö",
+          "removedPart": "kö",
+          "answerExplanation": "Taxikö utan kö blir taxi."
+        }
+      ],
+      "runtimeSourceRow": [
+        "taxikö",
+        "kö",
+        "taxi",
+        "bok",
+        "fisk"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-012",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "traktorhjul",
+        "removedPart": "hjul",
+        "answer": "traktor",
+        "choices": [
+          "blomma",
+          "klocka",
+          "traktor"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "traktorhjul",
+      "removedPart": "hjul",
+      "answer": "traktor",
+      "options": [
+        "blomma",
+        "klocka",
+        "traktor"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Traktorhjul utan hjul blir traktor.",
+      "spokenPrompt": "Hör ordet traktorhjul. Ta bort hjul. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "traktor",
+        [
+          "blomma",
+          "klocka",
+          "traktor"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "traktorhjul",
+          "removedPart": "hjul",
+          "answerExplanation": "Traktorhjul utan hjul blir traktor."
+        }
+      ],
+      "runtimeSourceRow": [
+        "traktorhjul",
+        "hjul",
+        "traktor",
+        "blomma",
+        "klocka"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-013",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "traktorvagn",
+        "removedPart": "vagn",
+        "answer": "traktor",
+        "choices": [
+          "traktor",
+          "penna",
+          "trumma"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "traktorvagn",
+      "removedPart": "vagn",
+      "answer": "traktor",
+      "options": [
+        "traktor",
+        "penna",
+        "trumma"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Traktorvagn utan vagn blir traktor.",
+      "spokenPrompt": "Hör ordet traktorvagn. Ta bort vagn. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "traktor",
+        [
+          "traktor",
+          "penna",
+          "trumma"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "traktorvagn",
+          "removedPart": "vagn",
+          "answerExplanation": "Traktorvagn utan vagn blir traktor."
+        }
+      ],
+      "runtimeSourceRow": [
+        "traktorvagn",
+        "vagn",
+        "traktor",
+        "penna",
+        "trumma"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-014",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "gitarrsträng",
+        "removedPart": "sträng",
+        "answer": "gitarr",
+        "choices": [
+          "stol",
+          "gitarr",
+          "tåg"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "gitarrsträng",
+      "removedPart": "sträng",
+      "answer": "gitarr",
+      "options": [
+        "stol",
+        "gitarr",
+        "tåg"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Gitarrsträng utan sträng blir gitarr.",
+      "spokenPrompt": "Hör ordet gitarrsträng. Ta bort sträng. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "gitarr",
+        [
+          "stol",
+          "gitarr",
+          "tåg"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "gitarrsträng",
+          "removedPart": "sträng",
+          "answerExplanation": "Gitarrsträng utan sträng blir gitarr."
+        }
+      ],
+      "runtimeSourceRow": [
+        "gitarrsträng",
+        "sträng",
+        "gitarr",
+        "stol",
+        "tåg"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-015",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "gitarrfodral",
+        "removedPart": "fodral",
+        "answer": "gitarr",
+        "choices": [
+          "katt",
+          "sko",
+          "gitarr"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "gitarrfodral",
+      "removedPart": "fodral",
+      "answer": "gitarr",
+      "options": [
+        "katt",
+        "sko",
+        "gitarr"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Gitarrfodral utan fodral blir gitarr.",
+      "spokenPrompt": "Hör ordet gitarrfodral. Ta bort fodral. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "gitarr",
+        [
+          "katt",
+          "sko",
+          "gitarr"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "gitarrfodral",
+          "removedPart": "fodral",
+          "answerExplanation": "Gitarrfodral utan fodral blir gitarr."
+        }
+      ],
+      "runtimeSourceRow": [
+        "gitarrfodral",
+        "fodral",
+        "gitarr",
+        "katt",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-016",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "fiolstråke",
+        "removedPart": "stråke",
+        "answer": "fiol",
+        "choices": [
+          "fiol",
+          "sol",
+          "bil"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "fiolstråke",
+      "removedPart": "stråke",
+      "answer": "fiol",
+      "options": [
+        "fiol",
+        "sol",
+        "bil"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Fiolstråke utan stråke blir fiol.",
+      "spokenPrompt": "Hör ordet fiolstråke. Ta bort stråke. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "fiol",
+        [
+          "fiol",
+          "sol",
+          "bil"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "fiolstråke",
+          "removedPart": "stråke",
+          "answerExplanation": "Fiolstråke utan stråke blir fiol."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fiolstråke",
+        "stråke",
+        "fiol",
+        "sol",
+        "bil"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-017",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "pianolärare",
+        "removedPart": "lärare",
+        "answer": "piano",
+        "choices": [
+          "snö",
+          "piano",
+          "bok"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "pianolärare",
+      "removedPart": "lärare",
+      "answer": "piano",
+      "options": [
+        "snö",
+        "piano",
+        "bok"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Pianolärare utan lärare blir piano.",
+      "spokenPrompt": "Hör ordet pianolärare. Ta bort lärare. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "piano",
+        [
+          "snö",
+          "piano",
+          "bok"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "pianolärare",
+          "removedPart": "lärare",
+          "answerExplanation": "Pianolärare utan lärare blir piano."
+        }
+      ],
+      "runtimeSourceRow": [
+        "pianolärare",
+        "lärare",
+        "piano",
+        "snö",
+        "bok"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-018",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "pianospel",
+        "removedPart": "spel",
+        "answer": "piano",
+        "choices": [
+          "båt",
+          "blomma",
+          "piano"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "pianospel",
+      "removedPart": "spel",
+      "answer": "piano",
+      "options": [
+        "båt",
+        "blomma",
+        "piano"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Pianospel utan spel blir piano.",
+      "spokenPrompt": "Hör ordet pianospel. Ta bort spel. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "piano",
+        [
+          "båt",
+          "blomma",
+          "piano"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "pianospel",
+          "removedPart": "spel",
+          "answerExplanation": "Pianospel utan spel blir piano."
+        }
+      ],
+      "runtimeSourceRow": [
+        "pianospel",
+        "spel",
+        "piano",
+        "båt",
+        "blomma"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-019",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "pianotangent",
+        "removedPart": "tangent",
+        "answer": "piano",
+        "choices": [
+          "piano",
+          "tält",
+          "penna"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "pianotangent",
+      "removedPart": "tangent",
+      "answer": "piano",
+      "options": [
+        "piano",
+        "tält",
+        "penna"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Pianotangent utan tangent blir piano.",
+      "spokenPrompt": "Hör ordet pianotangent. Ta bort tangent. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "piano",
+        [
+          "piano",
+          "tält",
+          "penna"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "pianotangent",
+          "removedPart": "tangent",
+          "answerExplanation": "Pianotangent utan tangent blir piano."
+        }
+      ],
+      "runtimeSourceRow": [
+        "pianotangent",
+        "tangent",
+        "piano",
+        "tält",
+        "penna"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-020",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "radioprogram",
+        "removedPart": "program",
+        "answer": "radio",
+        "choices": [
+          "banan",
+          "radio",
+          "stol"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "radioprogram",
+      "removedPart": "program",
+      "answer": "radio",
+      "options": [
+        "banan",
+        "radio",
+        "stol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Radioprogram utan program blir radio.",
+      "spokenPrompt": "Hör ordet radioprogram. Ta bort program. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "radio",
+        [
+          "banan",
+          "radio",
+          "stol"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "radioprogram",
+          "removedPart": "program",
+          "answerExplanation": "Radioprogram utan program blir radio."
+        }
+      ],
+      "runtimeSourceRow": [
+        "radioprogram",
+        "program",
+        "radio",
+        "banan",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-021",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "fotokamera",
+        "removedPart": "foto",
+        "answer": "kamera",
+        "choices": [
+          "äpple",
+          "katt",
+          "kamera"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "fotokamera",
+      "removedPart": "foto",
+      "answer": "kamera",
+      "options": [
+        "äpple",
+        "katt",
+        "kamera"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Fotokamera utan foto blir kamera.",
+      "spokenPrompt": "Hör ordet fotokamera. Ta bort foto. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "kamera",
+        [
+          "äpple",
+          "katt",
+          "kamera"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "fotokamera",
+          "removedPart": "foto",
+          "answerExplanation": "Fotokamera utan foto blir kamera."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fotokamera",
+        "foto",
+        "kamera",
+        "äpple",
+        "katt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-022",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "kamerastativ",
+        "removedPart": "stativ",
+        "answer": "kamera",
+        "choices": [
+          "kamera",
+          "sko",
+          "sol"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "kamerastativ",
+      "removedPart": "stativ",
+      "answer": "kamera",
+      "options": [
+        "kamera",
+        "sko",
+        "sol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Kamerastativ utan stativ blir kamera.",
+      "spokenPrompt": "Hör ordet kamerastativ. Ta bort stativ. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "kamera",
+        [
+          "kamera",
+          "sko",
+          "sol"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "kamerastativ",
+          "removedPart": "stativ",
+          "answerExplanation": "Kamerastativ utan stativ blir kamera."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kamerastativ",
+        "stativ",
+        "kamera",
+        "sko",
+        "sol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-023",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "datorväska",
+        "removedPart": "väska",
+        "answer": "dator",
+        "choices": [
+          "hatt",
+          "dator",
+          "snö"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "datorväska",
+      "removedPart": "väska",
+      "answer": "dator",
+      "options": [
+        "hatt",
+        "dator",
+        "snö"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Datorväska utan väska blir dator.",
+      "spokenPrompt": "Hör ordet datorväska. Ta bort väska. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "dator",
+        [
+          "hatt",
+          "dator",
+          "snö"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "datorväska",
+          "removedPart": "väska",
+          "answerExplanation": "Datorväska utan väska blir dator."
+        }
+      ],
+      "runtimeSourceRow": [
+        "datorväska",
+        "väska",
+        "dator",
+        "hatt",
+        "snö"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-024",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "datorbord",
+        "removedPart": "bord",
+        "answer": "dator",
+        "choices": [
+          "fisk",
+          "båt",
+          "dator"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "datorbord",
+      "removedPart": "bord",
+      "answer": "dator",
+      "options": [
+        "fisk",
+        "båt",
+        "dator"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Datorbord utan bord blir dator.",
+      "spokenPrompt": "Hör ordet datorbord. Ta bort bord. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "dator",
+        [
+          "fisk",
+          "båt",
+          "dator"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "datorbord",
+          "removedPart": "bord",
+          "answerExplanation": "Datorbord utan bord blir dator."
+        }
+      ],
+      "runtimeSourceRow": [
+        "datorbord",
+        "bord",
+        "dator",
+        "fisk",
+        "båt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-025",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "datorspel",
+        "removedPart": "spel",
+        "answer": "dator",
+        "choices": [
+          "dator",
+          "klocka",
+          "tält"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "datorspel",
+      "removedPart": "spel",
+      "answer": "dator",
+      "options": [
+        "dator",
+        "klocka",
+        "tält"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Datorspel utan spel blir dator.",
+      "spokenPrompt": "Hör ordet datorspel. Ta bort spel. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "dator",
+        [
+          "dator",
+          "klocka",
+          "tält"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "datorspel",
+          "removedPart": "spel",
+          "answerExplanation": "Datorspel utan spel blir dator."
+        }
+      ],
+      "runtimeSourceRow": [
+        "datorspel",
+        "spel",
+        "dator",
+        "klocka",
+        "tält"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-026",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "telefonskal",
+        "removedPart": "skal",
+        "answer": "telefon",
+        "choices": [
+          "trumma",
+          "telefon",
+          "banan"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "telefonskal",
+      "removedPart": "skal",
+      "answer": "telefon",
+      "options": [
+        "trumma",
+        "telefon",
+        "banan"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Telefonskal utan skal blir telefon.",
+      "spokenPrompt": "Hör ordet telefonskal. Ta bort skal. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "telefon",
+        [
+          "trumma",
+          "telefon",
+          "banan"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "telefonskal",
+          "removedPart": "skal",
+          "answerExplanation": "Telefonskal utan skal blir telefon."
+        }
+      ],
+      "runtimeSourceRow": [
+        "telefonskal",
+        "skal",
+        "telefon",
+        "trumma",
+        "banan"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-027",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "mikrofonstativ",
+        "removedPart": "stativ",
+        "answer": "mikrofon",
+        "choices": [
+          "tåg",
+          "äpple",
+          "mikrofon"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "mikrofonstativ",
+      "removedPart": "stativ",
+      "answer": "mikrofon",
+      "options": [
+        "tåg",
+        "äpple",
+        "mikrofon"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Mikrofonstativ utan stativ blir mikrofon.",
+      "spokenPrompt": "Hör ordet mikrofonstativ. Ta bort stativ. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "mikrofon",
+        [
+          "tåg",
+          "äpple",
+          "mikrofon"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "mikrofonstativ",
+          "removedPart": "stativ",
+          "answerExplanation": "Mikrofonstativ utan stativ blir mikrofon."
+        }
+      ],
+      "runtimeSourceRow": [
+        "mikrofonstativ",
+        "stativ",
+        "mikrofon",
+        "tåg",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-028",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "mikrofonkabel",
+        "removedPart": "kabel",
+        "answer": "mikrofon",
+        "choices": [
+          "mikrofon",
+          "gitarr",
+          "sko"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "mikrofonkabel",
+      "removedPart": "kabel",
+      "answer": "mikrofon",
+      "options": [
+        "mikrofon",
+        "gitarr",
+        "sko"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Mikrofonkabel utan kabel blir mikrofon.",
+      "spokenPrompt": "Hör ordet mikrofonkabel. Ta bort kabel. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "mikrofon",
+        [
+          "mikrofon",
+          "gitarr",
+          "sko"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "mikrofonkabel",
+          "removedPart": "kabel",
+          "answerExplanation": "Mikrofonkabel utan kabel blir mikrofon."
+        }
+      ],
+      "runtimeSourceRow": [
+        "mikrofonkabel",
+        "kabel",
+        "mikrofon",
+        "gitarr",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-029",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "knästrumpa",
+        "removedPart": "knä",
+        "answer": "strumpa",
+        "choices": [
+          "bil",
+          "strumpa",
+          "hatt"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "knästrumpa",
+      "removedPart": "knä",
+      "answer": "strumpa",
+      "options": [
+        "bil",
+        "strumpa",
+        "hatt"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Knästrumpa utan knä blir strumpa.",
+      "spokenPrompt": "Hör ordet knästrumpa. Ta bort knä. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "strumpa",
+        [
+          "bil",
+          "strumpa",
+          "hatt"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "knästrumpa",
+          "removedPart": "knä",
+          "answerExplanation": "Knästrumpa utan knä blir strumpa."
+        }
+      ],
+      "runtimeSourceRow": [
+        "knästrumpa",
+        "knä",
+        "strumpa",
+        "bil",
+        "hatt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-030",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "kylmagnet",
+        "removedPart": "kyl",
+        "answer": "magnet",
+        "choices": [
+          "bok",
+          "fisk",
+          "magnet"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "kylmagnet",
+      "removedPart": "kyl",
+      "answer": "magnet",
+      "options": [
+        "bok",
+        "fisk",
+        "magnet"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Kylmagnet utan kyl blir magnet.",
+      "spokenPrompt": "Hör ordet kylmagnet. Ta bort kyl. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "magnet",
+        [
+          "bok",
+          "fisk",
+          "magnet"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "kylmagnet",
+          "removedPart": "kyl",
+          "answerExplanation": "Kylmagnet utan kyl blir magnet."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kylmagnet",
+        "kyl",
+        "magnet",
+        "bok",
+        "fisk"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-031",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "ullstrumpa",
+        "removedPart": "ull",
+        "answer": "strumpa",
+        "choices": [
+          "strumpa",
+          "blomma",
+          "klocka"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "ullstrumpa",
+      "removedPart": "ull",
+      "answer": "strumpa",
+      "options": [
+        "strumpa",
+        "blomma",
+        "klocka"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Ullstrumpa utan ull blir strumpa.",
+      "spokenPrompt": "Hör ordet ullstrumpa. Ta bort ull. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "strumpa",
+        [
+          "strumpa",
+          "blomma",
+          "klocka"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "ullstrumpa",
+          "removedPart": "ull",
+          "answerExplanation": "Ullstrumpa utan ull blir strumpa."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ullstrumpa",
+        "ull",
+        "strumpa",
+        "blomma",
+        "klocka"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-032",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "sportstrumpa",
+        "removedPart": "sport",
+        "answer": "strumpa",
+        "choices": [
+          "penna",
+          "strumpa",
+          "trumma"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "sportstrumpa",
+      "removedPart": "sport",
+      "answer": "strumpa",
+      "options": [
+        "penna",
+        "strumpa",
+        "trumma"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Sportstrumpa utan sport blir strumpa.",
+      "spokenPrompt": "Hör ordet sportstrumpa. Ta bort sport. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "strumpa",
+        [
+          "penna",
+          "strumpa",
+          "trumma"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "sportstrumpa",
+          "removedPart": "sport",
+          "answerExplanation": "Sportstrumpa utan sport blir strumpa."
+        }
+      ],
+      "runtimeSourceRow": [
+        "sportstrumpa",
+        "sport",
+        "strumpa",
+        "penna",
+        "trumma"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-033",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "kepsskärm",
+        "removedPart": "skärm",
+        "answer": "keps",
+        "choices": [
+          "stol",
+          "tåg",
+          "keps"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "kepsskärm",
+      "removedPart": "skärm",
+      "answer": "keps",
+      "options": [
+        "stol",
+        "tåg",
+        "keps"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Kepsskärm utan skärm blir keps.",
+      "spokenPrompt": "Hör ordet kepsskärm. Ta bort skärm. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "keps",
+        [
+          "stol",
+          "tåg",
+          "keps"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "kepsskärm",
+          "removedPart": "skärm",
+          "answerExplanation": "Kepsskärm utan skärm blir keps."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kepsskärm",
+        "skärm",
+        "keps",
+        "stol",
+        "tåg"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-034",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "sportkeps",
+        "removedPart": "sport",
+        "answer": "keps",
+        "choices": [
+          "keps",
+          "katt",
+          "gitarr"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "sportkeps",
+      "removedPart": "sport",
+      "answer": "keps",
+      "options": [
+        "keps",
+        "katt",
+        "gitarr"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Sportkeps utan sport blir keps.",
+      "spokenPrompt": "Hör ordet sportkeps. Ta bort sport. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "keps",
+        [
+          "keps",
+          "katt",
+          "gitarr"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "sportkeps",
+          "removedPart": "sport",
+          "answerExplanation": "Sportkeps utan sport blir keps."
+        }
+      ],
+      "runtimeSourceRow": [
+        "sportkeps",
+        "sport",
+        "keps",
+        "katt",
+        "gitarr"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-035",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "kalasballong",
+        "removedPart": "kalas",
+        "answer": "ballong",
+        "choices": [
+          "sol",
+          "ballong",
+          "bil"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "kalasballong",
+      "removedPart": "kalas",
+      "answer": "ballong",
+      "options": [
+        "sol",
+        "ballong",
+        "bil"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Kalasballong utan kalas blir ballong.",
+      "spokenPrompt": "Hör ordet kalasballong. Ta bort kalas. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "ballong",
+        [
+          "sol",
+          "ballong",
+          "bil"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "kalasballong",
+          "removedPart": "kalas",
+          "answerExplanation": "Kalasballong utan kalas blir ballong."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kalasballong",
+        "kalas",
+        "ballong",
+        "sol",
+        "bil"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-036",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "kalenderblad",
+        "removedPart": "blad",
+        "answer": "kalender",
+        "choices": [
+          "snö",
+          "bok",
+          "kalender"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "kalenderblad",
+      "removedPart": "blad",
+      "answer": "kalender",
+      "options": [
+        "snö",
+        "bok",
+        "kalender"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Kalenderblad utan blad blir kalender.",
+      "spokenPrompt": "Hör ordet kalenderblad. Ta bort blad. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "kalender",
+        [
+          "snö",
+          "bok",
+          "kalender"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "kalenderblad",
+          "removedPart": "blad",
+          "answerExplanation": "Kalenderblad utan blad blir kalender."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kalenderblad",
+        "blad",
+        "kalender",
+        "snö",
+        "bok"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-037",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "väggkalender",
+        "removedPart": "vägg",
+        "answer": "kalender",
+        "choices": [
+          "kalender",
+          "båt",
+          "blomma"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "väggkalender",
+      "removedPart": "vägg",
+      "answer": "kalender",
+      "options": [
+        "kalender",
+        "båt",
+        "blomma"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Väggkalender utan vägg blir kalender.",
+      "spokenPrompt": "Hör ordet väggkalender. Ta bort vägg. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "kalender",
+        [
+          "kalender",
+          "båt",
+          "blomma"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "väggkalender",
+          "removedPart": "vägg",
+          "answerExplanation": "Väggkalender utan vägg blir kalender."
+        }
+      ],
+      "runtimeSourceRow": [
+        "väggkalender",
+        "vägg",
+        "kalender",
+        "båt",
+        "blomma"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-038",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "hotellrum",
+        "removedPart": "rum",
+        "answer": "hotell",
+        "choices": [
+          "tält",
+          "hotell",
+          "penna"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "hotellrum",
+      "removedPart": "rum",
+      "answer": "hotell",
+      "options": [
+        "tält",
+        "hotell",
+        "penna"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Hotellrum utan rum blir hotell.",
+      "spokenPrompt": "Hör ordet hotellrum. Ta bort rum. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "hotell",
+        [
+          "tält",
+          "hotell",
+          "penna"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "hotellrum",
+          "removedPart": "rum",
+          "answerExplanation": "Hotellrum utan rum blir hotell."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hotellrum",
+        "rum",
+        "hotell",
+        "tält",
+        "penna"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-039",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "hotellfrukost",
+        "removedPart": "frukost",
+        "answer": "hotell",
+        "choices": [
+          "banan",
+          "stol",
+          "hotell"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "hotellfrukost",
+      "removedPart": "frukost",
+      "answer": "hotell",
+      "options": [
+        "banan",
+        "stol",
+        "hotell"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Hotellfrukost utan frukost blir hotell.",
+      "spokenPrompt": "Hör ordet hotellfrukost. Ta bort frukost. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "hotell",
+        [
+          "banan",
+          "stol",
+          "hotell"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "hotellfrukost",
+          "removedPart": "frukost",
+          "answerExplanation": "Hotellfrukost utan frukost blir hotell."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hotellfrukost",
+        "frukost",
+        "hotell",
+        "banan",
+        "stol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-040",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "hotellpool",
+        "removedPart": "pool",
+        "answer": "hotell",
+        "choices": [
+          "hotell",
+          "äpple",
+          "katt"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "hotellpool",
+      "removedPart": "pool",
+      "answer": "hotell",
+      "options": [
+        "hotell",
+        "äpple",
+        "katt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Hotellpool utan pool blir hotell.",
+      "spokenPrompt": "Hör ordet hotellpool. Ta bort pool. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "hotell",
+        [
+          "hotell",
+          "äpple",
+          "katt"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "hotellpool",
+          "removedPart": "pool",
+          "answerExplanation": "Hotellpool utan pool blir hotell."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hotellpool",
+        "pool",
+        "hotell",
+        "äpple",
+        "katt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-041",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "takfönster",
+        "removedPart": "tak",
+        "answer": "fönster",
+        "choices": [
+          "sko",
+          "fönster",
+          "sol"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "takfönster",
+      "removedPart": "tak",
+      "answer": "fönster",
+      "options": [
+        "sko",
+        "fönster",
+        "sol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Takfönster utan tak blir fönster.",
+      "spokenPrompt": "Hör ordet takfönster. Ta bort tak. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "fönster",
+        [
+          "sko",
+          "fönster",
+          "sol"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "takfönster",
+          "removedPart": "tak",
+          "answerExplanation": "Takfönster utan tak blir fönster."
+        }
+      ],
+      "runtimeSourceRow": [
+        "takfönster",
+        "tak",
+        "fönster",
+        "sko",
+        "sol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-042",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "takstege",
+        "removedPart": "tak",
+        "answer": "stege",
+        "choices": [
+          "hatt",
+          "snö",
+          "stege"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "takstege",
+      "removedPart": "tak",
+      "answer": "stege",
+      "options": [
+        "hatt",
+        "snö",
+        "stege"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Takstege utan tak blir stege.",
+      "spokenPrompt": "Hör ordet takstege. Ta bort tak. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "stege",
+        [
+          "hatt",
+          "snö",
+          "stege"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "takstege",
+          "removedPart": "tak",
+          "answerExplanation": "Takstege utan tak blir stege."
+        }
+      ],
+      "runtimeSourceRow": [
+        "takstege",
+        "tak",
+        "stege",
+        "hatt",
+        "snö"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-043",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "brandstege",
+        "removedPart": "brand",
+        "answer": "stege",
+        "choices": [
+          "stege",
+          "fisk",
+          "båt"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "brandstege",
+      "removedPart": "brand",
+      "answer": "stege",
+      "options": [
+        "stege",
+        "fisk",
+        "båt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Brandstege utan brand blir stege.",
+      "spokenPrompt": "Hör ordet brandstege. Ta bort brand. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "stege",
+        [
+          "stege",
+          "fisk",
+          "båt"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "brandstege",
+          "removedPart": "brand",
+          "answerExplanation": "Brandstege utan brand blir stege."
+        }
+      ],
+      "runtimeSourceRow": [
+        "brandstege",
+        "brand",
+        "stege",
+        "fisk",
+        "båt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-044",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "repstege",
+        "removedPart": "rep",
+        "answer": "stege",
+        "choices": [
+          "klocka",
+          "stege",
+          "tält"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "repstege",
+      "removedPart": "rep",
+      "answer": "stege",
+      "options": [
+        "klocka",
+        "stege",
+        "tält"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Repstege utan rep blir stege.",
+      "spokenPrompt": "Hör ordet repstege. Ta bort rep. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "stege",
+        [
+          "klocka",
+          "stege",
+          "tält"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "repstege",
+          "removedPart": "rep",
+          "answerExplanation": "Repstege utan rep blir stege."
+        }
+      ],
+      "runtimeSourceRow": [
+        "repstege",
+        "rep",
+        "stege",
+        "klocka",
+        "tält"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-045",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "gummihammare",
+        "removedPart": "gummi",
+        "answer": "hammare",
+        "choices": [
+          "trumma",
+          "banan",
+          "hammare"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "gummihammare",
+      "removedPart": "gummi",
+      "answer": "hammare",
+      "options": [
+        "trumma",
+        "banan",
+        "hammare"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Gummihammare utan gummi blir hammare.",
+      "spokenPrompt": "Hör ordet gummihammare. Ta bort gummi. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "hammare",
+        [
+          "trumma",
+          "banan",
+          "hammare"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "gummihammare",
+          "removedPart": "gummi",
+          "answerExplanation": "Gummihammare utan gummi blir hammare."
+        }
+      ],
+      "runtimeSourceRow": [
+        "gummihammare",
+        "gummi",
+        "hammare",
+        "trumma",
+        "banan"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-046",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "fiskkrok",
+        "removedPart": "fisk",
+        "answer": "krok",
+        "choices": [
+          "krok",
+          "tåg",
+          "äpple"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "fiskkrok",
+      "removedPart": "fisk",
+      "answer": "krok",
+      "options": [
+        "krok",
+        "tåg",
+        "äpple"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Fiskkrok utan fisk blir krok.",
+      "spokenPrompt": "Hör ordet fiskkrok. Ta bort fisk. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "krok",
+        [
+          "krok",
+          "tåg",
+          "äpple"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "fiskkrok",
+          "removedPart": "fisk",
+          "answerExplanation": "Fiskkrok utan fisk blir krok."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fiskkrok",
+        "fisk",
+        "krok",
+        "tåg",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-047",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "kattöra",
+        "removedPart": "katt",
+        "answer": "öra",
+        "choices": [
+          "gitarr",
+          "öra",
+          "sko"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "kattöra",
+      "removedPart": "katt",
+      "answer": "öra",
+      "options": [
+        "gitarr",
+        "öra",
+        "sko"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Kattöra utan katt blir öra.",
+      "spokenPrompt": "Hör ordet kattöra. Ta bort katt. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "öra",
+        [
+          "gitarr",
+          "öra",
+          "sko"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "kattöra",
+          "removedPart": "katt",
+          "answerExplanation": "Kattöra utan katt blir öra."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kattöra",
+        "katt",
+        "öra",
+        "gitarr",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-048",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "kalkonunge",
+        "removedPart": "unge",
+        "answer": "kalkon",
+        "choices": [
+          "bil",
+          "hatt",
+          "kalkon"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "kalkonunge",
+      "removedPart": "unge",
+      "answer": "kalkon",
+      "options": [
+        "bil",
+        "hatt",
+        "kalkon"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Kalkonunge utan unge blir kalkon.",
+      "spokenPrompt": "Hör ordet kalkonunge. Ta bort unge. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "kalkon",
+        [
+          "bil",
+          "hatt",
+          "kalkon"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "kalkonunge",
+          "removedPart": "unge",
+          "answerExplanation": "Kalkonunge utan unge blir kalkon."
+        }
+      ],
+      "runtimeSourceRow": [
+        "kalkonunge",
+        "unge",
+        "kalkon",
+        "bil",
+        "hatt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-049",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "ostpaj",
+        "removedPart": "ost",
+        "answer": "paj",
+        "choices": [
+          "paj",
+          "bok",
+          "fisk"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "ostpaj",
+      "removedPart": "ost",
+      "answer": "paj",
+      "options": [
+        "paj",
+        "bok",
+        "fisk"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Ostpaj utan ost blir paj.",
+      "spokenPrompt": "Hör ordet ostpaj. Ta bort ost. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "paj",
+        [
+          "paj",
+          "bok",
+          "fisk"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "ostpaj",
+          "removedPart": "ost",
+          "answerExplanation": "Ostpaj utan ost blir paj."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ostpaj",
+        "ost",
+        "paj",
+        "bok",
+        "fisk"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-nav-20261227-S44-050",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "removalRows",
+      "previous": null,
+      "next": {
+        "compoundWord": "bärpaj",
+        "removedPart": "bär",
+        "answer": "paj",
+        "choices": [
+          "blomma",
+          "paj",
+          "klocka"
+        ]
+      },
+      "question": "Ta bort en del",
+      "compoundWord": "bärpaj",
+      "removedPart": "bär",
+      "answer": "paj",
+      "options": [
+        "blomma",
+        "paj",
+        "klocka"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Bärpaj utan bär blir paj.",
+      "spokenPrompt": "Hör ordet bärpaj. Ta bort bär. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "paj",
+        [
+          "blomma",
+          "paj",
+          "klocka"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "bärpaj",
+          "removedPart": "bär",
+          "answerExplanation": "Bärpaj utan bär blir paj."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bärpaj",
+        "bär",
+        "paj",
+        "blomma",
+        "klocka"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två självständiga ord vid exakt sammansättningsgräns; kvarvarande ord är entydigt.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk delborttagning efter kontroll av tidigare utkast och granskad källbank."
+      },
+      "reason": "Ny sammansättning, inte omvänd tidigare fråga. Tre åtskilda bildmotiv och högst tre facit inklusive tidigare.",
+      "status": "UTKAST"
+    }
+  ]
+}
