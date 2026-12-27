@@ -2784,10 +2784,13 @@ button.round-graphite:hover { background: #373841; color: white; }
   -webkit-text-fill-color:transparent;
   -webkit-text-stroke:1.15px #c8a052;
 }
+/* Owner request 27 December: clearly lit while the letter is over the ring. The
+   light reaches outside the letter and the finger that cover the ring itself. */
 .sign-drop-target[data-over="true"] {
-  border-color:#a9760c;
-  background:radial-gradient(circle at 50% 60%,#fffbe6 0%,#ffe39a 80%);
-  box-shadow:0 0 0 6px #efbf5255,0 0 16px 6px #ffe08a99;
+  border-color:#c27c00;
+  border-style:solid;
+  background:radial-gradient(circle at 50% 50%,#fffdf0 0%,#ffe27a 55%,#ffc62e 100%);
+  box-shadow:0 0 0 6px #fff8dc,0 0 0 15px #ffb900,0 0 26px 20px #ffc93ce6,0 0 50px 30px #ffd86699;
 }
 .sign-drop-target:is([data-filled="true"],[data-revealed="true"]) { border-style:solid; }
 /* Only the letter is lifted from the keyboard; the light rim keeps it readable. */
