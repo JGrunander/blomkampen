@@ -1,0 +1,92 @@
+name: Five remade effects (private, one shot)
+on:
+  push:
+    branches: [audio/omtag-5-20261227]
+permissions:
+  contents: read
+jobs:
+  eleven:
+    if: github.repository == 'JGrunander/blomkampen' && github.run_attempt == 1 && github.event.head_commit.message == 'MANUAL SFX OMTAG 5 20261227'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ELEVEN_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      CHECKPOINT_TOKEN: ${{ secrets.BLOMKAMPEN_CHECKPOINT_TOKEN }}
+    steps:
+      - name: Reserved five items, one private checkpoint per attempt
+        shell: bash
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error, re, hashlib, base64
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          opener=urllib.request.build_opener(NoRedirect())
+          def request(url,headers,label,obj=None):
+              data=None if obj is None else json.dumps(obj).encode()
+              req=urllib.request.Request(url,data=data,headers=headers,method='GET' if obj is None else 'POST')
+              try:
+                  with opener.open(req,timeout=25) as res:
+                      result=json.load(res)
+                      print(label,'HTTP',res.status,flush=True)
+                      return result
+              except urllib.error.HTTPError as e:
+                  print(label,'HTTP',e.code,flush=True)
+              except Exception:
+                  print(label,'request failed',flush=True)
+              raise SystemExit(label+'_FAILED_NO_RETRY')
+          token=os.environ.get('CHECKPOINT_TOKEN','')
+          if not token: raise SystemExit('CHECKPOINT_TOKEN_MISSING')
+          root='https://api.github.com/repos/JGrunander/blomkampen-audio'
+          h={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'}
+          repo=request(root,h,'PRIVATE_REPO')
+          if repo.get('private') is not True: raise SystemExit('PRIVATE_REPO_NOT_VERIFIED')
+          parent=request(root+'/git/ref/heads/main',h,'PRIVATE_MAIN_REF')['object']['sha']
+          def ensure_absent(path):
+              try:
+                  with opener.open(urllib.request.Request(root+'/contents/'+path+'?ref=main',headers=h),timeout=18): raise SystemExit('DUPLICATE_EXISTS')
+              except urllib.error.HTTPError as e:
+                  if e.code!=404: raise SystemExit('DEDUP_CHECK_FAILED')
+          def checkpoint(row,raw,producer):
+              if not (1000<len(raw)<1000000 and (raw[:3]==b'ID3' or (raw[0]==255 and raw[1]&224==224))): raise SystemExit('INVALID_MP3_NO_RETRY')
+              sha=hashlib.sha256(raw).hexdigest()
+              a=request(root+'/git/blobs',h,'PRIVATE_BLOB',{'content':base64.b64encode(raw).decode('ascii'),'encoding':'base64'})['sha']
+              tree=request(root+'/git/trees',h,'PRIVATE_TREE',{'tree':[{'path':row['path'],'mode':'100644','type':'blob','sha':a}]})['sha']
+              commit=request(root+'/git/commits',h,'PRIVATE_COMMIT',{'message':'Manual reserved '+producer+' candidate '+row['id']+'; detached no ref','tree':tree,'parents':[parent]})['sha']
+              read=request(root+'/git/blobs/'+a,h,'PRIVATE_READBACK')
+              if base64.b64decode(read['content'])!=raw: raise SystemExit('PRIVATE_READBACK_MISMATCH')
+              print('CANDIDATE_RECEIPT',json.dumps({'id':row['id'],'producer':producer,'path':row['path'],'commit':commit,'bytes':len(raw),'sha256':sha,'generation_calls':1,'private_readback':True}),flush=True)
+          def synth(req,id):
+              print('ATTEMPT_ID',id,flush=True)
+              try:
+                  with opener.open(req,timeout=60) as res:
+                      raw=res.read(1000001)
+                      print('SYNTHESIS_HTTP',id,res.status,flush=True)
+                      if res.status!=200: raise SystemExit('SYNTHESIS_NOT_200_NO_RETRY')
+                      return raw
+              except urllib.error.HTTPError as e:
+                  print('SYNTHESIS_HTTP',id,e.code,flush=True)
+                  raise SystemExit('SYNTHESIS_FAILED_NO_RETRY')
+              except Exception: raise SystemExit('SYNTHESIS_UNCERTAIN_NO_RETRY')
+          rows=json.loads("[{\"id\": \"clap-2\", \"path\": \"elevenlabs/sv/clap-2.mp3\", \"prompt\": \"One person clapping hands: six loud, crisp, evenly spaced single hand claps, each clap full and close. Close, dry studio recording. Natural and authentic, instantly recognisable to young children. Clearly audible on small phone speakers. No background noise, room rumble, music or speech.\"}, {\"id\": \"keys-2\", \"path\": \"elevenlabs/sv/keys-2.mp3\", \"prompt\": \"A bunch of metal keys on a key ring shaken and jingled right in front of the microphone: bright, lively, continuous jingling. Close, dry studio recording. Natural and authentic, instantly recognisable to young children. Clearly audible on small phone speakers. No background noise, room rumble, music or speech.\"}, {\"id\": \"popcorn-2\", \"path\": \"elevenlabs/sv/popcorn-2.mp3\", \"prompt\": \"Popcorn popping in a pot with a lid: many separate, distinct, snappy pops, starting at once, some single and some in quick bursts. No sizzling, no hiss. Close, dry studio recording. Natural and authentic, instantly recognisable to young children. Clearly audible on small phone speakers. No background noise, room rumble, music or speech.\"}, {\"id\": \"helicopter-2\", \"path\": \"elevenlabs/sv/helicopter-2.mp3\", \"prompt\": \"A helicopter hovering close by: slow, heavy, clearly separated rotor blade chops, whop-whop-whop-whop, strongly pulsing, very little engine drone. Close, dry studio recording. Natural and authentic, instantly recognisable to young children. Clearly audible on small phone speakers. No background noise, room rumble, music or speech.\"}, {\"id\": \"saxophone-2\", \"path\": \"elevenlabs/sv/saxophone-2.mp3\", \"prompt\": \"A tenor saxophone playing one short, simple, soulful phrase of four or five strong notes: rich, reedy, breathy tone with vibrato, unmistakably a saxophone. Close, dry studio recording. Natural and authentic, instantly recognisable to young children. Clearly audible on small phone speakers. No background noise, room rumble or other instruments.\"}]")
+          assert len(rows)==5 and len(set(x['id'] for x in rows))==len(rows) and all(len(x['prompt'])<=450 for x in rows)
+          key=os.environ.get('ELEVEN_KEY','')
+          if not key: raise SystemExit('ELEVEN_KEY_MISSING')
+          eh={'xi-api-key':key,'Accept':'application/json'}
+          first=None
+          for row in rows:
+              ensure_absent(row['path'])
+              s=request('https://api.elevenlabs.io/v1/user/subscription',eh,'ELEVEN_SUBSCRIPTION')
+              used=s.get('character_count'); limit=s.get('character_limit'); ext=s.get('max_credit_limit_extension',s.get('max_character_limit_extension')); over=str((s.get('current_overage') or {}).get('amount','unknown'))
+              if not (s.get('tier')=='starter' and s.get('status')=='active' and isinstance(used,int) and isinstance(limit,int) and limit-used>=1000 and ext==0 and over in ('0','0.0','0.00')): raise SystemExit('COST_GATE_CLOSED')
+              first=used if first is None else first
+              if used-first>=300: raise SystemExit('RUN_CREDIT_CAP_REACHED')
+              print('STARTER_GATE',row['id'],used,limit,flush=True)
+              data=json.dumps({'text':row['prompt'],'duration_seconds':3,'prompt_influence':0.3,'model_id':'eleven_text_to_sound_v3'}).encode()
+              req=urllib.request.Request('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128',data=data,headers={'xi-api-key':key,'Content-Type':'application/json','Accept':'audio/mpeg'},method='POST')
+              raw=synth(req,row['id'])
+              checkpoint(row,raw,'ElevenLabs')
+          s=request('https://api.elevenlabs.io/v1/user/subscription',eh,'ELEVEN_AFTER')
+          print('ELEVEN_FINAL_COUNT',s.get('character_count'),s.get('character_limit'),flush=True)
+          
+          PY
