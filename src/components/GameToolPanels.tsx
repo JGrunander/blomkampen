@@ -28,7 +28,7 @@ export default function GameToolPanels(props: Props) {
             <button type="button" id={name} {...(panel.onOpen ? { "aria-haspopup": "dialog" as const } : { "aria-expanded": open, "aria-controls": name + "-body" })}
               className={`flex w-full items-center gap-2 px-3 py-1 text-start font-semibold ${open ? "min-h-11 text-[1.1rem]" : "min-h-[1.87rem] text-[0.85rem]"}`}
               onClick={() => {
-                if (panel.onOpen) { setActive(null); props.onActiveChange(null); panel.onOpen(); return; }
+                if (panel.onOpen) { setActive(null); props.onActiveChange(key); panel.onOpen(); return; }
                 const next = open ? null : key;
                 setActive(next);
                 props.onActiveChange(next);
