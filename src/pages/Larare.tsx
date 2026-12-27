@@ -38,7 +38,7 @@ import {
   findTeacherWords,
   teacherCatalogEntries,
 } from "@/utils/teacherCatalog";
-import { teacherReturnPath } from "@/utils/launchEdition";
+import { isLaunchTeacher, teacherReturnPath } from "@/utils/launchEdition";
 import { normalizeLetter } from "@/utils/letterInput";
 function initialLanguage(): ContentLanguage {
   const q = new URLSearchParams(window.location.search).get("lang");
@@ -63,7 +63,12 @@ function backup(value: unknown) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export default function Larare() {
-  const [ui, setUi] = useState<ContentLanguage>(initialLanguage),
+  // Players choose between the two finished languages; the others say that they are coming.
+  const [launchEdition] = useState(() => isLaunchTeacher(window.location));
+  const [ui, setUi] = useState<ContentLanguage>(() => {
+      const chosen = initialLanguage();
+      return launchEdition && chosen !== "sv" && chosen !== "en" ? "en" : chosen;
+    }),
     [lists, setLists] = useState(loadWordlists),
     [view, setView] = useState<"lists" | "edit" | "qr">("lists");
   const [id, setId] = useState<string | null>(null),
@@ -348,6 +353,7 @@ export default function Larare() {
         </header>
         <div className="flex justify-start">
           <LanguageFlagSelector
+            launchEdition={launchEdition}
             flagStyle="code"
             label={t("ui")}
             language={ui}
@@ -481,11 +487,13 @@ export default function Larare() {
               <p className="text-sm text-muted-foreground">{t("hintFallback")}</p>
               <div className="flex flex-wrap gap-6">
                 <LanguageFlagSelector
+                  launchEdition={launchEdition}
                   label={t("wordLang")}
                   language={lang}
                   onChange={changeWords}
                 />
                 <LanguageFlagSelector
+                  launchEdition={launchEdition}
                   flagStyle="crayon"
                   label={t("hintLang")}
                   language={hintLang}
