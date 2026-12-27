@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B005-en",
+  "planPackage": "B005",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B005-mat.json",
+    "blob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "source": {
+    "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+    "path": "content/source/existing-review/en.json",
+    "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+  },
+  "reviewSummary": {
+    "entries": 20,
+    "fields": 40,
+    "changedFields": 12,
+    "unchangedFields": 28,
+    "missingWords": 0,
+    "newWords": 0,
+    "reviewedFieldsAndMeaning": "Samtliga navfält jämförda med exakta redaktionella källor. Tidigare godkända fält bevarade; Claude samordnar äldre överlapp (exakt återbruk där det passar)."
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.en.0087",
+      "conceptId": "core.apple",
+      "displayWord": "APPLE",
+      "pairedEntryId": "legacy.sv.0087",
+      "pairedWord": "ÄPPLE",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0088",
+      "conceptId": "core.banana",
+      "displayWord": "BANANA",
+      "pairedEntryId": "legacy.sv.0088",
+      "pairedWord": "BANAN",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0089",
+      "conceptId": "legacy.sv.0089",
+      "displayWord": "ICE CREAM",
+      "pairedEntryId": "legacy.sv.0089",
+      "pairedWord": "GLASS",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0090",
+      "conceptId": "legacy.sv.0090",
+      "displayWord": "PIZZA",
+      "pairedEntryId": "legacy.sv.0090",
+      "pairedWord": "PIZZA",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0091",
+      "conceptId": "legacy.sv.0091",
+      "displayWord": "SAUSAGE",
+      "pairedEntryId": "legacy.sv.0091",
+      "pairedWord": "KORV",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0092",
+      "conceptId": "core.bread",
+      "displayWord": "BREAD",
+      "pairedEntryId": "legacy.sv.0092",
+      "pairedWord": "BRÖD",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0093",
+      "conceptId": "core.cheese",
+      "displayWord": "CHEESE",
+      "pairedEntryId": "legacy.sv.0093",
+      "pairedWord": "OST",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0094",
+      "conceptId": "core.milk",
+      "displayWord": "MILK",
+      "pairedEntryId": "legacy.sv.0094",
+      "pairedWord": "MJÖLK",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0095",
+      "conceptId": "core.egg",
+      "displayWord": "EGG",
+      "pairedEntryId": "legacy.sv.0095",
+      "pairedWord": "ÄGG",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0096",
+      "conceptId": "legacy.sv.0096",
+      "displayWord": "CANDY",
+      "pairedEntryId": "legacy.sv.0096",
+      "pairedWord": "GODIS",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "note": "GODIS/CANDY avser sötsaker; ordet candy är naturlig amerikansk engelska."
+    },
+    {
+      "entryId": "legacy.en.0097",
+      "conceptId": "legacy.sv.0097",
+      "displayWord": "JUICE",
+      "pairedEntryId": "legacy.sv.0097",
+      "pairedWord": "JUICE",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0098",
+      "conceptId": "core.soup",
+      "displayWord": "SOUP",
+      "pairedEntryId": "legacy.sv.0098",
+      "pairedWord": "SOPPA",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0099",
+      "conceptId": "core.rice",
+      "displayWord": "RICE",
+      "pairedEntryId": "legacy.sv.0099",
+      "pairedWord": "RIS",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0100",
+      "conceptId": "legacy.sv.0100",
+      "displayWord": "CAKE",
+      "pairedEntryId": "legacy.sv.0100",
+      "pairedWord": "KAKA",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "KAKA är bredare än CAKE; paret avser mjukt bakverk i form. Svensk granskad text behålls."
+    },
+    {
+      "entryId": "legacy.en.0101",
+      "conceptId": "legacy.sv.0101",
+      "displayWord": "BUTTER",
+      "pairedEntryId": "legacy.sv.0101",
+      "pairedWord": "SMÖR",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0102",
+      "conceptId": "legacy.sv.0102",
+      "displayWord": "JAM",
+      "pairedEntryId": "legacy.sv.0102",
+      "pairedWord": "SYLT",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0103",
+      "conceptId": "legacy.sv.0103",
+      "displayWord": "MEAT",
+      "pairedEntryId": "legacy.sv.0103",
+      "pairedWord": "KÖTT",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0104",
+      "conceptId": "legacy.sv.0104",
+      "displayWord": "PASTA",
+      "pairedEntryId": "legacy.sv.0104",
+      "pairedWord": "PASTA",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0105",
+      "conceptId": "legacy.sv.0105",
+      "displayWord": "PEAR",
+      "pairedEntryId": "legacy.sv.0105",
+      "pairedWord": "PÄRON",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0106",
+      "conceptId": "legacy.sv.0106",
+      "displayWord": "GRAPE",
+      "pairedEntryId": "legacy.sv.0106",
+      "pairedWord": "DRUVA",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "note": "Stavning, kategori, betydelse, ordnivå och båda ledtrådarna bedömda."
+    }
+  ],
+  "changes": [
+    {
+      "id": "legacy.en.0088:vague",
+      "contentId": "legacy.en.0088:vague",
+      "entryId": "legacy.en.0088",
+      "conceptId": "core.banana",
+      "displayWord": "BANANA",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "You peel back several flaps before eating this fruit.",
+      "next": "When you've eaten it, the peel is left in long strips.",
+      "reason": "Simpler everyday wording and a concrete situation.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0091:direct",
+      "contentId": "legacy.en.0091:direct",
+      "entryId": "legacy.en.0091",
+      "conceptId": "legacy.sv.0091",
+      "displayWord": "SAUSAGE",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Seasoned minced meat packed into a long casing.",
+      "next": "A long, thin food usually made from chopped meat in a skin.",
+      "reason": "Replaces seasoned minced and casing with familiar words.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0091:vague",
+      "contentId": "legacy.en.0091:vague",
+      "entryId": "legacy.en.0091",
+      "conceptId": "legacy.sv.0091",
+      "displayWord": "SAUSAGE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "It can be grilled and served with mustard; the casing holds the filling together.",
+      "next": "It often sizzles on the grill and is served with mustard.",
+      "reason": "Removes repeated casing and offers a distinct context.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0092:direct",
+      "contentId": "legacy.en.0092:direct",
+      "entryId": "legacy.en.0092",
+      "conceptId": "core.bread",
+      "displayWord": "BREAD",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A baked food that you cut into slices for sandwiches.",
+      "next": "A food baked from dough made with flour and water.",
+      "reason": "Gives a definition rather than repeating the cutting scene.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0094:direct",
+      "contentId": "legacy.en.0094:direct",
+      "entryId": "legacy.en.0094",
+      "conceptId": "core.milk",
+      "displayWord": "MILK",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A pale liquid produced by mammals for their young and also used as a drink.",
+      "next": "A white drink that comes from cows and other animals.",
+      "reason": "Direct child-friendly wording instead of pale liquid and mammals.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0095:direct",
+      "contentId": "legacy.en.0095:direct",
+      "entryId": "legacy.en.0095",
+      "conceptId": "core.egg",
+      "displayWord": "EGG",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Something a hen lays, with a shell and a yolk and white inside.",
+      "next": "Something a hen lays with a hard shell and yellow middle.",
+      "reason": "Uses familiar wording for yolk without losing specific identity.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0096:direct",
+      "contentId": "legacy.en.0096:direct",
+      "entryId": "legacy.en.0096",
+      "conceptId": "legacy.sv.0096",
+      "displayWord": "CANDY",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Sweet treats such as hard drops and chewy sugar pieces.",
+      "next": "Sweet treats that can be hard, chewy or soft.",
+      "reason": "Natural English instead of hard drops and chewy sugar pieces.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0098:vague",
+      "contentId": "legacy.en.0098:vague",
+      "entryId": "legacy.en.0098",
+      "conceptId": "core.soup",
+      "displayWord": "SOUP",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "You dip bread into the warm bowl before taking another spoonful.",
+      "next": "Carrots, noodles or peas can float in it.",
+      "reason": "Different route from the direct bowl-and-spoon definition.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0102:vague",
+      "contentId": "legacy.en.0102:vague",
+      "entryId": "legacy.en.0102",
+      "conceptId": "legacy.sv.0102",
+      "displayWord": "JAM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Often kept in a jar and spread on toast, with pieces of fruit still inside.",
+      "next": "You can spoon it from a jar onto toast or pancakes.",
+      "reason": "Shorter and avoids repeating the fruit ingredients.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0103:direct",
+      "contentId": "legacy.en.0103:direct",
+      "entryId": "legacy.en.0103",
+      "conceptId": "legacy.sv.0103",
+      "displayWord": "MEAT",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Food that comes from the body of an animal.",
+      "next": "The parts of an animal, such as muscles, that people eat.",
+      "reason": "More precise than any food from an animal's body.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0105:vague",
+      "contentId": "legacy.en.0105:vague",
+      "entryId": "legacy.en.0105",
+      "conceptId": "legacy.sv.0105",
+      "displayWord": "PEAR",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "This tree fruit has a narrow neck below its stalk.",
+      "next": "It often has a slightly grainy feel when you bite it.",
+      "reason": "Provides a different feature from the direct shape clue.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0106:vague",
+      "contentId": "legacy.en.0106:vague",
+      "entryId": "legacy.en.0106",
+      "conceptId": "legacy.sv.0106",
+      "displayWord": "GRAPE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "It can be enjoyed fresh from a bunch or dried into a sweet snack.",
+      "next": "When dried in the sun, it turns into a raisin.",
+      "reason": "Names the distinctive result without repeating bunch.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B005-mat.json",
+        "navBlob": "aba8c6865a4993f2a80edf2f87dfe1175fb2a760"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    }
+  ]
+}
