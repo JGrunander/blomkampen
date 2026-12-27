@@ -1,0 +1,226 @@
+{
+  "packageId": "en-odd-onset-20261227-E13-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "plan": "E13",
+  "sourceRuntime": {
+    "bank": "c7602db039594e3df15013912261839103bae17b",
+    "oral": "ee8c7b4e5efda7c72e8c017131150d03935cee74",
+    "ledger": "f7a992b9261a2565d04b06a0d89b52198086b1e5",
+    "priorE12": "536ce8c6e98efb18dc0f93461c0daee8d171f231"
+  },
+  "pictureBank": {
+    "path": "src/content/englishSoundPlayPictures.json",
+    "blob": "658193b306c0b690234961d9b123e5994ac80183",
+    "contrastBlob": "67775b665d704603aca490134ff0f5199c2e0f7d"
+  },
+  "notes": {
+    "historicalRowsCompared": 434,
+    "reused": 3,
+    "new": 0,
+    "existingRowsCompared": 163,
+    "notAudioVerified": true,
+    "shortfall": 47
+  },
+  "exercises": [
+    {
+      "id": "en-odd-onset-E13-001",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "panda",
+      "options": [
+        "farmer",
+        "fountain",
+        "panda"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-001",
+      "answerExplanation": "Farmer and fountain begin with the /f/ sound. Panda begins with the /p/ sound.",
+      "spokenPrompt": "Farmer … Fountain … Panda. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "panda",
+        [
+          "farmer",
+          "fountain",
+          "panda"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-001",
+          "answerExplanation": "Farmer and fountain begin with the /f/ sound. Panda begins with the /p/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "farmer",
+        "fountain",
+        "panda",
+        "/f/",
+        "/p/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /f/, /f/, /p/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-51-100-20261123-2246",
+        "path": "src/content/soundPlay/en-au-odd-onset-51-100-20261123-draft.json",
+        "blob": "93cdd09987b2125a2debb54931d55a7b5655564d",
+        "id": "soundplay.en-AU.oddOnset.source.20261123-2246.068",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reused older source candidate; two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "farmer",
+        "second": "fountain",
+        "odd": "panda",
+        "same": "/f/",
+        "different": "/p/",
+        "answerExplanation": "Farmer and fountain begin with the /f/ sound. Panda begins with the /p/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-002",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "pen",
+      "options": [
+        "ghost",
+        "gloves",
+        "pen"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-002",
+      "answerExplanation": "Ghost and gloves begin with the /g/ sound. Pen begins with the /p/ sound.",
+      "spokenPrompt": "Ghost … Gloves … Pen. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "pen",
+        [
+          "ghost",
+          "gloves",
+          "pen"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-002",
+          "answerExplanation": "Ghost and gloves begin with the /g/ sound. Pen begins with the /p/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ghost",
+        "gloves",
+        "pen",
+        "/g/",
+        "/p/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /g/, /g/, /p/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-101-150-20261124-0646",
+        "path": "src/content/soundPlay/en-au-odd-onset-101-150-20261124-draft.json",
+        "blob": "9810220c3abf914ac54315ee071a73ec44a3560d",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-0646.124",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reused older source candidate; two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "ghost",
+        "second": "gloves",
+        "odd": "pen",
+        "same": "/g/",
+        "different": "/p/",
+        "answerExplanation": "Ghost and gloves begin with the /g/ sound. Pen begins with the /p/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-E13-003",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "mouse",
+      "options": [
+        "bear",
+        "balloon",
+        "mouse"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-E13-003",
+      "answerExplanation": "Bear and balloon begin with the /b/ sound. Mouse begins with the /m/ sound.",
+      "spokenPrompt": "Bear … Balloon … Mouse. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "mouse",
+        [
+          "bear",
+          "balloon",
+          "mouse"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-E13-003",
+          "answerExplanation": "Bear and balloon begin with the /b/ sound. Mouse begins with the /m/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bear",
+        "balloon",
+        "mouse",
+        "/b/",
+        "/m/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /b/, /b/, /m/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-odd-onset-251-300-20261124-1046",
+        "path": "src/content/soundPlay/en-au-odd-onset-251-300-20261124-draft.json",
+        "blob": "d943869b3ad3a282bed803f5584709a39f6064fc",
+        "id": "soundplay.en-AU.oddOnset.source.20261124-1046.287",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reused older source candidate; two matching first phonemes, one different; distinct picture contrast keys, no repeated matching pair or unordered trio, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "bear",
+        "second": "balloon",
+        "odd": "mouse",
+        "same": "/b/",
+        "different": "/m/",
+        "answerExplanation": "Bear and balloon begin with the /b/ sound. Mouse begins with the /m/ sound."
+      }
+    }
+  ]
+}
