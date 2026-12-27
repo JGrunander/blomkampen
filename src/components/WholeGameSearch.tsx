@@ -11,7 +11,7 @@ import { soundPracticeDescription, soundPracticeLabel } from './SoundPlayModePic
 import type { ContentLanguage } from '@/content/validation';
 import type { WordFilter } from '@/utils/wordClassHelper';
 
-type Destination = { filter: WordFilter } | { mode: PracticeMode; categoryId?: string };
+export type Destination = { filter: WordFilter } | { mode: PracticeMode; categoryId?: string };
 type Hit = { label: string; path: string; keywords: string; target: Destination };
 const normalize = (s: string) => s.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/&/g, ' och ');
 

@@ -262,7 +262,7 @@ const soundDemoCopy: Record<string, string[]> = {
   ]
 };
 const soundCopy = (language: ContentLanguage) => [soundPlayDisplayName(language), ...(soundDemoCopy[language] ?? soundDemoCopy.en).slice(1)];
-function LocalSoundDemo({language}: {language: ContentLanguage}) {
+export function LocalSoundDemo({language}: {language: ContentLanguage}) {
  const c = soundCopy(language);
  const [step, setStep] = useState(0);
  useEffect(() => { if(step >= 5) return; const timer = setTimeout(() => setStep(s => s + 1), 5000); return () => clearTimeout(timer); }, [step]);

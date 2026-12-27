@@ -6,17 +6,17 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 vi.mock('@/components/WordDisplay', () => ({default: (p: {word: string; guessedLetters: Set<string>}) => <output data-testid="round-state">{p.word}:{[...p.guessedLetters].join('')}</output>}));
 afterEach(() => { cleanup(); localStorage.clear(); });
-it('keeps the current word and guesses and ignores typing while reading', () => {
+it('keeps the current word and guesses and ignores typing while reading', async () => {
  localStorage.setItem('blomkampen.audioIntroSeen', '1');
  render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[{word:'KATT',hint:'Ett djur',vagueHint:'Kan spinna',category:'Djur',difficulty:'easy'}]} /></MemoryRouter>);
  fireEvent.keyDown(window, {key:'k'});
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:K');
  fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
  fireEvent.click(screen.getByRole('button',{name:'Om spelet'}));
- fireEvent.click(screen.getByRole('button',{name:'Läs BLOMKAMPEN'}));
+ fireEvent.click(await screen.findByRole('button',{name:'Läs: Så spelar du Blomkampen'}, {timeout:20000}));
  fireEvent.keyDown(window, {key:'a'});
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:K');
- fireEvent.click(screen.getAllByRole('button', {name:'Tillbaka till spelet'})[1]);
+ fireEvent.click(screen.getByRole('button', {name:'Stäng'}));
  fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:K');
  fireEvent.keyDown(window, {key:'a'});

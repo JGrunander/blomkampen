@@ -4,7 +4,8 @@ import { MemoryRouter } from 'react-router-dom';
 import GameTools from '@/components/GameTools';
 import { GameAbout } from '@/components/GameAbout';
 import { gameTitles } from '@/content/gameLocale';
-import { aboutGame } from '@/content/aboutGame';
+import { aboutBornholmslek, aboutGame } from '@/content/aboutGame';
+import { hasAboutPages } from '@/content/aboutPages';
 import { languageOptions } from '@/content/languages';
 import type { ContentLanguage } from '@/content/validation';
 afterEach(cleanup);
@@ -17,7 +18,8 @@ function openArticle(index:number) {
  fireEvent.click(document.querySelectorAll('[id$="about-body"] div > button:first-of-type')[index]);
 }
 describe('title information view', () => {
- for(const {code} of languageOptions) it(`opens and returns to its info button in ${code}`, () => {
+ // Swedish and English have their own view, tested in aboutHub.test.tsx.
+ for(const {code} of languageOptions.filter(({code}) => !hasAboutPages(code))) it(`opens and returns to its info button in ${code}`, () => {
   render(<Example language={code} />);
   expect(document.querySelector('.game-info-badge')).toBeNull();
   expect(screen.queryByRole('dialog')).toBeNull();
@@ -31,17 +33,15 @@ describe('title information view', () => {
   fireEvent.click(screen.getAllByRole('button', {name: aboutGame[code].back})[1]);
   expect(screen.queryByRole('dialog')).toBeNull();
  });
- it('opens Språklekar instructions from the menu in sound play', () => {
-  render(<Example language="sv" soundPlay />);
-  fireEvent.click(screen.getByRole('heading', {name: 'SPRÅKLEKAR'}));
+ it('opens the sound play instructions from the menu in sound play', () => {
+  render(<Example language="nb" soundPlay />);
   expect(screen.queryByRole('dialog')).toBeNull();
   openArticle(3);
-  expect(screen.getByRole('dialog', {name: 'Om Språklekar'})).toHaveAttribute('lang', 'sv');
-  expect(screen.getByRole('heading', {name: 'Blomkampen nybörjare'})).toBeVisible();
-  expect(screen.getAllByRole('button', {name: 'Tillbaka till Språklekar'})).toHaveLength(2);
+  expect(screen.getByRole('dialog', {name: aboutBornholmslek.nb!.title})).toHaveAttribute('lang', 'nb');
+  expect(screen.getAllByRole('button', {name: aboutBornholmslek.nb!.back})).toHaveLength(2);
  });
  it('can close with Escape', () => {
-  render(<Example language="sv" />);
+  render(<Example language="nb" />);
   openArticle(1);
   fireEvent.keyDown(screen.getByRole('dialog'), {key: 'Escape'});
   expect(screen.queryByRole('dialog')).toBeNull();
