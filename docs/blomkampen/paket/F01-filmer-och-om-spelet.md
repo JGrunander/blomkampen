@@ -160,7 +160,7 @@ Använd bara detta och det du själv ser på https://bkse.pages.dev. Stämmer n�
 **Lärarläget**
 - Skapa ordlista: namn, språk för orden (Ord på) och språk för ledtrådarna (Ledtrådar på).
 - Sök färdiga ord, eller klistra in egna glosor: ett ord per rad, med egen ledtråd eller översättning efter `=`, semikolon eller tabb. Högst 100 per lista.
-- Välj tillåtna fel per ord (1–12) och lätta eller svåra ledtrådar. Saknas en svår ledtråd används den lätta.
+- Välj tillåtna fel per ord (1–12 eller "Räkna inte fel"), om eleven får ändra inställningarna, och lätta eller svåra ledtrådar. (Ändrat 27 december kl. 01.10: de gamla valen "Spela utan att kunna få fel", "Lås felläget för eleven" och "Låt eleven ändra svårighetsnivå" är borta. Filma Lärarläget först när spelet visar de nya valen.) Saknas en svår ledtråd används den lätta.
 - Testa elevläget före delning.
 - Dela med QR-kod eller Kopiera elevlänk. QR-koden kan laddas ner och skrivas ut.
 - Eleverna behöver inget konto och inga resultat registreras.
