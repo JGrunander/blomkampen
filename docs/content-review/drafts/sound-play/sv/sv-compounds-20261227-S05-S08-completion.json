@@ -1,0 +1,743 @@
+{
+  "packageId": "sv-compounds-20261227-S05-S08-completion",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "sourceMain": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "sourceRuntime": {
+    "path": "src/content/swedishListeningPath.ts",
+    "blob": "76874d1e40fab261a9dfeef524a4a6ddfa142d43"
+  },
+  "pictureBank": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/ord-med-bild-sv.json",
+    "blob": "976fe1210552422442d000f36cf24280233eb3da"
+  },
+  "sourceInventory": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+    "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff"
+  },
+  "olderReviewedSource": {
+    "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+    "path": "docs/content-review/sound-play-sv-02.json",
+    "blob": "b7d9b69ff195a3549e6a3ee0cc896e099dd61d3c"
+  },
+  "nav": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "blob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f",
+    "packages": "S05–S08"
+  },
+  "notes": [
+    "Kompletterar 11 kandidater bortvalda i Claudes granskade-paket.json (7 i -01, 4 i -02); bevarar tidigare filer oförändrade.",
+    "173 godkända av 184 tidigare kandidater; 11 nya separata kandidater för att nå 184 efter ny granskning. S45–49 är inte påbörjade.",
+    "Jämfört med navets 66 befintliga, tidigare fyra paket, äldre granskad 48-raders källa och main:s compounds/syllableBlends. Alla alternativ finns i navets bildlista. Bildnycklar finns i kärn-/lyssningsbank; inte visuell provspelning.",
+    "Fog-s och naturlig förledsform är vanlig svenska och noteras särskilt för granskaren. Inga nya bilder eller ljud."
+  ],
+  "exercises": [
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-001",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av juice och paket?",
+        "juicepaket",
+        "äpple",
+        "gitarr"
+      ],
+      "question": "Vilket ord får du av juice och paket?",
+      "parts": [
+        "juice",
+        "paket"
+      ],
+      "answer": "juicepaket",
+      "options": [
+        "juicepaket",
+        "äpple",
+        "gitarr"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "juice och paket bildar juicepaket.",
+      "spokenPrompt": "Vilket ord får du av juice och paket?",
+      "round": [
+        "Vilket ord får du av juice och paket?",
+        "juicepaket",
+        [
+          "juicepaket",
+          "äpple",
+          "gitarr"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av juice och paket?",
+        "juicepaket",
+        "äpple",
+        "gitarr"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Ingen fogändring behövs. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-01",
+        "reviewKey": "compounds|dam+sandal|damsandal"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-002",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av tangent och bord?",
+        "tangentbord",
+        "cykel",
+        "häst"
+      ],
+      "question": "Vilket ord får du av tangent och bord?",
+      "parts": [
+        "tangent",
+        "bord"
+      ],
+      "answer": "tangentbord",
+      "options": [
+        "cykel",
+        "häst",
+        "tangentbord"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "tangent och bord bildar tangentbord.",
+      "spokenPrompt": "Vilket ord får du av tangent och bord?",
+      "round": [
+        "Vilket ord får du av tangent och bord?",
+        "tangentbord",
+        [
+          "cykel",
+          "häst",
+          "tangentbord"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av tangent och bord?",
+        "tangentbord",
+        "cykel",
+        "häst"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Ingen fogändring behövs. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-01",
+        "reviewKey": "compounds|film+projektor|filmprojektor"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-003",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av biljard och boll?",
+        "biljardboll",
+        "sko",
+        "sol"
+      ],
+      "question": "Vilket ord får du av biljard och boll?",
+      "parts": [
+        "biljard",
+        "boll"
+      ],
+      "answer": "biljardboll",
+      "options": [
+        "sol",
+        "biljardboll",
+        "sko"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "biljard och boll bildar biljardboll.",
+      "spokenPrompt": "Vilket ord får du av biljard och boll?",
+      "round": [
+        "Vilket ord får du av biljard och boll?",
+        "biljardboll",
+        [
+          "sol",
+          "biljardboll",
+          "sko"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av biljard och boll?",
+        "biljardboll",
+        "sko",
+        "sol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Ingen fogändring behövs. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-01",
+        "reviewKey": "compounds|film+remsa|filmremsa"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-004",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av papper och korg?",
+        "papperskorg",
+        "fisk",
+        "banan"
+      ],
+      "question": "Vilket ord får du av papper och korg?",
+      "parts": [
+        "papper",
+        "korg"
+      ],
+      "answer": "papperskorg",
+      "options": [
+        "papperskorg",
+        "fisk",
+        "banan"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "papper och korg bildar papperskorg.",
+      "spokenPrompt": "Vilket ord får du av papper och korg?",
+      "round": [
+        "Vilket ord får du av papper och korg?",
+        "papperskorg",
+        [
+          "papperskorg",
+          "fisk",
+          "banan"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av papper och korg?",
+        "papperskorg",
+        "fisk",
+        "banan"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Fog-s mellan papper och korg. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-01",
+        "reviewKey": "compounds|hand+hjärta|handhjärta"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-005",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av verktyg och låda?",
+        "verktygslåda",
+        "räv",
+        "trumma"
+      ],
+      "question": "Vilket ord får du av verktyg och låda?",
+      "parts": [
+        "verktyg",
+        "låda"
+      ],
+      "answer": "verktygslåda",
+      "options": [
+        "räv",
+        "trumma",
+        "verktygslåda"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "verktyg och låda bildar verktygslåda.",
+      "spokenPrompt": "Vilket ord får du av verktyg och låda?",
+      "round": [
+        "Vilket ord får du av verktyg och låda?",
+        "verktygslåda",
+        [
+          "räv",
+          "trumma",
+          "verktygslåda"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av verktyg och låda?",
+        "verktygslåda",
+        "räv",
+        "trumma"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Fog-s mellan verktyg och låda. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-01",
+        "reviewKey": "compounds|hund+ansikte|hundansikte"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-006",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av boxning och handske?",
+        "boxningshandske",
+        "stol",
+        "paraply"
+      ],
+      "question": "Vilket ord får du av boxning och handske?",
+      "parts": [
+        "boxning",
+        "handske"
+      ],
+      "answer": "boxningshandske",
+      "options": [
+        "paraply",
+        "boxningshandske",
+        "stol"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "boxning och handske bildar boxningshandske.",
+      "spokenPrompt": "Vilket ord får du av boxning och handske?",
+      "round": [
+        "Vilket ord får du av boxning och handske?",
+        "boxningshandske",
+        [
+          "paraply",
+          "boxningshandske",
+          "stol"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av boxning och handske?",
+        "boxningshandske",
+        "stol",
+        "paraply"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Fog-s mellan boxning och handske. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-01",
+        "reviewKey": "compounds|katt+ansikte|kattansikte"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-007",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av kärlek och brev?",
+        "kärleksbrev",
+        "piano",
+        "katt"
+      ],
+      "question": "Vilket ord får du av kärlek och brev?",
+      "parts": [
+        "kärlek",
+        "brev"
+      ],
+      "answer": "kärleksbrev",
+      "options": [
+        "kärleksbrev",
+        "piano",
+        "katt"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "kärlek och brev bildar kärleksbrev.",
+      "spokenPrompt": "Vilket ord får du av kärlek och brev?",
+      "round": [
+        "Vilket ord får du av kärlek och brev?",
+        "kärleksbrev",
+        [
+          "kärleksbrev",
+          "piano",
+          "katt"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av kärlek och brev?",
+        "kärleksbrev",
+        "piano",
+        "katt"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Fog-s mellan kärlek och brev. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-01",
+        "reviewKey": "compounds|ko+ansikte|koansikte"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-008",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av värld och karta?",
+        "världskarta",
+        "cykel",
+        "äpple"
+      ],
+      "question": "Vilket ord får du av värld och karta?",
+      "parts": [
+        "värld",
+        "karta"
+      ],
+      "answer": "världskarta",
+      "options": [
+        "cykel",
+        "äpple",
+        "världskarta"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "värld och karta bildar världskarta.",
+      "spokenPrompt": "Vilket ord får du av värld och karta?",
+      "round": [
+        "Vilket ord får du av värld och karta?",
+        "världskarta",
+        [
+          "cykel",
+          "äpple",
+          "världskarta"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av värld och karta?",
+        "världskarta",
+        "cykel",
+        "äpple"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Fog-s mellan värld och karta. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-02",
+        "reviewKey": "compounds|flyg+stol|flygstol"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-009",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av körsbär och blomma?",
+        "körsbärsblomma",
+        "häst",
+        "sko"
+      ],
+      "question": "Vilket ord får du av körsbär och blomma?",
+      "parts": [
+        "körsbär",
+        "blomma"
+      ],
+      "answer": "körsbärsblomma",
+      "options": [
+        "sko",
+        "körsbärsblomma",
+        "häst"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "körsbär och blomma bildar körsbärsblomma.",
+      "spokenPrompt": "Vilket ord får du av körsbär och blomma?",
+      "round": [
+        "Vilket ord får du av körsbär och blomma?",
+        "körsbärsblomma",
+        [
+          "sko",
+          "körsbärsblomma",
+          "häst"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av körsbär och blomma?",
+        "körsbärsblomma",
+        "häst",
+        "sko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Fog-s mellan körsbär och blomma. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-02",
+        "reviewKey": "compounds|hamster+ansikte|hamsteransikte"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-010",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av ficka och lampa?",
+        "ficklampa",
+        "banan",
+        "fisk"
+      ],
+      "question": "Vilket ord får du av ficka och lampa?",
+      "parts": [
+        "ficka",
+        "lampa"
+      ],
+      "answer": "ficklampa",
+      "options": [
+        "ficklampa",
+        "banan",
+        "fisk"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "ficka och lampa bildar ficklampa.",
+      "spokenPrompt": "Vilket ord får du av ficka och lampa?",
+      "round": [
+        "Vilket ord får du av ficka och lampa?",
+        "ficklampa",
+        [
+          "ficklampa",
+          "banan",
+          "fisk"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av ficka och lampa?",
+        "ficklampa",
+        "banan",
+        "fisk"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Förleden ficka tappar slut-a i sammansättningen. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-02",
+        "reviewKey": "compounds|häst+ansikte|hästansikte"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-compounds-S05-S08-replacement-20261227-011",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "sv",
+      "target": "src/content/swedishListeningPath.ts",
+      "field": "examples.compounds",
+      "previous": null,
+      "next": [
+        "Vilket ord får du av blomma och bukett?",
+        "blombukett",
+        "räv",
+        "piano"
+      ],
+      "question": "Vilket ord får du av blomma och bukett?",
+      "parts": [
+        "blomma",
+        "bukett"
+      ],
+      "answer": "blombukett",
+      "options": [
+        "räv",
+        "piano",
+        "blombukett"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "blomma och bukett bildar blombukett.",
+      "spokenPrompt": "Vilket ord får du av blomma och bukett?",
+      "round": [
+        "Vilket ord får du av blomma och bukett?",
+        "blombukett",
+        [
+          "räv",
+          "piano",
+          "blombukett"
+        ]
+      ],
+      "runtimeSourceRow": [
+        "Vilket ord får du av blomma och bukett?",
+        "blombukett",
+        "räv",
+        "piano"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två hörbara självständiga ord bildar ett etablerat sammansatt ord. Förleden blomma får sammansättningsformen blom. Faktiskt uppläst tal och bildvisning återstår att granska.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny uppgift som ersätter bortvald kandidat i S05–S08; inget tidigare facit återanvänds."
+      },
+      "reason": "Nytt unikt facit, tre skilda bildalternativ, ett korrekt svar.",
+      "replaces": {
+        "package": "sv-compounds-20261226-02",
+        "reviewKey": "compounds|kredit+kort|kreditkort"
+      },
+      "status": "UTKAST"
+    }
+  ]
+}
