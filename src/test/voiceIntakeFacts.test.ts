@@ -30,6 +30,11 @@ export function spokenTexts(language: "sv" | "en"): string[] {
       ?? (language === "sv" ? swedishChallengeSpokenPrompt : englishChallengeSpokenPrompt)(round) ?? question);
     options.forEach(add);
   }
+  // On the letter cards the sounds have their own order, because a voice reads a single letter as its name.
+  for (const mode of ["letter", "readWord"] as const) for (const round of playableSoundRounds(language, mode)) {
+    add(questionForSoundRound(language, round, mode));
+    add(round[0]);
+  }
   return [...texts.values()];
 }
 

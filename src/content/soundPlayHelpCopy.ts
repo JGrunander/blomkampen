@@ -17,7 +17,9 @@ export const soundPlayHelp:Record<ContentLanguage,readonly string[]>={
   'Lyssna på ljuden. Sätt ihop dem till ett ord och välj rätt bild.',
   'Lyssna på alla orden. Välj bilden för ordet som kom först.',
   'Lyssna på alla orden. Välj bilden för ordet i mitten.',
-  'Lyssna på alla orden. Välj bilden för ordet som kom sist.'
+  'Lyssna på alla orden. Välj bilden för ordet som kom sist.',
+  'Titta på bilden. Välj bokstaven som ordet börjar på.',
+  'Läs ordet. Välj bilden som passar.'
  ],
  en:[
   'Listen to the sound. Choose the matching picture.',
@@ -33,7 +35,9 @@ export const soundPlayHelp:Record<ContentLanguage,readonly string[]>={
   'Listen to the sounds. Put them together and choose the word’s picture.',
   'Listen to all the words. Choose the picture for the first word.',
   'Listen to all the words. Choose the picture for the middle word.',
-  'Listen to all the words. Choose the picture for the last word.'
+  'Listen to all the words. Choose the picture for the last word.',
+  'Look at the picture. Choose the letter that the word starts with.',
+  'Read the word. Choose the matching picture.'
  ],
  fi:[
   'Kuuntele ääni. Valitse siihen sopiva kuva.',

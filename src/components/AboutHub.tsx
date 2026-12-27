@@ -6,7 +6,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { aboutLabels, aboutPages, filmPicture, stepPicture, type AboutLanguage, type AboutPage } from '@/content/aboutPages';
 import { LocalSoundDemo } from './WordGameDemo';
 
-type View = { kind: 'home' } | { kind: 'read' | 'film'; page: AboutPage } | { kind: 'big'; page: AboutPage; step: number };
+type View = { kind: 'home' } | { kind: 'whole' } | { kind: 'read' | 'film'; page: AboutPage } | { kind: 'big'; page: AboutPage; step: number };
 export type AboutStart = 'game' | 'soundPlay' | 'beginner' | 'sign';
 const films: Partial<Record<AboutPage, string>> = { game: 'blomkampen-demo.mp4', teacher: 'lararlage-demo.mp4' };
 const FILM_LENGTH = '0:30';
@@ -22,8 +22,8 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
   const heading = useRef<HTMLHeadingElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const opener = useRef<string | null>(null);
-  const steps = view.kind === 'home' ? [] : aboutPages[language][view.page].steps;
-  const place = view.kind === 'home' ? 'home' : `${view.kind}-${view.page}`;
+  const steps = view.kind === 'home' || view.kind === 'whole' ? [] : aboutPages[language][view.page].steps;
+  const place = view.kind === 'home' || view.kind === 'whole' ? view.kind : `${view.kind}-${view.page}`;
 
   useEffect(() => {
     if (body.current) body.current.scrollTop = 0;
@@ -53,6 +53,18 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
       </div>
     </article>;
   };
+  const openWhole = () => { opener.current = 'film-whole'; setView({ kind: 'whole' }); };
+  /** The first thing in the information: one film about everything. */
+  const whole = <article className="about-card about-whole">
+    <button type="button" className="about-film" data-film="whole" onClick={openWhole} tabIndex={-1} aria-hidden="true">
+      <img src={filmPicture(language, 'whole')} alt="" />
+      <span className="about-play" /><span className="about-length">{t.whole[2]}</span>
+    </button>
+    <div className="about-card-text">
+      <h4>{t.whole[0]}</h4><p>{t.whole[1]}</p>
+      <div className="about-buttons"><button type="button" className="about-button about-primary" data-about="film-whole" aria-label={`${t.film}: ${t.whole[0]}`} onClick={openWhole}>{t.film}</button></div>
+    </div>
+  </article>;
   const small = (page: AboutPage, symbol: string) => <button type="button" key={page} className="about-small" data-about={`read-${page}`} onClick={() => open('read', page)}>
     <span aria-hidden="true">{symbol}</span><span><strong>{t.pages[page][0]}</strong><small>{t.pages[page][1]}</small></span>
   </button>;
@@ -63,7 +75,7 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
       if (page === 'settings') onClose(); else onStart(page);
     }}>{page === 'settings' ? t.openSettings : t.play}</button>;
 
-  const title = view.kind === 'home' ? t.title : t.pages[view.page][0];
+  const title = view.kind === 'home' ? t.title : view.kind === 'whole' ? t.whole[0] : t.pages[view.page][0];
   return <Dialog.Portal>
     <Dialog.Overlay className="about-overlay" />
     <Dialog.Content lang={language} className="about-hub" data-view={view.kind} aria-describedby={undefined} onCloseAutoFocus={onCloseAutoFocus}
@@ -83,6 +95,7 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
         // The long text can be scrolled with the keyboard.
         {...(view.kind === 'read' ? { role: 'region', 'aria-label': title, tabIndex: 0 } : {})}>
         {view.kind === 'home' && <div className="about-width">
+          {whole}
           <h3><span aria-hidden="true">🌼</span> {t.pupils}</h3>
           <div className="about-cards">{card('game')}{card('soundPlay')}</div>
           <div className="about-smalls">{small('beginner', '🌸')}{small('sign', '🤟')}{!canTeach && small('settings', '⚙️')}</div>
@@ -99,6 +112,10 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
           </li>)}</ol>
           <h3>{t.more}</h3>
           <div className="about-sections">{aboutPages[language][view.page].sections.map(([name, text]) => <section key={name}><h4>{name}</h4><p>{text}</p></section>)}</div>
+        </div>}
+
+        {view.kind === 'whole' && <div className="about-width about-film-view">
+          <video controls autoPlay playsInline preload="metadata" aria-label={title}><source src={`${import.meta.env.BASE_URL}sa-fungerar-spelet-${language}.mp4`} type="video/mp4" /></video>
         </div>}
 
         {view.kind === 'film' && <div className="about-width about-film-view">

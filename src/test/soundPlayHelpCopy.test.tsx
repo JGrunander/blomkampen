@@ -14,7 +14,7 @@ for(const language of Object.keys(soundPlayHelp) as ContentLanguage[])it(languag
  const round=playableSoundRounds(language,'rhyme')[0];const copy=helpForSoundRound(language,round,'rhyme');
  render(<SwedishSoundPlay language={language} trainingMode="rhyme" muted/>);
  expect(screen.queryByText(copy)).toBeNull();
- expect(screen.getByRole('heading', { level: 2 })).toBeTruthy();expect(soundPlayHelp[language]).toHaveLength(14);
+ expect(screen.getByRole('heading', { level: 2 })).toBeTruthy();expect(soundPlayHelp[language]).toHaveLength(language==='sv'||language==='en'?16:14); // letters and reading
  expect(soundPlayHelp[language].every(t=>t.trim().length>0)).toBe(true);
  // This unusual private listening cue must never leak into help text.
  const secret:SoundPlayRound=['Vad rimmar på hemligt-ledord?','hemligt-svar',['a','b','c'],{stage:'rhyme'}];

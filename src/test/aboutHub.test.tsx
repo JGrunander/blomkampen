@@ -70,6 +70,16 @@ describe.each(['sv', 'en'] as const)('Om spelet in %s', language => {
     expect(screen.getByRole('button', { name: t.big })).toBeVisible();
   });
 
+  it('has the film about the whole game first', async () => {
+    const { dialog } = await openHub(language);
+    expect(within(dialog).getAllByRole('heading', { level: 4 })[0]).toHaveTextContent(t.whole[0]);
+    expect(filmPicture(language, 'whole')).toBeTruthy(); expect(existsSync(`public/sa-fungerar-spelet-${language}.mp4`)).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: `${t.film}: ${t.whole[0]}` }));
+    expect(document.querySelector('video source')).toHaveAttribute('src', expect.stringContaining(`sa-fungerar-spelet-${language}.mp4`));
+    fireEvent.click(screen.getByRole('button', { name: t.back }));
+    expect(screen.getByRole('button', { name: `${t.film}: ${t.whole[0]}` })).toHaveFocus();
+  });
+
   it('starts the game that the article is about', async () => {
     const { onStart } = await openHub(language);
     fireEvent.click(screen.getByRole('button', { name: new RegExp(t.pages.sign[0]) }));
