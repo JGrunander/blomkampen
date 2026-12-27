@@ -183,7 +183,9 @@ test(`launch category QR stays in the launch edition and hides teacher tools onl
   await expect(settings.getByRole('button',{name:'Om spelet',exact:true})).toBeVisible();
   await expect(settings.getByRole('button',{name:'Lärarläge',exact:true})).toHaveCount(0);
   await settings.getByRole('button',{name:'Om spelet',exact:true}).click();
-  await expect(settings.getByText('Lärarläge',{exact:true})).toHaveCount(0);
+  const hub = page.locator('.about-hub');
+  await expect(hub.getByRole('heading',{name:'Visa för elever'})).toBeVisible();
+  await expect(hub.getByText(/Lärarläge|För pedagoger/)).toHaveCount(0);
   await page.reload();
   await expect(page.locator('[data-game-keyboard]')).toBeVisible();
   await page.getByRole('button',{name:'Stäng',exact:true}).click();

@@ -5,7 +5,9 @@
 //   content/audio/private-audio.json   what the game uses: exact commit, path and SHA-256
 //   BLOMKAMPEN_AUDIO_READ_KEY          read-only key, a build secret in Cloudflare
 // Without the key (tests, a local copy) the game is built without the recordings:
-// the device voice and the earlier effects are used. With the key every file must
+// the device voice and the earlier effects are used. Cloudflare's build of main
+// stops instead, so a lost key never removes the recordings from the game.
+// With the key every file must
 // match exactly, otherwise the build stops and the version already online stays.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -78,11 +80,12 @@ async function fetchPackage(commit, key, fetcher) {
   }
 }
 
-async function build({ root, key, fetcher = fetch, log = console.log }) {
+async function build({ root, key, production = false, fetcher = fetch, log = console.log }) {
   const folder = path.join(root, 'public/ljud'), index = path.join(root, 'src/content/private-audio.generated.json');
   const files = readList(JSON.parse(fs.readFileSync(path.join(root, 'content/audio/private-audio.json'), 'utf8')));
   fs.rmSync(folder, { recursive: true, force: true }); fs.rmSync(index, { force: true });
   if (!files.length) return { state: 'none' };
+  demand(key || !production, 'BLOMKAMPEN_AUDIO_READ_KEY is missing: the published game would lose its recordings');
   if (!key) { log(`Private audio: no read key, building without ${files.length} recordings`); return { state: 'without-key' }; }
   const result = { effects: {}, speech: { sv: {}, en: {} } };
   fs.mkdirSync(folder, { recursive: true });
@@ -102,6 +105,6 @@ async function build({ root, key, fetcher = fetch, log = console.log }) {
   return { state: 'fetched', files: files.length };
 }
 
-if (require.main === module) build({ root: path.resolve(__dirname, '..'), key: process.env.BLOMKAMPEN_AUDIO_READ_KEY })
+if (require.main === module) build({ root: path.resolve(__dirname, '..'), key: process.env.BLOMKAMPEN_AUDIO_READ_KEY, production: process.env.WORKERS_CI_BRANCH === 'main' })
   .catch(error => { console.error(error.message); process.exitCode = 1; });
 module.exports = { build, readList, speechKey, unpack };

@@ -1,5 +1,5 @@
 import { teacherPath } from '@/utils/launchEdition';
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Link } from "react-router-dom";
 import GameToolPanels from "./GameToolPanels";
@@ -7,10 +7,13 @@ import { GameInfoDialog } from "./GameInfoDialog";
 import { WordGameDemo } from "./WordGameDemo";
 import { teacherInfo } from "@/content/aboutTeacher";
 import { teacherText } from "@/content/teacherLocale";
-import { aboutBornholmslek, aboutGame, aboutSwedishWordGame } from "@/content/aboutGame";
+import { aboutBornholmslek, aboutGame } from "@/content/aboutGame";
 import { gameTitles } from "@/content/gameLocale";
 import { soundPlayDisplayName } from "@/content/soundPlayDisplayName";
 import type { ContentLanguage } from "@/content/validation";
+import type { AboutStart } from "./AboutHub";
+
+const AboutHub = lazy(() => import("./AboutHub"));
 
 const labels = {
  sv:["Om spelet","Läs","Video","Zooma spelet"],en:["About the game","Read","Video","Zoom game"],
@@ -41,7 +44,8 @@ const guides = {
  "zh-Hans":["游戏介绍","初学者","选择字母或将其拖到正确的方框中，组成单词。","手语","观察手势。点按图片将其放大，然后选择对应的字母或单词。","游戏设置"]
 } satisfies Record<ContentLanguage | 'it' | 'is' | 'uk',string[]>;
 
-export default function GameTools({language, onActiveChange, zoom, canTeach, launchEdition}: {
+export default function GameTools({language, onActiveChange, zoom, canTeach, launchEdition, onStart}: {
+ onStart?: (game:AboutStart)=>void;
  launchEdition?: boolean;
  language:ContentLanguage; onActiveChange:(active:boolean)=>void; zoom:()=>void; canTeach:boolean;
 }) {
@@ -49,9 +53,11 @@ export default function GameTools({language, onActiveChange, zoom, canTeach, lau
  const teacher = teacherInfo(language);
  const title = teacherText(language,"title");
  const opener = useRef<HTMLButtonElement | null>(null);
+ const [hub,setHub] = useState(false);
  const [article,setArticle] = useState<number|null>(null);
  const [intro,beginner,first,sign,gesture,settings] = guides[language] ?? guides.en;
- const game = language==="sv" ? aboutSwedishWordGame : aboutGame[language] ?? aboutGame.en;
+ // Swedish and English open AboutHub; the rows below belong to the other languages.
+ const game = aboutGame[language] ?? aboutGame.en;
  const short = (name:string, body:string) => ({name,copy:{title:name,back:game.back,intro:body,sections:[]}});
  const rows = [
    short(intro,game.intro),
@@ -63,11 +69,15 @@ export default function GameTools({language, onActiveChange, zoom, canTeach, lau
    {name:settings,copy:{...game,title:settings,sections:game.sections.slice(1,3)}}
  ];
  return <GameToolPanels onActiveChange={key=>onActiveChange(key!==null)}
-  about={{label:about,content:<Dialog.Root open={article!==null} onOpenChange={open=>{if(!open)setArticle(null)}}>
+  about={language==="sv" || language==="en" ? {label:about,onOpen:()=>{opener.current=document.activeElement as HTMLButtonElement;setHub(true)},
+   content:<Dialog.Root open={hub} onOpenChange={setHub}>{hub && <Suspense fallback={null}>
+    <AboutHub language={language} canTeach={canTeach} teacherLink={teacherPath(language,launchEdition)} onStart={onStart ?? (()=>setHub(false))}
+     onClose={()=>setHub(false)} onCloseAutoFocus={event=>{event.preventDefault();opener.current?.focus()}}/>
+   </Suspense>}</Dialog.Root>} : {label:about,content:<Dialog.Root open={article!==null} onOpenChange={open=>{if(!open)setArticle(null)}}>
    {rows.map(({name,copy},i)=><div key={i} className="flex flex-wrap items-center gap-2 border-t px-2 text-sm">
     <strong className="flex-1">{name}</strong>
     {copy && <button type="button" className="min-h-11 underline" aria-label={read+" "+name} data-guide-index={i} onClick={e=>{opener.current=e.currentTarget;setArticle(i)}}>{read}</button>}
-    {(i===0 || i===3) && <WordGameDemo language={language} soundPlay={i===3}><button type="button" className="min-h-11 underline" aria-label={video+" "+name}>{video}{i===0 && language!=="sv" ? " (SV)" : ""}</button></WordGameDemo>}
+    {(i===0 || i===3) && <WordGameDemo language={language} soundPlay={i===3}><button type="button" className="min-h-11 underline" aria-label={video+" "+name}>{video}{i===0 ? " (SV)" : ""}</button></WordGameDemo>}
     {copy===teacher && <Dialog.Root>
       <Dialog.Trigger asChild><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" (SV)"}>{video} (SV)</button></Dialog.Trigger>
       <Dialog.Portal><Dialog.Overlay className="game-about-overlay"/><Dialog.Content className="game-about-panel" aria-describedby={undefined}>

@@ -112,19 +112,6 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
  ]},
 };
 
-export const aboutSwedishWordGame: AboutGameCopy = {
- ...aboutGame.sv,
- sections: aboutGame.sv.sections.map(([heading, body]) => {
-  if (heading === 'Språk och ledtrådar') {
-   return [heading, 'Välj språk för orden och ledtrådarna var för sig. Tryck på Hör om du vill få ledtråden uppläst. Vilka röster som finns beror på din enhet.'];
-  }
-  if (heading === 'Läs och fortsätt') {
-   return ['Vill du leka med språkljud?', 'Välj Språklekar i kategorimenyn. Där kan du lyssna på ord, hitta rim och klappa stavelser.'];
-  }
-  return [heading, body];
- }),
-};
-
 export const aboutBornholmslek: Record<string, AboutGameCopy> = {
   "sv": {
     "title": "Om Språklekar",

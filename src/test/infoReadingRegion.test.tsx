@@ -4,12 +4,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { readFileSync } from 'node:fs';
 import { parse } from 'postcss';
+import '@/components/AboutHub'; // Loaded up front, so the lazy view opens at once in a slow test run.
 import GameTools from '@/components/GameTools';
 import { TeacherModeEntry } from '@/components/TeacherModeEntry';
 import HangmanGame from '@/components/HangmanGame';
-import { aboutGame, aboutSwedishWordGame } from '@/content/aboutGame';
+import { aboutGame } from '@/content/aboutGame';
 import { teacherInfo } from '@/content/aboutTeacher';
 import { teacherText } from '@/content/teacherLocale';
+import { aboutLabels, aboutPages, hasAboutPages } from '@/content/aboutPages';
 import { languageOptions } from '@/content/languages';
 import type { ContentLanguage } from '@/content/validation';
 
@@ -26,7 +28,7 @@ function About({ language }: { language: ContentLanguage }) {
 function openInformation(kind: 'game' | 'teacher', language: ContentLanguage) {
   if (kind === 'game') {
     render(<About language={language} />);
-    const copy = language === 'sv' ? aboutSwedishWordGame : aboutGame[language];
+    const copy = aboutGame[language];
     fireEvent.click(document.querySelector('button[aria-controls$="about-body"]')!);
     const opener = document.querySelector<HTMLButtonElement>('[data-guide-index="1"]')!;
     fireEvent.click(opener); return { copy, opener };
@@ -39,6 +41,22 @@ function openInformation(kind: 'game' | 'teacher', language: ContentLanguage) {
 
 describe.each(['game', 'teacher'] as const)('%s information reading surface', kind => {
   it.each(languageOptions.map(x => x.code))('exposes the unchanged article as a named tab stop in %s', async language => {
+    // Swedish and English have the view with cards; its article is the same kind of reading surface.
+    if (kind === 'game' && hasAboutPages(language)) {
+      const t = aboutLabels[language], title = t.pages.game[0], text = aboutPages[language].game;
+      render(<About language={language} />); fireEvent.click(screen.getByRole('button', { name: t.title }));
+      fireEvent.click(await screen.findByRole('button', { name: `${t.read}: ${title}` }, { timeout: 20000 }));
+      const dialog = screen.getByRole('dialog', { name: title }); expect(dialog).toHaveAttribute('lang', language);
+      const region = within(dialog).getByRole('region', { name: title }); expect(region).toHaveAttribute('tabindex', '0');
+      expect(region).toHaveTextContent(text.intro);
+      for (const [heading] of text.sections) expect(within(region).getByRole('heading', { name: heading })).toBeInTheDocument();
+      act(() => region.focus()); expect(region).toHaveFocus();
+      for (const key of ['PageDown', 'ArrowDown', 'End', ' ']) {
+        const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+        fireEvent(region, event); expect(event.defaultPrevented).toBe(false);
+      }
+      return;
+    }
     const { copy, opener } = openInformation(kind, language);
     const dialog = screen.getByRole('dialog', { name: copy.title });
     expect(dialog).toHaveAttribute('lang', language);
@@ -58,7 +76,7 @@ describe.each(['game', 'teacher'] as const)('%s information reading surface', ki
 });
 
 it('places the reading stop between close controls and leaves native reading keys available', () => {
-  const { copy } = openInformation('game', 'en'); const dialog = screen.getByRole('dialog');
+  const { copy } = openInformation('game', 'de'); const dialog = screen.getByRole('dialog');
   const region = within(dialog).getByRole('region', { name: copy.title });
   const [close, back] = within(dialog).getAllByRole('button', { name: copy.back });
   expect(close.compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -72,7 +90,7 @@ it('places the reading stop between close controls and leaves native reading key
 });
 
 it('returns from a focused article and reopens a fresh reading surface', async () => {
-  const { copy, opener } = openInformation('game', 'sv');
+  const { copy, opener } = openInformation('game', 'nb');
   const region = screen.getByRole('region', { name: copy.title }); region.scrollTop = 400;
   act(() => region.focus()); fireEvent.click(within(screen.getByRole('dialog')).getAllByRole('button', { name: copy.back })[1]);
   await waitFor(() => expect(opener).toHaveFocus()); fireEvent.click(opener);
@@ -80,23 +98,23 @@ it('returns from a focused article and reopens a fresh reading surface', async (
   expect(reopened.scrollTop).toBe(0); expect(screen.getByRole('heading', { name: copy.title })).toHaveFocus();
 });
 
-it('does not spend guesses while the article has focus in the actual game', () => {
+it('does not spend guesses while the article has focus in the actual game', async () => {
   localStorage.setItem('blomkampen.audioIntroSeen', '1');
   render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[
     { word: 'SOL', hint: 'En stjärna', category: 'Natur', difficulty: 'easy' },
   ]} /></MemoryRouter>);
   fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
   fireEvent.click(screen.getByRole('button',{name:'Om spelet'}));
-  fireEvent.click(screen.getByRole('button',{name:'Läs BLOMKAMPEN'}));
-  const region = screen.getByRole('region', { name: aboutSwedishWordGame.title }); act(() => region.focus());
-  fireEvent.keyDown(region, { key: 's' }); fireEvent.keyDown(region, { key: 'b' });
-  fireEvent.click(within(screen.getByRole('dialog')).getAllByRole('button', { name: aboutSwedishWordGame.back })[1]);
+  fireEvent.click(await screen.findByRole('button',{name:'Läs: '+aboutLabels.sv.pages.game[0]}, {timeout:20000}));
+  const heading = screen.getByRole('heading', { name: aboutLabels.sv.pages.game[0] }); expect(heading).toHaveFocus();
+  fireEvent.keyDown(heading, { key: 's' }); fireEvent.keyDown(heading, { key: 'b' });
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Stäng' }));
   expect(screen.getByRole('img', { name: 'Ord: dolt tecken, dolt tecken, dolt tecken' })).toBeInTheDocument();
   expect(screen.getByRole('img', { name: 'Fel: 0 / 6' })).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
   fireEvent.keyDown(window, { key: 's' });
   expect(screen.getByRole('img', { name: 'Ord: S, dolt tecken, dolt tecken' })).toBeInTheDocument();
-});
+}, 30000);
 
 it('preserves the existing independent article overflow surface', () => {
   const css = parse(readFileSync('src/index.css', 'utf8'));
