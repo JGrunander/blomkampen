@@ -1,0 +1,1285 @@
+{
+  "packageId": "F00-20261227",
+  "sourceCommit": "fe9f57f72fbd0507c47b822d7b65d6ab91bfa58e",
+  "buildInfo": "https://bkse.pages.dev/build-info.json",
+  "date": "2026-12-27",
+  "status": "draft-awaiting-Claude-recording",
+  "recordingTest": "Local Chromium launch failed because /usr/lib/chromium/chromium was missing. Cloud Chrome was available for play testing but exposed still screenshots at 1363×936, no real-time recording or native 1920×1080 capture. Ten-second recording could not start; no upscaled or stitched screenshot substitute made. Claude must record actual footage.",
+  "productionRules": [
+    "Before capture, use an isolated clean browser profile, 1280×720 CSS viewport and a native 1.5 device-pixel scale or a 1920×1080 equivalent verified tablet layout. Hide browser frame, notifications, accounts. Turn off all audio at capture; export no audio stream. Check actual native pixels and motion in a ten-second pilot, not mere conversion to 30 fps.",
+    "Record native 1920×1080, 30 fps; H.264 MP4 yuv420p faststart, <=15 MB each. Keep no-caption and caption versions in sync. Use two-second title over cold-open action. End with project/locale title and bkse.pages.dev. Use light caption plate, dark purple #3b0a5a, margin 25%, large enough at 360 CSS px, never cover target; if necessary reserve a narrow safe lower strip. Gentle 0.6–0.8 s zoom, click circle, quiet pointer, every result >=1.5 s. Edit out loading/menu searching.",
+    "Before each scene, prepare the stated example through ordinary live UI only. Random order means example words are targets, not guaranteed fixtures. Use New word/Next without recording until selected. If unavailable, choose verified equivalent with same pedagogical property and update narration, caption, scene data and VTT together. No synthetic recreation of a screen, no game code changes.",
+    "Screen capture with no voices or game sound. Narration scripts intended 120–135 spoken words per minute, with >=0.4 seconds air between scenes and approximately 25% spare time; do not make a narration faster to fit. Where actual timing differs, adjust scene boundaries and VTT before export.",
+    "Film 4: create example-only fictional documents (no school or personal data). Use the same ten words in document and form. Do not actually distribute links or send print jobs. Use actual QR and link only for demo. Test new link after edits and check old link remains the earlier version. In English, both word and clue language are English.",
+    "Actual screen observations: English heading BLOOMBATTLE; Language Play screenshot has Hear the sound and pointing-hand Next game. Swedish age label 7 år eller äldre; in teacher mode Dela ordlistan opens the QR screen, where Testa elevläget is found. English teacher labels confirmed Create a word list, Paste vocabulary, Add pasted words, Save word list, Share word list. Exact English pupil-test and copy labels, age-picker labels, zoom/difficulty and sharing variant labels must be checked before recording.",
+    "Voice playback failed in the cloud browser for Swedish rim/beginner and English sound instruction; verify sound on a recording-capable device before promising the Listen examples. Do not capture error text. Narration and captions are not proof that audio functions on all devices.",
+    "Review each finished record in three rounds: draft cut; hard review on 360px mobile and projection-size screen with five specific visual weaknesses per film; re-edit and score technical and factual accuracy. Do not grade recordings that do not exist. Current marks are editorial only, factual score 4 pending full recording verification; not ready to publish."
+  ],
+  "pasteLists": {
+    "sv": "apple = äpple\nbread = bröd\nwater = vatten\nmilk = mjölk\nchair = stol\ntable = bord\nbook = bok\nbag = väska\ndoor = dörr\nwindow = fönster",
+    "en": "apple = A fruit with red or green skin\nbread = Food baked from flour\nwater = A liquid we drink\nmilk = A white drink from a cow\nchair = Something to sit on with a back\ntable = Furniture with a flat top for eating\nbook = Pages bound together for reading\nbag = Something to carry things in\ndoor = Something you open to enter a room\nwindow = Glass that lets light into a room"
+  },
+  "exampleFallbacks": [
+    "SV game: if PONNY unavailable, use any verified easy animal with a repeated letter, e.g. KATT if present; choose a repeated correct letter first, a genuinely absent letter second and remaining unique letters; adapt script. BATTERI was genuinely tested but is not an animal, so only use as verification evidence, not planned film.",
+    "EN game: if OTTER unavailable, choose actual animal with exactly two occurrences; adjust letter and script, not a fictional screen.",
+    "SV rim/syllables/initial and EN rain-bow/cat/hat/sun/sock are pedagogically valid candidates, not claimed current fixtures. Record only examples verified in live game; preflight other response choices and real correct answer. English shower round was tested (Football wrong, Shower correct).",
+    "The Swedish language-play buttons vary by activity (Hör ordet and others); use actual blue listening control. If a number-task control is not as expected, frame the actual correct numeric choice and show its real feedback."
+  ],
+  "deliverablesPerFilm": [
+    "blomkampen-<namn>-<sv|en>.mp4",
+    "blomkampen-<namn>-<sv|en>-ren.mp4",
+    "blomkampen-<namn>-<sv|en>.vtt",
+    "blomkampen-<namn>-<sv|en>.webp (1280×720)",
+    "scener.json actual times, narration and caption",
+    "manifest.json exact filenames, byte size, duration, SHA-256, record date, build-info commit"
+  ],
+  "films": [
+    {
+      "film": "spela",
+      "language": "sv",
+      "duration": 72,
+      "review": [
+        {
+          "weakness": "Start med logga",
+          "change": "Cold open med dubbelt N."
+        },
+        {
+          "weakness": "Slumpord svårt att följa",
+          "change": "Förbered PONNY eller reserv enligt förprov."
+        },
+        {
+          "weakness": "Fel visades för snabbt",
+          "change": "Minst två sekunder på blomma och räknare."
+        },
+        {
+          "weakness": "Otydligt hur kategori väljs",
+          "change": "Exakt menykedja och kort klipp."
+        },
+        {
+          "weakness": "För mycket röst i bild",
+          "change": "Korta kompletterande textrader, vänta på resultat."
+        }
+      ],
+      "ratings": {
+        "accuracy": 4,
+        "beginnerCanAct": 5,
+        "naturalLanguage": 5,
+        "warmConcrete": 5,
+        "visualReadability": null
+      },
+      "ratingsNote": "Editorial storyboard assessment only; no film or sound verification. Visual/technical rating pending actual recorded output."
+    },
+    {
+      "film": "spraklekar",
+      "language": "sv",
+      "duration": 73,
+      "review": [
+        {
+          "weakness": "Språklekar kallades gammalt namn",
+          "change": "Aktuellt namn i titel och meny."
+        },
+        {
+          "weakness": "Start gav ingen visuell framgång",
+          "change": "Grön bild som cold open."
+        },
+        {
+          "weakness": "Rimfel skulle vara skrämmande",
+          "change": "Lugnt fel, repris och rätt."
+        },
+        {
+          "weakness": "Stavelsebegrepp abstrakt",
+          "change": "Banan och två klappar."
+        },
+        {
+          "weakness": "Randomisering kan ge annat ord",
+          "change": "Förbered faktisk uppgift och justera repliker efter verifierad fråga."
+        }
+      ],
+      "ratings": {
+        "accuracy": 4,
+        "beginnerCanAct": 5,
+        "naturalLanguage": 5,
+        "warmConcrete": 5,
+        "visualReadability": null
+      },
+      "ratingsNote": "Editorial storyboard assessment only; no film or sound verification. Visual/technical rating pending actual recorded output."
+    },
+    {
+      "film": "lararlage",
+      "language": "sv",
+      "duration": 72,
+      "review": [
+        {
+          "weakness": "Menyrundtur utan mål",
+          "change": "QR-resultat först, konkret egen lista."
+        },
+        {
+          "weakness": "Ingen verklig elevvy",
+          "change": "Visar Testa elevläget i ny flik."
+        },
+        {
+          "weakness": "Blandade språk och svårighet",
+          "change": "Skilda kontroller och spara."
+        },
+        {
+          "weakness": "Konto/resultat förbisågs",
+          "change": "Säger vad eleven behöver och inte registreras."
+        },
+        {
+          "weakness": "Sparande saknade praktisk åtgärd",
+          "change": "Visar export och import."
+        }
+      ],
+      "ratings": {
+        "accuracy": 4,
+        "beginnerCanAct": 5,
+        "naturalLanguage": 5,
+        "warmConcrete": 5,
+        "visualReadability": null
+      },
+      "ratingsNote": "Editorial storyboard assessment only; no film or sound verification. Visual/technical rating pending actual recorded output."
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "duration": 114,
+      "review": [
+        {
+          "weakness": "Läraren behövde se resultat tidigt",
+          "change": "QR med tio ord först."
+        },
+        {
+          "weakness": "Klistring beskrevs utan data",
+          "change": "Tio rader och import exakt som provat."
+        },
+        {
+          "weakness": "Delningstest låg före delningsvy",
+          "change": "Öppnar Dela ordlistan utan att distribuera, testar innan länk delas."
+        },
+        {
+          "weakness": "Skriv ut kunde ge riktig utskrift",
+          "change": "Visar knappen utan att skriva ut."
+        },
+        {
+          "weakness": "Ändrad lista påstods uppdatera länken",
+          "change": "Visar ny länk och förklarar ögonblicksbild."
+        }
+      ],
+      "ratings": {
+        "accuracy": 4,
+        "beginnerCanAct": 5,
+        "naturalLanguage": 5,
+        "warmConcrete": 5,
+        "visualReadability": null
+      },
+      "ratingsNote": "Editorial storyboard assessment only; no film or sound verification. Visual/technical rating pending actual recorded output."
+    },
+    {
+      "film": "spela",
+      "language": "en",
+      "duration": 72,
+      "review": [
+        {
+          "weakness": "English word translated from Swedish",
+          "change": "Native OTTER example with two Ts."
+        },
+        {
+          "weakness": "Overlong intro",
+          "change": "Action cold open."
+        },
+        {
+          "weakness": "Wrong guess abrupt",
+          "change": "Two-second pause and positive next action."
+        },
+        {
+          "weakness": "Age label assumed",
+          "change": "Require exact live confirmation before capture."
+        },
+        {
+          "weakness": "Menu tour distracted",
+          "change": "One topic and level only."
+        }
+      ],
+      "ratings": {
+        "accuracy": 4,
+        "beginnerCanAct": 5,
+        "naturalLanguage": 5,
+        "warmConcrete": 5,
+        "visualReadability": null
+      },
+      "ratingsNote": "Editorial storyboard assessment only; no film or sound verification. Visual/technical rating pending actual recorded output."
+    },
+    {
+      "film": "spraklekar",
+      "language": "en",
+      "duration": 73,
+      "review": [
+        {
+          "weakness": "Translated rhyme incompatible",
+          "change": "CAT/HAT English rhyme."
+        },
+        {
+          "weakness": "First seconds too abstract",
+          "change": "Successful picture visible immediately."
+        },
+        {
+          "weakness": "Mistake lacked recovery",
+          "change": "Actual wrong, listen again, correct."
+        },
+        {
+          "weakness": "Sounds might not play in recorder",
+          "change": "Audio muted but action and caption remain; preflight sound source."
+        },
+        {
+          "weakness": "Language Play name inconsistent",
+          "change": "Uses live heading and category labels."
+        }
+      ],
+      "ratings": {
+        "accuracy": 4,
+        "beginnerCanAct": 5,
+        "naturalLanguage": 5,
+        "warmConcrete": 5,
+        "visualReadability": null
+      },
+      "ratingsNote": "Editorial storyboard assessment only; no film or sound verification. Visual/technical rating pending actual recorded output."
+    },
+    {
+      "film": "lararlage",
+      "language": "en",
+      "duration": 72,
+      "review": [
+        {
+          "weakness": "Teacher mode sounded technical",
+          "change": "A specific activity and successful result."
+        },
+        {
+          "weakness": "Existing vs own words unclear",
+          "change": "Show paste and mention existing vocabulary."
+        },
+        {
+          "weakness": "No distinction between local and online",
+          "change": "Explicit device storage."
+        },
+        {
+          "weakness": "No pupil perspective",
+          "change": "Open actual pupil view."
+        },
+        {
+          "weakness": "English sentence rhythm too Swedish",
+          "change": "Uses pupils, straight away, and natural concise verbs."
+        }
+      ],
+      "ratings": {
+        "accuracy": 4,
+        "beginnerCanAct": 5,
+        "naturalLanguage": 5,
+        "warmConcrete": 5,
+        "visualReadability": null
+      },
+      "ratingsNote": "Editorial storyboard assessment only; no film or sound verification. Visual/technical rating pending actual recorded output."
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "duration": 114,
+      "review": [
+        {
+          "weakness": "Swedish translation inappropriate to audience",
+          "change": "Ten English spelling words and English definitions."
+        },
+        {
+          "weakness": "No full paste operation",
+          "change": "Show ten lines and verified resulting count."
+        },
+        {
+          "weakness": "Unclear pupil flow",
+          "change": "Separate clean tablet context and no sign-in."
+        },
+        {
+          "weakness": "Link edits could be misleading",
+          "change": "Revised clue and new copy link."
+        },
+        {
+          "weakness": "First draft clue revealed answer",
+          "change": "Replace with fruit core/seeds, no answer root."
+        }
+      ],
+      "ratings": {
+        "accuracy": 4,
+        "beginnerCanAct": 5,
+        "naturalLanguage": 5,
+        "warmConcrete": 5,
+        "visualReadability": null
+      },
+      "ratingsNote": "Editorial storyboard assessment only; no film or sound verification. Visual/technical rating pending actual recorded output."
+    }
+  ],
+  "scenes": [
+    {
+      "film": "spela",
+      "language": "sv",
+      "scene": 1,
+      "start": 0,
+      "end": 5,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Blomkampen spelplan; ponnyord med två N fyllda",
+      "action": "Förhandsklipp från scen 4 (använd samma tagning): visa N N och en glad blomma. Titel 0–2 s, sedan öppningsbild. Håll resultat 2 s.",
+      "narration": "Kan du hitta ordet?",
+      "caption": "Så spelar du Blomkampen",
+      "narrationWords": 4,
+      "speechSecondsAt130Wpm": 1.85,
+      "airSeconds": 3.15
+    },
+    {
+      "film": "spela",
+      "language": "sv",
+      "scene": 2,
+      "start": 5,
+      "end": 13,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Startrutan Hur gammal är du?",
+      "action": "Ny ren session. Klicka 7 år eller äldre, vänta 0,7 s; klicka Blomkampen Lätt. Klipp till förberedd spelplan. Håll 1,5 s.",
+      "narration": "Välj din ålder och börja med ett lätt ord. Här kommer ledtråden.",
+      "caption": "Välj 7 år eller äldre",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 2.46
+    },
+    {
+      "film": "spela",
+      "language": "sv",
+      "scene": 3,
+      "start": 13,
+      "end": 24,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Djur, lätt ord PONNY; ledtrådsruta och Hör",
+      "action": "Förbered Djur, Lätt, Tydliga, normal 6 fel; sök upp PONNY genom Nytt ord före tagning. Zooma 0,7 s på aktuell ledtråd; klicka Hör; håll 3 s, zooma ut.",
+      "narration": "Läs ledtråden. Du kan också trycka på den blå knappen och lyssna. Vilket djur kan det vara?",
+      "caption": "Läs eller lyssna",
+      "narrationWords": 17,
+      "speechSecondsAt130Wpm": 7.85,
+      "airSeconds": 3.15
+    },
+    {
+      "film": "spela",
+      "language": "sv",
+      "scene": 4,
+      "start": 24,
+      "end": 34,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Bokstavsrutor och skärmtangentbord",
+      "action": "Klicka N en gång; håll båda N-rutor minst 2 s. Zooma från vald knapp till ordet på 0,7 s.",
+      "narration": "Jag provar N. Titta, bokstaven finns på två platser och båda fylls i på en gång.",
+      "caption": "En bokstav, två platser",
+      "narrationWords": 16,
+      "speechSecondsAt130Wpm": 7.38,
+      "airSeconds": 2.62
+    },
+    {
+      "film": "spela",
+      "language": "sv",
+      "scene": 5,
+      "start": 34,
+      "end": 43,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Blomma, FEL och bokstav Z",
+      "action": "Klicka Z; visa FEL 1/6 och förändrad blomma minst 2 s; pekaren stannar.",
+      "narration": "Z finns inte i ordet. Det gör inget. Jag provar en annan bokstav.",
+      "caption": "Fel? Prova igen",
+      "narrationWords": 13,
+      "speechSecondsAt130Wpm": 6,
+      "airSeconds": 3
+    },
+    {
+      "film": "spela",
+      "language": "sv",
+      "scene": 6,
+      "start": 43,
+      "end": 54,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Bokstavsrutor och resultat",
+      "action": "Klicka P, O, Y med 0,8 s mellan; håll resultat BRA JOBBAT med PONNY 2,5 s; klicka Nästa.",
+      "narration": "P, O och Y passar också. Nu kan jag läsa hela ordet. Jag är redo för nästa.",
+      "caption": "Ordet är klart",
+      "narrationWords": 17,
+      "speechSecondsAt130Wpm": 7.85,
+      "airSeconds": 3.15
+    },
+    {
+      "film": "spela",
+      "language": "sv",
+      "scene": 7,
+      "start": 54,
+      "end": 65,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Spelinställningar → Djur, Ändra svårighetsgrad",
+      "action": "Klicka orange meny, spelväljare, Välj en kategori inom Alla ord, Teman, Djur, Träna på valda kategorier. Klipp väntan. Öppna Ändra svårighetsgrad, välj Medel och Spela; visa spelplan 1,5 s.",
+      "narration": "Vill du träna på djur? Välj Djur i spelinställningarna. Du kan också välja en annan svårighetsgrad.",
+      "caption": "Välj kategori och nivå",
+      "narrationWords": 16,
+      "speechSecondsAt130Wpm": 7.38,
+      "airSeconds": 3.62
+    },
+    {
+      "film": "spela",
+      "language": "sv",
+      "scene": 8,
+      "start": 65,
+      "end": 72,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Nytt ord på spelplan, avslut",
+      "action": "Full spelplan 2 s; lägg slutrad nederst under sista 3 s: Blomkampen • bkse.pages.dev. Ingen störande logga.",
+      "narration": "Nu är det din tur. Vilken bokstav vill du prova först?",
+      "caption": "Nu är det din tur",
+      "narrationWords": 11,
+      "speechSecondsAt130Wpm": 5.08,
+      "airSeconds": 1.92
+    },
+    {
+      "film": "spraklekar",
+      "language": "sv",
+      "scene": 1,
+      "start": 0,
+      "end": 5,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Språklekar, en rätt bild efter ljuduppgift",
+      "action": "Cold open från scen 3 med grön bild och glad blomma. Titel 0–2 s. Håll svaret.",
+      "narration": "Lyssna, titta och välj.",
+      "caption": "Så leker du Språklekar",
+      "narrationWords": 4,
+      "speechSecondsAt130Wpm": 1.85,
+      "airSeconds": 3.15
+    },
+    {
+      "film": "spraklekar",
+      "language": "sv",
+      "scene": 2,
+      "start": 5,
+      "end": 13,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Hur gammal är du?",
+      "action": "Klicka Under 7 år, vänta 0,7 s; Språklekar. Klipp till ljudövning som förberetts via kategori.",
+      "narration": "Välj under sju år och Språklekar. Lyssna, titta och välj.",
+      "caption": "Välj Språklekar",
+      "narrationWords": 10,
+      "speechSecondsAt130Wpm": 4.62,
+      "airSeconds": 3.38
+    },
+    {
+      "film": "spraklekar",
+      "language": "sv",
+      "scene": 3,
+      "start": 13,
+      "end": 24,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Lyssna på ljud; tre tydliga bilder",
+      "action": "Förbered hundljud med hund och två olika djur (eller faktisk verifierad motsvarighet). Klicka blå Hör-knapp; håll 3 s; klicka hundbild, håll grön markering/facit 2 s.",
+      "narration": "Vad är det som låter? Lyssna på ljudet. Jag hör en hund och väljer bilden av hunden.",
+      "caption": "Lyssna och välj bild",
+      "narrationWords": 17,
+      "speechSecondsAt130Wpm": 7.85,
+      "airSeconds": 3.15
+    },
+    {
+      "film": "spraklekar",
+      "language": "sv",
+      "scene": 4,
+      "start": 24,
+      "end": 38,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Hitta rim, hela uppgiften",
+      "action": "Spelinställningar → Välj träning → Hitta rim; förbered frågeord MUS, svar HUS plus två icke-rim. Klicka Hör ordet; klicka tydligt fel svar, håll 2 s; lyssna igen och välj HUS, håll 2 s.",
+      "narration": "Nu letar jag efter ett rim. Mus och hus låter lika på slutet. Först valde jag fel, men får försöka igen.",
+      "caption": "Fel? Lyssna och prova igen",
+      "narrationWords": 21,
+      "speechSecondsAt130Wpm": 9.69,
+      "airSeconds": 4.31
+    },
+    {
+      "film": "spraklekar",
+      "language": "sv",
+      "scene": 5,
+      "start": 38,
+      "end": 49,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Klappa stavelser",
+      "action": "Byt via Välj träning till Klappa stavelser. Förbered banan, klicka Hör; visa uppgiften 2 s; klicka 2, håll facit 2 s.",
+      "narration": "Ba-nan. Jag klappar två gånger. Det är två stavelser, alltså två delar som jag kan klappa till.",
+      "caption": "Klappa och räkna",
+      "narrationWords": 17,
+      "speechSecondsAt130Wpm": 7.85,
+      "airSeconds": 3.15
+    },
+    {
+      "film": "spraklekar",
+      "language": "sv",
+      "scene": 6,
+      "start": 49,
+      "end": 58,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Första ljudet",
+      "action": "Byt till Första ljudet; förbered sol och säl som rätt par eller faktisk motsvarighet. Klicka Hör, välj rätt bild, håll 2 s.",
+      "narration": "Vilket ord börjar som sol? Säl börjar likadant. Jag väljer sälen.",
+      "caption": "Hitta samma första ljud",
+      "narrationWords": 11,
+      "speechSecondsAt130Wpm": 5.08,
+      "airSeconds": 3.92
+    },
+    {
+      "film": "spraklekar",
+      "language": "sv",
+      "scene": 7,
+      "start": 58,
+      "end": 66,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Välj träning",
+      "action": "Klicka orange meny, Välj träning. Visa flera övningar markerade eller Språklekar för blandning. Avsluta på ny uppgift.",
+      "narration": "Välj en lek eller blanda flera. Börja med en du tycker om.",
+      "caption": "Välj vad du vill leka",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 2.46
+    },
+    {
+      "film": "spraklekar",
+      "language": "sv",
+      "scene": 8,
+      "start": 66,
+      "end": 73,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Ny uppgift, full spelplan",
+      "action": "Håll frågan, blå knapp och svarsbilder 3 s; slutrad Blomkampen • bkse.pages.dev 3 s.",
+      "narration": "Nu är det din tur. Lyssna och välj en bild.",
+      "caption": "Nu är det din tur",
+      "narrationWords": 10,
+      "speechSecondsAt130Wpm": 4.62,
+      "airSeconds": 2.38
+    },
+    {
+      "film": "lararlage",
+      "language": "sv",
+      "scene": 1,
+      "start": 0,
+      "end": 5,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Dela ordlistan med QR och testlänk",
+      "action": "Cold open från provlistans delningsvy; visa QR 2 s, titel 0–2 s. Ingen riktig klassdata.",
+      "narration": "Dina ord blir klassens övning.",
+      "caption": "Kom igång med Lärarläget",
+      "narrationWords": 5,
+      "speechSecondsAt130Wpm": 2.31,
+      "airSeconds": 2.69
+    },
+    {
+      "film": "lararlage",
+      "language": "sv",
+      "scene": 2,
+      "start": 5,
+      "end": 14,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Huvudspel, orange Spelinställningar",
+      "action": "Klicka Spelinställningar → Lärarläge → Öppna lärarläget. Klipp bort sidladdning; håll rubrik 2 s.",
+      "narration": "Öppna spelinställningarna och välj Lärarläge. Här anpassar du orden för din klass.",
+      "caption": "Öppna Lärarläge",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 3.46
+    },
+    {
+      "film": "lararlage",
+      "language": "sv",
+      "scene": 3,
+      "start": 14,
+      "end": 24,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Mina ordlistor och Skapa ordlista",
+      "action": "Visa tom eller fiktiv lista. Klicka Skapa ordlista, fyll Ordlistans namn 'Övningsord'. Visa formulär, håll 2 s.",
+      "narration": "Ge listan ett eget namn så hittar du den enkelt nästa gång.",
+      "caption": "Skapa eller återanvänd lista",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 4.46
+    },
+    {
+      "film": "lararlage",
+      "language": "sv",
+      "scene": 4,
+      "start": 24,
+      "end": 37,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Ord på, Ledtrådar på, sök och Klistra in glosor",
+      "action": "Välj Svenska/Svenska; sök 'sol' och lägg till verifierad träff, eller klistra in 'sol = Stjärnan som lyser på dagen'. Klicka Lägg in glosorna, håll Glosor (1) 2 s.",
+      "narration": "Välj språk för ord och ledtrådar. Hämta ord från spelet eller lägg in egna. Granska ledtråden innan du delar.",
+      "caption": "Välj ord och ledtrådar",
+      "narrationWords": 19,
+      "speechSecondsAt130Wpm": 8.77,
+      "airSeconds": 4.23
+    },
+    {
+      "film": "lararlage",
+      "language": "sv",
+      "scene": 5,
+      "start": 37,
+      "end": 50,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Tillåtna felsvar och Ledtrådarnas svårighetsgrad",
+      "action": "Scrolla så båda kontrollerna syns; välj 6, Lätta ledtrådar. Visa låsalternativ och Spara ordlistan, klicka Spara ordlistan. Håll bekräftelse 2 s.",
+      "narration": "Välj hur många fel eleven får göra och hur tydliga ledtrådarna ska vara. Spara sedan listan på enheten.",
+      "caption": "Anpassa och spara",
+      "narrationWords": 18,
+      "speechSecondsAt130Wpm": 8.31,
+      "airSeconds": 4.69
+    },
+    {
+      "film": "lararlage",
+      "language": "sv",
+      "scene": 6,
+      "start": 50,
+      "end": 62,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Dela ordlistan, QR och Testa elevläget",
+      "action": "Från listan klicka Dela ordlistan. Klicka Testa elevläget, klipp till ny flik och håll en ledtråd 2 s; åter till QR. Visa Kopiera elevlänk.",
+      "narration": "Prova själv i elevläget. Dela sedan länken eller QR-koden. Eleverna behöver inget konto och spelet sparar inte deras resultat.",
+      "caption": "Testa före delning",
+      "narrationWords": 19,
+      "speechSecondsAt130Wpm": 8.77,
+      "airSeconds": 3.23
+    },
+    {
+      "film": "lararlage",
+      "language": "sv",
+      "scene": 7,
+      "start": 62,
+      "end": 72,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Mina ordlistor med säkerhetskopia",
+      "action": "Klicka Mina ordlistor; zooma in på Importera säkerhetskopia och Exportera säkerhetskopia 0,7 s. Håll 2 s. Slutrad adress 3 s.",
+      "narration": "Listorna finns på din enhet. Exportera en säkerhetskopia om du vill flytta dem.",
+      "caption": "Spara en säkerhetskopia",
+      "narrationWords": 13,
+      "speechSecondsAt130Wpm": 6,
+      "airSeconds": 4
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 1,
+      "start": 0,
+      "end": 5,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: QR för särskild ordlista med Glosor (10)",
+      "action": "Cold open från scen 7; titel 0–2 s, visa QR och Glosor (10) 3 s.",
+      "narration": "Gör glosorna spelbara.",
+      "caption": "Veckans glosor",
+      "narrationWords": 3,
+      "speechSecondsAt130Wpm": 1.38,
+      "airSeconds": 3.62
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 2,
+      "start": 5,
+      "end": 13,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Lokalt fiktivt dokument, tio rader",
+      "action": "Visa ren dokumentyta utan namn. Markera exakt tio rader; kopiera. Inget appchrome.",
+      "narration": "Jag har tio engelska ord med svensk översättning. Jag kopierar hela listan.",
+      "caption": "Kopiera glosorna",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 2.46
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 3,
+      "start": 13,
+      "end": 24,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Lärarläge, Skapa ordlista och språk",
+      "action": "Öppna från Spelinställningar → Lärarläge → Öppna lärarläget; klipp laddning; Skapa ordlista; fyll Veckans glosor; Ord på English och Ledtrådar på Svenska.",
+      "narration": "Skapa en ordlista och ge den ett namn. Eleverna ska hitta engelska ord med svenska ledtrådar.",
+      "caption": "Skapa Veckans glosor",
+      "narrationWords": 16,
+      "speechSecondsAt130Wpm": 7.38,
+      "airSeconds": 3.62
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 4,
+      "start": 24,
+      "end": 39,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Klistra in glosor, Lägg in glosorna",
+      "action": "Zooma 0,7 s på Klistra in glosor. Klistra alla tio rader från förberedd lista. Håll 2 s; klicka Lägg in glosorna. Zooma ut 0,7 s till Glosor (10), håll 2 s.",
+      "narration": "Klistra in alla rader på en gång. Översättningen står efter ett likhetstecken. Ett tryck lägger in hela listan. Nu kan jag kontrollera den.",
+      "caption": "Klistra in alla på en gång",
+      "narrationWords": 23,
+      "speechSecondsAt130Wpm": 10.62,
+      "airSeconds": 4.38
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 5,
+      "start": 39,
+      "end": 50,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Glosor (10), första raden apple",
+      "action": "Zooma på apple, kontrollera 'äpple'. Skriv 'En frukt som kan vara röd eller grön' i Lätta ledtrådar. Håll ändringen 2 s.",
+      "narration": "Jag kontrollerar stavning och betydelse. Här ändrar jag ledtråden så den blir tydligare.",
+      "caption": "Kontrollera och anpassa ledtråden",
+      "narrationWords": 13,
+      "speechSecondsAt130Wpm": 6,
+      "airSeconds": 5
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 6,
+      "start": 50,
+      "end": 60,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Tillåtna felsvar och Ledtrådarnas svårighetsgrad",
+      "action": "Scrolla till inställningarna. Välj 6, Lätta ledtrådar; visa valen 2 s. Klicka Spara ordlistan; håll bekräftelse.",
+      "narration": "Jag väljer sex tillåtna fel och lätta ledtrådar. Sedan sparar jag listan.",
+      "caption": "Sex fel, lätta ledtrådar",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 4.46
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 7,
+      "start": 60,
+      "end": 72,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Dela ordlistan och Testa elevläget",
+      "action": "Klicka Dela ordlistan. Klicka Testa elevläget; visa elevflikens ledtråd och bokstäver, lös valt ord eller visa två rätta bokstäver, håll resultat 2 s.",
+      "narration": "Innan jag skickar länken provar jag själv. Nu ser jag samma ledtråd och bokstäver som en elev får.",
+      "caption": "Testa elevläget först",
+      "narrationWords": 18,
+      "speechSecondsAt130Wpm": 8.31,
+      "airSeconds": 3.69
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 8,
+      "start": 72,
+      "end": 84,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: QR-vy och Kopiera elevlänk",
+      "action": "Återgå till lärarflik, visa QR 2 s; visa Skriv ut och Ladda ner QR-kod utan att skicka till skrivare. Klicka Kopiera elevlänk, håll bekräftelse 2 s.",
+      "narration": "Visa QR-koden på storbild eller skriv ut den. Jag kopierar också elevlänken till klassens vanliga uppgifter.",
+      "caption": "Visa QR-koden eller kopiera länken",
+      "narrationWords": 16,
+      "speechSecondsAt130Wpm": 7.38,
+      "airSeconds": 4.62
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 9,
+      "start": 84,
+      "end": 94,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Separat surfplattevy, elevlänk",
+      "action": "Öppna kopierad URL i ny ren surfplattekontext, dölj adressfält. Visa ord direkt utan inloggning; välj korrekta bokstäver, håll 2 s.",
+      "narration": "Eleven öppnar länken på surfplattan och kan spela direkt. Varken elevkonto eller inloggning behövs.",
+      "caption": "Eleven spelar direkt",
+      "narrationWords": 14,
+      "speechSecondsAt130Wpm": 6.46,
+      "airSeconds": 3.54
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 10,
+      "start": 94,
+      "end": 106,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Mina ordlistor → Redigera → Dela ordlistan",
+      "action": "Till läraren, Mina ordlistor → Redigera Veckans glosor; ändra apple-ledtråden till 'Äpple'. Spara ordlistan, Dela ordlistan, Kopiera elevlänk. Håll bekräftelsen 2 s.",
+      "narration": "När jag rättar en ledtråd behöver klassen en ny länk. Den gamla innehåller tidigare version.",
+      "caption": "Ändrat listan? Dela ny länk",
+      "narrationWords": 15,
+      "speechSecondsAt130Wpm": 6.92,
+      "airSeconds": 5.08
+    },
+    {
+      "film": "glosor",
+      "language": "sv",
+      "scene": 11,
+      "start": 106,
+      "end": 114,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Mina ordlistor, Veckans glosor",
+      "action": "Visa listan och exportmöjlighet. Håll minst 2 s; slutrad Blomkampen • bkse.pages.dev de sista 3 s.",
+      "narration": "Listan finns kvar på enheten. Nu kan klassen öva inför nästa glosförhör.",
+      "caption": "Klart för nästa glosförhör",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 2.46
+    },
+    {
+      "film": "spela",
+      "language": "en",
+      "scene": 1,
+      "start": 0,
+      "end": 5,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Bloombattle board, OTTER with two Ts",
+      "action": "Cold open from scene 4; hold two revealed Ts. Title 0–2 seconds, keep the board visible.",
+      "narration": "Can you find the word?",
+      "caption": "How to play Bloombattle",
+      "narrationWords": 5,
+      "speechSecondsAt130Wpm": 2.31,
+      "airSeconds": 2.69
+    },
+    {
+      "film": "spela",
+      "language": "en",
+      "scene": 2,
+      "start": 5,
+      "end": 13,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Age picker",
+      "action": "Choose the age option for seven and over; select the easy game. Verify exact labels at capture. Cut load time, hold board 1.5 s.",
+      "narration": "Choose your age and an easy game. A clue appears.",
+      "caption": "Choose the easy game",
+      "narrationWords": 10,
+      "speechSecondsAt130Wpm": 4.62,
+      "airSeconds": 3.38
+    },
+    {
+      "film": "spela",
+      "language": "en",
+      "scene": 3,
+      "start": 13,
+      "end": 24,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Animals, OTTER and clue",
+      "action": "Prepare Animals, easy, clear clues and six mistakes. Find verified OTTER before capture; zoom 0.7 s to clue, press blue Listen button, hold 3 s.",
+      "narration": "Read the clue or press the blue button to hear it. Think of an animal that fits.",
+      "caption": "Read or listen",
+      "narrationWords": 17,
+      "speechSecondsAt130Wpm": 7.85,
+      "airSeconds": 3.15
+    },
+    {
+      "film": "spela",
+      "language": "en",
+      "scene": 4,
+      "start": 24,
+      "end": 34,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Letter tiles and T key",
+      "action": "Tap T once, hold two Ts 2 s; gentle zoom to revealed word.",
+      "narration": "I'll try T. Both Ts appear at once. One guess can fill more than one space.",
+      "caption": "One letter, two spaces",
+      "narrationWords": 16,
+      "speechSecondsAt130Wpm": 7.38,
+      "airSeconds": 2.62
+    },
+    {
+      "film": "spela",
+      "language": "en",
+      "scene": 5,
+      "start": 34,
+      "end": 43,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Flower and Wrong counter",
+      "action": "Tap Z; hold changed flower and Wrong 1/6 for 2 s.",
+      "narration": "No Z this time. That's all right. I'll try a different letter.",
+      "caption": "Mistake? Have another go",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 3.46
+    },
+    {
+      "film": "spela",
+      "language": "en",
+      "scene": 6,
+      "start": 43,
+      "end": 54,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Completed animal word",
+      "action": "Tap O, E, R at 0.8 s intervals. Hold correct answer panel 2.5 s; press Next.",
+      "narration": "O, E and R finish the word. It's otter. Let's try the next clue.",
+      "caption": "You've found the word",
+      "narrationWords": 14,
+      "speechSecondsAt130Wpm": 6.46,
+      "airSeconds": 4.54
+    },
+    {
+      "film": "spela",
+      "language": "en",
+      "scene": 7,
+      "start": 54,
+      "end": 65,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Game settings and categories",
+      "action": "Open Game settings → game picker → Choose one or more categories → topic Animals → practise selected categories. Open Change difficulty, choose next level, confirm; cut waits and hold board.",
+      "narration": "Choose Animals in Game settings. Change the difficulty when you're ready for a challenge.",
+      "caption": "Choose a topic and level",
+      "narrationWords": 14,
+      "speechSecondsAt130Wpm": 6.46,
+      "airSeconds": 4.54
+    },
+    {
+      "film": "spela",
+      "language": "en",
+      "scene": 8,
+      "start": 65,
+      "end": 72,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: New board",
+      "action": "Hold new clue and keyboard, end card overlay 3 s: Bloombattle • bkse.pages.dev.",
+      "narration": "Now it's your turn. Which letter will you choose first?",
+      "caption": "Now it's your turn",
+      "narrationWords": 10,
+      "speechSecondsAt130Wpm": 4.62,
+      "airSeconds": 2.38
+    },
+    {
+      "film": "spraklekar",
+      "language": "en",
+      "scene": 1,
+      "start": 0,
+      "end": 5,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Language Play with correct image",
+      "action": "Cold open from scene 3; green image and smiling flower, title 0–2 s.",
+      "narration": "Play with words before you can read.",
+      "caption": "How to play Language Play",
+      "narrationWords": 7,
+      "speechSecondsAt130Wpm": 3.23,
+      "airSeconds": 1.77
+    },
+    {
+      "film": "spraklekar",
+      "language": "en",
+      "scene": 2,
+      "start": 5,
+      "end": 13,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Age picker and Language Play",
+      "action": "Choose under-seven option, then Language Play; confirm exact current text; cut to prepared sound activity.",
+      "narration": "Choose Language Play. Listen, look at the pictures and tap your answer.",
+      "caption": "Choose Language Play",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 2.46
+    },
+    {
+      "film": "spraklekar",
+      "language": "en",
+      "scene": 3,
+      "start": 13,
+      "end": 24,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Recognise sounds; verified shower/football/pigeon prompt",
+      "action": "Prepare actual shower round if available; Hear the sound, hold 3 s; tap Shower, hold Correct! and green picture 2 s. Use alternate confirmed sound if needed.",
+      "narration": "What is making that sound? I can hear a shower, so I choose that picture.",
+      "caption": "Listen and choose",
+      "narrationWords": 15,
+      "speechSecondsAt130Wpm": 6.92,
+      "airSeconds": 4.08
+    },
+    {
+      "film": "spraklekar",
+      "language": "en",
+      "scene": 4,
+      "start": 24,
+      "end": 38,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Find rhymes",
+      "action": "Game settings → game picker → Choose a category in Sound games → Find rhymes → Practise selected categories. Prepare CAT as prompt with HAT and non-rhymes. Tap listen, wrong picture, hold 2 s, listen again, tap HAT, hold 2 s.",
+      "narration": "Cat and hat sound alike at the end. I chose the wrong picture first, but I can listen and have another go.",
+      "caption": "Have another go",
+      "narrationWords": 22,
+      "speechSecondsAt130Wpm": 10.15,
+      "airSeconds": 3.85
+    },
+    {
+      "film": "spraklekar",
+      "language": "en",
+      "scene": 5,
+      "start": 38,
+      "end": 49,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Clap syllables",
+      "action": "Choose Clap syllables; prepare rainbow. Press listen; hold two beats; choose 2; hold answer 2 s.",
+      "narration": "Rain-bow. That's two claps, one for each beat in the word. I choose two.",
+      "caption": "Clap the beats",
+      "narrationWords": 14,
+      "speechSecondsAt130Wpm": 6.46,
+      "airSeconds": 4.54
+    },
+    {
+      "film": "spraklekar",
+      "language": "en",
+      "scene": 6,
+      "start": 49,
+      "end": 58,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: First sounds",
+      "action": "Choose First sounds, verified sun/sock example if available. Listen and tap Sock; hold result 2 s.",
+      "narration": "Sun and sock start alike. Listen to the beginning, then choose the picture.",
+      "caption": "Find the first sound",
+      "narrationWords": 13,
+      "speechSecondsAt130Wpm": 6,
+      "airSeconds": 3
+    },
+    {
+      "film": "spraklekar",
+      "language": "en",
+      "scene": 7,
+      "start": 58,
+      "end": 66,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Game picker",
+      "action": "Open Game settings, present activity selection with two checked or Language Play mixture. Confirm and hold new question.",
+      "narration": "Choose one activity or mix several. Change your choice whenever you like.",
+      "caption": "Choose your favourite",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 2.46
+    },
+    {
+      "film": "spraklekar",
+      "language": "en",
+      "scene": 8,
+      "start": 66,
+      "end": 73,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Fresh question and pictures",
+      "action": "Hold full board 3 s; end overlay Bloombattle • bkse.pages.dev 3 s.",
+      "narration": "Now it's your turn. Listen and see which picture fits.",
+      "caption": "Now it's your turn",
+      "narrationWords": 10,
+      "speechSecondsAt130Wpm": 4.62,
+      "airSeconds": 2.38
+    },
+    {
+      "film": "lararlage",
+      "language": "en",
+      "scene": 1,
+      "start": 0,
+      "end": 5,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Teacher mode share screen with QR",
+      "action": "Cold open QR and pupil test link, title overlay 0–2 s.",
+      "narration": "Turn your words into classroom practice.",
+      "caption": "Getting started with Teacher mode",
+      "narrationWords": 6,
+      "speechSecondsAt130Wpm": 2.77,
+      "airSeconds": 2.23
+    },
+    {
+      "film": "lararlage",
+      "language": "en",
+      "scene": 2,
+      "start": 5,
+      "end": 14,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Game settings",
+      "action": "Click Game settings → Teacher mode → opening link. Cut load; hold Teacher mode heading.",
+      "narration": "Open Game settings, then Teacher mode. Here you prepare words for the class.",
+      "caption": "Open Teacher mode",
+      "narrationWords": 13,
+      "speechSecondsAt130Wpm": 6,
+      "airSeconds": 3
+    },
+    {
+      "film": "lararlage",
+      "language": "en",
+      "scene": 3,
+      "start": 14,
+      "end": 24,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: My word lists, Create a word list",
+      "action": "Show fictitious list or empty view. Click Create a word list, enter Practice words in List name.",
+      "narration": "Create a list and give it a name you'll recognise the next time you need it.",
+      "caption": "Create a word list",
+      "narrationWords": 16,
+      "speechSecondsAt130Wpm": 7.38,
+      "airSeconds": 2.62
+    },
+    {
+      "film": "lararlage",
+      "language": "en",
+      "scene": 4,
+      "start": 24,
+      "end": 37,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Words in and Clues in",
+      "action": "English/English; paste 'sun = The star that lights up the day' in Paste vocabulary, Add pasted words; hold Words (1).",
+      "narration": "Choose the language of the words and clues. Pick existing words or add your own. Check each clue for sense.",
+      "caption": "Choose words and clues",
+      "narrationWords": 20,
+      "speechSecondsAt130Wpm": 9.23,
+      "airSeconds": 3.77
+    },
+    {
+      "film": "lararlage",
+      "language": "en",
+      "scene": 5,
+      "start": 37,
+      "end": 50,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Wrong guesses per word and Clue difficulty",
+      "action": "Set 6 and Easy clues; show lock settings without changing unnecessarily; press Save word list; hold confirmation.",
+      "narration": "Decide how many wrong guesses pupils may make and how hard the clues are. Save your list on the device.",
+      "caption": "Set the challenge and save",
+      "narrationWords": 20,
+      "speechSecondsAt130Wpm": 9.23,
+      "airSeconds": 3.77
+    },
+    {
+      "film": "lararlage",
+      "language": "en",
+      "scene": 6,
+      "start": 50,
+      "end": 62,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Share word list and pupil test",
+      "action": "Open Share word list, click pupil-test link, cut to new tab and hold board 2 s. Back to QR and copy link.",
+      "narration": "Try the pupil view. Then share the link or QR code. No pupil accounts or recorded results.",
+      "caption": "Try before you share",
+      "narrationWords": 17,
+      "speechSecondsAt130Wpm": 7.85,
+      "airSeconds": 4.15
+    },
+    {
+      "film": "lararlage",
+      "language": "en",
+      "scene": 7,
+      "start": 62,
+      "end": 72,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: My word lists, backup controls",
+      "action": "Return to My word lists. Zoom on Export backup and Import backup, hold 2 s. End overlay Bloombattle • bkse.pages.dev.",
+      "narration": "Lists are saved on this device. Export a backup to move them to another device.",
+      "caption": "Keep a backup",
+      "narrationWords": 15,
+      "speechSecondsAt130Wpm": 6.92,
+      "airSeconds": 3.08
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 1,
+      "start": 0,
+      "end": 5,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Teacher mode QR with Words (10)",
+      "action": "Cold open from scene 8, ten-word QR result; title 0–2 s.",
+      "narration": "Your spelling list becomes classroom practice.",
+      "caption": "Weekly spelling, ready to share",
+      "narrationWords": 6,
+      "speechSecondsAt130Wpm": 2.77,
+      "airSeconds": 2.23
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 2,
+      "start": 5,
+      "end": 13,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Clean fictional document with ten English spelling words",
+      "action": "Show prewritten list from production sheet, select all ten lines and copy; no names or browser chrome.",
+      "narration": "I've written ten spelling words with definitions. I'll copy the whole list.",
+      "caption": "Copy your spelling list",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 2.46
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 3,
+      "start": 13,
+      "end": 24,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Teacher mode, Create a word list",
+      "action": "Game settings → Teacher mode → opening link; click Create a word list. Name Weekly spelling; Words in English, Clues in English.",
+      "narration": "Create a word list and name it. Choose English words and English clues for this spelling activity.",
+      "caption": "Create Weekly spelling",
+      "narrationWords": 17,
+      "speechSecondsAt130Wpm": 7.85,
+      "airSeconds": 3.15
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 4,
+      "start": 24,
+      "end": 39,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Paste vocabulary, Add pasted words",
+      "action": "Zoom 0.7 s; paste ten English lines; hold 2 s, Add pasted words; zoom out 0.7 s and hold Words (10) 2 s.",
+      "narration": "Paste each word on its own line, with its clue after an equals sign. Add pasted words puts them all into the list.",
+      "caption": "Paste all ten together",
+      "narrationWords": 23,
+      "speechSecondsAt130Wpm": 10.62,
+      "airSeconds": 4.38
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 5,
+      "start": 39,
+      "end": 50,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Words (10), apple row",
+      "action": "Zoom on apple; confirm spelling and change easy clue to 'A round fruit with red or green skin'. Hold 2 s.",
+      "narration": "Check the spelling and read the clues. I'll make the clue for apple more precise.",
+      "caption": "Check the words and clues",
+      "narrationWords": 15,
+      "speechSecondsAt130Wpm": 6.92,
+      "airSeconds": 4.08
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 6,
+      "start": 50,
+      "end": 60,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Wrong guesses per word, Clue difficulty",
+      "action": "Set six and Easy clues; hold 2 s, Save word list; hold result.",
+      "narration": "I'll allow six wrong guesses, choose easy clues and save the list.",
+      "caption": "Six guesses, easy clues",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 4.46
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 7,
+      "start": 60,
+      "end": 72,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Share word list, pupil test",
+      "action": "Open Share word list; click pupil test link; cut to pupil tab, solve or reveal two letters on actual clue, hold 2 s.",
+      "narration": "Before sharing, I try the activity from a pupil's point of view. Can I make sense of each clue?",
+      "caption": "Test the pupil view first",
+      "narrationWords": 19,
+      "speechSecondsAt130Wpm": 8.77,
+      "airSeconds": 3.23
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 8,
+      "start": 72,
+      "end": 84,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Share screen, QR and copy link",
+      "action": "Return teacher tab. Hold QR 2 s, point to download/print options, click copy pupil link and hold result 2 s. No external dissemination.",
+      "narration": "Show the QR code on the classroom screen, print it, or copy the link into class materials.",
+      "caption": "Display or copy the link",
+      "narrationWords": 17,
+      "speechSecondsAt130Wpm": 7.85,
+      "airSeconds": 4.15
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 9,
+      "start": 84,
+      "end": 94,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: Fresh tablet context opened from copied link",
+      "action": "Open URL in clean tablet context, show board without account; choose correct letters and hold result 2 s.",
+      "narration": "A pupil opens the link on a tablet and starts playing, without an account.",
+      "caption": "Pupils can begin immediately",
+      "narrationWords": 14,
+      "speechSecondsAt130Wpm": 6.46,
+      "airSeconds": 3.54
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 10,
+      "start": 94,
+      "end": 106,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: My word lists → Edit → new share link",
+      "action": "Click My word lists, Edit Weekly spelling, change apple clue to 'Fruit with a core and small brown seeds', Save word list, Share word list, copy new link; hold 2 s.",
+      "narration": "If I change a clue, I share a new link. The old one contains the original list.",
+      "caption": "Edited a word? Share again",
+      "narrationWords": 17,
+      "speechSecondsAt130Wpm": 7.85,
+      "airSeconds": 4.15
+    },
+    {
+      "film": "glosor",
+      "language": "en",
+      "scene": 11,
+      "start": 106,
+      "end": 114,
+      "screen": "1280×720 CSS landscape tablet viewport, native 1920×1080 capture: My word lists and Weekly spelling",
+      "action": "Hold saved list 2 s, end overlay Bloombattle • bkse.pages.dev for final 3 s.",
+      "narration": "The list is ready for another practice session before the spelling test.",
+      "caption": "Ready for the next lesson",
+      "narrationWords": 12,
+      "speechSecondsAt130Wpm": 5.54,
+      "airSeconds": 2.46
+    }
+  ],
+  "qualityChecks": {
+    "scenes": 68,
+    "filmCount": 8,
+    "captionMaxWords": 6,
+    "minAirSeconds": 1.77,
+    "minAirFraction": 0.262,
+    "reviewFindings": 40,
+    "rounds": [
+      "First outline",
+      "Hard review: five findings per script; factual UI spot checks; scene timing and caption budget validation",
+      "Rewritten: 30 narration trims, label corrections and exact sample-data handoff"
+    ]
+  }
+}
