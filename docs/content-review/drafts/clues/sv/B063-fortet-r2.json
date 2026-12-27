@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B063-fortet-r2-sv",
+  "planPackage": "B063",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+    "blob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "source": {
+    "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+    "path": "content/source/existing-review/sv.json",
+    "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+  },
+  "reviewSummary": {
+    "entries": 1,
+    "fields": 2,
+    "changedFields": 1,
+    "automaticCandidateFields": 0,
+    "manualSourceFields": 1,
+    "unchangedFields": 1,
+    "heldFields": 0,
+    "missingWords": 0,
+    "newWords": 0,
+    "reviewedFieldsAndMeaning": "Ersätter endast angivet fält i ursprungliga B063 sv, övriga fält oförändrade.",
+    "retainedPriorApprovalFields": []
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "pop.image.fortet.sv",
+      "conceptId": "pop.tv.fortet",
+      "displayWord": "FÅNGARNA PÅ FORTET",
+      "pairedEntryId": "pop.image.fortet.en",
+      "pairedWord": "FORT BOYARD",
+      "meaning": "Samma programformat med olika titel.",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    }
+  ],
+  "holds": [],
+  "changes": [
+    {
+      "id": "pop.image.fortet.sv:direct",
+      "contentId": "pop.image.fortet.sv:direct",
+      "entryId": "pop.image.fortet.sv",
+      "conceptId": "pop.tv.fortet",
+      "displayWord": "FÅNGARNA PÅ FORTET",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "src/content/catalog/entries-16.json",
+      "previous": "Vad heter programmet där lag löser gåtor och samlar nycklar i Fort Boyard?",
+      "next": "I vilket program löser lag gåtor och samlar nycklar i en byggnad ute till havs?",
+      "reason": "Rättar geografisk missvisning i tidigare utkast; behåller exakt previous från main.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+        "navBlob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    }
+  ],
+  "supersedes": {
+    "ref": "drafts/clues/sv/B063",
+    "path": "docs/content-review/drafts/clues/sv/B063.json",
+    "entryId": "pop.image.fortet.sv",
+    "field": "hint",
+    "reason": "Fort Boyard ligger ute i havet, inte på en ö."
+  }
+}
