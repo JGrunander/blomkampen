@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B006-words",
+  "planPackage": "B006",
+  "category": "vocabulary",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B006-mat.json",
+    "blob": "aba0375f42625aeb533b545b701cc520fb7c7365",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "entries": [],
+  "wordPairs": [
+    {
+      "navConceptId": "review123.open-bread-toppings",
+      "svEntryId": "legacy.sv.0125",
+      "enEntryId": "legacy.en.0125",
+      "swedishWord": "SMÖRGÅS",
+      "englishWord": "SANDWICH",
+      "disposition": "existing-equivalent-nav-missing",
+      "currentConceptId": "legacy.sv.0125",
+      "reason": "Main har redan ömsesidig translationEntryId mellan ordparet och samma conceptId; navets SAKNAS beror inte på ett faktiskt saknat engelskt ord. Svenska kan avse en öppen smörgås, engelska sandwich oftast två brödskivor. Bevara ordformerna; exakt betydelse för bredare variant bedöms av Claude. legacy.en.0591 är redan en SANDWICH-variant med samma ledtrådar, inte ett nytt ord.",
+      "existingEntries": [
+        {
+          "entryId": "legacy.sv.0125",
+          "conceptId": "legacy.sv.0125",
+          "displayWord": "SMÖRGÅS",
+          "language": "sv",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "En brödskiva med pålägg, till exempel ost eller skinka.",
+          "vagueHint": "Kan packas till en utflykt; pålägget ligger ovanpå eller mellan brödskivor.",
+          "difficulty": "hard",
+          "translationEntryIds": {
+            "en": "legacy.en.0125",
+            "sr": "legacy.sr.0125",
+            "fr": "extension.fr.sv.0125",
+            "de": "shared.food.legacy.sv.0125.de",
+            "es": "shared.food.legacy.sv.0125.es"
+          },
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+          }
+        },
+        {
+          "entryId": "legacy.en.0125",
+          "conceptId": "legacy.sv.0125",
+          "displayWord": "SANDWICH",
+          "language": "en",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "Bread with a filling, such as cheese or ham, usually between two slices.",
+          "vagueHint": "It can be wrapped for a picnic and eaten by hand without a plate.",
+          "difficulty": "hard",
+          "translationEntryIds": {
+            "sv": "legacy.sv.0125",
+            "sr": "legacy.sr.0125",
+            "fr": "extension.fr.sv.0125",
+            "de": "shared.food.legacy.sv.0125.de",
+            "es": "shared.food.legacy.sv.0125.es"
+          },
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-00.json",
+            "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+          }
+        },
+        {
+          "entryId": "legacy.en.0591",
+          "conceptId": "legacy.variant.legacy.en.0591",
+          "displayWord": "SANDWICH",
+          "language": "en",
+          "categoryIds": [
+            "food"
+          ],
+          "meaning": "Bread with a filling, such as cheese or ham, usually between two slices.",
+          "vagueHint": "It can be wrapped for a picnic and eaten by hand without a plate.",
+          "difficulty": "hard",
+          "translationEntryIds": {
+            "fr": "extension.fr.sv.0125",
+            "sv": "legacy.sv.0125"
+          },
+          "source": {
+            "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+            "path": "src/content/catalog/entries-01.json",
+            "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+          }
+        }
+      ],
+      "action": "Claude: harmonisera navets koppling med aktuell main; ingen ny post eller källändring föreslagen."
+    }
+  ],
+  "reviewSummary": {
+    "missingEnglishInNav": 1,
+    "existingEquivalentFound": 1,
+    "newEntries": 0
+  }
+}
