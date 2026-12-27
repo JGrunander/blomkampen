@@ -73,7 +73,6 @@ export default function Larare() {
     [hintDifficulty, setHintDifficulty] = useState<"easy" | "hard">("easy"),
     [maxWrongGuesses, setMaxWrongGuesses] = useState(6),
     [withoutFailure, setWithoutFailure] = useState(false),
-    [mistakeSettingsLocked, setMistakeSettingsLocked] = useState(true),
     [allowDifficultyChange, setAllowDifficultyChange] = useState(false),
     [created, setCreated] = useState(Date.now());
   const [entries, setEntries] = useState<WordlistEntry[]>([]),
@@ -151,7 +150,6 @@ export default function Larare() {
     setHintLang(l?.hintLang ?? l?.lang ?? ui);
     setMaxWrongGuesses(l?.maxWrongGuesses ?? 6);
     setWithoutFailure(l?.withoutFailure ?? false);
-    setMistakeSettingsLocked(l?.mistakeSettingsLocked ?? true);
     setAllowDifficultyChange(l?.allowDifficultyChange ?? false);
     setHintDifficulty(l?.hintDifficulty ?? "easy");
     setCreated(l?.createdAt ?? Date.now());
@@ -185,7 +183,8 @@ export default function Larare() {
       hintLang,
       maxWrongGuesses,
       withoutFailure,
-      mistakeSettingsLocked,
+      // One lock, as in the share box: who may not change the settings may not change the mistakes.
+      mistakeSettingsLocked: !allowDifficultyChange,
       allowDifficultyChange,
       hintDifficulty,
       words: entries,
@@ -349,6 +348,7 @@ export default function Larare() {
         </header>
         <div className="flex justify-start">
           <LanguageFlagSelector
+            flagStyle="code"
             label={t("ui")}
             language={ui}
             onChange={setUi}
@@ -458,23 +458,18 @@ export default function Larare() {
                   aria-invalid={attempted && !name.trim()}
                 />
               </label>
-              <label className="flex items-center gap-2">
-                <input type="checkbox" checked={withoutFailure} onChange={event => setWithoutFailure(event.target.checked)} />
-                {ui === "sv" ? "Spela utan att kunna få fel" : "Play without counting mistakes"}
-              </label>
-              <label className="flex items-center gap-2">
-                <input type="checkbox" checked={mistakeSettingsLocked} onChange={event => setMistakeSettingsLocked(event.target.checked)} />
-                {ui === "sv" ? "Lås felläget för eleven" : "Lock mistake settings for the pupil"}
+              {/* The same two choices as in the share box (owner decision 27 December). */}
+              <label className="block space-y-1 font-bold">
+                <span>{t("wrongGuesses")}</span>
+                <select className="block rounded-md border bg-background p-2" value={withoutFailure ? "none" : maxWrongGuesses}
+                  onChange={event => { setWithoutFailure(event.target.value === "none"); if (event.target.value !== "none") setMaxWrongGuesses(Number(event.target.value)); }}>
+                  <option value="none">{ui === "sv" ? "Räkna inte fel" : "Do not count"}</option>
+                  {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
               </label>
               <label className="flex items-center gap-2">
                 <input type="checkbox" checked={allowDifficultyChange} onChange={event => setAllowDifficultyChange(event.target.checked)} />
-                {ui === "sv" ? "Låt eleven ändra svårighetsnivå" : "Let the pupil change the difficulty"}
-              </label>
-              <label className="block space-y-1 font-bold">
-                <span>{t("wrongGuesses")}</span>
-                <select className="block rounded-md border bg-background p-2" value={maxWrongGuesses} disabled={withoutFailure} onChange={(e) => setMaxWrongGuesses(Number(e.target.value))}>
-                  {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
-                </select>
+                {ui === "sv" ? "Låt eleven ändra inställningarna" : "Let the pupil change the settings"}
               </label>
               <label className="block space-y-1 font-bold">
                 <span>{t("hintDifficulty")}</span>
@@ -491,6 +486,7 @@ export default function Larare() {
                   onChange={changeWords}
                 />
                 <LanguageFlagSelector
+                  flagStyle="crayon"
                   label={t("hintLang")}
                   language={hintLang}
                   onChange={changeHints}
