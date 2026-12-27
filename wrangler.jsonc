@@ -2,9 +2,18 @@
   "name": "blomkampen",
   "compatibility_date": "2026-11-09",
   "workers_dev": true,
+  // Only /api/feedback runs code. Everything else is served as files, as before.
+  "main": "./worker/index.mjs",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/feedback"]
   },
+  // At most 3 messages a minute from one player, and 30 a minute from everybody.
+  "ratelimits": [
+    { "name": "FEEDBACK_VISITOR", "namespace_id": "4101", "simple": { "limit": 3, "period": 60 } },
+    { "name": "FEEDBACK_ALL", "namespace_id": "4102", "simple": { "limit": 30, "period": 60 } }
+  ],
   "previews": {}
 }
