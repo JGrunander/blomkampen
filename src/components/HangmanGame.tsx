@@ -12,6 +12,7 @@ import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {readSharedSignSettings, sharedSelection} from '@/utils/categorySharing';
 import {buildCategoryMenu,menuGroupOrder,sharedEditionWords} from '@/content/categoryMenu';
 import GameTools from './GameTools';
+import LeaveShared from './LeaveShared';
 import Feedback, { useFeedbackReady } from '@/components/Feedback';
 import { isLaunchEdition, LAUNCH_PATH } from '@/utils/launchEdition';
 import { GameAbout } from './GameAbout';
@@ -211,6 +212,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const isLockedSound = isSharedSound && new URLSearchParams(window.location.search).get("lock") === "1";
   const isPupilAssignment = hasCustomWords || isSharedCategory || isLockedSound;
   const sharedExercise = isPupilAssignment || !!signFilter;
+  const [leavingShared, setLeavingShared] = useState(false);
   const allowDifficultyChange = hasCustomWords ? initialAllowDifficultyChange === true
     : !isSharedCategory || readSharedSignSettings(window.location.search).allowDifficultyChange === true;
 
@@ -1501,6 +1503,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           )}
         </button>
       </div>}
+      {sharedExercise && <LeaveShared language={hasCustomWords ? hintLanguage : language} open={leavingShared} onOpenChange={setLeavingShared}
+        onLeave={() => window.location.replace(`${launchEdition ? LAUNCH_PATH : '/'}?lang=${language}`)} />}
       {feedbackAddress && !isPupilAssignment && <Feedback language={language} game={soundPlay ? 'sound' : 'word'} address={feedbackAddress} />}
       {/* Fullscreen toggle button - fixed top right */}
       <button
@@ -1698,13 +1702,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
                 </label>
               )}
               {sharedExercise ? (
-                <button type="button" className="category-picker-trigger" onClick={() => {
-                  const confirmed = window.confirm(gameText(language,
-                    "Är du säker på att du vill lämna? Du lämnar den delade övningen och behöver öppna länken eller skanna QR-koden igen för att återgå.",
-                    "Are you sure you want to leave? Open the link or scan the QR code again to return to this exercise.",
-                    "Желиш ли да изађеш? Поново отвори линк или скенирај QR код за повратак."));
-                  if (confirmed) window.location.replace(`${launchEdition ? LAUNCH_PATH : '/'}?lang=${language}`);
-                }}>
+                <button type="button" className="category-picker-trigger" onClick={() => setLeavingShared(true)}>
                   <ArrowLeft size={18} aria-hidden="true" />
                   {teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
                 </button>
