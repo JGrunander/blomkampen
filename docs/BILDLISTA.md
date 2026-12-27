@@ -258,7 +258,7 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 252 | spraklekar-beach | strand (svenska): En sandstrand med vatten och parasoll | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 253 | spraklekar-mountain | berg (svenska): Ett högt berg med snö på toppen | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 254 | spraklekar-bottle | flaska (svenska): En glasflaska med kork | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 255 | spraklekar-glasses | glasögon (svenska): Ett par glasögon | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 255 | spraklekar-glasses | glasögon (svenska), glasses (engelska): Ett par glasögon | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 256 | spraklekar-wristwatch | klocka (svenska), watch (engelska): Ett armbandsur med rem | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 257 | spraklekar-kick-scooter | sparkcykel (svenska): En sparkcykel för barn | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 258 | spraklekar-gold-medal | guldmedalj (svenska): En guldmedalj i blått band | BESTÄLLD 27/12 ny stil i stället för gammal bild |
@@ -283,7 +283,7 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 277 | spraklekar-computer-mouse | datormus (svenska): En datormus | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 278 | spraklekar-balloon | ballong (svenska), balloon (engelska): En röd ballong med snöre | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 279 | spraklekar-swimsuit | baddräkt (svenska): En baddräkt | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 280 | spraklekar-leopard | leopard (svenska): En leopard som står | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 280 | spraklekar-leopard | leopard (svenska), leopard (engelska): En leopard som står | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 281 | spraklekar-love-letter | kärleksbrev (svenska): Ett kuvert med ett rött hjärta | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 282 | spraklekar-computer | dator (svenska): En stationär dator med skärm och tangentbord | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 283 | spraklekar-tennis-ball | tennisboll (svenska): En gul tennisboll | BESTÄLLD 27/12 ny stil i stället för gammal bild |
@@ -291,10 +291,10 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 285 | spraklekar-chocolate | choklad (svenska): En chokladkaka med några lösa rutor | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 286 | spraklekar-star | stjärna (svenska), star (engelska): En gul stjärna | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 287 | spraklekar-tooth | tand (svenska), tooth (engelska): En ensam vit tand | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 288 | spraklekar-radio | radio (svenska): En radio med antenn | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 288 | spraklekar-radio | radio (svenska), radio (engelska): En radio med antenn | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 289 | spraklekar-doll | docka (svenska): En docka i klänning | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 290 | spraklekar-wild-boar | vildsvin (svenska): Ett vildsvin | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 291 | spraklekar-yarn | garn (svenska): Ett garnnystan | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 291 | spraklekar-yarn | garn (svenska), yarn (engelska): Ett garnnystan | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 292 | spraklekar-diving-mask | dykmask (svenska): En dykmask med snorkel | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 293 | spraklekar-bone | ben (svenska), bone (engelska): Ett hundben | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 294 | spraklekar-scales | våg (svenska): En köksvåg | BESTÄLLD 27/12 ny stil i stället för gammal bild |
@@ -303,11 +303,11 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 297 | spraklekar-fog | dimma (svenska), fog (engelska): En väg med träd i dimma | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 298 | spraklekar-slide | rutschbana (svenska): En rutschbana | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 299 | spraklekar-bow | rosett (svenska): En röd rosett | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 300 | spraklekar-teacher | lärare (svenska): En lärare framför en tom tavla | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 300 | spraklekar-teacher | lärare (svenska), teacher (engelska): En lärare framför en tom tavla | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 301 | spraklekar-doctor | läkare (svenska): En läkare med stetoskop | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 302 | spraklekar-candle | ljus (svenska), candle (engelska): Ett tänt stearinljus | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 303 | spraklekar-crown | krona (svenska), crown (engelska): En guldkrona | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 304 | spraklekar-hook | krok (svenska): En metallkrok på en vägg | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 304 | spraklekar-hook | krok (svenska), hook (engelska): En metallkrok på en vägg | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 305 | spraklekar-wing | vinge (svenska), wing (engelska): En ensam fågelvinge | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 306 | spraklekar-magnet | magnet (svenska), magnet (engelska): En röd hästskomagnet | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 307 | spraklekar-church | kyrka (svenska), church (engelska): En hel kyrka med torn, utan närbild på klockan | BESTÄLLD 27/12 ny stil i stället för gammal bild |
@@ -316,8 +316,8 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 310 | spraklekar-badger | grävling (svenska): En grävling | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 311 | spraklekar-thread | tråd (svenska), thread (engelska): En trådrulle med tråd | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 312 | spraklekar-coin | mynt (svenska), coin (engelska): Ett guldmynt utan text och siffror | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 313 | spraklekar-crayon | krita (svenska): En röd vaxkrita | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 314 | spraklekar-chef | kock (svenska): En kock med kockmössa | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 313 | spraklekar-crayon | krita (svenska), crayon (engelska): En röd vaxkrita | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 314 | spraklekar-chef | kock (svenska), cook (engelska): En kock med kockmössa | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 315 | spraklekar-brain | hjärna (svenska), brain (engelska): En hjärna, vänligt ritad | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 316 | spraklekar-lift | hiss (svenska): En hiss med öppna dörrar | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 317 | spraklekar-blouse | blus (svenska): En blus | BESTÄLLD 27/12 ny stil i stället för gammal bild |
@@ -330,12 +330,12 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 324 | spraklekar-coffee | kaffe (svenska): En kopp kaffe | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 325 | spraklekar-father-christmas | jultomte (svenska): En jultomte med säck | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 326 | spraklekar-honey | honung (svenska): En honungsburk med sked | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 327 | spraklekar-girl | flicka (svenska): En flicka som står | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 327 | spraklekar-girl | flicka (svenska), girl (engelska): En flicka som står | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 328 | spraklekar-referee | domare (svenska): En domare med visselpipa | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 329 | spraklekar-battery | batteri (svenska): Ett batteri utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 330 | spraklekar-volcano | vulkan (svenska): En vulkan med lava | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 330 | spraklekar-volcano | vulkan (svenska), volcano (engelska): En vulkan med lava | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 331 | spraklekar-toolbox | verktygslåda (svenska): En röd verktygslåda | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 332 | spraklekar-tongue | tunga (svenska): En mun som räcker ut tungan | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 332 | spraklekar-tongue | tunga (svenska), tongue (engelska): En mun som räcker ut tungan | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 333 | spraklekar-gift | present (svenska): En present med rosett | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 334 | spraklekar-microphone | mikrofon (svenska): En mikrofon | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 335 | spraklekar-lollipop | klubba (svenska): En klubba med spiral | BESTÄLLD 27/12 ny stil i stället för gammal bild |
@@ -353,14 +353,14 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 347 | spraklekar-knot | knut (svenska): En knut på ett rep | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 348 | spraklekar-telescope | teleskop (svenska), telescope (engelska): Ett teleskop på stativ | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 349 | spraklekar-police-officer | polis (svenska): En polis i uniform, utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 350 | spraklekar-pilot | pilot (svenska): En pilot med mössa | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 350 | spraklekar-pilot | pilot (svenska), pilot (engelska): En pilot med mössa | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 351 | spraklekar-mobile-phone | mobiltelefon (svenska): En mobiltelefon med tom skärm | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 352 | spraklekar-meat | köttbit (svenska): En rå köttbit | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 353 | spraklekar-cactus | kaktus (svenska): En kaktus i kruka | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 354 | spraklekar-firefighter | brandman (svenska): En brandman med hjälm | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 355 | spraklekar-ladder | stege (svenska): En stege | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 355 | spraklekar-ladder | stege (svenska), ladder (engelska): En stege | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 356 | spraklekar-skis | skidor (svenska): Ett par skidor med stavar | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 357 | spraklekar-boy | pojke (svenska): En pojke som står | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 357 | spraklekar-boy | pojke (svenska), boy (engelska): En pojke som står | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 358 | spraklekar-palm-tree | palm (svenska): En palm | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 359 | spraklekar-paintbrush | målarpensel (svenska), paintbrush (engelska): En pensel med färg på | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 360 | spraklekar-envelope | kuvert (svenska), envelope (engelska): Ett stängt kuvert | BESTÄLLD 27/12 ny stil i stället för gammal bild |
@@ -372,7 +372,7 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 366 | spraklekar-canoe | kanot (svenska), canoe (engelska): En kanot med paddel | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 367 | spraklekar-fireworks | fyrverkerier (svenska): Fyrverkerier på natthimmel | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 368 | spraklekar-bubbles | bubblor (svenska): Såpbubblor | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 369 | spraklekar-sponge | tvättsvamp (svenska): En gul tvättsvamp | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 369 | spraklekar-sponge | tvättsvamp (svenska), sponge (engelska): En gul tvättsvamp | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 370 | spraklekar-microscope | mikroskop (svenska): Ett mikroskop | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 371 | spraklekar-comet | komet (svenska): En komet med svans | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 372 | spraklekar-cap | keps (svenska): En keps | BESTÄLLD 27/12 ny stil i stället för gammal bild |
@@ -385,7 +385,7 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 379 | spraklekar-sweeping-broom | kvast (svenska), broom (engelska): En kvast | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 380 | spraklekar-handshake | handskakning (svenska), handshake (engelska): Två händer som skakar hand | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 381 | spraklekar-fountain | fontän (svenska): En fontän med vatten | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 382 | spraklekar-child | barn (svenska): Ett litet barn som ler | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 382 | spraklekar-child | barn (svenska), child (engelska): Ett litet barn som ler | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 383 | spraklekar-log | trästock (svenska): En trästock | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 384 | spraklekar-wand | trollspö (svenska): Ett trollspö med stjärna | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 385 | spraklekar-thermometer | termometer (svenska), thermometer (engelska): En termometer utan siffror | BESTÄLLD 27/12 ny stil i stället för gammal bild |
@@ -397,7 +397,7 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 391 | spraklekar-circus-tent | cirkustält (svenska): Ett randigt cirkustält | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 392 | spraklekar-bookmark | bokmärke (svenska), bookmark (engelska): En bok med ett tygbokmärke | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 393 | spraklekar-bouquet | blombukett (svenska): En blombukett | BESTÄLLD 27/12 ny stil i stället för gammal bild |
-| 394 | spraklekar-frying-pan | stekpanna (svenska): En tom stekpanna | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 394 | spraklekar-frying-pan | stekpanna (svenska), pan (engelska): En tom stekpanna | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 395 | spraklekar-sunrise | soluppgång (svenska), sunrise (engelska): Solen går upp över havet | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 396 | spraklekar-screwdriver | skruvmejsel (svenska), screwdriver (engelska): En skruvmejsel | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 397 | spraklekar-sloth | sengångare (svenska): En sengångare i ett träd | BESTÄLLD 27/12 ny stil i stället för gammal bild |
@@ -439,6 +439,95 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 433 | spraklekar-suitcase | suitcase (engelska): En resväska | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 434 | spraklekar-dove | dove (engelska): En vit duva | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 435 | spraklekar-deer | deer (engelska): Ett rådjur | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 436 | spraklekar-table-knife | kniv (svenska): En bordskniv med rundad spets, ensam | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 437 | spraklekar-paper-scissors | sax (svenska), scissors (engelska): En barnsax med runda spetsar, lätt öppen | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 438 | spraklekar-chains | kedjor (svenska): Två metallkedjor | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 439 | spraklekar-fishing-pole | fiskespö (svenska): Ett metspö med flöte | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 440 | spraklekar-calendar | kalender (svenska): En väggkalender utan läsbar text och siffror | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 441 | spraklekar-jigsaw | pussel (svenska): Några pusselbitar som passar ihop | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 442 | spraklekar-taxi | taxi (svenska), taxi (engelska): En gul taxi med taklampa utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 443 | spraklekar-underground | tunnelbana (svenska): Ett tunnelbanetåg i en tunnel | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 444 | spraklekar-television | teve (svenska): En teve med tom skärm | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 445 | spraklekar-boot | stövel (svenska): En gummistövel | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 446 | spraklekar-abacus | kulram (svenska): En kulram av trä | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 447 | spraklekar-express-train | snabbtåg (svenska): Ett strömlinjeformat snabbtåg | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 448 | spraklekar-prince | prins (svenska): En prins med krona och mantel | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 449 | spraklekar-wind-chime | vindspel (svenska): Ett vindspel med rör | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 450 | spraklekar-dice | tärning (svenska): En tärning med prickar | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 451 | spraklekar-painting | tavla (svenska): En inramad tavla med ett landskap | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 452 | spraklekar-vampire | vampyr (svenska): En vänlig vampyr i mantel, egen design | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 453 | spraklekar-student | student (svenska): En student med vit studentmössa | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 454 | spraklekar-woman | kvinna (svenska), woman (engelska): En vuxen kvinna | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 455 | spraklekar-roller-coaster | bergbana (svenska): En berg- och dalbana | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 456 | spraklekar-eyes | ögon (svenska): Två ögon | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 457 | spraklekar-rails | räls (svenska): Ett stycke järnvägsräls | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 458 | spraklekar-jam-jar | glasburk (svenska): En tom glasburk med lock | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 459 | spraklekar-meat-bone | köttben (svenska): Ett köttben | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 460 | spraklekar-ice-hockey | ishockey (svenska): En ishockeyklubba och en puck | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 461 | spraklekar-train-carriage | tågvagn (svenska): En ensam tågvagn | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 462 | spraklekar-pretzel | kringla (svenska): En saltkringla | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 463 | spraklekar-anchor | ankare (svenska): Ett ankare | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 464 | spraklekar-chips | pommes (svenska): En bägare med pommes frites utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 465 | spraklekar-bank | bank (svenska): En bankbyggnad med pelare, utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 466 | spraklekar-joystick | joystick (engelska): En spelspak med röd knapp | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 467 | spraklekar-softball | softball (engelska): En gul softboll med röda sömmar | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 468 | spraklekar-clipboard | clipboard (engelska): En skrivplatta med tomt papper | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 469 | spraklekar-sunset | solnedgång (svenska), sunset (engelska): Solen går ner bakom havet | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 470 | spraklekar-blowfish | blowfish (engelska): En uppblåst blåsfisk med taggar | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 471 | spraklekar-flatbread | tunnbröd (svenska), flatbread (engelska): Ett runt tunnbröd | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 472 | spraklekar-wood | wood (engelska): Några vedträn i en hög | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 473 | spraklekar-brick | tegelsten (svenska), brick (engelska): En röd tegelsten | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 474 | spraklekar-melon | melon (engelska): En hel melon och en klyfta | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 475 | spraklekar-cheese-wedge | cheese wedge (engelska): En trekantig ostbit med hål | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 476 | spraklekar-fairy | fé (svenska), fairy (engelska): En fe med vingar, egen design | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 477 | spraklekar-farmer | bonde (svenska), farmer (engelska): En bonde med hötjuga | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 478 | spraklekar-hamster | hamster (engelska): En hamster | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 479 | spraklekar-jeans | jeans (engelska): Ett par blåjeans | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 480 | spraklekar-big-wave | water wave (engelska): En hög våg på havet, tydligt annorlunda än bilden waves | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 481 | spraklekar-clamp | clamp (engelska): En skruvtving | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 482 | spraklekar-label | etikett (svenska), label (engelska): En pappersetikett med snöre, utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 483 | spraklekar-poodle | pudel (svenska): En vit pudel | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 484 | spraklekar-minibus | minibuss (svenska): En minibuss | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 485 | spraklekar-polar-bear | isbjörn (svenska): En isbjörn | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 486 | spraklekar-table-tennis | bordtennis (svenska): Två bordtennisracketar och en boll | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 487 | spraklekar-fire-extinguisher | brandsläckare (svenska): En röd brandsläckare utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 488 | spraklekar-bus-stop | busshållplats (svenska): En busshållplats med kur, utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 489 | spraklekar-sun-hat | damhatt (svenska): En damhatt med band | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 490 | spraklekar-disco-ball | discokula (svenska): En discokula | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 491 | spraklekar-full-moon | fullmåne (svenska): En rund fullmåne | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 492 | spraklekar-paint-palette | färgpalett (svenska): En färgpalett med färgklickar | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 493 | spraklekar-motorway | motorväg (svenska): En motorväg med flera filer | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 494 | spraklekar-music-note | musiknot (svenska): En musiknot | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 495 | spraklekar-goal-net | målnät (svenska): Ett fotbollsmål med nät | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 496 | spraklekar-folding-fan | solfjäder (svenska): En öppen solfjäder | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 497 | spraklekar-stop-sign | stoppskylt (svenska): En röd åttkantig skylt utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 498 | spraklekar-ballet-shoes | balettskor (svenska): Ett par balettskor | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 499 | spraklekar-silver-medal | silvermedalj (svenska): En silvermedalj i blått band | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 500 | spraklekar-bronze-medal | bronsmedalj (svenska): En bronsmedalj i blått band | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 501 | spraklekar-builder | byggarbetare (svenska): En byggarbetare med gul hjälm | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 502 | spraklekar-crystal-ball | kristallkula (svenska): En kristallkula på fot | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 503 | spraklekar-pumpkin-lantern | pumpalykta (svenska): En urholkad pumpa som lyser vänligt | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 504 | spraklekar-racing-car | racerbil (svenska): En racerbil utan text och märken | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 505 | spraklekar-shopping-trolley | shoppingvagn (svenska): En shoppingvagn | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 506 | spraklekar-mermaid | sjöjungfru (svenska): En sjöjungfru, egen design | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 507 | spraklekar-superhero | superhjälte (svenska): En superhjälte i mantel, egen design | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 508 | spraklekar-paw-print | tassavtryck (svenska): Ett tassavtryck | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 509 | spraklekar-trolleybus | trådbuss (svenska): En trådbuss med ledningar | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 510 | spraklekar-shamrock | treklöver (svenska): En treklöver | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 511 | spraklekar-railway-station | tågstation (svenska): En tågstation med perrong | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 512 | spraklekar-video-camera | videokamera (svenska): En videokamera | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 513 | spraklekar-chopsticks | ätpinnar (svenska): Ett par ätpinnar | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 514 | spraklekar-juice-carton | juicepaket (svenska): Ett juicepaket med sugrör, utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 515 | spraklekar-boxing-glove | boxningshandske (svenska): En röd boxningshandske | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 516 | spraklekar-world-map | världskarta (svenska): En världskarta utan text | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 517 | spraklekar-badminton | badminton (svenska): Ett badmintonracket och en fjäderboll | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 518 | spraklekar-astronaut | astronaut (svenska): En astronaut i rymddräkt | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 519 | spraklekar-scientist | forskare (svenska): En forskare med provrör | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 520 | spraklekar-muffin | muffin (svenska): En blåbärsmuffin | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 521 | spraklekar-pot-plant | krukväxt (svenska): En grön krukväxt | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 522 | spraklekar-water-buffalo | vattenbuffel (svenska): En vattenbuffel | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 523 | spraklekar-open-sandwich | smörgås (svenska), sandwich (engelska): En smörgås med ost och gurka | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 524 | spraklekar-test-tube | provrör (svenska): Ett provrör med färgad vätska | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 
 ## Krav
 
@@ -456,6 +545,6 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. **Spara bilderna direkt på GitHub om du kan** (Joakim 27/12: innehåll ska gå in automatiskt): gren `drafts/images/shared/<paketnamn>`, WebP-filerna i `docs/content-review/drafts/pictures/<paketnamn>/` och `manifest.json` med filnamn, nummer i listan och sha256. Vänta inte på ja. Går det inte: en ZIP med samma innehåll till Joakim, varje dag.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-**Gör 198–206 i de närmaste två körningarna** (till ljuden i L02, Joakims ja 27/12 kl. 17.09). 191–197 är klara. **Gör sedan 237–238** (de två sista ljuden utan ny bild) **och 207–236** (Vanliga uttryck, Joakims ja 27/12 kl. 18.56): vardagsscener med barn, som ska gå att skilja åt utan text, samma stil och samma krav som övriga. **Därefter 239–435** i nummerordning: de ersätter gamla bilder som redan syns i Hitta rim och de andra lekarna (Joakim 27/12 kl. 19.36: allt ska ha den nya stilen). **Sist P03** där den är. Pågående bilder görs klart först.
+**Gör 198–206 i de närmaste två körningarna** (till ljuden i L02, Joakims ja 27/12 kl. 17.09). 191–197 är klara. **Gör sedan 237–238** (de två sista ljuden utan ny bild) **och 207–236** (Vanliga uttryck, Joakims ja 27/12 kl. 18.56): vardagsscener med barn, som ska gå att skilja åt utan text, samma stil och samma krav som övriga. **Därefter 239–524** i nummerordning: de ersätter gamla bilder som redan syns i Hitta rim och de andra lekarna (Joakim 27/12 kl. 19.36: allt ska ha den nya stilen). **Sist P03** där den är. Pågående bilder görs klart först.
 
 Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** bild 1–57 är klara. Fortsätt med bild 58 och framåt. Bild 1 och 36–56 finns redan. **Lämna filerna samma dag de görs**, så att de inte försvinner igen. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.
