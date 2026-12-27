@@ -383,7 +383,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
   let cumulativeIndex = 0;
 
   return (
-    <div data-game-keyboard="" data-letter-size={letterSize} className="relative mx-auto w-full">
+    <div translate="no" data-game-keyboard="" data-letter-size={letterSize} className="relative mx-auto w-full">
       {feedback.descriptions}
 
       <motion.div

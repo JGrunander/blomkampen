@@ -172,7 +172,7 @@ const GameStatus = ({ gameWon, gameLost, word, isLetter = false, onNewGame, lang
             
             <Dialog.Description asChild><div className="flex flex-col items-center gap-2 lg:gap-3 mb-5 lg:mb-7">
               <p className="text-muted-foreground lg:text-lg">{getWordLabel()}</p>
-              <p lang={speechLanguage} className="max-w-full rounded-2xl bg-violet-100/80 px-5 py-2 lg:px-7 lg:py-3 text-2xl lg:text-3xl font-extrabold text-foreground [overflow-wrap:anywhere]">{word}</p>
+              <p translate="no" lang={speechLanguage} className="max-w-full rounded-2xl bg-violet-100/80 px-5 py-2 lg:px-7 lg:py-3 text-2xl lg:text-3xl font-extrabold text-foreground [overflow-wrap:anywhere]">{word}</p>
             </div></Dialog.Description>
             <Button
               variant="outline"

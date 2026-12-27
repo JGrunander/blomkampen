@@ -61,7 +61,7 @@ export default function ExpressionPlay({ language, uiLanguage = language, group,
     setState(old => ({ ...old, solved: correct, wrong: correct ? "" : phrase.id }));
   };
 
-  return <section data-sound-play="" data-expression-play={answer.id} data-answer-kind="pictures" data-round-index={state.index} data-round-count={state.rounds.length} lang={uiLanguage}
+  return <section translate="no" data-sound-play="" data-expression-play={answer.id} data-answer-kind="pictures" data-round-index={state.index} data-round-count={state.rounds.length} lang={uiLanguage}
     aria-label={t.name} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
     <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
       <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
