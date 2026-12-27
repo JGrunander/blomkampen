@@ -1,3 +1,4 @@
+import { englishGrowth } from "./englishAdditionsGrowth";
 import {describe, expect, it} from 'vitest';
 import {additionalEnglishSentences, additionalEnglishSyllables} from '@/content/englishListeningExpansion20261112';
 import {englishCountSource, englishTapRounds} from '@/content/englishListeningPath';
@@ -43,8 +44,8 @@ describe('English sound-play oral expansion, separate from Swedish and the pictu
     ] as const;
     const mixed = playableSoundRounds('en','all');
     const course = playableSoundRounds('en','course');
-    expect(createSoundPlayDeck(mixed,'all',()=>0)).toHaveLength(2126);
-    expect(createSoundPlayDeck(course,'course',()=>0)).toHaveLength(2126);
+    expect(createSoundPlayDeck(mixed,'all',()=>0)).toHaveLength(2126 + englishGrowth);
+    expect(createSoundPlayDeck(course,'course',()=>0)).toHaveLength(2126 + englishGrowth);
     for (const [mode, added, unit] of modes) {
       const direct = playableSoundRounds('en',mode);
       expect(new Set(direct.map(soundRoundIdentity)).size).toBe(direct.length);

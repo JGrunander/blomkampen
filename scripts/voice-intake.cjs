@@ -1,0 +1,91 @@
+'use strict';
+// The voice for new texts in Språklekar, without anybody having to ask for it.
+//   --order <month budget in characters>   write content/audio-orders/azure-<language>-auto-<nnn>.json for texts without a recording
+//   --list <checkout of the private audio/azure branch>   use the finished recordings in the game
+// Making them is done only by azure-audio.yml, which counts every character and stops at the
+// monthly limit. An order bigger than what is left is refused there, so the budget keeps it small.
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const { cost, readOrder } = require('./azure-audio.cjs');
+const { readList, speechKey } = require('./fetch-private-audio.cjs');
+const { list } = require('./list-private-audio.cjs');
+const intake = require('./exercise-intake.cjs');
+
+const root = path.resolve(__dirname, '..');
+const ORDERS = 'content/audio-orders', LIST = 'content/audio/private-audio.json', AUTO = /^azure-(sv|en)-auto-(\d{3})$/;
+const VOICE = { sv: 'sofie', en: 'sonia' };
+const MAX_CLIPS = 1000;
+const demand = (ok, message) => { if (!ok) throw Error(message); };
+const keyOf = (language, text) => language + ':' + speechKey(text);
+// Only plain words and sentences. Digits, signs and markup need a person who decides how they are read.
+const readable = text => text.length <= 300 && /^[\p{L}\p{M}][\p{L}\p{M}\s'’,.!?:;–-]*$/u.test(text);
+const plain = text => text.trim().replace(/^([^\s.]+)\.$/, '$1');
+
+// facts: { sv: [text], en: [text] }; recorded and ordered: Set of keys.
+function plan({ facts, recorded, ordered, budget, numbers = {} }) {
+  demand(Number.isSafeInteger(budget) && budget > 0, 'Give the characters this order may use');
+  const orders = [], skipped = [];
+  let left = budget;
+  for (const language of ['sv', 'en']) {
+    const taken = new Set(), clips = [], number = (numbers[language] ?? 0) + 1, name = String(number).padStart(3, '0');
+    for (const source of facts[language]) {
+      const text = plain(source), key = keyOf(language, text);
+      if (recorded.has(key) || ordered.has(key) || taken.has(key)) continue;
+      taken.add(key);
+      if (!readable(text)) { skipped.push(language + ': ' + text); continue; }
+      const clip = { id: `${language}-auto-${name}-${String(clips.length + 1).padStart(4, '0')}`, text, voice: VOICE[language] };
+      if (clips.length === MAX_CLIPS || cost(clip) > left) continue;
+      left -= cost(clip);
+      clips.push(clip);
+    }
+    if (clips.length) orders.push({ orderId: `azure-${language}-auto-${name}`, clips });
+  }
+  orders.forEach(order => readOrder(order, order.orderId));
+  return { orders, skipped, characters: budget - left };
+}
+
+const orderIds = () => fs.readdirSync(path.join(root, ORDERS)).filter(name => name.endsWith('.json')).map(name => name.slice(0, -5)).sort();
+const readJson = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+const recordedKeys = () => new Set(readList(readJson(LIST)).filter(file => file.text).map(file => keyOf(file.language, file.text)));
+const orderedKeys = ids => new Set(ids.flatMap(id => readJson(`${ORDERS}/${id}.json`).clips.map(clip => keyOf(clip.voice === 'sonia' ? 'en' : 'sv', clip.text))));
+function readFacts() {
+  const output = path.join(fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'rost-')), 'facts.json');
+  execFileSync('npx', ['--no-install', 'vitest', 'run', 'src/test/voiceIntakeFacts.test.ts', '--maxWorkers=1', '--minWorkers=1'],
+    { cwd: root, env: { ...process.env, VOICE_FACTS: output }, stdio: ['ignore', 'ignore', 'inherit'] });
+  return JSON.parse(fs.readFileSync(output, 'utf8'));
+}
+// The ledger row tells the publication who has reviewed the package.
+function record(kind, name, details) {
+  const ledger = readJson(intake.LEDGER);
+  ledger.packages.push({ package: name, kind, ...details, accepted: [], rejected: {}, reviewer: 'claude', reviewedAt: new Date().toISOString().slice(0, 10) });
+  fs.writeFileSync(path.join(root, intake.LEDGER), intake.serializeLedger(ledger));
+}
+
+function main([mode, value]) {
+  if (mode === '--order') {
+    const ids = orderIds(), numbers = {};
+    for (const id of ids) { const match = AUTO.exec(id); if (match) numbers[match[1]] = Math.max(numbers[match[1]] ?? 0, Number(match[2])); }
+    const result = plan({ facts: readFacts(), recorded: recordedKeys(), ordered: orderedKeys(ids), budget: Number(value), numbers });
+    for (const order of result.orders) fs.writeFileSync(path.join(root, ORDERS, order.orderId + '.json'), JSON.stringify(order, null, 1) + '\n');
+    if (result.orders.length) record('voice-order', result.orders.map(order => order.orderId).join('+'), { clips: result.orders.reduce((sum, order) => sum + order.clips.length, 0), characters: result.characters });
+    console.log(result.orders.map(order => order.orderId + ': ' + order.clips.length + ' ljud').join('\n') || 'Alla texter har röst eller är beställda');
+    console.log(result.characters + ' tecken. Hoppade över: ' + (result.skipped.join(' | ') || 'inget'));
+  } else if (mode === '--list' && value) {
+    const recorded = recordedKeys(), audio = path.resolve(value);
+    // Only orders where every clip is finished, so that a half-made order waits for the next run.
+    const ready = orderIds().filter(id => AUTO.test(id)).filter(id => {
+      const clips = readJson(`${ORDERS}/${id}.json`).clips, folder = id.includes('-sv-') ? 'azure/sv-SE/' : 'azure/en-GB/';
+      return clips.some(clip => !recorded.has(keyOf(clip.voice === 'sonia' ? 'en' : 'sv', clip.text))) && clips.every(clip => fs.existsSync(path.join(audio, folder + clip.id + '.json')));
+    });
+    if (!ready.length) { console.log('Inga nya färdiga inspelningar'); return; }
+    const commit = execFileSync('git', ['-C', audio, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+    const published = execFileSync('git', ['-C', audio, 'ls-remote', 'origin', 'refs/heads/audio/azure'], { encoding: 'utf8' }).split(/\s/)[0];
+    demand(commit === published, 'Fetch the newest audio/azure first: the build must be able to find the commit');
+    const count = list({ root, audio, orders: ready, commit });
+    record('voice', ready.join('+') + '-inlagd', { clips: count });
+    console.log(count + ' inspelningar från ' + ready.join(', '));
+  } else throw Error('Usage: --order <characters> | --list <checkout of audio/azure>');
+}
+if (require.main === module) { try { main(process.argv.slice(2)); } catch (error) { console.error(error.message); process.exitCode = 1; } }
+module.exports = { plan, readable };

@@ -8,10 +8,14 @@ const { REPOSITORY, PRIORITY_LABEL, verifyQa } = require('./clue-publication.cjs
 const BRANCH_PREFIX = 'innehall-klart/';
 const LEDGER = 'docs/content-review/granskade-paket.json';
 const ALLOWED = [
-  /^src\/content\/(swedish|english)SoundPlayAdditions\.json$/,
+  /^src\/content\/((swedish|english)SoundPlayAdditions|addedPictureWords|objectSoundAdditions|word-levels)\.json$/,
+  /^content\/source\/added-words\.json$/,
+  /^content\/audio\/private-audio\.json$/,
   /^src\/assets\/bornholmslek\/bildbank\/spraklekar-[a-z0-9-]+\.webp$/,
   /^docs\/content-review\/(granskade-paket|material-intake-approvals)\.json$/,
 ];
+// A voice order is a new file and is never changed afterwards: what was made is what was ordered.
+const NEW_ONLY = [/^content\/audio-orders\/azure-(sv|en)-auto-\d{3}\.json$/];
 const MAX_FILES = 200;
 const REVIEWERS = ['claude', 'joakim'];
 const sha = value => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
@@ -33,7 +37,8 @@ const isPackage = pull => pull.head?.ref?.startsWith(BRANCH_PREFIX) && pull.head
 
 function fileProblem(files) {
   if (!files.length || files.length > MAX_FILES) return 'wrong-number-of-files';
-  const other = files.find(file => !['added', 'modified'].includes(file.status) || !ALLOWED.some(rule => rule.test(file.filename)));
+  const other = files.find(file => !(['added', 'modified'].includes(file.status) && ALLOWED.some(rule => rule.test(file.filename)) ||
+    file.status === 'added' && NEW_ONLY.some(rule => rule.test(file.filename))));
   if (other) return 'not-a-content-file: ' + other.filename;
   return files.some(file => file.filename === LEDGER) ? null : 'missing-review-ledger';
 }

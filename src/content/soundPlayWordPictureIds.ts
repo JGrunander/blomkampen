@@ -1,6 +1,7 @@
+import added from "./addedPictureWords.json";
 // Reviewed Swedish links from #698 and the exact Cloudflare handoff; English links require the same explicit source label and meaning. Preserve separate meanings and fallbacks.
 // Bathtub/knife, reviewed SVG holds and non-exact English aliases remain pending. No source word/answer is changed.
-export const soundPlayWordPictureIds: Readonly<Record<'sv' | 'en', Readonly<Partial<Record<string, string>>>>> = {
+const reviewed: Readonly<Record<'sv' | 'en', Readonly<Partial<Record<string, string>>>>> = {
   "sv": {
     "ägg": "egg",
     "älg": "moose",
@@ -346,3 +347,6 @@ export const soundPlayWordPictureIds: Readonly<Record<'sv' | 'en', Readonly<Part
     "zebra": "zebra"
   }
 };
+// Pictures added later by scripts/picture-intake.cjs. They never replace a reviewed link.
+export const addedPictureWords: Readonly<Record<'sv' | 'en', Readonly<Partial<Record<string, string>>>>> = added;
+export const soundPlayWordPictureIds: typeof reviewed = { sv: { ...addedPictureWords.sv, ...reviewed.sv }, en: { ...addedPictureWords.en, ...reviewed.en } };

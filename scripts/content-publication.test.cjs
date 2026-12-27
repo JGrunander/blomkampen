@@ -108,3 +108,12 @@ test('runs only on main with the central switch on', () => {
   assert.equal(enabled(env), true);
   for (const [key, value] of Object.entries({ GITHUB_REPOSITORY: 'x/y', GITHUB_REF: 'refs/heads/x', BLOMKAMPEN_CENTRAL_PUBLICATION_ENABLED: 'false' })) assert.equal(enabled({ ...env, [key]: value }), false);
 });
+
+test('lets every approved kind of content through, and a voice order only as a new file', () => {
+  const { fileProblem } = require('./content-publication.cjs');
+  const files = (...rows) => [['docs/content-review/granskade-paket.json', 'modified'], ...rows].map(([filename, status]) => ({ filename, status }));
+  for (const name of ['src/content/addedPictureWords.json', 'src/content/objectSoundAdditions.json', 'src/content/word-levels.json', 'content/source/added-words.json', 'content/audio/private-audio.json']) assert.equal(fileProblem(files([name, 'modified'])), null, name);
+  assert.equal(fileProblem(files(['content/audio-orders/azure-sv-auto-001.json', 'added'])), null);
+  for (const row of [['content/audio-orders/azure-sv-auto-001.json', 'modified'], ['content/audio-orders/azure-sv-001.json', 'added'], ['scripts/azure-audio.cjs', 'modified'], ['.github/workflows/azure-audio.yml', 'modified'],
+    ['src/content/objectSoundPlay.ts', 'modified'], ['content/audio/private-audio.json', 'removed']]) assert.match(fileProblem(files(row)), /not-a-content-file/, row.join());
+});

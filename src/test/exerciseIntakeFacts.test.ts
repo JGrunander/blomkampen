@@ -3,6 +3,7 @@ import { expect, it } from "vitest";
 import { englishPictureContrastKey } from "@/content/englishPictureContrast";
 import { englishPictures } from "@/content/englishSoundPlay";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
+import { addedPictureWords } from "@/content/soundPlayWordPictureIds";
 import { soundPictureContrastKey, soundPlayPictures, soundPlayWords } from "@/content/swedishSoundPlayWords";
 
 // Facts for scripts/exercise-intake.cjs: which words have pictures, and which tasks the
@@ -19,9 +20,9 @@ const known = (language: "sv" | "en") => [...new Set((["rhyme", "onset", "ending
 
 it("gives the exercise intake its facts", () => {
   const facts = {
-    sv: { pictures: Object.fromEntries(Object.keys(soundPlayPictures).map(word => [word, soundPictureContrastKey(word)])),
+    sv: { pictures: Object.fromEntries([...Object.keys(soundPlayPictures), ...Object.keys(addedPictureWords.sv)].map(word => [word, soundPictureContrastKey(word)])),
       syllables: Object.fromEntries(soundPlayWords.flatMap(([word, , parts]) => parts ? [[word, parts]] : [])), known: known("sv") },
-    en: { pictures: Object.fromEntries(Object.keys(englishPictures).map(word => [word, englishPictureContrastKey(word)])), syllables: {}, known: known("en") },
+    en: { pictures: Object.fromEntries([...Object.keys(englishPictures), ...Object.keys(addedPictureWords.en)].map(word => [word, englishPictureContrastKey(word)])), syllables: {}, known: known("en") },
   };
   expect(facts.sv.known.length).toBeGreaterThan(2000);
   expect(facts.en.known.length).toBeGreaterThan(500);
