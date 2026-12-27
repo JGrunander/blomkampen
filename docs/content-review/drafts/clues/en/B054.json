@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B054-en",
+  "planPackage": "B054",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B054-franska-uttryck.json",
+    "blob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "source": {
+    "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+    "path": "content/source/existing-review/en.json",
+    "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+  },
+  "reviewSummary": {
+    "entries": 14,
+    "fields": 28,
+    "changedFields": 12,
+    "automaticCandidateFields": 3,
+    "manualSourceFields": 9,
+    "unchangedFields": 16,
+    "heldFields": 0,
+    "missingWords": 0,
+    "newWords": 0,
+    "reviewedFieldsAndMeaning": "Fältvis kontroll mot aktuell main och exakt nav-previous; tidigare oberoende godkännanden bevaras. Manuella mål och avvikelser hålls för Claude.",
+    "retainedPriorApprovalFields": [
+      {
+        "entryId": "shared.expression.meanwhile.en",
+        "field": "vagueHint",
+        "sourceRef": "drafts/clues/en/clue-en-rewrite-20261226-01",
+        "sourceBlob": "43ac97d743bcad2ee96d21c651572e0d393cf5de",
+        "disposition": "prior-approved-pending"
+      }
+    ]
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.en.0453",
+      "conceptId": "shared.expression.troll",
+      "displayWord": "TROLL",
+      "pairedEntryId": "shared.expression.troll.sv",
+      "pairedWord": "TROLL",
+      "meaning": "Samma nordiska sagoväsen; separat befintlig uttryckspost, inte filmfiguren i B046.",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [
+        "för lång"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.sun-protection.en",
+      "conceptId": "shared.expression.sun-protection",
+      "displayWord": "SUN PROTECTION",
+      "pairedEntryId": "shared.expression.sun-protection.sv",
+      "pairedWord": "SOLSKYDD",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.real-estate.en",
+      "conceptId": "shared.expression.real-estate",
+      "displayWord": "REAL ESTATE",
+      "pairedEntryId": "shared.expression.real-estate.sv",
+      "pairedWord": "FASTIGHETER",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.prime-minister.en",
+      "conceptId": "shared.expression.prime-minister",
+      "displayWord": "PRIME MINISTER",
+      "pairedEntryId": "shared.expression.prime-minister.sv",
+      "pairedWord": "STATSMINISTER",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.six-pack.en",
+      "conceptId": "shared.expression.six-pack",
+      "displayWord": "SIX-PACK",
+      "pairedEntryId": "shared.expression.six-pack.sv",
+      "pairedWord": "SEXPACK",
+      "meaning": "Samma betydelse; separat uttryckspost, engelsk sammansättningsövning finns också i B050.",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.ice-cold.en",
+      "conceptId": "shared.expression.ice-cold",
+      "displayWord": "ICE-COLD",
+      "pairedEntryId": "shared.expression.ice-cold.sv",
+      "pairedWord": "ISKALL",
+      "meaning": "ISKALL/ICE-COLD: samma fysiska temperaturbetydelse.",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.artificial.en",
+      "conceptId": "shared.expression.artificial",
+      "displayWord": "MAN-MADE",
+      "pairedEntryId": "shared.expression.artificial.sv",
+      "pairedWord": "KONSTGJORD",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.famous.en",
+      "conceptId": "shared.expression.famous",
+      "displayWord": "WELL-KNOWN",
+      "pairedEntryId": "shared.expression.famous.sv",
+      "pairedWord": "VÄLKÄND",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [
+        "del av svaret: known"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.runner-up.en",
+      "conceptId": "shared.expression.runner-up",
+      "displayWord": "RUNNER-UP",
+      "pairedEntryId": "shared.expression.runner-up.sv",
+      "pairedWord": "ANDRAPLACERAD",
+      "meaning": "ANDRAPLACERAD är adjektiv men kan användas substantiverat; RUNNER-UP är substantiv. Claude bedömer facits ordklass eller svensk form 'TVÅAN'; inget nytt entryId.",
+      "difficulty": "hard",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.long-term.en",
+      "conceptId": "shared.expression.long-term",
+      "displayWord": "LONG-TERM",
+      "pairedEntryId": "shared.expression.long-term.sv",
+      "pairedWord": "LÅNGSIKTIG",
+      "meaning": "Samma allmänna framtidsbetydelse, men svensk långsiktig är bredare än varaktighet.",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.meanwhile.en",
+      "conceptId": "shared.expression.meanwhile",
+      "displayWord": "MEANWHILE",
+      "pairedEntryId": "shared.expression.meanwhile.sv",
+      "pairedWord": "UNDER TIDEN",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.headquarters.en",
+      "conceptId": "shared.expression.headquarters",
+      "displayWord": "HEADQUARTERS",
+      "pairedEntryId": "shared.expression.headquarters.sv",
+      "pairedWord": "HUVUDKONTOR",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.furthermore.en",
+      "conceptId": "shared.expression.furthermore",
+      "displayWord": "FURTHERMORE",
+      "pairedEntryId": "shared.expression.furthermore.sv",
+      "pairedWord": "DESSUTOM",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    },
+    {
+      "entryId": "shared.expression.throughout.en",
+      "conceptId": "shared.expression.throughout",
+      "displayWord": "THROUGHOUT",
+      "pairedEntryId": "shared.expression.throughout.sv",
+      "pairedWord": "ÖVERALLT I",
+      "meaning": "Matchar rumslig betydelse; THROUGHOUT har även tidsbetydelse som inte ingår i denna post.",
+      "difficulty": "hard",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+      }
+    }
+  ],
+  "holds": [],
+  "changes": [
+    {
+      "id": "legacy.en.0453:vague",
+      "contentId": "legacy.en.0453:vague",
+      "entryId": "legacy.en.0453",
+      "conceptId": "shared.expression.troll",
+      "displayWord": "TROLL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "In a Nordic fairy tale, a journey through the mountains may lead to a meeting with a strange creature.",
+      "next": "In Nordic tales, a strange creature may hide inside a mountain.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "shared.expression.sun-protection.en:direct",
+      "contentId": "shared.expression.sun-protection.en:direct",
+      "entryId": "shared.expression.sun-protection.en",
+      "conceptId": "shared.expression.sun-protection",
+      "displayWord": "SUN PROTECTION",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Measures such as shade, clothing or cream that reduce harmful UV exposure.",
+      "next": "Shade, clothing or cream that shields your skin from strong rays.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "shared.expression.sun-protection.en:vague",
+      "contentId": "shared.expression.sun-protection.en:vague",
+      "entryId": "shared.expression.sun-protection.en",
+      "conceptId": "shared.expression.sun-protection",
+      "displayWord": "SUN PROTECTION",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Before a day at the beach, the family packs a hat and chooses a spot under a parasol.",
+      "next": "At the beach, a family packs hats and sits beneath a parasol.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "shared.expression.prime-minister.en:direct",
+      "contentId": "shared.expression.prime-minister.en:direct",
+      "entryId": "shared.expression.prime-minister.en",
+      "conceptId": "shared.expression.prime-minister",
+      "displayWord": "PRIME MINISTER",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "The head of government in many parliamentary countries.",
+      "next": "The person who leads a country's government and works with its ministers.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "shared.expression.prime-minister.en:vague",
+      "contentId": "shared.expression.prime-minister.en:vague",
+      "entryId": "shared.expression.prime-minister.en",
+      "conceptId": "shared.expression.prime-minister",
+      "displayWord": "PRIME MINISTER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "After an election, one person may be asked to bring ministers together to run the government.",
+      "next": "After an election, this person may be asked to form a new government.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "shared.expression.six-pack.en:direct",
+      "contentId": "shared.expression.six-pack.en:direct",
+      "entryId": "shared.expression.six-pack.en",
+      "conceptId": "shared.expression.six-pack",
+      "displayWord": "SIX-PACK",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A package containing half a dozen matching items.",
+      "next": "A group of 6 cans or bottles sold together.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång.",
+      "priorCandidates": [
+        {
+          "ref": "drafts/clues/en/clue-en-b12-20261221",
+          "head": "5c0a75eefc51c0a6675cebe701f0a325e9f944b4",
+          "path": "docs/content-review/drafts/clues/en/clue-en-b12-20261221.json",
+          "blob": "6906c09322f780b7c5e203590910df85ef66e805",
+          "previous": "A package containing half a dozen matching items.",
+          "next": "A single package of half a dozen bottles or cans of drinks.",
+          "approved": false,
+          "disposition": "considered-not-current-proposal"
+        }
+      ]
+    },
+    {
+      "id": "shared.expression.ice-cold.en:direct",
+      "contentId": "shared.expression.ice-cold.en:direct",
+      "entryId": "shared.expression.ice-cold.en",
+      "conceptId": "shared.expression.ice-cold",
+      "displayWord": "ICE-COLD",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Extremely low in temperature, like frozen water.",
+      "next": "So chilly that it feels close to freezing.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "shared.expression.artificial.en:vague",
+      "contentId": "shared.expression.artificial.en:vague",
+      "entryId": "shared.expression.artificial.en",
+      "conceptId": "shared.expression.artificial",
+      "displayWord": "MAN-MADE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "The flower on the table never needs water, but someone had to make it.",
+      "next": "The flower on the table never needs water because it is plastic.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "shared.expression.famous.en:direct",
+      "contentId": "shared.expression.famous.en:direct",
+      "entryId": "shared.expression.famous.en",
+      "conceptId": "shared.expression.famous",
+      "displayWord": "WELL-KNOWN",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Known or recognized by many people.",
+      "next": "Recognised by many people.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "shared.expression.long-term.en:direct",
+      "contentId": "shared.expression.long-term.en:direct",
+      "entryId": "shared.expression.long-term.en",
+      "conceptId": "shared.expression.long-term",
+      "displayWord": "LONG-TERM",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Lasting or extending over a prolonged period.",
+      "next": "Planned to last many months or years rather than a short time.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "shared.expression.headquarters.en:direct",
+      "contentId": "shared.expression.headquarters.en:direct",
+      "entryId": "shared.expression.headquarters.en",
+      "conceptId": "shared.expression.headquarters",
+      "displayWord": "HEADQUARTERS",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "The main place from which an organization is directed.",
+      "next": "The main place where an organisation's leaders work.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      }
+    },
+    {
+      "id": "shared.expression.throughout.en:vague",
+      "contentId": "shared.expression.throughout.en:vague",
+      "entryId": "shared.expression.throughout.en",
+      "conceptId": "shared.expression.throughout",
+      "displayWord": "THROUGHOUT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Glitter has spread ___ the classroom, from the door to the windows.",
+      "next": "Glitter lies ___ the classroom, from the door to the windows.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B054-franska-uttryck.json",
+        "navBlob": "8e808cf6863ac6958b70ae264e3626af9e6f78ad"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "priorCandidates": [
+        {
+          "ref": "drafts/clues/en/clue-en-b12-20261221",
+          "head": "5c0a75eefc51c0a6675cebe701f0a325e9f944b4",
+          "path": "docs/content-review/drafts/clues/en/clue-en-b12-20261221.json",
+          "blob": "6906c09322f780b7c5e203590910df85ef66e805",
+          "previous": "Glitter has spread ___ the classroom, from the door to the windows.",
+          "next": "Glitter lies from the door all the way to the windows, in every part of the classroom.",
+          "approved": false,
+          "disposition": "considered-not-current-proposal"
+        }
+      ]
+    }
+  ]
+}
