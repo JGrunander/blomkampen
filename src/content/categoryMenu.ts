@@ -86,16 +86,16 @@ export function sharedEditionWords(language: ContentLanguage) {
   && !word.categoryIds?.some(id => sharedHiddenCategoryIds.has(id)));
 }
 
-export function buildCategoryMenu(language: ContentLanguage, reduced = false) {
+export function buildCategoryMenu(language: ContentLanguage, reduced = false, menu = language) {
  const words = reduced ? sharedEditionWords(language) : publishedWords(language);
  const availableCategoryIds = new Set(words.flatMap(word => word.categoryIds ?? []));
  const groups: Record<MenuGroup,MenuOption[]>={classes:[],grammar:[],themes:[],stories:[],music:[],world:[],gymnasium:[],early:[],signs:[]};
  const examples=(filter:WordFilter)=>[...new Set(words.filter(w=>wordMatchesFilter(w,filter)).map(w=>w.word.toLocaleLowerCase(publishedCatalog.languageVariants[language].locale)))].slice(0,2).join(' · ');
- if(!reduced && words.some(word=>wordMatchesFilter(word,characterNames))) groups.themes.push({id:'person-names',label:categoryMenuText(language).names,filter:characterNames});
+ if(!reduced && words.some(word=>wordMatchesFilter(word,characterNames))) groups.themes.push({id:'person-names',label:categoryMenuText(menu).names,filter:characterNames});
  const classes=grammarProfiles[language].classes;
  for(const wordClass of classes){
   const filter:WordFilter={type:'wordclass',wordClass};
-  if(words.some(w=>wordMatchesFilter(w,filter))) groups.classes.push({id:'class:'+wordClass,label:wordClass==='adjektiv'?(grammarProfiles[language].adjectiveLabel??getWordClassLabel(wordClass,language)):getWordClassLabel(wordClass,language),example:examples(filter),filter});
+  if(words.some(w=>wordMatchesFilter(w,filter))) groups.classes.push({id:'class:'+wordClass,label:wordClass==='adjektiv'?(grammarProfiles[menu].adjectiveLabel??getWordClassLabel(wordClass,menu)):getWordClassLabel(wordClass,menu),example:examples(filter),filter});
  }
  if(language==='sv'){
   const filter:WordFilter={type:'category',categoryKey:'swedish-sj-sound'};
@@ -110,12 +110,12 @@ export function buildCategoryMenu(language: ContentLanguage, reduced = false) {
   if (reduced && sharedHiddenCategoryIds.has(category.id)) continue;
   // Keep legacy keys for game modes that depend on them (signs, toddler and geography).
   const filter:WordFilter={type:'category',categoryKey:category.filterKey&&!exam&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&key!=='math-tens'&&key!=='pop-tv-programs'&&key!=='pop-tv-series'&&key!=='pop-music'&&key!=='pop-film'&&key!=='math-large'&&key!=='math-ordinals'&&key!=='famous-buildings'&&!['DisneyLionKing','PixarToyStory','PawPatrol','hogskoleprovet-sv'].includes(key))?category.filterKey:'id:'+category.id};
-  let label=exam?.label??category.labels[language];
-  if(language==='fr'&&key==='practice-particles')label='Négation';
-  if(key==='Särskrivningar'&&language==='sv')label='Sammansatta ord';
-  if(language==='en')label=({HarryPotter:'⚡ Harry Potter',Frost:'❄️ Frozen',OpenCompounds:'Open compounds',HyphenatedCompounds:'Hyphenated compounds',ClosedCompounds:'Closed compounds','Teckenspråk Vanliga':'🤟 Common signs','Teckenspråk Alfabet':'🔤 Alphabet'} as Record<string,string>)[key]??label;
-  if(language==='sv')label=({HarryPotter:'⚡ Harry Potter','Teckenspråk Vanliga':'🤟 Vanliga tecken','Teckenspråk Alfabet':'🔤 Alfabet'} as Record<string,string>)[key]??label;
-  if(language==='sr')label=({HarryPotter:'⚡ Хари Потер',Frost:'❄️ Залеђено краљевство','Teckenspråk Vanliga':'🤟 Уобичајени знакови','Teckenspråk Alfabet':'🔤 Алфабет'} as Record<string,string>)[key]??label;
+  let label=exam?.label??category.labels[menu];
+  if(menu==='fr'&&key==='practice-particles')label='Négation';
+  if(key==='Särskrivningar'&&menu==='sv')label='Sammansatta ord';
+  if(menu==='en')label=({HarryPotter:'⚡ Harry Potter',Frost:'❄️ Frozen',OpenCompounds:'Open compounds',HyphenatedCompounds:'Hyphenated compounds',ClosedCompounds:'Closed compounds','Teckenspråk Vanliga':'🤟 Common signs','Teckenspråk Alfabet':'🔤 Alphabet'} as Record<string,string>)[key]??label;
+  if(menu==='sv')label=({HarryPotter:'⚡ Harry Potter','Teckenspråk Vanliga':'🤟 Vanliga tecken','Teckenspråk Alfabet':'🔤 Alfabet'} as Record<string,string>)[key]??label;
+  if(menu==='sr')label=({HarryPotter:'⚡ Хари Потер',Frost:'❄️ Залеђено краљевство','Teckenspråk Vanliga':'🤟 Уобичајени знакови','Teckenspråk Alfabet':'🔤 Алфабет'} as Record<string,string>)[key]??label;
   groups[group].push({id:category.id,label,section:group==='stories'?(key==='pop-music'?'music':(key==='PawPatrol'||key==='pop-tv-programs'||key==='pop-tv-series')?'tv':'film'):undefined,example:exam?.description??(group==='grammar'?examples(filter):undefined),filter});
  }
  return groups;

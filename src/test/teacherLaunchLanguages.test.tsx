@@ -1,25 +1,31 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import Larare from "@/pages/Larare";
+import { saveMenuLanguage } from "@/utils/menuLanguage";
 
 vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
-afterEach(() => { cleanup(); window.history.replaceState({}, "", "/"); });
+afterEach(() => { cleanup(); localStorage.removeItem("blomkampen.menuLanguage"); window.history.replaceState({}, "", "/"); });
 
-const openMenu = (address: string) => {
+const open = (address: string) => {
   window.history.replaceState({}, "", address);
   render(<MemoryRouter><Larare /></MemoryRouter>);
-  fireEvent.click(screen.getByRole("button", { name: /^(Menyspråk|Menu language)/ }));
 };
 
-it("lets only Swedish and English be chosen when teacher mode is opened from the game", () => {
-  openMenu("/larare?lang=sv&from=sv-en");
-  expect(screen.getByRole("button", { name: "English" })).toBeEnabled();
-  expect(screen.getByRole("button", { name: "Français" })).toBeDisabled();
-  expect(screen.getByRole("button", { name: "Français" })).toHaveTextContent("(Kommer)");
+it("has no menu language of its own, and follows the link from the game", () => {
+  open("/larare?lang=sv&from=sv-en");
+  expect(screen.getByRole("heading", { name: "Lärarläge" })).toBeVisible();
+  expect(screen.queryByRole("button", { name: /^(Menyspråk|Menu language)/ })).toBeNull();
 });
 
-it("keeps every language outside the part for players", () => {
-  openMenu("/larare?lang=sv");
-  expect(screen.getByRole("button", { name: "Français" })).toBeEnabled();
+it("uses the menu language that was chosen in the game", () => {
+  saveMenuLanguage("en");
+  open("/larare?lang=sv");
+  expect(screen.queryByRole("heading", { name: "Lärarläge" })).toBeNull();
+  expect(document.documentElement.lang).toBe("en");
+});
+
+it("stays with Swedish and English in the part for players", () => {
+  open("/larare?lang=fr&from=sv-en");
+  expect(document.documentElement.lang).toBe("en");
 });

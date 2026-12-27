@@ -16,13 +16,13 @@ import * as Dialog from '@radix-ui/react-dialog';
 import './GameCategorySelector.css';
 import './GameMenu.css';
 
-type Props={signShareDefaults?:SharedSignSettings;reduced?:boolean;sharePath?:string;soundPlay?:boolean;beginnerActive?:boolean;expressionsActive?:boolean;onSoundPlay?:()=>void;onSoundCategories?:(selections:SoundCategorySelection[])=>void;soundCategories?:readonly SoundCategorySelection[];language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
+type Props={signShareDefaults?:SharedSignSettings;reduced?:boolean;sharePath?:string;soundPlay?:boolean;beginnerActive?:boolean;expressionsActive?:boolean;onSoundPlay?:()=>void;onSoundCategories?:(selections:SoundCategorySelection[])=>void;soundCategories?:readonly SoundCategorySelection[];language:ContentLanguage;uiLanguage?:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
 /** One choice in the list. `young` belongs to the column for children under seven. */
 type Mode = {id?:string;young?:boolean;active:boolean;title:string;notice:string;activate:()=>void};
 
 export default function GameCategorySelector(props:Props){
  // Remount only the picker on a language change, clearing unconfirmed choices.
- return <CategoryPicker key={props.language} {...props}/>;
+ return <CategoryPicker key={props.language+(props.uiLanguage??"")} {...props}/>;
 }
 const soundModeColors = {background:'#ffead8', border:'#dba77d', activeBorder:'#9f552d', text:'#5b321e'};
 const expressionModeColors = {background:'#dff5ec', border:'#1f8a63', activeBorder:'#0c5a3d', text:'#0c3b2b'};
@@ -31,7 +31,7 @@ const wordModeColors = {background:'#eee1fa', border:'#bb9ad3', activeBorder:'#7
 
 const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 
-function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,beginnerActive,expressionsActive,onSoundPlay,onSoundCategories,soundCategories,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
+function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,beginnerActive,expressionsActive,onSoundPlay,onSoundCategories,soundCategories,language:words,uiLanguage:language=words,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
  const [query,setQuery]=useState('');
  const [soundQuery,setSoundQuery]=useState('');
@@ -44,20 +44,20 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
  const beginnerLabel = language === 'sv' ? 'Blomkampen för nybörjare' : 'Bloombattle for beginners';
  const beginnerStartLabel = language === 'sv' ? 'Starta Blomkampen för nybörjare' : 'Start Bloombattle for beginners';
  const menuLabels = language === 'sv' ? {game:'Spel',words:'Ord'} : {game:'Game',words:'Words'};
- const showBeginner = !!onSoundCategories && beginnerWords[language]?.length === 50;
- const showExpressions = !!onSoundCategories && hasCommonExpressions(language);
+ const showBeginner = !!onSoundCategories && beginnerWords[words]?.length === 50;
+ const showExpressions = !!onSoundCategories && hasCommonExpressions(words);
  const expressionsLabel = language === 'sv' ? 'Vanliga uttryck' : 'Common phrases';
  const [draftExpressions,setDraftExpressions]=useState(false);
  const [draftBeginner,setDraftBeginner]=useState(false);
  const [draftSoundPlay,setDraftSoundPlay]=useState(false);
  const [draftSoundCustom,setDraftSoundCustom]=useState(false);
  const [draftSoundCategories,setDraftSoundCategories]=useState<SoundCategorySelection[]>([]);
- const soundOptions=onSoundCategories?soundCategoryOptions(language):[];
+ const soundOptions=onSoundCategories?soundCategoryOptions(words,language):[];
  const soundCustomLabel=({sv:'Välj en kategori inom Språklekar',en:'Choose a category in Language Play',fi:'Valitse äänileikkien luokka',nb:'Velg en kategori i språklekene',da:'Vælg en kategori i sproglege',de:'Wähle eine Kategorie der Sprachspiele',es:'Elige una categoría de juegos de sonidos',fr:'Choisir une catégorie de jeux de langage',sr:'Изабери категорију језичких игара','zh-Hans':'选择语言游戏类别',ja:'ことばあそびのカテゴリーをえらぶ',ko:'언어 놀이의 범주 고르기'} as Record<ContentLanguage,string>)[language];
  const toggleSound=(selection:SoundCategorySelection)=>setDraftSoundCategories(current=>current.some(c=>soundCategorySelectionKey(c)===soundCategorySelectionKey(selection))?current.filter(c=>soundCategorySelectionKey(c)!==soundCategorySelectionKey(selection)):[...current,{mode:selection.mode,...(selection.categoryId?{categoryId:selection.categoryId}:{})}]);
  const [draft,setDraft]=useState<WordFilter>(wordFilter);
  const [custom,setCustom]=useState(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));
- const groups=useMemo(()=>buildCategoryMenu(language,reduced),[language,reduced]);
+ const groups=useMemo(()=>buildCategoryMenu(words,reduced,language),[words,language,reduced]);
  const text=categoryMenuText(language);
  const normalize=(s:string)=>s.normalize('NFKC').toLocaleLowerCase().trim();
  const matches=(o:MenuOption)=>!query.trim()||normalize(o.label+' '+(o.example??'')).includes(normalize(query));
@@ -143,7 +143,7 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
      {modeId === 'sound' && <h3 className="mb-1 text-center text-base font-bold">{ageLabels[0]}</h3>}
      {modeId === 'all' && (
       <div className="mt-3 text-center" style={{color:wordModeColors.text}}>
-       <h3 className="text-xl font-extrabold">{language === 'sv' ? 'Blomkampen' : gameTitles[language]}</h3>
+       <h3 className="text-xl font-extrabold">{language === 'sv' ? 'Blomkampen' : language === 'en' ? 'Bloombattle' : gameTitles[language]}</h3>
        <p className="text-sm font-bold">{ageLabels[1]}</p>
       </div>
      )}
@@ -162,7 +162,7 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
     </Fragment>;
  };
  return <Dialog.Root open={open} onOpenChange={changeOpen}>
-  <Dialog.Trigger asChild><button type="button" className="category-picker-trigger menu-choice"><span aria-hidden="true" className="menu-choice-icon">{expressionsActive && soundPlay ? "💬" : soundPlay && !beginnerActive ? "👂" : "🌸"}</span><span className="menu-choice-copy"><small aria-hidden="true">{menuLabels.game}</small><span>{soundPlay ? (expressionsActive ? expressionsLabel : showBeginner&&beginnerActive ? beginnerLabel : soundPlayName) : (language === 'sv' ? 'Blomkampen' : gameTitles[language])}</span></span><ChevronDown size={24} aria-hidden="true"/></button></Dialog.Trigger>
+  <Dialog.Trigger asChild><button type="button" className="category-picker-trigger menu-choice"><span aria-hidden="true" className="menu-choice-icon">{expressionsActive && soundPlay ? "💬" : soundPlay && !beginnerActive ? "👂" : "🌸"}</span><span className="menu-choice-copy"><small aria-hidden="true">{menuLabels.game}</small><span>{soundPlay ? (expressionsActive ? expressionsLabel : showBeginner&&beginnerActive ? beginnerLabel : soundPlayName) : (language === 'sv' ? 'Blomkampen' : language === 'en' ? 'Bloombattle' : gameTitles[language])}</span></span><ChevronDown size={24} aria-hidden="true"/></button></Dialog.Trigger>
   {!soundPlay && <button type="button" className="category-picker-trigger menu-choice" aria-haspopup="dialog" aria-expanded={open} onClick={() => changeOpen(true)}><span aria-hidden="true" className="menu-choice-icon">🗂️</span><span className="menu-choice-copy"><small aria-hidden="true">{menuLabels.words}</small><span>{label(wordFilter)}</span></span><ChevronDown size={24} aria-hidden="true"/></button>}
   <Dialog.Portal>
    <Dialog.Content className="category-picker-panel" style={{position: "fixed", inset: 0, margin: "auto", height: "fit-content"}}>
@@ -191,7 +191,7 @@ function CategoryPicker({signShareDefaults,reduced = false,sharePath,soundPlay,b
     <button type="button" className="category-picker-apply" disabled={draftSoundPlay?draftSoundCustom&&!draftSoundCategories.length:custom&&draft.type==='all'} style={{fontWeight:800}} onClick={()=>{if(draftSoundPlay){if(draftSoundCustom){onSoundCategories?.(draftSoundCategories);}else if(draftExpressions){onSoundCategories?.([{mode:'expressions'}]);}else if(draftBeginner){onSoundCategories?.([{mode:'beginner'}]);}else{onSoundPlay?.();}}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?(draftSoundCustom?text.apply:draftExpressions?expressionsLabel:draftBeginner?beginnerStartLabel:soundPlayName):custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
     {<section aria-labelledby={shareHeadingId} className="mt-2 grid min-w-0 gap-3 rounded-2xl border border-[#dcc6ec] bg-[#f7effb] p-3 dark:border-purple-800 dark:bg-purple-950">
      <button type="button" id={shareHeadingId} className="category-share-toggle" aria-expanded={shareOpen} onClick={()=>setShareOpen(v=>!v)}>{language === 'sv' ? 'Dela övningen' : 'Share the exercise'}<ChevronDown size={18}/></button><div hidden={!shareOpen}>
-     {draftSoundPlay?<ShareSoundPlay key={JSON.stringify(sharedSounds)} language={language} selections={sharedSounds} label={sharedSoundLabel} disabled={draftSoundCustom&&!draftSoundCategories.length} destinationPath={sharePath}/>:<ShareCategories signDefaults={signShareDefaults} key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} destinationPath={sharePath ?? (reduced ? '/dela' : undefined)} label={label(draft)} disabled={custom&&draft.type==='all'}/>}</div>
+     {draftSoundPlay?<ShareSoundPlay key={JSON.stringify(sharedSounds)} language={words} uiLanguage={language} selections={sharedSounds} label={sharedSoundLabel} disabled={draftSoundCustom&&!draftSoundCategories.length} destinationPath={sharePath}/>:<ShareCategories signDefaults={signShareDefaults} key={JSON.stringify(draft)} language={words} uiLanguage={language} support={hintLanguage??words} ids={selectionIds(draft,options)} destinationPath={sharePath ?? (reduced ? '/dela' : undefined)} label={label(draft)} disabled={custom&&draft.type==='all'}/>}</div>
     </section>}
    </div>
    </Dialog.Content>

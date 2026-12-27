@@ -39,6 +39,8 @@ interface HintCardProps {
   category?: string;
   categoryId?: string;
   language?: import('@/content/validation').ContentLanguage;
+  /** The buttons follow the menu language. */
+  uiLanguage?: import('@/content/validation').ContentLanguage;
   hintLanguage?: HintLanguage;
   icelandic?: IcelandicLanguageChoice;
   availableHintLanguages?: HintLanguage[];
@@ -53,7 +55,8 @@ interface HintCardProps {
 const HintCard = ({ 
   hint, partOfSpeech, geoEntityId, characterId, lyricPrompt, lyricSongTitle, lyricLanguage,
   category, categoryId,
-  language = "sv", 
+  language = "sv",
+  uiLanguage = language,
   hintLanguage, availableHintLanguages, icelandic,
   onHintLanguageChange,
   onNewGame, canUndoNewWord = false, 
@@ -116,10 +119,10 @@ const HintCard = ({
     else speakText(textToRead, speechLanguage);
   };
   const getNewWordLabel = () => {
-    if (canUndoNewWord) return "↶ " + gameText(language, "Ångra", "Undo", "Поништи");
-    if (language === "sv") return "Nytt ord";
-    if (language === "en") return "New word";
-    return gameText(language,"Nytt ord","New word","Нова реч");
+    if (canUndoNewWord) return "↶ " + gameText(uiLanguage, "Ångra", "Undo", "Поништи");
+    if (uiLanguage === "sv") return "Nytt ord";
+    if (uiLanguage === "en") return "New word";
+    return gameText(uiLanguage,"Nytt ord","New word","Нова реч");
   };
 
 
@@ -146,18 +149,18 @@ const HintCard = ({
               whileHover={reduceMotion ? undefined : { scale: 1.05 }}
               whileTap={reduceMotion ? undefined : { scale: 0.95 }}
               onClick={handleSpeak}
-              lang={language}
+              lang={uiLanguage}
               style={{ width: "auto", flexBasis: "auto", paddingInline: ".55rem", gap: ".25rem" }}
               className="hint-read-aloud group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-700 to-blue-700 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
-              title={clueLabels[language][1]}
-              aria-label={clueLabels[language][1]}
+              title={clueLabels[uiLanguage][1]}
+              aria-label={clueLabels[uiLanguage][1]}
             >
               <Volume2 aria-hidden="true" className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
               <span style={{ display: "inline" }} className="whitespace-nowrap text-xs sm:text-sm font-bold">
-                {clueLabels[language][0]}
+                {clueLabels[uiLanguage][0]}
               </span>
             </motion.button>
-            <SpeechSpeedControl language={language} taskKey={hint} />
+            <SpeechSpeedControl language={uiLanguage} taskKey={hint} />
           </>));
   const languageControl = (onHintLanguageChange && hintLanguage && (
             <div className="hint-language-control flex-shrink-0 pt-0.5 sm:pt-0">
@@ -165,7 +168,7 @@ const HintCard = ({
                 icelandic={icelandic}
                 available={availableHintLanguages}
                 hintLanguage={hintLanguage}
-                uiLanguage={language}
+                uiLanguage={uiLanguage}
                 onHintLanguageChange={onHintLanguageChange}
               />
             </div>

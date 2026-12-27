@@ -16,6 +16,12 @@
 .game-menu .bornholm-picker-pill>span:nth-of-type(2){flex:1 1 auto}
 .game-menu .bornholm-picker-pill>span:nth-of-type(2)>span:first-child{font-size:15px;font-weight:700}
 
+/* Menyspråk: small and calm at the top, with the two letters from teacher mode. */
+.game-menu .game-menu-language{display:flex;justify-content:flex-end;margin:-6px -4px -4px}
+.game-menu .game-menu-language button{height:44px;min-height:44px;padding:0 8px;border:0;background:transparent;color:#4a3a5c;gap:8px}
+.game-menu .game-menu-language button:hover{background:#f3eaf9}
+.game-menu .game-menu-language button>span:first-child{font-size:16px!important;font-weight:700;text-transform:none}
+
 /* The header row of Språklekar is enlarged, and the menu with it. */
 .word-game-shell[data-game-mode=sound] .menu-row .game-menu.game-menu{width:min(80vw,380px)}
 

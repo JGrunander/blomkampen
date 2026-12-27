@@ -21,10 +21,10 @@ type State = { rounds: ExpressionRound[]; index: number; solved: boolean; wrong:
 const start = (group?: string, last?: string): State => ({ rounds: expressionRounds(group, last), index: 0, solved: false, wrong: "" });
 
 /** Hear a phrase and choose its picture. The words stay hidden until the answer is right, so that nobody can read the answer. */
-export default function ExpressionPlay({ language, group, muted, flowerType, potType }: {
-  language: ExpressionLanguage; group?: string; muted?: boolean; flowerType?: FlowerType; potType?: PotType;
+export default function ExpressionPlay({ language, uiLanguage = language, group, muted, flowerType, potType }: {
+  language: ExpressionLanguage; uiLanguage?: ExpressionLanguage; group?: string; muted?: boolean; flowerType?: FlowerType; potType?: PotType;
 }) {
-  const t = copy[language], other = language === "sv" ? "en" : "sv";
+  const t = copy[uiLanguage], other = language === "sv" ? "en" : "sv";
   const [state, setState] = useState<State>(() => start(group));
   const [issue, setIssue] = useState("");
   const undo = useNewWordUndo<State>(language);
@@ -61,7 +61,7 @@ export default function ExpressionPlay({ language, group, muted, flowerType, pot
     setState(old => ({ ...old, solved: correct, wrong: correct ? "" : phrase.id }));
   };
 
-  return <section data-sound-play="" data-expression-play={answer.id} data-answer-kind="pictures" data-round-index={state.index} data-round-count={state.rounds.length} lang={language}
+  return <section data-sound-play="" data-expression-play={answer.id} data-answer-kind="pictures" data-round-index={state.index} data-round-count={state.rounds.length} lang={uiLanguage}
     aria-label={t.name} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
     <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
       <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
@@ -80,7 +80,7 @@ export default function ExpressionPlay({ language, group, muted, flowerType, pot
           className="flex min-h-[var(--hear-height)] self-stretch items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-700 to-blue-700 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" /><span>{t.hear}</span>
         </button>
-        <SpeechSpeedControl language={language} taskKey={answer.id} />
+        <SpeechSpeedControl language={uiLanguage} taskKey={answer.id} />
       </div>
       <div className="sound-play-next-pair grid w-full min-w-0 max-w-[216px] grid-cols-[minmax(5.75rem,1fr)_minmax(0,auto)] items-stretch self-stretch justify-self-start">
         <Button onClick={next} aria-label={t.next} className="relative mx-auto flex h-full min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-0 bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 font-extrabold leading-tight text-[#422454] shadow-sm hover:from-[#defbf5] hover:to-[#a5eae5]">
@@ -101,7 +101,7 @@ export default function ExpressionPlay({ language, group, muted, flowerType, pot
             <span className="sound-play-picture-art pointer-events-none grid aspect-square w-[92%] max-w-40 shrink-0 place-items-center [&>img]:h-full [&>img]:w-full [&>img]:object-contain">
               <img src={expressionPicture(phrase.id)} alt="" aria-hidden="true" />
             </span>
-            {state.solved && <span className="block w-full text-base font-black leading-tight [overflow-wrap:anywhere] sm:text-lg">{phrase[language]}
+            {state.solved && <span className="block w-full text-base font-black leading-tight [overflow-wrap:anywhere] sm:text-lg"><span lang={language}>{phrase[language]}</span>
               {right && <span lang={other} className="mt-0.5 block text-sm font-bold leading-tight text-[#4a3a5c] sm:text-base">= {phrase[other]}</span>}
             </span>}
           </button>

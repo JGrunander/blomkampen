@@ -143,7 +143,7 @@ const countHintButton: Record<ContentLanguage, string> = {
   sr: "Прикажи наговештај", "zh-Hans": "显示提示", ja: "ヒントを見る", ko: "힌트 보기",
 };
 
-export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", categoryId, categorySelections, onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; categoryId?: string; categorySelections?: readonly SoundCategorySelection[]; onCourseComplete?: () => void }) {
+export default function SwedishSoundPlay({ language = 'sv', uiLanguage = language, muted, flowerType, potType, trainingMode = "all", categoryId, categorySelections, onCourseComplete }: { language?: ContentLanguage; /** Buttons only: the questions are read aloud and follow the words. */ uiLanguage?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; categoryId?: string; categorySelections?: readonly SoundCategorySelection[]; onCourseComplete?: () => void }) {
   const swedish = language === "sv";
   const english = language === "en";
   const finnish = language === "fi";
@@ -158,7 +158,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const korean = language === "ko";
   const oral = swedish || english || finnish || norwegian || danish || spanish || french || german || serbian || chinese || japanese || korean;
   const local = localSoundPlay(language);
-  const nextLabel = swedish ? "Nästa" : local?.ui[3] ?? (english ? "Next game" : "Nästa");
+  const nextLabel = uiLanguage === "sv" ? "Nästa" : localSoundPlay(uiLanguage)?.ui[3] ?? (uiLanguage === "en" ? "Next game" : "Nästa");
   const correctLabel = local?.ui[0] ?? (english ? "Correct!" : "Rätt!");
   const picturePlayLabel: Record<ContentLanguage, string> = {
     sv: "Spela upp", en: "Play", fi: "Kuuntele", nb: "Spill av", da: "Afspil",
@@ -699,9 +699,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         <button ref={hearButtonRef} type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round, true)}
           className="flex min-h-[var(--hear-height)] self-stretch items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-700 to-blue-700 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
-          <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : language === "en" ? "Listen" : replayLabel}</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]">{uiLanguage === "sv" ? "Hör" : uiLanguage === "en" ? "Listen" : replayLabel}</span>
         </button>
-        <SpeechSpeedControl language={language} taskKey={round.slice(0, 2).join("|") + round[2].join("|")} />
+        <SpeechSpeedControl language={uiLanguage} taskKey={round.slice(0, 2).join("|") + round[2].join("|")} />
         </div>
         <div className="sound-play-next-pair grid w-full min-w-0 max-w-[216px] grid-cols-2 items-stretch self-stretch justify-self-start">
           <Button ref={nextButtonRef} onClick={next} title={nextLabel} className="relative mx-auto flex h-full min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-0 bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
@@ -710,7 +710,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               👉
             </span>
           </Button>
-          <RoundUndoButton variant="next" available={undo.canUndo} label={undoLabels[language]} onClick={undoNext} />
+          <RoundUndoButton variant="next" available={undo.canUndo} label={undoLabels[uiLanguage]} onClick={undoNext} />
         </div>
       </div>
         {audioIssue && (
@@ -766,8 +766,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </span>}
             {!lettered && (!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
           </button>
-          {(!adaptiveBlend&&!reading||solved)&&(!lettered||recordedSpeech(word, language))&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
-            <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
+          {(!adaptiveBlend&&!reading||solved)&&(!lettered||recordedSpeech(word, language))&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[uiLanguage]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
+            <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[uiLanguage]}</span>
           </button>}
           </div>)}</div>}
 

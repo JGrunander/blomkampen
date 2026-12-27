@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.route('https://ipapi.co/json/', route => route.fulfill({ json: { country_code: 'SE' } }));
+  await page.route('**/cdn-cgi/trace', route => route.fulfill({ body: 'h=test\nloc=SE\n' }));
   await page.addInitScript(() => {
     localStorage.removeItem('blomkampen.startChoice.v1');
     sessionStorage.removeItem('blomkampen.startChoice.v1');

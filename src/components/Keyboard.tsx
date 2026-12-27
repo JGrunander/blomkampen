@@ -26,6 +26,8 @@ interface KeyboardProps {
   onGuess: (letter: string) => void;
   disabled: boolean;
   language: Language;
+  /** The label of the layout button follows the menu language. */
+  uiLanguage?: Language;
   icelandicKeys?: boolean;
   letterSize: LetterSize;
   rowCount: RowCount;
@@ -39,7 +41,7 @@ interface KeyboardProps {
   onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, icelandicKeys = false, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
+const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, uiLanguage = language, icelandicKeys = false, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const reduceMotion = useSystemReducedMotion();
@@ -392,7 +394,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
 
         {/* Layout toggle + Sign toggle */}
         <div className={`${newWordControl ? "main-keyboard-controls " : ""}flex max-w-full items-center justify-center gap-1.5 mb-0.5 sm:mb-2`}>
-          <KeyboardLayoutToggle language={language} layout={layout} onToggle={toggleLayout} sizeClass={currentSize.text} />
+          <KeyboardLayoutToggle language={uiLanguage} layout={layout} onToggle={toggleLayout} sizeClass={currentSize.text} />
           {newWordControl}
           {onBackToModePicker && (
             <motion.button

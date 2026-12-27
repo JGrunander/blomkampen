@@ -158,11 +158,11 @@ export function soundCategorySelectionKey(selection: SoundCategorySelection) {
   return JSON.stringify([selection.mode, selection.categoryId ?? null]);
 }
 // Use the same published locale modes and approved bank registry as the in-game picker.
-export function soundCategoryOptions(language: ContentLanguage): (SoundCategorySelection & {label: string})[] {
+export function soundCategoryOptions(language: ContentLanguage, menu = language): (SoundCategorySelection & {label: string})[] {
   const modes: readonly {value: SoundPlayMode; label: string}[] =
     localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
   const individual = modes.filter(m => !["course", "all", "beginner"].includes(m.value));
-  const options = individual.map(m => ({mode:m.value,label:soundPracticeLabel(language,m.value)}));
+  const options = individual.map(m => ({mode:m.value,label:soundPracticeLabel(menu,m.value)}));
   const categories = approvedCategoriesFor(language)
     .filter(c => !modes.some(m => m.label === c.label) && soundPracticeLabel(language,c.mode) !== c.label)
     .map(c => ({mode:c.mode,categoryId:c.id,label:c.label}));
@@ -181,7 +181,7 @@ export function soundPracticeDescription(language: ContentLanguage, mode: SoundP
   } satisfies Record<Exclude<ContentLanguage,"sv" | "en">, Partial<Record<SoundPlayMode,string>>>;
   return byLocale[language]?.[mode] ?? "";
 }
-export default function SoundPlayModePicker({ language = "sv", value, categoryId, categorySelections, onChange, open: controlledOpen, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void; language?: ContentLanguage; value: SoundPlayMode; categoryId?: string; categorySelections?: readonly SoundCategorySelection[]; onChange: (mode: SoundPlayMode, categoryId?: string) => void }) {
+export default function SoundPlayModePicker({ language: words = "sv", uiLanguage: language = words, value, categoryId, categorySelections, onChange, open: controlledOpen, onOpenChange }: { open?: boolean; onOpenChange?: (open: boolean) => void; language?: ContentLanguage; uiLanguage?: ContentLanguage; value: SoundPlayMode; categoryId?: string; categorySelections?: readonly SoundCategorySelection[]; onChange: (mode: SoundPlayMode, categoryId?: string) => void }) {
   const [localOpen, setLocalOpen] = useState(false);
   const open = controlledOpen ?? localOpen;
   const setOpen = onOpenChange ?? setLocalOpen;
@@ -197,9 +197,9 @@ export default function SoundPlayModePicker({ language = "sv", value, categoryId
   const chinese = language === "zh-Hans";
   const japanese = language === "ja";
   const korean = language === "ko";
-  const modes: readonly { value: SoundPlayMode; label: string }[] = local?.modes ?? (english ? englishModes : swedishPracticeModes);
+  const modes: readonly { value: SoundPlayMode; label: string }[] = localSoundPlay(words)?.modes ?? (words === "en" ? englishModes : swedishPracticeModes);
   // Keep related skills adjacent, with each activity in its own grid cell.
-  const categories = approvedCategoriesFor(language).filter(c => !modes.some(m => m.label === c.label) && soundPracticeLabel(language,c.mode) !== c.label);
+  const categories = approvedCategoriesFor(words).filter(c => !modes.some(m => m.label === c.label) && soundPracticeLabel(language,c.mode) !== c.label);
   const harderOnset = modes.find(mode => mode.value === "oddOnset");
   const title = korean ? "연습을 골라요" : japanese ? "れんしゅうをえらぶ" : chinese ? "选择练习" : serbian ? "Изабери вежбу" : german ? "Übung auswählen" : french ? "Choisir une activité" : spanish ? "Elige un ejercicio" : danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
   const card = (mode: typeof modes[number]) => {
@@ -219,7 +219,7 @@ export default function SoundPlayModePicker({ language = "sv", value, categoryId
       <span aria-hidden="true">{icons[value] ?? "👂"}</span>
       <span className="flex min-w-0 flex-col items-start leading-tight">
         <span className="text-[10px] font-normal">{title}</span>
-        <span>{categorySelections?.length ? categorySelections.map(selection=>soundCategoryOptions(language).find(option=>soundCategorySelectionKey(option)===soundCategorySelectionKey(selection))?.label ?? soundPracticeLabel(language,selection.mode)).join(", ") : categories.find(c=>c.id===categoryId)?.label ?? soundPracticeLabel(language, value)}</span>
+        <span>{categorySelections?.length ? categorySelections.map(selection=>soundCategoryOptions(words, language).find(option=>soundCategorySelectionKey(option)===soundCategorySelectionKey(selection))?.label ?? soundPracticeLabel(language,selection.mode)).join(", ") : categories.find(c=>c.id===categoryId)?.label ?? soundPracticeLabel(language, value)}</span>
       </span>
       <ChevronDown aria-hidden="true" className="bornholm-picker-chevron" />
     </Dialog.Trigger>
@@ -245,7 +245,7 @@ export default function SoundPlayModePicker({ language = "sv", value, categoryId
               className="sound-mode-card min-h-20 rounded-2xl border-2 border-purple-200 p-3 text-left font-extrabold text-purple-950 aria-pressed:bg-purple-100"
               onClick={() => { onChange(category.mode, category.id); setOpen(false); }}>{category.label}</button>)}
           </div>
-          {beginnerWords[language]?.length === 50 && <div className="sound-mode-beginner mt-5 border-t-2 border-purple-200 pt-4">
+          {beginnerWords[words]?.length === 50 && <div className="sound-mode-beginner mt-5 border-t-2 border-purple-200 pt-4">
             <h3 className="mb-2 font-extrabold text-purple-950">{english ? "Final activity" : "Sista övningen"}</h3>
             <button type="button" data-practice-mode="beginner" aria-pressed={value === "beginner"}
               onClick={() => { onChange("beginner"); setOpen(false); }}

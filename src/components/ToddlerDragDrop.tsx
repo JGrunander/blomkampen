@@ -19,6 +19,8 @@ interface ToddlerDragDropProps {
   onGuess: (letter: string) => void;
   onWrongDrop?: () => void;
   language: Language;
+  /** The label of the layout button follows the menu language. */
+  uiLanguage?: Language;
   gameOver: boolean;
   letterSize: LetterSize;
   rowCount: RowCount;
@@ -63,7 +65,7 @@ const sizeClasses = {
   5: { button: "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24", text: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl", buttonQwerty: "w-[46px] h-[54px] sm:w-14 sm:h-16 md:w-18 md:h-18 lg:w-24 lg:h-24", textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl", ghost: "w-24 h-24 text-6xl", slot: "w-20 h-22 sm:w-24 sm:h-26", slotText: "text-5xl sm:text-6xl" },
 };
 
-const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, answerHeading, word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
+const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, answerHeading, word, guessedLetters, onGuess, onWrongDrop, language, uiLanguage = language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [dragState, setDragState] = useState<DragState | null>(null);
   const ghostRef = useRef<HTMLDivElement>(null);
@@ -310,7 +312,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
           >
             {/* Layout toggle + Sign toggle */}
             <div className={`${newWordControl ? "main-keyboard-controls drag-keyboard-controls " : ""}flex max-w-full items-center justify-center gap-1.5 ${alphabetRound ? "" : "mb-0.5 sm:mb-2"}`}>
-              <KeyboardLayoutToggle language={language} layout={layout} onToggle={toggleLayout} />
+              <KeyboardLayoutToggle language={uiLanguage} layout={layout} onToggle={toggleLayout} />
               {newWordControl}
               {onBackToModePicker && (
                 <motion.button
