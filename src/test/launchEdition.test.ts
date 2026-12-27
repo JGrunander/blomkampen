@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { isLaunchPath, LAUNCH_PATH, teacherPath, teacherReturnPath } from "@/utils/launchEdition";
+import { isLaunchEdition, isLaunchPath, isLaunchTeacher, LAUNCH_PATH, teacherPath, teacherReturnPath } from "@/utils/launchEdition";
 
 const search = (path: string) => path.slice(path.indexOf("?"));
 
@@ -22,5 +22,15 @@ describe("the limited Swedish and English part", () => {
     const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8"));
     expect(manifest).toMatchObject({ id: "/", scope: "/", start_url: LAUNCH_PATH });
     expect(readFileSync("vite.config.ts", "utf8")).toContain(`start_url: "${LAUNCH_PATH}"`);
+  });
+  it("shows only Swedish and English everywhere on the address for players", () => {
+    for (const pathname of ["/", "/dela", "/dela/spraklekar", "/spela"]) {
+      expect(isLaunchEdition({ hostname: "bkse.pages.dev", pathname })).toBe(true);
+      expect(isLaunchEdition({ hostname: "blomkampen.joakimgrunander.workers.dev", pathname })).toBe(false);
+    }
+    expect(isLaunchEdition({ hostname: "localhost", pathname: LAUNCH_PATH })).toBe(true);
+    expect(isLaunchTeacher({ hostname: "bkse.pages.dev", search: "?lang=sv" })).toBe(true);
+    expect(isLaunchTeacher({ hostname: "localhost", search: "?lang=sv" })).toBe(false);
+    expect(isLaunchTeacher({ hostname: "localhost", search: search(teacherPath("sv", true)) })).toBe(true);
   });
 });
