@@ -285,7 +285,7 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 |---|---|
 | :16 Blomkampen och Nybörjare, paket B och N, bara svenska och engelska | jämna timmar |
 | :46 **Först L02** (effektljud), sedan Språklekar, paket E12–E28 och S60, bara svenska och engelska | udda timmar |
-| :00 bilder, fem per körning, bara från BILDLISTA.md. **Först 198–206** (till L02), sedan P03 där den är | udda timmar |
+| :00 bilder, fem per körning, bara från BILDLISTA.md. **Först 198–206** (till L02), sedan **207–236** (Vanliga uttryck), sedan P03 där den är | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
 

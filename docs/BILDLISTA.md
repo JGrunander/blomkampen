@@ -210,6 +210,36 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 204 | spraklekar-rubber-duck-squeak | En gul badanka som kläms försiktigt | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
 | 205 | spraklekar-water-splash | En liten boll som plaskar i vatten | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
 | 206 | spraklekar-hammering | En hammare som slår på en spik i en träbit | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
+| 207 | spraklekar-uttryck-hej | Två barn möts och vinkar glatt mot varandra. Betyder: "Hej!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 208 | spraklekar-uttryck-hej-da | Ett barn med ryggsäck går iväg och vinkar över axeln. Betyder: "Hej då!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 209 | spraklekar-uttryck-god-morgon | Ett barn sträcker på sig i sängen, solen lyser i fönstret. Betyder: "God morgon!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 210 | spraklekar-uttryck-god-natt | Ett barn sover i sängen med nalle, måne i fönstret. Betyder: "God natt!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 211 | spraklekar-uttryck-tack | Ett barn får en present och ler tacksamt med handen på bröstet. Betyder: "Tack!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 212 | spraklekar-uttryck-varsagod | Ett barn räcker fram ett äpple till ett annat barn. Betyder: "Varsågod!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 213 | spraklekar-uttryck-forlat | Ett barn ser ledset ut bredvid ett omkullvält torn av klossar som ett annat barn byggt. Betyder: "Förlåt!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 214 | spraklekar-uttryck-hjalpa-mig | Ett barn sträcker sig förgäves efter en bok på en hög hylla och tittar mot en vuxen. Betyder: "Kan du hjälpa mig?" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 215 | spraklekar-uttryck-forstar-inte | Ett barn rycker på axlarna med frågande min framför en uppslagen bok, frågetecken ska inte ritas. Betyder: "Jag förstår inte." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 216 | spraklekar-uttryck-hungrig | Ett barn håller handen på magen framför en tom tallrik. Betyder: "Jag är hungrig." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 217 | spraklekar-uttryck-torstig | Ett varmt och svettigt barn sträcker sig efter ett glas vatten. Betyder: "Jag är törstig." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 218 | spraklekar-uttryck-trott | Ett barn gäspar stort vid ett bord. Betyder: "Jag är trött." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 219 | spraklekar-uttryck-ledsen | Ett barn sitter ensamt med en tår på kinden. Betyder: "Jag är ledsen." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 220 | spraklekar-uttryck-glad | Ett barn hoppar av glädje med armarna uppåt. Betyder: "Jag är glad." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 221 | spraklekar-uttryck-ont-i-magen | Ett barn ligger i en soffa och håller båda händerna om magen med plågad min. Betyder: "Jag har ont i magen." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 222 | spraklekar-uttryck-fryser | Ett barn huttrar och slår armarna om sig i snö utan jacka. Betyder: "Jag fryser." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 223 | spraklekar-uttryck-varm | Ett rödkindat barn fläktar sig i solen. Betyder: "Jag är varm." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 224 | spraklekar-uttryck-toaletten | Ett barn med korsade ben står utanför en öppen toalettdörr där toalettstolen syns. Betyder: "Jag behöver gå på toaletten." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 225 | spraklekar-uttryck-vara-med | Ett barn står bredvid två barn som leker med en boll och tittar frågande. Betyder: "Får jag vara med?" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 226 | spraklekar-uttryck-vanta | Ett barn springer efter två barn som går före. Betyder: "Vänta på mig!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 227 | spraklekar-uttryck-kom-hit | Ett barn vinkar till sig ett annat barn med handflatan inåt. Betyder: "Kom hit!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 228 | spraklekar-uttryck-titta | Ett barn pekar ivrigt mot en fjäril. Betyder: "Titta!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 229 | spraklekar-uttryck-var-tyst | Ett barn håller pekfingret framför munnen. Betyder: "Var tyst!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 230 | spraklekar-uttryck-sluta | Ett barn håller upp handflatan som stopp mot ett barn som drar i tröjan. Betyder: "Sluta!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 231 | spraklekar-uttryck-grattis | Ett barn med partyhatt framför en tårta med ljus. Betyder: "Grattis på födelsedagen!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 232 | spraklekar-uttryck-smaklig-maltid | En familj sitter vid ett dukat bord med mat och ska börja äta. Betyder: "Smaklig måltid!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 233 | spraklekar-uttryck-jag-vet | Ett barn knyter stolt sina skor själv. Betyder: "Jag kan!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 234 | spraklekar-uttryck-vill-inte | Ett barn håller vänligt upp handen mot ett fat med bullar som bjuds. Betyder: "Nej tack." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 235 | spraklekar-uttryck-ja-tack | Ett barn nickar glatt och tar emot en bulle från ett fat. Betyder: "Ja, tack." | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
+| 236 | spraklekar-uttryck-bra-jobbat | Två barn gör high five framför ett färdigt pussel. Betyder: "Bra jobbat!" | BESTÄLLD 27/12 **efter 206**: Vanliga uttryck |
 
 ## Krav
 
@@ -227,6 +257,6 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. **Spara bilderna direkt på GitHub om du kan** (Joakim 27/12: innehåll ska gå in automatiskt): gren `drafts/images/shared/<paketnamn>`, WebP-filerna i `docs/content-review/drafts/pictures/<paketnamn>/` och `manifest.json` med filnamn, nummer i listan och sha256. Vänta inte på ja. Går det inte: en ZIP med samma innehåll till Joakim, varje dag.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-**Gör 198–206 i de närmaste två körningarna** (till ljuden i L02, Joakims ja 27/12 kl. 17.09). 191–197 är klara. Fortsätt sedan P03 där den är. Pågående bilder görs klart först.
+**Gör 198–206 i de närmaste två körningarna** (till ljuden i L02, Joakims ja 27/12 kl. 17.09). 191–197 är klara. **Gör sedan 207–236** (Vanliga uttryck, Joakims ja 27/12 kl. 18.56): vardagsscener med barn, som ska gå att skilja åt utan text, samma stil och samma krav som övriga. Fortsätt därefter P03 där den är. Pågående bilder görs klart först.
 
 Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** bild 1–57 är klara. Fortsätt med bild 58 och framåt. Bild 1 och 36–56 finns redan. **Lämna filerna samma dag de görs**, så att de inte försvinner igen. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.
