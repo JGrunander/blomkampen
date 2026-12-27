@@ -1,0 +1,178 @@
+{
+  "packageId": "sv-odd-onset-20261227-S13-S15-completion",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "sourceRuntime": {
+    "path": "src/content/swedishOralChallenges.ts",
+    "blob": "212eea0985d0956421625899bd493f102eb5f017",
+    "field": "oddRows"
+  },
+  "pictureBank": {
+    "path": "src/content/swedishListeningPictures.json",
+    "blob": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "allowedWordsRef": "nav/arbetslista",
+    "allowedWordsPath": "docs/spraklekar/ord-med-bild-sv.json",
+    "allowedWordsBlob": "976fe1210552422442d000f36cf24280233eb3da"
+  },
+  "sourceInventory": {
+    "ref": "nav/arbetslista",
+    "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+    "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff"
+  },
+  "notes": [
+    "S13–S15: två nya ersättningskandidater för underkända uppgifter i sv-odd-onset-20261226-02 och -03. Tidigare paket ändras inte.",
+    "Kontrollerat mot navets bildlista och inventering, Claudes granskningsprotokoll för åtta befintliga oddOnset-paket och två äldre källutkast. Faktisk TTS och bildvisning återstår hos Claude."
+  ],
+  "exercises": [
+    {
+      "id": "sv-odd-onset-nav-20261227-S13S15-1",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "panda",
+          "pingvin"
+        ],
+        "answer": "bacon",
+        "sharedInitialSound": "p",
+        "oddInitialSound": "b",
+        "choices": [
+          "panda",
+          "pingvin",
+          "bacon"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "panda",
+        "pingvin",
+        "bacon"
+      ],
+      "answer": "bacon",
+      "options": [
+        "panda",
+        "pingvin",
+        "bacon"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "panda och pingvin börjar båda med /p/. bacon börjar med /b/.",
+      "spokenPrompt": "panda … pingvin … bacon. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "bacon",
+        [
+          "panda",
+          "pingvin",
+          "bacon"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "panda och pingvin börjar båda med /p/. bacon börjar med /b/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "panda",
+        "pingvin",
+        "bacon",
+        "p",
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /p/; bara facit har /b/. Redaktionell kontroll.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; kompletterar underkänd kandidat i sv-odd-onset-20261226-02: oddonset|sengångare+sjukhus+sked|sengångare"
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261227-S13S15-2",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "bäver",
+          "badkar"
+        ],
+        "answer": "ananas",
+        "sharedInitialSound": "b",
+        "oddInitialSound": "a",
+        "choices": [
+          "bäver",
+          "badkar",
+          "ananas"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "bäver",
+        "badkar",
+        "ananas"
+      ],
+      "answer": "ananas",
+      "options": [
+        "bäver",
+        "badkar",
+        "ananas"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "bäver och badkar börjar båda med /b/. ananas börjar med /a/.",
+      "spokenPrompt": "bäver … badkar … ananas. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "ananas",
+        [
+          "bäver",
+          "badkar",
+          "ananas"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "bäver och badkar börjar båda med /b/. ananas börjar med /a/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bäver",
+        "badkar",
+        "ananas",
+        "b",
+        "a"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /b/; bara facit har /a/. Redaktionell kontroll.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; kompletterar underkänd kandidat i sv-odd-onset-20261226-03: oddonset|sjukhus+spindelnät+stjärna|spindelnät"
+      },
+      "reason": "Ny unik oordnad trio och nytt ordpar med gemensamt initialljud. Känd bildlista; ingen återanvändning av äldre uppgifter.",
+      "status": "UTKAST"
+    }
+  ]
+}
