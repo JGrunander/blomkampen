@@ -1,0 +1,242 @@
+{
+  "packageId": "sv-odd-onset-20261227-S25-S29-completion",
+  "planPackage": "S28",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "sourceMain": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "workList": {
+    "ref": "nav/arbetslista",
+    "path": "docs/ARBETSLISTA.md",
+    "updated": "2026-12-26 20.05",
+    "row": "S28"
+  },
+  "notes": [
+    "S25–S29: tre nya ersättningskandidater för underkända uppgifter i sv-odd-onset-20261226-07 och -08. Tidigare paket ändras inte.",
+    "Kontrollerat mot navets bildlista och inventering, Claudes granskningsprotokoll för befintliga oddOnset-paket och två äldre källutkast samt ny leverans S13–S15. Faktisk TTS och bildvisning återstår hos Claude."
+  ],
+  "exercises": [
+    {
+      "id": "sv-odd-onset-nav-20261227-S25S29-1",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "melon",
+          "mygga"
+        ],
+        "answer": "banjo",
+        "sharedInitialSound": "m",
+        "oddInitialSound": "b",
+        "choices": [
+          "melon",
+          "mygga",
+          "banjo"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "melon",
+        "mygga",
+        "banjo"
+      ],
+      "answer": "banjo",
+      "options": [
+        "melon",
+        "mygga",
+        "banjo"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "melon och mygga börjar båda med /m/. banjo börjar med /b/.",
+      "spokenPrompt": "melon … mygga … banjo. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "banjo",
+        [
+          "melon",
+          "mygga",
+          "banjo"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "melon och mygga börjar båda med /m/. banjo börjar med /b/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "melon",
+        "mygga",
+        "banjo",
+        "m",
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /m/; bara facit har /b/. Redaktionell kontroll.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; kompletterar underkänd kandidat i sv-odd-onset-20261226-07: oddonset|korv+krita+kärleksbrev|kärleksbrev"
+      },
+      "reason": "Ny unik oordnad trio och nytt samljudspar; jämfört med aktiva, äldre källutkast och rad 4; inga nya svar över tre förekomster; bildmotiv jämförda.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261227-S25S29-2",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "tiger",
+          "tårta"
+        ],
+        "answer": "badboll",
+        "sharedInitialSound": "t",
+        "oddInitialSound": "b",
+        "choices": [
+          "badboll",
+          "tiger",
+          "tårta"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "badboll",
+        "tiger",
+        "tårta"
+      ],
+      "answer": "badboll",
+      "options": [
+        "badboll",
+        "tiger",
+        "tårta"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tiger och tårta börjar båda med /t/. badboll börjar med /b/.",
+      "spokenPrompt": "badboll … tiger … tårta. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "badboll",
+        [
+          "badboll",
+          "tiger",
+          "tårta"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "tiger och tårta börjar båda med /t/. badboll börjar med /b/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "tiger",
+        "tårta",
+        "badboll",
+        "t",
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /t/; bara facit har /b/. Redaktionell kontroll.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; kompletterar underkänd kandidat i sv-odd-onset-20261226-08: oddonset|sked+soppa+spagetti|sked"
+      },
+      "reason": "Ny unik oordnad trio och nytt samljudspar; jämfört med aktiva, äldre källutkast och rad 4; inga nya svar över tre förekomster; bildmotiv jämförda.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-odd-onset-nav-20261227-S25S29-3",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "sv",
+      "target": "src/content/swedishOralChallenges.ts",
+      "field": "oddRows",
+      "previous": null,
+      "next": {
+        "sharedWords": [
+          "haj",
+          "hummer"
+        ],
+        "answer": "baddräkt",
+        "sharedInitialSound": "h",
+        "oddInitialSound": "b",
+        "choices": [
+          "haj",
+          "baddräkt",
+          "hummer"
+        ]
+      },
+      "question": "Vilket ord börjar annorlunda?",
+      "spokenWords": [
+        "haj",
+        "baddräkt",
+        "hummer"
+      ],
+      "answer": "baddräkt",
+      "options": [
+        "haj",
+        "baddräkt",
+        "hummer"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "haj och hummer börjar båda med /h/. baddräkt börjar med /b/.",
+      "spokenPrompt": "haj … baddräkt … hummer. Vilket ord börjar annorlunda?",
+      "round": [
+        "Vilket ord börjar annorlunda?",
+        "baddräkt",
+        [
+          "haj",
+          "baddräkt",
+          "hummer"
+        ],
+        {
+          "stage": "oddOnset",
+          "answerExplanation": "haj och hummer börjar båda med /h/. baddräkt börjar med /b/."
+        }
+      ],
+      "runtimeSourceRow": [
+        "haj",
+        "hummer",
+        "baddräkt",
+        "h",
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Två ord har samma första uttalade fonem /h/; bara facit har /b/. Redaktionell kontroll.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Nyskriven svensk kontrast; kompletterar underkänd kandidat i sv-odd-onset-20261226-08: oddonset|kaffe+kvast+köttbit|köttbit"
+      },
+      "reason": "Ny unik oordnad trio och nytt samljudspar; jämfört med aktiva, äldre källutkast och rad 4; inga nya svar över tre förekomster; bildmotiv jämförda.",
+      "status": "UTKAST"
+    }
+  ]
+}
