@@ -36,7 +36,7 @@ test('the same id or the same text twice is refused', () => {
 test('characters are reserved before anything is sent', async () => {
   const store = memory(), list = clips(40);
   let sent = 0;
-  const result = await a.run({ orderId: 'x', clips: list, store, ...quiet, speak: async body => { sent += [...body].length; assert(used(store) >= sent); return mp3; } });
+  const result = await a.run({ orderId: 'x', clips: list, store, ...quiet, speak: async body => { sent += [...body.replace(/<\/?(?:speak|voice)\b[^>]*>/g, '')].length; assert(used(store) >= sent); return mp3; } });
   assert.deepEqual(result, { made: 40, already: 0 });
   assert.equal(used(store), sent);
   assert.deepEqual(store.saves.map(([message]) => message.split(' ').slice(0, 2).join(' ')), ['Reserve 10', 'Add 10', 'Reserve 25', 'Add 25', 'Reserve 5', 'Add 5']);
@@ -125,4 +125,8 @@ test('single words can be given a pronunciation, and other recordings keep exact
   for (const say of [{}, null, { boat: 'bəʊt' }, { bow: '"/><x' }, { bow: '' }, { bow: 'BOW' }]) {
     assert.throws(() => a.readOrder({ orderId: 'x', clips: [{ ...plain, say }] }, 'x'), /Invalid pronunciation/, JSON.stringify(say));
   }
+});
+test('counts what Azure bills, and allows more only in December 2026', () => {
+  assert.equal(a.cost({ text: 'sol', voice: 'sofie' }), '<prosody rate="-10%">sol</prosody>'.length);
+  assert.deepEqual(['2026-11', '2026-12', '2027-01', '2027-12'].map(a.limitFor), [a.MONTHLY_CHARACTERS, 2900000, a.MONTHLY_CHARACTERS, a.MONTHLY_CHARACTERS]);
 });
