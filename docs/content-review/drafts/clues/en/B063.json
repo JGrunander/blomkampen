@@ -1,0 +1,820 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B063-en",
+  "planPackage": "B063",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+    "blob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "source": {
+    "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+    "path": "content/source/existing-review/en.json",
+    "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+  },
+  "reviewSummary": {
+    "entries": 24,
+    "fields": 48,
+    "changedFields": 8,
+    "automaticCandidateFields": 0,
+    "manualSourceFields": 8,
+    "unchangedFields": 40,
+    "heldFields": 0,
+    "missingWords": 1,
+    "newWords": 0,
+    "reviewedFieldsAndMeaning": "Fältvis kontroll mot aktuell main och exakt nav-previous; tidigare oberoende godkännanden bevaras. Manuella mål och avvikelser hålls för Claude.",
+    "retainedPriorApprovalFields": [],
+    "mappingHold": [
+      {
+        "entryId": "pop.image.wildkids.en",
+        "reason": "SAKNAS sv men engelska SURVIVOR använder exakt samma requiredMediaId pop.character.wildkids som svenska WILD KIDS med annat conceptId. Svensk motsvarighet Robinson är annan programform; gör inget nytt bildberoende ord förrän Claude verifierat motiv och mappning.",
+        "requiredMediaId": "pop.character.wildkids"
+      }
+    ]
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "pop.image.beatles.en",
+      "conceptId": "pop.music.beatles",
+      "displayWord": "THE BEATLES",
+      "pairedEntryId": "pop.image.beatles.sv",
+      "pairedWord": "THE BEATLES",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.ed.en",
+      "conceptId": "pop.music.ed",
+      "displayWord": "ED SHEERAN",
+      "pairedEntryId": "pop.image.ed.sv",
+      "pairedWord": "ED SHEERAN",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.asterixfight.en",
+      "conceptId": "pop.series.asterixfight",
+      "displayWord": "ASTERIX OBELIX THE BIG FIGHT",
+      "pairedEntryId": "pop.image.asterixfight.sv",
+      "pairedWord": "ASTERIX OCH OBELIX HÖVDINGARNAS KAMP",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.aang.en",
+      "conceptId": "pop.series.aang",
+      "displayWord": "AVATAR THE LAST AIRBENDER",
+      "pairedEntryId": "pop.image.aang.sv",
+      "pairedWord": "AVATAR LEGENDEN OM AANG",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.sonicprime.en",
+      "conceptId": "pop.series.sonicprime",
+      "displayWord": "SONIC PRIME",
+      "pairedEntryId": "pop.image.sonicprime.sv",
+      "pairedWord": "SONIC PRIME",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.masha.en",
+      "conceptId": "pop.series.masha",
+      "displayWord": "MASHA AND THE BEAR",
+      "pairedEntryId": "pop.image.masha.sv",
+      "pairedWord": "MASHA OCH BJÖRNEN",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.moomin.en",
+      "conceptId": "pop.series.moomin",
+      "displayWord": "MOOMINS",
+      "pairedEntryId": "pop.image.moomin.sv",
+      "pairedWord": "MUMINTROLLEN",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.peppa.en",
+      "conceptId": "pop.series.peppa",
+      "displayWord": "PEPPA PIG",
+      "pairedEntryId": "pop.image.peppa.sv",
+      "pairedWord": "GRETA GRIS",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.spongebob.en",
+      "conceptId": "pop.series.spongebob",
+      "displayWord": "SPONGEBOB SQUAREPANTS",
+      "pairedEntryId": "pop.image.spongebob.sv",
+      "pairedWord": "SVAMPBOB FYRKANT",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.wildkids.en",
+      "conceptId": "pop.tv.survivor",
+      "displayWord": "SURVIVOR",
+      "pairedEntryId": null,
+      "pairedWord": null,
+      "meaning": "SAKNAS sv men engelska SURVIVOR använder exakt samma requiredMediaId pop.character.wildkids som svenska WILD KIDS med annat conceptId. Svensk motsvarighet Robinson är annan programform; gör inget nytt bildberoende ord förrän Claude verifierat motiv och mappning.",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.helasverige.en",
+      "conceptId": "pop.tv.helasverige",
+      "displayWord": "THE GREAT BRITISH BAKE OFF",
+      "pairedEntryId": "pop.image.helasverige.sv",
+      "pairedWord": "HELA SVERIGE BAKAR",
+      "meaning": "Lokala programupplagor (sv respektive en), samma bakningsformat. Behåll lokal betydelse.",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.bastitest.en",
+      "conceptId": "pop.tv.bastitest",
+      "displayWord": "TASKMASTER",
+      "pairedEntryId": "pop.image.bastitest.sv",
+      "pairedWord": "BÄST I TEST",
+      "meaning": "Lokala upplagor av samma format.",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.fortet.en",
+      "conceptId": "pop.tv.fortet",
+      "displayWord": "FORT BOYARD",
+      "pairedEntryId": "pop.image.fortet.sv",
+      "pairedWord": "FÅNGARNA PÅ FORTET",
+      "meaning": "Samma programformat med olika titel.",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.maskedsinger.en",
+      "conceptId": "pop.tv.maskedsinger",
+      "displayWord": "THE MASKED SINGER",
+      "pairedEntryId": "pop.image.maskedsinger.sv",
+      "pairedWord": "MASKED SINGER",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.legomasters.en",
+      "conceptId": "pop.tv.legomasters",
+      "displayWord": "LEGO MASTERS",
+      "pairedEntryId": "pop.image.legomasters.sv",
+      "pairedWord": "LEGO MASTERS",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.spirited.en",
+      "conceptId": "pop.film.spirited",
+      "displayWord": "SPIRITED AWAY",
+      "pairedEntryId": "pop.image.spirited.sv",
+      "pairedWord": "SPIRITED AWAY",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.totoro.en",
+      "conceptId": "pop.film.totoro",
+      "displayWord": "MY NEIGHBOR TOTORO",
+      "pairedEntryId": "pop.image.totoro.sv",
+      "pairedWord": "MIN GRANNE TOTORO",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.mario.en",
+      "conceptId": "pop.film.mario",
+      "displayWord": "THE SUPER MARIO BROS MOVIE",
+      "pairedEntryId": "pop.image.mario.sv",
+      "pairedWord": "SUPER MARIO BROS FILMEN",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.paddington.en",
+      "conceptId": "pop.film.paddington",
+      "displayWord": "PADDINGTON",
+      "pairedEntryId": "pop.image.paddington.sv",
+      "pairedWord": "PADDINGTON",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.insideout.en",
+      "conceptId": "pop.film.insideout",
+      "displayWord": "INSIDE OUT",
+      "pairedEntryId": "pop.image.insideout.sv",
+      "pairedWord": "INSIDAN UT",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.vaiana.en",
+      "conceptId": "pop.film.vaiana",
+      "displayWord": "MOANA",
+      "pairedEntryId": "pop.image.vaiana.sv",
+      "pairedWord": "VAIANA",
+      "meaning": "VAIANA/MOANA: etablerade lokala filmtitlar.",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.nemo.en",
+      "conceptId": "pop.film.nemo",
+      "displayWord": "FINDING NEMO",
+      "pairedEntryId": "pop.image.nemo.sv",
+      "pairedWord": "HITTA NEMO",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.shrek.en",
+      "conceptId": "pop.film.shrek",
+      "displayWord": "SHREK",
+      "pairedEntryId": "pop.image.shrek.sv",
+      "pairedWord": "SHREK",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    },
+    {
+      "entryId": "pop.image.coco.en",
+      "conceptId": "pop.film.coco",
+      "displayWord": "COCO",
+      "pairedEntryId": "pop.image.coco.sv",
+      "pairedWord": "COCO",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      }
+    }
+  ],
+  "holds": [],
+  "changes": [
+    {
+      "id": "pop.image.asterixfight.en:direct",
+      "contentId": "pop.image.asterixfight.en:direct",
+      "entryId": "pop.image.asterixfight.en",
+      "conceptId": "pop.series.asterixfight",
+      "displayWord": "ASTERIX OBELIX THE BIG FIGHT",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "src/content/catalog/entries-16.json",
+      "previous": "Which TV series? A Gaulish village faces a chiefs’ duel when its druid forgets the magic potion recipe.",
+      "next": "Which series follows a Gaulish village whose druid forgets his magic potion recipe?",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+        "navBlob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "pop.image.sonicprime.en:vague",
+      "contentId": "pop.image.sonicprime.en:vague",
+      "entryId": "pop.image.sonicprime.en",
+      "conceptId": "pop.series.sonicprime",
+      "displayWord": "SONIC PRIME",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "src/content/catalog/entries-16.json",
+      "previous": "Crystal shards and parallel worlds.",
+      "next": "A fast hedgehog must find pieces of a shattered crystal.",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+        "navBlob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "pop.image.masha.en:direct",
+      "contentId": "pop.image.masha.en:direct",
+      "entryId": "pop.image.masha.en",
+      "conceptId": "pop.series.masha",
+      "displayWord": "MASHA AND THE BEAR",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "src/content/catalog/entries-16.json",
+      "previous": "Which TV series? A mischievous girl visits a bear who would rather have some peace and quiet.",
+      "next": "Which series follows a mischievous girl visiting a large woodland animal?",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+        "navBlob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "pop.image.peppa.en:direct",
+      "contentId": "pop.image.peppa.en:direct",
+      "entryId": "pop.image.peppa.en",
+      "conceptId": "pop.series.peppa",
+      "displayWord": "PEPPA PIG",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "src/content/catalog/entries-16.json",
+      "previous": "Which TV series? A little pig jumps in muddy puddles with her brother George.",
+      "next": "Which series follows a little pink animal who jumps in muddy puddles with George?",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+        "navBlob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "pop.image.spongebob.en:direct",
+      "contentId": "pop.image.spongebob.en:direct",
+      "entryId": "pop.image.spongebob.en",
+      "conceptId": "pop.series.spongebob",
+      "displayWord": "SPONGEBOB SQUAREPANTS",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "src/content/catalog/entries-16.json",
+      "previous": "Which TV series? A yellow sponge lives in a pineapple under the sea and cooks burgers.",
+      "next": "Which series follows a yellow character who lives in a pineapple under the sea?",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+        "navBlob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "pop.image.helasverige.en:direct",
+      "contentId": "pop.image.helasverige.en:direct",
+      "entryId": "pop.image.helasverige.en",
+      "conceptId": "pop.tv.helasverige",
+      "displayWord": "THE GREAT BRITISH BAKE OFF",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "src/content/catalog/entries-16.json",
+      "previous": "Which British contest has amateur bakers make cakes, bread and pastries in a large tent?",
+      "next": "Which British show has home cooks making cakes and bread in a tent?",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+        "navBlob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "pop.image.fortet.en:direct",
+      "contentId": "pop.image.fortet.en:direct",
+      "entryId": "pop.image.fortet.en",
+      "conceptId": "pop.tv.fortet",
+      "displayWord": "FORT BOYARD",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "src/content/catalog/entries-16.json",
+      "previous": "Which game show sends teams to collect keys and solve riddles in a sea fort?",
+      "next": "Which game show has teams collecting keys and solving riddles at sea?",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+        "navBlob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    },
+    {
+      "id": "pop.image.maskedsinger.en:direct",
+      "contentId": "pop.image.maskedsinger.en:direct",
+      "entryId": "pop.image.maskedsinger.en",
+      "conceptId": "pop.tv.maskedsinger",
+      "displayWord": "THE MASKED SINGER",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "src/content/catalog/entries-16.json",
+      "previous": "Which show asks a panel to identify celebrities singing in elaborate disguises?",
+      "next": "Which show asks a panel to identify famous people singing in disguises?",
+      "reason": "Tydligare, barnanpassad och skild från den andra ledtråden.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B063-figurer-byggnader.json",
+        "navBlob": "14e0a7fa0ef881dd1fda257e8ff34fe24b2d7fee"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-16.json",
+        "blob": "7d9585cd753fc4942170a510b3686e33514cec07"
+      },
+      "holdReason": "Kräver Claudes manuella materialisering: källtyp/ordform utanför automatiska ledtrådsmottagarens verifierade omfång."
+    }
+  ]
+}
