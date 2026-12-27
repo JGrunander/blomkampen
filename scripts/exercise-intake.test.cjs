@@ -94,7 +94,9 @@ test('the saved files keep their format, and every recorded task is in the game'
   const root = path.resolve(__dirname, '..'), text = file => fs.readFileSync(path.join(root, file), 'utf8');
   const ledger = JSON.parse(text(x.LEDGER));
   assert.equal(x.serializeLedger(ledger), text(x.LEDGER));
-  assert.equal(new Set(ledger.packages.map(row => row.blob)).size, ledger.packages.length);
+  // Voice, sound and picture rows have no draft blob; their package name identifies them.
+  assert.equal(new Set(ledger.packages.map(row => row.blob ?? row.package)).size, ledger.packages.length);
+  assert.ok(ledger.packages.every(row => row.blob || row.package));
   for (const [language, file] of Object.entries(x.BANK)) {
     const bank = JSON.parse(text(file));
     assert.equal(x.serializeBank(bank), text(file), file);

@@ -44,6 +44,10 @@ test('without the key the game is built without recordings, also after an earlie
   assert.deepEqual(await run({ key: undefined, fetcher: () => assert.fail('fetched') }), { state: 'without-key' });
   assert(!fs.existsSync(index(root)) && !fs.existsSync(path.join(root, 'public/ljud')));
 }));
+test('the published game is never built without its recordings', () => project([effect], async (root, run) => {
+  await assert.rejects(run({ key: undefined, production: true, fetcher: () => assert.fail('fetched') }), /READ_KEY is missing/);
+  assert.equal((await run({ key: 'nyckel', production: true, fetcher: ok })).state, 'fetched');
+}));
 test('thousands of recordings are one request, also with long names', () => {
   const long = 'azure/' + 'mapp/'.repeat(30) + 'ljud.mp3';
   assert.equal(unpack(pack([[long, 'x'], ['tom.mp3', '']])).get(long).toString(), 'x');
