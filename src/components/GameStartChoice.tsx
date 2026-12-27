@@ -26,8 +26,8 @@ const copies: Record<string, Copy> = {
 
 /** The most complete film, playable here without leaving the choice. */
 const films: Partial<Record<ContentLanguage, { video: string; poster: string; title: string; help: string }>> = {
-  sv: { video: 'blomkampen-demo.mp4', poster: posterSv, title: 'Se filmen först', help: 'Så fungerar hela spelet' },
-  en: { video: 'blomkampen-demo.mp4', poster: posterEn, title: 'Watch the film first', help: 'How the whole game works' },
+  sv: { video: 'blomkampen-demo.mp4', poster: posterSv, title: 'Se filmen först', help: 'Så spelar du' },
+  en: { video: 'blomkampen-demo.mp4', poster: posterEn, title: 'Watch the film first', help: 'How to play' },
 };
 function StartFilm({ film }: { film: NonNullable<(typeof films)[ContentLanguage]> }) {
   const [playing, setPlaying] = useState(false);

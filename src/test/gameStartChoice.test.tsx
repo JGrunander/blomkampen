@@ -58,3 +58,20 @@ describe('localized start choices', () => {
     fireEvent.click(cards[0]); expect(sessionStorage.getItem(START_CHOICE_KEY)).toBe('sound');
   });
 });
+
+describe('the film in the start choice', () => {
+  it.each([['sv', 'Se filmen först', 'Visa inte igen på den här enheten'], ['en', 'Watch the film first', 'Don’t show this again on this device']] as const)('plays in the box in %s, and the choice stays open', (language, film, again) => {
+    const { onChoose } = mount(language);
+    expect(screen.getByRole('checkbox', { name: again })).toBeTruthy();
+    expect(document.querySelector('video')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(film) }));
+    const video = document.querySelector('video');
+    expect(video?.controls).toBe(true); expect(video?.getAttribute('src')).toContain('blomkampen-demo.mp4');
+    expect(screen.getByRole('dialog')).toBeTruthy(); expect(onChoose).not.toHaveBeenCalled();
+  });
+  it('keeps the separate film window in the other languages', () => {
+    mount('fi');
+    expect(screen.queryByRole('button', { name: /Watch the film first|Se filmen först/ })).toBeNull();
+    expect(screen.getByRole('button', { name: 'See how Blomkampen works' })).toBeTruthy();
+  });
+});
