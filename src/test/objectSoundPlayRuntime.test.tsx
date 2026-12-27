@@ -90,7 +90,7 @@ describe("picture buttons play object sounds", () => {
       render(<SwedishSoundPlay language={language} trainingMode="listen"/>);
       expect(sources).toHaveLength(0);
       const soundButton = screen.getByRole("button", {name: objectSoundCopy[language].play});
-      expect(soundButton.textContent).toBe(language === "sv" ? "Hör" : objectSoundCopy[language].play);
+      expect(soundButton.textContent).toBe(language === "sv" ? "Hör" : language === "en" ? "Listen" : objectSoundCopy[language].play);
       fireEvent.click(soundButton);
       await waitFor(()=>expect(sources).toHaveLength(1));
       expect(sources[0]).toContain("phone.mp3");
