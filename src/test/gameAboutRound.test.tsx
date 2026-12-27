@@ -1,27 +1,28 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import '@/components/AboutHub'; // Loaded up front, so the lazy view opens at once in a slow test run.
 import HangmanGame from '@/components/HangmanGame';
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 vi.mock('@/components/WordDisplay', () => ({default: (p: {word: string; guessedLetters: Set<string>}) => <output data-testid="round-state">{p.word}:{[...p.guessedLetters].join('')}</output>}));
 afterEach(() => { cleanup(); localStorage.clear(); });
-it('keeps the current word and guesses and ignores typing while reading', () => {
+it('keeps the current word and guesses and ignores typing while reading', async () => {
  localStorage.setItem('blomkampen.audioIntroSeen', '1');
  render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[{word:'KATT',hint:'Ett djur',vagueHint:'Kan spinna',category:'Djur',difficulty:'easy'}]} /></MemoryRouter>);
  fireEvent.keyDown(window, {key:'k'});
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:K');
  fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
  fireEvent.click(screen.getByRole('button',{name:'Om spelet'}));
- fireEvent.click(screen.getByRole('button',{name:'Läs BLOMKAMPEN'}));
+ fireEvent.click(await screen.findByRole('button',{name:'Läs: Så spelar du Blomkampen'}, {timeout:20000}));
  fireEvent.keyDown(window, {key:'a'});
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:K');
- fireEvent.click(screen.getAllByRole('button', {name:'Tillbaka till spelet'})[1]);
+ fireEvent.click(screen.getByRole('button', {name:'Stäng'}));
  fireEvent.click(screen.getByRole('button',{name:'Spelinställningar'}));
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:K');
  fireEvent.keyDown(window, {key:'a'});
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:KA');
-});
+}, 30000);
 
 it('restores the original portrait scale and keeps the menu connected to size settings', () => {
  const originalMatchMedia=window.matchMedia;
