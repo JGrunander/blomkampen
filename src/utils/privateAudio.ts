@@ -41,9 +41,9 @@ export const PART_PAUSE = 450;
 
 /**
  * The English voice was recorded much slower than the Swedish one (-35 % against -10 %, see azure-audio.cjs).
- * The owner's decision 28 December 2026: it plays 10 % faster, and the speed control makes it slower when needed.
+ * The owner's decision 28 December 2026: it plays 8 % faster, and the speed control makes it slower when needed.
  */
-export const ENGLISH_PACE = 1.1;
+export const ENGLISH_PACE = 1.08;
 const englishRecordings = new Set(Object.values(recordings.speech.en ?? {}));
 export const recordingPace = (url: string, english: ReadonlySet<string> = englishRecordings) => english.has(url) ? ENGLISH_PACE : 1;
 
