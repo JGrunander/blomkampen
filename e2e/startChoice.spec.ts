@@ -132,10 +132,10 @@ test('teacher mode opened from the launch edition returns to the launch edition'
 
 test('leaving a shared launch exercise stays in the launch edition', async ({page}) => {
   await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
-  page.on('dialog', dialog => dialog.accept());
   await page.goto(launchPath + '?lang=sv&category=math-cardinals');
   await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
   await page.getByRole('button',{name:'Tillbaka till huvudspelet',exact:true}).first().click();
+  await page.getByRole('button',{name:'Lämna',exact:true}).click();
   await expect(page).toHaveURL(/\/dela\/svenska\/engelska\?lang=sv$/);
 });
 
