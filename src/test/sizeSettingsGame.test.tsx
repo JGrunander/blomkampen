@@ -19,7 +19,6 @@ const menu = () => screen.getByRole('button',{name:'Spelinställningar'});
 function openZoom() {
   fireEvent.click(menu());
   fireEvent.click(screen.getByRole('button',{name:'Zooma spelet'}));
-  fireEvent.click(screen.getAllByRole('button',{name:'Zooma spelet'})[1]);
 }
 const panel = () => document.querySelector('.size-panel');
 const pageButton = () => screen.queryByRole('button', { name: 'Helsida' });

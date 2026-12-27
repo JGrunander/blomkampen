@@ -68,7 +68,7 @@ it.each(['sv', 'en', 'fi'] as const)('uses only the localized sound play name in
  render(<GameCategorySelector language={language} soundPlay onSoundPlay={vi.fn()}
   wordFilter={{type:'category', categoryKey:'Mat'}} onWordFilterChange={vi.fn()}/>);
  const trigger = screen.getByRole('button', {name});
- expect(trigger.firstElementChild?.innerHTML).toBe(name);
+ expect(trigger.querySelector('.menu-choice-copy > span')?.innerHTML).toBe(name);
  fireEvent.click(trigger);
  const optionTitle = screen.getByRole('radio', {checked:true}).querySelector('strong');
  expect(optionTitle?.innerHTML).toBe(name);

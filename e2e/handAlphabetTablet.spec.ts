@@ -259,7 +259,6 @@ test.describe('desktop resize and manual zoom',()=>{
     await openSharedAlphabet(page,'keyboard');
     await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
     await page.getByRole('button',{name:'Zooma spelet',exact:true}).click();
-    await page.getByRole('region',{name:'Zooma spelet'}).getByRole('button',{name:'Zooma spelet',exact:true}).click();
     await page.getByRole('button',{name:'Helsida',exact:true}).click();
     const zoom=page.getByRole('spinbutton');
     await zoom.fill('90');

@@ -102,7 +102,6 @@ const DifficultySettings = ({
   onToddlerInputModeChange,
 }: DifficultySettingsProps) => {
   const [open, setPanelOpen] = useState(false);
-  const [settingsAtOpen, setSettingsAtOpen] = useState<string | null>(null);
   const currentLabel = getLabel(maxWrongGuesses, language);
 
   const text = {
@@ -173,14 +172,7 @@ const DifficultySettings = ({
   const t = isLegacyLanguage(language)?text[language]:localizeFields(language,text.en);
 
   const selected = selectedWordLevels(difficulty);
-  const currentSettings = JSON.stringify([
-    WORD_LEVELS.filter(level => selected.includes(level)),
-    maxWrongGuesses, isSuperHard, withoutFailure, showHint, hintDifficulty,
-    toddlerMode, toddlerInputMode,
-  ]);
-  const settingsChanged = settingsAtOpen !== null && settingsAtOpen !== currentSettings;
   const setOpen = (value: boolean) => {
-    setSettingsAtOpen(value ? currentSettings : null);
     setPanelOpen(value);
     onPanelOpenChange?.(value);
   };
@@ -251,20 +243,20 @@ const DifficultySettings = ({
         <Button 
           variant="outline" 
           size="sm" 
-          className={`difficulty-settings-trigger rounded-full border-2 btn-bounce h-11 sm:h-12 min-h-11 shrink-0 max-w-full py-0 px-2 sm:px-3 gap-1.5 sm:gap-2 whitespace-nowrap border-border hover:border-foreground/40 hover:bg-background`}
+          className="difficulty-settings-trigger menu-choice"
           title={t.changeDifficulty}
           aria-label={t.changeDifficulty + ' ' + selectedLevelLabel}
         >
-          <Sparkles className="w-4 h-4 text-foreground shrink-0" aria-hidden="true" />
-          <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">
-            {language === 'sv' ? 'Svårighet:' : t.title + ':'}
+          <span aria-hidden="true" className="menu-choice-icon">⭐</span>
+          <span className="menu-choice-copy">
+            <small>{language === 'sv' ? 'Svårighet' : t.title}</small>
+            <span>{selectedLevelLabel}</span>
           </span>
-          <span className="min-w-0 text-xs sm:text-sm font-bold">{selectedLevelLabel}</span>
-          <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <ChevronDown size={24} aria-hidden="true" />
         </Button>
       </DialogTrigger>
-      <DialogContent aria-describedby={undefined} style={{ inset: 0, margin: "auto", height: "fit-content", transform: "none" }} className="w-[calc(100vw-2rem)] max-w-sm max-h-[min(80dvh,36rem)] overflow-y-auto overscroll-contain rounded-2xl p-4 md:max-h-[calc(100dvh-48px)] md:max-w-[440px] md:p-5 lg:max-h-[calc(80dvh-38.4px)] lg:[zoom:1.25]">
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
+      <DialogContent aria-describedby={undefined} style={{ inset: 0, margin: "auto", height: "fit-content", transform: "none" }} className="difficulty-panel flex w-[calc(100vw-2rem)] max-w-[440px] max-h-[94dvh] flex-col gap-0 overflow-hidden rounded-2xl p-0">
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 md:p-5">
           <DialogTitle className="pr-6 font-bold text-base md:text-xl text-foreground flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-foreground" />
             {t.title}
@@ -353,14 +345,12 @@ const DifficultySettings = ({
             </div>
           </div>
         </motion.div>
-        <div className="sticky bottom-0 bg-background pt-3">
+        <div className="shrink-0 border-t border-border bg-background px-4 py-3 md:px-5">
           <Button
             type="button"
             variant="outline"
             onClick={() => setOpen(false)}
-            className={`min-h-11 w-full rounded-xl border font-bold ${settingsChanged
-              ? "border-purple-700 bg-purple-700 text-white hover:bg-purple-800 hover:text-white"
-              : "border-purple-500/45 bg-transparent shadow-none text-purple-800 hover:border-purple-700 hover:bg-transparent hover:text-purple-900"}`}
+            className="min-h-[52px] w-full rounded-xl border border-purple-800 bg-purple-800 text-xl font-extrabold text-white hover:bg-purple-900 hover:text-white"
           >
             {playLabel}
           </Button>

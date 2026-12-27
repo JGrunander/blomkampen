@@ -4,35 +4,24 @@ import GameToolPanels from '@/components/GameToolPanels';
 
 afterEach(cleanup);
 
-it('uses the compact height only on collapsed settings headers', () => {
+it('gives every row in the menu the same large size, and zooms at the first press', () => {
+  const zoom = vi.fn();
   render(<GameToolPanels
     about={{ label: 'Om spelet', content: <p>Information</p> }}
     teacher={{ label: 'Lärarläge', content: <p>Lärarverktyg</p> }}
-    zoom={{ label: 'Zooma spelet', content: <p>Zoomkontroll</p> }}
+    zoom={{ label: 'Zooma spelet', content: null, onOpen: zoom }}
     onActiveChange={vi.fn()}
   />);
-  const headers = ['Om spelet', 'Lärarläge', 'Zooma spelet'].map(name =>
-    screen.getByRole('button', { name })
-  );
-  const frame = headers[0].closest('section')?.parentElement;
-  expect(frame).toHaveClass('rounded-xl', 'border', 'border-slate-300');
-  expect(frame?.children).toHaveLength(3);
-  for (const header of headers) {
-    expect(header.closest('section')?.parentElement).toBe(frame);
-    expect(header).toHaveAttribute('aria-expanded', 'false');
-    expect(header).toHaveClass('min-h-[1.87rem]');
-  }
-  for (const header of headers) {
-    fireEvent.click(header);
-    expect(header).toHaveAttribute('aria-expanded', 'true');
-    expect(header).toHaveClass('min-h-11');
-    expect(header).not.toHaveClass('min-h-[1.87rem]');
-    for (const other of headers.filter(item => item !== header)) {
-      expect(other).toHaveAttribute('aria-expanded', 'false');
-      expect(other).toHaveClass('min-h-[1.87rem]');
-    }
-    fireEvent.click(header);
-    expect(header).toHaveAttribute('aria-expanded', 'false');
-    expect(header).toHaveClass('min-h-[1.87rem]');
-  }
+  const [about, teacher, size] = ['Om spelet', 'Lärarläge', 'Zooma spelet'].map(name => screen.getByRole('button', { name }));
+  for (const row of [about, teacher, size]) expect(row).toHaveClass('game-menu-tool', 'w-full');
+
+  fireEvent.click(about);
+  expect(about).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.click(teacher);
+  expect(about).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.getByText('Lärarverktyg')).toBeVisible();
+
+  fireEvent.click(size);
+  expect(zoom).toHaveBeenCalledOnce();
+  expect(teacher).toHaveAttribute('aria-expanded', 'false');
 });

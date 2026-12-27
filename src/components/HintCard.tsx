@@ -148,7 +148,7 @@ const HintCard = ({
               onClick={handleSpeak}
               lang={language}
               style={{ width: "auto", flexBasis: "auto", paddingInline: ".55rem", gap: ".25rem" }}
-              className="hint-read-aloud group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
+              className="hint-read-aloud group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-700 to-blue-700 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
               title={clueLabels[language][1]}
               aria-label={clueLabels[language][1]}
             >

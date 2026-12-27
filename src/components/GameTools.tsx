@@ -91,5 +91,5 @@ export default function GameTools({language, onActiveChange, zoom, canTeach, lau
    {article!==null && rows[article]?.copy && <GameInfoDialog onCloseAutoFocus={event=>{event.preventDefault();opener.current?.focus()}} language={language} copy={rows[article].copy!}/>}
   </Dialog.Root>}}
   teacher={canTeach?{label:title,content:<Link className="block p-3 underline" to={teacherPath(language,launchEdition)}>{teacher.open}</Link>}:undefined}
-  zoom={{label:size,content:<button className="w-full p-3 underline" type="button" onClick={zoom}>{size}</button>}}/>;
+  zoom={{label:size,content:null,onOpen:zoom}}/>;
 }

@@ -1,0 +1,55 @@
+/* The menu under the hamburger button: big rows with the name of the setting and what is chosen now.
+   Text at least 16 px, rows at least 48 px high. */
+.word-game-shell .menu-row .game-menu.game-menu{width:min(92vw,380px);max-height:min(78dvh,680px);gap:10px;padding:14px}
+.word-game-shell[data-game-mode] .menu-row .game-menu .menu-choice.menu-choice{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;max-width:none;height:auto;min-height:56px;padding:7px 14px;border:2px solid #b58bd6;border-radius:16px;background:#fff;box-shadow:none;color:#2e1065;font-weight:800;text-align:start;white-space:normal}
+.word-game-shell[data-game-mode] .menu-row .game-menu .menu-choice:hover{background:#f7effc}
+.word-game-shell[data-game-mode] .menu-row .game-menu .menu-choice:focus-visible{outline:3px solid #7e22ce;outline-offset:2px}
+.word-game-shell[data-game-mode] .menu-row .game-menu .menu-choice>.menu-choice-icon{display:inline-block;flex:0 0 auto;font-size:26px;line-height:1}
+.word-game-shell[data-game-mode] .menu-row .game-menu .menu-choice>.menu-choice-copy{display:block;flex:1 1 auto;min-width:0;max-width:none;overflow:visible;font-size:18px;line-height:1.25;white-space:normal}
+.word-game-shell[data-game-mode] .menu-row .game-menu .menu-choice-copy small{display:block;font-size:15px;font-weight:700;color:#5b4470}
+.word-game-shell[data-game-mode] .menu-row .game-menu .menu-choice-copy>span{display:block;overflow-wrap:anywhere}
+.word-game-shell[data-game-mode] .menu-row .game-menu .menu-choice svg{width:24px;height:24px;flex:0 0 auto;color:#6b21a8}
+.game-menu .game-menu-tool{min-height:48px;font-size:17px;line-height:1.25}
+.game-menu input[type=search]{min-height:48px;padding-inline:14px;font-size:17px}
+.game-menu label{font-size:17px}
+.word-game-shell .menu-row .game-menu .bornholm-picker-pill.bornholm-picker-pill{width:100%;min-height:56px;justify-content:flex-start;padding:7px 14px;border:2px solid #b58bd6;border-radius:16px;box-shadow:none;font-size:18px;text-align:start}
+.game-menu .bornholm-picker-pill>span:nth-of-type(2){flex:1 1 auto}
+.game-menu .bornholm-picker-pill>span:nth-of-type(2)>span:first-child{font-size:15px;font-weight:700}
+
+/* The header row of Språklekar is enlarged, and the menu with it. */
+.word-game-shell[data-game-mode=sound] .menu-row .game-menu.game-menu{width:min(80vw,380px)}
+
+/* Vad vill du träna? */
+.category-picker-head h2{font-size:1.5rem}
+.category-picker-panel .category-choice.category-mode-compact{justify-content:flex-start;text-align:start;padding:7px 14px!important}
+.category-picker-panel .category-choice.category-choice.category-mode-compact,.category-picker-panel .category-choice.category-choice{min-height:52px}
+.category-picker-panel .category-choice.category-mode-compact>span:first-child{justify-content:flex-start!important;text-align:start}
+.category-picker-panel .category-choice strong{font-size:18px}
+.category-picker-panel .category-choice.category-choice small{font-size:15px;opacity:1!important}
+.category-picker-footer .category-picker-selection,.category-picker-footer .category-picker-chip{font-size:16px}
+.category-picker-footer .category-picker-apply{min-height:52px;background:#00695c;color:#fff;font-size:19px}
+.category-picker-footer .category-picker-apply:disabled{background:#ddd6e3;color:#3f3350;cursor:not-allowed}
+.category-picker-footer>section{margin-top:0;padding:0 14px}
+.category-picker-signs{padding-inline:0}
+.category-picker-scroll>.category-picker-signs{padding-inline:16px}
+@media(min-width:1000px){
+ .category-picker-panel.category-picker-panel{zoom:1;width:min(940px,calc(100vw - 48px));max-height:94dvh}
+ .category-picker-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+}
+@media(min-width:1500px) and (min-height:950px){.category-picker-panel.category-picker-panel{zoom:1.25;max-height:75dvh}}
+
+/* Svårighetsgrad */
+.difficulty-panel .text-muted-foreground{color:#4a3a5c}
+.dark .difficulty-panel .text-muted-foreground{color:#e4d8ee}
+.difficulty-panel p,.difficulty-panel label,.difficulty-panel span{font-size:16px}
+.difficulty-panel h2{font-size:21px}
+.difficulty-panel button[aria-pressed]{min-height:46px;font-size:17px;font-weight:700}
+.difficulty-panel button[aria-pressed]:hover{background:#f3eaf9;color:#2e1065}
+.difficulty-panel button[aria-pressed=true],.difficulty-panel button[aria-pressed=true]:hover{border-color:#6b21a8;background:#6b21a8;color:#fff;box-shadow:none}
+.difficulty-panel>button:last-child{top:6px;right:6px;display:grid;width:44px;height:44px;place-items:center;opacity:1}
+.difficulty-panel>button:last-child svg{width:24px;height:24px}
+
+/* Languages that are coming: calm, but readable. */
+[data-language-menu] button:disabled{opacity:1;color:#5b4d68}
+[data-language-menu] button:disabled small{font-size:14px}
+[data-language-menu] button:disabled>:first-child{opacity:.6}

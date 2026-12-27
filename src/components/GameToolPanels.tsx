@@ -16,7 +16,7 @@ export default function GameToolPanels(props: Props) {
   const id = useId();
   const [active, setActive] = useState<Key | null>(null);
   return (
-    <div className="flex w-full min-w-0 flex-col items-center rounded-xl border border-slate-300 p-0.5 text-slate-900">
+    <div className="flex w-full min-w-0 flex-col items-stretch gap-1.5 text-slate-900">
       {(["about", "teacher", "zoom"] as const).map(key => {
         const panel = props[key];
         if (!panel) return null;
@@ -24,18 +24,18 @@ export default function GameToolPanels(props: Props) {
         const open = active === key;
         const name = id + key;
         return (
-          <section key={key} className={`max-w-full rounded-lg border border-slate-200 motion-safe:transition-[width,background-color] duration-200 ${open ? "w-full bg-sky-50" : "w-[65%] min-w-[min(100%,14rem)] bg-white"}`}>
-            <button type="button" id={name} {...(panel.onOpen ? { "aria-haspopup": "dialog" as const } : { "aria-expanded": open, "aria-controls": name + "-body" })}
-              className={`flex w-full items-center gap-2 px-3 py-1 text-start font-semibold ${open ? "min-h-11 text-[1.1rem]" : "min-h-[1.87rem] text-[0.85rem]"}`}
+          <section key={key} className={`w-full rounded-xl border border-slate-300 ${open ? "bg-sky-50" : "bg-white"}`}>
+            <button type="button" id={name} {...(panel.onOpen ? { ...(key === "zoom" ? {} : { "aria-haspopup": "dialog" as const }) } : { "aria-expanded": open, "aria-controls": name + "-body" })}
+              className={"game-menu-tool flex w-full items-center gap-3 px-4 py-1.5 text-start font-bold"}
               onClick={() => {
                 if (panel.onOpen) { setActive(null); props.onActiveChange(key); panel.onOpen(); return; }
                 const next = open ? null : key;
                 setActive(next);
                 props.onActiveChange(next);
               }}>
-              <Icon aria-hidden size={open ? 24 : 18} className="shrink-0" />
+              <Icon aria-hidden size={22} className="shrink-0" />
               <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{panel.label}</span>
-              <ChevronDown aria-hidden size={18} className={panel.onOpen ? "-rotate-90" : open ? "rotate-180" : ""} />
+              {key !== "zoom" && <ChevronDown aria-hidden size={22} className={panel.onOpen ? "-rotate-90" : open ? "rotate-180" : ""} />}
             </button>
             {panel.onOpen ? panel.content : <div id={name + "-body"} role="region" aria-labelledby={name} hidden={!open}>
               {open && panel.content}
