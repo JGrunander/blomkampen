@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B035-words",
+  "planPackage": "B035",
+  "category": "vocabulary",
+  "language": "sv-en",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B035-egenskaper.json",
+    "blob": "cffb499d2e71022aeb9538469c52a883756871e9",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "wordPairs": [
+    {
+      "referenceOnly": true,
+      "ref": "drafts/words/B033",
+      "blob": "533dd6a22bdcf11d288795ee6ee76e1fd06b137c",
+      "disposition": "already-delivered-mapping-review-no-new-word",
+      "pairs": [
+        "BRED/WIDE",
+        "TUNN/THIN",
+        "LÄTT/LIGHT",
+        "LÅG/LOW",
+        "HET/HOT",
+        "KALL/COLD",
+        "VARM/WARM",
+        "NY/NEW",
+        "VÅT/WET",
+        "TORR/DRY",
+        "MJUK/SOFT",
+        "HÅRD/HARD"
+      ]
+    },
+    {
+      "referenceOnly": true,
+      "ref": "drafts/words/B034",
+      "blob": "12ce4140bee3d8eae8fa4ca32516d2bec3dabf0a",
+      "disposition": "already-delivered-mapping-review-no-new-word",
+      "pairs": [
+        "TOM/EMPTY"
+      ]
+    }
+  ],
+  "changes": [],
+  "reviewSummary": {
+    "existingEquivalentPreviouslyDelivered": 13,
+    "newEntries": 7,
+    "mappingReviewRequired": 0
+  },
+  "entries": [
+    {
+      "conceptId": "beginner.en.adjective.thick",
+      "enEntryId": "beginner.en.20261104.adjective.thick",
+      "language": "sv",
+      "displayWord": "TJOCK",
+      "acceptedAnswers": [
+        "TJOCK"
+      ],
+      "categoryIds": [
+        "properties"
+      ],
+      "partOfSpeech": "adjective",
+      "difficulty": "easy",
+      "hint": "Som har stort avstånd mellan sina två ytor.",
+      "vagueHint": "En bok med många sidor kan kännas så här.",
+      "operation": "add",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "blob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "entryId": "beginner.en.20261104.adjective.thick",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B035-egenskaper.json",
+        "navBlob": "cffb499d2e71022aeb9538469c52a883756871e9"
+      },
+      "existingOtherCategory": {
+        "entryId": "wordclass.20261101.sv.adjective.006.0",
+        "path": "src/content/catalog/entries-09.json",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+      },
+      "reason": "Samma ord finns i grammatikövning men saknas som ordinär vocabulary, Claude verifierar separat ordinärt ID och koppling före intag.",
+      "status": "UTKAST"
+    },
+    {
+      "conceptId": "beginner.en.adjective.deep",
+      "enEntryId": "beginner.en.20261104.adjective.deep",
+      "language": "sv",
+      "displayWord": "DJUP",
+      "acceptedAnswers": [
+        "DJUP"
+      ],
+      "categoryIds": [
+        "properties"
+      ],
+      "partOfSpeech": "adjective",
+      "difficulty": "easy",
+      "hint": "Som sträcker sig långt ner från ytan.",
+      "vagueHint": "I en sådan bassäng når dina fötter inte botten.",
+      "operation": "add",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "blob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "entryId": "beginner.en.20261104.adjective.deep",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B035-egenskaper.json",
+        "navBlob": "cffb499d2e71022aeb9538469c52a883756871e9"
+      },
+      "existingOtherCategory": {
+        "entryId": "wordclass.20261101.sv.adjective.012.0",
+        "path": "src/content/catalog/entries-09.json",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+      },
+      "reason": "Samma ord finns i grammatikövning men saknas som ordinär vocabulary, Claude verifierar separat ordinärt ID och koppling före intag.",
+      "status": "UTKAST"
+    },
+    {
+      "conceptId": "beginner.en.adjective.fast",
+      "enEntryId": "beginner.en.20261104.adjective.fast",
+      "language": "sv",
+      "displayWord": "SNABB",
+      "acceptedAnswers": [
+        "SNABB"
+      ],
+      "categoryIds": [
+        "properties"
+      ],
+      "partOfSpeech": "adjective",
+      "difficulty": "easy",
+      "hint": "Som rör sig fort eller gör något på kort tid.",
+      "vagueHint": "En racerbil kommer runt banan på väldigt kort tid.",
+      "operation": "add",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "blob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "entryId": "beginner.en.20261104.adjective.fast",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B035-egenskaper.json",
+        "navBlob": "cffb499d2e71022aeb9538469c52a883756871e9"
+      },
+      "existingOtherCategory": {
+        "entryId": "wordclass.20261101.sv.adjective.014.0",
+        "path": "src/content/catalog/entries-09.json",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+      },
+      "reason": "Samma ord finns i grammatikövning men saknas som ordinär vocabulary, Claude verifierar separat ordinärt ID och koppling före intag.",
+      "status": "UTKAST"
+    },
+    {
+      "conceptId": "beginner.en.adjective.slow",
+      "enEntryId": "beginner.en.20261104.adjective.slow",
+      "language": "sv",
+      "displayWord": "LÅNGSAM",
+      "acceptedAnswers": [
+        "LÅNGSAM"
+      ],
+      "categoryIds": [
+        "properties"
+      ],
+      "partOfSpeech": "adjective",
+      "difficulty": "medium",
+      "hint": "Som rör sig med låg fart eller tar lång tid.",
+      "vagueHint": "En snigel behöver mycket tid för att korsa stigen.",
+      "operation": "add",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "blob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "entryId": "beginner.en.20261104.adjective.slow",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B035-egenskaper.json",
+        "navBlob": "cffb499d2e71022aeb9538469c52a883756871e9"
+      },
+      "existingOtherCategory": {
+        "entryId": "wordclass.20261101.sv.adjective.015.0",
+        "path": "src/content/catalog/entries-09.json",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+      },
+      "reason": "Samma ord finns i grammatikövning men saknas som ordinär vocabulary, Claude verifierar separat ordinärt ID och koppling före intag.",
+      "status": "UTKAST"
+    },
+    {
+      "conceptId": "beginner.en.adjective.cool",
+      "enEntryId": "beginner.en.20261104.adjective.cool",
+      "language": "sv",
+      "displayWord": "SVAL",
+      "acceptedAnswers": [
+        "SVAL"
+      ],
+      "categoryIds": [
+        "properties"
+      ],
+      "partOfSpeech": "adjective",
+      "difficulty": "easy",
+      "hint": "Som känns lite kall i stället för varm.",
+      "vagueHint": "En lätt vind kan kännas så på en sommardag.",
+      "operation": "add",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "blob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "entryId": "beginner.en.20261104.adjective.cool",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B035-egenskaper.json",
+        "navBlob": "cffb499d2e71022aeb9538469c52a883756871e9"
+      },
+      "existingOtherCategory": {
+        "entryId": "wordclass.20261101.sv.adjective.019.0",
+        "path": "src/content/catalog/entries-09.json",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+      },
+      "reason": "Samma ord finns i grammatikövning men saknas som ordinär vocabulary, Claude verifierar separat ordinärt ID och koppling före intag.",
+      "status": "UTKAST"
+    },
+    {
+      "conceptId": "beginner.en.adjective.old",
+      "enEntryId": "beginner.en.20261104.adjective.old",
+      "language": "sv",
+      "displayWord": "GAMMAL",
+      "acceptedAnswers": [
+        "GAMMAL"
+      ],
+      "categoryIds": [
+        "properties"
+      ],
+      "partOfSpeech": "adjective",
+      "difficulty": "easy",
+      "hint": "Som har funnits eller levt under lång tid.",
+      "vagueHint": "Din morfars leksak från barndomen kan vara så här.",
+      "operation": "add",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "blob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "entryId": "beginner.en.20261104.adjective.old",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B035-egenskaper.json",
+        "navBlob": "cffb499d2e71022aeb9538469c52a883756871e9"
+      },
+      "existingOtherCategory": {
+        "entryId": "wordclass.20261101.sv.adjective.021.0",
+        "path": "src/content/catalog/entries-09.json",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+      },
+      "reason": "Samma ord finns i grammatikövning men saknas som ordinär vocabulary, Claude verifierar separat ordinärt ID och koppling före intag.",
+      "status": "UTKAST"
+    },
+    {
+      "conceptId": "beginner.en.adjective.dirty",
+      "enEntryId": "beginner.en.20261104.adjective.dirty",
+      "language": "sv",
+      "displayWord": "SMUTSIG",
+      "acceptedAnswers": [
+        "SMUTSIG"
+      ],
+      "categoryIds": [
+        "properties"
+      ],
+      "partOfSpeech": "adjective",
+      "difficulty": "medium",
+      "hint": "Som har lera, damm eller skräp på sig.",
+      "vagueHint": "Så kan dina händer se ut efter lek i sandlådan.",
+      "operation": "add",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/english-beginner-400-2026-11-04.json",
+        "blob": "4eaba3dd789dce917d3803701ef1bfc36f243c1b",
+        "entryId": "beginner.en.20261104.adjective.dirty",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B035-egenskaper.json",
+        "navBlob": "cffb499d2e71022aeb9538469c52a883756871e9"
+      },
+      "existingOtherCategory": {
+        "entryId": "wordclass.20261101.sv.adjective.025.0",
+        "path": "src/content/catalog/entries-09.json",
+        "blob": "79f1edac1ee992cffd68cabefc300ba6a3e2a5a2"
+      },
+      "reason": "Samma ord finns i grammatikövning men saknas som ordinär vocabulary, Claude verifierar separat ordinärt ID och koppling före intag.",
+      "status": "UTKAST"
+    }
+  ],
+  "mode": "alla-ord"
+}
