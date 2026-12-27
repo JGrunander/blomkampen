@@ -45,7 +45,7 @@ export async function feedback(request, env, fetcher = fetch) {
   try { issue = raw.length <= MAX_BODY ? toIssue(JSON.parse(raw)) : null; } catch { /* not from the box */ }
   if (!issue) return answer(request, 400, { sent: false });
   try {
-    const saved = await fetcher(`https://api.github.com/repos/${ARCHIVE}/issues`, { method: 'POST', body: JSON.stringify(issue), redirect: 'error',
+    const saved = await fetcher(`https://api.github.com/repos/${ARCHIVE}/issues`, { method: 'POST', body: JSON.stringify(issue), redirect: 'manual',
       headers: { authorization: 'Bearer ' + env.FEEDBACK_KEY, accept: 'application/vnd.github+json', 'content-type': 'application/json', 'user-agent': 'Blomkampen' } });
     return answer(request, saved.status === 201 ? 200 : 502, { sent: saved.status === 201 });
   } catch { return answer(request, 502, { sent: false }); }
