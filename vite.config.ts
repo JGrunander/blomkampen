@@ -33,7 +33,7 @@ export default defineConfig(({ mode }) => ({
         // keep its large chunk out of the offline precache manifest.
         // Recordings are cached when they are played, not all downloaded in advance.
         globIgnores: ["**/DevPanel-*.js", "ljud/**"],
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,mp3,woff,woff2}", "assets/spraklekar-*.webp"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,mp3,woff,woff2}", "assets/spraklekar-*.webp", "assets/om-*.webp"],
         navigateFallbackDenylist: [/^\/~oauth/],
         runtimeCaching: [
           {

@@ -54,7 +54,7 @@ import { beginnerWords, beginnerCourseDestination } from "@/content/beginnerWord
 import SoundPlayModePicker, {soundCategoryOptions, type SoundCategorySelection} from "./SoundPlayModePicker";
 import { readSharedSound } from "@/utils/soundSharing";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
-import WholeGameSearch from "./WholeGameSearch";
+import WholeGameSearch, { type Destination } from "./WholeGameSearch";
 import GameCategorySelector from "./GameCategorySelector";
 import DifficultySettings from "./DifficultySettings";
 import AutomaticWordLevelNotice from "./AutomaticWordLevelNotice";
@@ -1434,6 +1434,24 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     </div>
   ) : undefined;
 
+  // Used by the search and by "Prova nu" in Om spelet.
+  const openPractice = (target: Destination) => {
+    setPracticePickerOpen(false);
+    setMobileGameSettingsOpen(false);
+    if ('mode' in target) {
+      setSoundCategorySelections([]);
+      setSoundCategory(target.categoryId ? {language, mode:target.mode, id:target.categoryId} : undefined);
+      if (pilotMode) handleLanguageChange(language);
+      setSoundPlaySelected(true);
+      setSoundPlayMode(target.mode);
+      setSoundPlaySelection(value => value + 1);
+    } else {
+      setSoundCategory(undefined); setSoundCategorySelections([]);
+      setSoundPlaySelected(false);
+      handleWordFilterChange(target.filter);
+    }
+  };
+
   return (
     <div data-sign-alphabet={isSignAlphabet || undefined} data-sign-tablet-layout={tabletSignLayout || undefined} data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {!signFilter && sharedEdition !== 'sound' && !hasCustomWords && !isSharedCategory && !isSharedSound && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && startLanguage && <GameStartChoice
@@ -1610,23 +1628,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               {<button type="button" className="inline-flex items-center justify-center gap-1 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#ffa06c] to-[#a63b16] h-12 px-3 sm:h-14 sm:px-4 shrink-0 text-white shadow-[0_4px_8px_#0003] game-settings-gold-glow" ref={leftTriggerRef} aria-label={gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} aria-expanded={mobileGameSettingsOpen} onClick={() => { if (sizeMenuOpen) dismissSizeSettings(); else setMobileGameSettingsOpen(v => !v); }}><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" className="h-7 w-7 drop-shadow-[0_1px_1px_#63250e] sm:h-8 sm:w-8" fill="none" stroke="currentColor" strokeWidth="4.25" strokeLinecap="round"><path d="M7 8h18M7 16h18M7 24h18"/></svg><ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 drop-shadow-[0_1px_1px_#63250e] transition-transform sm:h-5 sm:w-5 ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3.5} /></button>}
 </div>
               <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] max-h-[65dvh] overflow-y-auto -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
-{mobileGameSettingsOpen && <GameTools language={language} launchEdition={launchEdition} canTeach={!isPupilAssignment} onActiveChange={setToolActive} zoom={() => { leftTriggerRef.current?.focus(); setMobileGameSettingsOpen(false); if (!sizeMenuOpen) toggleSizeSettings(); }} />}
-{mobileGameSettingsOpen && !sharedExercise && <WholeGameSearch language={language} reduced={!!sharedEdition} onSelect={target => {
-                setPracticePickerOpen(false);
-                setMobileGameSettingsOpen(false);
-                if ('mode' in target) {
-                  setSoundCategorySelections([]);
-                  setSoundCategory(target.categoryId ? {language, mode:target.mode, id:target.categoryId} : undefined);
-                  if (pilotMode) handleLanguageChange(language);
-                  setSoundPlaySelected(true);
-                  setSoundPlayMode(target.mode);
-                  setSoundPlaySelection(value => value + 1);
-                } else {
-                  setSoundCategory(undefined); setSoundCategorySelections([]);
-                  setSoundPlaySelected(false);
-                  handleWordFilterChange(target.filter);
-                }
-              }} />}
+{mobileGameSettingsOpen && <GameTools language={language} launchEdition={launchEdition} canTeach={!isPupilAssignment} onActiveChange={setToolActive} onStart={sharedExercise || sharedEdition ? () => setMobileGameSettingsOpen(false) : game => openPractice(game === 'sign' ? { filter: { type: 'category', categoryKey: 'Teckenspråk Alfabet' } } : game === 'game' ? { filter: mainGameWordFilter() } : { mode: game === 'beginner' ? 'beginner' : 'course' })} zoom={() => { leftTriggerRef.current?.focus(); setMobileGameSettingsOpen(false); if (!sizeMenuOpen) toggleSizeSettings(); }} />}
+{mobileGameSettingsOpen && !sharedExercise && <WholeGameSearch language={language} reduced={!!sharedEdition} onSelect={openPractice} />}
 {!sharedExercise && <GameCategorySelector
                 reduced={!!sharedEdition}
                 sharePath={launchEdition ? LAUNCH_PATH : undefined}
