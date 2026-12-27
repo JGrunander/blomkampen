@@ -1,0 +1,937 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B008-sv",
+  "planPackage": "B008",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B008-mat.json",
+    "blob": "857cde51e89ea74e1a3725c3047947219c61989b",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "source": {
+    "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+    "path": "content/source/existing-review/sv.json",
+    "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+  },
+  "reviewSummary": {
+    "entries": 18,
+    "fields": 36,
+    "changedFields": 15,
+    "automaticCandidateFields": 7,
+    "manualSourceFields": 8,
+    "unchangedFields": 20,
+    "heldFields": 1,
+    "missingWords": 2,
+    "newWords": 0,
+    "reviewedFieldsAndMeaning": "Fältvis jämförelse av navets previous mot aktuella källor. Befintliga godkännanden bevaras; avvikelser hålls och andra källtyper lämnas för Claudes manuella materialisering.",
+    "retainedPriorApprovalFields": [
+      {
+        "entryId": "shared.extra.hamburger.sv",
+        "field": "hint",
+        "sourceRef": "drafts/clues/sv/clue-sv-food-coordinated-20261222-1116",
+        "sourceBlob": "910c482a6ce1760caae706d554debb81ede53b98",
+        "disposition": "prior-approved-pending"
+      },
+      {
+        "entryId": "shared.expression.fruit-salad.sv",
+        "field": "vagueHint",
+        "sourceRef": "drafts/clues/sv/clue-sv-food-coordinated-20261222-1116",
+        "sourceBlob": "910c482a6ce1760caae706d554debb81ede53b98",
+        "disposition": "already-in-source"
+      },
+      {
+        "entryId": "shared.expression.peanut-butter.sv",
+        "field": "vagueHint",
+        "sourceRef": "drafts/clues/sv/clue-sv-food-coordinated-20261222-1116",
+        "sourceBlob": "910c482a6ce1760caae706d554debb81ede53b98",
+        "disposition": "prior-approved-pending"
+      }
+    ]
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "shared.extra.hamburger.sv",
+      "conceptId": "shared.extra.hamburger",
+      "displayWord": "HAMBURGARE",
+      "pairedEntryId": "legacy.en.0594",
+      "pairedWord": "HAMBURGER",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.expression.potato-gratin.sv",
+      "conceptId": "shared.expression.potato-gratin",
+      "displayWord": "POTATISGRATÄNG",
+      "pairedEntryId": "shared.expression.potato-gratin.en",
+      "pairedWord": "POTATO GRATIN",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [
+        "vagueHint"
+      ],
+      "flagga": [
+        "del av svaret: potatis"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.expression.fruit-salad.sv",
+      "conceptId": "shared.expression.fruit-salad",
+      "displayWord": "FRUKTSALLAD",
+      "pairedEntryId": "shared.expression.fruit-salad.en",
+      "pairedWord": "FRUIT SALAD",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [
+        "del av svaret: alla"
+      ],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.expression.tomato-soup.sv",
+      "conceptId": "shared.expression.tomato-soup",
+      "displayWord": "TOMATSOPPA",
+      "pairedEntryId": "shared.expression.tomato-soup.en",
+      "pairedWord": "TOMATO SOUP",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.expression.chocolate-cake.sv",
+      "conceptId": "shared.expression.chocolate-cake",
+      "displayWord": "CHOKLADKAKA",
+      "pairedEntryId": "shared.expression.chocolate-cake.en",
+      "pairedWord": "CHOCOLATE CAKE",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.expression.hot-dog.sv",
+      "conceptId": "shared.expression.hot-dog",
+      "displayWord": "VARMKORV MED BRÖD",
+      "pairedEntryId": "shared.expression.hot-dog.en",
+      "pairedWord": "HOT DOG",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [
+        "del av svaret: varm, korv, bröd"
+      ],
+      "note": "Avser korv i bröd, inte korv enbart. Långt svenskt svar bedöms svårt, engelskt svar kortare.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "shared.expression.peanut-butter.sv",
+      "conceptId": "shared.expression.peanut-butter",
+      "displayWord": "JORDNÖTSSMÖR",
+      "pairedEntryId": "shared.expression.peanut-butter.en",
+      "pairedWord": "PEANUT BUTTER",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71"
+      }
+    },
+    {
+      "entryId": "vocabulary.easy.20261104.10.sv.04",
+      "conceptId": "vocabulary.easy.20261104.10.sv.04",
+      "displayWord": "LÖK",
+      "pairedEntryId": "vocabulary.easy.20261104.10.sv.04.en",
+      "pairedWord": "ONION",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/easy-vocabulary-10-2026-11-04.json",
+        "blob": "014a4d57d67a3f1231dc27a1e33820c1c31ac51c"
+      }
+    },
+    {
+      "entryId": "vocabulary.easy.20261104.10.sv.05",
+      "conceptId": "vocabulary.easy.20261104.10.sv.05",
+      "displayWord": "KÅL",
+      "pairedEntryId": "vocabulary.easy.20261104.10.sv.05.en",
+      "pairedWord": "CABBAGE",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/easy-vocabulary-10-2026-11-04.json",
+        "blob": "014a4d57d67a3f1231dc27a1e33820c1c31ac51c"
+      }
+    },
+    {
+      "entryId": "beginner.sv.20261104.noun.49",
+      "conceptId": "beginner.sv.20261104.noun.49",
+      "displayWord": "MAT",
+      "pairedEntryId": "beginner.sv.20261104.noun.49.en",
+      "pairedWord": "FOOD",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/swedish-beginner-400-2026-11-04.json",
+        "blob": "35220ecdf3a2050cea68cee3473f9a7b4f978cef"
+      }
+    },
+    {
+      "entryId": "beginner.sv.20261104.noun.51",
+      "conceptId": "beginner.sv.20261104.noun.51",
+      "displayWord": "GRÖT",
+      "pairedEntryId": "beginner.sv.20261104.noun.51.en",
+      "pairedWord": "PORRIDGE",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/swedish-beginner-400-2026-11-04.json",
+        "blob": "35220ecdf3a2050cea68cee3473f9a7b4f978cef"
+      }
+    },
+    {
+      "entryId": "beginner.sv.20261104.noun.52",
+      "conceptId": "beginner.sv.20261104.noun.52",
+      "displayWord": "BÖNA",
+      "pairedEntryId": "beginner.sv.20261104.noun.52.en",
+      "pairedWord": "BEAN",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/swedish-beginner-400-2026-11-04.json",
+        "blob": "35220ecdf3a2050cea68cee3473f9a7b4f978cef"
+      }
+    },
+    {
+      "entryId": "beginner.sv.20261104.noun.53",
+      "conceptId": "beginner.sv.20261104.noun.53",
+      "displayWord": "ÄRTA",
+      "pairedEntryId": "beginner.sv.20261104.noun.53.en",
+      "pairedWord": "PEA",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/swedish-beginner-400-2026-11-04.json",
+        "blob": "35220ecdf3a2050cea68cee3473f9a7b4f978cef"
+      }
+    },
+    {
+      "entryId": "beginner.sv.20261104.noun.54",
+      "conceptId": "beginner.sv.20261104.noun.54",
+      "displayWord": "MAJS",
+      "pairedEntryId": "beginner.sv.20261104.noun.54.en",
+      "pairedWord": "CORN",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "MAJS avser grödan och kärnorna; CORN är naturligt amerikanskt välkänt ord.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/swedish-beginner-400-2026-11-04.json",
+        "blob": "35220ecdf3a2050cea68cee3473f9a7b4f978cef"
+      }
+    },
+    {
+      "entryId": "subject.food.orange-fruit.sv",
+      "conceptId": "subject.food.orange-fruit",
+      "displayWord": "APELSIN",
+      "pairedEntryId": "subject.food.orange-fruit.en",
+      "pairedWord": "ORANGE",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306"
+      }
+    },
+    {
+      "entryId": "subject.food.sugar.sv",
+      "conceptId": "subject.food.sugar",
+      "displayWord": "SOCKER",
+      "pairedEntryId": "subject.food.sugar.en",
+      "pairedWord": "SUGAR",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306"
+      }
+    },
+    {
+      "entryId": "ordinary.food.plum-fruit.sv",
+      "conceptId": "ordinary.food.plum-fruit",
+      "displayWord": "PLOMMON",
+      "pairedEntryId": "ordinary.food.plum-fruit.en",
+      "pairedWord": "PLUM",
+      "meaning": "same-intended-concept",
+      "difficulty": "medium",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Ordet, stavningen, kategorin, betydelsen, nivån och båda ledtrådarna bedömda.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306"
+      }
+    },
+    {
+      "entryId": "ordinary.food.garlic-bulb.sv",
+      "conceptId": "ordinary.food.garlic-bulb",
+      "displayWord": "VITLÖK",
+      "pairedEntryId": "ordinary.food.garlic-bulb.en",
+      "pairedWord": "GARLIC",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Bedöms som välbekant ord men ledtråd ska inte ge lök-stammen.",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306"
+      }
+    }
+  ],
+  "holds": [
+    {
+      "entryId": "shared.expression.potato-gratin.sv",
+      "field": "vagueHint",
+      "navPrevious": "I kockens recept får huvudråvaran till pommes frites sällskap av grädde i en varm ugn.",
+      "current": "Det som brukar skäras till pommes frites skivas tunt och får puttra i grädde i ugnen.",
+      "proposedNext": null,
+      "disposition": "hold-stale-nav",
+      "reason": "Exakt previous avviker från aktuell källa; ingen källdelta föreslagen."
+    }
+  ],
+  "changes": [
+    {
+      "id": "shared.expression.potato-gratin.sv:direct",
+      "contentId": "shared.expression.potato-gratin.sv:direct",
+      "entryId": "shared.expression.potato-gratin.sv",
+      "conceptId": "shared.expression.potato-gratin",
+      "displayWord": "POTATISGRATÄNG",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En ugnsrätt med tunt skivad potatis i en krämig sås och gyllene yta.",
+      "next": "En krämig ugnsrätt med tunna skivor av knölen som används till mos.",
+      "reason": "Undviker svarsdelen potatis, behåller rättens form och innehåll.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      }
+    },
+    {
+      "id": "shared.expression.fruit-salad.sv:direct",
+      "contentId": "shared.expression.fruit-salad.sv:direct",
+      "entryId": "shared.expression.fruit-salad.sv",
+      "conceptId": "shared.expression.fruit-salad",
+      "displayWord": "FRUKTSALLAD",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En blandning av olika frukter skurna i små bitar.",
+      "next": "En blandning av söta, färska bitar av till exempel äpple och päron.",
+      "reason": "Tar bort svarsdelen frukt, behåller betydelsen.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      }
+    },
+    {
+      "id": "shared.expression.tomato-soup.sv:direct",
+      "contentId": "shared.expression.tomato-soup.sv:direct",
+      "entryId": "shared.expression.tomato-soup.sv",
+      "conceptId": "shared.expression.tomato-soup",
+      "displayWord": "TOMATSOPPA",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+      "next": "En röd, flytande maträtt av samma gröda som ger ketchup.",
+      "reason": "Undviker svarsdelen tomat; beskriver den röda flytande rätten.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "priorCandidates": [
+        {
+          "ref": "drafts/clues/sv/clue-sv-food-coordinated-20261222-1116",
+          "head": "d78b9465caea7bfa64b2fca204bbbffc2074a075",
+          "path": "docs/content-review/drafts/clues/sv/clue-sv-food-coordinated-20261222-1116.json",
+          "blob": "910c482a6ce1760caae706d554debb81ede53b98",
+          "previous": "En flytande maträtt som görs av tomater och ofta serveras varm.",
+          "next": "En varm rätt av tomater som brukar serveras i skål och ätas med sked.",
+          "disposition": "coordinate-supersession-Claude"
+        }
+      ]
+    },
+    {
+      "id": "shared.expression.tomato-soup.sv:vague",
+      "contentId": "shared.expression.tomato-soup.sv:vague",
+      "entryId": "shared.expression.tomato-soup.sv",
+      "conceptId": "shared.expression.tomato-soup",
+      "displayWord": "TOMATSOPPA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Den röda färgen kommer från samma frukt som används till ketchup, men rätten äts med sked.",
+      "next": "En skål av detta värmer gott med en ostmacka till.",
+      "reason": "Skiljer den vaga ledtråden från ketchup-definitionen.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      }
+    },
+    {
+      "id": "shared.expression.chocolate-cake.sv:direct",
+      "contentId": "shared.expression.chocolate-cake.sv:direct",
+      "entryId": "shared.expression.chocolate-cake.sv",
+      "conceptId": "shared.expression.chocolate-cake",
+      "displayWord": "CHOKLADKAKA",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Mjukt sött bakverk som smakar kakao.",
+      "next": "Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.",
+      "reason": "Återbrukar redan sparat tydligare helt definierande förslag; kakaosmak är inte svarsstammen kaka.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "priorCandidates": [
+        {
+          "ref": "drafts/clues/sv/clue-sv-food-coordinated-20261222-1116",
+          "head": "d78b9465caea7bfa64b2fca204bbbffc2074a075",
+          "path": "docs/content-review/drafts/clues/sv/clue-sv-food-coordinated-20261222-1116.json",
+          "blob": "910c482a6ce1760caae706d554debb81ede53b98",
+          "previous": "Mjukt sött bakverk som smakar kakao.",
+          "next": "Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.",
+          "disposition": "reused-exact"
+        }
+      ]
+    },
+    {
+      "id": "shared.expression.chocolate-cake.sv:vague",
+      "contentId": "shared.expression.chocolate-cake.sv:vague",
+      "entryId": "shared.expression.chocolate-cake.sv",
+      "conceptId": "shared.expression.chocolate-cake",
+      "displayWord": "CHOKLADKAKA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Bagaren lånar smaken från sötsaken som ofta bryts i bruna rutor.",
+      "next": "Vid kalaset kan en brun bit serveras med vispad grädde.",
+      "reason": "Konkret barnvänligt alternativ till den konstlade bagarberättelsen.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      }
+    },
+    {
+      "id": "shared.expression.hot-dog.sv:direct",
+      "contentId": "shared.expression.hot-dog.sv:direct",
+      "entryId": "shared.expression.hot-dog.sv",
+      "conceptId": "shared.expression.hot-dog",
+      "displayWord": "VARMKORV MED BRÖD",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "En varm korv som serveras i ett avlångt, uppskuret bröd.",
+      "next": "En avlång bulle med en kokt eller grillad rulle av färs.",
+      "reason": "Undviker alla tre flaggade svarskomponenter.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "outside-native-clue-contract; Claude hanterar separat"
+    },
+    {
+      "id": "shared.expression.hot-dog.sv:vague",
+      "contentId": "shared.expression.hot-dog.sv:vague",
+      "entryId": "shared.expression.hot-dog.sv",
+      "conceptId": "shared.expression.hot-dog",
+      "displayWord": "VARMKORV MED BRÖD",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen.",
+      "next": "Barnet håller maten i en avlång pappersficka så att senapen inte kladdar på handen.",
+      "reason": "Exakt äldre förslag som gör situationen tydligare.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      },
+      "holdReason": "outside-native-clue-contract; Claude hanterar separat",
+      "priorCandidates": [
+        {
+          "ref": "drafts/clues/sv/clue-sv-food-coordinated-20261222-1116",
+          "head": "d78b9465caea7bfa64b2fca204bbbffc2074a075",
+          "path": "docs/content-review/drafts/clues/sv/clue-sv-food-coordinated-20261222-1116.json",
+          "blob": "910c482a6ce1760caae706d554debb81ede53b98",
+          "previous": "I berättelsen skyddar en lång pappersficka barnets fingrar från senapen.",
+          "next": "Barnet håller maten i en avlång pappersficka så att senapen inte kladdar på handen.",
+          "disposition": "reused-exact"
+        }
+      ]
+    },
+    {
+      "id": "shared.expression.peanut-butter.sv:direct",
+      "contentId": "shared.expression.peanut-butter.sv:direct",
+      "entryId": "shared.expression.peanut-butter.sv",
+      "conceptId": "shared.expression.peanut-butter",
+      "displayWord": "JORDNÖTSSMÖR",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/sv.json",
+      "previous": "Ett bredbart pålägg av malda jordnötter, ofta rostade.",
+      "next": "Ett tjockt pålägg gjort av små rostade kärnor som växer under jorden.",
+      "reason": "Undviker svarsdelen jordnötter; tydlig egenskap.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/existing-review/sv.json",
+        "blob": "8e811538e487ccfa156739fc21ffbc72511abe71",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-06.json",
+        "blob": "6ff4dd6d6e6dcbd5983b4a1f26099c4501a9c3ec"
+      }
+    },
+    {
+      "id": "vocabulary.easy.20261104.10.sv.04:direct",
+      "contentId": "vocabulary.easy.20261104.10.sv.04:direct",
+      "entryId": "vocabulary.easy.20261104.10.sv.04",
+      "conceptId": "vocabulary.easy.20261104.10.sv.04",
+      "displayWord": "LÖK",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/easy-vocabulary-10-2026-11-04.json",
+      "previous": "En grönsak med flera lager som kan få dig att gråta när du skär den.",
+      "next": "En rund grönsak med många lager under ett tunt, torrt skal.",
+      "reason": "Skiljer direkt definition från vaga tårar.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/easy-vocabulary-10-2026-11-04.json",
+        "blob": "014a4d57d67a3f1231dc27a1e33820c1c31ac51c",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-15.json",
+        "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58"
+      },
+      "holdReason": "no-editorial-source; Claude materialiserar exakt delta i angiven källa"
+    },
+    {
+      "id": "beginner.sv.20261104.noun.52:vague",
+      "contentId": "beginner.sv.20261104.noun.52:vague",
+      "entryId": "beginner.sv.20261104.noun.52",
+      "conceptId": "beginner.sv.20261104.noun.52",
+      "displayWord": "BÖNA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/swedish-beginner-400-2026-11-04.json",
+      "previous": "Flera kan ligga på rad inne i en lång grön balja.",
+      "next": "Den kan ligga i tomatsås och serveras på rostat bröd.",
+      "reason": "Annan väg än definitionens baljor.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "content/source/swedish-beginner-400-2026-11-04.json",
+        "blob": "35220ecdf3a2050cea68cee3473f9a7b4f978cef",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-15.json",
+        "blob": "a7b04514a565d1e597f0dcafe06de5b9e5241e58"
+      },
+      "holdReason": "no-editorial-source; Claude materialiserar exakt delta i angiven källa"
+    },
+    {
+      "id": "subject.food.orange-fruit.sv:direct",
+      "contentId": "subject.food.orange-fruit.sv:direct",
+      "entryId": "subject.food.orange-fruit.sv",
+      "conceptId": "subject.food.orange-fruit",
+      "displayWord": "APELSIN",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "docs/content-review/icelandic-ordinary-swedish-links.json",
+      "previous": "En rund, saftig citrusfrukt som ofta pressas till juice. Den är större än en clementin.",
+      "next": "En rund, saftig frukt med orange skal, som ofta pressas till juice.",
+      "reason": "Kortare och tydlig färg i stället för jämförelsen med clementin.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306",
+        "jsonLocation": "swedishLinks.is.ordinary.02.26.reviewedClues.hintTranslations.sv",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "holdReason": "no-editorial-source; Claude materialiserar exakt delta i angiven källa"
+    },
+    {
+      "id": "subject.food.sugar.sv:direct",
+      "contentId": "subject.food.sugar.sv:direct",
+      "entryId": "subject.food.sugar.sv",
+      "conceptId": "subject.food.sugar",
+      "displayWord": "SOCKER",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "docs/content-review/icelandic-ordinary-swedish-links.json",
+      "previous": "Ett sött ämne som används för att söta bakverk och drycker.",
+      "next": "Små söta korn som gör bakverk och drycker sötare.",
+      "reason": "Konkreta korn i stället för abstrakt ämne.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306",
+        "jsonLocation": "swedishLinks.is.ordinary.02.29.reviewedClues.hintTranslations.sv",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "holdReason": "no-editorial-source; Claude materialiserar exakt delta i angiven källa"
+    },
+    {
+      "id": "ordinary.food.plum-fruit.sv:vague",
+      "contentId": "ordinary.food.plum-fruit.sv:vague",
+      "entryId": "ordinary.food.plum-fruit.sv",
+      "conceptId": "ordinary.food.plum-fruit",
+      "displayWord": "PLOMMON",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "docs/content-review/icelandic-ordinary-swedish-links.json",
+      "previous": "Under det lila skalet finns mjukt fruktkött. När du ätit det blir en hård kärna kvar.",
+      "next": "En del sorter torkas och blir ett mörkt, segt mellanmål.",
+      "reason": "Annan väg än direkt färg och kärna.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306",
+        "jsonLocation": "swedishLinks.is.ordinary.food-plum.reviewedClues.hintTranslations.sv",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "holdReason": "no-editorial-source; Claude materialiserar exakt delta i angiven källa"
+    },
+    {
+      "id": "ordinary.food.garlic-bulb.sv:direct",
+      "contentId": "ordinary.food.garlic-bulb.sv:direct",
+      "entryId": "ordinary.food.garlic-bulb.sv",
+      "conceptId": "ordinary.food.garlic-bulb",
+      "displayWord": "VITLÖK",
+      "language": "sv",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "docs/content-review/icelandic-ordinary-swedish-links.json",
+      "previous": "En lök med flera små klyftor och kraftig smak.",
+      "next": "En grönsak som består av små klyftor med stark smak.",
+      "reason": "Undviker svarsdelen lök.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "232e786aeba0cd7dada6f3bba65f590e26c3c2ea",
+        "path": "docs/content-review/icelandic-ordinary-swedish-links.json",
+        "blob": "cb6519af5e7303a4dace680758d8aaa765e37306",
+        "jsonLocation": "swedishLinks.is.ordinary.food-garlic.reviewedClues.hintTranslations.sv",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B008-mat.json",
+        "navBlob": "857cde51e89ea74e1a3725c3047947219c61989b"
+      },
+      "holdReason": "no-editorial-source; Claude materialiserar exakt delta i angiven källa"
+    }
+  ]
+}
