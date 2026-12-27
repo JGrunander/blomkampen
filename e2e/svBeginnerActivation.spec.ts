@@ -88,7 +88,7 @@ for (const route of ["/", "/dela/spraklekar"]) {
   await page.getByRole("button",{name:"Game settings",exact:true}).click();
   await page.locator("[data-game-settings-overlay] button.category-picker-trigger").click();
   const dialog = page.getByRole("dialog");
-  const beginner = dialog.getByRole("radio",{name:"Blomkampen for beginners"});
+  const beginner = dialog.getByRole("radio",{name:"Bloombattle for beginners"});
   await expect(beginner).toBeVisible();
   await beginner.click();
   await expect(beginner).toBeChecked();

@@ -278,7 +278,7 @@ export function LocalSoundDemo({language}: {language: ContentLanguage}) {
 
 export function wordGameDemoLabel(language: ContentLanguage, soundPlay = false) {
  if (soundPlay) { const c = soundCopy(language); return c[1].replace('%', c[0]); }
- return language === 'sv' ? 'Se hur Blomkampen fungerar' : 'See how Blomkampen works';
+ return language === 'sv' ? 'Se hur Blomkampen fungerar' : language === 'en' ? 'See how Bloombattle works' : 'See how Blomkampen works';
 }
 
 export function WordGameDemo({ language, children, soundPlay = false }: { language: ContentLanguage; children: ReactElement; soundPlay?: boolean }) {
