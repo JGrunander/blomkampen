@@ -20,26 +20,36 @@ const demand = (ok, message) => { if (!ok) throw Error(message); };
 const keyOf = (language, text) => language + ':' + speechKey(text);
 // Only plain words and sentences. Digits, signs and markup need a person who decides how they are read.
 const readable = text => text.length <= 300 && /^[\p{L}\p{M}][\p{L}\p{M}\s'’,.!?:;–-]*$/u.test(text);
+// A clue has been read as a whole before it is published, so it may also have numbers, quotation marks and a pause for a gap.
+const readableClue = text => text.length <= 300 && /[\p{L}]/u.test(text) && /^[\p{L}\p{M}\p{N}\s'’‘,.!?:;–…«»“”"()/%-]*$/u.test(text) && text.split(/\s*…\s*/).every(Boolean);
+// Cloudflare takes 20 000 files. The rest of the game is about 1 100 and needs room to grow.
+const MAX_RECORDINGS = 18000;
 const plain = text => text.trim().replace(/^([^\s.]+)\.$/, '$1');
 
-// facts: { sv: [text], en: [text] }; recorded and ordered: Set of keys.
-function plan({ facts, recorded, ordered, budget, numbers = {} }) {
+// facts: { sv: [text], en: [text], clues: the same }; recorded and ordered: Set of keys.
+function plan({ facts, recorded, ordered, budget, numbers = {}, room = Infinity }) {
   demand(Number.isSafeInteger(budget) && budget > 0, 'Give the characters this order may use');
   const orders = [], skipped = [];
   let left = budget;
   for (const language of ['sv', 'en']) {
-    const taken = new Set(), clips = [], number = (numbers[language] ?? 0) + 1, name = String(number).padStart(3, '0');
-    for (const source of facts[language]) {
+    const taken = new Set(), clips = [], first = (numbers[language] ?? 0) + 1;
+    const texts = [...facts[language].map(text => [text, readable]), ...(facts.clues?.[language] ?? []).map(text => [text, readableClue])];
+    for (const [source, allowed] of texts) {
       const text = plain(source), key = keyOf(language, text);
       if (recorded.has(key) || ordered.has(key) || taken.has(key)) continue;
       taken.add(key);
-      if (!readable(text)) { skipped.push(language + ': ' + text); continue; }
-      const clip = { id: `${language}-auto-${name}-${String(clips.length + 1).padStart(4, '0')}`, text, voice: VOICE[language] };
-      if (clips.length === MAX_CLIPS || cost(clip) > left) continue;
-      left -= cost(clip);
+      if (!allowed(text)) { skipped.push(language + ': ' + text); continue; }
+      // As many orders as needed, each with at most MAX_CLIPS.
+      const name = String(first + Math.floor(clips.length / MAX_CLIPS)).padStart(3, '0');
+      const clip = { id: `${language}-auto-${name}-${String(clips.length % MAX_CLIPS + 1).padStart(4, '0')}`, text, voice: VOICE[language] };
+      if (room < 1 || cost(clip) > left) continue;
+      left -= cost(clip); room -= 1;
       clips.push(clip);
     }
-    if (clips.length) orders.push({ orderId: `azure-${language}-auto-${name}`, clips });
+    for (let at = 0; at < clips.length; at += MAX_CLIPS) {
+      const part = clips.slice(at, at + MAX_CLIPS);
+      orders.push({ orderId: 'azure-' + part[0].id.slice(0, -5), clips: part });
+    }
   }
   orders.forEach(order => readOrder(order, order.orderId));
   return { orders, skipped, characters: budget - left };
@@ -66,7 +76,8 @@ function main([mode, value]) {
   if (mode === '--order') {
     const ids = orderIds(), numbers = {};
     for (const id of ids) { const match = AUTO.exec(id); if (match) numbers[match[1]] = Math.max(numbers[match[1]] ?? 0, Number(match[2])); }
-    const result = plan({ facts: readFacts(), recorded: recordedKeys(), ordered: orderedKeys(ids), budget: Number(value), numbers });
+    const recorded = recordedKeys(), ordered = orderedKeys(ids), room = MAX_RECORDINGS - new Set([...recorded, ...ordered]).size;
+    const result = plan({ facts: readFacts(), recorded, ordered, budget: Number(value), numbers, room });
     for (const order of result.orders) fs.writeFileSync(path.join(root, ORDERS, order.orderId + '.json'), JSON.stringify(order, null, 1) + '\n');
     if (result.orders.length) record('voice-order', result.orders.map(order => order.orderId).join('+'), { clips: result.orders.reduce((sum, order) => sum + order.clips.length, 0), characters: result.characters });
     console.log(result.orders.map(order => order.orderId + ': ' + order.clips.length + ' ljud').join('\n') || 'Alla texter har röst eller är beställda');
@@ -88,4 +99,4 @@ function main([mode, value]) {
   } else throw Error('Usage: --order <characters> | --list <checkout of audio/azure>');
 }
 if (require.main === module) { try { main(process.argv.slice(2)); } catch (error) { console.error(error.message); process.exitCode = 1; } }
-module.exports = { plan, readable };
+module.exports = { plan, readable, readableClue };

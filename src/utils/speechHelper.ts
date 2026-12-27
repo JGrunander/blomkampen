@@ -1,4 +1,4 @@
-import { playRecordedSpeech, recordedParts } from "./privateAudio";
+import { playRecordedSpeech, recordedAll, recordedParts } from "./privateAudio";
 import { speechSpeedFactor } from "./speechSpeed";
 /**
  * Helper to find the best available TTS voice for a given language.
@@ -122,11 +122,11 @@ export function getLangTag(language: GameLanguage): string {
 export async function speakText(
   text: string,
   language: GameLanguage,
-  options?: { rate?: number; pitch?: number; volume?: number }
+  options?: { rate?: number; pitch?: number; volume?: number; /** The texts of the recordings, when they are not the text itself. */ recorded?: { text: string; language: string }[] }
 ): Promise<SpeechResult> {
   if (typeof window === "undefined") return "unavailable";
   text = text.normalize("NFC").trim();
-  const recording = recordedParts(text, language);
+  const recording = (options?.recorded && recordedAll(options.recorded)) ?? recordedParts(text, language);
   if (!recording && !("speechSynthesis" in window)) return "unavailable";
   if (!text) return "cancelled";
 
