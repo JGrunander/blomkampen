@@ -47,8 +47,10 @@ test('a locked exercise language survives the IP result', async ({page}) => {
   await page.goto('/?lang=en');
   await expect(page.getByRole('button',{name:'Under 7 år',exact:true})).toBeVisible();
   await page.locator('[data-start-game="word"]').click();
-  await page.getByRole('button',{name:'Game settings',exact:true}).click();
-  await expect(page.getByRole('button',{name:'About the game',exact:true})).toBeVisible();
+  // The words stay English, and the menus follow the country (the owner's decision 27 December 2026).
+  await expect(page.getByRole('button',{name:'Ord på: English',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Om spelet',exact:true})).toBeVisible();
 });
 
 const launchPath = '/dela/svenska/engelska';
@@ -78,9 +80,10 @@ for (const viewport of [{width:390,height:844}, {width:1024,height:768}, {width:
       }
     }
     await menu.getByRole('button',{name:'English',exact:true}).click();
-    await expect(page.getByRole('button',{name:'Word in: English',exact:true})).toBeVisible();
+    // Ord på changes the words only: the menus and the clue stay Swedish.
+    await expect(page.getByRole('button',{name:'Ord på: English',exact:true})).toBeVisible();
     await expect(page).toHaveURL(/\/dela\/svenska\/engelska\?lang=en$/);
-    await page.getByRole('button',{name:'Hint in: English',exact:true}).click();
+    await page.getByRole('button',{name:'Ledtråd på: Svenska',exact:true}).click();
     const hintMenu = page.locator('[data-language-menu="crayon"]');
     await expect(hintMenu.locator('button[aria-label]')).toHaveCount(launchLanguages.length);
     expect(await hintMenu.locator('button[aria-label]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-label')))).toEqual(launchLanguages);
@@ -89,8 +92,9 @@ for (const viewport of [{width:390,height:844}, {width:1024,height:768}, {width:
       if (i<2) await expect(option).toBeEnabled();
       else await expect(option).toBeDisabled();
     }
-    await hintMenu.getByRole('button',{name:'Svenska',exact:true}).click();
-    await expect(page.getByRole('button',{name:'Hint in: Svenska',exact:true})).toBeVisible();
+    await hintMenu.getByRole('button',{name:'English',exact:true}).click();
+    await expect(page.getByRole('button',{name:'Ledtråd på: English',exact:true})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Ord på: English',exact:true})).toBeVisible();
   });
  // P0: Direct entry and reload must preserve teacher access, independent of edition or viewport.
  for (const route of ['/', '/dela', launchPath, '/dela/alla-ord', '/dela/spraklekar', '/dela/teckensprak/alfabet']) {
@@ -143,8 +147,8 @@ test('launch rejects unsupported direct language parameters and ordinary Dela ke
   await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
   await page.goto(launchPath + '?lang=fi&support=de');
   await page.locator('[data-start-game="word"]').click();
-  await expect(page.getByRole('button',{name:'Word in: English',exact:true})).toBeVisible();
-  await expect(page.getByRole('button',{name:'Hint in: English',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Ord på: English',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Ledtråd på: English',exact:true})).toBeVisible();
   await page.goto('/dela?lang=sv');
   await page.locator('[data-start-game="word"]').click();
   await page.getByRole('button',{name:'Ord på: Svenska',exact:true}).click();
