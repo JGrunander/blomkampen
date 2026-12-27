@@ -1,0 +1,962 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B007-en",
+  "planPackage": "B007",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "base": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "head": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+    "path": "docs/blomkampen/paket/B007-mat.json",
+    "blob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "303d75f9a2e71771c592bfa33ddf289c17e84f1f"
+  },
+  "source": {
+    "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+    "path": "content/source/existing-review/en.json",
+    "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73"
+  },
+  "reviewSummary": {
+    "entries": 20,
+    "fields": 40,
+    "changedFields": 19,
+    "unchangedFields": 21,
+    "heldFields": 0,
+    "missingWords": 0,
+    "newWords": 0,
+    "reviewedFieldsAndMeaning": "Samtliga navfält lästa mot aktuell källa; avvikande previous hålls separat. Kända engelska varianter återanvänder B006, inga nya svenska ord behövs.",
+    "retainedPriorApprovalFields": []
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "legacy.en.0127",
+      "conceptId": "legacy.sv.0127",
+      "displayWord": "RASPBERRY",
+      "pairedEntryId": "legacy.sv.0127",
+      "pairedWord": "HALLON",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0128",
+      "conceptId": "legacy.sv.0128",
+      "displayWord": "BILBERRY",
+      "pairedEntryId": "legacy.sv.0128",
+      "pairedWord": "BLÅBÄR",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [
+        "del av svaret: berry"
+      ],
+      "note": "BLÅBÄR/BILBERRY avser europeiskt vilt blåbär, inte odlat amerikanskt blåbär."
+    },
+    {
+      "entryId": "legacy.en.0129",
+      "conceptId": "legacy.sv.0129",
+      "displayWord": "WATERMELON",
+      "pairedEntryId": "legacy.sv.0129",
+      "pairedWord": "VATTENMELON",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0130",
+      "conceptId": "legacy.sv.0130",
+      "displayWord": "PINEAPPLE",
+      "pairedEntryId": "legacy.sv.0130",
+      "pairedWord": "ANANAS",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0131",
+      "conceptId": "legacy.sv.0131",
+      "displayWord": "AVOCADO",
+      "pairedEntryId": "legacy.sv.0131",
+      "pairedWord": "AVOKADO",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0132",
+      "conceptId": "legacy.sv.0132",
+      "displayWord": "BELL PEPPER",
+      "pairedEntryId": "legacy.sv.0132",
+      "pairedWord": "PAPRIKA",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "PAPRIKA/BELL PEPPER avser grönsaken, inte kryddan."
+    },
+    {
+      "entryId": "legacy.en.0133",
+      "conceptId": "legacy.sv.0133",
+      "displayWord": "BUTTON MUSHROOM",
+      "pairedEntryId": "legacy.sv.0133",
+      "pairedWord": "CHAMPINJON",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint"
+      ],
+      "unchangedFields": [
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0134",
+      "conceptId": "legacy.sv.0134",
+      "displayWord": "LINGONBERRY",
+      "pairedEntryId": "legacy.sv.0134",
+      "pairedWord": "LINGON",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0135",
+      "conceptId": "legacy.sv.0135",
+      "displayWord": "CHERRY",
+      "pairedEntryId": "legacy.sv.0135",
+      "pairedWord": "KÖRSBÄR",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0136",
+      "conceptId": "legacy.sv.0136",
+      "displayWord": "PEACH",
+      "pairedEntryId": "legacy.sv.0136",
+      "pairedWord": "PERSIKA",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0137",
+      "conceptId": "legacy.sv.0137",
+      "displayWord": "APRICOT",
+      "pairedEntryId": "legacy.sv.0137",
+      "pairedWord": "APRIKOS",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0138",
+      "conceptId": "legacy.sv.0138",
+      "displayWord": "MELON",
+      "pairedEntryId": "legacy.sv.0138",
+      "pairedWord": "MELON",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Paret avser melon i betydelsen med frön samlade i mitten, inte vattenmelon."
+    },
+    {
+      "entryId": "legacy.en.0139",
+      "conceptId": "legacy.sv.0139",
+      "displayWord": "KIWI",
+      "pairedEntryId": "legacy.sv.0139",
+      "pairedWord": "KIWI",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0140",
+      "conceptId": "legacy.sv.0140",
+      "displayWord": "MANGO",
+      "pairedEntryId": "legacy.sv.0140",
+      "pairedWord": "MANGO",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0141",
+      "conceptId": "legacy.sv.0141",
+      "displayWord": "LEMON",
+      "pairedEntryId": "legacy.sv.0141",
+      "pairedWord": "CITRON",
+      "meaning": "same-intended-concept",
+      "difficulty": "easy",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "Betydelse, stavning, kategori, ordnivå och båda ledtrådarna bedömda."
+    },
+    {
+      "entryId": "legacy.en.0125",
+      "conceptId": "legacy.sv.0125",
+      "displayWord": "SANDWICH",
+      "pairedEntryId": "legacy.sv.0125",
+      "pairedWord": "SMÖRGÅS",
+      "meaning": "existing-equivalent-nav-missing",
+      "difficulty": "hard",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "SANDWICH redan direkt ömsesidigt kopplat till SMÖRGÅS; ordpar sparat i B006."
+    },
+    {
+      "entryId": "legacy.en.0588",
+      "conceptId": "legacy.variant.legacy.en.0588",
+      "displayWord": "PANCAKE",
+      "pairedEntryId": "legacy.sv.0123",
+      "pairedWord": "PANNKAKA",
+      "meaning": "existing-equivalent-nav-missing",
+      "difficulty": "easy",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "PANCAKE redan i main, stödledtråd från legacy.en.0123, sv PANNKAKA redan granskad i B006."
+    },
+    {
+      "entryId": "legacy.en.0589",
+      "conceptId": "legacy.variant.legacy.en.0589",
+      "displayWord": "STRAWBERRY",
+      "pairedEntryId": "legacy.sv.0126",
+      "pairedWord": "JORDGUBBE",
+      "meaning": "existing-equivalent-nav-missing",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [],
+      "note": "STRAWBERRY redan i main, stödledtråd från legacy.en.0126, sv JORDGUBBE redan granskad i B006."
+    },
+    {
+      "entryId": "legacy.en.0590",
+      "conceptId": "shared.extra.blueberry",
+      "displayWord": "HIGHBUSH BLUEBERRY",
+      "pairedEntryId": "shared.extra.blueberry.sv",
+      "pairedWord": "AMERIKANSKT BLÅBÄR",
+      "meaning": "same-intended-concept",
+      "difficulty": "hard",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "heldFields": [],
+      "flagga": [
+        "del av svaret: blue, berry"
+      ],
+      "note": "AMERIKANSKT BLÅBÄR/HIGHBUSH BLUEBERRY skiljs från BILBERRY genom hög buske och ljust inre."
+    },
+    {
+      "entryId": "legacy.en.0591",
+      "conceptId": "legacy.variant.legacy.en.0591",
+      "displayWord": "SANDWICH",
+      "pairedEntryId": "legacy.sv.0125",
+      "pairedWord": "SMÖRGÅS",
+      "meaning": "existing-equivalent-nav-missing",
+      "difficulty": "hard",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "heldFields": [],
+      "flagga": [],
+      "note": "SANDWICH redan i main, stödledtråd från legacy.en.0125; återanvänd ordparet B006."
+    }
+  ],
+  "holds": [],
+  "changes": [
+    {
+      "id": "legacy.en.0127:vague",
+      "contentId": "legacy.en.0127:vague",
+      "entryId": "legacy.en.0127",
+      "conceptId": "legacy.sv.0127",
+      "displayWord": "RASPBERRY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "When picked, the fruit is often hollow where it was attached to the plant.",
+      "next": "It is often hollow inside after you pick it.",
+      "reason": "Kortare, barnvänlig observation.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0128:direct",
+      "contentId": "legacy.en.0128:direct",
+      "entryId": "legacy.en.0128",
+      "conceptId": "legacy.sv.0128",
+      "displayWord": "BILBERRY",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A small dark-blue fruit on low wild shrubs, common in European woodland and heathland.",
+      "next": "A small dark fruit with purple flesh, growing low in European forests.",
+      "reason": "Enklare än heathland/shrubs; beskriver den europeiska arten utan svarskomponent.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0128:vague",
+      "contentId": "legacy.en.0128:vague",
+      "entryId": "legacy.en.0128",
+      "conceptId": "legacy.sv.0128",
+      "displayWord": "BILBERRY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "After the berry snack, the child’s fingers and tongue may have purple stains.",
+      "next": "After eating some, your fingers and tongue may have purple stains.",
+      "reason": "Tar bort den flaggade svarsdelen berry och förenklar.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0129:direct",
+      "contentId": "legacy.en.0129:direct",
+      "entryId": "legacy.en.0129",
+      "conceptId": "legacy.sv.0129",
+      "displayWord": "WATERMELON",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A large fruit with a green rind and very juicy, usually red flesh.",
+      "next": "A large fruit with green skin and very juicy, usually red flesh.",
+      "reason": "Vardagligare skin i stället för rind.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0129:vague",
+      "contentId": "legacy.en.0129:vague",
+      "entryId": "legacy.en.0129",
+      "conceptId": "legacy.sv.0129",
+      "displayWord": "WATERMELON",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "The child holds a large triangle and wipes sweet juice from their chin.",
+      "next": "Sweet juice can drip down your chin as you eat a triangle.",
+      "reason": "Aktiv, konkret och naturlig engelska.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0130:direct",
+      "contentId": "legacy.en.0130:direct",
+      "entryId": "legacy.en.0130",
+      "conceptId": "legacy.sv.0130",
+      "displayWord": "PINEAPPLE",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A tropical fruit with a rough rind, yellow flesh and pointed leaves at the top.",
+      "next": "A tropical fruit with rough skin, yellow flesh and pointed leaves on top.",
+      "reason": "Vardagligare skin; kortare.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0132:vague",
+      "contentId": "legacy.en.0132:vague",
+      "entryId": "legacy.en.0132",
+      "conceptId": "legacy.sv.0132",
+      "displayWord": "BELL PEPPER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "After its seed cluster is removed, it can be stuffed or cut into rings and strips.",
+      "next": "Take out the seeds, then fill it or slice it into rings.",
+      "reason": "Enklare än seed cluster och tydlig konkret användning.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0133:direct",
+      "contentId": "legacy.en.0133:direct",
+      "entryId": "legacy.en.0133",
+      "conceptId": "legacy.sv.0133",
+      "displayWord": "BUTTON MUSHROOM",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A commonly cultivated edible fungus with a rounded white or brown cap.",
+      "next": "A common edible fungus with a round white or brown cap.",
+      "reason": "Enklare än commonly cultivated; undviker svarsdelen mushroom.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0134:direct",
+      "contentId": "legacy.en.0134:direct",
+      "entryId": "legacy.en.0134",
+      "conceptId": "legacy.sv.0134",
+      "displayWord": "LINGONBERRY",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Small tart red berries on low shrubs that keep their leaves through winter.",
+      "next": "A small, tart red fruit that grows on low evergreen plants.",
+      "reason": "Anpassar singularformen och undviker svarsdelen berry.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0134:vague",
+      "contentId": "legacy.en.0134:vague",
+      "entryId": "legacy.en.0134",
+      "conceptId": "legacy.sv.0134",
+      "displayWord": "LINGONBERRY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "At a Swedish meal, a tart red accompaniment may sit beside the little round pieces of cooked mince.",
+      "next": "In Sweden, jam made from it is often served with meatballs.",
+      "reason": "Naturlig barnvänlig situation i stället för en konstlad omskrivning.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0136:vague",
+      "contentId": "legacy.en.0136:vague",
+      "entryId": "legacy.en.0136",
+      "conceptId": "legacy.sv.0136",
+      "displayWord": "PEACH",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "Its velvety skin covers sweet yellow or white flesh.",
+      "next": "Soft golden halves of it are often sold in cans.",
+      "reason": "Skiljer den vaga ledtråden från definitionens ludna skal.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0137:vague",
+      "contentId": "legacy.en.0137:vague",
+      "entryId": "legacy.en.0137",
+      "conceptId": "legacy.sv.0137",
+      "displayWord": "APRICOT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "It is also sold dried in halves, with a chewier texture and the stone removed.",
+      "next": "You can buy chewy dried halves of it as a snack.",
+      "reason": "Kort och naturlig.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0141:vague",
+      "contentId": "legacy.en.0141:vague",
+      "entryId": "legacy.en.0141",
+      "conceptId": "legacy.sv.0141",
+      "displayWord": "LEMON",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A thin slice can add a sour taste to water.",
+      "next": "A thin slice is often served beside fish.",
+      "reason": "Annan ledtrådsväg än sur smak.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-00.json",
+        "blob": "865a48000277303fb80be6f399ca4d39ced74f58"
+      }
+    },
+    {
+      "id": "legacy.en.0588:direct",
+      "contentId": "legacy.en.0588:direct",
+      "entryId": "legacy.en.0588",
+      "conceptId": "legacy.variant.legacy.en.0588",
+      "displayWord": "PANCAKE",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A flat food made by cooking a thin mixture in a pan.",
+      "next": "A flat, round food made from flour, milk and eggs.",
+      "reason": "Exakt återbruk av B006 för den redan existerande varianten med samma betydelse och previous.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      "reuse": {
+        "ref": "drafts/clues/en/B006",
+        "head": "f50ba43ec73985506380a219fa0c973c792e7215",
+        "path": "docs/content-review/drafts/clues/en/B006.json",
+        "blob": "39488c3eefd30d0d40b74fdf43315d4af938b9dd",
+        "entryId": "legacy.en.0123",
+        "field": "hint",
+        "disposition": "same-text-existing-variant-coordinate-Claude"
+      }
+    },
+    {
+      "id": "legacy.en.0588:vague",
+      "contentId": "legacy.en.0588:vague",
+      "entryId": "legacy.en.0588",
+      "conceptId": "legacy.variant.legacy.en.0588",
+      "displayWord": "PANCAKE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A quick flick of the pan turns it over in the air.",
+      "next": "A cook may toss it into the air to turn it over.",
+      "reason": "Exakt återbruk av B006; samordna variantens stödledtråd med kanoniskt ID.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      "reuse": {
+        "ref": "drafts/clues/en/B006",
+        "head": "f50ba43ec73985506380a219fa0c973c792e7215",
+        "path": "docs/content-review/drafts/clues/en/B006.json",
+        "blob": "39488c3eefd30d0d40b74fdf43315d4af938b9dd",
+        "entryId": "legacy.en.0123",
+        "field": "vagueHint",
+        "disposition": "same-text-existing-variant-coordinate-Claude"
+      }
+    },
+    {
+      "id": "legacy.en.0589:direct",
+      "contentId": "legacy.en.0589:direct",
+      "entryId": "legacy.en.0589",
+      "conceptId": "legacy.variant.legacy.en.0589",
+      "displayWord": "STRAWBERRY",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A fruit that is often red, with tiny seed-like dots on its surface.",
+      "next": "A red fruit with lots of tiny seeds on the outside.",
+      "reason": "Exakt återbruk av B006 för den redan existerande varianten med samma betydelse och previous.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      "reuse": {
+        "ref": "drafts/clues/en/B006",
+        "head": "f50ba43ec73985506380a219fa0c973c792e7215",
+        "path": "docs/content-review/drafts/clues/en/B006.json",
+        "blob": "39488c3eefd30d0d40b74fdf43315d4af938b9dd",
+        "entryId": "legacy.en.0126",
+        "field": "hint",
+        "disposition": "same-text-existing-variant-coordinate-Claude"
+      }
+    },
+    {
+      "id": "legacy.en.0589:vague",
+      "contentId": "legacy.en.0589:vague",
+      "entryId": "legacy.en.0589",
+      "conceptId": "legacy.variant.legacy.en.0589",
+      "displayWord": "STRAWBERRY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "At the party, the red fruit gets a place on top of the white cream.",
+      "next": "You might find it on top of a cake with cream.",
+      "reason": "Exakt återbruk av B006; samordna variantens stödledtråd med kanoniskt ID.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      },
+      "reuse": {
+        "ref": "drafts/clues/en/B006",
+        "head": "f50ba43ec73985506380a219fa0c973c792e7215",
+        "path": "docs/content-review/drafts/clues/en/B006.json",
+        "blob": "39488c3eefd30d0d40b74fdf43315d4af938b9dd",
+        "entryId": "legacy.en.0126",
+        "field": "vagueHint",
+        "disposition": "same-text-existing-variant-coordinate-Claude"
+      }
+    },
+    {
+      "id": "legacy.en.0590:direct",
+      "contentId": "legacy.en.0590:direct",
+      "entryId": "legacy.en.0590",
+      "conceptId": "shared.extra.blueberry",
+      "displayWord": "HIGHBUSH BLUEBERRY",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "A cultivated blue berry, usually with pale flesh, from a shrub native to North America.",
+      "next": "A small North American fruit with dark skin and pale flesh, on tall bushes.",
+      "reason": "Tar bort båda flaggade svarskomponenter; särskiljer odlad högbuskig art.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    },
+    {
+      "id": "legacy.en.0590:vague",
+      "contentId": "legacy.en.0590:vague",
+      "entryId": "legacy.en.0590",
+      "conceptId": "shared.extra.blueberry",
+      "displayWord": "HIGHBUSH BLUEBERRY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "targetFile": "content/source/existing-review/en.json",
+      "previous": "In the pick-your-own farm photo, visitors walk in rows between tall bushes and pick blue fruit.",
+      "next": "At a pick-your-own farm, you can often reach them without bending.",
+      "reason": "Naturlig situation, utan bildberoende och svarskomponenterna.",
+      "status": "UTKAST",
+      "source": {
+        "ref": "8b6a51d4df0c8530fe00273c8bda356ea242fd43",
+        "path": "content/source/existing-review/en.json",
+        "blob": "0d10f0d21c81f9ce7251df60f9c3bb1248b91c73",
+        "navRef": "ead4708b3dee3a8e0fdc649eb9bbab7a6e95319a",
+        "navPath": "docs/blomkampen/paket/B007-mat.json",
+        "navBlob": "99556116eca0b5a7d6ccfbaf710bac2e1aa05a3b"
+      },
+      "baselineCatalog": {
+        "path": "src/content/catalog/entries-01.json",
+        "blob": "debf5bc49d62049bd11c0c4f1adb3ec6ec300655"
+      }
+    }
+  ]
+}
