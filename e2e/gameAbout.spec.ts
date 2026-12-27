@@ -76,3 +76,14 @@ test('Prova nu starts the game that the article is about', async ({page}) => {
  await expect(page.locator('[data-sign-alphabet]')).toHaveCount(0);
  await expect(page.locator('[data-game-mode="word"] [data-game-keyboard]')).toBeVisible();
 });
+
+test('Om spelet stays open longer than the settings menu', async ({page}) => {
+ await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen','1'));
+ await page.goto('/?lang=sv');
+ await page.locator('[data-start-game="word"]').click();
+ await openSettings(page);
+ await page.getByRole('button',{name:'Om spelet',exact:true}).click();
+ await page.locator('.about-hub').getByRole('button',{name:'Se filmen: Så använder du Lärarläget'}).click();
+ await page.waitForTimeout(12000); // The menu closes itself after ten seconds without activity.
+ await expect(page.locator('.about-hub video')).toBeVisible();
+});

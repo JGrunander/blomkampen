@@ -24,6 +24,23 @@ it('keeps the current word and guesses and ignores typing while reading', async 
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:KA');
 }, 30000);
 
+it('stays open while someone reads or watches, although the settings menu closes itself', async () => {
+ localStorage.setItem('blomkampen.audioIntroSeen', '1');
+ render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[{word:'KATT',hint:'Ett djur',vagueHint:'Kan spinna',category:'Djur',difficulty:'easy'}]} /></MemoryRouter>);
+ vi.useFakeTimers({toFake:['setTimeout','clearTimeout']});
+ try {
+  const menu=screen.getByRole('button',{name:'Spelinställningar'});
+  fireEvent.click(menu);
+  fireEvent.click(screen.getByRole('button',{name:'Om spelet'}));
+  await act(async()=>{ await vi.advanceTimersByTimeAsync(60000); });
+  expect(screen.getByRole('dialog',{name:'Om spelet'})).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button',{name:'Stäng'}));
+  await act(async()=>{ await vi.advanceTimersByTimeAsync(11000); });
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(menu).toHaveAttribute('aria-expanded','false');
+ } finally { vi.useRealTimers(); }
+}, 30000);
+
 it('restores the original portrait scale and keeps the menu connected to size settings', () => {
  const originalMatchMedia=window.matchMedia;
  const media=vi.spyOn(window,'matchMedia').mockImplementation(query => ({...originalMatchMedia(query),matches:query==='(max-width: 767px) and (orientation: portrait)'}));
