@@ -10,7 +10,7 @@ import HangmanGame from '@/components/HangmanGame';
 import { aboutGame } from '@/content/aboutGame';
 import { teacherInfo } from '@/content/aboutTeacher';
 import { teacherText } from '@/content/teacherLocale';
-import { aboutLabels, hasAboutPages } from '@/content/aboutPages';
+import { aboutLabels, aboutPages, hasAboutPages } from '@/content/aboutPages';
 import { languageOptions } from '@/content/languages';
 import type { ContentLanguage } from '@/content/validation';
 
@@ -39,8 +39,23 @@ function openInformation(kind: 'game' | 'teacher', language: ContentLanguage) {
 }
 
 describe.each(['game', 'teacher'] as const)('%s information reading surface', kind => {
-  // The game information in Swedish and English is tested in aboutHub.test.tsx.
-  it.each(languageOptions.map(x => x.code).filter(code => kind === 'teacher' || !hasAboutPages(code)))('exposes the unchanged article as a named tab stop in %s', async language => {
+  it.each(languageOptions.map(x => x.code))('exposes the unchanged article as a named tab stop in %s', async language => {
+    // Swedish and English have the view with cards; its article is the same kind of reading surface.
+    if (kind === 'game' && hasAboutPages(language)) {
+      const t = aboutLabels[language], title = t.pages.game[0], text = aboutPages[language].game;
+      render(<About language={language} />); fireEvent.click(screen.getByRole('button', { name: t.title }));
+      fireEvent.click(await screen.findByRole('button', { name: `${t.read}: ${title}` }, { timeout: 20000 }));
+      const dialog = screen.getByRole('dialog', { name: title }); expect(dialog).toHaveAttribute('lang', language);
+      const region = within(dialog).getByRole('region', { name: title }); expect(region).toHaveAttribute('tabindex', '0');
+      expect(region).toHaveTextContent(text.intro);
+      for (const [heading] of text.sections) expect(within(region).getByRole('heading', { name: heading })).toBeInTheDocument();
+      act(() => region.focus()); expect(region).toHaveFocus();
+      for (const key of ['PageDown', 'ArrowDown', 'End', ' ']) {
+        const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true });
+        fireEvent(region, event); expect(event.defaultPrevented).toBe(false);
+      }
+      return;
+    }
     const { copy, opener } = openInformation(kind, language);
     const dialog = screen.getByRole('dialog', { name: copy.title });
     expect(dialog).toHaveAttribute('lang', language);

@@ -79,7 +79,9 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
         <Dialog.Close className="about-round" aria-label={t.close}><X aria-hidden="true" /></Dialog.Close>
       </header>
 
-      <div className="about-body" ref={body} key={view.kind}>
+      <div className="about-body" ref={body} key={view.kind}
+        // The long text can be scrolled with the keyboard.
+        {...(view.kind === 'read' ? { role: 'region', 'aria-label': title, tabIndex: 0 } : {})}>
         {view.kind === 'home' && <div className="about-width">
           <h3><span aria-hidden="true">🌼</span> {t.pupils}</h3>
           <div className="about-cards">{card('game')}{card('soundPlay')}</div>

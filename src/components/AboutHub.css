@@ -2,6 +2,7 @@
 .about-hub { position: fixed; inset: 0; z-index: 20001; display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: linear-gradient(#fffaf0, #fbefd3); color: #3b1a5a; font-family: 'Nunito', sans-serif; line-height: 1.45; user-select: text; }
 .about-hub h2, .about-hub h3, .about-hub h4, .about-hub strong { font-weight: 800; line-height: 1.2; }
 .about-hub button:focus-visible, .about-hub a:focus-visible { outline: 3px solid #27613a; outline-offset: 3px; }
+.about-body:focus-visible { outline: 3px solid #27613a; outline-offset: -3px; }
 .about-hub [tabindex="-1"]:focus { outline: none; }
 .about-top { flex-shrink: 0; display: flex; align-items: center; gap: .75rem; padding: max(.9rem, env(safe-area-inset-top)) max(1.1rem, env(safe-area-inset-right)) .6rem max(1.1rem, env(safe-area-inset-left)); }
 .about-top h2 { flex: 1; min-width: 0; font-size: clamp(1.35rem, 2.4vw, 1.9rem); overflow-wrap: anywhere; }
