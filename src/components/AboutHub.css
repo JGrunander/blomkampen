@@ -78,3 +78,13 @@
   .about-steps { gap: 1rem; }
 }
 @media (max-height: 480px) { .about-top { padding-block: .4rem .2rem; } }
+
+/* The film about the whole game, first in the information. */
+.about-whole { margin-bottom: 1.1rem; }
+.about-whole .about-film img { object-position: center; }
+@media (min-width: 700px) {
+  .about-whole { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; }
+  .about-whole .about-film { aspect-ratio: 16 / 9; }
+  .about-whole .about-card-text { padding: 1rem 1.4rem; }
+  .about-whole .about-card-text h4 { font-size: 1.6rem; }
+}

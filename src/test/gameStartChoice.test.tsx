@@ -66,7 +66,7 @@ describe('the film in the start choice', () => {
     expect(document.querySelector('video')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: new RegExp(film) }));
     const video = document.querySelector('video');
-    expect(video?.controls).toBe(true); expect(video?.getAttribute('src')).toContain('blomkampen-demo.mp4');
+    expect(video?.controls).toBe(true); expect(video?.getAttribute('src')).toContain(`sa-fungerar-spelet-${language}.mp4`);
     expect(screen.getByRole('dialog')).toBeTruthy(); expect(onChoose).not.toHaveBeenCalled();
   });
   it('keeps the separate film window in the other languages', () => {

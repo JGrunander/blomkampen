@@ -1,8 +1,8 @@
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import posterSv from '@/assets/om-spelet/om-sv-film-game.webp';
-import posterEn from '@/assets/om-spelet/om-en-film-game.webp';
+import posterSv from '@/assets/om-spelet/om-sv-film-whole.webp';
+import posterEn from '@/assets/om-spelet/om-en-film-whole.webp';
 import { WordGameDemo, wordGameDemoLabel } from './WordGameDemo';
 import type { ContentLanguage } from '@/content/validation';
 
@@ -26,8 +26,8 @@ const copies: Record<string, Copy> = {
 
 /** The most complete film, playable here without leaving the choice. */
 const films: Partial<Record<ContentLanguage, { video: string; poster: string; title: string; help: string }>> = {
-  sv: { video: 'blomkampen-demo.mp4', poster: posterSv, title: 'Se filmen först', help: 'Så spelar du' },
-  en: { video: 'blomkampen-demo.mp4', poster: posterEn, title: 'Watch the film first', help: 'How to play' },
+  sv: { video: 'sa-fungerar-spelet-sv.mp4', poster: posterSv, title: 'Se filmen först', help: 'Så spelar du' },
+  en: { video: 'sa-fungerar-spelet-en.mp4', poster: posterEn, title: 'Watch the film first', help: 'How to play' },
 };
 function StartFilm({ film }: { film: NonNullable<(typeof films)[ContentLanguage]> }) {
   const [playing, setPlaying] = useState(false);
@@ -36,7 +36,7 @@ function StartFilm({ film }: { film: NonNullable<(typeof films)[ContentLanguage]
   return <button type="button" onClick={() => setPlaying(true)}
     className="mb-5 flex w-full items-center gap-4 rounded-3xl border-[3px] border-purple-100 bg-white p-3 text-left shadow-sm hover:border-purple-300 focus-visible:outline focus-visible:outline-4 focus-visible:outline-purple-500">
     <span className="relative block aspect-video w-32 shrink-0 overflow-hidden rounded-2xl sm:w-44">
-      <img src={film.poster} alt="" className="h-full w-full object-cover object-top" />
+      <img src={film.poster} alt="" className="h-full w-full object-cover" />
       <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-purple-950/10">
         <span className="grid h-11 w-11 place-items-center rounded-full bg-purple-800 text-white shadow-lg"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
       </span>
