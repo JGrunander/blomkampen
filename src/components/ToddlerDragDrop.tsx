@@ -296,7 +296,7 @@ const ToddlerDragDrop = ({ newWordControl, alphabetRound = false, answerTarget, 
       </div>
   );
   return (
-    <div data-drag-keyboard="" data-letter-size={letterSize} className={`relative flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
+    <div translate="no" data-drag-keyboard="" data-letter-size={letterSize} className={`relative flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
          style={dragState ? { cursor: 'none' } : undefined}>
       {answerTarget ? createPortal(wordSlots,answerTarget)
         : answerHeading ? <div className="sign-answer-group">{answerHeading}{wordSlots}</div> : wordSlots}
