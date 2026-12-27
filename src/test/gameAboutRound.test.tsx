@@ -92,7 +92,7 @@ it.each(['capital:PT', 'city:ZA:capetown'])('opens a map directly for %s without
  expect(screen.queryByText('Kartor')).toBeNull();
  expect(await screen.findByRole('img',{name:'Stadens läge markerat med en röd kartnål'}, {timeout:30000})).toBeTruthy();
  expect(screen.getByTestId('capital-marker')).toBeTruthy();
-});
+}, 60000); // The first map loads the whole world map, which can take more than five seconds.
 
 it('retains the flag/map choice for a country', () => {
  localStorage.setItem('blomkampen.audioIntroSeen','1');
