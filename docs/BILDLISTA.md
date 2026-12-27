@@ -201,6 +201,15 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 195 | spraklekar-snoring | En person som sover med huvudet på en kudde, utan bokstäver | BESTÄLLD 26/12 **FÖRST**: till ett ljud som redan används |
 | 196 | spraklekar-baby-crying | En bebis som gråter lite, inte förtvivlat | BESTÄLLD 26/12 **FÖRST**: till ett ljud som redan används |
 | 197 | spraklekar-church-bell | En stor kyrkklocka i ett klocktorn | BESTÄLLD 26/12 **FÖRST**: till ett ljud som redan används |
+| 198 | spraklekar-steam-train-whistle | Ett ånglok med ånga vid visslan | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
+| 199 | spraklekar-ship-horn | Ett stort fartyg med ljudstreck vid skorstenen | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
+| 200 | spraklekar-lawn-mower | En gräsklippare på en liten gräsplätt | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
+| 201 | spraklekar-hiccup | Ett barn som håller handen på bröstet | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
+| 202 | spraklekar-human-whistle | Ett barn med läpparna formade för att vissla | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
+| 203 | spraklekar-electric-guitar | En elgitarr med kabel eller liten förstärkare | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
+| 204 | spraklekar-rubber-duck-squeak | En gul badanka som kläms försiktigt | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
+| 205 | spraklekar-water-splash | En liten boll som plaskar i vatten | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
+| 206 | spraklekar-hammering | En hammare som slår på en spik i en träbit | BESTÄLLD 27/12 **FÖRST**: till ljud i L02 |
 
 ## Krav
 
@@ -218,6 +227,6 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. **Spara bilderna direkt på GitHub om du kan** (Joakim 27/12: innehåll ska gå in automatiskt): gren `drafts/images/shared/<paketnamn>`, WebP-filerna i `docs/content-review/drafts/pictures/<paketnamn>/` och `manifest.json` med filnamn, nummer i listan och sha256. Vänta inte på ja. Går det inte: en ZIP med samma innehåll till Joakim, varje dag.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-**Gör 191–197 i de närmaste två körningarna** (ljud ur L01, Joakims ja 26/12 kl. 23.06). Fortsätt sedan P03 där den är. Pågående bilder görs klart först.
+**Gör 198–206 i de närmaste två körningarna** (till ljuden i L02, Joakims ja 27/12 kl. 17.09). 191–197 är klara. Fortsätt sedan P03 där den är. Pågående bilder görs klart först.
 
 Nummer 36–190 får göras klara utan att vänta på svar, i nummerordning. **Först:** bild 1–57 är klara. Fortsätt med bild 58 och framåt. Bild 1 och 36–56 finns redan. **Lämna filerna samma dag de görs**, så att de inte försvinner igen. Uppdatera inte status här, det gör Claude. När alla 190 är gjorda fortsätter listan med det som S19 visar.

@@ -126,8 +126,9 @@ I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar pass
 | P03 | Bild 58–190 | Upp till 133 nya engelska Sätt ihop ord | ☐ | ☐ |
 | P04 | Bilder som saknas till E24–26 | Engelska Sätt ihop ord | ☐ | ☐ |
 | L01 | Förslag på 50 nya effektljud: namn på svenska och engelska, beställningstext enligt ljudreglerna och vilken bild som behövs | Fler uppgifter i Vad är det som låter? | ☑ | Granskad 26/12: 24 rekommenderas. 9 läggs in nu, harpan väntar på bild. 14 väntar på Joakims ja |
+| L02 | **BESTÄLLD, FÖRST i tur i :46.** 14 effektljud i ElevenLabs, se "L02" under Ljud | Vad är det som låter? från cirka 85 till 100 | ☐ | ☐ |
 
-**Vilka ljud (Joakim 26 december kl. 20.50):** djur, instrument, fordon, natur och annat som barn känner igen direkt. Inga köksmaskiner, tvättljud eller svaga skrap- och prasselljud. De 16 borttagna ljuden läggs inte in igen utan ny beställning. L01 är bara en lista. Inga ljud tillverkas förrän Joakim har sagt ja, och inga krediter köps. Uppläst tal görs av Claude i Azure.
+**Vilka ljud (Joakim 26 december kl. 20.50):** djur, instrument, fordon, natur och annat som barn känner igen direkt. Inga köksmaskiner, tvättljud eller svaga skrap- och prasselljud. De 16 borttagna ljuden läggs inte in igen utan ny beställning. L01 är bara en lista. Inga ljud tillverkas förrän Joakim har sagt ja, och inga krediter köps. L02 har hans ja. Uppläst tal görs av Claude i Azure.
 
 ### Blomkampen för nybörjare (:16, efter B062)
 
@@ -283,8 +284,8 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 | Körning | Tid |
 |---|---|
 | :16 Blomkampen och Nybörjare, paket B och N, bara svenska och engelska | jämna timmar |
-| :46 Språklekar, paket S och E, bara svenska och engelska | udda timmar |
-| :00 bilder, fem per körning, bara från BILDLISTA.md. Först 191–197, sedan P03 (58–190). L01 är klar | udda timmar |
+| :46 **Först L02** (effektljud), sedan Språklekar, paket E12–E28 och S60, bara svenska och engelska | udda timmar |
+| :00 bilder, fem per körning, bara från BILDLISTA.md. **Först 198–206** (till L02), sedan P03 där den är | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
 
@@ -458,6 +459,31 @@ Räknas om vid vridning, byte av övning eller språk och helskärm. Egen zoom g
   - Joakim behöver inte lyssna på varje ljud. Kända underkända ljud läggs aldrig in oförändrade.
 - Tio ljud görs först. Är något fel stannar beställningen där.
 - Ljudfiler läggs aldrig i det öppna arkivet.
+
+### L02: 14 nya effektljud (Joakims ja 27 december kl. 17.09)
+
+Görs av ChatGPT i ElevenLabs på samma sätt som de senaste (`elevenlabs-sfx-remaining-17`): gren `drafts/elevenlabs/shared/L02-20261227` i det privata arkivet, original och färdig MP3 per ljud, manifest med ljud-id och sha256. Beställningstexten finns färdig i `L01-20261226.json` på grenen `drafts/sfx-proposals/shared/L01-20261226`. Ljudreglerna ovan gäller.
+
+| Nr i L01 | Ljud-id | Svenska / engelska | Bild |
+|---|---|---|---|
+| 11 | bear | Björn / Bear | finns |
+| 12 | seal | Säl / Seal | finns |
+| 13 | dolphin | Delfin / Dolphin | finns |
+| 14 | parrot | Papegoja / Parrot | finns |
+| 26 | steam-train-whistle | Ånglokets vissla / Steam train whistle | 198 |
+| 25 | ship-horn | Fartygstuta / Ship horn | 199 |
+| 27 | rocket-launch | Raket som lyfter / Rocket launch | finns |
+| 45 | lawn-mower | Gräsklippare / Lawn mower | 200 |
+| 34 | hiccup | Hicka / Hiccups | 201 |
+| 35 | human-whistle | Vissling / Whistling | 202 |
+| 24 | electric-guitar | Elgitarr / Electric guitar | 203 |
+| 40 | rubber-duck-squeak | Badanka som piper / Squeaky rubber duck | 204 |
+| 44 | water-splash | Vattenplask / Water splash | 205 |
+| 47 | hammering | Hamra / Hammering | 206 |
+
+- Ett försök per ljud, och högst ett omtag om något blev fel. **Inga krediter köps.** Räcker inte krediterna: stanna, lämna det som är klart och skriv hur många som är kvar.
+- Vänta inte på bilderna och inte på nytt ja. Claude kontrollerar, lägger in, och Joakim lyssnar i spelet.
+- Harpan (`harp`) finns redan som ljud och har fått sin bild. Gör inte om. Claude lägger in den.
 
 ## Efter svenska och engelska
 
