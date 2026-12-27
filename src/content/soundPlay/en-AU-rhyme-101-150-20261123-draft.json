@@ -1,0 +1,1491 @@
+{
+  "schemaVersion": 1,
+  "sourceStatus": "unactivated-editorial-draft",
+  "branchBase": "d5652f566b2a6f861509e0f0b6055c247cbda8fb",
+  "workstream": "sound-play",
+  "locale": "en-AU",
+  "createdDate": "2026-11-23",
+  "sourceImageFile": "src/content/englishSoundPlayPictures.json",
+  "sourceImageBlobSha": "658193b306c0b690234961d9b123e5994ac80183",
+  "knownComparisonSources": [
+    {
+      "source": "main:docs/content-review/sound-play-en-02.json",
+      "blobSha": "433ed7e1167379eb3e62e01a2a034ba7886d19c5",
+      "rhymeRows": 24
+    },
+    {
+      "source": "PR #88:en-AU-rhyme-onset-20261122-extra-draft.json",
+      "blobSha": "d0cbc5370490fbe40cfd2ab9c1795fee868c0d46",
+      "rhymeRows": 35
+    },
+    {
+      "source": "PR #99:en-AU-rhyme-20261122-draft.json",
+      "blobSha": "bfe7e137dd496cce57ea3b292d111a755aac8d16",
+      "rhymeRows": 30
+    }
+  ],
+  "countingPolicy": "Each manually selected cue-answer pair is one source candidate. Changing option order is not a new task. No item is playable until voice, picture, project, browser and device acceptance is complete.",
+  "acceptance": {
+    "knownSourceDeduplication": true,
+    "sourceStructure": true,
+    "nativeSpeaker": false,
+    "actualTts": false,
+    "childPicture": false,
+    "fullProject": false,
+    "deviceBrowser": false,
+    "physicalIPad": false,
+    "fullyPlayable": false
+  },
+  "items": [
+    {
+      "id": "soundplay.en-AU.rhyme.source.101",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "fuss",
+      "spokenPrompt": "What rhymes with fuss?",
+      "answer": "bus",
+      "options": [
+        "bus",
+        "fish",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/ʌs/",
+      "pictureKeys": [
+        "bus",
+        "fish",
+        "moon"
+      ],
+      "answerExplanation": "fuss and bus rhyme in the intended Australian English reading; both end in /ʌs/.",
+      "editorialAssessment": "Two common one-syllable words with the same short-vowel ending.",
+      "distractorReason": "fish and moon do not share /ʌs/ with fuss in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.102",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "now",
+      "spokenPrompt": "What rhymes with now?",
+      "answer": "cow",
+      "options": [
+        "goat",
+        "cow",
+        "bee"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/aʊ/",
+      "pictureKeys": [
+        "goat",
+        "cow",
+        "bee"
+      ],
+      "answerExplanation": "now and cow rhyme in the intended Australian English reading; both end in /aʊ/.",
+      "editorialAssessment": "A familiar question word and animal name with the same diphthong and final consonant.",
+      "distractorReason": "goat and bee do not share /aʊ/ with now in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.103",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "near",
+      "spokenPrompt": "What rhymes with near?",
+      "answer": "ear",
+      "options": [
+        "frog",
+        "bear",
+        "ear"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/ɪə/",
+      "pictureKeys": [
+        "frog",
+        "bear",
+        "ear"
+      ],
+      "answerExplanation": "near and ear rhyme in the intended Australian English reading; both end in /ɪə/.",
+      "editorialAssessment": "A familiar spatial word and body-part name; the non-rhotic Australian ending matches.",
+      "distractorReason": "frog and bear do not share /ɪə/ with near in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.104",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "egg",
+      "spokenPrompt": "What rhymes with egg?",
+      "answer": "leg",
+      "options": [
+        "leg",
+        "leaf",
+        "dog"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/eɡ/",
+      "pictureKeys": [
+        "leg",
+        "leaf",
+        "dog"
+      ],
+      "answerExplanation": "egg and leg rhyme in the intended Australian English reading; both end in /eɡ/.",
+      "editorialAssessment": "Two concrete child-familiar words with the same vowel and final /g/.",
+      "distractorReason": "leaf and dog do not share /eɡ/ with egg in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.105",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "sky",
+      "spokenPrompt": "What rhymes with sky?",
+      "answer": "fly",
+      "options": [
+        "pig",
+        "fly",
+        "kite"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/aɪ/",
+      "pictureKeys": [
+        "pig",
+        "fly",
+        "kite"
+      ],
+      "answerExplanation": "sky and fly rhyme in the intended Australian English reading; both end in /aɪ/.",
+      "editorialAssessment": "A familiar place word and insect name sharing the final diphthong.",
+      "distractorReason": "pig and kite do not share /aɪ/ with sky in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.106",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "bog",
+      "spokenPrompt": "What rhymes with bog?",
+      "answer": "fog",
+      "options": [
+        "moon",
+        "chair",
+        "fog"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/ɒɡ/",
+      "pictureKeys": [
+        "moon",
+        "chair",
+        "fog"
+      ],
+      "answerExplanation": "bog and fog rhyme in the intended Australian English reading; both end in /ɒɡ/.",
+      "editorialAssessment": "Two short words with the same Australian English /ɒɡ/ ending.",
+      "distractorReason": "moon and chair do not share /ɒɡ/ with bog in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.107",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "nut",
+      "spokenPrompt": "What rhymes with nut?",
+      "answer": "hut",
+      "options": [
+        "hut",
+        "bee",
+        "sun"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/ʌt/",
+      "pictureKeys": [
+        "hut",
+        "bee",
+        "sun"
+      ],
+      "answerExplanation": "nut and hut rhyme in the intended Australian English reading; both end in /ʌt/.",
+      "editorialAssessment": "Two concrete one-syllable words with a clear matching ending.",
+      "distractorReason": "bee and sun do not share /ʌt/ with nut in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.108",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "mice",
+      "spokenPrompt": "What rhymes with mice?",
+      "answer": "ice",
+      "options": [
+        "bear",
+        "ice",
+        "key"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/aɪs/",
+      "pictureKeys": [
+        "bear",
+        "ice",
+        "key"
+      ],
+      "answerExplanation": "mice and ice rhyme in the intended Australian English reading; both end in /aɪs/.",
+      "editorialAssessment": "A familiar plural animal word and object word sharing /aɪs/.",
+      "distractorReason": "bear and key do not share /aɪs/ with mice in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.109",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "jar",
+      "spokenPrompt": "What rhymes with jar?",
+      "answer": "star",
+      "options": [
+        "dog",
+        "cat",
+        "star"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/aː/",
+      "pictureKeys": [
+        "dog",
+        "cat",
+        "star"
+      ],
+      "answerExplanation": "jar and star rhyme in the intended Australian English reading; both end in /aː/.",
+      "editorialAssessment": "Non-rhotic Australian English gives both words the same long final vowel.",
+      "distractorReason": "dog and cat do not share /aː/ with jar in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.110",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "pan",
+      "spokenPrompt": "What rhymes with pan?",
+      "answer": "man",
+      "options": [
+        "man",
+        "kite",
+        "fish"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/æn/",
+      "pictureKeys": [
+        "man",
+        "kite",
+        "fish"
+      ],
+      "answerExplanation": "pan and man rhyme in the intended Australian English reading; both end in /æn/.",
+      "editorialAssessment": "Two common one-syllable words with the same short-vowel ending.",
+      "distractorReason": "kite and fish do not share /æn/ with pan in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.111",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "tie",
+      "spokenPrompt": "What rhymes with tie?",
+      "answer": "pie",
+      "options": [
+        "chair",
+        "pie",
+        "goat"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/aɪ/",
+      "pictureKeys": [
+        "chair",
+        "pie",
+        "goat"
+      ],
+      "answerExplanation": "tie and pie rhyme in the intended Australian English reading; both end in /aɪ/.",
+      "editorialAssessment": "Two familiar pictureable words sharing the final diphthong.",
+      "distractorReason": "chair and goat do not share /aɪ/ with tie in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.112",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "jam",
+      "spokenPrompt": "What rhymes with jam?",
+      "answer": "ram",
+      "options": [
+        "sun",
+        "frog",
+        "ram"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/æm/",
+      "pictureKeys": [
+        "sun",
+        "frog",
+        "ram"
+      ],
+      "answerExplanation": "jam and ram rhyme in the intended Australian English reading; both end in /æm/.",
+      "editorialAssessment": "A food word and animal word with the same /æm/ ending.",
+      "distractorReason": "sun and frog do not share /æm/ with jam in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.113",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "rope",
+      "spokenPrompt": "What rhymes with rope?",
+      "answer": "soap",
+      "options": [
+        "soap",
+        "key",
+        "leaf"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/əʉp/",
+      "pictureKeys": [
+        "soap",
+        "key",
+        "leaf"
+      ],
+      "answerExplanation": "rope and soap rhyme in the intended Australian English reading; both end in /əʉp/.",
+      "editorialAssessment": "Two concrete words sharing the Australian English GOAT vowel plus /p/.",
+      "distractorReason": "key and leaf do not share /əʉp/ with rope in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.114",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "phone",
+      "spokenPrompt": "What rhymes with phone?",
+      "answer": "bone",
+      "options": [
+        "cat",
+        "bone",
+        "pig"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/əʉn/",
+      "pictureKeys": [
+        "cat",
+        "bone",
+        "pig"
+      ],
+      "answerExplanation": "phone and bone rhyme in the intended Australian English reading; both end in /əʉn/.",
+      "editorialAssessment": "Two common nouns sharing the Australian English GOAT vowel plus /n/.",
+      "distractorReason": "cat and pig do not share /əʉn/ with phone in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.115",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "join",
+      "spokenPrompt": "What rhymes with join?",
+      "answer": "coin",
+      "options": [
+        "fish",
+        "moon",
+        "coin"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/ɔɪn/",
+      "pictureKeys": [
+        "fish",
+        "moon",
+        "coin"
+      ],
+      "answerExplanation": "join and coin rhyme in the intended Australian English reading; both end in /ɔɪn/.",
+      "editorialAssessment": "A common action and object word with the same /ɔɪn/ ending.",
+      "distractorReason": "fish and moon do not share /ɔɪn/ with join in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.116",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "lab",
+      "spokenPrompt": "What rhymes with lab?",
+      "answer": "crab",
+      "options": [
+        "crab",
+        "goat",
+        "bee"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/æb/",
+      "pictureKeys": [
+        "crab",
+        "goat",
+        "bee"
+      ],
+      "answerExplanation": "lab and crab rhyme in the intended Australian English reading; both end in /æb/.",
+      "editorialAssessment": "A short place word and animal name with a clear matching rime.",
+      "distractorReason": "goat and bee do not share /æb/ with lab in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.117",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "cheer",
+      "spokenPrompt": "What rhymes with cheer?",
+      "answer": "deer",
+      "options": [
+        "frog",
+        "deer",
+        "bear"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/ɪə/",
+      "pictureKeys": [
+        "frog",
+        "deer",
+        "bear"
+      ],
+      "answerExplanation": "cheer and deer rhyme in the intended Australian English reading; both end in /ɪə/.",
+      "editorialAssessment": "A familiar action and animal name sharing the non-rhotic centring vowel.",
+      "distractorReason": "frog and bear do not share /ɪə/ with cheer in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.118",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "glove",
+      "spokenPrompt": "What rhymes with glove?",
+      "answer": "dove",
+      "options": [
+        "leaf",
+        "dog",
+        "dove"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/ʌv/",
+      "pictureKeys": [
+        "leaf",
+        "dog",
+        "dove"
+      ],
+      "answerExplanation": "glove and dove rhyme in the intended Australian English reading; both end in /ʌv/.",
+      "editorialAssessment": "Two familiar nouns with the same short-vowel ending.",
+      "distractorReason": "leaf and dog do not share /ʌv/ with glove in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.119",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "tyre",
+      "spokenPrompt": "What rhymes with tyre?",
+      "answer": "fire",
+      "options": [
+        "fire",
+        "pig",
+        "kite"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/aɪə/",
+      "pictureKeys": [
+        "fire",
+        "pig",
+        "kite"
+      ],
+      "answerExplanation": "tyre and fire rhyme in the intended Australian English reading; both end in /aɪə/.",
+      "editorialAssessment": "Australian spelling “tyre” and “fire” share the non-rhotic ending.",
+      "distractorReason": "pig and kite do not share /aɪə/ with tyre in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.120",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "hear",
+      "spokenPrompt": "What rhymes with hear?",
+      "answer": "gear",
+      "options": [
+        "moon",
+        "gear",
+        "chair"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/ɪə/",
+      "pictureKeys": [
+        "moon",
+        "gear",
+        "chair"
+      ],
+      "answerExplanation": "hear and gear rhyme in the intended Australian English reading; both end in /ɪə/.",
+      "editorialAssessment": "A familiar action and object name sharing the non-rhotic ending.",
+      "distractorReason": "moon and chair do not share /ɪə/ with hear in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.121",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "sharp",
+      "spokenPrompt": "What rhymes with sharp?",
+      "answer": "harp",
+      "options": [
+        "bee",
+        "sun",
+        "harp"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/aːp/",
+      "pictureKeys": [
+        "bee",
+        "sun",
+        "harp"
+      ],
+      "answerExplanation": "sharp and harp rhyme in the intended Australian English reading; both end in /aːp/.",
+      "editorialAssessment": "Two common words sharing a long vowel and final /p/ in non-rhotic speech.",
+      "distractorReason": "bee and sun do not share /aːp/ with sharp in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.122",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "hot",
+      "spokenPrompt": "What rhymes with hot?",
+      "answer": "knot",
+      "options": [
+        "knot",
+        "bear",
+        "key"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/ɒt/",
+      "pictureKeys": [
+        "knot",
+        "bear",
+        "key"
+      ],
+      "answerExplanation": "hot and knot rhyme in the intended Australian English reading; both end in /ɒt/.",
+      "editorialAssessment": "Two short words sharing /ɒt/; silent spelling in knot must not be read aloud.",
+      "distractorReason": "bear and key do not share /ɒt/ with hot in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.123",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "time",
+      "spokenPrompt": "What rhymes with time?",
+      "answer": "lime",
+      "options": [
+        "dog",
+        "lime",
+        "cat"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/aɪm/",
+      "pictureKeys": [
+        "dog",
+        "lime",
+        "cat"
+      ],
+      "answerExplanation": "time and lime rhyme in the intended Australian English reading; both end in /aɪm/.",
+      "editorialAssessment": "A common time word and fruit name with the same ending.",
+      "distractorReason": "dog and cat do not share /aɪm/ with time in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.124",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "pink",
+      "spokenPrompt": "What rhymes with pink?",
+      "answer": "link",
+      "options": [
+        "kite",
+        "fish",
+        "link"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/ɪŋk/",
+      "pictureKeys": [
+        "kite",
+        "fish",
+        "link"
+      ],
+      "answerExplanation": "pink and link rhyme in the intended Australian English reading; both end in /ɪŋk/.",
+      "editorialAssessment": "A colour word and object/action word sharing /ɪŋk/.",
+      "distractorReason": "kite and fish do not share /ɪŋk/ with pink in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.125",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "gate",
+      "spokenPrompt": "What rhymes with gate?",
+      "answer": "mate",
+      "options": [
+        "mate",
+        "chair",
+        "goat"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/eɪt/",
+      "pictureKeys": [
+        "mate",
+        "chair",
+        "goat"
+      ],
+      "answerExplanation": "gate and mate rhyme in the intended Australian English reading; both end in /eɪt/.",
+      "editorialAssessment": "A concrete noun and familiar Australian word sharing /eɪt/.",
+      "distractorReason": "chair and goat do not share /eɪt/ with gate in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.126",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "kick",
+      "spokenPrompt": "What rhymes with kick?",
+      "answer": "pick",
+      "options": [
+        "sun",
+        "pick",
+        "frog"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/ɪk/",
+      "pictureKeys": [
+        "sun",
+        "pick",
+        "frog"
+      ],
+      "answerExplanation": "kick and pick rhyme in the intended Australian English reading; both end in /ɪk/.",
+      "editorialAssessment": "Two familiar action words with the same short-vowel ending.",
+      "distractorReason": "sun and frog do not share /ɪk/ with kick in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.127",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "hill",
+      "spokenPrompt": "What rhymes with hill?",
+      "answer": "pill",
+      "options": [
+        "key",
+        "leaf",
+        "pill"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/ɪl/",
+      "pictureKeys": [
+        "key",
+        "leaf",
+        "pill"
+      ],
+      "answerExplanation": "hill and pill rhyme in the intended Australian English reading; both end in /ɪl/.",
+      "editorialAssessment": "Two concrete nouns with a clear /ɪl/ ending.",
+      "distractorReason": "key and leaf do not share /ɪl/ with hill in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.128",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "feel",
+      "spokenPrompt": "What rhymes with feel?",
+      "answer": "seal",
+      "options": [
+        "seal",
+        "cat",
+        "pig"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/iːl/",
+      "pictureKeys": [
+        "seal",
+        "cat",
+        "pig"
+      ],
+      "answerExplanation": "feel and seal rhyme in the intended Australian English reading; both end in /iːl/.",
+      "editorialAssessment": "A common action and animal name sharing /iːl/.",
+      "distractorReason": "cat and pig do not share /iːl/ with feel in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.129",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "bed",
+      "spokenPrompt": "What rhymes with bed?",
+      "answer": "sled",
+      "options": [
+        "fish",
+        "sled",
+        "moon"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/ed/",
+      "pictureKeys": [
+        "fish",
+        "sled",
+        "moon"
+      ],
+      "answerExplanation": "bed and sled rhyme in the intended Australian English reading; both end in /ed/.",
+      "editorialAssessment": "Two child-familiar nouns sharing the same /ed/ ending.",
+      "distractorReason": "fish and moon do not share /ed/ with bed in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.130",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "bent",
+      "spokenPrompt": "What rhymes with bent?",
+      "answer": "tent",
+      "options": [
+        "goat",
+        "bee",
+        "tent"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/ent/",
+      "pictureKeys": [
+        "goat",
+        "bee",
+        "tent"
+      ],
+      "answerExplanation": "bent and tent rhyme in the intended Australian English reading; both end in /ent/.",
+      "editorialAssessment": "A familiar describing word and object name sharing /ent/.",
+      "distractorReason": "goat and bee do not share /ent/ with bent in the intended reading.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.131",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "ham",
+      "spokenPrompt": "What rhymes with ham?",
+      "answer": "tram",
+      "options": [
+        "tram",
+        "frog",
+        "bear"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/æm/",
+      "pictureKeys": [
+        "tram",
+        "frog",
+        "bear"
+      ],
+      "answerExplanation": "ham and tram rhyme in the intended Australian English reading; both end in /æm/.",
+      "editorialAssessment": "A food word and transport word with the same /æm/ ending.",
+      "distractorReason": "frog and bear do not share /æm/ with ham in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.132",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "sing",
+      "spokenPrompt": "What rhymes with sing?",
+      "answer": "wing",
+      "options": [
+        "leaf",
+        "wing",
+        "dog"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/ɪŋ/",
+      "pictureKeys": [
+        "leaf",
+        "wing",
+        "dog"
+      ],
+      "answerExplanation": "sing and wing rhyme in the intended Australian English reading; both end in /ɪŋ/.",
+      "editorialAssessment": "A familiar action and body-part noun sharing /ɪŋ/.",
+      "distractorReason": "leaf and dog do not share /ɪŋ/ with sing in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.133",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "good",
+      "spokenPrompt": "What rhymes with good?",
+      "answer": "wood",
+      "options": [
+        "pig",
+        "kite",
+        "wood"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/ʊd/",
+      "pictureKeys": [
+        "pig",
+        "kite",
+        "wood"
+      ],
+      "answerExplanation": "good and wood rhyme in the intended Australian English reading; both end in /ʊd/.",
+      "editorialAssessment": "Two common words sharing the FOOT vowel and final /d/.",
+      "distractorReason": "pig and kite do not share /ʊd/ with good in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.134",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "term",
+      "spokenPrompt": "What rhymes with term?",
+      "answer": "worm",
+      "options": [
+        "worm",
+        "moon",
+        "chair"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/ɜːm/",
+      "pictureKeys": [
+        "worm",
+        "moon",
+        "chair"
+      ],
+      "answerExplanation": "term and worm rhyme in the intended Australian English reading; both end in /ɜːm/.",
+      "editorialAssessment": "Non-rhotic Australian English gives both words the same /ɜːm/ ending.",
+      "distractorReason": "moon and chair do not share /ɜːm/ with term in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.135",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "chain",
+      "spokenPrompt": "What rhymes with chain?",
+      "answer": "brain",
+      "options": [
+        "bee",
+        "brain",
+        "sun"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/eɪn/",
+      "pictureKeys": [
+        "bee",
+        "brain",
+        "sun"
+      ],
+      "answerExplanation": "chain and brain rhyme in the intended Australian English reading; both end in /eɪn/.",
+      "editorialAssessment": "Two concrete nouns sharing the FACE vowel plus /n/.",
+      "distractorReason": "bee and sun do not share /eɪn/ with chain in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.136",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "red",
+      "spokenPrompt": "What rhymes with red?",
+      "answer": "bread",
+      "options": [
+        "bear",
+        "key",
+        "bread"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/ed/",
+      "pictureKeys": [
+        "bear",
+        "key",
+        "bread"
+      ],
+      "answerExplanation": "red and bread rhyme in the intended Australian English reading; both end in /ed/.",
+      "editorialAssessment": "A colour word and food noun with a clear matching ending.",
+      "distractorReason": "bear and key do not share /ed/ with red in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.137",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "trick",
+      "spokenPrompt": "What rhymes with trick?",
+      "answer": "brick",
+      "options": [
+        "brick",
+        "dog",
+        "cat"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/ɪk/",
+      "pictureKeys": [
+        "brick",
+        "dog",
+        "cat"
+      ],
+      "answerExplanation": "trick and brick rhyme in the intended Australian English reading; both end in /ɪk/.",
+      "editorialAssessment": "Two child-familiar nouns sharing /ɪk/.",
+      "distractorReason": "dog and cat do not share /ɪk/ with trick in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.138",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "mammal",
+      "spokenPrompt": "What rhymes with mammal?",
+      "answer": "camel",
+      "options": [
+        "kite",
+        "camel",
+        "fish"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/æməl/",
+      "pictureKeys": [
+        "kite",
+        "camel",
+        "fish"
+      ],
+      "answerExplanation": "mammal and camel rhyme in the intended Australian English reading; both end in /æməl/.",
+      "editorialAssessment": "Two familiar two-syllable animal words sharing the stressed rime and final syllable.",
+      "distractorReason": "kite and fish do not share /æməl/ with mammal in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.139",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "handy",
+      "spokenPrompt": "What rhymes with handy?",
+      "answer": "candy",
+      "options": [
+        "chair",
+        "goat",
+        "candy"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/ændi/",
+      "pictureKeys": [
+        "chair",
+        "goat",
+        "candy"
+      ],
+      "answerExplanation": "handy and candy rhyme in the intended Australian English reading; both end in /ændi/.",
+      "editorialAssessment": "Two common two-syllable words sharing /ændi/.",
+      "distractorReason": "chair and goat do not share /ændi/ with handy in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.140",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "blue",
+      "spokenPrompt": "What rhymes with blue?",
+      "answer": "canoe",
+      "options": [
+        "canoe",
+        "sun",
+        "frog"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/uː/",
+      "pictureKeys": [
+        "canoe",
+        "sun",
+        "frog"
+      ],
+      "answerExplanation": "blue and canoe rhyme in the intended Australian English reading; both end in /uː/.",
+      "editorialAssessment": "A colour word and boat name ending in the same stressed /uː/.",
+      "distractorReason": "sun and frog do not share /uː/ with blue in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.141",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "town",
+      "spokenPrompt": "What rhymes with town?",
+      "answer": "crown",
+      "options": [
+        "key",
+        "crown",
+        "leaf"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/aʊn/",
+      "pictureKeys": [
+        "key",
+        "crown",
+        "leaf"
+      ],
+      "answerExplanation": "town and crown rhyme in the intended Australian English reading; both end in /aʊn/.",
+      "editorialAssessment": "Two familiar nouns sharing /aʊn/.",
+      "distractorReason": "key and leaf do not share /aʊn/ with town in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.142",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "press",
+      "spokenPrompt": "What rhymes with press?",
+      "answer": "dress",
+      "options": [
+        "cat",
+        "pig",
+        "dress"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/es/",
+      "pictureKeys": [
+        "cat",
+        "pig",
+        "dress"
+      ],
+      "answerExplanation": "press and dress rhyme in the intended Australian English reading; both end in /es/.",
+      "editorialAssessment": "A common action and clothing noun sharing /es/.",
+      "distractorReason": "cat and pig do not share /es/ with press in the intended reading.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.143",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "dairy",
+      "spokenPrompt": "What rhymes with dairy?",
+      "answer": "fairy",
+      "options": [
+        "fairy",
+        "fish",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/eəri/",
+      "pictureKeys": [
+        "fairy",
+        "fish",
+        "moon"
+      ],
+      "answerExplanation": "dairy and fairy rhyme in the intended Australian English reading; both end in /eəri/.",
+      "editorialAssessment": "Two familiar two-syllable words sharing the Australian English ending.",
+      "distractorReason": "fish and moon do not share /eəri/ with dairy in the intended reading.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.144",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "berry",
+      "spokenPrompt": "What rhymes with berry?",
+      "answer": "ferry",
+      "options": [
+        "goat",
+        "ferry",
+        "bee"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/eri/",
+      "pictureKeys": [
+        "goat",
+        "ferry",
+        "bee"
+      ],
+      "answerExplanation": "berry and ferry rhyme in the intended Australian English reading; both end in /eri/.",
+      "editorialAssessment": "A food word and transport noun with the same two-syllable ending.",
+      "distractorReason": "goat and bee do not share /eri/ with berry in the intended reading.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.145",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "boot",
+      "spokenPrompt": "What rhymes with boot?",
+      "answer": "flute",
+      "options": [
+        "frog",
+        "bear",
+        "flute"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/uːt/",
+      "pictureKeys": [
+        "frog",
+        "bear",
+        "flute"
+      ],
+      "answerExplanation": "boot and flute rhyme in the intended Australian English reading; both end in /uːt/.",
+      "editorialAssessment": "Two concrete nouns sharing /uːt/.",
+      "distractorReason": "frog and bear do not share /uːt/ with boot in the intended reading.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.146",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "course",
+      "spokenPrompt": "What rhymes with course?",
+      "answer": "horse",
+      "options": [
+        "horse",
+        "leaf",
+        "dog"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/ɔːs/",
+      "pictureKeys": [
+        "horse",
+        "leaf",
+        "dog"
+      ],
+      "answerExplanation": "course and horse rhyme in the intended Australian English reading; both end in /ɔːs/.",
+      "editorialAssessment": "Non-rhotic Australian English gives both familiar words the same ending.",
+      "distractorReason": "leaf and dog do not share /ɔːs/ with course in the intended reading.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.147",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "table",
+      "spokenPrompt": "What rhymes with table?",
+      "answer": "label",
+      "options": [
+        "pig",
+        "label",
+        "kite"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/eɪbəl/",
+      "pictureKeys": [
+        "pig",
+        "label",
+        "kite"
+      ],
+      "answerExplanation": "table and label rhyme in the intended Australian English reading; both end in /eɪbəl/.",
+      "editorialAssessment": "Two common two-syllable nouns sharing /eɪbəl/.",
+      "distractorReason": "pig and kite do not share /eɪbəl/ with table in the intended reading.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.148",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "tango",
+      "spokenPrompt": "What rhymes with tango?",
+      "answer": "mango",
+      "options": [
+        "moon",
+        "chair",
+        "mango"
+      ],
+      "correctIndex": 2,
+      "phoneticFocus": "/æŋɡəʉ/",
+      "pictureKeys": [
+        "moon",
+        "chair",
+        "mango"
+      ],
+      "answerExplanation": "tango and mango rhyme in the intended Australian English reading; both end in /æŋɡəʉ/.",
+      "editorialAssessment": "A dance name and fruit name sharing the same two-syllable ending.",
+      "distractorReason": "moon and chair do not share /æŋɡəʉ/ with tango in the intended reading.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.149",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "potter",
+      "spokenPrompt": "What rhymes with potter?",
+      "answer": "otter",
+      "options": [
+        "otter",
+        "bee",
+        "sun"
+      ],
+      "correctIndex": 0,
+      "phoneticFocus": "/ɒtə/",
+      "pictureKeys": [
+        "otter",
+        "bee",
+        "sun"
+      ],
+      "answerExplanation": "potter and otter rhyme in the intended Australian English reading; both end in /ɒtə/.",
+      "editorialAssessment": "A familiar occupation/name word and animal name sharing the non-rhotic ending.",
+      "distractorReason": "bee and sun do not share /ɒtə/ with potter in the intended reading.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.rhyme.source.150",
+      "language": "en-AU",
+      "variant": "rhyme",
+      "spokenCue": "kid",
+      "spokenPrompt": "What rhymes with kid?",
+      "answer": "squid",
+      "options": [
+        "bear",
+        "squid",
+        "key"
+      ],
+      "correctIndex": 1,
+      "phoneticFocus": "/ɪd/",
+      "pictureKeys": [
+        "bear",
+        "squid",
+        "key"
+      ],
+      "answerExplanation": "kid and squid rhyme in the intended Australian English reading; both end in /ɪd/.",
+      "editorialAssessment": "A familiar child word and sea-animal name sharing /ɪd/.",
+      "distractorReason": "bear and key do not share /ɪd/ with kid in the intended reading.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    }
+  ]
+}
