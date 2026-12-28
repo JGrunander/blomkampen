@@ -110,6 +110,8 @@ describe("anonymous teacher vocabulary", () => {
       ["Vag KATT", "Vag KATT", undefined], ["Lätt HUND", "Lätt HUND", undefined], ["Lätt HÄST", "Vag HÄST", true], ["Egen", "Egen", undefined],
     ]);
     expect(mixed.mixedClues).toBe(true);
+    const hidden = decodeWordlist(encodeWordlist({ ...list([{ ...word("KATT"), silhouette: false }, word("HUND")]), silhouetteHelp: true }))!;
+    expect(hidden.words.map(w => [w.silhouette, w.clue])).toEqual([[false, undefined], [undefined, undefined]]);
     // Help at the end is only in lists that say so, so older links play as before.
     expect(mixed.letterHelp).toBeUndefined();
     expect(decodeWordlist(encodeWordlist({ ...list([word("KATT")]), letterHelp: true, silhouetteHelp: true }))).toMatchObject({ letterHelp: true, silhouetteHelp: true });

@@ -43,9 +43,11 @@ import {
   completeTeacherWord,
   findTeacherWords,
   isReadyMade,
+  silhouetteForWord,
   teacherCatalogEntries,
 } from "@/utils/teacherCatalog";
 import { LAUNCH_PATH, isLaunchTeacher, teacherReturnPath } from "@/utils/launchEdition";
+import { silhouetteAssets } from "@/content/silhouettes";
 import { normalizeLetter } from "@/utils/letterInput";
 /** The menu language is chosen in the menu of the game and comes with the link from there. */
 function initialLanguage(): ContentLanguage {
@@ -305,6 +307,12 @@ export default function Larare() {
     setOwnClue("");
     setOwnVague("");
   }
+  /** Switching on one word when all are off must not switch on the others. */
+  function showSilhouette(i: number, on: boolean) {
+    const othersOff = on && !silhouetteHelp;
+    if (othersOff) setSilhouetteHelp(true);
+    setEntries((prev) => prev.map((w, n) => n === i ? { ...w, silhouette: on ? undefined : false } : othersOff ? { ...w, silhouette: false } : w));
+  }
   function update(i: number, change: Partial<WordlistEntry>) {
     setEntries((prev) =>
       prev.map((w, n) => (i === n ? { ...w, ...change } : w)),
@@ -392,6 +400,8 @@ export default function Larare() {
       ))}
     </ol>
   );
+  const withSilhouette = entries.filter((w) => silhouetteForWord(w.word, lang));
+  const silhouettesOn = silhouetteHelp && (!withSilhouette.length || withSilhouette.some((w) => w.silhouette !== false));
   const listed = new Set(entries.map((w) => normalizeLetter(w.word)));
   return (
     <main className="teacher-page">
@@ -528,6 +538,7 @@ export default function Larare() {
                   const issue = attempted ? issueText(w) : null;
                   const matches = !w.sourceEntryId && !w.hint?.trim() ? findTeacherWords(w.word, lang) : [];
                   const choice = chosenClue(w, { hintDifficulty });
+                  const silhouette = silhouetteForWord(w.word, lang), silhouetteOn = silhouetteHelp && w.silhouette !== false;
                   return (
                     <li key={i}>
                       {hasTwoClues(w) && isReadyMade(w, hintLang) ? <>
@@ -560,6 +571,12 @@ export default function Larare() {
                         </div>
                       </>}
                       <button type="button" className="teacher-icon" aria-label={t("delete") + " " + w.word} onClick={() => setEntries((prev) => prev.filter((_, n) => n !== i))}><X aria-hidden="true" /></button>
+                      {silhouette && <label className="teacher-silhouette" data-on={silhouetteOn}>
+                        <img src={silhouetteAssets[silhouette]} alt="" />
+                        <span>{say("Siluett på sista bladet", "Silhouette on the last petal")}</span>
+                        <span className="teacher-onoff"><b aria-hidden="true">{silhouetteOn ? say("På", "On") : say("Av", "Off")}</b>
+                          <input type="checkbox" role="switch" aria-label={say("Siluett: ", "Silhouette: ") + w.word} checked={silhouetteOn} onChange={(event) => showSilhouette(i, event.target.checked)} /></span>
+                      </label>}
                       {matches.length > 1 && (
                         <div className="teacher-meanings">
                           <p>{t("choose")}</p>
@@ -604,7 +621,10 @@ export default function Larare() {
                 </label>
                 {!withoutFailure && ([
                   [say("Visa en bokstav", "Show a letter"), say("När blomman har två blad kvar", "When the flower has two petals left"), letterHelp, setLetterHelp],
-                  [say("Visa en siluett", "Show a silhouette"), say("På sista bladet, för ord som har en siluett", "On the last petal, for words that have a silhouette"), silhouetteHelp, setSilhouetteHelp],
+                  [say("Visa en siluett", "Show a silhouette"), withSilhouette.length
+                    ? say(`På sista bladet. ${withSilhouette.length} av ${entries.length} ord har en siluett.`, `On the last petal. ${withSilhouette.length} of ${entries.length} words have a silhouette.`)
+                    : say("Inget av orden har en siluett.", "None of the words has a silhouette."), silhouettesOn,
+                    (on: boolean) => { setSilhouetteHelp(on); setEntries((prev) => prev.map((w) => ({ ...w, silhouette: undefined }))); }],
                 ] as const).map(([label, when, on, set]) => (
                   <label key={label}><span>{label}<small>{when}</small></span>
                     <span className="teacher-onoff"><b aria-hidden="true">{on ? say("På", "On") : say("Av", "Off")}</b>

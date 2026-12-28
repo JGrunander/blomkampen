@@ -15,6 +15,8 @@ export interface WordlistEntry {
   vagueHint?: string;
   /** Which of the two clues the teacher ticked for this word. Without it the word follows the list. */
   clue?: ClueChoice;
+  /** The teacher has switched off the silhouette of this word. */
+  silhouette?: false;
   answer?: string;
   difficulty?: "easy" | "hard";
   sourceEntryId?: string;
@@ -109,6 +111,7 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
       answer: w.answer?.trim(),
       vagueHint: typeof w.vagueHint === "string" ? w.vagueHint : undefined,
       ...(isClueChoice(w.clue) ? { clue: w.clue } : {}),
+      ...(w.silhouette === false ? { silhouette: false as const } : {}),
       difficulty: w.difficulty === "hard" ? "hard" : "easy",
       sourceEntryId:
         typeof w.sourceEntryId === "string" ? w.sourceEntryId : undefined,
@@ -233,6 +236,11 @@ export const encodeWordlist = (list: Wordlist): string => {
     const choice = chosenClue(w, list);
     return !mixed || choice === "random" ? [w.hint, w.vagueHint] : [choice === "hard" ? w.vagueHint : w.hint, ""];
   };
+  // Only written when needed, so that the link stays short: chance decides, no silhouette.
+  const marks = (w: WordlistEntry) => {
+    const random = hasTwoClues(w) && chosenClue(w, list) === "random" ? 1 : 0;
+    return w.silhouette === false ? [random, 1] : random ? [1] : [];
+  };
   return toBase64Url(
     JSON.stringify({
       v: 2,
@@ -252,7 +260,7 @@ export const encodeWordlist = (list: Wordlist): string => {
         ...clues(w),
         w.answer || "",
         w.difficulty === "hard" ? 1 : 0,
-        ...(hasTwoClues(w) && chosenClue(w, list) === "random" ? [1] : []),
+        ...marks(w),
       ]),
     }),
   );
@@ -281,6 +289,7 @@ export const decodeWordlist = (payload: string): Wordlist | null => {
       answer: w[3],
       difficulty: w[4] === 1 ? "hard" : "easy",
       ...(w[5] === 1 ? { clue: "random" } : {}),
+      ...(w[6] === 1 ? { silhouette: false } : {}),
     }));
     return safeList({
       id: "shared",

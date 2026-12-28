@@ -54,6 +54,8 @@ it("a ready-made word has easy, vague or mixed clues, and a word of your own has
   expect(screen.getAllByRole("radiogroup")).toHaveLength(1);
   expect(screen.getByLabelText("Din ledtråd", { selector: "ol input" })).toHaveValue("Vitt som faller på vintern");
   fireEvent.click(within(choices).getByRole("radio", { name: "Vag" }));
+  // Only a word with a silhouette has the choice, and it is on from the start.
+  expect(screen.getByRole("switch", { name: "Siluett: HÄST" })).toBeChecked();
   fireEvent.click(screen.getByTestId("teacher-next"));
   const saved = () => JSON.parse(localStorage.getItem("blomkampen.teacher.wordlists")!)[0];
   expect(saved().words.map((word: { clue?: string }) => word.clue)).toEqual(["hard", undefined]);

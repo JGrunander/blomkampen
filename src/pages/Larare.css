@@ -96,11 +96,11 @@
   .teacher-bar .teacher-button { flex: 1; padding-inline: .8rem; }
 }
 .teacher-rules small { font-weight: 400; }
-.teacher-rules input[role="switch"] { position: relative; width: 3.4rem; height: 1.9rem; border-radius: 999px; background: #8b7ca3; appearance: none; cursor: pointer; }
-.teacher-rules input[role="switch"]::after { content: ""; position: absolute; inset: .2rem auto .2rem .2rem; width: 1.5rem; border-radius: 50%; background: #fff; transition: transform .15s; }
-.teacher-rules input[role="switch"]:checked { background: #0f7a55; }
-.teacher-rules input[role="switch"]:checked::after { transform: translateX(1.5rem); }
-@media (prefers-reduced-motion: reduce) { .teacher-rules input[role="switch"]::after { transition: none; } }
+.teacher-page input[role="switch"] { position: relative; width: 3.4rem; height: 1.9rem; border-radius: 999px; background: #8b7ca3; appearance: none; cursor: pointer; }
+.teacher-page input[role="switch"]::after { content: ""; position: absolute; inset: .2rem auto .2rem .2rem; width: 1.5rem; border-radius: 50%; background: #fff; transition: transform .15s; }
+.teacher-page input[role="switch"]:checked { background: #0f7a55; }
+.teacher-page input[role="switch"]:checked::after { transform: translateX(1.5rem); }
+@media (prefers-reduced-motion: reduce) { .teacher-page input[role="switch"]::after { transition: none; } }
 @media (max-width: 640px) { .teacher-bar .teacher-button { font-size: .98rem; white-space: nowrap; padding-inline: .5rem; } }
 .teacher-group { margin: 0 0 1.1rem; padding: .3rem 1.2rem .5rem; border: 2px solid #eadff7; border-radius: 1.5rem; background: #fffdf7; }
 .teacher-group legend { padding: 0 .4rem; font-size: 1.3rem; font-weight: 900; }
@@ -121,3 +121,9 @@
 .teacher-own label:nth-of-type(3) { grid-column: 2; }
 .teacher-own .teacher-button { grid-column: 2; justify-self: start; }
 @media (max-width: 640px) { .teacher-own { grid-template-columns: 1fr; } .teacher-own > :is(label:nth-of-type(3), .teacher-button) { grid-column: 1; } }
+.teacher-silhouette { grid-column: 2; display: flex; align-items: center; gap: .7rem; margin-top: .3rem; padding: .35rem .8rem .35rem .4rem; border: 2px solid #eadff7; border-radius: 1rem; background: #fff; cursor: pointer; }
+.teacher-silhouette img { flex: none; width: 2.8rem; height: 2.8rem; object-fit: contain; }
+.teacher-silhouette[data-on="false"] img { opacity: .3; }
+.teacher-page .teacher-silhouette > span { margin: 0; font-weight: 700; }
+.teacher-silhouette > .teacher-onoff { margin-left: auto; }
+@media (max-width: 640px) { .teacher-silhouette { grid-column: 1 / -1; } }

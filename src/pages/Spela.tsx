@@ -36,7 +36,7 @@ export default function Spela() {
       active = false;
     };
   }, [location.search, location.hash]);
-  const words = useMemo(() => (list ? toWordData(list).map((word) => list.silhouetteHelp ? { ...word, silhouetteId: silhouetteForWord(word.word, list.lang) } : word) : []), [list]);
+  const words = useMemo(() => (list ? toWordData(list).map((word, index) => list.silhouetteHelp && list.words[index].silhouette !== false ? { ...word, silhouetteId: silhouetteForWord(word.word, list.lang) } : word) : []), [list]);
   const back = (
     <Button
       asChild
