@@ -9,7 +9,8 @@ if(plan?.scope!=='native-clues'||!Array.isArray(plan.entries)||!plan.entries.len
 for(const item of plan.entries as Entry[]) {
   test('native direct and vague clues and solvable answer: '+item.id, async({page})=>{
     const sv=item.language==='sv', expected=item[side];
-    await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
+    // The menus follow the visitor's country, and the runner is abroad.
+    await page.addInitScript(language=>{localStorage.setItem('blomkampen.audioIntroSeen','1');localStorage.setItem('blomkampen.menuLanguage',language);},item.language);
     await page.goto('/?lang='+item.language+'&entry='+encodeURIComponent(item.id));
     const direct=formatHintText(expected.hint,item.language);
     const vague=formatHintText(expected.vagueHint,item.language);
