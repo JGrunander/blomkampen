@@ -69,6 +69,13 @@ describe('the film in the start choice', () => {
     expect(video?.controls).toBe(true); expect(video?.getAttribute('src')).toContain(`sa-fungerar-spelet-${language}.mp4`);
     expect(screen.getByRole('dialog')).toBeTruthy(); expect(onChoose).not.toHaveBeenCalled();
   });
+  it.each([['sv', 'För lärare'], ['en', 'For teachers']] as const)('has a film of its own for teachers beside the first one in %s', (language, film) => {
+    mount(language);
+    expect(document.querySelectorAll('[data-start-film]')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(film) }));
+    expect(document.querySelectorAll('video')).toHaveLength(1);
+    expect(document.querySelector('video')?.getAttribute('src')).toContain(`lararfilm-${language}.mp4`);
+  });
   it('keeps the separate film window in the other languages', () => {
     mount('fi');
     expect(screen.queryByRole('button', { name: /Watch the film first|Se filmen först/ })).toBeNull();
