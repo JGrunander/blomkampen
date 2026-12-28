@@ -41,3 +41,7 @@ export function britishSoundRound(round:SoundPlayRound):SoundPlayRound|null {
   return new Set(next[2]).size===options.length?next:null;
 }
 export const britishSoundRounds=(rounds:readonly SoundPlayRound[])=>rounds.flatMap(round=>{const next=britishSoundRound(round);return next?[next]:[];});
+
+const americanNames=new Map(Object.entries(britishSoundWords).map(([word,name])=>[name,word]));
+/** The picture banks are keyed by the original names. */
+export const pictureWord=(language:string,word:string)=>language==="en"?americanNames.get(word)??word:word;
