@@ -5,6 +5,8 @@ test.use({trace:"retain-on-failure"});
 const manifest = JSON.parse(readFileSync(new URL("../src/content/beginnerSwedishReviewed.json", import.meta.url), "utf8")) as { rows: {id:string; level:string; word:string; incorrectKeys:string[]}[] };
 for(const route of ["/","/dela/spraklekar"]){
  test("Swedish beginner three levels and exact IDs "+route,async({page})=>{
+  // The menus follow the visitor's country, and the published game is tested from a computer outside Sweden.
+  await page.addInitScript(()=>localStorage.setItem("blomkampen.menuLanguage","sv"));
   await page.goto(route+"?lang=sv");
   if(route==="/") await page.locator('[data-start-game="sound"]').click();
   await page.getByRole("button",{name:"Spelinställningar"}).click();

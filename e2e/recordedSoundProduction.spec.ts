@@ -14,6 +14,8 @@ test.describe("published recordings in Språklekar",()=>{
   for(const [mode,minimum] of Object.entries(atLeast))test(mode+" opens and is heard",async({page,request})=>{
     test.setTimeout(60000);
     await page.addInitScript(()=>{
+      // The menus follow the visitor's country, and the published game is tested from a computer outside Sweden.
+      localStorage.setItem("blomkampen.menuLanguage","sv");
       localStorage.setItem("blomkampen.audioIntroSeen","1");
       localStorage.setItem("blomkampen.audioMuted","0");
       const heard:string[]=[];
