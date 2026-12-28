@@ -184,6 +184,21 @@ function applyToCatalog(root=path.resolve(__dirname,'..')){
  if(changes){bank.revision=(bank.revision??1)+1;shards.writeBank(bank);console.log('Existing-content review: '+changes+' editorial fields corrected.');}
  return changes;
 }
-module.exports={applyReadClues,applyCorrections,applyPublishedClueRevisions,applyToCatalog,readCorrections};
+// Changes American answer words to British ones. The entry, its picture and its meaning stay the same.
+function applyBritishWords(bank,{words,clues}){
+ const entries=new Map(bank.entries.map(entry=>[entry.entryId,entry]));
+ for(const {entryId,american,british} of words){
+  const entry=entries.get(entryId);
+  if(entry?.language!=='en'||entry.displayWord!==american||!entry.acceptedAnswers.includes(american)||!/^[A-Z][A-Z -]*$/.test(british))throw Error('Invalid British answer word: '+entryId);
+  entry.displayWord=british;
+  entry.acceptedAnswers=[...new Set(entry.acceptedAnswers.map(answer=>answer===american?british:answer))];
+ }
+ const colours=bank.categories.find(category=>category.labels.en==='🎨 Colors');
+ if(!colours)throw Error('The English colour category has changed');
+ colours.labels.en='🎨 Colours';
+ applyReadClues(bank,clues);
+}
+
+module.exports={applyBritishWords,applyReadClues,applyCorrections,applyPublishedClueRevisions,applyToCatalog,readCorrections};
 if(require.main===module)applyToCatalog();
 
