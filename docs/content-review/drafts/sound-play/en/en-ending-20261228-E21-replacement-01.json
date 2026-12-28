@@ -1,0 +1,92 @@
+{
+  "packageId": "en-ending-20261228-E21-replacement-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "plan": "E21",
+  "supplements": [
+    "en-ending-20261228-E21-01"
+  ],
+  "sourceRuntime": {
+    "bank": "80859f29d16cda743b0b82027c27704b861379d1",
+    "ledger": "a32c0219ef4a383076a7d413086cba82410238d1",
+    "base": "c0a7fa6dab81eb5c1e52cc0f69bd3871247384f1",
+    "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+  },
+  "notes": {
+    "navBlob": "78b32685a4e6b8119b8434b6124015eee44e1d4a",
+    "bildlistaBlob": "1bae428a90de8e5782dc5805d9305493004d6b75",
+    "reused": 1,
+    "new": 0,
+    "notAudioVerified": true
+  },
+  "exercises": [
+    {
+      "id": "en-ending-20261228-E21-replacement-01-001",
+      "operation": "add",
+      "mode": "ending",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "ending",
+      "previous": null,
+      "next": [
+        "enough",
+        "leaf",
+        [
+          "leaf",
+          "cat",
+          "moon"
+        ],
+        "f"
+      ],
+      "question": "Which word ends with the same sound as enough?",
+      "cue": "enough",
+      "answer": "leaf",
+      "options": [
+        "leaf",
+        "cat",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "enough and leaf both end in /f/.",
+      "spokenPrompt": "Which word ends with the same sound as enough?",
+      "round": [
+        "Which word ends with the same sound as enough?",
+        "leaf",
+        [
+          "leaf",
+          "cat",
+          "moon"
+        ],
+        {
+          "stage": "ending"
+        }
+      ],
+      "runtimeSourceRow": [
+        "enough",
+        "leaf",
+        [
+          "leaf",
+          "cat",
+          "moon"
+        ],
+        "f"
+      ],
+      "pronunciationCheck": {
+        "editorial": "enough and leaf both end in /f/. British English; cat and moon have different sounds. Actual audio review pending."
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-ending-355-404-20261124-2246",
+        "path": "src/content/soundPlay/en-au-ending-355-404-20261124-draft.json",
+        "blob": "575e73f71e6099dfd21d6dd6f48ad03fa82a927d",
+        "id": "soundplay.en-AU.ending.source.369",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "replaces": {
+        "package": "en-ending-20261228-E21-01",
+        "key": "ending|purse|dress"
+      },
+      "status": "UTKAST"
+    }
+  ]
+}
