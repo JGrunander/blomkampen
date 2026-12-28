@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test';
 
+// The menus follow the visitor's country, and the published game is tested from a computer outside Sweden.
+test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('blomkampen.menuLanguage', 'sv')));
+
 const cases = [
   { route: '/?lang=sv&entry=math.cardinal.3.sv', category: 'Räkna – talord', id: 'math-cardinals', wordClass: 'Räkneord' },
   { route: '/?lang=sv&entry=wordclass.20261101.sv.adverb.000.0', category: 'Ordklasser i meningar', id: 'practice-wordclasses', wordClass: 'Adverb' },
