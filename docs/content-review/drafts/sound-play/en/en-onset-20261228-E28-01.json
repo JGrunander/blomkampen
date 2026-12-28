@@ -1,0 +1,2616 @@
+{
+  "packageId": "en-onset-20261228-E28-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "plan": "E28",
+  "sourceRuntime": {
+    "main": "3904a473958dce7d9433212597167216f3ae7f47",
+    "bank": "b52a898067057a7a52d71b3201694f076335cbb0",
+    "base": "c0a7fa6dab81eb5c1e52cc0f69bd3871247384f1",
+    "ledger": "91e07c3b453b94fafc92e203391d88db52d6f10e",
+    "pictureMap": "37e1ea6857fb1c28977086b7f01fb7bd75bbe343",
+    "reviewedPictureMap": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+  },
+  "notes": {
+    "historicalRowsCompared": 154,
+    "reused": 37,
+    "new": 0,
+    "shortfall": 0,
+    "notAudioVerified": true,
+    "notVisualVerified": true,
+    "navBlob": "4bcc6795122e95ced27035b9790047b22b87dd7c",
+    "bildlistaBlob": "1bae428a90de8e5782dc5805d9305493004d6b75"
+  },
+  "exercises": [
+    {
+      "id": "en-onset-E28-001",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "apple",
+        "ant",
+        [
+          "ant",
+          "cat",
+          "moon"
+        ],
+        "æ"
+      ],
+      "question": "Which word starts with the same sound as apple?",
+      "cue": "apple",
+      "answer": "ant",
+      "options": [
+        "ant",
+        "cat",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "apple and ant both begin with /æ/.",
+      "spokenPrompt": "Which word starts with the same sound as apple?",
+      "round": [
+        "Which word starts with the same sound as apple?",
+        "ant",
+        [
+          "ant",
+          "cat",
+          "moon"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "apple",
+        "ant",
+        [
+          "ant",
+          "cat",
+          "moon"
+        ],
+        "æ"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /æ/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "ant": "src/assets/bornholmslek/bildbank/spraklekar-ant.webp",
+        "cat": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "moon": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.101",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-002",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "elephant",
+        "egg",
+        [
+          "dog",
+          "egg",
+          "sun"
+        ],
+        "e"
+      ],
+      "question": "Which word starts with the same sound as elephant?",
+      "cue": "elephant",
+      "answer": "egg",
+      "options": [
+        "dog",
+        "egg",
+        "sun"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "elephant and egg both begin with /e/.",
+      "spokenPrompt": "Which word starts with the same sound as elephant?",
+      "round": [
+        "Which word starts with the same sound as elephant?",
+        "egg",
+        [
+          "dog",
+          "egg",
+          "sun"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "elephant",
+        "egg",
+        [
+          "dog",
+          "egg",
+          "sun"
+        ],
+        "e"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /e/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "egg": "src/assets/bornholmslek/bildbank/spraklekar-egg.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "sun": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.109",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-003",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "orange",
+        "otter",
+        [
+          "fish",
+          "pear",
+          "otter"
+        ],
+        "ɒ"
+      ],
+      "question": "Which word starts with the same sound as orange?",
+      "cue": "orange",
+      "answer": "otter",
+      "options": [
+        "fish",
+        "pear",
+        "otter"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "orange and otter both begin with /ɒ/.",
+      "spokenPrompt": "Which word starts with the same sound as orange?",
+      "round": [
+        "Which word starts with the same sound as orange?",
+        "otter",
+        [
+          "fish",
+          "pear",
+          "otter"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "orange",
+        "otter",
+        [
+          "fish",
+          "pear",
+          "otter"
+        ],
+        "ɒ"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /ɒ/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "otter": "src/assets/bornholmslek/bildbank/spraklekar-otter.webp",
+        "fish": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp",
+        "pear": "src/assets/bornholmslek/bildbank/spraklekar-pear.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.126",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-004",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "thick",
+        "thread",
+        [
+          "thread",
+          "zebra",
+          "turtle"
+        ],
+        "θ"
+      ],
+      "question": "Which word starts with the same sound as thick?",
+      "cue": "thick",
+      "answer": "thread",
+      "options": [
+        "thread",
+        "zebra",
+        "turtle"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "thick and thread both begin with /θ/.",
+      "spokenPrompt": "Which word starts with the same sound as thick?",
+      "round": [
+        "Which word starts with the same sound as thick?",
+        "thread",
+        [
+          "thread",
+          "zebra",
+          "turtle"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "thick",
+        "thread",
+        [
+          "thread",
+          "zebra",
+          "turtle"
+        ],
+        "θ"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /θ/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "thread": "src/assets/bornholmslek/bildbank/spraklekar-thread.webp",
+        "zebra": "src/assets/bornholmslek/bildbank/spraklekar-zebra.webp",
+        "turtle": "src/assets/bornholmslek/bildbank/spraklekar-turtle.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.134",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-005",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "ship",
+        "shark",
+        [
+          "bear",
+          "shark",
+          "goat"
+        ],
+        "ʃ"
+      ],
+      "question": "Which word starts with the same sound as ship?",
+      "cue": "ship",
+      "answer": "shark",
+      "options": [
+        "bear",
+        "shark",
+        "goat"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "ship and shark both begin with /ʃ/.",
+      "spokenPrompt": "Which word starts with the same sound as ship?",
+      "round": [
+        "Which word starts with the same sound as ship?",
+        "shark",
+        [
+          "bear",
+          "shark",
+          "goat"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "ship",
+        "shark",
+        [
+          "bear",
+          "shark",
+          "goat"
+        ],
+        "ʃ"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /ʃ/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "shark": "src/assets/bornholmslek/bildbank/spraklekar-shark.webp",
+        "bear": "src/assets/bornholmslek/bildbank/spraklekar-bear.webp",
+        "goat": "src/assets/bornholmslek/bildbank/spraklekar-goat.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.135",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-006",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "shower",
+        "shell",
+        [
+          "rabbit",
+          "leaf",
+          "shell"
+        ],
+        "ʃ"
+      ],
+      "question": "Which word starts with the same sound as shower?",
+      "cue": "shower",
+      "answer": "shell",
+      "options": [
+        "rabbit",
+        "leaf",
+        "shell"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "shower and shell both begin with /ʃ/.",
+      "spokenPrompt": "Which word starts with the same sound as shower?",
+      "round": [
+        "Which word starts with the same sound as shower?",
+        "shell",
+        [
+          "rabbit",
+          "leaf",
+          "shell"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "shower",
+        "shell",
+        [
+          "rabbit",
+          "leaf",
+          "shell"
+        ],
+        "ʃ"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /ʃ/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "shell": "src/assets/bornholmslek/bildbank/spraklekar-seashell.webp",
+        "rabbit": "src/assets/bornholmslek/bildbank/spraklekar-rabbit.webp",
+        "leaf": "src/assets/bornholmslek/bildbank/spraklekar-leaf.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.136",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-007",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "chair",
+        "chicken",
+        [
+          "chicken",
+          "horse",
+          "violin"
+        ],
+        "tʃ"
+      ],
+      "question": "Which word starts with the same sound as chair?",
+      "cue": "chair",
+      "answer": "chicken",
+      "options": [
+        "chicken",
+        "horse",
+        "violin"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "chair and chicken both begin with /tʃ/.",
+      "spokenPrompt": "Which word starts with the same sound as chair?",
+      "round": [
+        "Which word starts with the same sound as chair?",
+        "chicken",
+        [
+          "chicken",
+          "horse",
+          "violin"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "chair",
+        "chicken",
+        [
+          "chicken",
+          "horse",
+          "violin"
+        ],
+        "tʃ"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /tʃ/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "chicken": "src/assets/bornholmslek/bildbank/spraklekar-chicken.webp",
+        "horse": "src/assets/bornholmslek/bildbank/spraklekar-horse.webp",
+        "violin": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.137",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-008",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "chimney",
+        "chair",
+        [
+          "ant",
+          "chair",
+          "egg"
+        ],
+        "tʃ"
+      ],
+      "question": "Which word starts with the same sound as chimney?",
+      "cue": "chimney",
+      "answer": "chair",
+      "options": [
+        "ant",
+        "chair",
+        "egg"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "chimney and chair both begin with /tʃ/.",
+      "spokenPrompt": "Which word starts with the same sound as chimney?",
+      "round": [
+        "Which word starts with the same sound as chimney?",
+        "chair",
+        [
+          "ant",
+          "chair",
+          "egg"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "chimney",
+        "chair",
+        [
+          "ant",
+          "chair",
+          "egg"
+        ],
+        "tʃ"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /tʃ/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "chair": "src/assets/bornholmslek/bildbank/spraklekar-chair.webp",
+        "ant": "src/assets/bornholmslek/bildbank/spraklekar-ant.webp",
+        "egg": "src/assets/bornholmslek/bildbank/spraklekar-egg.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-251-254-20261124-1646",
+        "path": "src/content/soundPlay/en-au-onset-251-254-20261124-draft.json",
+        "blob": "4c58e30612cc5cd1b38ad578dfdf5ec902b5a112",
+        "id": "soundplay.en-AU.onset.source.253",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-009",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "knitting",
+        "nose",
+        [
+          "cat",
+          "moon",
+          "nose"
+        ],
+        "n"
+      ],
+      "question": "Which word starts with the same sound as knitting?",
+      "cue": "knitting",
+      "answer": "nose",
+      "options": [
+        "cat",
+        "moon",
+        "nose"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "knitting and nose both begin with /n/.",
+      "spokenPrompt": "Which word starts with the same sound as knitting?",
+      "round": [
+        "Which word starts with the same sound as knitting?",
+        "nose",
+        [
+          "cat",
+          "moon",
+          "nose"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "knitting",
+        "nose",
+        [
+          "cat",
+          "moon",
+          "nose"
+        ],
+        "n"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /n/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "nose": "src/assets/bornholmslek/bildbank/spraklekar-nose.webp",
+        "cat": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "moon": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-251-254-20261124-1646",
+        "path": "src/content/soundPlay/en-au-onset-251-254-20261124-draft.json",
+        "blob": "4c58e30612cc5cd1b38ad578dfdf5ec902b5a112",
+        "id": "soundplay.en-AU.onset.source.254",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-010",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "yellow",
+        "yarn",
+        [
+          "yarn",
+          "dog",
+          "sun"
+        ],
+        "j"
+      ],
+      "question": "Which word starts with the same sound as yellow?",
+      "cue": "yellow",
+      "answer": "yarn",
+      "options": [
+        "yarn",
+        "dog",
+        "sun"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "yellow and yarn both begin with /j/.",
+      "spokenPrompt": "Which word starts with the same sound as yellow?",
+      "round": [
+        "Which word starts with the same sound as yellow?",
+        "yarn",
+        [
+          "yarn",
+          "dog",
+          "sun"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "yellow",
+        "yarn",
+        [
+          "yarn",
+          "dog",
+          "sun"
+        ],
+        "j"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /j/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "yarn": "src/assets/bornholmslek/bildbank/spraklekar-yarn.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "sun": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.146",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-011",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "zero",
+        "zebra",
+        [
+          "fish",
+          "zebra",
+          "pear"
+        ],
+        "z"
+      ],
+      "question": "Which word starts with the same sound as zero?",
+      "cue": "zero",
+      "answer": "zebra",
+      "options": [
+        "fish",
+        "zebra",
+        "pear"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "zero and zebra both begin with /z/.",
+      "spokenPrompt": "Which word starts with the same sound as zero?",
+      "round": [
+        "Which word starts with the same sound as zero?",
+        "zebra",
+        [
+          "fish",
+          "zebra",
+          "pear"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "zero",
+        "zebra",
+        [
+          "fish",
+          "zebra",
+          "pear"
+        ],
+        "z"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /z/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "zebra": "src/assets/bornholmslek/bildbank/spraklekar-zebra.webp",
+        "fish": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp",
+        "pear": "src/assets/bornholmslek/bildbank/spraklekar-pear.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.148",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-012",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "window",
+        "wing",
+        [
+          "zebra",
+          "turtle",
+          "wing"
+        ],
+        "w"
+      ],
+      "question": "Which word starts with the same sound as window?",
+      "cue": "window",
+      "answer": "wing",
+      "options": [
+        "zebra",
+        "turtle",
+        "wing"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "window and wing both begin with /w/.",
+      "spokenPrompt": "Which word starts with the same sound as window?",
+      "round": [
+        "Which word starts with the same sound as window?",
+        "wing",
+        [
+          "zebra",
+          "turtle",
+          "wing"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "window",
+        "wing",
+        [
+          "zebra",
+          "turtle",
+          "wing"
+        ],
+        "w"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /w/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "wing": "src/assets/bornholmslek/bildbank/spraklekar-wing.webp",
+        "zebra": "src/assets/bornholmslek/bildbank/spraklekar-zebra.webp",
+        "turtle": "src/assets/bornholmslek/bildbank/spraklekar-turtle.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.143",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-013",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "volcano",
+        "violin",
+        [
+          "violin",
+          "bear",
+          "goat"
+        ],
+        "v"
+      ],
+      "question": "Which word starts with the same sound as volcano?",
+      "cue": "volcano",
+      "answer": "violin",
+      "options": [
+        "violin",
+        "bear",
+        "goat"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "volcano and violin both begin with /v/.",
+      "spokenPrompt": "Which word starts with the same sound as volcano?",
+      "round": [
+        "Which word starts with the same sound as volcano?",
+        "violin",
+        [
+          "violin",
+          "bear",
+          "goat"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "volcano",
+        "violin",
+        [
+          "violin",
+          "bear",
+          "goat"
+        ],
+        "v"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /v/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "violin": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp",
+        "bear": "src/assets/bornholmslek/bildbank/spraklekar-bear.webp",
+        "goat": "src/assets/bornholmslek/bildbank/spraklekar-goat.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.141",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-014",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "banana",
+        "bus",
+        [
+          "rabbit",
+          "bus",
+          "leaf"
+        ],
+        "b"
+      ],
+      "question": "Which word starts with the same sound as banana?",
+      "cue": "banana",
+      "answer": "bus",
+      "options": [
+        "rabbit",
+        "bus",
+        "leaf"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "banana and bus both begin with /b/.",
+      "spokenPrompt": "Which word starts with the same sound as banana?",
+      "round": [
+        "Which word starts with the same sound as banana?",
+        "bus",
+        [
+          "rabbit",
+          "bus",
+          "leaf"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "banana",
+        "bus",
+        [
+          "rabbit",
+          "bus",
+          "leaf"
+        ],
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /b/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "bus": "src/assets/bornholmslek/bildbank/spraklekar-bus.webp",
+        "rabbit": "src/assets/bornholmslek/bildbank/spraklekar-rabbit.webp",
+        "leaf": "src/assets/bornholmslek/bildbank/spraklekar-leaf.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.103",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-015",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "candle",
+        "cow",
+        [
+          "horse",
+          "violin",
+          "cow"
+        ],
+        "k"
+      ],
+      "question": "Which word starts with the same sound as candle?",
+      "cue": "candle",
+      "answer": "cow",
+      "options": [
+        "horse",
+        "violin",
+        "cow"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "candle and cow both begin with /k/.",
+      "spokenPrompt": "Which word starts with the same sound as candle?",
+      "round": [
+        "Which word starts with the same sound as candle?",
+        "cow",
+        [
+          "horse",
+          "violin",
+          "cow"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "candle",
+        "cow",
+        [
+          "horse",
+          "violin",
+          "cow"
+        ],
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /k/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "cow": "src/assets/bornholmslek/bildbank/spraklekar-cow.webp",
+        "horse": "src/assets/bornholmslek/bildbank/spraklekar-horse.webp",
+        "violin": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.105",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-016",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "cookie",
+        "camel",
+        [
+          "camel",
+          "ant",
+          "egg"
+        ],
+        "k"
+      ],
+      "question": "Which word starts with the same sound as cookie?",
+      "cue": "cookie",
+      "answer": "camel",
+      "options": [
+        "camel",
+        "ant",
+        "egg"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "cookie and camel both begin with /k/.",
+      "spokenPrompt": "Which word starts with the same sound as cookie?",
+      "round": [
+        "Which word starts with the same sound as cookie?",
+        "camel",
+        [
+          "camel",
+          "ant",
+          "egg"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "cookie",
+        "camel",
+        [
+          "camel",
+          "ant",
+          "egg"
+        ],
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /k/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "camel": "src/assets/bornholmslek/bildbank/spraklekar-camel.webp",
+        "ant": "src/assets/bornholmslek/bildbank/spraklekar-ant.webp",
+        "egg": "src/assets/bornholmslek/bildbank/spraklekar-egg.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.106",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-017",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "drum",
+        "deer",
+        [
+          "cat",
+          "deer",
+          "moon"
+        ],
+        "d"
+      ],
+      "question": "Which word starts with the same sound as drum?",
+      "cue": "drum",
+      "answer": "deer",
+      "options": [
+        "cat",
+        "deer",
+        "moon"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "drum and deer both begin with /d/.",
+      "spokenPrompt": "Which word starts with the same sound as drum?",
+      "round": [
+        "Which word starts with the same sound as drum?",
+        "deer",
+        [
+          "cat",
+          "deer",
+          "moon"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "drum",
+        "deer",
+        [
+          "cat",
+          "deer",
+          "moon"
+        ],
+        "d"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /d/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "deer": "src/assets/bornholmslek/bildbank/spraklekar-deer.webp",
+        "cat": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "moon": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.107",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-018",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "desk",
+        "dove",
+        [
+          "fish",
+          "pear",
+          "dove"
+        ],
+        "d"
+      ],
+      "question": "Which word starts with the same sound as desk?",
+      "cue": "desk",
+      "answer": "dove",
+      "options": [
+        "fish",
+        "pear",
+        "dove"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "desk and dove both begin with /d/.",
+      "spokenPrompt": "Which word starts with the same sound as desk?",
+      "round": [
+        "Which word starts with the same sound as desk?",
+        "dove",
+        [
+          "fish",
+          "pear",
+          "dove"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "desk",
+        "dove",
+        [
+          "fish",
+          "pear",
+          "dove"
+        ],
+        "d"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /d/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "dove": "src/assets/bornholmslek/bildbank/spraklekar-dove.webp",
+        "fish": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp",
+        "pear": "src/assets/bornholmslek/bildbank/spraklekar-pear.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.108",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-019",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "finger",
+        "frog",
+        [
+          "frog",
+          "zebra",
+          "turtle"
+        ],
+        "f"
+      ],
+      "question": "Which word starts with the same sound as finger?",
+      "cue": "finger",
+      "answer": "frog",
+      "options": [
+        "frog",
+        "zebra",
+        "turtle"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "finger and frog both begin with /f/.",
+      "spokenPrompt": "Which word starts with the same sound as finger?",
+      "round": [
+        "Which word starts with the same sound as finger?",
+        "frog",
+        [
+          "frog",
+          "zebra",
+          "turtle"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "finger",
+        "frog",
+        [
+          "frog",
+          "zebra",
+          "turtle"
+        ],
+        "f"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /f/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "frog": "src/assets/bornholmslek/bildbank/spraklekar-frog.webp",
+        "zebra": "src/assets/bornholmslek/bildbank/spraklekar-zebra.webp",
+        "turtle": "src/assets/bornholmslek/bildbank/spraklekar-turtle.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.111",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-020",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "jump",
+        "jellyfish",
+        [
+          "zebra",
+          "jellyfish",
+          "turtle"
+        ],
+        "dʒ"
+      ],
+      "question": "Which word starts with the same sound as jump?",
+      "cue": "jump",
+      "answer": "jellyfish",
+      "options": [
+        "zebra",
+        "jellyfish",
+        "turtle"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "jump and jellyfish both begin with /dʒ/.",
+      "spokenPrompt": "Which word starts with the same sound as jump?",
+      "round": [
+        "Which word starts with the same sound as jump?",
+        "jellyfish",
+        [
+          "zebra",
+          "jellyfish",
+          "turtle"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "jump",
+        "jellyfish",
+        [
+          "zebra",
+          "jellyfish",
+          "turtle"
+        ],
+        "dʒ"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /dʒ/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "jellyfish": "src/assets/bornholmslek/bildbank/spraklekar-jellyfish.webp",
+        "zebra": "src/assets/bornholmslek/bildbank/spraklekar-zebra.webp",
+        "turtle": "src/assets/bornholmslek/bildbank/spraklekar-turtle.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.117",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-021",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "king",
+        "kite",
+        [
+          "bear",
+          "goat",
+          "kite"
+        ],
+        "k"
+      ],
+      "question": "Which word starts with the same sound as king?",
+      "cue": "king",
+      "answer": "kite",
+      "options": [
+        "bear",
+        "goat",
+        "kite"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "king and kite both begin with /k/.",
+      "spokenPrompt": "Which word starts with the same sound as king?",
+      "round": [
+        "Which word starts with the same sound as king?",
+        "kite",
+        [
+          "bear",
+          "goat",
+          "kite"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "king",
+        "kite",
+        [
+          "bear",
+          "goat",
+          "kite"
+        ],
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /k/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "kite": "src/assets/bornholmslek/bildbank/spraklekar-kite.webp",
+        "bear": "src/assets/bornholmslek/bildbank/spraklekar-bear.webp",
+        "goat": "src/assets/bornholmslek/bildbank/spraklekar-goat.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.118",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-022",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "koala",
+        "key",
+        [
+          "key",
+          "rabbit",
+          "leaf"
+        ],
+        "k"
+      ],
+      "question": "Which word starts with the same sound as koala?",
+      "cue": "koala",
+      "answer": "key",
+      "options": [
+        "key",
+        "rabbit",
+        "leaf"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "koala and key both begin with /k/.",
+      "spokenPrompt": "Which word starts with the same sound as koala?",
+      "round": [
+        "Which word starts with the same sound as koala?",
+        "key",
+        [
+          "key",
+          "rabbit",
+          "leaf"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "koala",
+        "key",
+        [
+          "key",
+          "rabbit",
+          "leaf"
+        ],
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /k/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "key": "src/assets/bornholmslek/bildbank/spraklekar-key.webp",
+        "rabbit": "src/assets/bornholmslek/bildbank/spraklekar-rabbit.webp",
+        "leaf": "src/assets/bornholmslek/bildbank/spraklekar-leaf.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.119",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-023",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "lemon",
+        "lion",
+        [
+          "horse",
+          "lion",
+          "violin"
+        ],
+        "l"
+      ],
+      "question": "Which word starts with the same sound as lemon?",
+      "cue": "lemon",
+      "answer": "lion",
+      "options": [
+        "horse",
+        "lion",
+        "violin"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "lemon and lion both begin with /l/.",
+      "spokenPrompt": "Which word starts with the same sound as lemon?",
+      "round": [
+        "Which word starts with the same sound as lemon?",
+        "lion",
+        [
+          "horse",
+          "lion",
+          "violin"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "lemon",
+        "lion",
+        [
+          "horse",
+          "lion",
+          "violin"
+        ],
+        "l"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /l/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "lion": "src/assets/bornholmslek/bildbank/spraklekar-lion.webp",
+        "horse": "src/assets/bornholmslek/bildbank/spraklekar-horse.webp",
+        "violin": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.120",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-024",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "milk",
+        "mango",
+        [
+          "ant",
+          "egg",
+          "mango"
+        ],
+        "m"
+      ],
+      "question": "Which word starts with the same sound as milk?",
+      "cue": "milk",
+      "answer": "mango",
+      "options": [
+        "ant",
+        "egg",
+        "mango"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "milk and mango both begin with /m/.",
+      "spokenPrompt": "Which word starts with the same sound as milk?",
+      "round": [
+        "Which word starts with the same sound as milk?",
+        "mango",
+        [
+          "ant",
+          "egg",
+          "mango"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "milk",
+        "mango",
+        [
+          "ant",
+          "egg",
+          "mango"
+        ],
+        "m"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /m/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "mango": "src/assets/bornholmslek/bildbank/spraklekar-mango.webp",
+        "ant": "src/assets/bornholmslek/bildbank/spraklekar-ant.webp",
+        "egg": "src/assets/bornholmslek/bildbank/spraklekar-egg.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.122",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-025",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "music",
+        "man",
+        [
+          "man",
+          "dog",
+          "sun"
+        ],
+        "m"
+      ],
+      "question": "Which word starts with the same sound as music?",
+      "cue": "music",
+      "answer": "man",
+      "options": [
+        "man",
+        "dog",
+        "sun"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "music and man both begin with /m/.",
+      "spokenPrompt": "Which word starts with the same sound as music?",
+      "round": [
+        "Which word starts with the same sound as music?",
+        "man",
+        [
+          "man",
+          "dog",
+          "sun"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "music",
+        "man",
+        [
+          "man",
+          "dog",
+          "sun"
+        ],
+        "m"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /m/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "man": "src/assets/bornholmslek/bildbank/spraklekar-man.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "sun": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.123",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-026",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "noodle",
+        "nose",
+        [
+          "dog",
+          "nose",
+          "sun"
+        ],
+        "n"
+      ],
+      "question": "Which word starts with the same sound as noodle?",
+      "cue": "noodle",
+      "answer": "nose",
+      "options": [
+        "dog",
+        "nose",
+        "sun"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "noodle and nose both begin with /n/.",
+      "spokenPrompt": "Which word starts with the same sound as noodle?",
+      "round": [
+        "Which word starts with the same sound as noodle?",
+        "nose",
+        [
+          "dog",
+          "nose",
+          "sun"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "noodle",
+        "nose",
+        [
+          "dog",
+          "nose",
+          "sun"
+        ],
+        "n"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /n/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "nose": "src/assets/bornholmslek/bildbank/spraklekar-nose.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "sun": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.124",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-027",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "pencil",
+        "pear",
+        [
+          "zebra",
+          "turtle",
+          "pear"
+        ],
+        "p"
+      ],
+      "question": "Which word starts with the same sound as pencil?",
+      "cue": "pencil",
+      "answer": "pear",
+      "options": [
+        "zebra",
+        "turtle",
+        "pear"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "pencil and pear both begin with /p/.",
+      "spokenPrompt": "Which word starts with the same sound as pencil?",
+      "round": [
+        "Which word starts with the same sound as pencil?",
+        "pear",
+        [
+          "zebra",
+          "turtle",
+          "pear"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "pencil",
+        "pear",
+        [
+          "zebra",
+          "turtle",
+          "pear"
+        ],
+        "p"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /p/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "pear": "src/assets/bornholmslek/bildbank/spraklekar-pear.webp",
+        "zebra": "src/assets/bornholmslek/bildbank/spraklekar-zebra.webp",
+        "turtle": "src/assets/bornholmslek/bildbank/spraklekar-turtle.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.127",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-028",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "picnic",
+        "pie",
+        [
+          "pie",
+          "zebra",
+          "turtle"
+        ],
+        "p"
+      ],
+      "question": "Which word starts with the same sound as picnic?",
+      "cue": "picnic",
+      "answer": "pie",
+      "options": [
+        "pie",
+        "zebra",
+        "turtle"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "picnic and pie both begin with /p/.",
+      "spokenPrompt": "Which word starts with the same sound as picnic?",
+      "round": [
+        "Which word starts with the same sound as picnic?",
+        "pie",
+        [
+          "pie",
+          "zebra",
+          "turtle"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "picnic",
+        "pie",
+        [
+          "pie",
+          "zebra",
+          "turtle"
+        ],
+        "p"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /p/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "pie": "src/assets/bornholmslek/bildbank/spraklekar-pie.webp",
+        "zebra": "src/assets/bornholmslek/bildbank/spraklekar-zebra.webp",
+        "turtle": "src/assets/bornholmslek/bildbank/spraklekar-turtle.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.128",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-029",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "rocket",
+        "rose",
+        [
+          "bear",
+          "rose",
+          "goat"
+        ],
+        "r"
+      ],
+      "question": "Which word starts with the same sound as rocket?",
+      "cue": "rocket",
+      "answer": "rose",
+      "options": [
+        "bear",
+        "rose",
+        "goat"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "rocket and rose both begin with /r/.",
+      "spokenPrompt": "Which word starts with the same sound as rocket?",
+      "round": [
+        "Which word starts with the same sound as rocket?",
+        "rose",
+        [
+          "bear",
+          "rose",
+          "goat"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "rocket",
+        "rose",
+        [
+          "bear",
+          "rose",
+          "goat"
+        ],
+        "r"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /r/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "rose": "src/assets/bornholmslek/bildbank/spraklekar-rose.webp",
+        "bear": "src/assets/bornholmslek/bildbank/spraklekar-bear.webp",
+        "goat": "src/assets/bornholmslek/bildbank/spraklekar-goat.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.130",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-030",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "snake",
+        "soap",
+        [
+          "rabbit",
+          "leaf",
+          "soap"
+        ],
+        "s"
+      ],
+      "question": "Which word starts with the same sound as snake?",
+      "cue": "snake",
+      "answer": "soap",
+      "options": [
+        "rabbit",
+        "leaf",
+        "soap"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "snake and soap both begin with /s/.",
+      "spokenPrompt": "Which word starts with the same sound as snake?",
+      "round": [
+        "Which word starts with the same sound as snake?",
+        "soap",
+        [
+          "rabbit",
+          "leaf",
+          "soap"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "snake",
+        "soap",
+        [
+          "rabbit",
+          "leaf",
+          "soap"
+        ],
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /s/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "soap": "src/assets/bornholmslek/bildbank/spraklekar-soap.webp",
+        "rabbit": "src/assets/bornholmslek/bildbank/spraklekar-rabbit.webp",
+        "leaf": "src/assets/bornholmslek/bildbank/spraklekar-leaf.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.131",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-031",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "sock",
+        "seal",
+        [
+          "seal",
+          "horse",
+          "violin"
+        ],
+        "s"
+      ],
+      "question": "Which word starts with the same sound as sock?",
+      "cue": "sock",
+      "answer": "seal",
+      "options": [
+        "seal",
+        "horse",
+        "violin"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "sock and seal both begin with /s/.",
+      "spokenPrompt": "Which word starts with the same sound as sock?",
+      "round": [
+        "Which word starts with the same sound as sock?",
+        "seal",
+        [
+          "seal",
+          "horse",
+          "violin"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "sock",
+        "seal",
+        [
+          "seal",
+          "horse",
+          "violin"
+        ],
+        "s"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /s/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "seal": "src/assets/bornholmslek/bildbank/spraklekar-seal.webp",
+        "horse": "src/assets/bornholmslek/bildbank/spraklekar-horse.webp",
+        "violin": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.132",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-032",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "tulip",
+        "tent",
+        [
+          "ant",
+          "tent",
+          "egg"
+        ],
+        "t"
+      ],
+      "question": "Which word starts with the same sound as tulip?",
+      "cue": "tulip",
+      "answer": "tent",
+      "options": [
+        "ant",
+        "tent",
+        "egg"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "tulip and tent both begin with /t/.",
+      "spokenPrompt": "Which word starts with the same sound as tulip?",
+      "round": [
+        "Which word starts with the same sound as tulip?",
+        "tent",
+        [
+          "ant",
+          "tent",
+          "egg"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "tulip",
+        "tent",
+        [
+          "ant",
+          "tent",
+          "egg"
+        ],
+        "t"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /t/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "tent": "src/assets/bornholmslek/bildbank/spraklekar-tent.webp",
+        "ant": "src/assets/bornholmslek/bildbank/spraklekar-ant.webp",
+        "egg": "src/assets/bornholmslek/bildbank/spraklekar-egg.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.139",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-033",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "table",
+        "tooth",
+        [
+          "cat",
+          "moon",
+          "tooth"
+        ],
+        "t"
+      ],
+      "question": "Which word starts with the same sound as table?",
+      "cue": "table",
+      "answer": "tooth",
+      "options": [
+        "cat",
+        "moon",
+        "tooth"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "table and tooth both begin with /t/.",
+      "spokenPrompt": "Which word starts with the same sound as table?",
+      "round": [
+        "Which word starts with the same sound as table?",
+        "tooth",
+        [
+          "cat",
+          "moon",
+          "tooth"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "table",
+        "tooth",
+        [
+          "cat",
+          "moon",
+          "tooth"
+        ],
+        "t"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /t/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "tooth": "src/assets/bornholmslek/bildbank/spraklekar-tooth.webp",
+        "cat": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "moon": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.140",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-034",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "cloud",
+        "crab",
+        [
+          "crab",
+          "dog",
+          "sun"
+        ],
+        "k"
+      ],
+      "question": "Which word starts with the same sound as cloud?",
+      "cue": "cloud",
+      "answer": "crab",
+      "options": [
+        "crab",
+        "dog",
+        "sun"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "cloud and crab both begin with /k/.",
+      "spokenPrompt": "Which word starts with the same sound as cloud?",
+      "round": [
+        "Which word starts with the same sound as cloud?",
+        "crab",
+        [
+          "crab",
+          "dog",
+          "sun"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "cloud",
+        "crab",
+        [
+          "crab",
+          "dog",
+          "sun"
+        ],
+        "k"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /k/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "crab": "src/assets/bornholmslek/bildbank/spraklekar-crab.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "sun": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-101-150-20261123-0810-extra",
+        "path": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blob": "1382b129706bbd11b0947682826f1a9fa965f948",
+        "id": "soundplay.en-AU.onset.source.149",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-035",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "biscuit",
+        "bat",
+        [
+          "fish",
+          "bat",
+          "pear"
+        ],
+        "b"
+      ],
+      "question": "Which word starts with the same sound as biscuit?",
+      "cue": "biscuit",
+      "answer": "bat",
+      "options": [
+        "fish",
+        "bat",
+        "pear"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "biscuit and bat both begin with /b/.",
+      "spokenPrompt": "Which word starts with the same sound as biscuit?",
+      "round": [
+        "Which word starts with the same sound as biscuit?",
+        "bat",
+        [
+          "fish",
+          "bat",
+          "pear"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "biscuit",
+        "bat",
+        [
+          "fish",
+          "bat",
+          "pear"
+        ],
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /b/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "bat": "src/assets/bornholmslek/bildbank/spraklekar-bat.webp",
+        "fish": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp",
+        "pear": "src/assets/bornholmslek/bildbank/spraklekar-pear.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-onset-151-200-20261123-draft.json",
+        "blob": "4aa62a54b4575bf99817fa4b8298f3b1b0c45f80",
+        "id": "soundplay.en-AU.onset.source.151",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-036",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "blanket",
+        "bee",
+        [
+          "zebra",
+          "turtle",
+          "bee"
+        ],
+        "b"
+      ],
+      "question": "Which word starts with the same sound as blanket?",
+      "cue": "blanket",
+      "answer": "bee",
+      "options": [
+        "zebra",
+        "turtle",
+        "bee"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "blanket and bee both begin with /b/.",
+      "spokenPrompt": "Which word starts with the same sound as blanket?",
+      "round": [
+        "Which word starts with the same sound as blanket?",
+        "bee",
+        [
+          "zebra",
+          "turtle",
+          "bee"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "blanket",
+        "bee",
+        [
+          "zebra",
+          "turtle",
+          "bee"
+        ],
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /b/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "bee": "src/assets/bornholmslek/bildbank/spraklekar-bee.webp",
+        "zebra": "src/assets/bornholmslek/bildbank/spraklekar-zebra.webp",
+        "turtle": "src/assets/bornholmslek/bildbank/spraklekar-turtle.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-onset-151-200-20261123-draft.json",
+        "blob": "4aa62a54b4575bf99817fa4b8298f3b1b0c45f80",
+        "id": "soundplay.en-AU.onset.source.152",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-onset-E28-037",
+      "operation": "add",
+      "mode": "onset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "onset",
+      "previous": null,
+      "next": [
+        "bookcase",
+        "boat",
+        [
+          "boat",
+          "rabbit",
+          "leaf"
+        ],
+        "b"
+      ],
+      "question": "Which word starts with the same sound as bookcase?",
+      "cue": "bookcase",
+      "answer": "boat",
+      "options": [
+        "boat",
+        "rabbit",
+        "leaf"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "bookcase and boat both begin with /b/.",
+      "spokenPrompt": "Which word starts with the same sound as bookcase?",
+      "round": [
+        "Which word starts with the same sound as bookcase?",
+        "boat",
+        [
+          "boat",
+          "rabbit",
+          "leaf"
+        ],
+        {
+          "stage": "onset"
+        }
+      ],
+      "runtimeSourceRow": [
+        "bookcase",
+        "boat",
+        [
+          "boat",
+          "rabbit",
+          "leaf"
+        ],
+        "b"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English first phoneme /b/. Both other words have a different first phoneme. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "boat": "src/assets/bornholmslek/bildbank/spraklekar-boat.webp",
+        "rabbit": "src/assets/bornholmslek/bildbank/spraklekar-rabbit.webp",
+        "leaf": "src/assets/bornholmslek/bildbank/spraklekar-leaf.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-onset-151-200-20261123-1846",
+        "path": "src/content/soundPlay/en-au-onset-151-200-20261123-draft.json",
+        "blob": "4aa62a54b4575bf99817fa4b8298f3b1b0c45f80",
+        "id": "soundplay.en-AU.onset.source.153",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current illustrated choices with different initial phonemes; no duplicate, reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    }
+  ]
+}
