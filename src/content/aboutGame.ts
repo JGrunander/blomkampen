@@ -150,7 +150,7 @@ export const aboutBornholmslek: Record<string, AboutGameCopy> = {
         "Show a hint if you need help. After a correct answer, the solution appears directly on the background. Counting activities also show the total."
       ],
       [
-        "Blomkampen beginner",
+        "Bloombattle for beginners",
         "Listen to a simple clue and guess a three-letter word."
       ],
       [
