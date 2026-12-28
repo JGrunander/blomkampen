@@ -115,6 +115,14 @@ I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar pass
 - Sakligt rätt, naturligt språk, och samma betydelse på svenska och engelska.
 - En bra ledtråd ska stå kvar.
 
+**Brittisk engelska överallt (Joakim 28 december):** gäller ledtrådar, övningar, meningar, menyer och tal.
+
+- Stavning: colour, grey, centre, theatre, favourite, neighbour, jewellery, travelled, metre.
+- Ord: mum, rubbish, chips, biscuit, football, trousers, jumper, lorry, queue, garden, holiday, autumn, tin, tap, cooker eller hob, rubber, pavement, pram, wellies.
+- Ändra **inte** stavningen på själva svarsorden, till exempel GRAY. Joakim får se en lista först.
+
+**Vanliga fel att undvika:** att svaret eller en del av det står i ledtråden (WEEKLY: every week, OARTIG: motsatsen till artig, SMÖRGÅS: smör), vuxna ord (skyddshelgon, stenfrukt, urladdning), och samma allmänna mening till flera olika uppgifter.
+
 **Lämna:** två filer per paket i samma format som tidigare, `drafts/clues/sv/B001` och `drafts/clues/en/B001`. Kopiera `previous` exakt ur paketfilen. Behöver inget ändras sparar du ändå filen med tom `changes`, så att paketet räknas som läst. Nya ord och ordpar skrivs i `drafts/words/B001`.
 
 ### Bilder och ljud (:00)
