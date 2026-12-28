@@ -151,6 +151,7 @@ function referenceWasReviewed(bank, reference, locale) {
 const readClueFiles = ['clue-review-words-20261228.json','clue-review-grammar-20261228.json','british-answer-words.json']
  .map(name => path.join(root, 'content/source', name)).filter(file => fs.existsSync(file))
  .map(file => JSON.parse(fs.readFileSync(file, 'utf8'))).map(data => Array.isArray(data) ? data : data.clues);
+const britishAnswers = new Map(require('../content/source/british-answer-words.json').words.map(row => [row.entryId, row.american + '|' + row.british]));
 const replacements = new WeakMap();
 function wasReplaced(bank, locale, saved, current) {
  if (!replacements.has(bank)) {
@@ -209,7 +210,7 @@ function compile(source,bank){
    }
   } else {
    const reference=bank.entries.find(e=>e.entryId===row.reusedSupportEvidence.entryId);
-   assert(reference&&reference.displayWord===row.reusedSupportEvidence.answer&&reference.language===row.reusedSupportEvidence.language);
+   assert(reference&&(reference.displayWord===row.reusedSupportEvidence.answer||britishAnswers.get(reference.entryId)===row.reusedSupportEvidence.answer+'|'+reference.displayWord)&&reference.language===row.reusedSupportEvidence.language);
    assert.equal(reference.partOfSpeech,row.partOfSpeech);assert.equal(reference.exerciseType,'vocabulary');
    assert.equal(reference.conceptId,row.conceptId);assert.deepEqual(reference.categoryIds,row.categoryIds);
    assert.deepEqual(Object.keys(row.hintTranslations),locales);
