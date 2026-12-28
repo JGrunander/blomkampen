@@ -1,0 +1,3406 @@
+{
+  "packageId": "en-odd-onset-20261228-final-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "plan": "2026-12-28 remaining 49 oddOnset",
+  "sourceRuntime": {
+    "main": "12fb2a68be0295d6f95f39444f4a9354cc92dd5a",
+    "bank": "f01dfa59b02411dbde4ea336f3face0e01e1d81b",
+    "oral": "ee8c7b4e5efda7c72e8c017131150d03935cee74",
+    "ledger": "92766e8fc9a8c8a31f3f306f47307267a503ed66",
+    "pictureMap": "6f25091bd59ab0b34e733a92c72751d955afd57f",
+    "reviewedPictureMap": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+  },
+  "notes": {
+    "new": 49,
+    "shortfall": 0,
+    "sourceRowsCompared": 316,
+    "notAudioVerified": true,
+    "notVisualVerified": true,
+    "navBlob": "4622d911edc1824dc2a92cbd304a782ecbed5c76"
+  },
+  "exercises": [
+    {
+      "id": "en-odd-onset-final-001",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "accordion",
+      "options": [
+        "balloon",
+        "banana",
+        "accordion"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-001",
+      "answerExplanation": "Balloon and banana begin with the /b/ sound. Accordion begins with the /ə/ sound.",
+      "spokenPrompt": "Balloon … Banana … Accordion. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "accordion",
+        [
+          "balloon",
+          "banana",
+          "accordion"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-001",
+          "answerExplanation": "Balloon and banana begin with the /b/ sound. Accordion begins with the /ə/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "balloon",
+        "banana",
+        "accordion",
+        "/b/",
+        "/ə/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /b/, /b/, /ə/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "balloon": "src/assets/bornholmslek/bildbank/spraklekar-balloon.webp",
+        "banana": "src/assets/bornholmslek/bildbank/spraklekar-banana.webp",
+        "accordion": "src/assets/bornholmslek/bildbank/spraklekar-accordion.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "balloon",
+        "second": "banana",
+        "odd": "accordion",
+        "same": "/b/",
+        "different": "/ə/",
+        "answerExplanation": "Balloon and banana begin with the /b/ sound. Accordion begins with the /ə/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-002",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "avocado",
+      "options": [
+        "camel",
+        "camera",
+        "avocado"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-002",
+      "answerExplanation": "Camel and camera begin with the /k/ sound. Avocado begins with the /æ/ sound.",
+      "spokenPrompt": "Camel … Camera … Avocado. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "avocado",
+        [
+          "camel",
+          "camera",
+          "avocado"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-002",
+          "answerExplanation": "Camel and camera begin with the /k/ sound. Avocado begins with the /æ/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "camel",
+        "camera",
+        "avocado",
+        "/k/",
+        "/æ/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /k/, /k/, /æ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "camel": "src/assets/bornholmslek/bildbank/spraklekar-camel.webp",
+        "camera": "src/assets/bornholmslek/bildbank/spraklekar-camera.webp",
+        "avocado": "src/assets/bornholmslek/bildbank/spraklekar-avocado.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "camel",
+        "second": "camera",
+        "odd": "avocado",
+        "same": "/k/",
+        "different": "/æ/",
+        "answerExplanation": "Camel and camera begin with the /k/ sound. Avocado begins with the /æ/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-003",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "beetle",
+      "options": [
+        "deer",
+        "dog",
+        "beetle"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-003",
+      "answerExplanation": "Deer and dog begin with the /d/ sound. Beetle begins with the /b/ sound.",
+      "spokenPrompt": "Deer … Dog … Beetle. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "beetle",
+        [
+          "deer",
+          "dog",
+          "beetle"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-003",
+          "answerExplanation": "Deer and dog begin with the /d/ sound. Beetle begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "deer",
+        "dog",
+        "beetle",
+        "/d/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /d/, /d/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "deer": "src/assets/bornholmslek/bildbank/spraklekar-deer.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "beetle": "src/assets/bornholmslek/bildbank/spraklekar-beetle.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "deer",
+        "second": "dog",
+        "odd": "beetle",
+        "same": "/d/",
+        "different": "/b/",
+        "answerExplanation": "Deer and dog begin with the /d/ sound. Beetle begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-004",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bell",
+      "options": [
+        "fairy",
+        "feather",
+        "bell"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-004",
+      "answerExplanation": "Fairy and feather begin with the /f/ sound. Bell begins with the /b/ sound.",
+      "spokenPrompt": "Fairy … Feather … Bell. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bell",
+        [
+          "fairy",
+          "feather",
+          "bell"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-004",
+          "answerExplanation": "Fairy and feather begin with the /f/ sound. Bell begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fairy",
+        "feather",
+        "bell",
+        "/f/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /f/, /f/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "fairy": "src/assets/bornholmslek/bildbank/spraklekar-fairy.webp",
+        "feather": "src/assets/bornholmslek/bildbank/spraklekar-crow-feather.webp",
+        "bell": "src/assets/bornholmslek/bildbank/spraklekar-bell.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "fairy",
+        "second": "feather",
+        "odd": "bell",
+        "same": "/f/",
+        "different": "/b/",
+        "answerExplanation": "Fairy and feather begin with the /f/ sound. Bell begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-005",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bird",
+      "options": [
+        "garlic",
+        "girl",
+        "bird"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-005",
+      "answerExplanation": "Garlic and girl begin with the /g/ sound. Bird begins with the /b/ sound.",
+      "spokenPrompt": "Garlic … Girl … Bird. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bird",
+        [
+          "garlic",
+          "girl",
+          "bird"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-005",
+          "answerExplanation": "Garlic and girl begin with the /g/ sound. Bird begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "garlic",
+        "girl",
+        "bird",
+        "/g/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /g/, /g/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "garlic": "src/assets/bornholmslek/bildbank/spraklekar-garlic.webp",
+        "girl": "src/assets/bornholmslek/bildbank/spraklekar-girl.webp",
+        "bird": "src/assets/bornholmslek/bildbank/spraklekar-bird.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "garlic",
+        "second": "girl",
+        "odd": "bird",
+        "same": "/g/",
+        "different": "/b/",
+        "answerExplanation": "Garlic and girl begin with the /g/ sound. Bird begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-006",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bone",
+      "options": [
+        "hammer",
+        "handshake",
+        "bone"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-006",
+      "answerExplanation": "Hammer and handshake begin with the /h/ sound. Bone begins with the /b/ sound.",
+      "spokenPrompt": "Hammer … Handshake … Bone. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bone",
+        [
+          "hammer",
+          "handshake",
+          "bone"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-006",
+          "answerExplanation": "Hammer and handshake begin with the /h/ sound. Bone begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hammer",
+        "handshake",
+        "bone",
+        "/h/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /h/, /h/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "hammer": "src/assets/bornholmslek/bildbank/spraklekar-hammer.webp",
+        "handshake": "src/assets/bornholmslek/bildbank/spraklekar-handshake.webp",
+        "bone": "src/assets/bornholmslek/bildbank/spraklekar-bone.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "hammer",
+        "second": "handshake",
+        "odd": "bone",
+        "same": "/h/",
+        "different": "/b/",
+        "answerExplanation": "Hammer and handshake begin with the /h/ sound. Bone begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-007",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "brain",
+      "options": [
+        "ladder",
+        "leg",
+        "brain"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-007",
+      "answerExplanation": "Ladder and leg begin with the /l/ sound. Brain begins with the /b/ sound.",
+      "spokenPrompt": "Ladder … Leg … Brain. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "brain",
+        [
+          "ladder",
+          "leg",
+          "brain"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-007",
+          "answerExplanation": "Ladder and leg begin with the /l/ sound. Brain begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ladder",
+        "leg",
+        "brain",
+        "/l/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /l/, /l/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "ladder": "src/assets/bornholmslek/bildbank/spraklekar-ladder.webp",
+        "leg": "src/assets/bornholmslek/bildbank/spraklekar-leg.webp",
+        "brain": "src/assets/bornholmslek/bildbank/spraklekar-brain.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "ladder",
+        "second": "leg",
+        "odd": "brain",
+        "same": "/l/",
+        "different": "/b/",
+        "answerExplanation": "Ladder and leg begin with the /l/ sound. Brain begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-008",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "brick",
+      "options": [
+        "magnet",
+        "mango",
+        "brick"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-008",
+      "answerExplanation": "Magnet and mango begin with the /m/ sound. Brick begins with the /b/ sound.",
+      "spokenPrompt": "Magnet … Mango … Brick. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "brick",
+        [
+          "magnet",
+          "mango",
+          "brick"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-008",
+          "answerExplanation": "Magnet and mango begin with the /m/ sound. Brick begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "magnet",
+        "mango",
+        "brick",
+        "/m/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /m/, /m/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "magnet": "src/assets/bornholmslek/bildbank/spraklekar-magnet.webp",
+        "mango": "src/assets/bornholmslek/bildbank/spraklekar-mango.webp",
+        "brick": "src/assets/bornholmslek/bildbank/spraklekar-brick.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "magnet",
+        "second": "mango",
+        "odd": "brick",
+        "same": "/m/",
+        "different": "/b/",
+        "answerExplanation": "Magnet and mango begin with the /m/ sound. Brick begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-009",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "broccoli",
+      "options": [
+        "nose",
+        "newspaper",
+        "broccoli"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-009",
+      "answerExplanation": "Nose and newspaper begin with the /n/ sound. Broccoli begins with the /b/ sound.",
+      "spokenPrompt": "Nose … Newspaper … Broccoli. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "broccoli",
+        [
+          "nose",
+          "newspaper",
+          "broccoli"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-009",
+          "answerExplanation": "Nose and newspaper begin with the /n/ sound. Broccoli begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "nose",
+        "newspaper",
+        "broccoli",
+        "/n/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /n/, /n/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "nose": "src/assets/bornholmslek/bildbank/spraklekar-nose.webp",
+        "newspaper": "src/assets/bornholmslek/bildbank/spraklekar-newspaper.webp",
+        "broccoli": "src/assets/bornholmslek/bildbank/spraklekar-broccoli.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "nose",
+        "second": "newspaper",
+        "odd": "broccoli",
+        "same": "/n/",
+        "different": "/b/",
+        "answerExplanation": "Nose and newspaper begin with the /n/ sound. Broccoli begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-010",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "broom",
+      "options": [
+        "panda",
+        "paperclip",
+        "broom"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-010",
+      "answerExplanation": "Panda and paperclip begin with the /p/ sound. Broom begins with the /b/ sound.",
+      "spokenPrompt": "Panda … Paperclip … Broom. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "broom",
+        [
+          "panda",
+          "paperclip",
+          "broom"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-010",
+          "answerExplanation": "Panda and paperclip begin with the /p/ sound. Broom begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "panda",
+        "paperclip",
+        "broom",
+        "/p/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /p/, /p/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "panda": "src/assets/bornholmslek/bildbank/spraklekar-panda.webp",
+        "paperclip": "src/assets/bornholmslek/bildbank/spraklekar-paperclip.webp",
+        "broom": "src/assets/bornholmslek/bildbank/spraklekar-sweeping-broom.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "panda",
+        "second": "paperclip",
+        "odd": "broom",
+        "same": "/p/",
+        "different": "/b/",
+        "answerExplanation": "Panda and paperclip begin with the /p/ sound. Broom begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-011",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "bucket",
+      "options": [
+        "rabbit",
+        "raccoon",
+        "bucket"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-011",
+      "answerExplanation": "Rabbit and raccoon begin with the /r/ sound. Bucket begins with the /b/ sound.",
+      "spokenPrompt": "Rabbit … Raccoon … Bucket. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "bucket",
+        [
+          "rabbit",
+          "raccoon",
+          "bucket"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-011",
+          "answerExplanation": "Rabbit and raccoon begin with the /r/ sound. Bucket begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "rabbit",
+        "raccoon",
+        "bucket",
+        "/r/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /r/, /r/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "rabbit": "src/assets/bornholmslek/bildbank/spraklekar-rabbit.webp",
+        "raccoon": "src/assets/bornholmslek/bildbank/spraklekar-raccoon.webp",
+        "bucket": "src/assets/bornholmslek/bildbank/spraklekar-bucket.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "rabbit",
+        "second": "raccoon",
+        "odd": "bucket",
+        "same": "/r/",
+        "different": "/b/",
+        "answerExplanation": "Rabbit and raccoon begin with the /r/ sound. Bucket begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-012",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "butterfly",
+      "options": [
+        "sandwich",
+        "saxophone",
+        "butterfly"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-012",
+      "answerExplanation": "Sandwich and saxophone begin with the /s/ sound. Butterfly begins with the /b/ sound.",
+      "spokenPrompt": "Sandwich … Saxophone … Butterfly. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "butterfly",
+        [
+          "sandwich",
+          "saxophone",
+          "butterfly"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-012",
+          "answerExplanation": "Sandwich and saxophone begin with the /s/ sound. Butterfly begins with the /b/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "sandwich",
+        "saxophone",
+        "butterfly",
+        "/s/",
+        "/b/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /s/, /s/, /b/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "sandwich": "src/assets/bornholmslek/bildbank/spraklekar-open-sandwich.webp",
+        "saxophone": "src/assets/bornholmslek/bildbank/spraklekar-saxophone.webp",
+        "butterfly": "src/assets/bornholmslek/bildbank/spraklekar-butterfly.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "sandwich",
+        "second": "saxophone",
+        "odd": "butterfly",
+        "same": "/s/",
+        "different": "/b/",
+        "answerExplanation": "Sandwich and saxophone begin with the /s/ sound. Butterfly begins with the /b/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-013",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "camera",
+      "options": [
+        "taxi",
+        "teacher",
+        "camera"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-013",
+      "answerExplanation": "Taxi and teacher begin with the /t/ sound. Camera begins with the /k/ sound.",
+      "spokenPrompt": "Taxi … Teacher … Camera. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "camera",
+        [
+          "taxi",
+          "teacher",
+          "camera"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-013",
+          "answerExplanation": "Taxi and teacher begin with the /t/ sound. Camera begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "taxi",
+        "teacher",
+        "camera",
+        "/t/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /t/, /t/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "taxi": "src/assets/bornholmslek/bildbank/spraklekar-taxi.webp",
+        "teacher": "src/assets/bornholmslek/bildbank/spraklekar-teacher.webp",
+        "camera": "src/assets/bornholmslek/bildbank/spraklekar-camera.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "taxi",
+        "second": "teacher",
+        "odd": "camera",
+        "same": "/t/",
+        "different": "/k/",
+        "answerExplanation": "Taxi and teacher begin with the /t/ sound. Camera begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-014",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "candle",
+      "options": [
+        "waffle",
+        "watermelon",
+        "candle"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-014",
+      "answerExplanation": "Waffle and watermelon begin with the /w/ sound. Candle begins with the /k/ sound.",
+      "spokenPrompt": "Waffle … Watermelon … Candle. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "candle",
+        [
+          "waffle",
+          "watermelon",
+          "candle"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-014",
+          "answerExplanation": "Waffle and watermelon begin with the /w/ sound. Candle begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "waffle",
+        "watermelon",
+        "candle",
+        "/w/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /w/, /w/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "waffle": "src/assets/bornholmslek/bildbank/spraklekar-waffle.webp",
+        "watermelon": "src/assets/bornholmslek/bildbank/spraklekar-watermelon.webp",
+        "candle": "src/assets/bornholmslek/bildbank/spraklekar-candle.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "waffle",
+        "second": "watermelon",
+        "odd": "candle",
+        "same": "/w/",
+        "different": "/k/",
+        "answerExplanation": "Waffle and watermelon begin with the /w/ sound. Candle begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-015",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "canoe",
+      "options": [
+        "shark",
+        "shrimp",
+        "canoe"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-015",
+      "answerExplanation": "Shark and shrimp begin with the /ʃ/ sound. Canoe begins with the /k/ sound.",
+      "spokenPrompt": "Shark … Shrimp … Canoe. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "canoe",
+        [
+          "shark",
+          "shrimp",
+          "canoe"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-015",
+          "answerExplanation": "Shark and shrimp begin with the /ʃ/ sound. Canoe begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "shark",
+        "shrimp",
+        "canoe",
+        "/ʃ/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /ʃ/, /ʃ/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "shark": "src/assets/bornholmslek/bildbank/spraklekar-shark.webp",
+        "shrimp": "src/assets/bornholmslek/bildbank/spraklekar-shrimp.webp",
+        "canoe": "src/assets/bornholmslek/bildbank/spraklekar-canoe.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "shark",
+        "second": "shrimp",
+        "odd": "canoe",
+        "same": "/ʃ/",
+        "different": "/k/",
+        "answerExplanation": "Shark and shrimp begin with the /ʃ/ sound. Canoe begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-016",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "crocodile",
+      "options": [
+        "chair",
+        "chestnut",
+        "crocodile"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-016",
+      "answerExplanation": "Chair and chestnut begin with the /tʃ/ sound. Crocodile begins with the /k/ sound.",
+      "spokenPrompt": "Chair … Chestnut … Crocodile. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "crocodile",
+        [
+          "chair",
+          "chestnut",
+          "crocodile"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-016",
+          "answerExplanation": "Chair and chestnut begin with the /tʃ/ sound. Crocodile begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "chair",
+        "chestnut",
+        "crocodile",
+        "/tʃ/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /tʃ/, /tʃ/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "chair": "src/assets/bornholmslek/bildbank/spraklekar-chair.webp",
+        "chestnut": "src/assets/bornholmslek/bildbank/spraklekar-chestnut.webp",
+        "crocodile": "src/assets/bornholmslek/bildbank/spraklekar-crocodile.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "chair",
+        "second": "chestnut",
+        "odd": "crocodile",
+        "same": "/tʃ/",
+        "different": "/k/",
+        "answerExplanation": "Chair and chestnut begin with the /tʃ/ sound. Crocodile begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-017",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "chestnut",
+      "options": [
+        "basket",
+        "bat",
+        "chestnut"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-017",
+      "answerExplanation": "Basket and bat begin with the /b/ sound. Chestnut begins with the /tʃ/ sound.",
+      "spokenPrompt": "Basket … Bat … Chestnut. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "chestnut",
+        [
+          "basket",
+          "bat",
+          "chestnut"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-017",
+          "answerExplanation": "Basket and bat begin with the /b/ sound. Chestnut begins with the /tʃ/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "basket",
+        "bat",
+        "chestnut",
+        "/b/",
+        "/tʃ/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /b/, /b/, /tʃ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "basket": "src/assets/bornholmslek/bildbank/spraklekar-basket.webp",
+        "bat": "src/assets/bornholmslek/bildbank/spraklekar-bat.webp",
+        "chestnut": "src/assets/bornholmslek/bildbank/spraklekar-chestnut.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "basket",
+        "second": "bat",
+        "odd": "chestnut",
+        "same": "/b/",
+        "different": "/tʃ/",
+        "answerExplanation": "Basket and bat begin with the /b/ sound. Chestnut begins with the /tʃ/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-018",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "church",
+      "options": [
+        "bear",
+        "bee",
+        "church"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-018",
+      "answerExplanation": "Bear and bee begin with the /b/ sound. Church begins with the /tʃ/ sound.",
+      "spokenPrompt": "Bear … Bee … Church. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "church",
+        [
+          "bear",
+          "bee",
+          "church"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-018",
+          "answerExplanation": "Bear and bee begin with the /b/ sound. Church begins with the /tʃ/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bear",
+        "bee",
+        "church",
+        "/b/",
+        "/tʃ/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /b/, /b/, /tʃ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "bear": "src/assets/bornholmslek/bildbank/spraklekar-bear.webp",
+        "bee": "src/assets/bornholmslek/bildbank/spraklekar-bee.webp",
+        "church": "src/assets/bornholmslek/bildbank/spraklekar-church.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "bear",
+        "second": "bee",
+        "odd": "church",
+        "same": "/b/",
+        "different": "/tʃ/",
+        "answerExplanation": "Bear and bee begin with the /b/ sound. Church begins with the /tʃ/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-019",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "deer",
+      "options": [
+        "carrot",
+        "castle",
+        "deer"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-019",
+      "answerExplanation": "Carrot and castle begin with the /k/ sound. Deer begins with the /d/ sound.",
+      "spokenPrompt": "Carrot … Castle … Deer. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "deer",
+        [
+          "carrot",
+          "castle",
+          "deer"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-019",
+          "answerExplanation": "Carrot and castle begin with the /k/ sound. Deer begins with the /d/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "carrot",
+        "castle",
+        "deer",
+        "/k/",
+        "/d/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /k/, /k/, /d/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "carrot": "src/assets/bornholmslek/bildbank/spraklekar-carrot.webp",
+        "castle": "src/assets/bornholmslek/bildbank/spraklekar-castle.webp",
+        "deer": "src/assets/bornholmslek/bildbank/spraklekar-deer.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "carrot",
+        "second": "castle",
+        "odd": "deer",
+        "same": "/k/",
+        "different": "/d/",
+        "answerExplanation": "Carrot and castle begin with the /k/ sound. Deer begins with the /d/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-020",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "crown",
+      "options": [
+        "dolphin",
+        "dove",
+        "crown"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-020",
+      "answerExplanation": "Dolphin and dove begin with the /d/ sound. Crown begins with the /k/ sound.",
+      "spokenPrompt": "Dolphin … Dove … Crown. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "crown",
+        [
+          "dolphin",
+          "dove",
+          "crown"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-020",
+          "answerExplanation": "Dolphin and dove begin with the /d/ sound. Crown begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "dolphin",
+        "dove",
+        "crown",
+        "/d/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /d/, /d/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "dolphin": "src/assets/bornholmslek/bildbank/spraklekar-dolphin.webp",
+        "dove": "src/assets/bornholmslek/bildbank/spraklekar-dove.webp",
+        "crown": "src/assets/bornholmslek/bildbank/spraklekar-crown.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "dolphin",
+        "second": "dove",
+        "odd": "crown",
+        "same": "/d/",
+        "different": "/k/",
+        "answerExplanation": "Dolphin and dove begin with the /d/ sound. Crown begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-021",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "cucumber",
+      "options": [
+        "farmer",
+        "ferry",
+        "cucumber"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-021",
+      "answerExplanation": "Farmer and ferry begin with the /f/ sound. Cucumber begins with the /k/ sound.",
+      "spokenPrompt": "Farmer … Ferry … Cucumber. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "cucumber",
+        [
+          "farmer",
+          "ferry",
+          "cucumber"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-021",
+          "answerExplanation": "Farmer and ferry begin with the /f/ sound. Cucumber begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "farmer",
+        "ferry",
+        "cucumber",
+        "/f/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /f/, /f/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "farmer": "src/assets/bornholmslek/bildbank/spraklekar-farmer.webp",
+        "ferry": "src/assets/bornholmslek/bildbank/spraklekar-ferry.webp",
+        "cucumber": "src/assets/bornholmslek/bildbank/spraklekar-cucumber.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "farmer",
+        "second": "ferry",
+        "odd": "cucumber",
+        "same": "/f/",
+        "different": "/k/",
+        "answerExplanation": "Farmer and ferry begin with the /f/ sound. Cucumber begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-022",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "cupcake",
+      "options": [
+        "ghost",
+        "glasses",
+        "cupcake"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-022",
+      "answerExplanation": "Ghost and glasses begin with the /g/ sound. Cupcake begins with the /k/ sound.",
+      "spokenPrompt": "Ghost … Glasses … Cupcake. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "cupcake",
+        [
+          "ghost",
+          "glasses",
+          "cupcake"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-022",
+          "answerExplanation": "Ghost and glasses begin with the /g/ sound. Cupcake begins with the /k/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ghost",
+        "glasses",
+        "cupcake",
+        "/g/",
+        "/k/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /g/, /g/, /k/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "ghost": "src/assets/bornholmslek/bildbank/spraklekar-ghost.webp",
+        "glasses": "src/assets/bornholmslek/bildbank/spraklekar-glasses.webp",
+        "cupcake": "src/assets/bornholmslek/bildbank/spraklekar-cupcake.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "ghost",
+        "second": "glasses",
+        "odd": "cupcake",
+        "same": "/g/",
+        "different": "/k/",
+        "answerExplanation": "Ghost and glasses begin with the /g/ sound. Cupcake begins with the /k/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-023",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "dolphin",
+      "options": [
+        "hamster",
+        "handbag",
+        "dolphin"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-023",
+      "answerExplanation": "Hamster and handbag begin with the /h/ sound. Dolphin begins with the /d/ sound.",
+      "spokenPrompt": "Hamster … Handbag … Dolphin. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "dolphin",
+        [
+          "hamster",
+          "handbag",
+          "dolphin"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-023",
+          "answerExplanation": "Hamster and handbag begin with the /h/ sound. Dolphin begins with the /d/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hamster",
+        "handbag",
+        "dolphin",
+        "/h/",
+        "/d/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /h/, /h/, /d/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "hamster": "src/assets/bornholmslek/bildbank/spraklekar-hamster.webp",
+        "handbag": "src/assets/bornholmslek/bildbank/spraklekar-handbag.webp",
+        "dolphin": "src/assets/bornholmslek/bildbank/spraklekar-dolphin.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "hamster",
+        "second": "handbag",
+        "odd": "dolphin",
+        "same": "/h/",
+        "different": "/d/",
+        "answerExplanation": "Hamster and handbag begin with the /h/ sound. Dolphin begins with the /d/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-024",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "dove",
+      "options": [
+        "laptop",
+        "leaf",
+        "dove"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-024",
+      "answerExplanation": "Laptop and leaf begin with the /l/ sound. Dove begins with the /d/ sound.",
+      "spokenPrompt": "Laptop … Leaf … Dove. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "dove",
+        [
+          "laptop",
+          "leaf",
+          "dove"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-024",
+          "answerExplanation": "Laptop and leaf begin with the /l/ sound. Dove begins with the /d/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "laptop",
+        "leaf",
+        "dove",
+        "/l/",
+        "/d/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /l/, /l/, /d/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "laptop": "src/assets/bornholmslek/bildbank/spraklekar-laptop.webp",
+        "leaf": "src/assets/bornholmslek/bildbank/spraklekar-leaf.webp",
+        "dove": "src/assets/bornholmslek/bildbank/spraklekar-dove.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "laptop",
+        "second": "leaf",
+        "odd": "dove",
+        "same": "/l/",
+        "different": "/d/",
+        "answerExplanation": "Laptop and leaf begin with the /l/ sound. Dove begins with the /d/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-025",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "dragon",
+      "options": [
+        "man",
+        "melon",
+        "dragon"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-025",
+      "answerExplanation": "Man and melon begin with the /m/ sound. Dragon begins with the /d/ sound.",
+      "spokenPrompt": "Man … Melon … Dragon. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "dragon",
+        [
+          "man",
+          "melon",
+          "dragon"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-025",
+          "answerExplanation": "Man and melon begin with the /m/ sound. Dragon begins with the /d/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "man",
+        "melon",
+        "dragon",
+        "/m/",
+        "/d/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /m/, /m/, /d/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "man": "src/assets/bornholmslek/bildbank/spraklekar-man.webp",
+        "melon": "src/assets/bornholmslek/bildbank/spraklekar-melon.webp",
+        "dragon": "src/assets/bornholmslek/bildbank/spraklekar-dragon.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "man",
+        "second": "melon",
+        "odd": "dragon",
+        "same": "/m/",
+        "different": "/d/",
+        "answerExplanation": "Man and melon begin with the /m/ sound. Dragon begins with the /d/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-026",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "dress",
+      "options": [
+        "parrot",
+        "peacock",
+        "dress"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-026",
+      "answerExplanation": "Parrot and peacock begin with the /p/ sound. Dress begins with the /d/ sound.",
+      "spokenPrompt": "Parrot … Peacock … Dress. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "dress",
+        [
+          "parrot",
+          "peacock",
+          "dress"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-026",
+          "answerExplanation": "Parrot and peacock begin with the /p/ sound. Dress begins with the /d/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "parrot",
+        "peacock",
+        "dress",
+        "/p/",
+        "/d/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /p/, /p/, /d/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "parrot": "src/assets/bornholmslek/bildbank/spraklekar-parrot.webp",
+        "peacock": "src/assets/bornholmslek/bildbank/spraklekar-peacock.webp",
+        "dress": "src/assets/bornholmslek/bildbank/spraklekar-dress.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "parrot",
+        "second": "peacock",
+        "odd": "dress",
+        "same": "/p/",
+        "different": "/d/",
+        "answerExplanation": "Parrot and peacock begin with the /p/ sound. Dress begins with the /d/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-027",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "drum",
+      "options": [
+        "peach",
+        "pen",
+        "drum"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-027",
+      "answerExplanation": "Peach and pen begin with the /p/ sound. Drum begins with the /d/ sound.",
+      "spokenPrompt": "Peach … Pen … Drum. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "drum",
+        [
+          "peach",
+          "pen",
+          "drum"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-027",
+          "answerExplanation": "Peach and pen begin with the /p/ sound. Drum begins with the /d/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "peach",
+        "pen",
+        "drum",
+        "/p/",
+        "/d/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /p/, /p/, /d/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "peach": "src/assets/bornholmslek/bildbank/spraklekar-peach.webp",
+        "pen": "src/assets/bornholmslek/bildbank/spraklekar-pen.webp",
+        "drum": "src/assets/bornholmslek/bildbank/spraklekar-drum.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "peach",
+        "second": "pen",
+        "odd": "drum",
+        "same": "/p/",
+        "different": "/d/",
+        "answerExplanation": "Peach and pen begin with the /p/ sound. Drum begins with the /d/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-028",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "eagle",
+      "options": [
+        "radio",
+        "rain",
+        "eagle"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-028",
+      "answerExplanation": "Radio and rain begin with the /r/ sound. Eagle begins with the /iː/ sound.",
+      "spokenPrompt": "Radio … Rain … Eagle. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "eagle",
+        [
+          "radio",
+          "rain",
+          "eagle"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-028",
+          "answerExplanation": "Radio and rain begin with the /r/ sound. Eagle begins with the /iː/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "radio",
+        "rain",
+        "eagle",
+        "/r/",
+        "/iː/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /r/, /r/, /iː/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "radio": "src/assets/bornholmslek/bildbank/spraklekar-radio.webp",
+        "rain": "src/assets/bornholmslek/bildbank/spraklekar-rain.webp",
+        "eagle": "src/assets/bornholmslek/bildbank/spraklekar-eagle.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "radio",
+        "second": "rain",
+        "odd": "eagle",
+        "same": "/r/",
+        "different": "/iː/",
+        "answerExplanation": "Radio and rain begin with the /r/ sound. Eagle begins with the /iː/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-029",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "elephant",
+      "options": [
+        "scarf",
+        "school",
+        "elephant"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-029",
+      "answerExplanation": "Scarf and school begin with the /s/ sound. Elephant begins with the /ɛ/ sound.",
+      "spokenPrompt": "Scarf … School … Elephant. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "elephant",
+        [
+          "scarf",
+          "school",
+          "elephant"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-029",
+          "answerExplanation": "Scarf and school begin with the /s/ sound. Elephant begins with the /ɛ/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "scarf",
+        "school",
+        "elephant",
+        "/s/",
+        "/ɛ/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /s/, /s/, /ɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "scarf": "src/assets/bornholmslek/bildbank/spraklekar-scarf.webp",
+        "school": "src/assets/bornholmslek/bildbank/spraklekar-school.webp",
+        "elephant": "src/assets/bornholmslek/bildbank/spraklekar-elephant.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "scarf",
+        "second": "school",
+        "odd": "elephant",
+        "same": "/s/",
+        "different": "/ɛ/",
+        "answerExplanation": "Scarf and school begin with the /s/ sound. Elephant begins with the /ɛ/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-030",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "envelope",
+      "options": [
+        "teapot",
+        "telephone",
+        "envelope"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-030",
+      "answerExplanation": "Teapot and telephone begin with the /t/ sound. Envelope begins with the /ɛ/ sound.",
+      "spokenPrompt": "Teapot … Telephone … Envelope. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "envelope",
+        [
+          "teapot",
+          "telephone",
+          "envelope"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-030",
+          "answerExplanation": "Teapot and telephone begin with the /t/ sound. Envelope begins with the /ɛ/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "teapot",
+        "telephone",
+        "envelope",
+        "/t/",
+        "/ɛ/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /t/, /t/, /ɛ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "teapot": "src/assets/bornholmslek/bildbank/spraklekar-teapot.webp",
+        "telephone": "src/assets/bornholmslek/bildbank/spraklekar-phone.webp",
+        "envelope": "src/assets/bornholmslek/bildbank/spraklekar-envelope.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "teapot",
+        "second": "telephone",
+        "odd": "envelope",
+        "same": "/t/",
+        "different": "/ɛ/",
+        "answerExplanation": "Teapot and telephone begin with the /t/ sound. Envelope begins with the /ɛ/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-031",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "eye",
+      "options": [
+        "watch",
+        "whale",
+        "eye"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-031",
+      "answerExplanation": "Watch and whale begin with the /w/ sound. Eye begins with the /aɪ/ sound.",
+      "spokenPrompt": "Watch … Whale … Eye. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "eye",
+        [
+          "watch",
+          "whale",
+          "eye"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-031",
+          "answerExplanation": "Watch and whale begin with the /w/ sound. Eye begins with the /aɪ/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "watch",
+        "whale",
+        "eye",
+        "/w/",
+        "/aɪ/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /w/, /w/, /aɪ/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "watch": "src/assets/bornholmslek/bildbank/spraklekar-wristwatch.webp",
+        "whale": "src/assets/bornholmslek/bildbank/spraklekar-whale.webp",
+        "eye": "src/assets/bornholmslek/bildbank/spraklekar-eye.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "watch",
+        "second": "whale",
+        "odd": "eye",
+        "same": "/w/",
+        "different": "/aɪ/",
+        "answerExplanation": "Watch and whale begin with the /w/ sound. Eye begins with the /aɪ/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-032",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "fairy",
+      "options": [
+        "shell",
+        "shower",
+        "fairy"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-032",
+      "answerExplanation": "Shell and shower begin with the /ʃ/ sound. Fairy begins with the /f/ sound.",
+      "spokenPrompt": "Shell … Shower … Fairy. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "fairy",
+        [
+          "shell",
+          "shower",
+          "fairy"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-032",
+          "answerExplanation": "Shell and shower begin with the /ʃ/ sound. Fairy begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "shell",
+        "shower",
+        "fairy",
+        "/ʃ/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /ʃ/, /ʃ/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "shell": "src/assets/bornholmslek/bildbank/spraklekar-seashell.webp",
+        "shower": "src/assets/bornholmslek/bildbank/spraklekar-shower.webp",
+        "fairy": "src/assets/bornholmslek/bildbank/spraklekar-fairy.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "shell",
+        "second": "shower",
+        "odd": "fairy",
+        "same": "/ʃ/",
+        "different": "/f/",
+        "answerExplanation": "Shell and shower begin with the /ʃ/ sound. Fairy begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-033",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "farmer",
+      "options": [
+        "cherries",
+        "child",
+        "farmer"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-033",
+      "answerExplanation": "Cherries and child begin with the /tʃ/ sound. Farmer begins with the /f/ sound.",
+      "spokenPrompt": "Cherries … Child … Farmer. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "farmer",
+        [
+          "cherries",
+          "child",
+          "farmer"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-033",
+          "answerExplanation": "Cherries and child begin with the /tʃ/ sound. Farmer begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "cherries",
+        "child",
+        "farmer",
+        "/tʃ/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /tʃ/, /tʃ/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "cherries": "src/assets/bornholmslek/bildbank/spraklekar-cherries.webp",
+        "child": "src/assets/bornholmslek/bildbank/spraklekar-child.webp",
+        "farmer": "src/assets/bornholmslek/bildbank/spraklekar-farmer.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "cherries",
+        "second": "child",
+        "odd": "farmer",
+        "same": "/tʃ/",
+        "different": "/f/",
+        "answerExplanation": "Cherries and child begin with the /tʃ/ sound. Farmer begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-034",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "feather",
+      "options": [
+        "bed",
+        "bicycle",
+        "feather"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-034",
+      "answerExplanation": "Bed and bicycle begin with the /b/ sound. Feather begins with the /f/ sound.",
+      "spokenPrompt": "Bed … Bicycle … Feather. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "feather",
+        [
+          "bed",
+          "bicycle",
+          "feather"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-034",
+          "answerExplanation": "Bed and bicycle begin with the /b/ sound. Feather begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bed",
+        "bicycle",
+        "feather",
+        "/b/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /b/, /b/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "bed": "src/assets/bornholmslek/bildbank/spraklekar-bed.webp",
+        "bicycle": "src/assets/bornholmslek/bildbank/spraklekar-bicycle.webp",
+        "feather": "src/assets/bornholmslek/bildbank/spraklekar-crow-feather.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "bed",
+        "second": "bicycle",
+        "odd": "feather",
+        "same": "/b/",
+        "different": "/f/",
+        "answerExplanation": "Bed and bicycle begin with the /b/ sound. Feather begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-035",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "flamingo",
+      "options": [
+        "boat",
+        "box",
+        "flamingo"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-035",
+      "answerExplanation": "Boat and box begin with the /b/ sound. Flamingo begins with the /f/ sound.",
+      "spokenPrompt": "Boat … Box … Flamingo. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "flamingo",
+        [
+          "boat",
+          "box",
+          "flamingo"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-035",
+          "answerExplanation": "Boat and box begin with the /b/ sound. Flamingo begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "boat",
+        "box",
+        "flamingo",
+        "/b/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /b/, /b/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "boat": "src/assets/bornholmslek/bildbank/spraklekar-boat.webp",
+        "box": "src/assets/bornholmslek/bildbank/spraklekar-box.webp",
+        "flamingo": "src/assets/bornholmslek/bildbank/spraklekar-flamingo.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "boat",
+        "second": "box",
+        "odd": "flamingo",
+        "same": "/b/",
+        "different": "/f/",
+        "answerExplanation": "Boat and box begin with the /b/ sound. Flamingo begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-036",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "ferry",
+      "options": [
+        "cat",
+        "clock",
+        "ferry"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-036",
+      "answerExplanation": "Cat and clock begin with the /k/ sound. Ferry begins with the /f/ sound.",
+      "spokenPrompt": "Cat … Clock … Ferry. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "ferry",
+        [
+          "cat",
+          "clock",
+          "ferry"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-036",
+          "answerExplanation": "Cat and clock begin with the /k/ sound. Ferry begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "cat",
+        "clock",
+        "ferry",
+        "/k/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /k/, /k/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "cat": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "clock": "src/assets/bornholmslek/bildbank/spraklekar-clock.webp",
+        "ferry": "src/assets/bornholmslek/bildbank/spraklekar-ferry.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "cat",
+        "second": "clock",
+        "odd": "ferry",
+        "same": "/k/",
+        "different": "/f/",
+        "answerExplanation": "Cat and clock begin with the /k/ sound. Ferry begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-037",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "flute",
+      "options": [
+        "donkey",
+        "duck",
+        "flute"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-037",
+      "answerExplanation": "Donkey and duck begin with the /d/ sound. Flute begins with the /f/ sound.",
+      "spokenPrompt": "Donkey … Duck … Flute. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "flute",
+        [
+          "donkey",
+          "duck",
+          "flute"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-037",
+          "answerExplanation": "Donkey and duck begin with the /d/ sound. Flute begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "donkey",
+        "duck",
+        "flute",
+        "/d/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /d/, /d/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "donkey": "src/assets/bornholmslek/bildbank/spraklekar-donkey.webp",
+        "duck": "src/assets/bornholmslek/bildbank/spraklekar-duck.webp",
+        "flute": "src/assets/bornholmslek/bildbank/spraklekar-flute.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "donkey",
+        "second": "duck",
+        "odd": "flute",
+        "same": "/d/",
+        "different": "/f/",
+        "answerExplanation": "Donkey and duck begin with the /d/ sound. Flute begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-038",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "garlic",
+      "options": [
+        "fire",
+        "fly",
+        "garlic"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-038",
+      "answerExplanation": "Fire and fly begin with the /f/ sound. Garlic begins with the /g/ sound.",
+      "spokenPrompt": "Fire … Fly … Garlic. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "garlic",
+        [
+          "fire",
+          "fly",
+          "garlic"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-038",
+          "answerExplanation": "Fire and fly begin with the /f/ sound. Garlic begins with the /g/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fire",
+        "fly",
+        "garlic",
+        "/f/",
+        "/g/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /f/, /f/, /g/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "fire": "src/assets/bornholmslek/bildbank/spraklekar-fire.webp",
+        "fly": "src/assets/bornholmslek/bildbank/spraklekar-housefly.webp",
+        "garlic": "src/assets/bornholmslek/bildbank/spraklekar-garlic.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "fire",
+        "second": "fly",
+        "odd": "garlic",
+        "same": "/f/",
+        "different": "/g/",
+        "answerExplanation": "Fire and fly begin with the /f/ sound. Garlic begins with the /g/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-039",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "fog",
+      "options": [
+        "gloves",
+        "goat",
+        "fog"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-039",
+      "answerExplanation": "Gloves and goat begin with the /g/ sound. Fog begins with the /f/ sound.",
+      "spokenPrompt": "Gloves … Goat … Fog. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "fog",
+        [
+          "gloves",
+          "goat",
+          "fog"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-039",
+          "answerExplanation": "Gloves and goat begin with the /g/ sound. Fog begins with the /f/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "gloves",
+        "goat",
+        "fog",
+        "/g/",
+        "/f/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /g/, /g/, /f/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "gloves": "src/assets/bornholmslek/bildbank/spraklekar-gloves.webp",
+        "goat": "src/assets/bornholmslek/bildbank/spraklekar-goat.webp",
+        "fog": "src/assets/bornholmslek/bildbank/spraklekar-fog.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "gloves",
+        "second": "goat",
+        "odd": "fog",
+        "same": "/g/",
+        "different": "/f/",
+        "answerExplanation": "Gloves and goat begin with the /g/ sound. Fog begins with the /f/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-040",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "ghost",
+      "options": [
+        "hedgehog",
+        "hippopotamus",
+        "ghost"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-040",
+      "answerExplanation": "Hedgehog and hippopotamus begin with the /h/ sound. Ghost begins with the /g/ sound.",
+      "spokenPrompt": "Hedgehog … Hippopotamus … Ghost. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "ghost",
+        [
+          "hedgehog",
+          "hippopotamus",
+          "ghost"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-040",
+          "answerExplanation": "Hedgehog and hippopotamus begin with the /h/ sound. Ghost begins with the /g/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "hedgehog",
+        "hippopotamus",
+        "ghost",
+        "/h/",
+        "/g/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /h/, /h/, /g/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "hedgehog": "src/assets/bornholmslek/bildbank/spraklekar-hedgehog.webp",
+        "hippopotamus": "src/assets/bornholmslek/bildbank/spraklekar-hippopotamus.webp",
+        "ghost": "src/assets/bornholmslek/bildbank/spraklekar-ghost.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "hedgehog",
+        "second": "hippopotamus",
+        "odd": "ghost",
+        "same": "/h/",
+        "different": "/g/",
+        "answerExplanation": "Hedgehog and hippopotamus begin with the /h/ sound. Ghost begins with the /g/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-041",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "girl",
+      "options": [
+        "lemon",
+        "leopard",
+        "girl"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-041",
+      "answerExplanation": "Lemon and leopard begin with the /l/ sound. Girl begins with the /g/ sound.",
+      "spokenPrompt": "Lemon … Leopard … Girl. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "girl",
+        [
+          "lemon",
+          "leopard",
+          "girl"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-041",
+          "answerExplanation": "Lemon and leopard begin with the /l/ sound. Girl begins with the /g/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "lemon",
+        "leopard",
+        "girl",
+        "/l/",
+        "/g/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /l/, /l/, /g/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "lemon": "src/assets/bornholmslek/bildbank/spraklekar-lemon.webp",
+        "leopard": "src/assets/bornholmslek/bildbank/spraklekar-leopard.webp",
+        "girl": "src/assets/bornholmslek/bildbank/spraklekar-girl.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "lemon",
+        "second": "leopard",
+        "odd": "girl",
+        "same": "/l/",
+        "different": "/g/",
+        "answerExplanation": "Lemon and leopard begin with the /l/ sound. Girl begins with the /g/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-042",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "gloves",
+      "options": [
+        "mirror",
+        "moose",
+        "gloves"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-042",
+      "answerExplanation": "Mirror and moose begin with the /m/ sound. Gloves begins with the /g/ sound.",
+      "spokenPrompt": "Mirror … Moose … Gloves. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "gloves",
+        [
+          "mirror",
+          "moose",
+          "gloves"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-042",
+          "answerExplanation": "Mirror and moose begin with the /m/ sound. Gloves begins with the /g/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "mirror",
+        "moose",
+        "gloves",
+        "/m/",
+        "/g/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /m/, /m/, /g/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "mirror": "src/assets/bornholmslek/bildbank/spraklekar-mirror.webp",
+        "moose": "src/assets/bornholmslek/bildbank/spraklekar-moose.webp",
+        "gloves": "src/assets/bornholmslek/bildbank/spraklekar-gloves.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "mirror",
+        "second": "moose",
+        "odd": "gloves",
+        "same": "/m/",
+        "different": "/g/",
+        "answerExplanation": "Mirror and moose begin with the /m/ sound. Gloves begins with the /g/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-043",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "goose",
+      "options": [
+        "pear",
+        "pencil",
+        "goose"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-043",
+      "answerExplanation": "Pear and pencil begin with the /p/ sound. Goose begins with the /g/ sound.",
+      "spokenPrompt": "Pear … Pencil … Goose. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "goose",
+        [
+          "pear",
+          "pencil",
+          "goose"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-043",
+          "answerExplanation": "Pear and pencil begin with the /p/ sound. Goose begins with the /g/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "pear",
+        "pencil",
+        "goose",
+        "/p/",
+        "/g/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /p/, /p/, /g/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "pear": "src/assets/bornholmslek/bildbank/spraklekar-pear.webp",
+        "pencil": "src/assets/bornholmslek/bildbank/spraklekar-pencil.webp",
+        "goose": "src/assets/bornholmslek/bildbank/spraklekar-goose.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "pear",
+        "second": "pencil",
+        "odd": "goose",
+        "same": "/p/",
+        "different": "/g/",
+        "answerExplanation": "Pear and pencil begin with the /p/ sound. Goose begins with the /g/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-044",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "gorilla",
+      "options": [
+        "penguin",
+        "pig",
+        "gorilla"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-044",
+      "answerExplanation": "Penguin and pig begin with the /p/ sound. Gorilla begins with the /g/ sound.",
+      "spokenPrompt": "Penguin … Pig … Gorilla. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "gorilla",
+        [
+          "penguin",
+          "pig",
+          "gorilla"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-044",
+          "answerExplanation": "Penguin and pig begin with the /p/ sound. Gorilla begins with the /g/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "penguin",
+        "pig",
+        "gorilla",
+        "/p/",
+        "/g/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /p/, /p/, /g/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "penguin": "src/assets/bornholmslek/bildbank/spraklekar-penguin.webp",
+        "pig": "src/assets/bornholmslek/bildbank/spraklekar-pig.webp",
+        "gorilla": "src/assets/bornholmslek/bildbank/spraklekar-gorilla.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "penguin",
+        "second": "pig",
+        "odd": "gorilla",
+        "same": "/p/",
+        "different": "/g/",
+        "answerExplanation": "Penguin and pig begin with the /p/ sound. Gorilla begins with the /g/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-045",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "guitar",
+      "options": [
+        "rainbow",
+        "rat",
+        "guitar"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-045",
+      "answerExplanation": "Rainbow and rat begin with the /r/ sound. Guitar begins with the /g/ sound.",
+      "spokenPrompt": "Rainbow … Rat … Guitar. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "guitar",
+        [
+          "rainbow",
+          "rat",
+          "guitar"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-045",
+          "answerExplanation": "Rainbow and rat begin with the /r/ sound. Guitar begins with the /g/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "rainbow",
+        "rat",
+        "guitar",
+        "/r/",
+        "/g/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /r/, /r/, /g/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "rainbow": "src/assets/bornholmslek/bildbank/spraklekar-rainbow.webp",
+        "rat": "src/assets/bornholmslek/bildbank/spraklekar-rat.webp",
+        "guitar": "src/assets/bornholmslek/bildbank/spraklekar-guitar.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "rainbow",
+        "second": "rat",
+        "odd": "guitar",
+        "same": "/r/",
+        "different": "/g/",
+        "answerExplanation": "Rainbow and rat begin with the /r/ sound. Guitar begins with the /g/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-046",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "hamster",
+      "options": [
+        "scissors",
+        "scorpion",
+        "hamster"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-046",
+      "answerExplanation": "Scissors and scorpion begin with the /s/ sound. Hamster begins with the /h/ sound.",
+      "spokenPrompt": "Scissors … Scorpion … Hamster. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "hamster",
+        [
+          "scissors",
+          "scorpion",
+          "hamster"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-046",
+          "answerExplanation": "Scissors and scorpion begin with the /s/ sound. Hamster begins with the /h/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "scissors",
+        "scorpion",
+        "hamster",
+        "/s/",
+        "/h/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /s/, /s/, /h/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "scissors": "src/assets/bornholmslek/bildbank/spraklekar-paper-scissors.webp",
+        "scorpion": "src/assets/bornholmslek/bildbank/spraklekar-scorpion.webp",
+        "hamster": "src/assets/bornholmslek/bildbank/spraklekar-hamster.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "scissors",
+        "second": "scorpion",
+        "odd": "hamster",
+        "same": "/s/",
+        "different": "/h/",
+        "answerExplanation": "Scissors and scorpion begin with the /s/ sound. Hamster begins with the /h/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-047",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "handbag",
+      "options": [
+        "telescope",
+        "tent",
+        "handbag"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-047",
+      "answerExplanation": "Telescope and tent begin with the /t/ sound. Handbag begins with the /h/ sound.",
+      "spokenPrompt": "Telescope … Tent … Handbag. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "handbag",
+        [
+          "telescope",
+          "tent",
+          "handbag"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-047",
+          "answerExplanation": "Telescope and tent begin with the /t/ sound. Handbag begins with the /h/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "telescope",
+        "tent",
+        "handbag",
+        "/t/",
+        "/h/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /t/, /t/, /h/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "telescope": "src/assets/bornholmslek/bildbank/spraklekar-telescope.webp",
+        "tent": "src/assets/bornholmslek/bildbank/spraklekar-tent.webp",
+        "handbag": "src/assets/bornholmslek/bildbank/spraklekar-handbag.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "telescope",
+        "second": "tent",
+        "odd": "handbag",
+        "same": "/t/",
+        "different": "/h/",
+        "answerExplanation": "Telescope and tent begin with the /t/ sound. Handbag begins with the /h/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-048",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "hedgehog",
+      "options": [
+        "wheel",
+        "window",
+        "hedgehog"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-048",
+      "answerExplanation": "Wheel and window begin with the /w/ sound. Hedgehog begins with the /h/ sound.",
+      "spokenPrompt": "Wheel … Window … Hedgehog. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "hedgehog",
+        [
+          "wheel",
+          "window",
+          "hedgehog"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-048",
+          "answerExplanation": "Wheel and window begin with the /w/ sound. Hedgehog begins with the /h/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "wheel",
+        "window",
+        "hedgehog",
+        "/w/",
+        "/h/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /w/, /w/, /h/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "wheel": "src/assets/bornholmslek/bildbank/spraklekar-wheel.webp",
+        "window": "src/assets/bornholmslek/bildbank/spraklekar-window.webp",
+        "hedgehog": "src/assets/bornholmslek/bildbank/spraklekar-hedgehog.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "wheel",
+        "second": "window",
+        "odd": "hedgehog",
+        "same": "/w/",
+        "different": "/h/",
+        "answerExplanation": "Wheel and window begin with the /w/ sound. Hedgehog begins with the /h/ sound."
+      }
+    },
+    {
+      "id": "en-odd-onset-final-049",
+      "operation": "add",
+      "mode": "oddOnset",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "oddOnset",
+      "previous": null,
+      "question": "Which word begins with a different sound?",
+      "answer": "helicopter",
+      "options": [
+        "ship",
+        "shower",
+        "helicopter"
+      ],
+      "correctIndex": 2,
+      "stage": "oddOnset",
+      "oralTaskId": "en-odd-onset-final-049",
+      "answerExplanation": "Ship and shower begin with the /ʃ/ sound. Helicopter begins with the /h/ sound.",
+      "spokenPrompt": "Ship … Shower … Helicopter. Which word begins with a different sound?",
+      "round": [
+        "Which word begins with a different sound?",
+        "helicopter",
+        [
+          "ship",
+          "shower",
+          "helicopter"
+        ],
+        {
+          "stage": "oddOnset",
+          "oralTaskId": "en-odd-onset-final-049",
+          "answerExplanation": "Ship and shower begin with the /ʃ/ sound. Helicopter begins with the /h/ sound."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ship",
+        "shower",
+        "helicopter",
+        "/ʃ/",
+        "/h/"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard UK English initial phonemes /ʃ/, /ʃ/, /h/.",
+        "nativeSpeechApproved": false,
+        "ttsVerified": false,
+        "actualAudioVerified": false
+      },
+      "pictureEvidence": {
+        "ship": "src/assets/bornholmslek/bildbank/spraklekar-ship.webp",
+        "shower": "src/assets/bornholmslek/bildbank/spraklekar-shower.webp",
+        "helicopter": "src/assets/bornholmslek/bildbank/spraklekar-helicopter.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New matching pair and unordered trio; exactly one odd initial phoneme, distinct mapped pictures, answer cap checked.",
+      "status": "UTKAST",
+      "next": {
+        "first": "ship",
+        "second": "shower",
+        "odd": "helicopter",
+        "same": "/ʃ/",
+        "different": "/h/",
+        "answerExplanation": "Ship and shower begin with the /ʃ/ sound. Helicopter begins with the /h/ sound."
+      }
+    }
+  ]
+}
