@@ -8,10 +8,12 @@ import { LocalSoundDemo } from './WordGameDemo';
 
 type View = { kind: 'home' } | { kind: 'whole' } | { kind: 'read' | 'film'; page: AboutPage } | { kind: 'big'; page: AboutPage; step: number };
 export type AboutStart = 'game' | 'soundPlay' | 'beginner' | 'sign';
-/** The film about teacher mode is made in both languages. The film about the game is in Swedish. */
+/** The films about the game and about teacher mode are made in both languages. */
 const filmFor = (page: AboutPage, language: AboutLanguage) =>
-  page === 'game' ? 'blomkampen-demo.mp4' : page === 'teacher' ? `lararfilm-${language}.mp4` : undefined;
-const filmLength = (page: AboutPage, language: AboutLanguage) => page !== 'teacher' ? '0:30' : language === 'sv' ? '2:42' : '2:35';
+  page === 'game' ? `sa-spelar-du-${language}.mp4` : page === 'teacher' ? `lararfilm-${language}.mp4` : undefined;
+const filmLength = (page: AboutPage, language: AboutLanguage) => ({
+  game: { sv: '0:22', en: '0:19' }, teacher: { sv: '2:42', en: '2:35' },
+} as Partial<Record<AboutPage, Record<AboutLanguage, string>>>)[page]?.[language] ?? '0:30';
 
 /** "Om spelet" in Swedish and English: cards, illustrated steps and one step at a time for a big screen. */
 export default function AboutHub({ language, canTeach, teacherLink, onStart, onClose, onCloseAutoFocus }: {
@@ -125,7 +127,6 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
           {film
             ? <video controls autoPlay playsInline preload="metadata" aria-label={title}><source src={import.meta.env.BASE_URL + film} type="video/mp4" /></video>
             : <LocalSoundDemo language={language} />}
-          {view.page === 'game' && t.filmNote && <p>{t.filmNote}</p>}
         </div>}
 
         {view.kind === 'big' && <div className="about-big">
