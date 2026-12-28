@@ -1,3 +1,4 @@
+import {latestClue} from './readClues';
 import {it,expect} from 'vitest';
 import source from '../../content/source/norwegian-bokmal-49.json';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
@@ -42,8 +43,8 @@ it('resolves all 261 reviewed source meanings to unique existing Bokmål entries
  for(const row of links.entries){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;
   expect(e.acceptedAnswers[0]).toBe(row.expectedAnswer);expect(e.conceptId).toBe(row.expectedConceptId);
-  expect(e.hint).toBe(formatEntryHint(row.expectedHint,e,e.language));
-  expect(e.vagueHint).toBe(formatEntryHint(row.expectedVagueHint,e,e.language));
+  expect(e.hint).toBe(latestClue(e,'hint',formatEntryHint(row.expectedHint,e,e.language)));
+  expect(e.vagueHint).toBe(latestClue(e,'vagueHint',formatEntryHint(row.expectedVagueHint,e,e.language)));
   const target=equivalentEntry(publishedCatalog,e,'nb')!;expect(target.entryId).toBe(row.targetEntryId);
   expect(target.acceptedAnswers[0]).toBe(row.expectedTargetAnswer);
   expect(exerciseHint(publishedCatalog,e,'nb')).toEqual({hint:target.hint,vagueHint:target.vagueHint});
