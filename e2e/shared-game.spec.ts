@@ -4,7 +4,7 @@ import {chooseCategory,expectWon,openDifficulty,shownClue,startChosenTraining} f
 const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
 const languages=[
  {lang:'sv',name:'Svenska',title:'BLOMKAMPEN',entry:'legacy.sv.0000',answer:'KATT',next:'Nytt ord',word:'Ord på:',hint:'Ledtråd på:'},
- {lang:'en',name:'English',title:'BLOOMBATTLE',entry:'legacy.en.0000',answer:'CAT',next:'New word',word:'Word in:',hint:'Hint in:'},
+ {lang:'en',name:'English (UK)',title:'BLOOMBATTLE',entry:'legacy.en.0000',answer:'CAT',next:'New word',word:'Word in:',hint:'Hint in:'},
  {lang:'sr',name:'Српски',title:'БЛОМКАМПЕН',entry:'legacy.sr.0000',answer:'МАЧКА',next:'Нова реч',word:'Реч на:',hint:'Наговештај на:'},
  {lang:'de',name:'Deutsch',title:'BLUMENDUELL',entry:'core.cat.de',answer:'KATZE',next:'Neues Wort',word:'Wort auf:',hint:'Hinweis auf:'},
  {lang:'es',name:'Español',title:'RETO FLORAL',entry:'core.cat.es',answer:'GATO',next:'Nueva palabra',word:'Palabra en:',hint:'Pista en:'},
