@@ -182,8 +182,8 @@ const copy = {
     "Coller des mots",
   ],
   format: [
-    "Ett ord per rad. Egen ledtråd eller översättning kan stå efter =, semikolon eller tabb.",
-    "One word per line. Add your clue or translation after =, a semicolon or a tab.",
+    "Ett ord per rad. Skriv din ledtråd efter =. Vill du ha en vag också skriver du den efter |, till exempel: snö = Vitt som faller på vintern | Man kan bygga en gubbe av den",
+    "One word per line. Write your clue after =. For a vague clue too, write it after |, for example: snow = White and cold, it falls in winter | You can build a man out of it",
     "Једна реч по реду. Наговештај или превод додај после =, тачке и запете или табулатора.",
     "Ein Wort pro Zeile. Eigener Hinweis oder Übersetzung nach =, Semikolon oder Tabulator.",
     "Una palabra por línea. Añade una pista o traducción tras =, punto y coma o tabulación.",

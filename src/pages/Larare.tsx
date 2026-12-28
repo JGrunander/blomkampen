@@ -42,6 +42,7 @@ import {
   catalogWord,
   completeTeacherWord,
   findTeacherWords,
+  isReadyMade,
   teacherCatalogEntries,
 } from "@/utils/teacherCatalog";
 import { LAUNCH_PATH, isLaunchTeacher, teacherReturnPath } from "@/utils/launchEdition";
@@ -108,6 +109,7 @@ export default function Larare() {
     [panel, setPanel] = useState<"own" | "paste" | null>(null),
     [ownWord, setOwnWord] = useState(""),
     [ownClue, setOwnClue] = useState(""),
+    [ownVague, setOwnVague] = useState(""),
     [sharing, setSharing] = useState(false),
     [exerciseLang, setExerciseLang] = useState<ContentLanguage>(ui),
     [attempted, setAttempted] = useState(false);
@@ -298,9 +300,10 @@ export default function Larare() {
   }
   function addOwn() {
     if (!ownWord.trim()) return;
-    add([{ word: ownWord.trim(), ...(ownClue.trim() ? { hint: ownClue.trim() } : {}) }]);
+    add([{ word: ownWord.trim(), ...(ownClue.trim() ? { hint: ownClue.trim(), ...(ownVague.trim() ? { vagueHint: ownVague.trim() } : {}) } : {}) }]);
     setOwnWord("");
     setOwnClue("");
+    setOwnVague("");
   }
   function update(i: number, change: Partial<WordlistEntry>) {
     setEntries((prev) =>
@@ -495,6 +498,7 @@ export default function Larare() {
                 <form className="teacher-own" onSubmit={(e) => { e.preventDefault(); addOwn(); }}>
                   <label><span>{t("word")}</span><input autoFocus lang={lang} value={ownWord} maxLength={80} onChange={(e) => setOwnWord(e.target.value)} /></label>
                   <label><span>{say("Din ledtråd", "Your clue")}</span><input lang={hintLang} value={ownClue} maxLength={300} onChange={(e) => setOwnClue(e.target.value)} /></label>
+                  <label><span>{say("En vag ledtråd också (valfritt)", "A vague clue too (optional)")}</span><input lang={hintLang} value={ownVague} maxLength={300} disabled={!ownClue.trim()} onChange={(e) => setOwnVague(e.target.value)} /></label>
                   <button type="submit" className="teacher-button teacher-small" disabled={!ownWord.trim()}>{say("Lägg till ordet", "Add the word")}</button>
                 </form>
               )}
@@ -526,7 +530,7 @@ export default function Larare() {
                   const choice = chosenClue(w, { hintDifficulty });
                   return (
                     <li key={i}>
-                      {hasTwoClues(w) ? <>
+                      {hasTwoClues(w) && isReadyMade(w, hintLang) ? <>
                         <strong lang={lang}>{w.word}</strong>
                         <div className="teacher-clue">
                           <ClueSwitch sv={swedish} name={`clue-${i}`} label={t("hint") + ": " + w.word} value={choice} onChange={(clue) => update(i, { clue })} />
@@ -540,10 +544,16 @@ export default function Larare() {
                             onBlur={() => update(i, completeTeacherWord(w, lang, hintLang))} />
                         </label>
                         <div className="teacher-clue">
-                          <label><span>{say("Din ledtråd", "Your clue")}</span>
+                          {hasTwoClues(w) && <ClueSwitch sv={swedish} name={`clue-${i}`} label={t("hint") + ": " + w.word} value={choice} onChange={(clue) => update(i, { clue })} />}
+                          <label><span>{w.vagueHint === undefined ? say("Din ledtråd", "Your clue") : say("Lätt ledtråd", "Easy clue")}</span>
                             <input lang={hintLang} value={w.hint ?? ""} maxLength={300} aria-invalid={attempted && entryIssue(w, lang) === "hint"}
-                              onChange={(e) => update(i, { hint: e.target.value, vagueHint: undefined, clue: undefined })} />
+                              onChange={(e) => update(i, { hint: e.target.value })} />
                           </label>
+                          {w.vagueHint === undefined
+                            ? <button type="button" className="teacher-add-clue" onClick={() => update(i, { vagueHint: "" })}>＋ {say("Lägg till en vag ledtråd", "Add a vague clue")}</button>
+                            : <label><span>{say("Vag ledtråd", "Vague clue")}</span>
+                              <input lang={hintLang} value={w.vagueHint} maxLength={300} onChange={(e) => update(i, { vagueHint: e.target.value })} />
+                            </label>}
                           {lang === "ja" && <label><span>{t("reading")}</span>
                             <input lang="ja" value={w.answer ?? ""} maxLength={80} onChange={(e) => update(i, { answer: e.target.value })} />
                           </label>}
@@ -571,34 +581,47 @@ export default function Larare() {
         {view === "edit" && step === 2 && (
           <section>
             {stepRow(2)}
-            <div className="teacher-card teacher-rules">
-              <h2>{say("Regler", "Rules")}</h2>
-              {/* The same two choices as in the share box (owner decision 27 December). */}
-              <label><span>{t("wrongGuesses")}</span>
-                <select value={withoutFailure ? "none" : maxWrongGuesses}
-                  onChange={(event) => { setWithoutFailure(event.target.value === "none"); if (event.target.value !== "none") setMaxWrongGuesses(Number(event.target.value)); }}>
-                  <option value="none">{say("Räkna inte fel", "Do not count")}</option>
-                  {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
-                </select>
-              </label>
-              {entries.some(hasTwoClues) && <div className="teacher-rule">
-                <span><strong>{say("Ledtrådar för alla färdiga ord", "Clues for all ready-made words")}</strong>
-                  <small>{say("Blandat: slumpen väljer en lätt eller vag ledtråd varje gång ordet kommer.", "Mixed: chance picks an easy or a vague clue each time the word comes up.")}</small>
-                  {new Set(entries.filter(hasTwoClues).map((w) => chosenClue(w, { hintDifficulty }))).size > 1 && <small>{say("Du har valt olika för olika ord. Ett nytt val här gäller alla.", "You have chosen differently for some words. A new choice here applies to all.")}</small>}</span>
-                <ClueSwitch sv={swedish} name="clue-all" label={say("Ledtrådar för alla färdiga ord", "Clues for all ready-made words")} value={hintDifficulty}
-                  onChange={(clue) => { setHintDifficulty(clue); setEntries((prev) => prev.map((w) => ({ ...w, clue: undefined }))); }} />
-              </div>}
-              <label><span>{say("Visa en bokstav", "Show a letter")}
-                <small>{say("Hjälp som erbjuds när blomman har två blad kvar.", "Help that is offered when the flower has two petals left.")}</small></span>
-                <input type="checkbox" role="switch" checked={letterHelp} onChange={(event) => setLetterHelp(event.target.checked)} />
-              </label>
-              <label><span>{say("Visa en siluett", "Show a silhouette")}
-                <small>{say("Hjälp på sista bladet, för ord som har en siluett.", "Help on the last petal, for words that have a silhouette.")}</small></span>
-                <input type="checkbox" role="switch" checked={silhouetteHelp} onChange={(event) => setSilhouetteHelp(event.target.checked)} />
-              </label>
-              <label><span>{say("Låt eleven ändra inställningarna", "Let the pupil change the settings")}</span>
-                <input type="checkbox" checked={allowDifficultyChange} onChange={(event) => setAllowDifficultyChange(event.target.checked)} />
-              </label>
+            <div className="teacher-rules">
+              {entries.some(hasTwoClues) && <fieldset className="teacher-group">
+                <legend><span aria-hidden="true">💡 </span>{say("Ledtrådar", "Clues")}</legend>
+                <div className="teacher-rule">
+                  <span><strong>{say("För alla ord med två ledtrådar", "For all words with two clues")}</strong>
+                    <small>{say({ easy: "Eleven får alltid den lätta ledtråden.", hard: "Eleven får alltid den vaga ledtråden.", random: "Slumpen väljer lätt eller vag varje gång ordet kommer." }[hintDifficulty],
+                      { easy: "Pupils always get the easy clue.", hard: "Pupils always get the vague clue.", random: "Chance picks easy or vague each time the word comes up." }[hintDifficulty])}</small>
+                    {new Set(entries.filter(hasTwoClues).map((w) => chosenClue(w, { hintDifficulty }))).size > 1 && <small><b>{say("Du har valt olika för olika ord. Ett nytt val här gäller alla.", "You have chosen differently for some words. A new choice here applies to all.")}</b></small>}</span>
+                  <ClueSwitch sv={swedish} name="clue-all" label={say("Ledtrådar för alla ord", "Clues for all words")} value={hintDifficulty}
+                    onChange={(clue) => { setHintDifficulty(clue); setEntries((prev) => prev.map((w) => ({ ...w, clue: undefined }))); }} />
+                </div>
+              </fieldset>}
+              <fieldset className="teacher-group teacher-help">
+                <legend><span aria-hidden="true">🌼 </span>{say("Fel och hjälp", "Mistakes and help")}</legend>
+                <label><span>{t("wrongGuesses")}</span>
+                  <select value={withoutFailure ? "none" : maxWrongGuesses}
+                    onChange={(event) => { setWithoutFailure(event.target.value === "none"); if (event.target.value !== "none") setMaxWrongGuesses(Number(event.target.value)); }}>
+                    <option value="none">{say("Räkna inte fel", "Do not count")}</option>
+                    {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+                  </select>
+                </label>
+                {!withoutFailure && ([
+                  [say("Visa en bokstav", "Show a letter"), say("När blomman har två blad kvar", "When the flower has two petals left"), letterHelp, setLetterHelp],
+                  [say("Visa en siluett", "Show a silhouette"), say("På sista bladet, för ord som har en siluett", "On the last petal, for words that have a silhouette"), silhouetteHelp, setSilhouetteHelp],
+                ] as const).map(([label, when, on, set]) => (
+                  <label key={label}><span>{label}<small>{when}</small></span>
+                    <span className="teacher-onoff"><b aria-hidden="true">{on ? say("På", "On") : say("Av", "Off")}</b>
+                      <input type="checkbox" role="switch" checked={on} onChange={(event) => set(event.target.checked)} /></span>
+                  </label>
+                ))}
+              </fieldset>
+              {/* One lock for everything, as in the share box (owner decision 27 December). */}
+              <fieldset className="teacher-group teacher-lock">
+                <legend><span aria-hidden="true">🔒 </span>{say("Vem bestämmer?", "Who decides?")}</legend>
+                {([
+                  [false, say("Låst", "Locked"), say("Alla elever spelar precis som du har valt.", "Every pupil plays exactly as you have chosen.")],
+                  [true, say("Eleven får ändra", "Pupils may change"), say("Eleven kan själv ändra svårigheten.", "Pupils can change the difficulty themselves.")],
+                ] as const).map(([value, label, help]) => (
+                  <label key={label}><input type="radio" name="lock" checked={allowDifficultyChange === value} onChange={() => setAllowDifficultyChange(value)} /><span><strong>{label}</strong><small>{help}</small></span></label>
+                ))}
+              </fieldset>
             </div>
             <div className="teacher-bar">
               <button type="button" className="teacher-button teacher-quiet" onClick={() => setStep(1)}>‹ {say("Tillbaka", "Back")}</button>

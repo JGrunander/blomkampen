@@ -163,6 +163,11 @@ export const deleteWordlist = (id: string): Wordlist[] => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
   return all;
 };
+/** "easy | vague": the second clue is optional. */
+const clueParts = (text = ""): Pick<WordlistEntry, "hint" | "vagueHint"> => {
+  const [hint, vagueHint] = text.split("|").map((part) => part.trim());
+  return { ...(hint ? { hint } : {}), ...(hint && vagueHint ? { vagueHint } : {}) };
+};
 export function parseWordlistText(text: string): WordlistEntry[] {
   const lines = text
     .split(/\r?\n/)
@@ -180,7 +185,7 @@ export function parseWordlistText(text: string): WordlistEntry[] {
       const m = line.match(/^(.*?)\s*(?:=|\t|;|,|\s[-–]\s)\s*(.*)$/);
       return {
         word: (m ? m[1] : line).trim(),
-        ...(m?.[2]?.trim() ? { hint: m[2].trim() } : {}),
+        ...clueParts(m?.[2]),
       };
     })
     .filter((w) => w.word);

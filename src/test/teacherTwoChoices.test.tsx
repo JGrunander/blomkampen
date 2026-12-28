@@ -19,8 +19,9 @@ it("teacher mode has the same two choices as the share box", () => {
   // The rules are the second of three steps (owner's yes 28 December 2026).
   addOwnWord("sol", "Vitt som faller på vintern");
   fireEvent.click(screen.getByTestId("teacher-next"));
-  expect(screen.getAllByRole("checkbox")).toHaveLength(1);
-  expect(screen.getByRole("checkbox", { name: /Låt eleven ändra inställningarna|Let the pupil change the settings/ })).not.toBeChecked();
+  // The settings are locked until the teacher says that the pupil may change them.
+  expect(screen.getByRole("radio", { name: /^(Låst|Locked)/ })).toBeChecked();
+  expect(screen.getByRole("radio", { name: /Eleven får ändra|Pupils may change/ })).not.toBeChecked();
   const mistakes = screen.getByRole("combobox", { name: /Tillåtna felsvar|Wrong guesses/ });
   expect(mistakes).toHaveValue("6");
   fireEvent.change(mistakes, { target: { value: "none" } });
@@ -75,4 +76,19 @@ it("a language activity can be shared from teacher mode", () => {
   const dialog = screen.getByRole("dialog");
   expect(dialog.querySelector(".category-picker-apply")).toBeNull();
   expect(within(dialog).getByRole("button", { name: /Dela övningen|Share the exercise/ })).toHaveAttribute("aria-expanded", "true");
+});
+
+it("a word of your own can have two clues, just like the ready-made words", () => {
+  localStorage.setItem("blomkampen.menuLanguage", "sv");
+  render(<MemoryRouter initialEntries={["/larare?lang=sv"]}><Larare /></MemoryRouter>);
+  fireEvent.click(screen.getByRole("button", { name: "Skapa ordlista" }));
+  addOwnWord("snö", "Vitt som faller på vintern");
+  expect(screen.queryByRole("radiogroup")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: /Lägg till en vag ledtråd/ }));
+  fireEvent.change(screen.getByLabelText("Vag ledtråd"), { target: { value: "Man kan bygga en gubbe av den" } });
+  fireEvent.click(within(screen.getByRole("radiogroup")).getByRole("radio", { name: "Blandat" }));
+  expect(screen.getByLabelText("Lätt ledtråd")).toHaveValue("Vitt som faller på vintern");
+  fireEvent.click(screen.getByTestId("teacher-next"));
+  expect(JSON.parse(localStorage.getItem("blomkampen.teacher.wordlists")!)[0].words[0]).toMatchObject({ clue: "random", vagueHint: "Man kan bygga en gubbe av den" });
+  localStorage.removeItem("blomkampen.menuLanguage");
 });

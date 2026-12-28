@@ -43,6 +43,13 @@ export function catalogWord(
     sourceEntryId: entry.entryId,
   };
 }
+/** A ready-made word still has the clues of the word bank. With other clues it is the teacher's own. */
+export function isReadyMade(word: WordlistEntry, hintLang: ContentLanguage) {
+  const entry = word.sourceEntryId && publishedCatalog.entries.find((e) => e.entryId === word.sourceEntryId);
+  if (!entry) return false;
+  const found = catalogWord(entry, hintLang);
+  return found.hint === word.hint && found.vagueHint === word.vagueHint;
+}
 /** The picture of a word that has only one meaning in the word bank. */
 export const silhouetteForWord = (word: string, lang: ContentLanguage) => {
   const matches = findTeacherWords(word, lang);

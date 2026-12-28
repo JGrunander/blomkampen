@@ -92,6 +92,10 @@ describe("anonymous teacher vocabulary", () => {
       },
     );
   }
+  it("reads a second, vague clue from a pasted list", () => {
+    expect(parseWordlistText("snö = Vitt på vintern | Man kan bygga av den\nsol = sun")).toEqual([
+      { word: "snö", hint: "Vitt på vintern", vagueHint: "Man kan bygga av den" }, { word: "sol", hint: "sun" }]);
+  });
   it("shares the clue that the teacher chose for each word", () => {
     const word = (word: string, clue?: "easy" | "hard" | "random") => ({ word, hint: "Lätt " + word, vagueHint: "Vag " + word, ...(clue ? { clue } : {}) });
     const list = (words: Wordlist["words"], hintDifficulty: Wordlist["hintDifficulty"] = "easy"): Wordlist => ({ id: "x", name: "V", lang: "sv", hintLang: "sv", hintDifficulty, words, createdAt: 1 });
