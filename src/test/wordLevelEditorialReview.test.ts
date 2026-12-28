@@ -1,3 +1,4 @@
+import { latestAnswer } from './readClues';
 import { describe, expect, it } from 'vitest';
 import manifest from '@/content/word-levels.json';
 import audit from '../../docs/content-review/word-level-review-sv-en-2026-11-03.json';
@@ -15,7 +16,8 @@ describe('Swedish and English editorial level review', () => {
   for (const d of audit.decisions) {
    const table = manifest[d.reviewInput.language as 'sv'|'en'] as Record<string,{word:string;level:string}>;
    const replacement=laterEditorialLevels.get(d.entryId);
-   expect(table[d.entryId]).toEqual(replacement??{word:d.word,level:d.level});
+   const reviewed=replacement??{word:d.word,level:d.level};
+   expect(table[d.entryId]).toEqual({...reviewed,word:latestAnswer(d.entryId,reviewed.word)});
    if(replacement)continue;
    unchanged+=1;
    if(d.level==='easy') {
