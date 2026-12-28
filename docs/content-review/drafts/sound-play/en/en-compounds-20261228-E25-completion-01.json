@@ -1,0 +1,419 @@
+{
+  "packageId": "en-compounds-20261228-E25-completion-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "plan": "E25",
+  "supplements": "en-compounds-20261228-E25-01",
+  "sourceRuntime": {
+    "main": "3904a473958dce7d9433212597167216f3ae7f47",
+    "bank": "b52a898067057a7a52d71b3201694f076335cbb0",
+    "base": "bc1d616fc18c90bae601d38fb7cf9dd2b39db85a",
+    "ledger": "91e07c3b453b94fafc92e203391d88db52d6f10e",
+    "pictureMap": "37e1ea6857fb1c28977086b7f01fb7bd75bbe343",
+    "reviewedPictureMap": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+  },
+  "notes": {
+    "historicalRowsCompared": 452,
+    "reused": 1,
+    "new": 5,
+    "shortfallE24toE26": 30,
+    "notAudioVerified": true,
+    "notVisualVerified": true,
+    "navBlob": "4bcc6795122e95ced27035b9790047b22b87dd7c",
+    "bildlistaBlob": "1bae428a90de8e5782dc5805d9305493004d6b75"
+  },
+  "exercises": [
+    {
+      "id": "en-compounds-E25-completion-001",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "compounds",
+      "previous": null,
+      "next": [
+        "mouse",
+        "trap",
+        "mousetrap",
+        "cat",
+        "moon"
+      ],
+      "question": "What word do you get when you put mouse and trap together?",
+      "parts": [
+        "mouse",
+        "trap"
+      ],
+      "answer": "mousetrap",
+      "options": [
+        "mousetrap",
+        "cat",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "mouse and trap make mousetrap.",
+      "spokenPrompt": "What word do you get when you put mouse and trap together?",
+      "round": [
+        "What word do you get when you put mouse and trap together?",
+        "mousetrap",
+        [
+          "mousetrap",
+          "cat",
+          "moon"
+        ],
+        {
+          "stage": "compounds"
+        }
+      ],
+      "runtimeSourceRow": [
+        "mouse",
+        "trap",
+        "mousetrap",
+        "cat",
+        "moon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Two separately spoken English words form the compound; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "mousetrap": "src/assets/bornholmslek/bildbank/spraklekar-mousetrap.webp",
+        "cat": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "moon": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-compounds-20261124-0746",
+        "path": "src/content/soundPlay/en-AU-compounds-20261124-0746-draft.json",
+        "blob": "f27c25dd34235b05ece956db7bdac86186725377",
+        "id": "soundplay.en-AU.compounds.source.20261124-0746.134",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse archived task; visual review must confirm the object alone, without an injured animal.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-compounds-E25-completion-002",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "compounds",
+      "previous": null,
+      "next": [
+        "chest",
+        "nut",
+        "chestnut",
+        "dog",
+        "train"
+      ],
+      "question": "What word do you get when you put chest and nut together?",
+      "parts": [
+        "chest",
+        "nut"
+      ],
+      "answer": "chestnut",
+      "options": [
+        "train",
+        "chestnut",
+        "dog"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "chest and nut make chestnut.",
+      "spokenPrompt": "What word do you get when you put chest and nut together?",
+      "round": [
+        "What word do you get when you put chest and nut together?",
+        "chestnut",
+        [
+          "train",
+          "chestnut",
+          "dog"
+        ],
+        {
+          "stage": "compounds"
+        }
+      ],
+      "runtimeSourceRow": [
+        "chest",
+        "nut",
+        "chestnut",
+        "dog",
+        "train"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Two separately spoken English words form the compound; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "chestnut": "src/assets/bornholmslek/bildbank/spraklekar-chestnut.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "train": "src/assets/bornholmslek/bildbank/spraklekar-train.webp"
+      },
+      "source": {
+        "ref": "3904a473958dce7d9433212597167216f3ae7f47",
+        "path": "src/content/soundPlayWordPictureIds.ts",
+        "blob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f",
+        "origin": "New compound candidate after comparison of 452 archived rows, current runtime, ledger and E24/E25."
+      },
+      "reason": "Current explicitly mapped illustration and two distinct unrelated illustrated distractors; no existing answer or reversed pair.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-compounds-E25-completion-003",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "compounds",
+      "previous": null,
+      "next": [
+        "hedge",
+        "hog",
+        "hedgehog",
+        "fish",
+        "chair"
+      ],
+      "question": "What word do you get when you put hedge and hog together?",
+      "parts": [
+        "hedge",
+        "hog"
+      ],
+      "answer": "hedgehog",
+      "options": [
+        "fish",
+        "chair",
+        "hedgehog"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "hedge and hog make hedgehog.",
+      "spokenPrompt": "What word do you get when you put hedge and hog together?",
+      "round": [
+        "What word do you get when you put hedge and hog together?",
+        "hedgehog",
+        [
+          "fish",
+          "chair",
+          "hedgehog"
+        ],
+        {
+          "stage": "compounds"
+        }
+      ],
+      "runtimeSourceRow": [
+        "hedge",
+        "hog",
+        "hedgehog",
+        "fish",
+        "chair"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Two separately spoken English words form the compound; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "hedgehog": "src/assets/bornholmslek/bildbank/spraklekar-hedgehog.webp",
+        "fish": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp",
+        "chair": "src/assets/bornholmslek/bildbank/spraklekar-chair.webp"
+      },
+      "source": {
+        "ref": "3904a473958dce7d9433212597167216f3ae7f47",
+        "path": "src/content/soundPlayWordPictureIds.ts",
+        "blob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f",
+        "origin": "New compound candidate after comparison of 452 archived rows, current runtime, ledger and E24/E25."
+      },
+      "reason": "Current explicitly mapped illustration and two distinct unrelated illustrated distractors; no existing answer or reversed pair.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-compounds-E25-completion-004",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "compounds",
+      "previous": null,
+      "next": [
+        "blue",
+        "berries",
+        "blueberries",
+        "cat",
+        "moon"
+      ],
+      "question": "What word do you get when you put blue and berries together?",
+      "parts": [
+        "blue",
+        "berries"
+      ],
+      "answer": "blueberries",
+      "options": [
+        "blueberries",
+        "cat",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "blue and berries make blueberries.",
+      "spokenPrompt": "What word do you get when you put blue and berries together?",
+      "round": [
+        "What word do you get when you put blue and berries together?",
+        "blueberries",
+        [
+          "blueberries",
+          "cat",
+          "moon"
+        ],
+        {
+          "stage": "compounds"
+        }
+      ],
+      "runtimeSourceRow": [
+        "blue",
+        "berries",
+        "blueberries",
+        "cat",
+        "moon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Two separately spoken English words form the compound; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "blueberries": "src/assets/bornholmslek/bildbank/spraklekar-blueberries.webp",
+        "cat": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "moon": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "ref": "3904a473958dce7d9433212597167216f3ae7f47",
+        "path": "src/content/soundPlayWordPictureIds.ts",
+        "blob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f",
+        "origin": "New compound candidate after comparison of 452 archived rows, current runtime, ledger and E24/E25."
+      },
+      "reason": "Current explicitly mapped illustration and two distinct unrelated illustrated distractors; no existing answer or reversed pair.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-compounds-E25-completion-005",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "compounds",
+      "previous": null,
+      "next": [
+        "bell",
+        "pepper",
+        "bell pepper",
+        "dog",
+        "train"
+      ],
+      "question": "What word do you get when you put bell and pepper together?",
+      "parts": [
+        "bell",
+        "pepper"
+      ],
+      "answer": "bell pepper",
+      "options": [
+        "train",
+        "bell pepper",
+        "dog"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "bell and pepper make bell pepper.",
+      "spokenPrompt": "What word do you get when you put bell and pepper together?",
+      "round": [
+        "What word do you get when you put bell and pepper together?",
+        "bell pepper",
+        [
+          "train",
+          "bell pepper",
+          "dog"
+        ],
+        {
+          "stage": "compounds"
+        }
+      ],
+      "runtimeSourceRow": [
+        "bell",
+        "pepper",
+        "bell pepper",
+        "dog",
+        "train"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Two separately spoken English words form the compound; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "bell pepper": "src/assets/bornholmslek/bildbank/spraklekar-bell-pepper.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "train": "src/assets/bornholmslek/bildbank/spraklekar-train.webp"
+      },
+      "source": {
+        "ref": "3904a473958dce7d9433212597167216f3ae7f47",
+        "path": "src/content/soundPlayWordPictureIds.ts",
+        "blob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f",
+        "origin": "New compound candidate after comparison of 452 archived rows, current runtime, ledger and E24/E25."
+      },
+      "reason": "Current explicitly mapped illustration and two distinct unrelated illustrated distractors; no existing answer or reversed pair.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-compounds-E25-completion-006",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "compounds",
+      "previous": null,
+      "next": [
+        "air",
+        "plane",
+        "airplane",
+        "fish",
+        "chair"
+      ],
+      "question": "What word do you get when you put air and plane together?",
+      "parts": [
+        "air",
+        "plane"
+      ],
+      "answer": "airplane",
+      "options": [
+        "fish",
+        "chair",
+        "airplane"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "air and plane make airplane.",
+      "spokenPrompt": "What word do you get when you put air and plane together?",
+      "round": [
+        "What word do you get when you put air and plane together?",
+        "airplane",
+        [
+          "fish",
+          "chair",
+          "airplane"
+        ],
+        {
+          "stage": "compounds"
+        }
+      ],
+      "runtimeSourceRow": [
+        "air",
+        "plane",
+        "airplane",
+        "fish",
+        "chair"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Two separately spoken English words form the compound; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "airplane": "src/assets/bornholmslek/bildbank/spraklekar-airplane.webp",
+        "fish": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp",
+        "chair": "src/assets/bornholmslek/bildbank/spraklekar-chair.webp"
+      },
+      "source": {
+        "ref": "3904a473958dce7d9433212597167216f3ae7f47",
+        "path": "src/content/soundPlayWordPictureIds.ts",
+        "blob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f",
+        "origin": "New compound candidate after comparison of 452 archived rows, current runtime, ledger and E24/E25."
+      },
+      "reason": "Existing English picture label airplane; accept this established regional lexical form, without changing the existing label.",
+      "status": "UTKAST"
+    }
+  ]
+}
