@@ -7,7 +7,7 @@ const vagueCategories: Record<string, { sv: string; en: string }> = {
   "🐾 Djur": { sv: "🔍 Något levande", en: "🔍 Something living" },
   "🐾 Animals": { sv: "🔍 Något levande", en: "🔍 Something living" },
   "🎨 Färger": { sv: "🎯 Ett ord", en: "🎯 A word" },
-  "🎨 Colors": { sv: "🎯 Ett ord", en: "🎯 A word" },
+  "🎨 Colours": { sv: "🎯 Ett ord", en: "🎯 A word" },
   "🍎 Mat": { sv: "🔍 Något ätbart", en: "🔍 Something edible" },
   "🍎 Food": { sv: "🔍 Något ätbart", en: "🔍 Something edible" },
   "🌿 Natur": { sv: "🌍 I naturen", en: "🌍 In nature" },
@@ -88,7 +88,7 @@ const categoryHintTemplates: Record<string, { sv: string[]; en: string[] }> = {
       "Found on flowers, cars and balloons"
     ]
   },
-  "🎨 Colors": {
+  "🎨 Colours": {
     sv: [
       "Syns överallt men går inte att fånga",
       "Finns i regnbågen men väger ingenting",
@@ -297,7 +297,7 @@ const categoryHintTemplates: Record<string, { sv: string[]; en: string[] }> = {
       "The teacher knows about it",
       "Belongs in the classroom",
       "Has seen many homework assignments",
-      "Waits for you after recess"
+      "Waits for you after breaktime"
     ]
   },
   "🏫 School": {
@@ -322,7 +322,7 @@ const categoryHintTemplates: Record<string, { sv: string[]; en: string[] }> = {
       "Skyddar dig men är inte en vägg"
     ],
     en: [
-      "Hangs in the closet waiting",
+      "Hangs in the wardrobe waiting",
       "Comes with you outside but doesn't stay there",
       "Has your size but no body of its own",
       "Gets washed but never stays clean forever",
@@ -337,7 +337,7 @@ const categoryHintTemplates: Record<string, { sv: string[]; en: string[] }> = {
       "Har din storlek men ingen egen kropp"
     ],
     en: [
-      "Hangs in the closet waiting",
+      "Hangs in the wardrobe waiting",
       "Comes with you outside but doesn't stay there",
       "Has your size but no body of its own"
     ]

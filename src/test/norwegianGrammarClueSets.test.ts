@@ -1,3 +1,4 @@
+import {latestAnswer} from './readClues';
 import {it,expect} from 'vitest';
 import {publishedCatalog} from '@/content/runtime';
 import {exerciseHint} from '@/content/exercises';
@@ -8,7 +9,7 @@ it('provides contextual Bokmål support while retaining all 1005 native answers 
  expect(source.entries).toHaveLength(1005);
  for(const row of source.entries){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;
-  expect(e.acceptedAnswers[0]).toBe(row.expectedAnswer);expect(e.exercisePrompt).toBe(row.expectedPrompt);
+  expect(e.acceptedAnswers[0]).toBe(latestAnswer(e.entryId,row.expectedAnswer));expect(e.exercisePrompt).toBe(row.expectedPrompt);
   expect(e.supportClueKey).toBe(row.supportClueKey);
   const pair=exerciseHint(publishedCatalog,e,'nb')!;
   const expected=source.clueSets[row.supportClueKey as keyof typeof source.clueSets];
@@ -28,7 +29,7 @@ it('distinguishes relative time, ongoing starting points, Spanish means and Engl
 it('keeps foreign Survivor titles distinct from Wild Kids and corrects Serbian singular in context',()=>{
  for(const row of remainder.clues){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;
-  expect(e.acceptedAnswers[0]).toBe(row.expectedAnswer);
+  expect(e.acceptedAnswers[0]).toBe(latestAnswer(e.entryId,row.expectedAnswer));
   expect(exerciseHint(publishedCatalog,e,'nb')).toEqual({hint:row.hint,vagueHint:row.vagueHint});
  }
  const wild=publishedCatalog.entries.find(e=>e.entryId==='pop.image.wildkids.nb')!;
@@ -43,7 +44,7 @@ it('distinguishes motion from position and keeps 366 additional native prompts i
  expect(Object.keys(additional.clueSets)).toHaveLength(71);expect(additional.entries).toHaveLength(366);
  for(const row of additional.entries){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;
-  expect(e.acceptedAnswers[0]).toBe(row.expectedAnswer);expect(e.exercisePrompt).toBe(row.expectedPrompt);
+  expect(e.acceptedAnswers[0]).toBe(latestAnswer(e.entryId,row.expectedAnswer));expect(e.exercisePrompt).toBe(row.expectedPrompt);
   const p=exerciseHint(publishedCatalog,e,'nb')!;
   const expected=additional.clueSets[row.supportClueKey as keyof typeof additional.clueSets];
   const append=(s:string)=>row.expectedPrompt==='___'?s+' ___':s+'\n'+row.expectedPrompt;

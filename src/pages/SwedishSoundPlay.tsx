@@ -17,10 +17,11 @@ import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import HintOffer from "@/components/HintOffer";
 import { soundPlayIllustration } from "@/content/soundPlayPictureBank";
+import { pictureWord } from "@/content/britishSoundWords";
 import { soundPlayWordPictureIds } from "@/content/soundPlayWordPictureIds";
 
 function wordIllustration(language: "sv" | "en", word: string): string | undefined {
-  const conceptId = soundPlayWordPictureIds[language][word];
+  const conceptId = soundPlayWordPictureIds[language][pictureWord(language, word)];
   return conceptId ? soundPlayIllustration(conceptId) : undefined;
 }
 import { CountWordTiles } from "@/components/CountWordTiles";
@@ -632,7 +633,7 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
     }
   }
 
-  const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[word];
+  const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[pictureWord("en", word)];
   return <section translate="no" data-sound-play="" data-object-sound={environmental || undefined} data-round-count={rounds.length} data-oral-task-ids={deckTaskIds} data-oral-task-positions={deckTaskPositions} data-current-oral-task-id={activity?.oralTaskId} data-round-index={previousMode.current !== sessionKey ? 0 : index} data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={soundPlayDisplayName(language)} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
       <div data-testid="sound-play-focus" className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
         {revealedAnswer ? (

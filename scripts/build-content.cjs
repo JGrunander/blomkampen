@@ -190,12 +190,15 @@ for (const entry of bank.entries) {
 // The Icelandic draft validator checks the historical vocabulary references.
 require('./icelandic-source-01.cjs').validateIcelandicDraftCatalog(bank);
 require('./added-words.cjs').apply(bank);
-const {applyPublishedClueRevisions,applyReadClues} = require('./review-existing-content.cjs');
+const {shareReadClues,applyBritishWords,applyPublishedClueRevisions,applyReadClues} = require('./review-existing-content.cjs');
 const launchClueRevisions = require('../content/source/launch-sv-clue-revisions.json');
 const {equivalentEntry,sameExercise}=loadTS('src/content/exercises.ts');
 applyPublishedClueRevisions(bank, launchClueRevisions, equivalentEntry);
 // Clues read by Claude for children aged 7-9. Last, so that no other language changes with them.
 applyReadClues(bank, require('../content/source/clue-review-words-20261228.json'));
+applyReadClues(bank, require('../content/source/clue-review-grammar-20261228.json'));
+applyBritishWords(bank, require('../content/source/british-answer-words.json'));
+console.log('Swedish and English words share '+shareReadClues(bank, sameExercise)+' more read clue pairs');
 assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.

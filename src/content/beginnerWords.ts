@@ -36,7 +36,7 @@ export const beginnerSwedishWords: readonly BeginnerWord[] = [
   },
   {
     "word": "ROS",
-    "clue": "En blomma som ofta har taggar."
+    "clue": "En blomma som doftar gott och har taggar på stjälken."
   },
   {
     "word": "RIS",
@@ -72,7 +72,7 @@ export const beginnerSwedishWords: readonly BeginnerWord[] = [
   },
   {
     "word": "HÅR",
-    "clue": "Det växer på huvudet."
+    "clue": "Det kan vara kort eller långt och växer på huvudet."
   },
   {
     "word": "ÖGA",
@@ -132,11 +132,11 @@ export const beginnerSwedishWords: readonly BeginnerWord[] = [
   },
   {
     "word": "HEM",
-    "clue": "Platsen där du bor och sover."
+    "clue": "Huset eller lägenheten där du bor."
   },
   {
     "word": "RUM",
-    "clue": "Ett av flera utrymmen inne i ett hus."
+    "clue": "En del av ett hus, till exempel där du sover."
   },
   {
     "word": "TAK",
@@ -184,7 +184,7 @@ export const beginnerSwedishWords: readonly BeginnerWord[] = [
   },
   {
     "word": "BAD",
-    "clue": "När du hoppar i vattnet kan du ta ett sådant."
+    "clue": "När du ligger eller plaskar i vatten tar du ett sådant."
   },
   {
     "word": "LEK",
@@ -200,7 +200,7 @@ export const beginnerSwedishWords: readonly BeginnerWord[] = [
   },
   {
     "word": "OST",
-    "clue": "Du kan ha den på smörgåsen."
+    "clue": "Mat gjord av mjölk som ofta skivas till en smörgås."
   },
   {
     "word": "LÖK",

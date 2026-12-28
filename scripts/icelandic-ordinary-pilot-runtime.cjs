@@ -82,7 +82,9 @@ function addReviewedSwedishPeerEntries(catalogue) {
       // word with the same meaning is left out of this entry.
       const storedOnPeer = Object.fromEntries(Object.entries(hintTranslations).filter(([language, clue]) =>
         !current.hintTranslations?.[language] && catalogue.entries.some(peer => peer.conceptId === entry.conceptId
-          && peer.language === language && peer.hint === clue.hint && peer.vagueHint === clue.vagueHint)));
+          && peer.language === language
+          // Swedish words show the English clue that was read for the English word itself (28 December 2026).
+          && (language === 'en' || peer.hint === clue.hint && peer.vagueHint === clue.vagueHint))));
       assert.deepEqual({...current, hintTranslations: {...storedOnPeer, ...current.hintTranslations}}, published);
       continue;
     }

@@ -1,3 +1,4 @@
+import {latestAnswer,latestClue} from './readClues';
 import {it,expect} from 'vitest';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
 import {exerciseHint} from '@/content/exercises';
@@ -9,7 +10,7 @@ it('preserves all 560 answers and native contexts and supplies two independent N
  expect(publishedWords('nb')).toHaveLength(1160);
  for(const source of [particles,pronouns])for(const row of source.entries){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;
-  expect(e.acceptedAnswers[0]).toBe(row.expectedAnswer);expect(e.exercisePrompt).toBe(row.expectedPrompt);
+  expect(e.acceptedAnswers[0]).toBe(latestAnswer(e.entryId,row.expectedAnswer));expect(e.exercisePrompt).toBe(row.expectedPrompt);
   const expected=(source.clueSets as Record<string,{hint:string;vagueHint:string}>)[row.supportClueKey];
   const p=exerciseHint(publishedCatalog,e,'nb')!;
   expect(p).toEqual({hint:expected.hint+'\n'+row.expectedPrompt,vagueHint:expected.vagueHint+'\n'+row.expectedPrompt});
@@ -38,8 +39,8 @@ it('preserves both source contexts for all 111 native grammar exercises',()=>{
  const tail=(s:string)=>s.slice(s.indexOf('\n')+1);
  for(const r of native.entries){
   const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;
-  expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);
-  expect(e.hint).toBe(formatEntryHint(r.expectedHint,e,e.language));expect(e.vagueHint).toBe(formatEntryHint(r.expectedVagueHint,e,e.language));
+  expect(e.acceptedAnswers[0]).toBe(latestAnswer(e.entryId,r.expectedAnswer));
+  expect(e.hint).toBe(latestClue(e,'hint',formatEntryHint(r.expectedHint,e,e.language)));expect(e.vagueHint).toBe(latestClue(e,'vagueHint',formatEntryHint(r.expectedVagueHint,e,e.language)));
   const p=exerciseHint(publishedCatalog,e,'nb')!;
   expect(tail(p.hint)).toBe(tail(e.hint));expect(tail(p.vagueHint)).toBe(tail(e.vagueHint!));
   expect(p).toEqual({hint:formatEntryHint(r.hint,e,'nb'),vagueHint:formatEntryHint(r.vagueHint,e,'nb')});
