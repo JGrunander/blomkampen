@@ -23,8 +23,9 @@ const readable = text => text.length <= 300 && /^[\p{L}\p{M}][\p{L}\p{M}\s'’,.
 // A clue has been read as a whole before it is published, so it may also have numbers, quotation marks and a pause for a gap.
 // Only Latin letters: these voices cannot read a name in Cyrillic, Chinese, Japanese or Korean.
 const readableClue = text => text.length <= 300 && /\p{Script=Latin}/u.test(text) && /^[\p{Script=Latin}\p{M}\p{N}\s'’‘,.!?:;–…«»“”"()/%-]*$/u.test(text) && text.split(/\s*…\s*/).every(Boolean);
-// Cloudflare takes 20 000 files. The rest of the game is about 1 100 and needs room to grow.
-const MAX_RECORDINGS = 18000;
+// Cloudflare takes 20 000 files. Speech is stored about four recordings to a file (fetch-private-audio.cjs)
+// and the rest of the game is about 1 500 files, so this leaves room for everything else.
+const MAX_RECORDINGS = 50000;
 const plain = text => text.trim().replace(/^([^\s.]+)\.$/, '$1');
 
 // facts: { sv: [text], en: [text], clues: the same }; recorded and ordered: Set of keys.

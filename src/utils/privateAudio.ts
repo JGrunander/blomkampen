@@ -48,15 +48,53 @@ export const ENGLISH_PACE = 1.26;
 const englishRecordings = new Set(Object.values(recordings.speech.en ?? {}));
 export const recordingPace = (url: string, english: ReadonlySet<string> = englishRecordings) => english.has(url) ? ENGLISH_PACE : 1;
 
+/**
+ * Several recordings share a file (see fetch-private-audio.cjs): "/ljud/x.mp3#120-480" is a part of it.
+ * Cloudflare always sends the whole file, so it is kept for a while: the next word is often in the same one.
+ */
+const files = new Map<string, Promise<ArrayBuffer>>(), KEPT = 24;
+const partOf = (url: string) => /^(.+)#(\d+)-(\d+)$/.exec(url);
+async function cutOut([, file, start, end]: RegExpExecArray): Promise<Blob> {
+  let bytes = files.get(file);
+  if (!bytes) {
+    bytes = fetch(file).then(async reply => {
+      if (!reply.ok || reply.headers.get("content-type")?.includes("text/html")) throw new Error("No recording");
+      return reply.arrayBuffer();
+    });
+    files.set(file, bytes);
+    bytes.catch(() => files.delete(file));
+    if (files.size > KEPT) files.delete(files.keys().next().value!);
+  }
+  const all = await bytes;
+  if (all.byteLength < Number(end)) throw new Error("No recording");
+  return new Blob([all.slice(Number(start), Number(end))], { type: "audio/mpeg" });
+}
+/** A short silence. A phone only lets a player start in the tap itself, before the file has come. */
+const SILENCE = "data:audio/wav;base64," + btoa("RIFFd\x06\x00\x00WAVEfmt \x10\x00\x00\x00\x01\x00\x01\x00@\x1f\x00\x00@\x1f\x00\x00\x01\x00\x08\x00data@\x06\x00\x00" + "\x80".repeat(1600));
+
 /** Plays recordings at the chosen speed. "failed" means that something could not be heard. */
 export function playRecordedSpeech(urls: readonly string[], volume = 1): { done: Promise<"spoken" | "failed" | "blocked">; stop: () => void } {
   // One player for all parts: a phone lets it continue without a new tap.
-  const audio = new Audio(urls[0]);
+  const audio = new Audio(partOf(urls[0]) ? SILENCE : urls[0]);
   let stopped = false;
+  let cut: string | undefined;
+  const forget = () => { if (cut) URL.revokeObjectURL(cut); cut = undefined; };
   let pause: ReturnType<typeof setTimeout> | undefined;
-  const done = new Promise<"spoken" | "failed" | "blocked">(resolve => {
+  const done = new Promise<"spoken" | "failed" | "blocked">(settle => {
+    const resolve = (result: "spoken" | "failed" | "blocked") => { audio.onended = null; audio.onerror = null; forget(); settle(result); };
+    const refused = (error: unknown) => (error as { name?: string })?.name === "NotAllowedError";
     const play = (index: number) => {
-      if (index) audio.src = urls[index];
+      const part = partOf(urls[index]);
+      if (!part) { start(index, index ? urls[index] : undefined); return; }
+      cutOut(part).then(blob => {
+        if (stopped) return;
+        forget();
+        audio.loop = false;
+        start(index, cut = URL.createObjectURL(blob));
+      }, () => { if (!stopped) { audio.pause(); resolve("failed"); } });
+    };
+    const start = (index: number, source?: string) => {
+      if (source) audio.src = source;
       const speed = speechSpeedFactor(), pace = speed * recordingPace(urls[index]);
       audio.preservesPitch = true;
       audio.defaultPlaybackRate = pace;
@@ -68,10 +106,16 @@ export function playRecordedSpeech(urls: readonly string[], volume = 1): { done:
       };
       audio.onerror = () => resolve("failed");
       audio.play().catch((error: unknown) => {
-        if (!stopped) resolve((error as { name?: string })?.name === "NotAllowedError" ? "blocked" : "failed");
+        if (!stopped) resolve(refused(error) ? "blocked" : "failed");
       });
     };
+    if (partOf(urls[0])) {
+      audio.loop = true;
+      audio.volume = volume;
+      // When the recording takes over, the silence is interrupted: only a refusal means anything here.
+      audio.play().catch((error: unknown) => { if (!stopped && refused(error)) { stopped = true; resolve("blocked"); } });
+    }
     play(0);
   });
-  return { done, stop: () => { stopped = true; clearTimeout(pause); audio.onended = null; audio.onerror = null; audio.pause(); } };
+  return { done, stop: () => { stopped = true; clearTimeout(pause); audio.onended = null; audio.onerror = null; audio.pause(); forget(); } };
 }
