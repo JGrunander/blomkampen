@@ -1,0 +1,238 @@
+{
+  "packageId": "en-remove-part-20261228-E27-replacement-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "plan": "E27",
+  "supplements": [
+    "en-remove-part-20261228-E27-01"
+  ],
+  "sourceRuntime": {
+    "bank": "80859f29d16cda743b0b82027c27704b861379d1",
+    "ledger": "a32c0219ef4a383076a7d413086cba82410238d1",
+    "addedPictures": "6f25091bd59ab0b34e733a92c72751d955afd57f",
+    "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+  },
+  "notes": {
+    "navBlob": "78b32685a4e6b8119b8434b6124015eee44e1d4a",
+    "bildlistaBlob": "1bae428a90de8e5782dc5805d9305493004d6b75",
+    "reused": 3,
+    "new": 0,
+    "notAudioVerified": true,
+    "reason": "Replacement of blocked entries only; existing delivered packages are unchanged."
+  },
+  "exercises": [
+    {
+      "id": "en-remove-part-20261228-E27-replacement-01-001",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "fishcake",
+        "cake",
+        "fish",
+        "dog",
+        "moon"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "fishcake",
+      "removedPart": "cake",
+      "answer": "fish",
+      "options": [
+        "fish",
+        "dog",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take cake away from fishcake. The word left is fish.",
+      "spokenPrompt": "Listen to fishcake. Take away cake. Which word is left?",
+      "round": [
+        "Take away a part",
+        "fish",
+        [
+          "fish",
+          "dog",
+          "moon"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "fishcake",
+          "removedPart": "cake",
+          "answerExplanation": "Take cake away from fishcake. The word left is fish."
+        }
+      ],
+      "runtimeSourceRow": [
+        "fishcake",
+        "cake",
+        "fish",
+        "dog",
+        "moon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The independent lexical parts retain their pronunciation in standard British English; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "fish": "englishSoundPlayPictures.json:fish",
+        "dog": "englishSoundPlayPictures.json:dog",
+        "moon": "englishSoundPlayPictures.json:moon"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-remove-part-101-150-20261124-0646",
+        "path": "src/content/soundPlay/en-au-remove-part-101-150-20261124-draft.json",
+        "blob": "2065b3dabd76b95cc7d5817f4de24b0389b4847f",
+        "id": "soundplay.en-AU.removePart.source.20261124-0646.102",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "replaces": {
+        "package": "en-remove-part-20261228-E27-01",
+        "key": "removepart|postman-post|man"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-20261228-E27-replacement-01-002",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "flowerbed",
+        "flower",
+        "bed",
+        "cat",
+        "moon"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "flowerbed",
+      "removedPart": "flower",
+      "answer": "bed",
+      "options": [
+        "bed",
+        "cat",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take flower away from flowerbed. The word left is bed.",
+      "spokenPrompt": "Listen to flowerbed. Take away flower. Which word is left?",
+      "round": [
+        "Take away a part",
+        "bed",
+        [
+          "bed",
+          "cat",
+          "moon"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "flowerbed",
+          "removedPart": "flower",
+          "answerExplanation": "Take flower away from flowerbed. The word left is bed."
+        }
+      ],
+      "runtimeSourceRow": [
+        "flowerbed",
+        "flower",
+        "bed",
+        "cat",
+        "moon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The independent lexical parts retain their pronunciation in standard British English; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "bed": "englishSoundPlayPictures.json:bed",
+        "cat": "englishSoundPlayPictures.json:cat",
+        "moon": "englishSoundPlayPictures.json:moon"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-remove-part-101-150-20261124-0646",
+        "path": "src/content/soundPlay/en-au-remove-part-101-150-20261124-draft.json",
+        "blob": "2065b3dabd76b95cc7d5817f4de24b0389b4847f",
+        "id": "soundplay.en-AU.removePart.source.20261124-0646.124",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "replaces": {
+        "package": "en-remove-part-20261228-E27-01",
+        "key": "removepart|eggplant-plant|egg"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-20261228-E27-replacement-01-003",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "sketchbook",
+        "sketch",
+        "book",
+        "cat",
+        "moon"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "sketchbook",
+      "removedPart": "sketch",
+      "answer": "book",
+      "options": [
+        "book",
+        "cat",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take sketch away from sketchbook. The word left is book.",
+      "spokenPrompt": "Listen to sketchbook. Take away sketch. Which word is left?",
+      "round": [
+        "Take away a part",
+        "book",
+        [
+          "book",
+          "cat",
+          "moon"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "sketchbook",
+          "removedPart": "sketch",
+          "answerExplanation": "Take sketch away from sketchbook. The word left is book."
+        }
+      ],
+      "runtimeSourceRow": [
+        "sketchbook",
+        "sketch",
+        "book",
+        "cat",
+        "moon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The independent lexical parts retain their pronunciation in standard British English; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "book": "englishSoundPlayPictures.json:book",
+        "cat": "englishSoundPlayPictures.json:cat",
+        "moon": "englishSoundPlayPictures.json:moon"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-remove-part-101-150-20261124-0646",
+        "path": "src/content/soundPlay/en-au-remove-part-101-150-20261124-draft.json",
+        "blob": "2065b3dabd76b95cc7d5817f4de24b0389b4847f",
+        "id": "soundplay.en-AU.removePart.source.20261124-0646.142",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "replaces": {
+        "package": "en-remove-part-20261228-E27-01",
+        "key": "removepart|doghouse-house|dog"
+      },
+      "status": "UTKAST"
+    }
+  ]
+}
