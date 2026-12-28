@@ -14,3 +14,11 @@ export const latestClues=(entry:ContentEntry,pair:{hint:string;vagueHint:string}
  hint:latestClue(entry,'hint',pair.hint),vagueHint:latestClue(entry,'vagueHint',pair.vagueHint),
 });
 export const clueReplacement=(entryId:string,field:Field)=>rows.get(entryId+':'+field);
+/** Words in other languages keep the Swedish and English clues they were reviewed with. The build
+ * stores such a copy only while it differs from the clue the Swedish or English word has now. */
+export function withoutKeptCopies(entry:ContentEntry,saved:object):ContentEntry{
+ const before=(saved as ContentEntry).hintTranslations??{},copies={...entry.hintTranslations};
+ for(const language of ['sv','en'] as const)if(!before[language])delete copies[language];
+ const {hintTranslations:_copies,...rest}=entry;
+ return (Object.keys(copies).length?{...rest,hintTranslations:copies}:rest) as ContentEntry;
+}

@@ -1,6 +1,7 @@
 import successors from '../../../content/source/sync-review-successors.json';
 import { formatHintText } from '@/content/hintOrthography';
-import type { ContentLanguage } from '@/content/validation';
+import type { ContentEntry, ContentLanguage } from '@/content/validation';
+import { latestClues } from '../readClues';
 
 const approved = new Set(successors.entries.map(entry => entry.entryId));
 
@@ -17,5 +18,6 @@ export function reviewedOrApprovedClues(
 ) {
   if (approvedIds.has(entry.entryId)) return { hint: entry.hint, vagueHint: entry.vagueHint };
   const language = entry.language as ContentLanguage;
-  return { hint: formatHintText(original.hint, language), vagueHint: formatHintText(original.vagueHint, language) };
+  // Read again on 28 December 2026: exactly the listed text may have replaced the one the old review saw.
+  return latestClues(entry as ContentEntry, { hint: formatHintText(original.hint, language), vagueHint: formatHintText(original.vagueHint, language) });
 }

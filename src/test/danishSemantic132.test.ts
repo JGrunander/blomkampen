@@ -1,3 +1,4 @@
+import {withoutKeptCopies} from './readClues';
 import icelandicReviews from '../../docs/content-review/icelandic-ordinary-swedish-links.json';
 import addedWords from "../../content/source/added-words.json";
 // Words added later are checked by their own tests, so they do not change these historical totals.
@@ -26,7 +27,7 @@ for(const row of source.rows)it('keeps context and reviewed Danish clues for '+r
  expect(expected.hint).not.toBe(expected.vagueHint);expect(row.exactTranslationClaim).toBe(false);
 });
 for(const row of source.native)it('preserves the separate Danish target '+row.displayWord,()=>{
- const entry=entries.get(row.entryId)!;expect(entry).toEqual(row);
+ const entry=entries.get(row.entryId)!;expect(withoutKeptCopies(entry,row)).toEqual(row);
  expect(exerciseHint(publishedCatalog,entry,'da')).toEqual({hint:row.hint,vagueHint:row.vagueHint});
  expect(answerMatches(entry,row.displayWord.toLowerCase(),publishedCatalog.languageVariants.da)).toBe(true);
 });

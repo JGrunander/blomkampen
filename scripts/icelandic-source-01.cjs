@@ -146,6 +146,25 @@ function referenceWasReviewed(bank, reference, locale) {
  return bank.entries.some(entry => entry.conceptId === reference.conceptId
   && entry.language === locale && reviewSuccessors.has(entry.entryId));
 }
+// Clues read again on 28 December 2026: a saved text is still correct when exactly
+// that text was replaced by the one the reference shows today.
+const readClueFiles = ['clue-review-words-20261228.json','clue-review-grammar-20261228.json','british-answer-words.json']
+ .map(name => path.join(root, 'content/source', name)).filter(file => fs.existsSync(file))
+ .map(file => JSON.parse(fs.readFileSync(file, 'utf8'))).map(data => Array.isArray(data) ? data : data.clues);
+const replacements = new WeakMap();
+function wasReplaced(bank, locale, saved, current) {
+ if (!replacements.has(bank)) {
+  const language = new Map(bank.entries.map(entry => [entry.entryId, entry.language])), steps = new Map();
+  for (const rows of readClueFiles) for (const row of rows) {
+   const locale = language.get(row.entryId), key = locale + '|' + formatHintText(row.previous, locale);
+   steps.set(key, [...(steps.get(key) ?? []), formatHintText(row.reviewed, locale)]);
+  }
+  replacements.set(bank, steps);
+ }
+ const seen = new Set([saved]);
+ for (const text of seen) for (const next of replacements.get(bank).get(locale + '|' + text) ?? []) seen.add(next);
+ return seen.has(current);
+}
 function compile(source,bank){
  assert.equal(source.stage,'ordinary-source-candidate-not-runtime');
  assert.equal(source.wordLanguage,'is');assert.equal(source.locale,'is-IS');
@@ -210,7 +229,7 @@ function compile(source,bank){
       if (!referenceWasReviewed(bank, reference, locale)) assert.equal(referenceText, revision.reference, key + ' reference changed');
       assert.equal(savedText, revision.reviewed, key + ' reviewed clue changed');
      } else {
-      assert.equal(referenceText, savedText, key);
+      if (!wasReplaced(bank, locale, savedText, referenceText)) assert.equal(referenceText, savedText, key);
      }
     }
    }
