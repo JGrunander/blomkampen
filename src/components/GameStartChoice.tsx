@@ -1,10 +1,10 @@
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import posterSv from '@/assets/om-spelet/start-sv-film-whole.webp';
-import posterEn from '@/assets/om-spelet/start-en-film-whole.webp';
-import teacherPosterSv from '@/assets/om-spelet/start-sv-film-teacher.webp';
-import teacherPosterEn from '@/assets/om-spelet/start-en-film-teacher.webp';
+import posterSv from '@/assets/om-spelet/om-sv-start-film.webp';
+import posterEn from '@/assets/om-spelet/om-en-start-film.webp';
+import teacherPosterSv from '@/assets/om-spelet/om-sv-start-teacher.webp';
+import teacherPosterEn from '@/assets/om-spelet/om-en-start-teacher.webp';
 import { WordGameDemo, wordGameDemoLabel } from './WordGameDemo';
 import type { ContentLanguage } from '@/content/validation';
 import { languageOption } from '@/content/languages';
