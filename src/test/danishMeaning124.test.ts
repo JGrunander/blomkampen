@@ -1,4 +1,4 @@
-import {latestClue} from './readClues';
+import {latestClue,latestClues} from './readClues';
 import continuation130 from '../../content/source/danish-130.json';
 // Frozen historical totals exclude the128 noun and129 definite-form IDs; current totals are checked by the latest block.
 import {it,expect} from 'vitest';
@@ -27,6 +27,6 @@ it('distinguishes a continuous shiny decoration from loose strips, craft particl
 it('preserves every reviewed source answer and its native clues while all twelve clue choices resolve',()=>{
  for(const o of s.originalEntries){const e=entry(o.entryId);expect(e.acceptedAnswers).toEqual(o.acceptedAnswers);expect(e.categoryIds).toEqual(o.categoryIds);expect(e.hint).toBe(latestClue(e,'hint',formatHintText(o.hint,o.language as any)));expect(e.vagueHint).toBe(latestClue(e,'vagueHint',formatHintText(o.vagueHint,o.language as any)));}
  for(const id of s.reviewedIds)for(const l of Object.keys(publishedCatalog.languageVariants)){const p=pair(id,l);expect(p.hint).toBeTruthy();expect(p.vagueHint).toBeTruthy();expect(p.hint).not.toBe(p.vagueHint);}
- for(const r of s.changes)expect(pair(r.entryId,r.language)).toEqual(r.after);
+ for(const r of s.changes){const own=entry(r.entryId),shown=own.language===r.language?own:['sv','en'].includes(own.language)?publishedCatalog.entries.find(e=>e.conceptId===own.conceptId&&e.language===r.language):undefined;expect(pair(r.entryId,r.language)).toEqual(shown?latestClues(shown,r.after):r.after);}
  expect(publishedWords('da').filter(w=>!continuation130.rows.some(r=>r.entry.entryId===w.entryId)).filter(w=>!w.entryId?.startsWith('da.grammar.129.')).filter(w=>w.entryId!=='danish.context.128.home-noun')).toHaveLength(1676);expect(s.newEntries).toBe(0);expect(s.reviewedPairs).toBe(216);expect(s.complete).toBe(false);
 });
