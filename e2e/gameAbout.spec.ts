@@ -83,7 +83,7 @@ test('Om spelet stays open longer than the settings menu', async ({page}) => {
  await page.locator('[data-start-game="word"]').click();
  await openSettings(page);
  await page.getByRole('button',{name:'Om spelet',exact:true}).click();
- await page.locator('.about-hub').getByRole('button',{name:'Se filmen: Så använder du Lärarläget'}).click();
+ await page.locator('.about-hub').getByRole('button',{name:'Se filmen: Glosor och Lärarläget'}).click();
  await page.waitForTimeout(12000); // The menu closes itself after ten seconds without activity.
  await expect(page.locator('.about-hub video')).toBeVisible();
 });

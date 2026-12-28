@@ -8,7 +8,8 @@ import { LocalSoundDemo } from './WordGameDemo';
 
 type View = { kind: 'home' } | { kind: 'whole' } | { kind: 'read' | 'film'; page: AboutPage } | { kind: 'big'; page: AboutPage; step: number };
 export type AboutStart = 'game' | 'soundPlay' | 'beginner' | 'sign';
-const films: Partial<Record<AboutPage, string>> = { game: 'blomkampen-demo.mp4', teacher: 'lararlage-demo.mp4' };
+const film = (language: AboutLanguage, page: AboutPage): string | undefined =>
+  page === 'teacher' ? `gor-egna-glosor-${language}.mp4` : page === 'game' ? 'blomkampen-demo.mp4' : undefined;
 const FILM_LENGTH = '0:30';
 
 /** "Om spelet" in Swedish and English: cards, illustrated steps and one step at a time for a big screen. */
@@ -42,7 +43,7 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
     return <article className="about-card" key={page}>
       <button type="button" className="about-film" data-film={page} onClick={() => open('film', page)} aria-label={`${t.film}: ${name}`} tabIndex={-1} aria-hidden="true">
         <img src={filmPicture(language, page)} alt="" />
-        <span className="about-play" /><span className="about-length">{FILM_LENGTH}</span>
+        <span className="about-play" /><span className="about-length">{page === 'teacher' ? t.teacherFilm : FILM_LENGTH}</span>
       </button>
       <div className="about-card-text">
         <h4>{name}</h4><p>{note}</p>
@@ -119,10 +120,10 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
         </div>}
 
         {view.kind === 'film' && <div className="about-width about-film-view">
-          {films[view.page]
-            ? <video controls autoPlay playsInline preload="metadata" aria-label={title}><source src={import.meta.env.BASE_URL + films[view.page]} type="video/mp4" /></video>
+          {film(language, view.page)
+            ? <video controls autoPlay playsInline preload="metadata" aria-label={title}><source src={import.meta.env.BASE_URL + film(language, view.page)} type="video/mp4" /></video>
             : <LocalSoundDemo language={language} />}
-          {films[view.page] && t.filmNote && <p>{t.filmNote}</p>}
+          {view.page === 'game' && t.filmNote && <p>{t.filmNote}</p>}
         </div>}
 
         {view.kind === 'big' && <div className="about-big">
