@@ -22,7 +22,7 @@
 
 **ChatGPT-abonnemanget förnyas 5 januari 2027.** Före dess görs i ChatGPT, i den här ordningen: 1) alla bilder (191–197, 58–190), 2) T01 och F00, 3) ledtrådar B002–086 och N01–06, 4) övningar S/E. Allt lämnas senast 3 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
 
-Senast uppdaterad: 28 december 2026, kl. 20.55. Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
 ## Läget 28 december: det här är kvar
 
@@ -30,7 +30,7 @@ Senast uppdaterad: 28 december 2026, kl. 20.55. Claude håller listan aktuell. *
 |---|---|
 | **ChatGPT** | **Ingenting.** Alla paket B, N, E, S, P och L är lämnade och granskade. Gör inte om något |
 | **Claude** | 145 omskrivna ledtrådar (C10). Röst till Nybörjare (#950). Röst till resten av ledtrådarna. Ljuda ihop: svenska har 14 av 50 |
-| **Joakim** | Lyssna på provet med bokstavsljud. Lyssna på raketen i Vad är det som låter? när #956 är inne |
+| **Joakim** | Lyssna på provet med bokstavsljud. Lyssna på raketen i Vad är det som låter? Den är i spelet |
 
 ### Till ChatGPT (28 december kl. 20.55)
 
@@ -156,7 +156,7 @@ I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar pass
 | P03 | KLAR 28/12. Bild 58–524: alla finns i spelet | Upp till 133 nya engelska Sätt ihop ord | ☑ | ☑ |
 | P04 | KLAR 28/12. Bilder som saknades till E24–26 | Engelska Sätt ihop ord | ☑ | ☑ |
 | L01 | Förslag på 50 nya effektljud: namn på svenska och engelska, beställningstext enligt ljudreglerna och vilken bild som behövs | Fler uppgifter i Vad är det som låter? | ☑ | Granskad 26/12: 24 rekommenderas. 9 läggs in nu, harpan väntar på bild. 14 väntar på Joakims ja |
-| L02 | 14 effektljud i ElevenLabs, se "L02" under Ljud. Raketen är den sista | Vad är det som låter? har 88 ljud, 89 med raketen | ☑ | 13 av 14. Raketen är på väg in (#956) |
+| L02 | 14 effektljud i ElevenLabs, se "L02" under Ljud. Raketen är den sista | Vad är det som låter? har 89 ljud | ☑ | ☑ 14 av 14 |
 
 **Vilka ljud (Joakim 26 december kl. 20.50):** djur, instrument, fordon, natur och annat som barn känner igen direkt. Inga köksmaskiner, tvättljud eller svaga skrap- och prasselljud. De 16 borttagna ljuden läggs inte in igen utan ny beställning. L01 är bara en lista. Inga ljud tillverkas förrän Joakim har sagt ja, och inga krediter köps. L02 har hans ja. Uppläst tal görs av Claude i Azure.
 
@@ -184,8 +184,8 @@ Gäller från 27 december kl. 16.18. **S01–S59 och E01–E11 är ersatta och s
 | E21–23 | Engelska: Sista ljudet | 104 | ☑ | ☑ |
 | E24–26 | Engelska: Sätt ihop ord, bara ord med bild | 102 | ☑ | ☑ |
 | E27 | Engelska: Ta bort en del | 38 | ☑ | ☑ |
-| Sista 49 | Engelska: Börjar annorlunda | 49 | ☑ | 49 godkända, på väg in (#955) |
-| Sista 25 | Engelska: Ta bort en del | 25 | ☑ | 22 godkända, på väg in (#955) |
+| Sista 49 | Engelska: Börjar annorlunda | 49 | ☑ | ☑ 49 I SPELET (#955) |
+| Sista 25 | Engelska: Ta bort en del | 25 | ☑ | ☑ 22 I SPELET (#955) |
 | E28 | Engelska: Första ljudet | 37 | ☑ | ☑ |
 | S60 | Svenska: Ta bort en del | 9 | ☑ | ☑ |
 
@@ -364,13 +364,13 @@ Varje övning har ett eget mål efter sina förutsättningar. Antalen "nu" är *
 | Första ljudet | 300 / 300 | 500 / 300 | Samma ord kan paras på flera sätt |
 | Hitta rim | 250 / 250 | 500 / 250 | Bra rim tar slut |
 | Sista ljudet | 250 / 250 | 436 / 250 | Kräver tydliga ord |
-| Börjar annorlunda | 250 / 250 | 482 / 249, och 298 med #955 | Byggs av orden i Första ljudet |
+| Börjar annorlunda | 250 / 250 | 482 / **298** | Byggs av orden i Första ljudet |
 | Sätt ihop ord | 250 / 150 | 250 / 150 | Engelskan har färre enkla sammansatta ord |
-| Ta bort en del | 200 / 100 | 508 / 216, och 238 med #955 | Bygger på samma sammansatta ord |
+| Ta bort en del | 200 / 100 | 508 / **238** | Bygger på samma sammansatta ord |
 | Hitta bokstaven (ny) | 150 / 100 | 431 / 317 | Kräver bild och tydlig första bokstav |
 | Läs ordet (ny) | 100 / 60 | 245 / 155 | Kräver bild och ett kort ord |
 | Ljuda ihop | 50 / 50 | 14 / 0 | Varje ord spelas in för sig |
-| Vad är det som låter? | 100 / 100 | **88 / 88**, 89 med #956 | Varje ljud måste gå att skilja från de andra |
+| Vad är det som låter? | 100 / 100 | **89 / 89** | Varje ljud måste gå att skilja från de andra |
 | Lyssningsminne | inget mål | – | Blandas fram av ord som finns |
 
 **Rättat 28 december kl. 20.55:** Börjar annorlunda och Ta bort en del var fel räknade. Alla uppgifter med samma rätta svar räknades som en, fast frågorna var olika. Siffrorna för de två övningarna visar nu olika uppgifter som eleverna får se.
