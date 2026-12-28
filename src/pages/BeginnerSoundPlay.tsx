@@ -55,7 +55,7 @@ function BeginnerSoundPlaySession({
   }>(language);
   const current = banks && session ? beginnerCurrent(session,banks) : undefined;
   const english = language === "en";
-  const title = english ? "Blomkampen beginner" : "Blomkampen nybörjare";
+  const title = english ? "Bloombattle for beginners" : "Blomkampen nybörjare";
   const displayGuesses = useMemo(() => new Set([...guessedLetters,
     ...(banks && session ? beginnerPreFilled(session,banks) : [])]), [guessedLetters,banks,session]);
   const answer = current?.word ?? "";

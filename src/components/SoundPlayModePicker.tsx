@@ -10,7 +10,7 @@ import { swedishPracticeModes, type PracticeMode as SoundPlayMode } from "@/cont
 import { englishModes } from "@/content/englishSoundPlay";
 
 const details: Partial<Record<SoundPlayMode, [string, string, string, string]>> = {
-  beginner: ["Blomkampen nybörjare", "Tre bokstäver, fem val. Den sista övningen.", "Blomkampen beginner", "Three letters and five choices."],
+  beginner: ["Blomkampen nybörjare", "Tre bokstäver, fem val. Den sista övningen.", "Bloombattle for beginners", "Three letters and five choices."],
   course: ["Träna steg för steg", "Följ övningarna i en bestämd ordning.", "Step by step", "Follow the activities in a set order."],
   all: ["Blanda övningar", "Få olika sorters övningar i slumpad ordning.", "Mixed practice", "Try different activities in random order."],
   listen: ["Lyssna på ljud", "Vad är det som låter?", "Recognise sounds", "What can you hear?"],
@@ -145,7 +145,7 @@ const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
 };
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
   if (mode === "expressions") return language === "sv" ? "Vanliga uttryck" : "Common phrases";
-  if (mode === "beginner") return language === "en" ? "Blomkampen beginner" : "Blomkampen nybörjare";
+  if (mode === "beginner") return language === "en" ? "Bloombattle for beginners" : "Blomkampen nybörjare";
   const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
   // Local compound tasks use the "compounds" stage, while their selector uses "blend".
   const pickerMode = language !== "sv" && language !== "en" && mode === "compounds" ? "blend" : mode;

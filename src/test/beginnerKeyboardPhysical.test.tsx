@@ -170,12 +170,13 @@ describe("English beginner Easy uses the existing shared game", () => {
     render(<BeginnerSoundPlay language="en" />);
     const game = document.querySelector("[data-beginner-play]")!;
     expect(game.getAttribute("data-beginner-current-id")).toBe("beginner.en.easy.sun");
-    expect(game.getAttribute("data-beginner-task-ids")?.split(" ")).toHaveLength(50);
+    expect(game.getAttribute("data-beginner-task-ids")?.split(" ")).toHaveLength(150);
+    expect(game.getAttribute("data-beginner-level-ids")?.split(" ")).toHaveLength(50);
     expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
     expect(screen.getByTestId("beginner-keys").textContent).toBe("NQSUX");
-    expect(screen.getByRole("heading", { name: "Blomkampen beginner" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Medium" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Hard" })).toBeNull();
+    expect(screen.getByRole("heading", { name: "Bloombattle for beginners" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Medium" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Hard" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Hear the clue" }));
     expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("bright star"), "en");
     fireEvent.keyDown(window, { key: "Q" });
@@ -213,6 +214,6 @@ describe("English beginner Easy uses the existing shared game", () => {
       expect(game.getAttribute("data-beginner-current-id")).not.toBe(id);
     }
     expect(seen.size).toBe(50);
-    expect([...seen].sort()).toEqual(game.getAttribute("data-beginner-task-ids")!.split(" ").sort());
+    expect([...seen].sort()).toEqual(game.getAttribute("data-beginner-level-ids")!.split(" ").sort());
   }, 15000);
 });
