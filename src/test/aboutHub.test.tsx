@@ -27,7 +27,7 @@ describe.each(['sv', 'en'] as const)('Om spelet in %s', language => {
       steps.forEach((_, index) => expect(stepPicture(language, page, index), `${page} ${index + 1}`).toBeTruthy());
     }
     for (const page of ['game', 'soundPlay', 'teacher'] as const) expect(filmPicture(language, page)).toBeTruthy();
-    for (const film of ['blomkampen-demo.mp4', 'lararlage-demo.mp4']) expect(existsSync(`public/${film}`)).toBe(true);
+    for (const film of ['blomkampen-demo.mp4', `lararfilm-${language}.mp4`]) expect(existsSync(`public/${film}`)).toBe(true);
   });
 
   it('opens every article with its whole text and returns to the same button', async () => {
@@ -90,7 +90,7 @@ describe.each(['sv', 'en'] as const)('Om spelet in %s', language => {
   it('plays the films and opens teacher mode', async () => {
     await openHub(language);
     fireEvent.click(screen.getByRole('button', { name: `${t.film}: ${t.pages.teacher[0]}` }));
-    expect(document.querySelector('video source')).toHaveAttribute('src', expect.stringContaining('lararlage-demo.mp4'));
+    expect(document.querySelector('video source')).toHaveAttribute('src', expect.stringContaining(`lararfilm-${language}.mp4`));
     expect(screen.getByRole('link', { name: t.openTeacher })).toHaveAttribute('href', `/larare?lang=${language}`);
   });
 
