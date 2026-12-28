@@ -1,3 +1,4 @@
+import {clueReplacement} from './readClues';
 import {afterEach,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
@@ -10,7 +11,7 @@ vi.mock('@/hooks/useLetterSounds',()=>({useLetterSounds:()=>({playCorrectSound:v
 vi.mock('@/components/WordDisplay',()=>({default:(p:{word:string;guessedLetters:Set<string>})=><output data-testid="tense-round">{p.word}:{[...p.guessedLetters].join('')}</output>}));
 afterEach(()=>{cleanup();localStorage.clear();window.history.replaceState({},'','/');});
 it('uses Danish support for all60 original native tense contexts without substituting Danish answers',()=>{
- expect(source.incomingClues).toHaveLength(60);for(const n of source.incomingClues){const e=publishedCatalog.entries.find(e=>e.entryId===n.entryId)!;expect(e.displayWord).toBe(n.expectedAnswer);expect(e.acceptedAnswers).toEqual([n.expectedAnswer]);expect(e.language).toBe(n.originalLanguage);expect(e.exerciseType).toBe(n.originalType);expect(e.vagueHint).toContain(n.originalSentence);const p=exerciseHint(publishedCatalog,e,'da')!;expect(p.hint).toBe(n.pair.hint);expect(p.vagueHint).toBe(n.pair.vagueHint);expect(p.hint).not.toBe(p.vagueHint);}
+ expect(source.incomingClues).toHaveLength(60);for(const n of source.incomingClues){const e=publishedCatalog.entries.find(e=>e.entryId===n.entryId)!;expect(e.displayWord).toBe(n.expectedAnswer);expect(e.acceptedAnswers).toEqual([n.expectedAnswer]);expect(e.language).toBe(n.originalLanguage);expect(e.exerciseType).toBe(n.originalType);const replaced=clueReplacement(e.entryId,'vagueHint');expect(replaced?.previous??e.vagueHint).toContain(n.originalSentence);if(replaced)expect(e.vagueHint).toBe(replaced.reviewed);const p=exerciseHint(publishedCatalog,e,'da')!;expect(p.hint).toBe(n.pair.hint);expect(p.vagueHint).toBe(n.pair.vagueHint);expect(p.hint).not.toBe(p.vagueHint);}
 });
 it('retains present,ing,past and Serbian gender/number distinctions in the actual lookup path',()=>{
  const pair=(id:string)=>exerciseHint(publishedCatalog,publishedCatalog.entries.find(e=>e.entryId===id)!,'da')!;expect(pair('legacy.sv.0368').hint).toContain('nutid');expect(pair('legacy.en.0368').hint).toContain('simple past');expect(pair('legacy.en.0367').hint).toContain('ing-form');expect(pair('legacy.en.0372').hint).toContain('/red/');expect(pair('legacy.sr.0370').hint).toContain('tredje person flertal');expect(pair('legacy.sr.0371').hint).toContain('hunkøn ental');expect(pair('legacy.sr.0366').hint).toContain('hankøn ental');expect(pair('legacy.sr.0381').vagueHint).toContain('Дечак се сада ___');

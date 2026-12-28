@@ -1,3 +1,4 @@
+import {latestClue} from './readClues';
 import {expect,it} from 'vitest';
 import source from '../../content/source/norwegian-bokmal-65.json';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
@@ -13,6 +14,6 @@ it('uses the native Norwegian school stage and a separate temporal expression wi
  expect(publishedWords('nb').some(w=>w.word==='SEKUNDÆRSKOLE')).toBe(false);
 });
 it('preserves original-language clues and chooses the documented temporal contexts instead of treating all senses as interchangeable',()=>{
- for(const r of source.links){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(e.hint).toBe(r.expectedHint);expect(e.vagueHint).toBe(r.expectedVagueHint);expect(equivalentEntry(publishedCatalog,e,'nb')?.entryId).toBe(r.targetEntryId);}
+ for(const r of source.links){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(e.hint).toBe(latestClue(e,'hint',r.expectedHint));expect(e.vagueHint).toBe(latestClue(e,'vagueHint',r.expectedVagueHint));expect(equivalentEntry(publishedCatalog,e,'nb')?.entryId).toBe(r.targetEntryId);}
  expect(source.links.filter(r=>r.targetEntryId===source.time.entryId)).toHaveLength(2);
 });

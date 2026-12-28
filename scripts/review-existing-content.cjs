@@ -124,6 +124,46 @@ function applyPublishedClueRevisions(bank,revisions,equivalentEntry){
  }
 }
 
+// Each row changes one clue. It stops if the text it was read against has changed since.
+function applyReadClues(bank,rows){
+ const entries=new Map(bank.entries.map(entry=>[entry.entryId,entry])),seen=new Set();
+ for(const {entryId,displayWord,field,previous,reviewed} of rows){
+  const entry=entries.get(entryId),key=entryId+':'+field;
+  if(seen.has(key)||!['hint','vagueHint'].includes(field)||entry?.displayWord!==displayWord||typeof reviewed!=='string'||!reviewed.trim())throw Error('Invalid read clue: '+key);
+  if(entry[field]!==previous&&entry[field]!==reviewed)throw Error('Read clue no longer matches entry: '+key);
+  seen.add(key);entry[field]=reviewed;
+ }
+ // A spelling variant shows the clues of its main word, so its copies follow along.
+ const changed=new Set(rows.map(row=>row.entryId));
+ const peers=new Map(bank.entries.filter(entry=>changed.has(entry.entryId)).map(entry=>[entry.conceptId+'|'+entry.language,entry]));
+ for(const entry of bank.entries.filter(item=>item.supportCluesFromEntryId)){
+  const concept=entries.get(entry.supportCluesFromEntryId)?.conceptId;
+  for(const language of Object.keys(entry.hintTranslations??{})){
+   const peer=peers.get(concept+'|'+language);
+   if(peer)entry.hintTranslations[language]={hint:peer.hint,vagueHint:peer.vagueHint};
+  }
+ }
+ // Swedish words keep copies of the English clues and vice versa. A copy of an old text gets the reviewed one.
+ const replaced=new Map();
+ for(const {entryId,previous,reviewed} of rows){
+  const entry=entries.get(entryId),key=entry.language+'|'+previous.trim();
+  replaced.set(key,[...(replaced.get(key)??[]),{entry,reviewed}]);
+ }
+ for(const entry of bank.entries.filter(item=>['sv','en'].includes(item.language)&&!item.supportCluesFromEntryId)){
+  for(const language of ['sv','en'].filter(code=>code!==entry.language)){
+   const copy=entry.hintTranslations?.[language];
+   if(!copy)continue;
+   for(const field of ['hint','vagueHint']){
+    const matches=replaced.get(language+'|'+copy[field]?.trim())??[];
+    const own=matches.find(row=>row.entry.conceptId===entry.conceptId||row.entry.entryId===entry.translationEntryIds?.[language]);
+    if(own)copy[field]=own.reviewed;
+    else if(new Set(matches.map(row=>row.reviewed)).size===1)copy[field]=matches[0].reviewed;
+   }
+   if(copy.hint===copy.vagueHint)throw Error('Identical copied clues: '+entry.entryId+':'+language);
+  }
+ }
+}
+
 function readCorrections(root=path.resolve(__dirname,'..')){
  const directory=path.join(root,'content/source');
  const manifest=JSON.parse(fs.readFileSync(path.join(directory,'existing-hint-corrections.json'),'utf8'));
@@ -144,6 +184,6 @@ function applyToCatalog(root=path.resolve(__dirname,'..')){
  if(changes){bank.revision=(bank.revision??1)+1;shards.writeBank(bank);console.log('Existing-content review: '+changes+' editorial fields corrected.');}
  return changes;
 }
-module.exports={applyCorrections,applyPublishedClueRevisions,applyToCatalog,readCorrections};
+module.exports={applyReadClues,applyCorrections,applyPublishedClueRevisions,applyToCatalog,readCorrections};
 if(require.main===module)applyToCatalog();
 
