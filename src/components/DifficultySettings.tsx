@@ -1,5 +1,5 @@
 import { WORD_LEVELS, selectedWordLevels, toggleWordLevel, wordLevelLabels, type WordLevelSelection } from '@/utils/wordLevels';
-import {isLegacyLanguage,localizeFields} from '@/content/gameLocale';
+import {gameText,isLegacyLanguage,localizeFields} from '@/content/gameLocale';
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap, Baby, Lock, ChevronDown } from "lucide-react";
@@ -26,6 +26,13 @@ interface DifficultySettingsProps {
   /** Read-only when pupils play a teacher-shared list. */
   locked?: boolean;
   lockLabel?: string;
+  /** The teacher has chosen different clues for different words. */
+  mixedClues?: boolean;
+  /** The help that is offered when few guesses are left. */
+  letterHelp?: boolean;
+  onLetterHelpChange?: (on: boolean) => void;
+  silhouetteHelp?: boolean;
+  onSilhouetteHelpChange?: (on: boolean) => void;
   onWithoutFailureChange?: (value: boolean) => void;
   withoutFailure?: boolean;
   mistakesLocked?: boolean;
@@ -73,6 +80,9 @@ const getLabel = (guesses: number, language: import('@/content/validation').Cont
 const DifficultySettings = ({
   locked = false,
   lockLabel,
+  mixedClues = false,
+  letterHelp = true, onLetterHelpChange,
+  silhouetteHelp = true, onSilhouetteHelpChange,
   onWithoutFailureChange,
   withoutFailure = false,
   mistakesLocked = false,
@@ -219,7 +229,7 @@ const DifficultySettings = ({
         <div className="min-w-0 text-left leading-tight">
           <span className="block text-sm font-semibold">{teacherLockedLabel}</span>
           <span className="block text-xs text-muted-foreground">
-            {wordEmoji} {selectedLevelLabel} · {hintDifficulty === "hard" ? t.vague : t.clear} · {withoutFailure ? (language === 'sv' ? 'Utan fel' : 'No mistakes counted') : `${maxWrongGuesses} ${t.wrongAllowed}`}
+            {wordEmoji} {selectedLevelLabel} · {mixedClues ? `${t.clear} + ${t.vague.toLocaleLowerCase()}` : hintDifficulty === "hard" ? t.vague : t.clear} · {withoutFailure ? (language === 'sv' ? 'Utan fel' : 'No mistakes counted') : `${maxWrongGuesses} ${t.wrongAllowed}`}
           </span>
         </div>
         <Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -323,6 +333,18 @@ const DifficultySettings = ({
                 </p>}
               </div>}
           </div>
+
+          {(onLetterHelpChange || onSilhouetteHelpChange) && !toddlerMode && <div data-testid="extra-help" className="space-y-1 rounded-xl border border-amber-500/40 bg-amber-400/10 p-2.5">
+            <p className="text-sm font-semibold text-foreground md:text-base">{gameText(language, "Hjälp på slutet", "Help near the end", "Помоћ при крају")}</p>
+            {onLetterHelpChange && <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3">
+              <span className="text-sm font-semibold md:text-[15px]"><span aria-hidden="true">🔤 </span>{gameText(language, "Visa en bokstav", "Show a letter", "Прикажи слово")}<small className="block font-normal text-muted-foreground">{gameText(language, "När två blad är kvar", "When two petals are left", "Када остану две латице")}</small></span>
+              <Switch checked={letterHelp} onCheckedChange={onLetterHelpChange} className="data-[state=checked]:bg-emerald-600" />
+            </label>}
+            {onSilhouetteHelpChange && <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3">
+              <span className="text-sm font-semibold md:text-[15px]"><span aria-hidden="true">🐘 </span>{gameText(language, "Visa en siluett", "Show a silhouette", "Прикажи силуету")}<small className="block font-normal text-muted-foreground">{gameText(language, "På sista bladet", "On the last petal", "На последњој латици")}</small></span>
+              <Switch checked={silhouetteHelp} onCheckedChange={onSilhouetteHelpChange} className="data-[state=checked]:bg-emerald-600" />
+            </label>}
+          </div>}
 
           <div className="pt-3 border-t border-border space-y-2">
             <p className="text-sm md:text-base font-semibold text-muted-foreground">

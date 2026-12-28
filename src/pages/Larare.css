@@ -1,0 +1,129 @@
+/* Teacher mode in three steps (owner's yes 28 December 2026). */
+.teacher-page { min-height: 100vh; padding: 1rem 1rem 3rem; background: linear-gradient(#faf5e3, #f7ebca); color: #2f0060; font-size: 1.0625rem; line-height: 1.4; }
+.teacher-width { position: relative; max-width: 60rem; margin: 0 auto; }
+.teacher-page h2 { margin: 0 0 .4rem; font-size: 1.4rem; font-weight: 900; line-height: 1.2; }
+.teacher-page small, .teacher-page .teacher-note { color: #5b4a78; font-size: .95rem; }
+.teacher-title { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: .8rem 0 1rem; font-size: clamp(1.7rem, 7vw, 3rem); font-weight: 900; letter-spacing: .04em; line-height: 1; }
+.teacher-title svg { width: 1.15em; height: 1.15em; flex: none; }
+.teacher-lead { margin: 0 0 1.1rem; text-align: center; font-size: 1.25rem; font-weight: 800; }
+.teacher-note { margin: 1rem .3rem; }
+.teacher-card { margin-bottom: 1rem; padding: 1.2rem 1.35rem; border: 2px solid #eadff7; border-radius: 1.6rem; background: #fffdf7; }
+.teacher-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.teacher-choice { display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; }
+.teacher-choice .teacher-button { margin-top: auto; }
+.teacher-symbol { font-size: 2.8rem; line-height: 1.1; }
+.teacher-button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 3rem; padding: .6rem 1.5rem; border: 2px solid #6b21a8; border-radius: 999px; background: #6b21a8; color: #fff; font-weight: 800; text-align: center; }
+.teacher-button:hover { background: #581c87; }
+.teacher-button svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.teacher-button.teacher-quiet { border-color: #d9c9ee; background: #fff; color: #2f0060; }
+.teacher-button.teacher-quiet:hover, .teacher-button.teacher-quiet[aria-expanded="true"] { border-color: #6b21a8; background: #f7f0fd; }
+.teacher-button.teacher-small { min-height: 2.75rem; padding: .4rem 1rem; font-size: 1rem; }
+.teacher-button:disabled { border-color: #e4ddec; background: #eee9f3; color: #6d6280; }
+.teacher-page :is(button, a, summary):focus-visible, .teacher-page :is(input, select, textarea):focus-visible, .teacher-switch label:focus-within { outline: 3px solid #a855f7; outline-offset: 2px; }
+.teacher-icon { display: grid; place-content: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: #5b4a78; }
+.teacher-icon:hover { background: #f1e8fa; }
+.teacher-icon svg { width: 1.25rem; height: 1.25rem; }
+.teacher-row { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+.teacher-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+.teacher-page :is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select) { width: 100%; min-height: 3rem; padding: .6rem .9rem; border: 2px solid #cdb9e6; border-radius: 1rem; background: #fff; color: #2f0060; font: inherit; }
+.teacher-page [aria-invalid="true"] { border-color: #b91c1c !important; }
+.teacher-page label > span:first-child { display: block; margin-bottom: .2rem; font-weight: 800; }
+
+.teacher-steps { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.1rem; }
+.teacher-steps li { display: flex; align-items: center; gap: .5rem; padding: .45rem 1.1rem .45rem .5rem; border: 2px solid #eadff7; border-radius: 999px; background: #fff; font-weight: 800; }
+.teacher-steps span { display: grid; place-content: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: #eadff7; font-size: .95rem; }
+.teacher-steps [aria-current] { border-color: #6b21a8; background: #6b21a8; color: #fff; }
+.teacher-steps [aria-current] span { background: #fff; color: #6b21a8; }
+.teacher-steps [data-done] span { background: #0f7a55; color: #fff; }
+
+.teacher-top { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; margin-bottom: 1rem; }
+.teacher-name { flex: 1 1 16rem; }
+.teacher-name input { font-weight: 800; }
+.teacher-found { margin-top: .7rem; max-height: 19rem; overflow-y: auto; border: 2px solid #eadff7; border-radius: 1rem; background: #fff; }
+.teacher-found li, .teacher-lists li { display: flex; align-items: center; gap: .6rem; padding: .6rem .8rem; border-top: 2px solid #f3ecfb; }
+.teacher-found li:first-child, .teacher-lists li:first-child { border-top: 0; }
+.teacher-found li > span { flex: 1; min-width: 0; }
+.teacher-found small, .teacher-list-name small { display: block; }
+.teacher-found .teacher-button { flex: none; }
+.teacher-lists li { padding-inline: 0; }
+.teacher-list-name { flex: 1; min-width: 8rem; text-align: left; overflow-wrap: anywhere; }
+.teacher-backup { margin-top: .8rem; padding-top: .8rem; border-top: 2px solid #f3ecfb; }
+.teacher-backup summary { width: fit-content; cursor: pointer; font-weight: 800; }
+.teacher-own { display: grid; grid-template-columns: 1fr 2fr auto; align-items: end; gap: .75rem; margin-top: 1rem; }
+.teacher-paste { margin-top: 1rem; }
+.teacher-paste p { margin: .4rem 0 .7rem; color: #5b4a78; font-size: .95rem; }
+
+.teacher-words li { display: grid; grid-template-columns: 10rem 1fr auto; align-items: start; gap: .4rem 1rem; padding: .9rem 0; border-top: 2px solid #f3ecfb; }
+.teacher-words li:first-child { border-top: 0; }
+.teacher-words li > strong { padding-top: .3rem; font-size: 1.2rem; overflow-wrap: anywhere; }
+.teacher-clue { min-width: 0; }
+.teacher-clue p { margin-top: .35rem; overflow-wrap: anywhere; }
+.teacher-meanings, .teacher-issue { grid-column: 1 / -1; }
+.teacher-meanings p { font-weight: 800; }
+.teacher-meanings button { display: block; width: 100%; margin-top: .4rem; padding: .6rem .8rem; border: 2px solid #d9c9ee; border-radius: 1rem; background: #fff; text-align: left; }
+.teacher-issue { color: #a11313; font-weight: 700; }
+.teacher-switch { display: inline-flex; flex: none; border: 2px solid #cdb9e6; border-radius: 999px; background: #fff; }
+.teacher-switch label { position: relative; display: block; border-radius: 999px; cursor: pointer; }
+.teacher-page .teacher-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.teacher-page .teacher-switch label > span { display: grid; place-content: center; min-height: 2.5rem; margin: 0; padding: 0 1.05rem; border-radius: 999px; }
+.teacher-switch input:checked + span { background: #6b21a8; color: #fff; }
+
+.teacher-rules small { display: block; }
+.teacher-rules input[type="checkbox"] { width: 1.7rem; height: 1.7rem; flex: none; accent-color: #6b21a8; }
+
+.teacher-share { display: grid; grid-template-columns: 16.5rem 1fr; align-items: center; gap: 1rem 1.6rem; }
+.teacher-share > div > p { margin-bottom: .9rem; }
+.teacher-qr { padding: .7rem; border: 2px solid #eadff7; border-radius: 1.2rem; background: #fff; }
+.teacher-qr img { display: block; width: 100%; }
+.teacher-link, .teacher-share > .teacher-note { grid-column: 1 / -1; margin: 0; }
+.teacher-link textarea { word-break: break-all; font-size: .9rem; }
+
+@media (max-width: 640px) {
+  .teacher-page { padding-inline: .75rem; }
+  .teacher-pair { gap: .7rem; }
+  .teacher-card { padding: 1rem; border-radius: 1.3rem; }
+  .teacher-choice .teacher-button { padding-inline: .8rem; }
+  .teacher-steps { gap: .35rem; flex-wrap: nowrap; }
+  .teacher-steps li { gap: .3rem; padding: .3rem .6rem .3rem .3rem; font-size: .92rem; line-height: 1.1; }
+  .teacher-steps span { flex: none; width: 1.55rem; height: 1.55rem; }
+  .teacher-own, .teacher-share { grid-template-columns: 1fr; }
+  .teacher-words li { grid-template-columns: 1fr auto; }
+  .teacher-words li > .teacher-clue { grid-column: 1 / -1; grid-row: 2; }
+  .teacher-lists li { flex-wrap: wrap; }
+  .teacher-list-name { flex-basis: 100%; }
+  .teacher-rule { flex-wrap: wrap; }
+  .teacher-qr { width: min(16rem, 100%); margin: 0 auto; }
+  .teacher-bar .teacher-button { flex: 1; padding-inline: .8rem; }
+}
+.teacher-rules small { font-weight: 400; }
+.teacher-page input[role="switch"] { position: relative; width: 3.4rem; height: 1.9rem; border-radius: 999px; background: #8b7ca3; appearance: none; cursor: pointer; }
+.teacher-page input[role="switch"]::after { content: ""; position: absolute; inset: .2rem auto .2rem .2rem; width: 1.5rem; border-radius: 50%; background: #fff; transition: transform .15s; }
+.teacher-page input[role="switch"]:checked { background: #0f7a55; }
+.teacher-page input[role="switch"]:checked::after { transform: translateX(1.5rem); }
+@media (prefers-reduced-motion: reduce) { .teacher-page input[role="switch"]::after { transition: none; } }
+@media (max-width: 640px) { .teacher-bar .teacher-button { font-size: .98rem; white-space: nowrap; padding-inline: .5rem; } }
+.teacher-group { margin: 0 0 1.1rem; padding: .3rem 1.2rem .5rem; border: 2px solid #eadff7; border-radius: 1.5rem; background: #fffdf7; }
+.teacher-group legend { padding: 0 .4rem; font-size: 1.3rem; font-weight: 900; }
+.teacher-help label, .teacher-rule { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; }
+.teacher-help label + label { border-top: 2px solid #f3ecfb; }
+.teacher-page .teacher-rules label > span:first-child { margin: 0; }
+.teacher-rules select { width: auto; min-width: 5rem; font-weight: 800; }
+.teacher-onoff { display: flex; flex: none; align-items: center; gap: .6rem; }
+.teacher-lock { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; padding-bottom: 1.1rem; }
+.teacher-lock label { display: flex; align-items: flex-start; gap: .7rem; padding: .8rem 1rem; border: 2px solid #d9c9ee; border-radius: 1.1rem; background: #fff; cursor: pointer; }
+.teacher-lock label:has(:checked) { border-color: #6b21a8; background: #f7f0fd; }
+.teacher-lock input { flex: none; width: 1.4rem; height: 1.4rem; margin-top: .1rem; accent-color: #6b21a8; }
+@media (max-width: 640px) { .teacher-lock { grid-template-columns: 1fr; } .teacher-group { padding-inline: .9rem; } }
+.teacher-add-clue { min-height: 2.5rem; margin-top: .3rem; color: #6b21a8; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.teacher-clue .teacher-switch { margin-bottom: .5rem; }
+.teacher-clue > :is(label, .teacher-switch) + label { display: block; margin-top: .5rem; }
+.teacher-own { grid-template-columns: 1fr 2fr; }
+.teacher-own label:nth-of-type(3) { grid-column: 2; }
+.teacher-own .teacher-button { grid-column: 2; justify-self: start; }
+@media (max-width: 640px) { .teacher-own { grid-template-columns: 1fr; } .teacher-own > :is(label:nth-of-type(3), .teacher-button) { grid-column: 1; } }
+.teacher-silhouette { grid-column: 2; display: flex; align-items: center; gap: .7rem; margin-top: .3rem; padding: .35rem .8rem .35rem .4rem; border: 2px solid #eadff7; border-radius: 1rem; background: #fff; cursor: pointer; }
+.teacher-silhouette img { flex: none; width: 2.8rem; height: 2.8rem; object-fit: contain; }
+.teacher-silhouette[data-on="false"] img { opacity: .3; }
+.teacher-page .teacher-silhouette > span { margin: 0; font-weight: 700; }
+.teacher-silhouette > .teacher-onoff { margin-left: auto; }
+@media (max-width: 640px) { .teacher-silhouette { grid-column: 1 / -1; } }

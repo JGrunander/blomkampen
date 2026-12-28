@@ -209,9 +209,12 @@ test(`ordinary Dela opens teacher mode and its real pupil QR has no teacher cont
   await expect(page.getByRole('heading',{name:'Lärarläge',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Skapa ordlista',exact:true}).click();
   await page.getByLabel('Ordlistans namn',{exact:true}).fill('QR-test');
+  await page.getByRole('button',{name:'Klistra in en lista'}).click();
   await page.getByLabel('Klistra in glosor',{exact:true}).fill('KATT = Ett djur som jamar.');
   await page.getByRole('button',{name:'Lägg in glosorna',exact:true}).click();
-  await page.getByRole('button',{name:'Spara ordlistan',exact:true}).click();
+  // The list is saved when the teacher goes on to the rules.
+  await page.getByTestId('teacher-next').click();
+  await expect(page.getByRole('group',{name:/Vem bestämmer/})).toBeVisible();
   await page.reload();
   await page.getByRole('button',{name:'Dela ordlistan',exact:true}).click();
   await expect(page.getByRole('img',{name:'QR för särskild ordlista',exact:true})).toBeVisible();
