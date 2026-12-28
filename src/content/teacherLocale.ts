@@ -13,8 +13,8 @@ const languages: ContentLanguage[] = [
 const copy = {
   hintDifficulty: ["Ledtrådarnas svårighetsgrad", "Clue difficulty", "Тежина наговештаја", "Schwierigkeit der Hinweise", "Dificultad de las pistas", "提示难度", "ヒントの難しさ", "힌트 난이도", "Difficulté des indices"],
   easyHints: ["Lätta ledtrådar", "Easy clues", "Лаки наговештаји", "Einfache Hinweise", "Pistas fáciles", "简单提示", "やさしいヒント", "쉬운 힌트", "Indices faciles"],
-  hardHints: ["Svåra ledtrådar", "Hard clues", "Тешки наговештаји", "Schwierige Hinweise", "Pistas difíciles", "较难提示", "難しいヒント", "어려운 힌트", "Indices difficiles"],
-  hintFallback: ["Valet följer med elevlänken. Om en svår ledtråd saknas används den lätta.", "The choice is shared with pupils. If a hard clue is missing, the easy clue is used.", "Избор се преноси ученицима. Ако тежак наговештај недостаје, користи се лак.", "Die Auswahl wird geteilt. Fehlt ein schwieriger Hinweis, wird der einfache verwendet.", "La elección se comparte. Si falta una pista difícil, se usa la fácil.", "选择会随学生链接保存。缺少较难提示时，使用简单提示。", "選択は児童用リンクに保存されます。難しいヒントがない場合は、やさしいヒントを使います。", "선택은 학생 링크에 저장돼요. 어려운 힌트가 없으면 쉬운 힌트를 사용해요.", "Le choix est partagé avec les élèves. Si un indice difficile manque, l’indice facile est utilisé."],
+  hardHints: ["Vaga ledtrådar", "Vague clues", "Тешки наговештаји", "Schwierige Hinweise", "Pistas difíciles", "较难提示", "難しいヒント", "어려운 힌트", "Indices difficiles"],
+  hintFallback: ["Gäller alla färdiga ord. I listan kan du välja lätt eller vag för varje ord. Egna ord får din egen ledtråd.", "For all ready-made words. In the list you can choose easy or vague for each word. Your own words use your own clue.", "Избор се преноси ученицима. Ако тежак наговештај недостаје, користи се лак.", "Die Auswahl wird geteilt. Fehlt ein schwieriger Hinweis, wird der einfache verwendet.", "La elección se comparte. Si falta una pista difícil, se usa la fácil.", "选择会随学生链接保存。缺少较难提示时，使用简单提示。", "選択は児童用リンクに保存されます。難しいヒントがない場合は、やさしいヒントを使います。", "선택은 학생 링크에 저장돼요. 어려운 힌트가 없으면 쉬운 힌트를 사용해요.", "Le choix est partagé avec les élèves. Si un indice difficile manque, l’indice facile est utilisé."],
   wrongGuesses: ["Tillåtna felsvar per ord (1–12)", "Wrong guesses per word (1–12)", "Дозвољене грешке по речи (1–12)", "Erlaubte Fehler pro Wort (1–12)", "Errores permitidos por palabra (1–12)", "每个词允许猜错的次数（1–12）", "単語ごとの間違いの上限（1～12）", "낱말마다 허용되는 오답 수 (1–12)", "Erreurs autorisées par mot (1–12)"],
   title: [
     "Lärarläge",
@@ -182,8 +182,8 @@ const copy = {
     "Coller des mots",
   ],
   format: [
-    "Ett ord per rad. Egen ledtråd eller översättning kan stå efter =, semikolon eller tabb.",
-    "One word per line. Add your clue or translation after =, a semicolon or a tab.",
+    "Ett ord per rad. Skriv din ledtråd efter =. Vill du ha en vag också skriver du den efter |, till exempel: snö = Vitt som faller på vintern | Man kan bygga en gubbe av den",
+    "One word per line. Write your clue after =. For a vague clue too, write it after |, for example: snow = White and cold, it falls in winter | You can build a man out of it",
     "Једна реч по реду. Наговештај или превод додај после =, тачке и запете или табулатора.",
     "Ein Wort pro Zeile. Eigener Hinweis oder Übersetzung nach =, Semikolon oder Tabulator.",
     "Una palabra por línea. Añade una pista o traducción tras =, punto y coma o tabulación.",

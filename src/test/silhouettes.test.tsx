@@ -226,3 +226,17 @@ it('links beginner claw, tail, conifer needle and bead meanings without spelling
     expect(silhouetteForEntry({ ...entries[0], conceptId: 'unreviewed-homograph' })).toBeUndefined();
   }
 });
+
+it('the silhouette and the letter are switched off in the difficulty settings', () => {
+  startElephant();
+  const settings = screen.getAllByRole('button', { name: /Ändra svårighetsgrad/ })[0];
+  fireEvent.click(settings);
+  const letter = screen.getByRole('switch', { name: /Visa en bokstav/ }), silhouette = screen.getByRole('switch', { name: /Visa en siluett/ });
+  expect(letter).toBeChecked(); expect(silhouette).toBeChecked();
+  fireEvent.click(letter); fireEvent.click(silhouette);
+  fireEvent.click(screen.getByRole('button', { name: 'Spela' }));
+  guess('BCDG');
+  expect(screen.queryByRole('button', { name: /bokstav\?/i })).toBeNull();
+  guess('H');
+  expect(screen.queryByRole('button', { name: 'Visa en siluett av ordet' })).toBeNull();
+});
