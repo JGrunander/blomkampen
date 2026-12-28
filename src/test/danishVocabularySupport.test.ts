@@ -1,4 +1,4 @@
-import {latestClues} from './readClues';
+import {latestAnswer,latestClues} from './readClues';
 import {expect,it} from 'vitest';
 import {publishedCatalog} from '@/content/runtime';
 import {exerciseHint} from '@/content/exercises';
@@ -28,8 +28,8 @@ it('resolves all438 explicit Danish vocabulary directions in both modes while re
  for(const row of rows){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;
   expect(e).toBeTruthy();
-  expect(e.displayWord).toBe(row.expected.displayWord);
-  expect(e.acceptedAnswers).toEqual(row.expected.acceptedAnswers);
+  expect(e.displayWord).toBe(latestAnswer(e.entryId,row.expected.displayWord));
+  expect(e.acceptedAnswers).toEqual(row.expected.acceptedAnswers.map(word=>latestAnswer(e.entryId,word)));
   expect(e.categoryIds).toEqual(row.expected.categoryIds);
   expect(e.difficulty).toBe(row.expected.difficulty);
   expect(e.exerciseType).toBe(row.expected.exerciseType);

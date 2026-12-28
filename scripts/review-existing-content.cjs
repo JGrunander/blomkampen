@@ -184,6 +184,44 @@ function applyToCatalog(root=path.resolve(__dirname,'..')){
  if(changes){bank.revision=(bank.revision??1)+1;shards.writeBank(bank);console.log('Existing-content review: '+changes+' editorial fields corrected.');}
  return changes;
 }
-module.exports={applyReadClues,applyCorrections,applyPublishedClueRevisions,applyToCatalog,readCorrections};
+// Changes American answer words to British ones. The entry, its picture and its meaning stay the same.
+function applyBritishWords(bank,{words,clues}){
+ const entries=new Map(bank.entries.map(entry=>[entry.entryId,entry]));
+ for(const {entryId,american,british} of words){
+  const entry=entries.get(entryId);
+  if(entry?.language!=='en'||entry.displayWord!==american||!entry.acceptedAnswers.includes(american)||!/^[A-Z][A-Z -]*$/.test(british))throw Error('Invalid British answer word: '+entryId);
+  entry.displayWord=british;
+  entry.acceptedAnswers=[...new Set(entry.acceptedAnswers.map(answer=>answer===american?british:answer))];
+ }
+ const colours=bank.categories.find(category=>category.labels.en==='🎨 Colors');
+ if(!colours)throw Error('The English colour category has changed');
+ colours.labels.en='🎨 Colours';
+ applyReadClues(bank,clues);
+}
+
+// Swedish words with English clues, and the other way round: show the clue that was read for the
+// word itself instead of an older copy. A copy stays when the two words differ in number, or when
+// the clue would give away the answer in the other language.
+const KEEP_OWN_COPY=new Set(['MEATBALL','KÖTTBULLAR']);
+function shareReadClues(bank,sameExercise){
+ const byConcept=new Map();
+ for(const entry of bank.entries.filter(item=>item.reviewStatus==='published'&&['sv','en'].includes(item.language))){
+  const key=entry.conceptId+'|'+entry.language;byConcept.set(key,[...(byConcept.get(key)??[]),entry]);
+ }
+ let shared=0;
+ for(const entry of [...byConcept.values()].flat()){
+  const language=entry.language==='sv'?'en':'sv',copy=entry.hintTranslations?.[language];
+  if(!copy||entry.exerciseType!=='vocabulary'||entry.supportCluesFromEntryId||KEEP_OWN_COPY.has(entry.displayWord))continue;
+  const peers=(byConcept.get(entry.conceptId+'|'+language)??[]).filter(peer=>sameExercise(entry,peer));
+  if(peers.length!==1)continue;
+  const words=(peers[0].hint+' '+peers[0].vagueHint).toLocaleUpperCase('sv').split(/[^\p{L}\p{N}]+/u).join(' ');
+  if(entry.acceptedAnswers.some(answer=>(' '+words+' ').includes(' '+answer+' ')))continue;
+  if(copy.hint===peers[0].hint&&copy.vagueHint===peers[0].vagueHint)continue;
+  entry.hintTranslations[language]={hint:peers[0].hint,vagueHint:peers[0].vagueHint};shared++;
+ }
+ return shared;
+}
+
+module.exports={shareReadClues,applyBritishWords,applyReadClues,applyCorrections,applyPublishedClueRevisions,applyToCatalog,readCorrections};
 if(require.main===module)applyToCatalog();
 

@@ -35,7 +35,7 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Hemma": "substantiv",
   // English
   "Animals": "substantiv",
-  "Colors": "adjektiv",
+  "Colours": "adjektiv",
   "Food": "substantiv",
   "Nature": "substantiv",
   "Things": "substantiv",
@@ -122,7 +122,7 @@ export interface ParentCategoryOption {
 export const thematicCategories: CategoryOption[] = [
   { key: "Djur", emoji: "🐾", sv: "Djur", en: "Animals", sr: "Животиње" },
   { key: "Familj", emoji: "👨‍👩‍👧‍👦", sv: "Familj", en: "Family", sr: "Породица" },
-  { key: "Färger", emoji: "🎨", sv: "Färger", en: "Colors", sr: "Боје" },
+  { key: "Färger", emoji: "🎨", sv: "Färger", en: "Colours", sr: "Боје" },
   { key: "Handlingar", emoji: "🏃", sv: "Handlingar", en: "Actions", sr: "Радње" },
   { key: "Hemma", emoji: "🏠", sv: "Hemma", en: "Home", sr: "Кућа" },
   { key: "Högtider", emoji: "🎉", sv: "Högtider", en: "Holidays", sr: "Празници" },
@@ -182,7 +182,7 @@ export const parentCategories: ParentCategoryOption[] = [
     key: "Film",
     emoji: "🎬",
     sv: "Film",
-    en: "Movies",
+    en: "Films",
     sr: "Филмови",
     children: [
       { key: "Frost", parentKey: "Film", emoji: "❄️", sv: "Frost", en: "Frozen", sr: "Залеђено краљевство" },

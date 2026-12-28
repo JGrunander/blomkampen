@@ -1,3 +1,4 @@
+import {latestAnswer} from './readClues';
 import titleClues from '../../content/source/norwegian-bokmal-66.json';
 import copies from '../../content/source/norwegian-bokmal-64.json';
 import {it,expect} from 'vitest';
@@ -12,11 +13,11 @@ import {validatePackage,type ContentLanguage} from '@/content/validation';
 it('preserves seven distinct new answers and individual levels for both clues in eleven languages',()=>{
  const bank=publishedCatalog;expect(publishedWords('nb')).toHaveLength(1160);
  for(const r of words.items){const e=bank.entries.find(e=>e.entryId===r.entryId)!,w=publishedWords('nb').find(w=>w.entryId===r.entryId)!;
- expect(e.acceptedAnswers).toEqual([r.word]);expect(e.categoryIds).toEqual(r.categoryIds);
+ expect(e.acceptedAnswers).toEqual([r.word].map(word=>latestAnswer(e.entryId,word)));expect(e.categoryIds).toEqual(r.categoryIds);
  for(const l of Object.keys(bank.languageVariants) as ContentLanguage[]){const p=exerciseHint(bank,e,l)!;const expected=copies.entries.find(x=>x.entryId===e.entryId&&x.clueLanguage===l)?.pair??(l==='nb'?r:(r.clues as Record<string,{hint:string;vagueHint:string}>)[l]);expect(p).toEqual({hint:formatEntryHint(expected.hint,e,l),vagueHint:formatEntryHint(expected.vagueHint,e,l)});expect(p.hint).not.toBe(p.vagueHint);for(const h of [p.hint,p.vagueHint])expect(gameplayWordLevel({...w,hint:h},'nb')).toBe(r.level);}}
 });
 it('preserves native reading systems and explicit meaning clues in all 28 links',()=>{
- for(const r of links.entries){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(equivalentEntry(publishedCatalog,e,'nb')?.entryId).toBe(r.targetEntryId);
+ for(const r of links.entries){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(latestAnswer(e.entryId,r.expectedAnswer));expect(equivalentEntry(publishedCatalog,e,'nb')?.entryId).toBe(r.targetEntryId);
  const p=exerciseHint(publishedCatalog,e,'nb')!;expect(p).toEqual({hint:formatEntryHint(r.expectedBokmalClue.hint,e,'nb'),vagueHint:formatEntryHint(r.expectedBokmalClue.vagueHint,e,'nb')});
  if(e.entryId.startsWith('shared.next.')){expect(['character-vocabulary','kana-reading','hangul-vocabulary']).toContain(e.exerciseType);expect(e.reading).toBeTruthy();expect(e.inputAlphabetId).toBe(e.language);}}
 });
@@ -35,7 +36,7 @@ it('continues to reject grammar exercises as targets for explicit vocabulary lin
 import support from '../../content/source/norwegian-bokmal-57.json';
 it('supports all fourteen distinct source contexts without inventing equivalent Norwegian exercises',()=>{
  expect(support.entries).toHaveLength(14);
- for(const r of support.entries){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(exerciseHint(publishedCatalog,e,'nb')).toEqual({hint:formatEntryHint(titleClues.entries.find(x=>x.entryId===e.entryId)?.pairs.nb?.hint??r.hint,e,'nb'),vagueHint:formatEntryHint(titleClues.entries.find(x=>x.entryId===e.entryId)?.pairs.nb?.vagueHint??r.vagueHint,e,'nb')});}
+ for(const r of support.entries){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(latestAnswer(e.entryId,r.expectedAnswer));expect(exerciseHint(publishedCatalog,e,'nb')).toEqual({hint:formatEntryHint(titleClues.entries.find(x=>x.entryId===e.entryId)?.pairs.nb?.hint??r.hint,e,'nb'),vagueHint:formatEntryHint(titleClues.entries.find(x=>x.entryId===e.entryId)?.pairs.nb?.vagueHint??r.vagueHint,e,'nb')});}
 });
 
 import {wordMatchesFilter} from '@/utils/wordSelection';

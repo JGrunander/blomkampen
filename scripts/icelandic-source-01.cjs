@@ -151,6 +151,7 @@ function referenceWasReviewed(bank, reference, locale) {
 const readClueFiles = ['clue-review-words-20261228.json','clue-review-grammar-20261228.json','british-answer-words.json']
  .map(name => path.join(root, 'content/source', name)).filter(file => fs.existsSync(file))
  .map(file => JSON.parse(fs.readFileSync(file, 'utf8'))).map(data => Array.isArray(data) ? data : data.clues);
+const britishAnswers = new Map(require('../content/source/british-answer-words.json').words.map(row => [row.entryId, row.american + '|' + row.british]));
 const replacements = new WeakMap();
 function wasReplaced(bank, locale, saved, current) {
  if (!replacements.has(bank)) {
@@ -164,6 +165,11 @@ function wasReplaced(bank, locale, saved, current) {
  const seen = new Set([saved]);
  for (const text of seen) for (const next of replacements.get(bank).get(locale + '|' + text) ?? []) seen.add(next);
  return seen.has(current);
+}
+// Swedish and English words show the clue that was read for the word itself.
+function isOwnClue(bank, reference, locale, field, text) {
+ return ['sv', 'en'].includes(locale) && ['sv', 'en'].includes(reference.language) && reference.language !== locale
+  && bank.entries.some(entry => entry.conceptId === reference.conceptId && entry.language === locale && formatHintText(entry[field], locale) === text);
 }
 function compile(source,bank){
  assert.equal(source.stage,'ordinary-source-candidate-not-runtime');
@@ -209,7 +215,7 @@ function compile(source,bank){
    }
   } else {
    const reference=bank.entries.find(e=>e.entryId===row.reusedSupportEvidence.entryId);
-   assert(reference&&reference.displayWord===row.reusedSupportEvidence.answer&&reference.language===row.reusedSupportEvidence.language);
+   assert(reference&&(reference.displayWord===row.reusedSupportEvidence.answer||britishAnswers.get(reference.entryId)===row.reusedSupportEvidence.answer+'|'+reference.displayWord)&&reference.language===row.reusedSupportEvidence.language);
    assert.equal(reference.partOfSpeech,row.partOfSpeech);assert.equal(reference.exerciseType,'vocabulary');
    assert.equal(reference.conceptId,row.conceptId);assert.deepEqual(reference.categoryIds,row.categoryIds);
    assert.deepEqual(Object.keys(row.hintTranslations),locales);
@@ -226,10 +232,10 @@ function compile(source,bank){
      const savedText = formatHintText(saved[field], locale);
      if (revision) {
       assert.equal(reference.entryId, revision.referenceId, key);
-      if (!referenceWasReviewed(bank, reference, locale)) assert.equal(referenceText, revision.reference, key + ' reference changed');
+      if (!referenceWasReviewed(bank, reference, locale) && !isOwnClue(bank, reference, locale, field, referenceText)) assert.equal(referenceText, revision.reference, key + ' reference changed');
       assert.equal(savedText, revision.reviewed, key + ' reviewed clue changed');
      } else {
-      if (!wasReplaced(bank, locale, savedText, referenceText)) assert.equal(referenceText, savedText, key);
+      if (!wasReplaced(bank, locale, savedText, referenceText) && !isOwnClue(bank, reference, locale, field, referenceText)) assert.equal(referenceText, savedText, key);
      }
     }
    }

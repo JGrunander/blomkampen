@@ -21,6 +21,8 @@ const writtenSyllables: Partial<Record<ContentLanguage, readonly string[]>> = {
   ],
   // Asked for by Joakim 27 December 2026: the same colours as in Swedish.
   en: [
+    // British names, 28 December 2026.
+    "aer|o|plane", "lor|ry", "cock|er|el", "au|ber|gine", "span|ner",
     "mo|tor|cy|cle", "cat|er|pil|lar", "ba|na|na", "el|e|phant", "rab|bit", "ti|ger", "pan|da", "ac|cor|di|on", "si|ren", "lo|co|mo|tive", "snow|board|er", "sea|wa|ter", "ab|a|cus", "a|corn", "ac|tor", "ad|ven|ture",
     "af|ter|noon", "air|plane", "air|port", "al|ien", "al|mond", "am|bu|lance", "am|pho|ra", "an|chor", "an|i|mal", "ant|eat|er", "ant|e|lope",
     "ap|ple", "a|pri|cot", "a|pron", "arm|chair", "ar|row", "ar|ti|choke", "art|ist", "as|par|a|gus", "as|tro|naut", "au|tumn", "av|o|ca|do", "ba|by",

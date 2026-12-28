@@ -1,3 +1,4 @@
+import { britishSoundRounds } from "./britishSoundWords";
 import { objectSound } from "./objectSoundPlay";
 import { soundRoundStage } from "./soundRoundQueue";
 import { soundPlayIllustration } from "./soundPlayPictureBank";
@@ -60,5 +61,6 @@ function moreMemory(language: ContentLanguage, bank: readonly SoundPlayRound[], 
 export function shownRounds(language: ContentLanguage, bank: readonly SoundPlayRound[]): SoundPlayRound[] {
   if (showsWholeBank() || (language !== "sv" && language !== "en")) return [...bank];
   const shown = bank.filter(round => inNewStyle(language, round));
-  return [...shown, ...moreMemory(language, bank, shown)];
+  const offered = [...shown, ...moreMemory(language, bank, shown)];
+  return language === "en" ? britishSoundRounds(offered) : offered;
 }
