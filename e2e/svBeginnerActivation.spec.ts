@@ -38,6 +38,8 @@ for(const route of ["/","/dela/spraklekar"]){
 }
 
 const englishManifest = JSON.parse(readFileSync(new URL("../src/content/beginnerEnglishReviewed.json", import.meta.url), "utf8")) as {rows: {id:string; word:string; incorrectKeys:string[]}[]};
+const englishLevels = JSON.parse(readFileSync(new URL("../src/content/beginnerEnglishLevels.json", import.meta.url), "utf8")) as {rows: {id:string}[]};
+const englishIds = [...englishManifest.rows, ...englishLevels.rows].map(row => row.id).sort();
 for(const route of ["/","/dela/spraklekar"]){
  test("English beginner Easy exact IDs and shared game flow "+route,async({page})=>{
   await page.goto(route+"?lang=en");
@@ -54,10 +56,12 @@ for(const route of ["/","/dela/spraklekar"]){
   await expect(game).toHaveAttribute("lang","en");
   await expect(game).toHaveAttribute("data-beginner-level","easy");
   const ids=englishManifest.rows.map(r=>r.id).sort();
-  expect((await game.getAttribute("data-beginner-task-ids"))?.split(" ").sort()).toEqual(ids);
+  expect((await game.getAttribute("data-beginner-task-ids"))?.split(" ").sort()).toEqual(englishIds);
   expect((await game.getAttribute("data-beginner-level-ids"))?.split(" ").sort()).toEqual(ids);
-  await expect(game.getByRole("button",{name:"Medium",exact:true})).toHaveCount(0);
-  await expect(game.getByRole("button",{name:"Hard",exact:true})).toHaveCount(0);
+  for(const level of ["Medium","Hard","Easy"]){
+   await game.getByRole("button",{name:level,exact:true}).click();
+   await expect(game).toHaveAttribute("data-beginner-level",level.toLowerCase());
+  }
   const id=await game.getAttribute("data-beginner-current-id");
   const row=englishManifest.rows.find(r=>r.id===id)!;
   expect(row).toBeDefined();
@@ -102,7 +106,7 @@ for (const route of ["/", "/dela/spraklekar"]) {
   await expect(game).toHaveAttribute("lang","en");
   await expect(game).toHaveAttribute("data-beginner-level","easy");
   const ids = englishManifest.rows.map(r => r.id).sort();
-  expect((await game.getAttribute("data-beginner-task-ids"))?.split(" ").sort()).toEqual(ids);
+  expect((await game.getAttribute("data-beginner-task-ids"))?.split(" ").sort()).toEqual(englishIds);
   await expect(game).toHaveAttribute("data-beginner-current-id","beginner.en.easy.ice");
   const id = await game.getAttribute("data-beginner-current-id");
   const row = englishManifest.rows.find(r => r.id === id)!;

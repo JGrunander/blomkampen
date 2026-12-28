@@ -1,6 +1,7 @@
 import manifest from "./beginnerEnglishReviewed.json";
 import { beginnerEnglishDraft } from "./beginnerEnglishDraft";
-import { assertCandidate, type BeginnerRound, type BeginnerLevel } from "./beginnerThreeLevelPolicy";
+import levels from "./beginnerEnglishLevels.json";
+import { assertCandidate, makeBeginnerLevelBanks, type BeginnerRound, type BeginnerLevel } from "./beginnerThreeLevelPolicy";
 import type { BeginnerBanks } from "./beginnerSession";
 export const beginnerEnglishTaskId = (word: string, level: BeginnerLevel = "easy") => "beginner.en." + level + "." + word.normalize("NFC").toLocaleLowerCase("en");
 export const reviewedEnglishBeginnerIds = manifest.rows.map(row => row.id);
@@ -26,5 +27,15 @@ export function reviewedEnglishBeginnerRound(word: string): BeginnerRound {
   return round;
 }
 
-/** Only Easy is approved today; future levels require their own reviewed manifest. */
-export const reviewedEnglishBeginnerBanks: BeginnerBanks = { easy: reviewedEnglishBeginnerWords, medium: [], hard: [] };
+/** Medium and Hard: read one by one on 28 December 2026. Same rules as the Swedish levels. */
+const levelRounds = (level: "medium" | "hard") => levels.rows.filter(row => row.level === level).map(row => {
+  if (row.id !== beginnerEnglishTaskId(row.word, level) || [...row.word, ...row.incorrectKeys].some(key => !/^[A-Z]$/.test(key))
+      || row.clue.toUpperCase().includes(row.word)) throw new Error("Invalid reviewed English beginner row: " + row.id);
+  return { word: row.word, clue: row.clue, incorrectKeys: [row.incorrectKeys[0], row.incorrectKeys[1]] as const };
+});
+export const reviewedEnglishBeginnerBanks: BeginnerBanks = {
+  ...makeBeginnerLevelBanks(reviewedEnglishBeginnerWords, levelRounds("medium"), levelRounds("hard")),
+  easy: reviewedEnglishBeginnerWords,
+};
+export const reviewedEnglishBeginnerLevelIds = [...reviewedEnglishBeginnerIds, ...levels.rows.map(row => row.id)];
+if (new Set(Object.values(reviewedEnglishBeginnerBanks).flatMap(rows => rows.map(row => row.word))).size !== 150) throw new Error("English beginner levels share a word");
