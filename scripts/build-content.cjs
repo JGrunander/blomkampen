@@ -196,6 +196,7 @@ const {equivalentEntry,sameExercise}=loadTS('src/content/exercises.ts');
 applyPublishedClueRevisions(bank, launchClueRevisions, equivalentEntry);
 // Clues read by Claude for children aged 7-9. Last, so that no other language changes with them.
 applyReadClues(bank, require('../content/source/clue-review-words-20261228.json'));
+applyReadClues(bank, require('../content/source/clue-review-grammar-20261228.json'));
 assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
