@@ -1,4 +1,7 @@
 import {test,expect} from '@playwright/test';
+
+// The menus follow the visitor's country, and the published game is tested from a computer outside Sweden.
+test.beforeEach(({ page }) => page.addInitScript(() => localStorage.setItem('blomkampen.menuLanguage', 'sv')));
 for (const path of ['/', '/dela/alla-ord']) test(`hand alphabet can be played from the pupil category menu on ${path}`,async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('blomkampen.audioIntroSeen','1'));
  await page.goto(`${path}?lang=sv`);
