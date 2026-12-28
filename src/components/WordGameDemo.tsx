@@ -284,11 +284,11 @@ export function wordGameDemoLabel(language: ContentLanguage, soundPlay = false) 
 export function WordGameDemo({ language, children, soundPlay = false }: { language: ContentLanguage; children: ReactElement; soundPlay?: boolean }) {
  const swedish = language === 'sv';
  const label = wordGameDemoLabel(language, soundPlay);
- const video = 'blomkampen-demo.mp4';
+ const video = `sa-spelar-du-${swedish ? 'sv' : 'en'}.mp4`;
  const c = soundCopy(language);
  const description = soundPlay ? c[12] : swedish
-  ? 'En 30 sekunder lång film som visar hur du spelar.'
-  : 'A 30-second video showing how to play. The text in the video is in Swedish.';
+  ? 'En kort film som visar hur du spelar.'
+  : 'A short film that shows how to play.';
  return <Dialog.Root>
   <Dialog.Trigger asChild>{children}</Dialog.Trigger>
   <Dialog.Portal>

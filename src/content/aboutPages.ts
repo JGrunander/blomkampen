@@ -22,7 +22,7 @@ export const aboutLabels = {
     title: 'Om spelet', pupils: 'Visa för elever', teachers: 'För pedagoger', film: 'Se filmen', read: 'Läs',
     close: 'Stäng', back: 'Tillbaka', more: 'Mer att läsa', big: 'Visa på storbild', play: 'Prova nu',
     openTeacher: 'Öppna lärarläget', openSettings: 'Till inställningarna', next: 'Nästa steg', previous: 'Förra steget',
-    step: 'Steg', of: 'av', filmNote: '',
+    step: 'Steg', of: 'av',
     whole: ['Så fungerar övningarna', 'Börja här. En film för elever och lärare', '2:24'],
     pages: {
       game: ['Så spelar du Blomkampen', '7 år och uppåt'], soundPlay: ['Så leker du Språklekar', 'Under 7 år'],
@@ -34,7 +34,7 @@ export const aboutLabels = {
     title: 'About the game', pupils: 'Show pupils', teachers: 'For teachers', film: 'Watch the film', read: 'Read',
     close: 'Close', back: 'Back', more: 'Read more', big: 'Show on a big screen', play: 'Try it now',
     openTeacher: 'Open teacher mode', openSettings: 'Go to settings', next: 'Next step', previous: 'Previous step',
-    step: 'Step', of: 'of', filmNote: 'The film is in Swedish.',
+    step: 'Step', of: 'of',
     whole: ['How the activities work', 'Start here. A film for pupils and teachers', '2:11'],
     pages: {
       game: ['How to play Bloombattle', 'Age 7 and up'], soundPlay: ['How to play Language Play', 'Under 7'],
