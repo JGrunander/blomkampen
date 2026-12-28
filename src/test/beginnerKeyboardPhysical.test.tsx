@@ -174,7 +174,7 @@ describe("English beginner Easy uses the existing shared game", () => {
     expect(game.getAttribute("data-beginner-level-ids")?.split(" ")).toHaveLength(50);
     expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
     expect(screen.getByTestId("beginner-keys").textContent).toBe("NQSUX");
-    expect(screen.getByRole("heading", { name: "Blomkampen beginner" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Bloombattle for beginners" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Medium" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Hard" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Hear the clue" }));

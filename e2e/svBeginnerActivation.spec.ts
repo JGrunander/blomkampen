@@ -50,7 +50,7 @@ for(const route of ["/","/dela/spraklekar"]){
   await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Choose your practice",exact:true}).click();
   const dialog=page.getByRole("dialog");
   const beginner=dialog.locator('[data-practice-mode="beginner"]');
-  await expect(beginner).toContainText("Blomkampen beginner");
+  await expect(beginner).toContainText("Bloombattle for beginners");
   expect(await dialog.locator('[data-practice-mode]').last().getAttribute("data-practice-mode")).toBe("beginner");
   await beginner.click();
   const game=page.locator("[data-beginner-play]");
