@@ -1,0 +1,637 @@
+{
+  "packageId": "sv-remove-part-20261228-S60-01",
+  "language": "sv",
+  "status": "hold-F-receiver",
+  "plan": "S60",
+  "sourceRuntime": {
+    "main": "3904a473958dce7d9433212597167216f3ae7f47",
+    "bank": "59f2a4ff05facff4379e08a40266369c2f08f096",
+    "ledger": "91e07c3b453b94fafc92e203391d88db52d6f10e",
+    "pictureMap": "37e1ea6857fb1c28977086b7f01fb7bd75bbe343",
+    "reviewedPictureMap": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+  },
+  "notes": {
+    "historicalRowsCompared": 412,
+    "reused": 0,
+    "new": 9,
+    "shortfall": 0,
+    "notAudioVerified": true,
+    "notVisualVerified": true,
+    "navBlob": "4bcc6795122e95ced27035b9790047b22b87dd7c",
+    "bildlistaBlob": "1bae428a90de8e5782dc5805d9305493004d6b75"
+  },
+  "exercises": [
+    {
+      "id": "sv-remove-part-S60-001",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "ananasjuice",
+        "juice",
+        "ananas",
+        "katt",
+        "sol"
+      ],
+      "question": "Ta bort en del",
+      "compoundWord": "ananasjuice",
+      "removedPart": "juice",
+      "answer": "ananas",
+      "options": [
+        "ananas",
+        "katt",
+        "sol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Ananasjuice utan juice blir ananas.",
+      "spokenPrompt": "Hör ordet ananasjuice. Ta bort juice. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "ananas",
+        [
+          "ananas",
+          "katt",
+          "sol"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "ananasjuice",
+          "removedPart": "juice",
+          "answerExplanation": "Ananasjuice utan juice blir ananas."
+        }
+      ],
+      "runtimeSourceRow": [
+        "ananasjuice",
+        "juice",
+        "ananas",
+        "katt",
+        "sol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt. Faktisk ljudgranskning återstår."
+      },
+      "pictureEvidence": {
+        "ananas": "src/assets/bornholmslek/bildbank/spraklekar-pineapple.webp",
+        "katt": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "sol": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp"
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny kandidat efter jämförelse med befintliga och äldre delborttagningsrader samt Claudes granskade material."
+      },
+      "reason": "Ny unik uppgift med bildverifierade alternativ och högst tre förekomster av rätt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-S60-002",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "broccolisoppa",
+        "soppa",
+        "broccoli",
+        "hund",
+        "bil"
+      ],
+      "question": "Ta bort en del",
+      "compoundWord": "broccolisoppa",
+      "removedPart": "soppa",
+      "answer": "broccoli",
+      "options": [
+        "bil",
+        "broccoli",
+        "hund"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Broccolisoppa utan soppa blir broccoli.",
+      "spokenPrompt": "Hör ordet broccolisoppa. Ta bort soppa. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "broccoli",
+        [
+          "bil",
+          "broccoli",
+          "hund"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "broccolisoppa",
+          "removedPart": "soppa",
+          "answerExplanation": "Broccolisoppa utan soppa blir broccoli."
+        }
+      ],
+      "runtimeSourceRow": [
+        "broccolisoppa",
+        "soppa",
+        "broccoli",
+        "hund",
+        "bil"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt. Faktisk ljudgranskning återstår."
+      },
+      "pictureEvidence": {
+        "broccoli": "src/assets/bornholmslek/bildbank/spraklekar-broccoli.webp",
+        "hund": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "bil": "src/assets/bornholmslek/bildbank/spraklekar-car.webp"
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny kandidat efter jämförelse med befintliga och äldre delborttagningsrader samt Claudes granskade material."
+      },
+      "reason": "Ny unik uppgift med bildverifierade alternativ och högst tre förekomster av rätt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-S60-003",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "barnsjukhus",
+        "barn",
+        "sjukhus",
+        "fisk",
+        "måne"
+      ],
+      "question": "Ta bort en del",
+      "compoundWord": "barnsjukhus",
+      "removedPart": "barn",
+      "answer": "sjukhus",
+      "options": [
+        "fisk",
+        "måne",
+        "sjukhus"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Barnsjukhus utan barn blir sjukhus.",
+      "spokenPrompt": "Hör ordet barnsjukhus. Ta bort barn. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "sjukhus",
+        [
+          "fisk",
+          "måne",
+          "sjukhus"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "barnsjukhus",
+          "removedPart": "barn",
+          "answerExplanation": "Barnsjukhus utan barn blir sjukhus."
+        }
+      ],
+      "runtimeSourceRow": [
+        "barnsjukhus",
+        "barn",
+        "sjukhus",
+        "fisk",
+        "måne"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt. Faktisk ljudgranskning återstår."
+      },
+      "pictureEvidence": {
+        "sjukhus": "src/assets/bornholmslek/bildbank/spraklekar-hospital.webp",
+        "fisk": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp",
+        "måne": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny kandidat efter jämförelse med befintliga och äldre delborttagningsrader samt Claudes granskade material."
+      },
+      "reason": "Ny unik uppgift med bildverifierade alternativ och högst tre förekomster av rätt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-S60-004",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "motorcykelhjälm",
+        "hjälm",
+        "motorcykel",
+        "hatt",
+        "ko"
+      ],
+      "question": "Ta bort en del",
+      "compoundWord": "motorcykelhjälm",
+      "removedPart": "hjälm",
+      "answer": "motorcykel",
+      "options": [
+        "motorcykel",
+        "hatt",
+        "ko"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Motorcykelhjälm utan hjälm blir motorcykel.",
+      "spokenPrompt": "Hör ordet motorcykelhjälm. Ta bort hjälm. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "motorcykel",
+        [
+          "motorcykel",
+          "hatt",
+          "ko"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "motorcykelhjälm",
+          "removedPart": "hjälm",
+          "answerExplanation": "Motorcykelhjälm utan hjälm blir motorcykel."
+        }
+      ],
+      "runtimeSourceRow": [
+        "motorcykelhjälm",
+        "hjälm",
+        "motorcykel",
+        "hatt",
+        "ko"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt. Faktisk ljudgranskning återstår."
+      },
+      "pictureEvidence": {
+        "motorcykel": "src/assets/bornholmslek/bildbank/spraklekar-engine.webp",
+        "hatt": "src/assets/bornholmslek/bildbank/spraklekar-hat.webp",
+        "ko": "src/assets/bornholmslek/bildbank/spraklekar-cow.webp"
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny kandidat efter jämförelse med befintliga och äldre delborttagningsrader samt Claudes granskade material."
+      },
+      "reason": "Ny unik uppgift med bildverifierade alternativ och högst tre förekomster av rätt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-S60-005",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "dinosaurieägg",
+        "ägg",
+        "dinosaurie",
+        "båt",
+        "päron"
+      ],
+      "question": "Ta bort en del",
+      "compoundWord": "dinosaurieägg",
+      "removedPart": "ägg",
+      "answer": "dinosaurie",
+      "options": [
+        "päron",
+        "dinosaurie",
+        "båt"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Dinosaurieägg utan ägg blir dinosaurie.",
+      "spokenPrompt": "Hör ordet dinosaurieägg. Ta bort ägg. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "dinosaurie",
+        [
+          "päron",
+          "dinosaurie",
+          "båt"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "dinosaurieägg",
+          "removedPart": "ägg",
+          "answerExplanation": "Dinosaurieägg utan ägg blir dinosaurie."
+        }
+      ],
+      "runtimeSourceRow": [
+        "dinosaurieägg",
+        "ägg",
+        "dinosaurie",
+        "båt",
+        "päron"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt. Faktisk ljudgranskning återstår."
+      },
+      "pictureEvidence": {
+        "dinosaurie": "src/assets/bornholmslek/bildbank/spraklekar-dinosaur.webp",
+        "båt": "src/assets/bornholmslek/bildbank/spraklekar-boat.webp",
+        "päron": "src/assets/bornholmslek/bildbank/spraklekar-pear.webp"
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny kandidat efter jämförelse med befintliga och äldre delborttagningsrader samt Claudes granskade material."
+      },
+      "reason": "Ny unik uppgift med bildverifierade alternativ och högst tre förekomster av rätt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-S60-006",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "krokodilunge",
+        "unge",
+        "krokodil",
+        "ros",
+        "tåg"
+      ],
+      "question": "Ta bort en del",
+      "compoundWord": "krokodilunge",
+      "removedPart": "unge",
+      "answer": "krokodil",
+      "options": [
+        "ros",
+        "tåg",
+        "krokodil"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Krokodilunge utan unge blir krokodil.",
+      "spokenPrompt": "Hör ordet krokodilunge. Ta bort unge. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "krokodil",
+        [
+          "ros",
+          "tåg",
+          "krokodil"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "krokodilunge",
+          "removedPart": "unge",
+          "answerExplanation": "Krokodilunge utan unge blir krokodil."
+        }
+      ],
+      "runtimeSourceRow": [
+        "krokodilunge",
+        "unge",
+        "krokodil",
+        "ros",
+        "tåg"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt. Faktisk ljudgranskning återstår."
+      },
+      "pictureEvidence": {
+        "krokodil": "src/assets/bornholmslek/bildbank/spraklekar-crocodile.webp",
+        "ros": "src/assets/bornholmslek/bildbank/spraklekar-rose.webp",
+        "tåg": "src/assets/bornholmslek/bildbank/spraklekar-train.webp"
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny kandidat efter jämförelse med befintliga och äldre delborttagningsrader samt Claudes granskade material."
+      },
+      "reason": "Ny unik uppgift med bildverifierade alternativ och högst tre förekomster av rätt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-S60-007",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "bikupa",
+        "kupa",
+        "bi",
+        "katt",
+        "sol"
+      ],
+      "question": "Ta bort en del",
+      "compoundWord": "bikupa",
+      "removedPart": "kupa",
+      "answer": "bi",
+      "options": [
+        "bi",
+        "katt",
+        "sol"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Bikupa utan kupa blir bi.",
+      "spokenPrompt": "Hör ordet bikupa. Ta bort kupa. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "bi",
+        [
+          "bi",
+          "katt",
+          "sol"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "bikupa",
+          "removedPart": "kupa",
+          "answerExplanation": "Bikupa utan kupa blir bi."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bikupa",
+        "kupa",
+        "bi",
+        "katt",
+        "sol"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt. Faktisk ljudgranskning återstår."
+      },
+      "pictureEvidence": {
+        "bi": "src/assets/bornholmslek/bildbank/spraklekar-bee.webp",
+        "katt": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "sol": "src/assets/bornholmslek/bildbank/spraklekar-sun.webp"
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny kandidat efter jämförelse med befintliga och äldre delborttagningsrader samt Claudes granskade material."
+      },
+      "reason": "Ny unik uppgift med bildverifierade alternativ och högst tre förekomster av rätt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-S60-008",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "toalettpapper",
+        "papper",
+        "toalett",
+        "hund",
+        "bil"
+      ],
+      "question": "Ta bort en del",
+      "compoundWord": "toalettpapper",
+      "removedPart": "papper",
+      "answer": "toalett",
+      "options": [
+        "bil",
+        "toalett",
+        "hund"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Toalettpapper utan papper blir toalett.",
+      "spokenPrompt": "Hör ordet toalettpapper. Ta bort papper. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "toalett",
+        [
+          "bil",
+          "toalett",
+          "hund"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "toalettpapper",
+          "removedPart": "papper",
+          "answerExplanation": "Toalettpapper utan papper blir toalett."
+        }
+      ],
+      "runtimeSourceRow": [
+        "toalettpapper",
+        "papper",
+        "toalett",
+        "hund",
+        "bil"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt. Faktisk ljudgranskning återstår."
+      },
+      "pictureEvidence": {
+        "toalett": "src/assets/bornholmslek/bildbank/spraklekar-toilet.webp",
+        "hund": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "bil": "src/assets/bornholmslek/bildbank/spraklekar-car.webp"
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny kandidat efter jämförelse med befintliga och äldre delborttagningsrader samt Claudes granskade material."
+      },
+      "reason": "Ny unik uppgift med bildverifierade alternativ och högst tre förekomster av rätt svar.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "sv-remove-part-S60-009",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "sv",
+      "target": "src/content/swedishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "elgitarr",
+        "el",
+        "gitarr",
+        "fisk",
+        "måne"
+      ],
+      "question": "Ta bort en del",
+      "compoundWord": "elgitarr",
+      "removedPart": "el",
+      "answer": "gitarr",
+      "options": [
+        "fisk",
+        "måne",
+        "gitarr"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Elgitarr utan el blir gitarr.",
+      "spokenPrompt": "Hör ordet elgitarr. Ta bort el. Vilket ord är kvar?",
+      "round": [
+        "Ta bort en del",
+        "gitarr",
+        [
+          "fisk",
+          "måne",
+          "gitarr"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "elgitarr",
+          "removedPart": "el",
+          "answerExplanation": "Elgitarr utan el blir gitarr."
+        }
+      ],
+      "runtimeSourceRow": [
+        "elgitarr",
+        "el",
+        "gitarr",
+        "fisk",
+        "måne"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Tydliga självständiga delord utan fogebokstav; endast det kvarvarande ordet är rätt. Faktisk ljudgranskning återstår."
+      },
+      "pictureEvidence": {
+        "gitarr": "src/assets/bornholmslek/bildbank/spraklekar-guitar.webp",
+        "fisk": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp",
+        "måne": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "ref": "nav/arbetslista",
+        "path": "docs/spraklekar/uppgifter-som-finns-sv.json",
+        "blob": "d909e80a13371bcf391a6d06bec8d474c95992ff",
+        "pictureList": "docs/spraklekar/ord-med-bild-sv.json",
+        "pictureListBlob": "976fe1210552422442d000f36cf24280233eb3da",
+        "origin": "Ny kandidat efter jämförelse med befintliga och äldre delborttagningsrader samt Claudes granskade material."
+      },
+      "reason": "Ny unik uppgift med bildverifierade alternativ och högst tre förekomster av rätt svar.",
+      "status": "UTKAST"
+    }
+  ]
+}
