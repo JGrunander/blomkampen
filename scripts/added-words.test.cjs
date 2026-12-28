@@ -17,5 +17,6 @@ test('unsafe rows are refused', () => {
 });
 test('every added word has the same level in the game', () => {
   const levels = require('../src/content/word-levels.json');
-  for (const item of require('../content/source/added-words.json')) assert.deepEqual(levels[item.language][item.entryId], { word: item.word, level: item.level });
+  const british = new Map(require('../content/source/british-answer-words.json').words.map(row => [row.entryId + row.american, row.british]));
+  for (const item of require('../content/source/added-words.json')) assert.deepEqual(levels[item.language][item.entryId], { word: british.get(item.entryId + item.word) ?? item.word, level: item.level });
 });

@@ -18,7 +18,7 @@ const LANG_TAGS: Record<GameLanguage, readonly string[]> = {
   da: ["da-DK", "da"],
   nb: ["nb-NO", "nb", "no-NO", "no"],
   fr: ["fr-FR", "fr-CA", "fr"],
-  en: ["en-US", "en-GB", "en-AU", "en"],
+  en: ["en-GB", "en-AU", "en-US", "en"],
   sr: ["sr-RS", "sr"],
   de: ["de-DE", "de"],
   es: ["es-ES", "es"],

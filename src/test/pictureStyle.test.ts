@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, it } from "vitest";
+import { pictureWord } from "@/content/britishSoundWords";
 import { inNewStyle, shownRounds } from "@/content/pictureStyle";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
 import { soundRoundStage } from "@/content/soundRoundQueue";
@@ -18,7 +19,7 @@ for (const language of ["sv", "en"] as const) {
         if (meta?.taps || soundRoundStage([question, answer, options, meta]) === "listen") continue;
         expect(options).toContain(answer);
         for (const word of meta?.stage === "letter" ? [question] : options) {
-          const id = soundPlayWordPictureIds[language][word];
+          const id = soundPlayWordPictureIds[language][pictureWord(language, word)];
           expect(id && soundPlayIllustration(id), `${mode}: ${word}`).toBeTruthy();
         }
       }
@@ -30,7 +31,7 @@ for (const language of ["sv", "en"] as const) {
     expect(shown.length).toBeGreaterThanOrEqual(150);
     expect(new Set(shown.map(round => round[0])).size).toBe(shown.length);
     for (const [, answer, options, meta] of shown) {
-      expect(new Set(options.map(word => soundPlayWordPictureIds[language][word])).size).toBe(3);
+      expect(new Set(options.map(word => soundPlayWordPictureIds[language][pictureWord(language, word)])).size).toBe(3);
       if (meta?.sequence) expect(meta.sequence[meta.position!]).toBe(answer);
     }
   });
