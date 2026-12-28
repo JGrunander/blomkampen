@@ -11,7 +11,7 @@ export type AboutStart = 'game' | 'soundPlay' | 'beginner' | 'sign';
 /** The film about teacher mode is made in both languages. The film about the game is in Swedish. */
 const filmFor = (page: AboutPage, language: AboutLanguage) =>
   page === 'game' ? 'blomkampen-demo.mp4' : page === 'teacher' ? `lararfilm-${language}.mp4` : undefined;
-const filmLength = (page: AboutPage, language: AboutLanguage) => page !== 'teacher' ? '0:30' : language === 'sv' ? '1:57' : '1:50';
+const filmLength = (page: AboutPage, language: AboutLanguage) => page !== 'teacher' ? '0:30' : language === 'sv' ? '2:42' : '2:35';
 
 /** "Om spelet" in Swedish and English: cards, illustrated steps and one step at a time for a big screen. */
 export default function AboutHub({ language, canTeach, teacherLink, onStart, onClose, onCloseAutoFocus }: {
