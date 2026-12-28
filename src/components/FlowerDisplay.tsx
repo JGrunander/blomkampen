@@ -24,7 +24,7 @@ interface FlowerDisplayProps {
 
 const appearanceLabels: Record<ContentLanguage, { flower: string; pot: string }> = {
   sv: { flower: 'Ändra blommans färg', pot: 'Ändra krukans färg' },
-  en: { flower: 'Change flower color', pot: 'Change pot color' },
+  en: { flower: 'Change flower colour', pot: 'Change pot colour' },
   fi: { flower: 'Vaihda kukan väriä', pot: 'Vaihda ruukun väriä' },
   nb: { flower: 'Endre blomstens farge', pot: 'Endre blomsterpottens farge' },
   da: { flower: 'Skift blomstens farve', pot: 'Skift urtepottens farve' },

@@ -15,7 +15,7 @@ afterEach(() => { cleanup(); localStorage.clear(); });
 const base = { wrongGuesses: 0, maxWrong: 6, gameWon: false };
 const names = [
   ['sv', 'Ändra blommans färg', 'Ändra krukans färg'],
-  ['en', 'Change flower color', 'Change pot color'],
+  ['en', 'Change flower colour', 'Change pot colour'],
   ['fi', 'Vaihda kukan väriä', 'Vaihda ruukun väriä'],
   ['nb', 'Endre blomstens farge', 'Endre blomsterpottens farge'],
   ['da', 'Skift blomstens farve', 'Skift urtepottens farve'],
