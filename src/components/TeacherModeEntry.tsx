@@ -58,8 +58,8 @@ export function TeacherModeEntry({ language, colors, onInfoOpenChange }: {
      title: videoTitle,
      back: swedish ? 'Tillbaka till spelet' : 'Back to the game',
      intro: swedish
-      ? 'På 30 sekunder visar filmen hur du skapar en ordlista, lägger till ord och ledtrådar och delar övningen med klassen.'
-      : 'This 30-second video shows how to create a word list, add clues and share the exercise with your class. The video text is in Swedish.',
+      ? 'Filmen visar hur du skapar en ordlista, lägger till ord och ledtrådar och delar övningen med klassen.'
+      : 'This video shows how to create a word list, add clues and share the exercise with your class.',
      sections: [],
     } : copy}
     language={help === 'video' && !swedish ? 'en' : language}
@@ -68,7 +68,7 @@ export function TeacherModeEntry({ language, colors, onInfoOpenChange }: {
     }}>
     {help === 'video' && <video controls autoPlay playsInline preload="metadata" aria-label={videoTitle}
      className="aspect-video w-full rounded-xl bg-[#fff8ed]">
-     <source src={`${import.meta.env.BASE_URL}lararlage-demo.mp4`} type="video/mp4" />
+     <source src={`${import.meta.env.BASE_URL}lararfilm-${swedish ? 'sv' : 'en'}.mp4`} type="video/mp4" />
     </video>}
    </GameInfoDialog>
   </Dialog.Root>
