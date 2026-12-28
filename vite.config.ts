@@ -39,7 +39,7 @@ export default defineConfig(({ mode }) => ({
           {
             urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/ljud/"),
             handler: "CacheFirst",
-            options: { cacheName: "blomkampen-ljud", cacheableResponse: { statuses: [200] }, rangeRequests: true, expiration: { maxEntries: 800 } },
+            options: { cacheName: "blomkampen-ljud", cacheableResponse: { statuses: [200] }, rangeRequests: true, expiration: { maxEntries: 400 } },
           },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

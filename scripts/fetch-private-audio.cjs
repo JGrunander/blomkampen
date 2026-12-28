@@ -7,6 +7,9 @@
 // Without the key (tests, a local copy) the game is built without the recordings:
 // the device voice and the earlier effects are used. Cloudflare's build of main
 // stops instead, so a lost key never removes the recordings from the game.
+// Cloudflare takes 20 000 files. Speech is therefore stored about four recordings to a
+// file, one after the other and byte for byte as approved. The index says where each
+// one starts and ends: /ljud/<file>.mp3#<start>-<end>. Effects are files of their own.
 // With the key every file must
 // match exactly, otherwise the build stops and the version already online stays.
 const fs = require('node:fs');
@@ -80,6 +83,14 @@ async function fetchPackage(commit, key, fetcher) {
   }
 }
 
+// Recordings with numbers next to each other were ordered together and are often heard together.
+// The number decides the file, so that new recordings never move the earlier ones.
+const PACK = 4;
+function packName(file) {
+  const [, name, number] = /^(.*?)(\d+)\D*$/.exec(file.path.slice(0, -4)) ?? [];
+  return name === undefined ? file.path : name + ':' + Math.floor(Number(number) / PACK);
+}
+
 async function build({ root, key, production = false, fetcher = fetch, log = console.log }) {
   const folder = path.join(root, 'public/ljud'), index = path.join(root, 'src/content/private-audio.generated.json');
   const files = readList(JSON.parse(fs.readFileSync(path.join(root, 'content/audio/private-audio.json'), 'utf8')));
@@ -87,7 +98,7 @@ async function build({ root, key, production = false, fetcher = fetch, log = con
   if (!files.length) return { state: 'none' };
   demand(key || !production, 'BLOMKAMPEN_AUDIO_READ_KEY is missing: the published game would lose its recordings');
   if (!key) { log(`Private audio: no read key, building without ${files.length} recordings`); return { state: 'without-key' }; }
-  const result = { effects: {}, speech: { sv: {}, en: {} } };
+  const result = { effects: {}, speech: { sv: {}, en: {} } }, packs = new Map();
   fs.mkdirSync(folder, { recursive: true });
   for (const commit of new Set(files.map(file => file.commit))) {
     const found = await fetchPackage(commit, key, fetcher);
@@ -95,16 +106,33 @@ async function build({ root, key, production = false, fetcher = fetch, log = con
       const bytes = found.get(file.path), name = file.sha256.slice(0, 20) + '.mp3';
       demand(bytes, 'Private audio is missing: ' + file.path);
       demand(createHash('sha256').update(bytes).digest('hex') === file.sha256, 'Private audio differs from the approved file: ' + file.path);
-      fs.writeFileSync(path.join(folder, name), bytes);
-      if (file.effect) result.effects[file.effect] = '/ljud/' + name;
-      else result.speech[file.language][speechKey(file.text)] = '/ljud/' + name;
+      if (file.effect) {
+        fs.writeFileSync(path.join(folder, name), bytes);
+        result.effects[file.effect] = '/ljud/' + name;
+      } else {
+        const pack = packName(file);
+        if (!packs.has(pack)) packs.set(pack, []);
+        packs.get(pack).push({ file, bytes });
+      }
+    }
+  }
+  for (const items of packs.values()) {
+    items.sort((a, b) => a.file.path < b.file.path ? -1 : 1);
+    const all = Buffer.concat(items.map(item => item.bytes)), name = createHash('sha256').update(all).digest('hex').slice(0, 20) + '.mp3';
+    fs.writeFileSync(path.join(folder, name), all);
+    let start = 0;
+    for (const { file, bytes } of items) {
+      const end = start + bytes.length;
+      demand(createHash('sha256').update(all.subarray(start, end)).digest('hex') === file.sha256, 'Private audio was packed wrongly: ' + file.path);
+      result.speech[file.language][speechKey(file.text)] = `/ljud/${name}#${start}-${end}`;
+      start = end;
     }
   }
   fs.writeFileSync(index, JSON.stringify(result));
-  log(`Private audio: ${files.length} recordings fetched and verified`);
+  log(`Private audio: ${files.length} recordings fetched and verified, stored in ${fs.readdirSync(folder).length} files`);
   return { state: 'fetched', files: files.length };
 }
 
 if (require.main === module) build({ root: path.resolve(__dirname, '..'), key: process.env.BLOMKAMPEN_AUDIO_READ_KEY, production: process.env.WORKERS_CI_BRANCH === 'main' })
   .catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { build, readList, speechKey, unpack };
+module.exports = { build, packName, readList, speechKey, unpack };

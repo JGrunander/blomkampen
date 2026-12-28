@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { createHash } = require('node:crypto');
-const { build, readList, speechKey, unpack } = require('./fetch-private-audio.cjs');
+const { build, packName, readList, speechKey, unpack } = require('./fetch-private-audio.cjs');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const commit = 'a'.repeat(40), bytes = Buffer.from('ljud');
 const effect = { effect: 'cow', path: 'spel/effekter/cow.mp3', sha256: sha(bytes) };
@@ -37,8 +37,27 @@ test('approved files are fetched, checked and listed for the game', () => projec
   assert.deepEqual(await run({ key: 'nyckel', fetcher: ok }), { state: 'fetched', files: 2 });
   const list = JSON.parse(fs.readFileSync(index(root), 'utf8'));
   assert.deepEqual(fs.readFileSync(path.join(root, 'public', list.effects.cow)), bytes);
-  assert.match(list.speech.sv['hunden sover.'], /^\/ljud\/[a-f0-9]{20}\.mp3$/);
+  assert.match(list.speech.sv['hunden sover.'], /^\/ljud\/[a-f0-9]{20}\.mp3#0-3$/);
 }));
+test('speech is stored several to a file and each recording can be cut out unchanged', () => {
+  const said = [1, 2, 3, 4, 9].map(number => ({ language: number % 2 ? 'sv' : 'en', text: 'ord ' + number, path: `azure/x/sv-1-000${number}.mp3`, body: 'ljud nummer ' + 'x'.repeat(number) + number }));
+  const files = said.map(({ body, ...file }) => ({ ...file, sha256: sha(Buffer.from(body)) }));
+  const fetcher = async () => ({ ok: true, status: 200, arrayBuffer: async () => pack(said.map(file => [file.path, file.body])) });
+  const cut = (root, url) => { const [, name, start, end] = /^(\/ljud\/\w+\.mp3)#(\d+)-(\d+)$/.exec(url); return fs.readFileSync(path.join(root, 'public', name)).subarray(Number(start), Number(end)).toString(); };
+  return project(files, async (root, run) => {
+    await run({ key: 'nyckel', fetcher });
+    const list = JSON.parse(fs.readFileSync(index(root), 'utf8'));
+    for (const file of said) assert.equal(cut(root, list.speech[file.language][file.text]), file.body);
+    assert.equal(fs.readdirSync(path.join(root, 'public/ljud')).length, 3);
+  });
+});
+test('a new recording never moves the earlier ones to another file', () => {
+  const name = path => packName({ path });
+  assert.equal(name('azure/sv-SE/sv-auto-002-0444.mp3'), name('azure/sv-SE/sv-auto-002-0447.mp3'));
+  assert.notEqual(name('azure/sv-SE/sv-auto-002-0444.mp3'), name('azure/sv-SE/sv-auto-002-0448.mp3'));
+  assert.notEqual(name('azure/sv-SE/sv-auto-002-0444.mp3'), name('azure/sv-SE/sv-auto-003-0444.mp3'));
+  assert.equal(name('azure/sv-SE/sv-listen-intro.mp3'), 'azure/sv-SE/sv-listen-intro.mp3');
+});
 test('without the key the game is built without recordings, also after an earlier fetch', () => project([effect], async (root, run) => {
   await run({ key: 'nyckel', fetcher: ok });
   assert.deepEqual(await run({ key: undefined, fetcher: () => assert.fail('fetched') }), { state: 'without-key' });
