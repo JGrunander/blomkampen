@@ -79,7 +79,7 @@ export default function GameTools({language, onActiveChange, zoom, canTeach, lau
    {rows.map(({name,copy},i)=><div key={i} className="flex flex-wrap items-center gap-2 border-t px-2 text-sm">
     <strong className="flex-1">{name}</strong>
     {copy && <button type="button" className="min-h-11 underline" aria-label={read+" "+name} data-guide-index={i} onClick={e=>{opener.current=e.currentTarget;setArticle(i)}}>{read}</button>}
-    {(i===0 || i===3) && <WordGameDemo language={language} soundPlay={i===3}><button type="button" className="min-h-11 underline" aria-label={video+" "+name}>{video}{i===0 ? " (SV)" : ""}</button></WordGameDemo>}
+    {(i===0 || i===3) && <WordGameDemo language={language} soundPlay={i===3}><button type="button" className="min-h-11 underline" aria-label={video+" "+name}>{video}{i===0 ? " (EN)" : ""}</button></WordGameDemo>}
     {copy===teacher && <Dialog.Root>
       <Dialog.Trigger asChild><button type="button" className="min-h-11 underline" aria-label={video+" "+name+" (EN)"}>{video} (EN)</button></Dialog.Trigger>
       <Dialog.Portal><Dialog.Overlay className="game-about-overlay"/><Dialog.Content className="game-about-panel" aria-describedby={undefined}>
