@@ -23,7 +23,7 @@ export const aboutLabels = {
     close: 'Stäng', back: 'Tillbaka', more: 'Mer att läsa', big: 'Visa på storbild', play: 'Prova nu',
     openTeacher: 'Öppna lärarläget', openSettings: 'Till inställningarna', next: 'Nästa steg', previous: 'Förra steget',
     step: 'Steg', of: 'av', filmNote: '',
-    whole: ['Så fungerar hela spelet', 'Börja här. En film för elever och lärare', '1:29'],
+    whole: ['Så fungerar övningarna', 'Börja här. En film för elever och lärare', '2:13'],
     pages: {
       game: ['Så spelar du Blomkampen', '7 år och uppåt'], soundPlay: ['Så leker du Språklekar', 'Under 7 år'],
       beginner: ['Blomkampen för nybörjare', 'Ord med tre bokstäver'], sign: ['Teckenspråk', 'Handalfabet och tecken'],
@@ -35,7 +35,7 @@ export const aboutLabels = {
     close: 'Close', back: 'Back', more: 'Read more', big: 'Show on a big screen', play: 'Try it now',
     openTeacher: 'Open teacher mode', openSettings: 'Go to settings', next: 'Next step', previous: 'Previous step',
     step: 'Step', of: 'of', filmNote: 'The film is in Swedish.',
-    whole: ['How the whole game works', 'Start here. A film for pupils and teachers', '1:36'],
+    whole: ['How the activities work', 'Start here. A film for pupils and teachers', '2:01'],
     pages: {
       game: ['How to play Bloombattle', 'Age 7 and up'], soundPlay: ['How to play Language Play', 'Under 7'],
       beginner: ['Bloombattle for beginners', 'Three-letter words'], sign: ['Swedish Sign Language', 'Alphabet and signs'],
