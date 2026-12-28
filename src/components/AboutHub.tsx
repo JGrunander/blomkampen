@@ -8,8 +8,10 @@ import { LocalSoundDemo } from './WordGameDemo';
 
 type View = { kind: 'home' } | { kind: 'whole' } | { kind: 'read' | 'film'; page: AboutPage } | { kind: 'big'; page: AboutPage; step: number };
 export type AboutStart = 'game' | 'soundPlay' | 'beginner' | 'sign';
-const films: Partial<Record<AboutPage, string>> = { game: 'blomkampen-demo.mp4', teacher: 'lararlage-demo.mp4' };
-const FILM_LENGTH = '0:30';
+/** The film about teacher mode is made in both languages. The film about the game is in Swedish. */
+const filmFor = (page: AboutPage, language: AboutLanguage) =>
+  page === 'game' ? 'blomkampen-demo.mp4' : page === 'teacher' ? `lararfilm-${language}.mp4` : undefined;
+const filmLength = (page: AboutPage, language: AboutLanguage) => page !== 'teacher' ? '0:30' : language === 'sv' ? '1:57' : '1:50';
 
 /** "Om spelet" in Swedish and English: cards, illustrated steps and one step at a time for a big screen. */
 export default function AboutHub({ language, canTeach, teacherLink, onStart, onClose, onCloseAutoFocus }: {
@@ -23,6 +25,7 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
   const body = useRef<HTMLDivElement>(null);
   const opener = useRef<string | null>(null);
   const steps = view.kind === 'home' || view.kind === 'whole' ? [] : aboutPages[language][view.page].steps;
+  const film = view.kind === 'film' ? filmFor(view.page, language) : undefined;
   const place = view.kind === 'home' || view.kind === 'whole' ? view.kind : `${view.kind}-${view.page}`;
 
   useEffect(() => {
@@ -42,7 +45,7 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
     return <article className="about-card" key={page}>
       <button type="button" className="about-film" data-film={page} onClick={() => open('film', page)} aria-label={`${t.film}: ${name}`} tabIndex={-1} aria-hidden="true">
         <img src={filmPicture(language, page)} alt="" />
-        <span className="about-play" /><span className="about-length">{FILM_LENGTH}</span>
+        <span className="about-play" /><span className="about-length">{filmLength(page, language)}</span>
       </button>
       <div className="about-card-text">
         <h4>{name}</h4><p>{note}</p>
@@ -119,10 +122,10 @@ export default function AboutHub({ language, canTeach, teacherLink, onStart, onC
         </div>}
 
         {view.kind === 'film' && <div className="about-width about-film-view">
-          {films[view.page]
-            ? <video controls autoPlay playsInline preload="metadata" aria-label={title}><source src={import.meta.env.BASE_URL + films[view.page]} type="video/mp4" /></video>
+          {film
+            ? <video controls autoPlay playsInline preload="metadata" aria-label={title}><source src={import.meta.env.BASE_URL + film} type="video/mp4" /></video>
             : <LocalSoundDemo language={language} />}
-          {films[view.page] && t.filmNote && <p>{t.filmNote}</p>}
+          {view.page === 'game' && t.filmNote && <p>{t.filmNote}</p>}
         </div>}
 
         {view.kind === 'big' && <div className="about-big">
