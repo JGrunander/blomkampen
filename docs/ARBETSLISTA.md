@@ -22,7 +22,15 @@
 
 **ChatGPT-abonnemanget förnyas 5 januari 2027.** Före dess görs i ChatGPT, i den här ordningen: 1) alla bilder (191–197, 58–190), 2) T01 och F00, 3) ledtrådar B002–086 och N01–06, 4) övningar S/E. Allt lämnas senast 3 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
 
-Senast uppdaterad: 26 december 2026, kl. 20.30. Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
+Senast uppdaterad: 28 december 2026, kl. 19.30. Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
+
+## Läget 28 december: det här är kvar
+
+| Vem | Kvar |
+|---|---|
+| **ChatGPT** | Engelska Börjar annorlunda: 49 till målet. Engelska Ta bort en del: 25 till målet. Ljudet `rocket-launch`. Allt annat i paketen B, N, E, S, P och L är lämnat. Gör inte om det |
+| **Claude** | 145 omskrivna ledtrådar (C10). Röst till Nybörjare (#950). Röst till resten av ledtrådarna. Ljuda ihop: svenska har 14 av 50 |
+| **Joakim** | Lyssna på provet med bokstavsljud |
 
 **Mål (Joakim 26 december kl. 19.35):** all kraft på att göra svenska och engelska **helt klara** i Språklekar, Blomkampen och Blomkampen för nybörjare. Först när det är nått tas nya språk, **två i taget**.
 
@@ -34,11 +42,11 @@ Skriven 26 december på Joakims uppdrag. Ett paket har **ett** nummer och **en**
 
 | Del | Klart när | Läge 26 december |
 |---|---|---|
-| **Blomkampen** | Alla 26 kategorier nedan är avbockade: rätt ord, bra ledtrådar och samma betydelse på båda språken. Röst till allt | 1058 svenska och 1106 engelska ord. Ledtrådarna ska granskas |
-| **Blomkampen för nybörjare** | 150 ord per språk: 50 lätta, 50 medel, 50 svåra. Granskade, med röst | Svenska 150. Engelska 50, och 100 väntar på granskning |
+| **Blomkampen** | Alla 26 kategorier nedan är avbockade: rätt ord, bra ledtrådar och samma betydelse på båda språken. Röst till allt | 28/12: alla paket är granskade och ledtrådarna inlagda, utom 145 som står som "kvar" nedan. Engelskan är brittisk |
+| **Blomkampen för nybörjare** | 150 ord per språk: 50 lätta, 50 medel, 50 svåra. Granskade, med röst | Svenska 150 och engelska 150 i spelet 28/12. Röst till alla ord är beställd (#950) |
 | **Språklekar** | Eget mål för varje övning och språk, se "Målen i Språklekar". Med röst | Se tabellen under Målen i Språklekar |
 | **Teckenspråk** | Handalfabetet och Vanliga tecken provade | Alfabetet klart. Utökas inte nu |
-| **Gemensamt** | Nya filmer och förklaringar, egen film om glosor i Lärarläget | BESTÄLLT 27/12, paket F01 |
+| **Gemensamt** | Nya filmer och förklaringar, egen film om glosor i Lärarläget | I SPELET 28/12: ny introfilm och egen lärarfilm om glosor, svenska och engelska (#942, #948) |
 
 ### Körtider
 
@@ -68,35 +76,35 @@ Varje paket är en färdig fil i `docs/blomkampen/paket/`, till exempel `B001-dj
 
 | Paket | Kategori | Svenska ord | Engelska ord | Flaggade | Saknar svenska | Saknar engelska | ChatGPT klar | Claude inlagt |
 |---|---|---:|---:|---:|---:|---:|:---:|:---:|
-| B001–004 | Djur | 78 | 80 | 8 | 2 | 0 | ☐ | ☐ |
-| B005–008 | Mat | 74 | 79 | 11 | 6 | 1 | ☐ | ☐ |
-| B009–010 | Familj och människor | 31 | 31 | 21 | 0 | 0 | ☐ | ☐ |
-| B011–012 | Kroppen | 37 | 37 | 3 | 0 | 0 | ☐ | ☐ |
-| B013–014 | Kläder | 30 | 28 | 1 | 0 | 2 | ☐ | ☐ |
-| B015–016 | Färger | 27 | 27 | 3 | 0 | 0 | ☐ | ☐ |
-| B017–018 | Hemma | 50 | 50 | 22 | 0 | 0 | ☐ | ☐ |
-| B019–022 | Saker | 80 | 82 | 19 | 3 | 1 | ☐ | ☐ |
-| B023–025 | Skola | 62 | 62 | 21 | 0 | 0 | ☐ | ☐ |
-| B026–028 | Natur | 57 | 59 | 17 | 2 | 0 | ☐ | ☐ |
-| B029 | Känslor | 24 | 24 | 3 | 0 | 0 | ☐ | ☐ |
-| B030–032 | Handlingar | 46 | 63 | 3 | 27 | 10 | ☐ | ☐ |
-| B033–036 | Egenskaper | 35 | 55 | 3 | 43 | 23 | ☐ | ☐ |
-| B037–038 | Sport | 35 | 36 | 14 | 1 | 0 | ☐ | ☐ |
-| B039–040 | Yrken | 26 | 26 | 6 | 0 | 0 | ☐ | ☐ |
-| B041–042 | Högtider | 31 | 31 | 9 | 0 | 0 | ☐ | ☐ |
-| B043 | Barnvisor | 21 | 22 | 2 | 1 | 0 | ☐ | ☐ |
-| B044–045 | Räkneord | 47 | 47 | 0 | 0 | 0 | ☐ | ☐ |
-| B046–047 | Film, tv och musik | 44 | 45 | 6 | 1 | 0 | ☐ | ☐ |
-| B048–049 | Särskrivningar | 30 | 0 | 9 | 0 | 30 | ☐ | ☐ |
-| B050–051 | Sammansatta ord | 0 | 30 | 12 | 30 | 0 | ☐ | ☐ |
-| B052–053 | Tempus | 20 | 19 | 15 | 19 | 20 | ☐ | ☐ |
-| B054 | Franska uttryck | 14 | 14 | 5 | 0 | 0 | ☐ | ☐ |
-| B055–058 | Europa | 90 | 90 | 11 | 0 | 0 | ☐ | ☐ |
-| B059–060 | Afrika | 40 | 40 | 5 | 0 | 0 | ☐ | ☐ |
-| B061–062 | Övriga världsdelar | 29 | 29 | 1 | 0 | 0 | ☐ | ☐ |
-| B063–066 | Figurer och byggnader (bilder) | 98 | 98 | – | 1 | 1 | ☐ | ☐ |
-| B067–075 | Ordklasser och grammatik, svenska: 50 meningar per paket | 444 | – | – | – | – | ☐ | ☐ |
-| B076–086 | Ordklasser och grammatik, engelska: 50 meningar per paket | – | 547 | – | – | – | ☐ | ☐ |
+| B001–004 | Djur | 78 | 80 | 8 | 2 | 0 | ☑ | Delvis, 7 kvar |
+| B005–008 | Mat | 74 | 79 | 11 | 6 | 1 | ☑ | Delvis, 14 kvar |
+| B009–010 | Familj och människor | 31 | 31 | 21 | 0 | 0 | ☑ | Delvis, 2 kvar |
+| B011–012 | Kroppen | 37 | 37 | 3 | 0 | 0 | ☑ | ☑ |
+| B013–014 | Kläder | 30 | 28 | 1 | 0 | 2 | ☑ | Delvis, 4 kvar |
+| B015–016 | Färger | 27 | 27 | 3 | 0 | 0 | ☑ | ☑ |
+| B017–018 | Hemma | 50 | 50 | 22 | 0 | 0 | ☑ | Delvis, 35 kvar |
+| B019–022 | Saker | 80 | 82 | 19 | 3 | 1 | ☑ | Delvis, 13 kvar |
+| B023–025 | Skola | 62 | 62 | 21 | 0 | 0 | ☑ | Delvis, 39 kvar |
+| B026–028 | Natur | 57 | 59 | 17 | 2 | 0 | ☑ | Delvis, 12 kvar |
+| B029 | Känslor | 24 | 24 | 3 | 0 | 0 | ☑ | Delvis, 1 kvar |
+| B030–032 | Handlingar | 46 | 63 | 3 | 27 | 10 | ☑ | Delvis, 1 kvar |
+| B033–036 | Egenskaper | 35 | 55 | 3 | 43 | 23 | ☑ | Delvis, 3 kvar |
+| B037–038 | Sport | 35 | 36 | 14 | 1 | 0 | ☑ | Delvis, 2 kvar |
+| B039–040 | Yrken | 26 | 26 | 6 | 0 | 0 | ☑ | ☑ |
+| B041–042 | Högtider | 31 | 31 | 9 | 0 | 0 | ☑ | ☑ |
+| B043 | Barnvisor | 21 | 22 | 2 | 1 | 0 | ☑ | ☑ |
+| B044–045 | Räkneord | 47 | 47 | 0 | 0 | 0 | ☑ | ☑ |
+| B046–047 | Film, tv och musik | 44 | 45 | 6 | 1 | 0 | ☑ | Delvis, 1 kvar |
+| B048–049 | Särskrivningar | 30 | 0 | 9 | 0 | 30 | ☑ | ☑ |
+| B050–051 | Sammansatta ord | 0 | 30 | 12 | 30 | 0 | ☑ | ☑ |
+| B052–053 | Tempus | 20 | 19 | 15 | 19 | 20 | ☑ | Delvis, 1 kvar |
+| B054 | Franska uttryck | 14 | 14 | 5 | 0 | 0 | ☑ | ☑ |
+| B055–058 | Europa | 90 | 90 | 11 | 0 | 0 | ☑ | Delvis, 1 kvar |
+| B059–060 | Afrika | 40 | 40 | 5 | 0 | 0 | ☑ | ☑ |
+| B061–062 | Övriga världsdelar | 29 | 29 | 1 | 0 | 0 | ☑ | ☑ |
+| B063–066 | Figurer och byggnader (bilder) | 98 | 98 | – | 1 | 1 | ☑ | ☑ |
+| B067–075 | Ordklasser och grammatik, svenska: 50 meningar per paket | 444 | – | – | – | – | ☑ | Delvis, 1 kvar |
+| B076–086 | Ordklasser och grammatik, engelska: 50 meningar per paket | – | 547 | – | – | – | ☑ | ☑ |
 
 I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar passar och att ledtråden hjälper. Särskrivningar och Sammansatta ord är olika övningar på svenska och engelska och ska inte paras ihop. Högskoleprovet och SAT ingår inte.
 
@@ -131,10 +139,10 @@ I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar pass
 |---|---|---|:---:|:---:|
 | P01 | KLAR 26/12: bild 2–10 lämnade och granskade, bild 1 från #775 | 7 ljud till: fyra instrument, lastbil, bil och eld | ☑ | Pågår |
 | P02 | KLAR 26/12: 21 bilder fanns i #764, #765, #775 och #776. 15 används, 6 används inte och bild 57 utgår | 16 tydligare ljud i spelet | ☑ | Pågår |
-| P03 | Bild 58–190 | Upp till 133 nya engelska Sätt ihop ord | ☐ | ☐ |
-| P04 | Bilder som saknas till E24–26 | Engelska Sätt ihop ord | ☐ | ☐ |
+| P03 | KLAR 28/12. Bild 58–524: alla finns i spelet | Upp till 133 nya engelska Sätt ihop ord | ☑ | ☑ |
+| P04 | KLAR 28/12. Bilder som saknades till E24–26 | Engelska Sätt ihop ord | ☑ | ☑ |
 | L01 | Förslag på 50 nya effektljud: namn på svenska och engelska, beställningstext enligt ljudreglerna och vilken bild som behövs | Fler uppgifter i Vad är det som låter? | ☑ | Granskad 26/12: 24 rekommenderas. 9 läggs in nu, harpan väntar på bild. 14 väntar på Joakims ja |
-| L02 | **BESTÄLLD, FÖRST i tur i :46.** 14 effektljud i ElevenLabs, se "L02" under Ljud | Vad är det som låter? från cirka 85 till 100 | ☐ | ☐ |
+| L02 | 14 effektljud i ElevenLabs, se "L02" under Ljud. **Kvar: bara `rocket-launch`** | Vad är det som låter? har nu 88 ljud | ☑ 13 av 14 | ☑ 13 av 14 |
 
 **Vilka ljud (Joakim 26 december kl. 20.50):** djur, instrument, fordon, natur och annat som barn känner igen direkt. Inga köksmaskiner, tvättljud eller svaga skrap- och prasselljud. De 16 borttagna ljuden läggs inte in igen utan ny beställning. L01 är bara en lista. Inga ljud tillverkas förrän Joakim har sagt ja, och inga krediter köps. L02 har hans ja. Uppläst tal görs av Claude i Azure.
 
@@ -142,12 +150,12 @@ I ordklasspaketen: kontrollera att meningen är naturlig, att bara ett svar pass
 
 | Paket | Nivå | Språk | ChatGPT klar | Claude inlagt |
 |---|---|---|:---:|:---:|
-| N01 | Lätt, 50 ord | Svenska | ☐ | ☐ |
-| N02 | Lätt, 50 ord | Engelska | ☐ | ☐ |
-| N03 | Medel, 50 ord | Svenska | ☐ | ☐ |
-| N04 | Medel, 50 ord (ur #750) | Engelska | ☐ | ☐ |
-| N05 | Svår, 50 ord | Svenska | ☐ | ☐ |
-| N06 | Svår, 50 ord (ur #750) | Engelska | ☐ | ☐ |
+| N01 | Lätt, 50 ord | Svenska | ☑ | Delvis, 4 kvar |
+| N02 | Lätt, 50 ord | Engelska | ☑ | ☑ |
+| N03 | Medel, 50 ord | Svenska | ☑ | Delvis, 2 kvar |
+| N04 | Medel, 50 ord (ur #750) | Engelska | ☑ | ☑ |
+| N05 | Svår, 50 ord | Svenska | ☑ | Delvis, 2 kvar |
+| N06 | Svår, 50 ord (ur #750) | Engelska | ☑ | ☑ |
 
 Paketfilerna N01–N06 ligger också i `docs/blomkampen/paket/`. Granska: rätt nivå för nybörjare, vanliga ord, enkel ledtråd, och att de tre nivåerna verkligen blir svårare. Föreslå ersättning för ord som inte passar.
 
@@ -157,13 +165,13 @@ Gäller från 27 december kl. 16.18. **S01–S59 och E01–E11 är ersatta och s
 
 | Paket | Övning | Nya | ChatGPT klar | Claude inlagt |
 |---|---|---:|:---:|:---:|
-| E12–16 | Engelska: Börjar annorlunda | 203 | ☐ | ☐ |
-| E17–20 | Engelska: Hitta rim | 161 | ☐ | ☐ |
-| E21–23 | Engelska: Sista ljudet | 104 | ☐ | ☐ |
-| E24–26 | Engelska: Sätt ihop ord, bara ord med bild | 102 | ☐ | ☐ |
-| E27 | Engelska: Ta bort en del | 38 | ☐ | ☐ |
-| E28 | Engelska: Första ljudet | 37 | ☐ | ☐ |
-| S60 | Svenska: Ta bort en del | 9 | ☐ | ☐ |
+| E12–16 | Engelska: Börjar annorlunda | 203 | ☑ | ☑ |
+| E17–20 | Engelska: Hitta rim | 161 | ☑ | ☑ |
+| E21–23 | Engelska: Sista ljudet | 104 | ☑ | ☑ |
+| E24–26 | Engelska: Sätt ihop ord, bara ord med bild | 102 | ☑ | ☑ |
+| E27 | Engelska: Ta bort en del | 38 | ☑ | ☑ |
+| E28 | Engelska: Första ljudet | 37 | ☑ | ☑ |
+| S60 | Svenska: Ta bort en del | 9 | ☑ | ☑ |
 
 Granska och återanvänd äldre utkast i `docs/content-review/` innan något nytt skrivs. Räcker inte bra ord och bilder skriver du hur långt det går och tar nästa paket.
 
@@ -176,10 +184,11 @@ Claude gör själv **Hitta bokstaven**, **Läs ordet** (nya övningar, Joakims j
 | C1 | Granska och lägga in varje paket från ChatGPT, bocka av här | Löpande |
 | C2 | Engelska äldre utkast i Språklekar, upp till cirka 1 800 | Näst på tur |
 | C3 | 77 svenska äldre utkast i Språklekar | ☐ |
-| C4 | 100 engelska Nybörjarord ur #750 | ☐ |
+| C4 | 100 engelska Nybörjarord ur #750 | KLART 28/12 (#933) |
 | C5 | Paketfiler för B001–086 och N01–N06 | KLART 26/12 |
 | C6 | Bestämma hur svenska Ljuda ihop ska läsas | ☐ |
-| C7 | Automatisk mottagare för övningar och ord | ☐ |
+| C7 | Automatisk mottagare för övningar och ord | Övningar KLART. Ord läggs in för hand |
+| C10 | Lägga in de sista omskrivna ledtrådarna från B- och N-paketen. De är lämnade men ligger inte i spelet. Antalet står som "kvar" i tabellerna | ☐ |
 | C8 | Röst till allt nytt, högst 300 kr i månaden | Från 1 januari, ungefär två månader |
 | C9 | Slutkontroll av varje kategori: stickprov och provspelning | ☐ |
 
@@ -291,9 +300,9 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 
 | Körning | Tid |
 |---|---|
-| :16 Blomkampen och Nybörjare, paket B och N, bara svenska och engelska | jämna timmar |
-| :46 **Först L02** (effektljud), sedan Språklekar, paket E12–E28 och S60, bara svenska och engelska | udda timmar |
-| :00 bilder, fem per körning, bara från BILDLISTA.md. 198–432 är lämnade. **Nu 433–524** (nya bilder i stället för gamla), sist 112–190 | udda timmar |
+| :16 KLART 28/12: B001–B086 och N01–N06 är lämnade | jämna timmar |
+| :46 E12–E28 och S60 är klara. Kvar: ljudet `rocket-launch` i L02 | udda timmar |
+| :00 bilder, fem per körning, bara från BILDLISTA.md. 198–432 är lämnade. **KLART 28/12:** alla 524 är lämnade och inlagda | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
 
@@ -313,9 +322,9 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 | 6 | Flödet: en ledtråd kan bytas flera gånger (#827), och paketen kastas inte när main flyttas (#830) | KLART |
 | 7 | Ljudkoppling mot det privata arkivet (#829) | I SPELET sedan 26/12 kl. 14.57 |
 | 8 | 10 bättre effektljud: bi, fågel, ko, anka, motor, häst, får, hund, katt, siren | I SPELET sedan 26/12 kl. 14.57 |
-| 9 | 30 äldre effektljud med bild, och bilderna 11–20 | Klart att läggas in, testas. Väntar på Joakims ja. Båten väntar på bild 35 |
-| 10 | 100 engelska Nybörjarövningar | Ska granskas och kopplas in |
-| 11 | Mottagare för Språklekars övningar och för nya ord | Ska byggas |
+| 9 | 30 äldre effektljud med bild, och bilderna 11–20 | I SPELET |
+| 10 | 100 engelska Nybörjarövningar | I SPELET 28/12 (#933) |
+| 11 | Mottagare för Språklekars övningar och för nya ord | Övningar i drift sedan 27/12. Ord för hand |
 | 12 | Mottagare för fler språk | Efter svenska och engelska |
 | 13 | Resten av designlistan | Löpande |
 | 14 | 1 370 engelska övningar från ChatGPT (#836) och 121 engelska ord | I SPELET 26/12. Gör inte om |
@@ -330,22 +339,22 @@ Varje körning läser den här listan, tar ett paket och gör klart det. Avsluta
 
 ## Målen i Språklekar (Joakims ja 27 december kl. 16.18, ersätter 500 per övning)
 
-Varje övning har ett eget mål efter sina förutsättningar. Antalen "nu" är **unika uppgifter** i spelet, räknade 27 december i version 21eee3db.
+Varje övning har ett eget mål efter sina förutsättningar. Antalen "nu" är **unika uppgifter** i spelet, räknade 28 december kl. 19 i version ae433fe1.
 
 | Övning | Mål sv / en | Nu sv / en | Vad som styr målet |
 |---|---:|---:|---|
 | Räkna ord | 500 / 500 | 632 / 632 | Kräver bara korta meningar |
 | Klappa stavelser | 500 / 500 | 635 / 635 | Kräver bara ord |
-| Första ljudet | 300 / 300 | 500 / 263 | Samma ord kan paras på flera sätt |
-| Hitta rim | 250 / 250 | 496 / 89 | Bra rim tar slut |
-| Sista ljudet | 250 / 250 | 435 / 146 | Kräver tydliga ord |
-| Börjar annorlunda | 250 / 250 | 329 / 47 | Byggs av orden i Första ljudet |
-| Sätt ihop ord | 250 / 150 | 250 / 48 | Engelskan har färre enkla sammansatta ord |
-| Ta bort en del | 200 / 100 | 191 / 62 | Bygger på samma sammansatta ord |
-| Hitta bokstaven (ny) | 150 / 100 | 0 / 0 | Kräver bild och tydlig första bokstav |
-| Läs ordet (ny) | 100 / 60 | 0 / 0 | Kräver bild och ett kort ord |
+| Första ljudet | 300 / 300 | 500 / 300 | Samma ord kan paras på flera sätt |
+| Hitta rim | 250 / 250 | 500 / 250 | Bra rim tar slut |
+| Sista ljudet | 250 / 250 | 436 / 250 | Kräver tydliga ord |
+| Börjar annorlunda | 250 / 250 | 334 / **201** | Byggs av orden i Första ljudet |
+| Sätt ihop ord | 250 / 150 | 250 / 150 | Engelskan har färre enkla sammansatta ord |
+| Ta bort en del | 200 / 100 | 200 / **75** | Bygger på samma sammansatta ord |
+| Hitta bokstaven (ny) | 150 / 100 | 431 / 317 | Kräver bild och tydlig första bokstav |
+| Läs ordet (ny) | 100 / 60 | 245 / 155 | Kräver bild och ett kort ord |
 | Ljuda ihop | 50 / 50 | 14 / 0 | Varje ord spelas in för sig |
-| Vad är det som låter? | 100 / 100 | cirka 85 / cirka 85 | Varje ljud måste gå att skilja från de andra |
+| Vad är det som låter? | 100 / 100 | **88 / 88** | Varje ljud måste gå att skilja från de andra |
 | Lyssningsminne | inget mål | – | Blandas fram av ord som finns |
 
 1. **Bara unika uppgifter räknas.** Samma fråga med andra svarsbilder räknas som en. Äldre siffror i listan räknade varianter och gäller inte som mått.
@@ -413,7 +422,7 @@ Räknas om vid vridning, byte av övning eller språk och helskärm. Egen zoom g
 - [ ] Gå igenom de tre filmerna som finns: Blomkampen, Språklekar och Lärarläge (`public/*-demo.mp4`). De visar äldre utseende.
 - [ ] Gå igenom förklaringarna i spelet: Om spelet (`aboutGame.ts`), Om lärarläget (`aboutTeacher.ts`) och hjälpen i Språklekar (`soundPlayHelpCopy.ts`).
 - [ ] Gör stora förbättringar av båda.
-- [ ] **Egen film bara för Lärarläget.** Den ska förklara arbetet med **glosor**, som är mycket vanligt i klassrummet: läraren lägger in glosor, delar dem med klassen och eleverna övar.
+- [x] I SPELET 28/12 (#942, #948). **Egen film bara för Lärarläget.** Den ska förklara arbetet med **glosor**, som är mycket vanligt i klassrummet: läraren lägger in glosor, delar dem med klassen och eleverna övar.
 - [ ] Svenska och engelska först, sedan övriga språk.
 
 ## Joakim
