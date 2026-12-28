@@ -1,8 +1,10 @@
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import posterSv from '@/assets/om-spelet/om-sv-film-whole.webp';
-import posterEn from '@/assets/om-spelet/om-en-film-whole.webp';
+import posterSv from '@/assets/om-spelet/om-sv-start-film.webp';
+import posterEn from '@/assets/om-spelet/om-en-start-film.webp';
+import teacherPosterSv from '@/assets/om-spelet/om-sv-start-teacher.webp';
+import teacherPosterEn from '@/assets/om-spelet/om-en-start-teacher.webp';
 import { WordGameDemo, wordGameDemoLabel } from './WordGameDemo';
 import type { ContentLanguage } from '@/content/validation';
 import { languageOption } from '@/content/languages';
@@ -26,25 +28,32 @@ const copies: Record<string, Copy> = {
   ko: { title: '몇 살인가요?', description: '시작할 게임을 골라요. 분류 메뉴에서 언제든 바꿀 수 있어요.', young: '7세 미만', older: '7세 이상', soundHelp: '듣고 골라요. 쉬운 놀이부터 시작해요.', word: 'Blomkampen – 쉬움', wordHelp: '글자를 골라 낱말을 맞혀요.', suggested: '추천해요', remember: '이 기기에서 선택한 게임 기억하기' },
 };
 
-/** The most complete film, playable here without leaving the choice. */
-const films: Partial<Record<ContentLanguage, { video: string; poster: string; title: string; help: string }>> = {
-  sv: { video: 'sa-fungerar-spelet-sv.mp4', poster: posterSv, title: 'Se filmen först', help: 'Så spelar du' },
-  en: { video: 'sa-fungerar-spelet-en.mp4', poster: posterEn, title: 'Watch the film first', help: 'How to play' },
+/** Two films, playable here without leaving the choice: one for everybody and one for teachers. */
+type Film = { video: string; poster: string; title: string; help: string };
+const films: Partial<Record<ContentLanguage, Film[]>> = {
+  sv: [{ video: 'sa-fungerar-spelet-sv.mp4', poster: posterSv, title: 'Se filmen först', help: 'Så spelar du' },
+    { video: 'lararfilm-sv.mp4', poster: teacherPosterSv, title: 'För lärare', help: 'Dela glosor och övningar' }],
+  en: [{ video: 'sa-fungerar-spelet-en.mp4', poster: posterEn, title: 'Watch the film first', help: 'How to play' },
+    { video: 'lararfilm-en.mp4', poster: teacherPosterEn, title: 'For teachers', help: 'Share words and activities' }],
 };
-function StartFilm({ film }: { film: NonNullable<(typeof films)[ContentLanguage]> }) {
-  const [playing, setPlaying] = useState(false);
-  if (playing) return <video controls autoPlay playsInline aria-label={film.title} poster={film.poster}
-    src={`${import.meta.env.BASE_URL}${film.video}`} className="mb-5 aspect-video w-full rounded-2xl bg-[#fff8ed]" />;
-  return <button type="button" onClick={() => setPlaying(true)}
-    className="mb-5 flex w-full items-center gap-4 rounded-3xl border-[3px] border-purple-100 bg-white p-3 text-left shadow-sm hover:border-purple-300 focus-visible:outline focus-visible:outline-4 focus-visible:outline-purple-500">
-    <span className="relative block aspect-video w-32 shrink-0 overflow-hidden rounded-2xl sm:w-44">
-      <img src={film.poster} alt="" className="h-full w-full object-cover" />
-      <span aria-hidden="true" className="absolute inset-0 grid place-items-center bg-purple-950/10">
-        <span className="grid h-11 w-11 place-items-center rounded-full bg-purple-800 text-white shadow-lg"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
-      </span>
-    </span>
-    <span><strong className="block text-lg leading-tight">{film.title}</strong><span className="mt-1 block text-base">{film.help}</span></span>
-  </button>;
+function StartFilms({ films }: { films: Film[] }) {
+  const [playing, setPlaying] = useState<Film | null>(null);
+  return <div className="mb-5">
+    {playing && <video key={playing.video} controls autoPlay playsInline aria-label={playing.title} poster={playing.poster}
+      src={`${import.meta.env.BASE_URL}${playing.video}`} className="mb-3 aspect-video w-full rounded-2xl bg-[#fff8ed]" />}
+    <div className="grid grid-cols-2 gap-3 sm:gap-4">
+      {films.map(film => <button key={film.video} type="button" data-start-film={film.video} aria-pressed={playing === film} onClick={() => setPlaying(film)}
+        className="flex flex-col items-center overflow-hidden rounded-3xl border-[3px] border-purple-100 bg-white p-2.5 text-center shadow-sm sm:flex-row sm:gap-3 sm:text-left hover:border-purple-300 aria-pressed:border-purple-500 focus-visible:outline focus-visible:outline-4 focus-visible:outline-purple-500 sm:p-3">
+        <span className="relative block aspect-video w-full shrink-0 overflow-hidden rounded-2xl sm:w-36">
+          <img src={film.poster} alt="" className="h-full w-full object-cover" />
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-1.5 grid place-items-center sm:bottom-2">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-purple-800 text-white shadow-lg"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+          </span>
+        </span>
+        <span className="mt-2 block sm:mt-0"><strong className="block text-lg leading-tight">{film.title}</strong><span className="mt-0.5 block text-base leading-snug">{film.help}</span></span>
+      </button>)}
+    </div>
+  </div>;
 }
 
 export function readStartChoice(): StartGame | null {
@@ -101,7 +110,7 @@ export default function GameStartChoice({ language, onLanguage, onChoose, onOpen
       <Dialog.Overlay className="fixed inset-0 z-[21000] bg-[#fff8e7]/90 backdrop-blur-sm" />
       <Dialog.Content lang={language} onOpenAutoFocus={event => { event.preventDefault(); firstAge.current?.focus(); }} className="fixed left-1/2 top-1/2 z-[21001] max-h-[90dvh] w-[min(94vw,720px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border-2 border-purple-100 bg-[#fffdf5] p-5 text-center text-purple-950 shadow-xl sm:p-8 [@media(min-width:1024px)_and_(min-height:600px)_and_(orientation:landscape)]:[zoom:1.25] [@media(min-width:1024px)_and_(min-height:600px)_and_(orientation:landscape)]:max-h-[72dvh]">
         {onLanguage && <StartLanguage language={language} onLanguage={onLanguage} />}
-        {film && <StartFilm key={language} film={film} />}
+        {film && <StartFilms key={language} films={film} />}
         <Dialog.Title className="text-2xl font-black sm:text-3xl">{copy.title}</Dialog.Title>
         <Dialog.Description className="mx-auto mt-3 max-w-lg text-base leading-relaxed">{copy.description}</Dialog.Description>
         <div className="my-5 flex flex-wrap justify-center gap-3">
