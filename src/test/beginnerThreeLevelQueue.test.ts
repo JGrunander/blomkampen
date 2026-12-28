@@ -110,7 +110,7 @@ describe("Beginner three-level queue",()=>{
 import { reviewedEnglishBeginnerBanks } from "../content/beginnerEnglishReviewed";
 describe("Partial reviewed beginner registration",()=>{
  it("uses the actual English Easy bank without exposing empty later levels",()=>{
-  const banks=reviewedEnglishBeginnerBanks;
+  const banks={...reviewedEnglishBeginnerBanks,medium:[],hard:[]};
   expect(activeBeginnerLevels(banks)).toEqual(["easy"]);
   let state=newBeginnerSession(banks,()=>0.17);
   const seen=new Set<string>();
@@ -126,6 +126,24 @@ describe("Partial reviewed beginner registration",()=>{
   }
   expect(()=>beginnerAdvance(state,banks,"medium")).toThrow(/Inactive beginner level/);
   expect(()=>beginnerAdvance(state,banks,"hard")).toThrow(/Inactive beginner level/);
+ });
+ it("plays all three English levels with 50 words each and no word twice",()=>{
+  const banks=reviewedEnglishBeginnerBanks;
+  expect(activeBeginnerLevels(banks)).toEqual(["easy","medium","hard"]);
+  const all=new Set<string>();
+  for(const level of ["easy","medium","hard"] as const){
+   let state=newBeginnerSession(banks,()=>0.17);
+   if(level!=="easy")state=beginnerAdvance(state,banks,level,()=>0.17);
+   for(let n=0;n<50;n++){
+    const row=beginnerCurrent(state,banks);
+    expect(row.level).toBe(level);
+    expect(row.clue.toUpperCase()).not.toContain(row.word);
+    expect(beginnerPreFilled(state,banks).size).toBe(level==="easy"?1:0);
+    all.add(row.word);
+    state=beginnerAdvance(state,banks,level,()=>0.17);
+   }
+  }
+  expect(all.size).toBe(150);
  });
  it("enables complete Medium independently of unapproved Hard and preserves the Easy queue",()=>{
   const full=mockBanks(true);
