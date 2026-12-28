@@ -526,7 +526,7 @@ export default function Larare() {
               <ol className="teacher-words">
                 {entries.map((w, i) => {
                   const issue = attempted ? issueText(w) : null;
-                  const matches = !w.sourceEntryId ? findTeacherWords(w.word, lang) : [];
+                  const matches = !w.sourceEntryId && !w.hint?.trim() ? findTeacherWords(w.word, lang) : [];
                   const choice = chosenClue(w, { hintDifficulty });
                   return (
                     <li key={i}>
