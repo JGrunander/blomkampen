@@ -1,0 +1,1675 @@
+{
+  "packageId": "en-remove-part-20261228-final-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "plan": "2026-12-28 remaining 25 removePart",
+  "sourceRuntime": {
+    "main": "12fb2a68be0295d6f95f39444f4a9354cc92dd5a",
+    "bank": "f01dfa59b02411dbde4ea336f3face0e01e1d81b",
+    "base": "ee8c7b4e5efda7c72e8c017131150d03935cee74",
+    "ledger": "92766e8fc9a8c8a31f3f306f47307267a503ed66",
+    "pictureMap": "6f25091bd59ab0b34e733a92c72751d955afd57f",
+    "reviewedPictureMap": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+  },
+  "notes": {
+    "new": 25,
+    "shortfall": 0,
+    "sourceRowsCompared": 219,
+    "notAudioVerified": true,
+    "notVisualVerified": true,
+    "navBlob": "4622d911edc1824dc2a92cbd304a782ecbed5c76"
+  },
+  "exercises": [
+    {
+      "id": "en-remove-part-final-001",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "cookbook",
+        "book",
+        "cook",
+        "tiger",
+        "carrot"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "cookbook",
+      "removedPart": "book",
+      "answer": "cook",
+      "options": [
+        "cook",
+        "tiger",
+        "carrot"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take book away from cookbook. The word left is cook.",
+      "spokenPrompt": "Listen to cookbook. Take away book. Which word is left?",
+      "round": [
+        "Take away a part",
+        "cook",
+        [
+          "cook",
+          "tiger",
+          "carrot"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "cookbook",
+          "removedPart": "book",
+          "answerExplanation": "Take book away from cookbook. The word left is cook."
+        }
+      ],
+      "runtimeSourceRow": [
+        "cookbook",
+        "book",
+        "cook",
+        "tiger",
+        "carrot"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "cook": "src/assets/bornholmslek/bildbank/spraklekar-chef.webp",
+        "tiger": "src/assets/bornholmslek/bildbank/spraklekar-tiger.webp",
+        "carrot": "src/assets/bornholmslek/bildbank/spraklekar-carrot.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-002",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "cowbell",
+        "cow",
+        "bell",
+        "frog",
+        "rabbit"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "cowbell",
+      "removedPart": "cow",
+      "answer": "bell",
+      "options": [
+        "frog",
+        "bell",
+        "rabbit"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Take cow away from cowbell. The word left is bell.",
+      "spokenPrompt": "Listen to cowbell. Take away cow. Which word is left?",
+      "round": [
+        "Take away a part",
+        "bell",
+        [
+          "frog",
+          "bell",
+          "rabbit"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "cowbell",
+          "removedPart": "cow",
+          "answerExplanation": "Take cow away from cowbell. The word left is bell."
+        }
+      ],
+      "runtimeSourceRow": [
+        "cowbell",
+        "cow",
+        "bell",
+        "frog",
+        "rabbit"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "frog": "src/assets/bornholmslek/bildbank/spraklekar-frog.webp",
+        "bell": "src/assets/bornholmslek/bildbank/spraklekar-bell.webp",
+        "rabbit": "src/assets/bornholmslek/bildbank/spraklekar-rabbit.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-003",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "eggshell",
+        "egg",
+        "shell",
+        "penguin",
+        "train"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "eggshell",
+      "removedPart": "egg",
+      "answer": "shell",
+      "options": [
+        "penguin",
+        "train",
+        "shell"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Take egg away from eggshell. The word left is shell.",
+      "spokenPrompt": "Listen to eggshell. Take away egg. Which word is left?",
+      "round": [
+        "Take away a part",
+        "shell",
+        [
+          "penguin",
+          "train",
+          "shell"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "eggshell",
+          "removedPart": "egg",
+          "answerExplanation": "Take egg away from eggshell. The word left is shell."
+        }
+      ],
+      "runtimeSourceRow": [
+        "eggshell",
+        "egg",
+        "shell",
+        "penguin",
+        "train"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "penguin": "src/assets/bornholmslek/bildbank/spraklekar-penguin.webp",
+        "train": "src/assets/bornholmslek/bildbank/spraklekar-train.webp",
+        "shell": "src/assets/bornholmslek/bildbank/spraklekar-seashell.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-004",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "buttercup",
+        "butter",
+        "cup",
+        "moon",
+        "violin"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "buttercup",
+      "removedPart": "butter",
+      "answer": "cup",
+      "options": [
+        "cup",
+        "moon",
+        "violin"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take butter away from buttercup. The word left is cup.",
+      "spokenPrompt": "Listen to buttercup. Take away butter. Which word is left?",
+      "round": [
+        "Take away a part",
+        "cup",
+        [
+          "cup",
+          "moon",
+          "violin"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "buttercup",
+          "removedPart": "butter",
+          "answerExplanation": "Take butter away from buttercup. The word left is cup."
+        }
+      ],
+      "runtimeSourceRow": [
+        "buttercup",
+        "butter",
+        "cup",
+        "moon",
+        "violin"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "cup": "src/assets/bornholmslek/bildbank/spraklekar-teacup.webp",
+        "moon": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp",
+        "violin": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-005",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "bulldog",
+        "bull",
+        "dog",
+        "bear",
+        "elephant"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "bulldog",
+      "removedPart": "bull",
+      "answer": "dog",
+      "options": [
+        "bear",
+        "dog",
+        "elephant"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Take bull away from bulldog. The word left is dog.",
+      "spokenPrompt": "Listen to bulldog. Take away bull. Which word is left?",
+      "round": [
+        "Take away a part",
+        "dog",
+        [
+          "bear",
+          "dog",
+          "elephant"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "bulldog",
+          "removedPart": "bull",
+          "answerExplanation": "Take bull away from bulldog. The word left is dog."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bulldog",
+        "bull",
+        "dog",
+        "bear",
+        "elephant"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "bear": "src/assets/bornholmslek/bildbank/spraklekar-bear.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "elephant": "src/assets/bornholmslek/bildbank/spraklekar-elephant.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-006",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "copycat",
+        "copy",
+        "cat",
+        "fox",
+        "book"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "copycat",
+      "removedPart": "copy",
+      "answer": "cat",
+      "options": [
+        "fox",
+        "book",
+        "cat"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Take copy away from copycat. The word left is cat.",
+      "spokenPrompt": "Listen to copycat. Take away copy. Which word is left?",
+      "round": [
+        "Take away a part",
+        "cat",
+        [
+          "fox",
+          "book",
+          "cat"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "copycat",
+          "removedPart": "copy",
+          "answerExplanation": "Take copy away from copycat. The word left is cat."
+        }
+      ],
+      "runtimeSourceRow": [
+        "copycat",
+        "copy",
+        "cat",
+        "fox",
+        "book"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "fox": "src/assets/bornholmslek/bildbank/spraklekar-fox.webp",
+        "book": "src/assets/bornholmslek/bildbank/spraklekar-book.webp",
+        "cat": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-007",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "mousehole",
+        "hole",
+        "mouse",
+        "cow",
+        "horse"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "mousehole",
+      "removedPart": "hole",
+      "answer": "mouse",
+      "options": [
+        "mouse",
+        "cow",
+        "horse"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take hole away from mousehole. The word left is mouse.",
+      "spokenPrompt": "Listen to mousehole. Take away hole. Which word is left?",
+      "round": [
+        "Take away a part",
+        "mouse",
+        [
+          "mouse",
+          "cow",
+          "horse"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "mousehole",
+          "removedPart": "hole",
+          "answerExplanation": "Take hole away from mousehole. The word left is mouse."
+        }
+      ],
+      "runtimeSourceRow": [
+        "mousehole",
+        "hole",
+        "mouse",
+        "cow",
+        "horse"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "mouse": "src/assets/bornholmslek/bildbank/spraklekar-mouse-animal.webp",
+        "cow": "src/assets/bornholmslek/bildbank/spraklekar-cow.webp",
+        "horse": "src/assets/bornholmslek/bildbank/spraklekar-horse.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-008",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "drumbeat",
+        "beat",
+        "drum",
+        "goat",
+        "tiger"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "drumbeat",
+      "removedPart": "beat",
+      "answer": "drum",
+      "options": [
+        "goat",
+        "drum",
+        "tiger"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Take beat away from drumbeat. The word left is drum.",
+      "spokenPrompt": "Listen to drumbeat. Take away beat. Which word is left?",
+      "round": [
+        "Take away a part",
+        "drum",
+        [
+          "goat",
+          "drum",
+          "tiger"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "drumbeat",
+          "removedPart": "beat",
+          "answerExplanation": "Take beat away from drumbeat. The word left is drum."
+        }
+      ],
+      "runtimeSourceRow": [
+        "drumbeat",
+        "beat",
+        "drum",
+        "goat",
+        "tiger"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "goat": "src/assets/bornholmslek/bildbank/spraklekar-goat.webp",
+        "drum": "src/assets/bornholmslek/bildbank/spraklekar-drum.webp",
+        "tiger": "src/assets/bornholmslek/bildbank/spraklekar-tiger.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-009",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "saucepan",
+        "sauce",
+        "pan",
+        "star",
+        "frog"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "saucepan",
+      "removedPart": "sauce",
+      "answer": "pan",
+      "options": [
+        "star",
+        "frog",
+        "pan"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Take sauce away from saucepan. The word left is pan.",
+      "spokenPrompt": "Listen to saucepan. Take away sauce. Which word is left?",
+      "round": [
+        "Take away a part",
+        "pan",
+        [
+          "star",
+          "frog",
+          "pan"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "saucepan",
+          "removedPart": "sauce",
+          "answerExplanation": "Take sauce away from saucepan. The word left is pan."
+        }
+      ],
+      "runtimeSourceRow": [
+        "saucepan",
+        "sauce",
+        "pan",
+        "star",
+        "frog"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "star": "src/assets/bornholmslek/bildbank/spraklekar-star.webp",
+        "frog": "src/assets/bornholmslek/bildbank/spraklekar-frog.webp",
+        "pan": "src/assets/bornholmslek/bildbank/spraklekar-frying-pan.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-010",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "bumblebee",
+        "bumble",
+        "bee",
+        "lemon",
+        "penguin"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "bumblebee",
+      "removedPart": "bumble",
+      "answer": "bee",
+      "options": [
+        "bee",
+        "lemon",
+        "penguin"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take bumble away from bumblebee. The word left is bee.",
+      "spokenPrompt": "Listen to bumblebee. Take away bumble. Which word is left?",
+      "round": [
+        "Take away a part",
+        "bee",
+        [
+          "bee",
+          "lemon",
+          "penguin"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "bumblebee",
+          "removedPart": "bumble",
+          "answerExplanation": "Take bumble away from bumblebee. The word left is bee."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bumblebee",
+        "bumble",
+        "bee",
+        "lemon",
+        "penguin"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "bee": "src/assets/bornholmslek/bildbank/spraklekar-bee.webp",
+        "lemon": "src/assets/bornholmslek/bildbank/spraklekar-lemon.webp",
+        "penguin": "src/assets/bornholmslek/bildbank/spraklekar-penguin.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-011",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "snakeskin",
+        "skin",
+        "snake",
+        "guitar",
+        "moon"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "snakeskin",
+      "removedPart": "skin",
+      "answer": "snake",
+      "options": [
+        "guitar",
+        "snake",
+        "moon"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Take skin away from snakeskin. The word left is snake.",
+      "spokenPrompt": "Listen to snakeskin. Take away skin. Which word is left?",
+      "round": [
+        "Take away a part",
+        "snake",
+        [
+          "guitar",
+          "snake",
+          "moon"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "snakeskin",
+          "removedPart": "skin",
+          "answerExplanation": "Take skin away from snakeskin. The word left is snake."
+        }
+      ],
+      "runtimeSourceRow": [
+        "snakeskin",
+        "skin",
+        "snake",
+        "guitar",
+        "moon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "guitar": "src/assets/bornholmslek/bildbank/spraklekar-guitar.webp",
+        "snake": "src/assets/bornholmslek/bildbank/spraklekar-snake.webp",
+        "moon": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-012",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "stepchild",
+        "step",
+        "child",
+        "banana",
+        "bear"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "stepchild",
+      "removedPart": "step",
+      "answer": "child",
+      "options": [
+        "banana",
+        "bear",
+        "child"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Take step away from stepchild. The word left is child.",
+      "spokenPrompt": "Listen to stepchild. Take away step. Which word is left?",
+      "round": [
+        "Take away a part",
+        "child",
+        [
+          "banana",
+          "bear",
+          "child"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "stepchild",
+          "removedPart": "step",
+          "answerExplanation": "Take step away from stepchild. The word left is child."
+        }
+      ],
+      "runtimeSourceRow": [
+        "stepchild",
+        "step",
+        "child",
+        "banana",
+        "bear"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "banana": "src/assets/bornholmslek/bildbank/spraklekar-banana.webp",
+        "bear": "src/assets/bornholmslek/bildbank/spraklekar-bear.webp",
+        "child": "src/assets/bornholmslek/bildbank/spraklekar-child.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-013",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "boyfriend",
+        "friend",
+        "boy",
+        "boat",
+        "fox"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "boyfriend",
+      "removedPart": "friend",
+      "answer": "boy",
+      "options": [
+        "boy",
+        "boat",
+        "fox"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take friend away from boyfriend. The word left is boy.",
+      "spokenPrompt": "Listen to boyfriend. Take away friend. Which word is left?",
+      "round": [
+        "Take away a part",
+        "boy",
+        [
+          "boy",
+          "boat",
+          "fox"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "boyfriend",
+          "removedPart": "friend",
+          "answerExplanation": "Take friend away from boyfriend. The word left is boy."
+        }
+      ],
+      "runtimeSourceRow": [
+        "boyfriend",
+        "friend",
+        "boy",
+        "boat",
+        "fox"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "boy": "src/assets/bornholmslek/bildbank/spraklekar-boy.webp",
+        "boat": "src/assets/bornholmslek/bildbank/spraklekar-boat.webp",
+        "fox": "src/assets/bornholmslek/bildbank/spraklekar-fox.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-014",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "girlfriend",
+        "friend",
+        "girl",
+        "leaf",
+        "cow"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "girlfriend",
+      "removedPart": "friend",
+      "answer": "girl",
+      "options": [
+        "leaf",
+        "girl",
+        "cow"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Take friend away from girlfriend. The word left is girl.",
+      "spokenPrompt": "Listen to girlfriend. Take away friend. Which word is left?",
+      "round": [
+        "Take away a part",
+        "girl",
+        [
+          "leaf",
+          "girl",
+          "cow"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "girlfriend",
+          "removedPart": "friend",
+          "answerExplanation": "Take friend away from girlfriend. The word left is girl."
+        }
+      ],
+      "runtimeSourceRow": [
+        "girlfriend",
+        "friend",
+        "girl",
+        "leaf",
+        "cow"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "leaf": "src/assets/bornholmslek/bildbank/spraklekar-leaf.webp",
+        "girl": "src/assets/bornholmslek/bildbank/spraklekar-girl.webp",
+        "cow": "src/assets/bornholmslek/bildbank/spraklekar-cow.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-015",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "nosedive",
+        "dive",
+        "nose",
+        "zebra",
+        "goat"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "nosedive",
+      "removedPart": "dive",
+      "answer": "nose",
+      "options": [
+        "zebra",
+        "goat",
+        "nose"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Take dive away from nosedive. The word left is nose.",
+      "spokenPrompt": "Listen to nosedive. Take away dive. Which word is left?",
+      "round": [
+        "Take away a part",
+        "nose",
+        [
+          "zebra",
+          "goat",
+          "nose"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "nosedive",
+          "removedPart": "dive",
+          "answerExplanation": "Take dive away from nosedive. The word left is nose."
+        }
+      ],
+      "runtimeSourceRow": [
+        "nosedive",
+        "dive",
+        "nose",
+        "zebra",
+        "goat"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "zebra": "src/assets/bornholmslek/bildbank/spraklekar-zebra.webp",
+        "goat": "src/assets/bornholmslek/bildbank/spraklekar-goat.webp",
+        "nose": "src/assets/bornholmslek/bildbank/spraklekar-nose.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-016",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "bedrock",
+        "bed",
+        "rock",
+        "dog",
+        "star"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "bedrock",
+      "removedPart": "bed",
+      "answer": "rock",
+      "options": [
+        "rock",
+        "dog",
+        "star"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take bed away from bedrock. The word left is rock.",
+      "spokenPrompt": "Listen to bedrock. Take away bed. Which word is left?",
+      "round": [
+        "Take away a part",
+        "rock",
+        [
+          "rock",
+          "dog",
+          "star"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "bedrock",
+          "removedPart": "bed",
+          "answerExplanation": "Take bed away from bedrock. The word left is rock."
+        }
+      ],
+      "runtimeSourceRow": [
+        "bedrock",
+        "bed",
+        "rock",
+        "dog",
+        "star"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "rock": "src/assets/bornholmslek/bildbank/spraklekar-rock.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp",
+        "star": "src/assets/bornholmslek/bildbank/spraklekar-star.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-017",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "wingtip",
+        "tip",
+        "wing",
+        "duck",
+        "lemon"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "wingtip",
+      "removedPart": "tip",
+      "answer": "wing",
+      "options": [
+        "duck",
+        "wing",
+        "lemon"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Take tip away from wingtip. The word left is wing.",
+      "spokenPrompt": "Listen to wingtip. Take away tip. Which word is left?",
+      "round": [
+        "Take away a part",
+        "wing",
+        [
+          "duck",
+          "wing",
+          "lemon"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "wingtip",
+          "removedPart": "tip",
+          "answerExplanation": "Take tip away from wingtip. The word left is wing."
+        }
+      ],
+      "runtimeSourceRow": [
+        "wingtip",
+        "tip",
+        "wing",
+        "duck",
+        "lemon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "duck": "src/assets/bornholmslek/bildbank/spraklekar-duck.webp",
+        "wing": "src/assets/bornholmslek/bildbank/spraklekar-wing.webp",
+        "lemon": "src/assets/bornholmslek/bildbank/spraklekar-lemon.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-018",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "penknife",
+        "knife",
+        "pen",
+        "fish",
+        "guitar"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "penknife",
+      "removedPart": "knife",
+      "answer": "pen",
+      "options": [
+        "fish",
+        "guitar",
+        "pen"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Take knife away from penknife. The word left is pen.",
+      "spokenPrompt": "Listen to penknife. Take away knife. Which word is left?",
+      "round": [
+        "Take away a part",
+        "pen",
+        [
+          "fish",
+          "guitar",
+          "pen"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "penknife",
+          "removedPart": "knife",
+          "answerExplanation": "Take knife away from penknife. The word left is pen."
+        }
+      ],
+      "runtimeSourceRow": [
+        "penknife",
+        "knife",
+        "pen",
+        "fish",
+        "guitar"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "fish": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp",
+        "guitar": "src/assets/bornholmslek/bildbank/spraklekar-guitar.webp",
+        "pen": "src/assets/bornholmslek/bildbank/spraklekar-pen.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-019",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "penfriend",
+        "friend",
+        "pen",
+        "bicycle",
+        "banana"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "penfriend",
+      "removedPart": "friend",
+      "answer": "pen",
+      "options": [
+        "pen",
+        "bicycle",
+        "banana"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take friend away from penfriend. The word left is pen.",
+      "spokenPrompt": "Listen to penfriend. Take away friend. Which word is left?",
+      "round": [
+        "Take away a part",
+        "pen",
+        [
+          "pen",
+          "bicycle",
+          "banana"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "penfriend",
+          "removedPart": "friend",
+          "answerExplanation": "Take friend away from penfriend. The word left is pen."
+        }
+      ],
+      "runtimeSourceRow": [
+        "penfriend",
+        "friend",
+        "pen",
+        "bicycle",
+        "banana"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "pen": "src/assets/bornholmslek/bildbank/spraklekar-pen.webp",
+        "bicycle": "src/assets/bornholmslek/bildbank/spraklekar-bicycle.webp",
+        "banana": "src/assets/bornholmslek/bildbank/spraklekar-banana.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-020",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "clockwork",
+        "work",
+        "clock",
+        "carrot",
+        "boat"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "clockwork",
+      "removedPart": "work",
+      "answer": "clock",
+      "options": [
+        "carrot",
+        "clock",
+        "boat"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Take work away from clockwork. The word left is clock.",
+      "spokenPrompt": "Listen to clockwork. Take away work. Which word is left?",
+      "round": [
+        "Take away a part",
+        "clock",
+        [
+          "carrot",
+          "clock",
+          "boat"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "clockwork",
+          "removedPart": "work",
+          "answerExplanation": "Take work away from clockwork. The word left is clock."
+        }
+      ],
+      "runtimeSourceRow": [
+        "clockwork",
+        "work",
+        "clock",
+        "carrot",
+        "boat"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "carrot": "src/assets/bornholmslek/bildbank/spraklekar-carrot.webp",
+        "clock": "src/assets/bornholmslek/bildbank/spraklekar-clock.webp",
+        "boat": "src/assets/bornholmslek/bildbank/spraklekar-boat.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-021",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "minibus",
+        "mini",
+        "bus",
+        "rabbit",
+        "leaf"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "minibus",
+      "removedPart": "mini",
+      "answer": "bus",
+      "options": [
+        "rabbit",
+        "leaf",
+        "bus"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Take mini away from minibus. The word left is bus.",
+      "spokenPrompt": "Listen to minibus. Take away mini. Which word is left?",
+      "round": [
+        "Take away a part",
+        "bus",
+        [
+          "rabbit",
+          "leaf",
+          "bus"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "minibus",
+          "removedPart": "mini",
+          "answerExplanation": "Take mini away from minibus. The word left is bus."
+        }
+      ],
+      "runtimeSourceRow": [
+        "minibus",
+        "mini",
+        "bus",
+        "rabbit",
+        "leaf"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "rabbit": "src/assets/bornholmslek/bildbank/spraklekar-rabbit.webp",
+        "leaf": "src/assets/bornholmslek/bildbank/spraklekar-leaf.webp",
+        "bus": "src/assets/bornholmslek/bildbank/spraklekar-bus.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-022",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "icebreaker",
+        "breaker",
+        "ice",
+        "train",
+        "zebra"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "icebreaker",
+      "removedPart": "breaker",
+      "answer": "ice",
+      "options": [
+        "ice",
+        "train",
+        "zebra"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take breaker away from icebreaker. The word left is ice.",
+      "spokenPrompt": "Listen to icebreaker. Take away breaker. Which word is left?",
+      "round": [
+        "Take away a part",
+        "ice",
+        [
+          "ice",
+          "train",
+          "zebra"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "icebreaker",
+          "removedPart": "breaker",
+          "answerExplanation": "Take breaker away from icebreaker. The word left is ice."
+        }
+      ],
+      "runtimeSourceRow": [
+        "icebreaker",
+        "breaker",
+        "ice",
+        "train",
+        "zebra"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "ice": "src/assets/bornholmslek/bildbank/spraklekar-ice.webp",
+        "train": "src/assets/bornholmslek/bildbank/spraklekar-train.webp",
+        "zebra": "src/assets/bornholmslek/bildbank/spraklekar-zebra.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-023",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "rattlesnake",
+        "rattle",
+        "snake",
+        "violin",
+        "dog"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "rattlesnake",
+      "removedPart": "rattle",
+      "answer": "snake",
+      "options": [
+        "violin",
+        "snake",
+        "dog"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "Take rattle away from rattlesnake. The word left is snake.",
+      "spokenPrompt": "Listen to rattlesnake. Take away rattle. Which word is left?",
+      "round": [
+        "Take away a part",
+        "snake",
+        [
+          "violin",
+          "snake",
+          "dog"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "rattlesnake",
+          "removedPart": "rattle",
+          "answerExplanation": "Take rattle away from rattlesnake. The word left is snake."
+        }
+      ],
+      "runtimeSourceRow": [
+        "rattlesnake",
+        "rattle",
+        "snake",
+        "violin",
+        "dog"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "violin": "src/assets/bornholmslek/bildbank/spraklekar-violin.webp",
+        "snake": "src/assets/bornholmslek/bildbank/spraklekar-snake.webp",
+        "dog": "src/assets/bornholmslek/bildbank/spraklekar-dog.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-024",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "snakebite",
+        "bite",
+        "snake",
+        "elephant",
+        "duck"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "snakebite",
+      "removedPart": "bite",
+      "answer": "snake",
+      "options": [
+        "elephant",
+        "duck",
+        "snake"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "Take bite away from snakebite. The word left is snake.",
+      "spokenPrompt": "Listen to snakebite. Take away bite. Which word is left?",
+      "round": [
+        "Take away a part",
+        "snake",
+        [
+          "elephant",
+          "duck",
+          "snake"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "snakebite",
+          "removedPart": "bite",
+          "answerExplanation": "Take bite away from snakebite. The word left is snake."
+        }
+      ],
+      "runtimeSourceRow": [
+        "snakebite",
+        "bite",
+        "snake",
+        "elephant",
+        "duck"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "elephant": "src/assets/bornholmslek/bildbank/spraklekar-elephant.webp",
+        "duck": "src/assets/bornholmslek/bildbank/spraklekar-duck.webp",
+        "snake": "src/assets/bornholmslek/bildbank/spraklekar-snake.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-remove-part-final-025",
+      "operation": "add",
+      "mode": "removePart",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "removePart",
+      "previous": null,
+      "next": [
+        "chickenpox",
+        "pox",
+        "chicken",
+        "book",
+        "fish"
+      ],
+      "question": "Take away a part",
+      "compoundWord": "chickenpox",
+      "removedPart": "pox",
+      "answer": "chicken",
+      "options": [
+        "chicken",
+        "book",
+        "fish"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "Take pox away from chickenpox. The word left is chicken.",
+      "spokenPrompt": "Listen to chickenpox. Take away pox. Which word is left?",
+      "round": [
+        "Take away a part",
+        "chicken",
+        [
+          "chicken",
+          "book",
+          "fish"
+        ],
+        {
+          "stage": "removePart",
+          "compoundWord": "chickenpox",
+          "removedPart": "pox",
+          "answerExplanation": "Take pox away from chickenpox. The word left is chicken."
+        }
+      ],
+      "runtimeSourceRow": [
+        "chickenpox",
+        "pox",
+        "chicken",
+        "book",
+        "fish"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The complete lexical part can be removed at the spoken word boundary; the remaining word retains its ordinary British English pronunciation. Actual audio review pending."
+      },
+      "pictureEvidence": {
+        "chicken": "src/assets/bornholmslek/bildbank/spraklekar-chicken.webp",
+        "book": "src/assets/bornholmslek/bildbank/spraklekar-book.webp",
+        "fish": "src/assets/bornholmslek/bildbank/spraklekar-fish.webp"
+      },
+      "source": {
+        "type": "original editorial",
+        "author": "ChatGPT",
+        "pictureSource": "src/content/soundPlayWordPictureIds.ts",
+        "pictureBlob": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+      },
+      "reason": "New compound-removal direction; exact lexical boundary, maximum three correct-answer uses and distinct mapped illustrations.",
+      "status": "UTKAST"
+    }
+  ]
+}
