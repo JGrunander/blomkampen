@@ -44,7 +44,7 @@ describe('shared vocabulary across supported languages',()=>{
  });
  it('matches kinship clues to the side of the family used by the letter game',()=>{
   const rows=[
-   {language:'sv',entryId:'shared.extra.uncle.sv',answer:'MORBROR',alternate:'FARBROR',meaningId:'legacy.sv.0304',swedish:'Mammas bror.'},
+   {language:'sv',entryId:'shared.extra.uncle.sv',answer:'MORBROR',alternate:'FARBROR',meaningId:'legacy.sv.0304',swedish:'En man eller pojke som är din mammas syskon.'},
    {language:'sr',entryId:'shared.extra.uncle.sr',answer:'УЈАК',alternate:'СТРИЦ',meaningId:'legacy.sr.0304',swedish:'Mammas bror.'},
    {language:'fi',entryId:'shared.extra.uncle.fi',answer:'SETÄ',alternate:'ENO',meaningId:null,swedish:'Din pappas bror.'},
   ] as const;

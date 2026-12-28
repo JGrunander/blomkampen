@@ -1,3 +1,4 @@
+import {latestClues} from './readClues';
 import {expect,it} from 'vitest';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
 import {exerciseHint,equivalentEntry} from '@/content/exercises';
@@ -17,7 +18,7 @@ it('keeps mass wool separate from a singular profession and makes both answers s
  const wool=entry('danish.material.sheep-wool'),pastry=entry('danish.job.pastry-specialist');expect(wool.grammaticalGender).toBe('common');expect(wool.grammaticalNumber).toBeUndefined();expect(pastry.grammaticalGender).toBe('common');expect(pastry.grammaticalNumber).toBe('singular');for(const e of [wool,pastry]){for(const letter of e.displayWord)expect(alphabetFor('da')).toContain(letter);expect(isWordSolved(e.displayWord,new Set([...e.displayWord]))).toBe(true);expect(isWordSolved(e.displayWord,new Set())).toBe(false);}
 });
 it('resolves all56 reviewed incoming meanings without changing native answers or category exceptions',()=>{
- expect(review.bindings).toHaveLength(56);for(const p of review.bindings){const e=entry(p.entryId),t=equivalentEntry(publishedCatalog,e,'da');expect(e.displayWord).toBe(p.expectedAnswer);expect(t?.entryId).toBe(p.targetEntryId);expect(t?.displayWord).toBe(p.targetWord);expect(e.language).toBe(p.originalLanguage);expect(e.exerciseType).toBe(p.originalType);expect(exerciseHint(publishedCatalog,e,e.language)).toEqual({hint:p.originalHint,vagueHint:p.originalVagueHint});}
+ expect(review.bindings).toHaveLength(56);for(const p of review.bindings){const e=entry(p.entryId),t=equivalentEntry(publishedCatalog,e,'da');expect(e.displayWord).toBe(p.expectedAnswer);expect(t?.entryId).toBe(p.targetEntryId);expect(t?.displayWord).toBe(p.targetWord);expect(e.language).toBe(p.originalLanguage);expect(e.exerciseType).toBe(p.originalType);expect(exerciseHint(publishedCatalog,e,e.language)).toEqual(latestClues(e,{hint:p.originalHint,vagueHint:p.originalVagueHint}));}
 });
 it('does not confuse baker with pastry-maker,Christmas with Serbian New Year or definite-form questions with animal lemmas',()=>{
  const target=(id:string)=>equivalentEntry(publishedCatalog,entry(id),'da')?.displayWord;

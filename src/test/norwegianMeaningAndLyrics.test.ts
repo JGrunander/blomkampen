@@ -1,3 +1,4 @@
+import {clueReplacement} from './readClues';
 import {it,expect} from 'vitest';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
 import {exerciseHint,equivalentEntry} from '@/content/exercises';
@@ -39,7 +40,7 @@ it('preserves the Swedish tense and original gap while providing Bokmål support
  for(const row of tense.rows){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;
   expect(e.language).toBe('sv');expect(e.acceptedAnswers[0]).toBe(row.expectedAnswer);
-  expect(e.vagueHint?.endsWith(row.sourcePrompt)).toBe(true);
+  expect((clueReplacement(e.entryId,'vagueHint')?.previous??e.vagueHint)?.endsWith(row.sourcePrompt)).toBe(true);
   const pair=exerciseHint(publishedCatalog,e,'nb')!;
   expect(pair).toEqual({hint:row.hint,vagueHint:row.vagueHint});
   expect(pair.hint).toContain('svensk '+row.form);

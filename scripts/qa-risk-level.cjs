@@ -121,6 +121,8 @@ function reportPriority([baseFile,candidateFile,baseRoot,candidateRoot,output]) 
     const counts=Object.fromEntries(['P1','P2','P3','P4'].map(p=>[p,result.findings.filter(f=>f.priority===p).length]));
     const summary='QA priority: '+JSON.stringify(counts)+'; '+(result.blocking?'BLOCK':'PASS with recorded follow-up');
     console.log(summary);
+    // Only the log: which results block, so that the cause can be read without the artifact.
+    for(const f of result.findings.filter(f=>f.priority==='P2').slice(0,40)) console.log('P2 '+f.problem+': '+f.key.join(' > ')+' | '+String(f.reason||'').slice(0,240).replace(/\s+/g,' '));
     if(process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
     process.exitCode=result.blocking?1:0;
   } catch(e) {

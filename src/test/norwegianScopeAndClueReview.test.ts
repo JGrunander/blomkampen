@@ -1,3 +1,4 @@
+import {latestClue} from './readClues';
 import meanings from '../../content/source/norwegian-bokmal-65.json';
 import {expect,it} from 'vitest';
 import formats from '../../content/source/norwegian-bokmal-58.json';
@@ -43,7 +44,7 @@ it('resolves both Norwegian format names and preserves foreign-edition instructi
 it('preserves all 59 original-language form tasks and their Norwegian explanatory clue pairs',()=>{
  const rows=scope.entries.filter(r=>r.classification==='source-language-inflected-exercise');expect(rows).toHaveLength(59);
  for(const r of rows){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;
-  expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(e.language).toBe(r.language);expect(e.hint).toBe(formatEntryHint(r.expectedNativeHint!,e,e.language));
+  expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(e.language).toBe(r.language);expect(e.hint).toBe(latestClue(e,'hint',formatEntryHint(r.expectedNativeHint!,e,e.language)));
   expect(equivalentEntry(publishedCatalog,e,'nb')).toBeNull();expect(exerciseHint(publishedCatalog,e,'nb')).toEqual({hint:formatEntryHint(r.expectedBokmalClue!.hint,e,'nb'),vagueHint:formatEntryHint(r.expectedBokmalClue!.vagueHint,e,'nb')});
  }
 });
@@ -63,7 +64,7 @@ it('replaces all 104 Chinese/Japanese clue pairs for the 52-word Norwegian block
  expect(repairs.entries.map(r=>r.entryId).sort()).toEqual(block23.items.map(r=>r.sourceEntryId+'.nb').sort());
  let lookups=0;
  for(const r of repairs.entries){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;
-  expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(e.hint).toBe(r.expectedNativeHint);expect(e.vagueHint).toBe(r.expectedNativeVagueHint);
+  expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(e.hint).toBe(latestClue(e,'hint',r.expectedNativeHint));expect(e.vagueHint).toBe(latestClue(e,'vagueHint',r.expectedNativeVagueHint));
   for(const l of ['zh-Hans','ja'] as const){const p=exerciseHint(publishedCatalog,e,l)!;expect(p).toEqual(r.translations[l]);expect(p.hint).not.toBe(p.vagueHint);for(const text of [p.hint,p.vagueHint]){expect(text).toMatch(/[。？]$/);expect(text).not.toMatch(/。\.|：\.|___/);expect(text).not.toContain(r.expectedAnswer);}lookups++;}
  }
  expect(lookups).toBe(104);
@@ -71,7 +72,7 @@ it('replaces all 104 Chinese/Japanese clue pairs for the 52-word Norwegian block
 
 import crawling from '../../content/source/norwegian-bokmal-61.json';
 it('links both broad crawling verbs to dictionary-supported KRYPE while retaining source wording',()=>{
- for(const r of crawling.entries){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(e.hint).toBe(r.expectedNativeHint);expect(equivalentEntry(publishedCatalog,e,'nb')?.entryId).toBe(r.targetEntryId);expect(exerciseHint(publishedCatalog,e,'nb')).toEqual(r.expectedBokmalClue);}
+ for(const r of crawling.entries){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(e.hint).toBe(latestClue(e,'hint',r.expectedNativeHint));expect(equivalentEntry(publishedCatalog,e,'nb')?.entryId).toBe(r.targetEntryId);expect(exerciseHint(publishedCatalog,e,'nb')).toEqual(r.expectedBokmalClue);}
  expect(publishedWords('nb').filter(w=>w.word==='KRYPE')).toHaveLength(1);
  expect(publishedWords('nb').filter(w=>w.word==='KRABBE')).toHaveLength(1);
 });

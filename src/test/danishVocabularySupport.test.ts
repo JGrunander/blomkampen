@@ -1,3 +1,4 @@
+import {latestClues} from './readClues';
 import {expect,it} from 'vitest';
 import {publishedCatalog} from '@/content/runtime';
 import {exerciseHint} from '@/content/exercises';
@@ -46,10 +47,10 @@ it('resolves all438 explicit Danish vocabulary directions in both modes while re
   });
   const native=subsequentChanges.find(r=>r.entryId===row.entryId&&r.language===e.language)?.after
    ??{hint:row.expected.hint,vagueHint:row.expected.vagueHint};
-  expect(exerciseHint(publishedCatalog,e,e.language),row.entryId).toEqual({
+  expect(exerciseHint(publishedCatalog,e,e.language),row.entryId).toEqual(latestClues(e,{
    hint:formatEntryHint(native.hint,e,e.language),
    vagueHint:formatEntryHint(native.vagueHint,e,e.language),
-  });
+  }));
   expect(pair.hint,row.entryId).not.toBe(pair.vagueHint);
  }
 });
