@@ -1,0 +1,160 @@
+{
+  "packageId": "en-compounds-20261228-E26-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "plan": "E26",
+  "sourceRuntime": {
+    "base": "bc1d616fc18c90bae601d38fb7cf9dd2b39db85a",
+    "bank": "b52a898067057a7a52d71b3201694f076335cbb0",
+    "ledger": "4952cdd065b9607ebe8360ff2dc671d1a046a3d9",
+    "pictureMap": "c9a4bc0c0bb19ea73de06f36f0eb581ae1d8ca6f",
+    "reviewedPictureMap": "adecaa2b1a1a6c59bcf4e92342d04b1bb84d651f"
+  },
+  "notes": {
+    "historicalRowsCompared": 452,
+    "reused": 2,
+    "new": 0,
+    "shortfallE24toE26": 0,
+    "notAudioVerified": true,
+    "notVisualVerified": true,
+    "navBlob": "78b32685a4e6b8119b8434b6124015eee44e1d4a",
+    "bildlistaBlob": "1bae428a90de8e5782dc5805d9305493004d6b75"
+  },
+  "exercises": [
+    {
+      "id": "en-compounds-E26-001",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "compounds",
+      "previous": null,
+      "next": [
+        "fruit",
+        "salad",
+        "fruit salad",
+        "cat",
+        "moon"
+      ],
+      "question": "What word do you get when you put fruit and salad together?",
+      "parts": [
+        "fruit",
+        "salad"
+      ],
+      "answer": "fruit salad",
+      "options": [
+        "fruit salad",
+        "cat",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "fruit and salad make fruit salad.",
+      "spokenPrompt": "What word do you get when you put fruit and salad together?",
+      "round": [
+        "What word do you get when you put fruit and salad together?",
+        "fruit salad",
+        [
+          "fruit salad",
+          "cat",
+          "moon"
+        ],
+        {
+          "stage": "compounds"
+        }
+      ],
+      "runtimeSourceRow": [
+        "fruit",
+        "salad",
+        "fruit salad",
+        "cat",
+        "moon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Two independently spoken English parts form the target compound in British English; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "fruit salad": "src/assets/bornholmslek/bildbank/spraklekar-fruit-salad.webp",
+        "cat": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "moon": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-compounds-20261124-0946",
+        "path": "src/content/soundPlay/en-AU-compounds-20261124-0946-draft.json",
+        "blob": "a8d4ef882edeb9a92088a680c6c11d13ad5afbd5",
+        "id": "soundplay.en-AU.compounds.source.20261124-0946.224",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse archived compound with current mapped illustration; no duplicate, reversed pair or blocked answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-compounds-E26-002",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "compounds",
+      "previous": null,
+      "next": [
+        "tea",
+        "bag",
+        "tea bag",
+        "cat",
+        "moon"
+      ],
+      "question": "What word do you get when you put tea and bag together?",
+      "parts": [
+        "tea",
+        "bag"
+      ],
+      "answer": "tea bag",
+      "options": [
+        "tea bag",
+        "cat",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "tea and bag make tea bag.",
+      "spokenPrompt": "What word do you get when you put tea and bag together?",
+      "round": [
+        "What word do you get when you put tea and bag together?",
+        "tea bag",
+        [
+          "tea bag",
+          "cat",
+          "moon"
+        ],
+        {
+          "stage": "compounds"
+        }
+      ],
+      "runtimeSourceRow": [
+        "tea",
+        "bag",
+        "tea bag",
+        "cat",
+        "moon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "Two independently spoken English parts form the target compound in British English; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "tea bag": "src/assets/bornholmslek/bildbank/spraklekar-tea-bag.webp",
+        "cat": "src/assets/bornholmslek/bildbank/spraklekar-cat.webp",
+        "moon": "src/assets/bornholmslek/bildbank/spraklekar-moon.webp"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-compounds-20261124-0946",
+        "path": "src/content/soundPlay/en-AU-compounds-20261124-0946-draft.json",
+        "blob": "a8d4ef882edeb9a92088a680c6c11d13ad5afbd5",
+        "id": "soundplay.en-AU.compounds.source.20261124-0946.241",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Reuse archived compound with current mapped illustration; no duplicate, reversed pair or blocked answer.",
+      "status": "UTKAST"
+    }
+  ]
+}
