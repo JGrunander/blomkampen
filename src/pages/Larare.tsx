@@ -23,7 +23,9 @@ import {
   appendUnique,
   createId,
   deleteWordlist,
+  chosenClue,
   entryIssue,
+  hasTwoClues,
   importWordlistBackup,
   loadWordlists,
   MAX_WORDS,
@@ -463,7 +465,11 @@ export default function Larare() {
               </label>
               <label className="block space-y-1 font-bold">
                 <span>{t("hintDifficulty")}</span>
-                <select className="block rounded-md border bg-background p-2" value={hintDifficulty} onChange={(e) => setHintDifficulty(e.target.value as "easy" | "hard")}>
+                <select className="block rounded-md border bg-background p-2" value={hintDifficulty} onChange={(e) => {
+                  setHintDifficulty(e.target.value as "easy" | "hard");
+                  // The choice for the whole list starts over for every word.
+                  setEntries((prev) => prev.map((w) => ({ ...w, clue: undefined })));
+                }}>
                   <option value="easy">{t("easyHints")}</option>
                   <option value="hard">{t("hardHints")}</option>
                 </select>
@@ -599,6 +605,7 @@ export default function Larare() {
                                   sourceEntryId: undefined,
                                   hint: undefined,
                                   vagueHint: undefined,
+                                  clue: undefined,
                                 })
                               }
                               onBlur={() =>
@@ -609,31 +616,45 @@ export default function Larare() {
                               }
                             />
                           </label>
-                          <label className="space-y-1 text-sm">
-                            <span>{t("easyHints")}</span>
-                            <Input
-                              lang={hintLang}
-                              value={w.hint ?? ""}
-                              maxLength={300}
-                              aria-invalid={
-                                attempted && entryIssue(w, lang) === "hint"
-                              }
-                              onChange={(e) =>
-                                update(i, {
-                                  hint: e.target.value,
-                                })
-                              }
-                            />
-                          </label>
-                          <label className="space-y-1 text-sm">
-                            <span>{t("hardHints")}</span>
-                            <Input
-                              lang={hintLang}
-                              value={w.vagueHint ?? ""}
-                              maxLength={300}
-                              onChange={(e) => update(i, { vagueHint: e.target.value })}
-                            />
-                          </label>
+                          {hasTwoClues(w) ? (
+                            <fieldset className="space-y-1 text-sm">
+                              <legend>{t("hint")}</legend>
+                              {(["easy", "hard"] as const).map((level) => (
+                                <label key={level} className="flex cursor-pointer items-start gap-2 rounded-lg border p-2 has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                                  <input
+                                    type="radio"
+                                    name={`clue-${i}`}
+                                    className="mt-1 shrink-0"
+                                    checked={chosenClue(w, { hintDifficulty }) === level}
+                                    onChange={() => update(i, { clue: level })}
+                                  />
+                                  <span>
+                                    <strong>{level === "easy" ? (ui === "sv" ? "Lätt" : ui === "en" ? "Easy" : t("easyHints")) : (ui === "sv" ? "Vag" : ui === "en" ? "Vague" : t("hardHints"))}: </strong>
+                                    <span lang={hintLang}>{level === "easy" ? w.hint : w.vagueHint}</span>
+                                  </span>
+                                </label>
+                              ))}
+                            </fieldset>
+                          ) : (
+                            <label className="space-y-1 text-sm">
+                              <span>{t("hint")}</span>
+                              <Input
+                                lang={hintLang}
+                                value={w.hint ?? ""}
+                                maxLength={300}
+                                aria-invalid={
+                                  attempted && entryIssue(w, lang) === "hint"
+                                }
+                                onChange={(e) =>
+                                  update(i, {
+                                    hint: e.target.value,
+                                    vagueHint: undefined,
+                                    clue: undefined,
+                                  })
+                                }
+                              />
+                            </label>
+                          )}
                           {lang === "ja" && (
                             <label className="space-y-1 text-sm">
                               <span>{t("reading")}</span>
@@ -666,7 +687,7 @@ export default function Larare() {
                               className="block rounded-lg border p-2 text-left text-sm"
                               key={e.entryId}
                               onClick={() =>
-                                update(i, catalogWord(e, hintLang))
+                                update(i, { ...catalogWord(e, hintLang), clue: undefined })
                               }
                             >
                               {catalogWord(e, hintLang).hint}

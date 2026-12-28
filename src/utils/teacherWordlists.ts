@@ -10,6 +10,8 @@ export interface WordlistEntry {
   word: string;
   hint?: string;
   vagueHint?: string;
+  /** Which of the two clues the teacher ticked for this word. Without it the word follows the list. */
+  clue?: "easy" | "hard";
   answer?: string;
   difficulty?: "easy" | "hard";
   sourceEntryId?: string;
@@ -29,6 +31,11 @@ export interface Wordlist {
   createdAt: number;
   updatedAt?: number;
 }
+/** A ready-made word has an easy and a vague clue to choose between. A word of your own has one clue. */
+export const hasTwoClues = (word: WordlistEntry) =>
+  !!word.hint?.trim() && !!word.vagueHint?.trim() && word.hint.trim() !== word.vagueHint.trim();
+export const chosenClue = (word: WordlistEntry, list: Pick<Wordlist, "hintDifficulty">) =>
+  word.clue ?? list.hintDifficulty ?? "easy";
 const STORAGE_KEY = "blomkampen.teacher.wordlists";
 export const MAX_WORDS = 100;
 export type ListIssue = "empty" | "tooMany" | "word" | "hint" | "reading";
@@ -93,6 +100,7 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
       hint: w.hint?.trim(),
       answer: w.answer?.trim(),
       vagueHint: typeof w.vagueHint === "string" ? w.vagueHint : undefined,
+      ...(w.clue === "easy" || w.clue === "hard" ? { clue: w.clue } : {}),
       difficulty: w.difficulty === "hard" ? "hard" : "easy",
       sourceEntryId:
         typeof w.sourceEntryId === "string" ? w.sourceEntryId : undefined,
@@ -198,6 +206,11 @@ const fromBase64Url = (str: string) => {
 // Preserve decoding of the existing query-string links (n/l/g/w).
 export const encodeWordlist = (list: Wordlist): string => {
   if (!safeList(list)) throw Error("invalid-list");
+  // The same choice for every word is a setting of the list, as before. When the teacher has mixed
+  // easy and vague, each word brings only the clue that was ticked. The link has the same format.
+  const choices = new Set(list.words.filter(hasTwoClues).map((w) => chosenClue(w, list)));
+  const mixed = choices.size > 1;
+  const difficulty = mixed ? "easy" : ([...choices][0] ?? list.hintDifficulty ?? "easy");
   return toBase64Url(
     JSON.stringify({
       v: 2,
@@ -208,11 +221,11 @@ export const encodeWordlist = (list: Wordlist): string => {
       f: list.withoutFailure,
       k: list.mistakeSettingsLocked,
       a: list.allowDifficultyChange,
-      d: list.hintDifficulty ?? "easy",
+      d: difficulty,
       w: list.words.map((w) => [
         w.word,
-        w.hint,
-        w.vagueHint || "",
+        mixed && hasTwoClues(w) && chosenClue(w, list) === "hard" ? w.vagueHint : w.hint,
+        mixed ? "" : w.vagueHint || "",
         w.answer || "",
         w.difficulty === "hard" ? 1 : 0,
       ]),
