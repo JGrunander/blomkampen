@@ -1,0 +1,396 @@
+{
+  "packageId": "en-rhyme-20261228-E19-completion-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "plan": "E19",
+  "complements": "en-rhyme-20261228-E19-01",
+  "replaces": null,
+  "sourceRuntime": {
+    "bank": "b52a898067057a7a52d71b3201694f076335cbb0",
+    "base": "c0a7fa6dab81eb5c1e52cc0f69bd3871247384f1",
+    "ledger": "a07e1269ed76a1e6273503516d2a69ac9d4e7bc4",
+    "main": "3d4e3c7652b3947269b15268d4b66e38251bb4a3"
+  },
+  "pictureBank": {
+    "path": "src/content/englishSoundPlayPictures.json",
+    "blob": "658193b306c0b690234961d9b123e5994ac80183",
+    "contrastBlob": "67775b665d704603aca490134ff0f5199c2e0f7d"
+  },
+  "notes": {
+    "historicalRowsCompared": 457,
+    "reused": 2,
+    "new": 4,
+    "notAudioVerified": true,
+    "shortfall": 0,
+    "navBlob": "4bcc6795122e95ced27035b9790047b22b87dd7c",
+    "bildlistaBlob": "1bae428a90de8e5782dc5805d9305493004d6b75"
+  },
+  "exercises": [
+    {
+      "id": "en-rhyme-E19-045",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "rhyme",
+      "previous": null,
+      "next": [
+        "floor",
+        "four",
+        [
+          "four",
+          "pig",
+          "wheel"
+        ]
+      ],
+      "question": "What rhymes with floor?",
+      "cue": "floor",
+      "answer": "four",
+      "options": [
+        "four",
+        "pig",
+        "wheel"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "floor and four rhyme: their stressed endings share /ɔː/.",
+      "spokenPrompt": "What rhymes with floor?",
+      "round": [
+        "What rhymes with floor?",
+        "four",
+        [
+          "four",
+          "pig",
+          "wheel"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": [
+        "floor",
+        "four",
+        [
+          "four",
+          "pig",
+          "wheel"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English rime /ɔː/; other two picture words do not rhyme. Actual audio and visual review pending."
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-onset-20261122-1403-extra",
+        "path": "src/content/soundPlay/en-AU-rhyme-onset-20261122-extra-draft.json",
+        "blob": "d0cbc5370490fbe40cfd2ab9c1795fee868c0d46",
+        "id": "soundplay.en-AU.rhyme.source.036",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current picture options with different rimes; no duplicate or reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-E19-046",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "rhyme",
+      "previous": null,
+      "next": [
+        "remote",
+        "goat",
+        [
+          "star",
+          "goat",
+          "box"
+        ]
+      ],
+      "question": "What rhymes with remote?",
+      "cue": "remote",
+      "answer": "goat",
+      "options": [
+        "star",
+        "goat",
+        "box"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "remote and goat rhyme: their stressed endings share /əʊt/.",
+      "spokenPrompt": "What rhymes with remote?",
+      "round": [
+        "What rhymes with remote?",
+        "goat",
+        [
+          "star",
+          "goat",
+          "box"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": [
+        "remote",
+        "goat",
+        [
+          "star",
+          "goat",
+          "box"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English rime /əʊt/; other two picture words do not rhyme. Actual audio and visual review pending."
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-rhyme-201-250-20261123-1946",
+        "path": "src/content/soundPlay/en-au-rhyme-201-250-20261123-draft.json",
+        "blob": "d2851552446577630d528e92cefe45d7dfaae641",
+        "id": "soundplay.en-AU.rhyme.source.230",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "reason": "Recover archived cue–answer pair; select distinct current picture options with different rimes; no duplicate or reversed pair, repeated cue or fourth occurrence of correct answer.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-E19-047",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "rhyme",
+      "previous": null,
+      "next": [
+        "toy",
+        "boy",
+        [
+          "ring",
+          "pen",
+          "boy"
+        ]
+      ],
+      "question": "What rhymes with toy?",
+      "cue": "toy",
+      "answer": "boy",
+      "options": [
+        "ring",
+        "pen",
+        "boy"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "toy and boy rhyme: their stressed endings share /ɔɪ/.",
+      "spokenPrompt": "What rhymes with toy?",
+      "round": [
+        "What rhymes with toy?",
+        "boy",
+        [
+          "ring",
+          "pen",
+          "boy"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": [
+        "toy",
+        "boy",
+        [
+          "ring",
+          "pen",
+          "boy"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English rime /ɔɪ/; other two picture words do not rhyme. Actual audio and visual review pending."
+      },
+      "source": {
+        "kind": "original-editorial",
+        "historicalRowsCompared": 457,
+        "pictureBankBlob": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "New familiar cue–answer pair absent from compared historical sources and current English exercises, three distinct picture keys, different distractor rimes, answer cap enforced.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-E19-048",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "rhyme",
+      "previous": null,
+      "next": [
+        "word",
+        "bird",
+        [
+          "bird",
+          "nose",
+          "fish"
+        ]
+      ],
+      "question": "What rhymes with word?",
+      "cue": "word",
+      "answer": "bird",
+      "options": [
+        "bird",
+        "nose",
+        "fish"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "word and bird rhyme: their stressed endings share /ɜːd/.",
+      "spokenPrompt": "What rhymes with word?",
+      "round": [
+        "What rhymes with word?",
+        "bird",
+        [
+          "bird",
+          "nose",
+          "fish"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": [
+        "word",
+        "bird",
+        [
+          "bird",
+          "nose",
+          "fish"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English rime /ɜːd/; other two picture words do not rhyme. Actual audio and visual review pending."
+      },
+      "source": {
+        "kind": "original-editorial",
+        "historicalRowsCompared": 457,
+        "pictureBankBlob": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "New familiar cue–answer pair absent from compared historical sources and current English exercises, three distinct picture keys, different distractor rimes, answer cap enforced.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-E19-049",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "rhyme",
+      "previous": null,
+      "next": [
+        "joy",
+        "boy",
+        [
+          "pear",
+          "boy",
+          "goat"
+        ]
+      ],
+      "question": "What rhymes with joy?",
+      "cue": "joy",
+      "answer": "boy",
+      "options": [
+        "pear",
+        "boy",
+        "goat"
+      ],
+      "correctIndex": 1,
+      "answerExplanation": "joy and boy rhyme: their stressed endings share /ɔɪ/.",
+      "spokenPrompt": "What rhymes with joy?",
+      "round": [
+        "What rhymes with joy?",
+        "boy",
+        [
+          "pear",
+          "boy",
+          "goat"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": [
+        "joy",
+        "boy",
+        [
+          "pear",
+          "boy",
+          "goat"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English rime /ɔɪ/; other two picture words do not rhyme. Actual audio and visual review pending."
+      },
+      "source": {
+        "kind": "original-editorial",
+        "historicalRowsCompared": 457,
+        "pictureBankBlob": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "New familiar cue–answer pair absent from compared historical sources and current English exercises, three distinct picture keys, different distractor rimes, answer cap enforced.",
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-rhyme-E19-050",
+      "operation": "add",
+      "mode": "rhyme",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "rhyme",
+      "previous": null,
+      "next": [
+        "heard",
+        "bird",
+        [
+          "bed",
+          "rabbit",
+          "bird"
+        ]
+      ],
+      "question": "What rhymes with heard?",
+      "cue": "heard",
+      "answer": "bird",
+      "options": [
+        "bed",
+        "rabbit",
+        "bird"
+      ],
+      "correctIndex": 2,
+      "answerExplanation": "heard and bird rhyme: their stressed endings share /ɜːd/.",
+      "spokenPrompt": "What rhymes with heard?",
+      "round": [
+        "What rhymes with heard?",
+        "bird",
+        [
+          "bed",
+          "rabbit",
+          "bird"
+        ],
+        {
+          "stage": "rhyme"
+        }
+      ],
+      "runtimeSourceRow": [
+        "heard",
+        "bird",
+        [
+          "bed",
+          "rabbit",
+          "bird"
+        ]
+      ],
+      "pronunciationCheck": {
+        "editorial": "Standard British English rime /ɜːd/; other two picture words do not rhyme. Actual audio and visual review pending."
+      },
+      "source": {
+        "kind": "original-editorial",
+        "historicalRowsCompared": 457,
+        "pictureBankBlob": "658193b306c0b690234961d9b123e5994ac80183"
+      },
+      "reason": "New familiar cue–answer pair absent from compared historical sources and current English exercises, three distinct picture keys, different distractor rimes, answer cap enforced.",
+      "status": "UTKAST"
+    }
+  ]
+}
