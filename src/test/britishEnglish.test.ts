@@ -26,7 +26,7 @@ it('renames pictures but leaves out exercises about the American word itself',()
   .toEqual(['Which picture is named first? lift … cat … ladybird','lift',['cat','lift','ladybird'],{stage:'memory',position:0,sequence:['lift','cat','ladybird']}]);
  expect(britishSoundRound(['What word do you get when you put flash and light together?','flashlight',['flashlight','cat','moon'],{stage:'compounds'}])).toBeNull();
  expect(britishSoundRound(['What rhymes with duck?','truck',['truck','cat','moon']])).toBeNull();
- expect(pictureWord('en','lift')).toBe('elevator');expect(pictureWord('sv','lift')).toBe('lift');
+ expect(pictureWord('en','lorry')).toBe('lorry');expect(pictureWord('en','biscuit')).toBe('cookie');expect(pictureWord('sv','lift')).toBe('lift');
 });
 it('gives British answer words with clues that do not give them away',()=>{
  for(const {entryId,american:old,british} of swap.words){
