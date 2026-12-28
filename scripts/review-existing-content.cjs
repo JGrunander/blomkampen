@@ -199,6 +199,29 @@ function applyBritishWords(bank,{words,clues}){
  applyReadClues(bank,clues);
 }
 
-module.exports={applyBritishWords,applyReadClues,applyCorrections,applyPublishedClueRevisions,applyToCatalog,readCorrections};
+// Swedish words with English clues, and the other way round: show the clue that was read for the
+// word itself instead of an older copy. A copy stays when the two words differ in number, or when
+// the clue would give away the answer in the other language.
+const KEEP_OWN_COPY=new Set(['MEATBALL','KÖTTBULLAR']);
+function shareReadClues(bank,sameExercise){
+ const byConcept=new Map();
+ for(const entry of bank.entries.filter(item=>item.reviewStatus==='published'&&['sv','en'].includes(item.language))){
+  const key=entry.conceptId+'|'+entry.language;byConcept.set(key,[...(byConcept.get(key)??[]),entry]);
+ }
+ let shared=0;
+ for(const entry of [...byConcept.values()].flat()){
+  const language=entry.language==='sv'?'en':'sv',copy=entry.hintTranslations?.[language];
+  if(!copy||entry.exerciseType!=='vocabulary'||entry.supportCluesFromEntryId||KEEP_OWN_COPY.has(entry.displayWord))continue;
+  const peers=(byConcept.get(entry.conceptId+'|'+language)??[]).filter(peer=>sameExercise(entry,peer));
+  if(peers.length!==1)continue;
+  const words=(peers[0].hint+' '+peers[0].vagueHint).toLocaleUpperCase('sv').split(/[^\p{L}\p{N}]+/u).join(' ');
+  if(entry.acceptedAnswers.some(answer=>(' '+words+' ').includes(' '+answer+' ')))continue;
+  if(copy.hint===peers[0].hint&&copy.vagueHint===peers[0].vagueHint)continue;
+  entry.hintTranslations[language]={hint:peers[0].hint,vagueHint:peers[0].vagueHint};shared++;
+ }
+ return shared;
+}
+
+module.exports={shareReadClues,applyBritishWords,applyReadClues,applyCorrections,applyPublishedClueRevisions,applyToCatalog,readCorrections};
 if(require.main===module)applyToCatalog();
 
