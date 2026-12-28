@@ -49,13 +49,15 @@ for (const lang of Object.keys(samples) as ContentLanguage[]) {
       ).toBeVisible();
       await page.getByRole("button", { name: t("new"), exact: true }).click();
       await page.getByLabel(t("name"), { exact: true }).fill("Class " + lang);
+      await page.locator(".teacher-card .teacher-row button").nth(1).click();
       await page
         .getByLabel(t("paste"), { exact: true })
         .fill(samples[lang] + " = Teacher clue " + lang);
       await page
         .getByRole("button", { name: t("import"), exact: true })
         .click();
-      await page.getByRole("button", { name: t("save"), exact: true }).click();
+      // The list is saved when the teacher goes on to the rules.
+      await page.getByTestId("teacher-next").click();
       await page.reload();
       await expect(
         page.getByText("Class " + lang, { exact: true }),
@@ -110,15 +112,15 @@ test("mobile teacher editor fits and invalid pupil links stay out of the normal 
   await page
     .getByLabel("Ordlistans namn", { exact: true })
     .fill("Veckans glosor");
+  await page.getByRole("button", { name: "Klistra in en lista" }).click();
   await page
     .getByLabel("Klistra in glosor", { exact: true })
     .fill("KATT\nHUND");
   await page
     .getByRole("button", { name: "Lägg in glosorna", exact: true })
     .click();
-  await expect(
-    page.getByLabel("Lätta ledtrådar", { exact: true }).first(),
-  ).not.toHaveValue("");
+  await expect(page.getByRole("radiogroup").first().getByRole("radio", { name: "Lätt" })).toBeChecked();
+  await expect(page.locator(".teacher-clue p").first()).not.toBeEmpty();
   expect(
     await page
       .locator("body")

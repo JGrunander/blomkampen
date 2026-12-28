@@ -104,6 +104,11 @@ interface HangmanGameProps {
   initialMistakeSettingsLocked?: boolean;
   initialAllowDifficultyChange?: boolean;
   initialHintDifficulty?: HintDifficulty;
+  /** Help near the end of a round. On in the game; a teacher list says itself. */
+  initialLetterHelp?: boolean;
+  initialSilhouetteHelp?: boolean;
+  /** A teacher list where the words do not all have the same kind of clue. */
+  mixedClues?: boolean;
   forcedLanguage?: Language;
   forcedHintLanguage?: HintLanguage;
   /** Localized return label supplied by the teacher-sharing route. */
@@ -197,7 +202,7 @@ const signAlphabetNextLabels: Record<ContentLanguage, string> = {
   da: "Næste",
 };
 
-const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailure, initialMistakeSettingsLocked, initialAllowDifficultyChange, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel, sharedEdition }: HangmanGameProps = {}) => {
+const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailure, initialMistakeSettingsLocked, initialAllowDifficultyChange, initialHintDifficulty, initialLetterHelp, initialSilhouetteHelp, mixedClues, forcedLanguage, forcedHintLanguage, teacherBackLabel, sharedEdition }: HangmanGameProps = {}) => {
   const launchEdition = isLaunchEdition(window.location);
   const feedbackAddress = useFeedbackReady();
   const launchLanguage = (value: Language): Language => launchEdition && value !== 'sv' && value !== 'en' ? 'en' : value;
@@ -464,6 +469,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     return requestedEntry?.difficulty ?? (customWords?.length && !customWords.some(w => w.difficulty === 'easy') ? 'hard' : DEFAULT_DIFFICULTY);
   });
 
+  const [letterHelp, setLetterHelp] = useState(initialLetterHelp ?? !hasCustomWords);
+  const [silhouetteHelp, setSilhouetteHelp] = useState(initialSilhouetteHelp ?? !hasCustomWords);
+  const drawnClue = useRef<{ word: WordData; level: HintDifficulty } | null>(null);
   const [currentWord, setCurrentWord] = useState<WordData>(() =>
     requestedEntry ?? pickWord(language, difficulty, undefined, wordFilter)
   );
@@ -762,7 +770,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const gameOver = isEmptyWord || gameWon || gameLost;
   const remainingGuesses = maxWrongGuesses - wrongGuesses;
   const silhouetteStatus = silhouetteDecision?.word === currentWord ? silhouetteDecision.status : "pending";
-  const canUseSilhouette = !!currentWord.silhouetteId && !hasCustomWords && !toddlerMode && !withoutFailure && !gameOver;
+  const canUseSilhouette = !!currentWord.silhouetteId && silhouetteHelp && !toddlerMode && !withoutFailure && !gameOver;
   const showSilhouetteOffer = canUseSilhouette && remainingGuesses === 1 && silhouetteStatus === "pending";
   const showSilhouette = canUseSilhouette && silhouetteStatus === "revealed";
 
@@ -865,10 +873,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   };
 
   // Check if we should show hint offer (when 2 guesses remaining)
-  const shouldOfferHelp = !hasCustomWords && remainingGuesses === 2 && !hintOfferShown && !gameOver;
+  const shouldOfferHelp = remainingGuesses === 2 && !hintOfferShown && !gameOver;
   
   // Determine what type of help to offer based on current settings
   const getHintOfferType = (): "showHint" | "easyHint" | "revealLetter" => {
+    // A teacher has chosen the clue; only a letter can be given there.
+    if (hasCustomWords) return "revealLetter";
     if (!showHint) return "showHint";
     if (activeHintDifficulty === "hard") return "easyHint";
     return "revealLetter"; // Easy mode - offer to reveal a letter
@@ -878,7 +888,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   // Count empty answer fields, including repeated letters, just like WordDisplay.
   const emptyLetterFields = Array.from(currentWord.word.normalize("NFC"))
     .filter(letter => !isWordSeparator(letter) && !guessedLetters.has(letter)).length;
-  const canOfferCurrentHelp = hintOfferType !== "revealLetter" || emptyLetterFields > 2;
+  const canOfferCurrentHelp = hintOfferType !== "revealLetter" || letterHelp && emptyLetterFields > 2;
   const shouldShowOffer = shouldOfferHelp && canOfferCurrentHelp;
   const letterHintVisible = showHintOffer && canOfferCurrentHelp && remainingGuesses === 2 && !gameOver && !showSilhouette;
   const isNarrowScreen = useIsMobile();
@@ -920,8 +930,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   }, [gameWon, gameLost, hasCustomWords]);
 
   const handleHintOfferAccept = useCallback(() => {
-    if (hasCustomWords || gameOver || !canOfferCurrentHelp) return;
-    if (!showHint) {
+    if (gameOver || !canOfferCurrentHelp) return;
+    if (!hasCustomWords && !showHint) {
       // No hints mode -> show easy hints (save original)
       if (originalShowHint === null) {
         setOriginalShowHint(showHint);
@@ -930,7 +940,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       setShowHint(true);
       setHintDifficulty("easy");
       setActiveHintDifficulty("easy");
-    } else if (activeHintDifficulty === "hard") {
+    } else if (!hasCustomWords && activeHintDifficulty === "hard") {
       // Vague hints mode -> switch to easy hints (save original)
       if (originalHintDifficulty === null) {
         setOriginalHintDifficulty(hintDifficulty);
@@ -1396,14 +1406,17 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       onNewWord={handleNewWord} canUndo={newWordUndo.canUndo} onUndo={handleUndoNewWord} />
   );
 
+  // The teacher chose mixed clues: chance decides once for each word that comes up.
+  if (drawnClue.current?.word !== currentWord) drawnClue.current = { word: currentWord, level: Math.random() < 0.5 ? "easy" : "hard" };
+  const shownHintDifficulty = currentWord.randomClue ? drawnClue.current.level : activeHintDifficulty;
   const translatedHint = pilotMode
     ? {hint: currentWord.hint, vagueHint: currentWord.vagueHint, category: currentWord.category, translationAvailable: true}
     : getHintInLanguage(currentWord, language, hintLanguage);
   const transformed = showHint && !isSignAlphabet
     ? translatedHint.translationAvailable
       ? pilotMode
-        ? {...translatedHint, hint: activeHintDifficulty === 'hard' ? translatedHint.vagueHint : translatedHint.hint}
-        : transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint)
+        ? {...translatedHint, hint: shownHintDifficulty === 'hard' ? translatedHint.vagueHint : translatedHint.hint}
+        : transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, shownHintDifficulty, hintLanguage, translatedHint.vagueHint)
       : translatedHint
     : null;
   const displayedHint = isSignAlphabet ? translatedHint.hint : transformed?.hint;
@@ -1726,6 +1739,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 
           {!soundPlay && <DifficultySettings
             locked={sharedExercise && !allowDifficultyChange}
+            mixedClues={mixedClues}
+            letterHelp={letterHelp} onLetterHelpChange={setLetterHelp}
+            silhouetteHelp={silhouetteHelp} onSilhouetteHelpChange={setSilhouetteHelp}
             lockLabel={sharedExercise && !hasCustomWords
               ? gameText(uiLanguage, "Svårighetsinställningarna är låsta", "Difficulty settings are locked", "Подешавања тежине су закључана")
               : undefined}

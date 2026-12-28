@@ -6,6 +6,7 @@ import {
   toWordData,
   type Wordlist,
 } from "@/utils/teacherWordlists";
+import { silhouetteForWord } from "@/utils/teacherCatalog";
 import { teacherText } from "@/content/teacherLocale";
 import { isContentLanguage } from "@/content/languages";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,7 @@ export default function Spela() {
       active = false;
     };
   }, [location.search, location.hash]);
-  const words = useMemo(() => (list ? toWordData(list) : []), [list]);
+  const words = useMemo(() => (list ? toWordData(list).map((word) => list.silhouetteHelp ? { ...word, silhouetteId: silhouetteForWord(word.word, list.lang) } : word) : []), [list]);
   const back = (
     <Button
       asChild
@@ -66,7 +67,10 @@ export default function Spela() {
         initialWithoutFailure={list.withoutFailure}
         initialMistakeSettingsLocked={list.mistakeSettingsLocked}
         initialAllowDifficultyChange={list.allowDifficultyChange}
-        initialHintDifficulty={list.hintDifficulty ?? "easy"}
+        initialHintDifficulty={list.hintDifficulty === "hard" ? "hard" : "easy"}
+        mixedClues={list.mixedClues}
+        initialLetterHelp={!!list.letterHelp}
+        initialSilhouetteHelp={!!list.silhouetteHelp}
         forcedLanguage={list.lang}
         forcedHintLanguage={list.hintLang ?? list.lang}
         teacherBackLabel={teacherText(list.lang, "back")}

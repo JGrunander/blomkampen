@@ -6,12 +6,15 @@ import type { WordData } from "@/data/swedishWords";
 
 export type GameMode =
   "hangman" | "memory" | "buildword" | "match" | "quiz" | "listenwrite";
+/** "random": chance picks the easy or the vague clue each time the word comes up. */
+export type ClueChoice = "easy" | "hard" | "random";
+const isClueChoice = (value: unknown): value is ClueChoice => value === "easy" || value === "hard" || value === "random";
 export interface WordlistEntry {
   word: string;
   hint?: string;
   vagueHint?: string;
   /** Which of the two clues the teacher ticked for this word. Without it the word follows the list. */
-  clue?: "easy" | "hard";
+  clue?: ClueChoice;
   answer?: string;
   difficulty?: "easy" | "hard";
   sourceEntryId?: string;
@@ -26,7 +29,12 @@ export interface Wordlist {
   withoutFailure?: boolean;
   mistakeSettingsLocked?: boolean;
   allowDifficultyChange?: boolean;
-  hintDifficulty?: "easy" | "hard";
+  hintDifficulty?: ClueChoice;
+  /** Help near the end of a round. Lists from before 28 December 2026 have none. */
+  letterHelp?: boolean;
+  silhouetteHelp?: boolean;
+  /** Only in a shared list: the words do not all have the same kind of clue. */
+  mixedClues?: boolean;
   words: WordlistEntry[];
   createdAt: number;
   updatedAt?: number;
@@ -85,7 +93,7 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
   if (v.allowDifficultyChange !== undefined && typeof v.allowDifficultyChange !== "boolean") return null;
   if (v.mistakeSettingsLocked !== undefined && typeof v.mistakeSettingsLocked !== "boolean") return null;
   if (v.maxWrongGuesses !== undefined && (!Number.isInteger(v.maxWrongGuesses) || v.maxWrongGuesses < 1 || v.maxWrongGuesses > 12)) return null;
-  if (v.hintDifficulty !== undefined && v.hintDifficulty !== "easy" && v.hintDifficulty !== "hard") return null;
+  if (v.hintDifficulty !== undefined && !isClueChoice(v.hintDifficulty)) return null;
   const words: WordlistEntry[] = [];
   for (const w of v.words) {
     if (
@@ -100,7 +108,7 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
       hint: w.hint?.trim(),
       answer: w.answer?.trim(),
       vagueHint: typeof w.vagueHint === "string" ? w.vagueHint : undefined,
-      ...(w.clue === "easy" || w.clue === "hard" ? { clue: w.clue } : {}),
+      ...(isClueChoice(w.clue) ? { clue: w.clue } : {}),
       difficulty: w.difficulty === "hard" ? "hard" : "easy",
       sourceEntryId:
         typeof w.sourceEntryId === "string" ? w.sourceEntryId : undefined,
@@ -118,6 +126,9 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
     mistakeSettingsLocked: v.mistakeSettingsLocked,
     allowDifficultyChange: v.allowDifficultyChange,
     hintDifficulty: v.hintDifficulty ?? "easy",
+    ...(v.letterHelp === true ? { letterHelp: true } : {}),
+    ...(v.silhouetteHelp === true ? { silhouetteHelp: true } : {}),
+    ...(v.mixedClues === true ? { mixedClues: true } : {}),
     words,
     createdAt: Number.isFinite(v.createdAt) ? v.createdAt : Date.now(),
     updatedAt: Number.isFinite(v.updatedAt) ? v.updatedAt : undefined,
@@ -207,10 +218,16 @@ const fromBase64Url = (str: string) => {
 export const encodeWordlist = (list: Wordlist): string => {
   if (!safeList(list)) throw Error("invalid-list");
   // The same choice for every word is a setting of the list, as before. When the teacher has mixed
-  // easy and vague, each word brings only the clue that was ticked. The link has the same format.
+  // the choices, each word brings only the clue that was ticked, or both with a mark when chance decides. Older links are unchanged.
   const choices = new Set(list.words.filter(hasTwoClues).map((w) => chosenClue(w, list)));
   const mixed = choices.size > 1;
-  const difficulty = mixed ? "easy" : ([...choices][0] ?? list.hintDifficulty ?? "easy");
+  const same = [...choices][0] ?? list.hintDifficulty ?? "easy";
+  const difficulty = mixed ? "easy" : same === "random" ? "easy" : same;
+  const clues = (w: WordlistEntry) => {
+    if (!hasTwoClues(w)) return [w.hint, mixed ? "" : w.vagueHint || ""];
+    const choice = chosenClue(w, list);
+    return !mixed || choice === "random" ? [w.hint, w.vagueHint] : [choice === "hard" ? w.vagueHint : w.hint, ""];
+  };
   return toBase64Url(
     JSON.stringify({
       v: 2,
@@ -222,12 +239,15 @@ export const encodeWordlist = (list: Wordlist): string => {
       k: list.mistakeSettingsLocked,
       a: list.allowDifficultyChange,
       d: difficulty,
+      ...(mixed || same === "random" ? { x: 1 } : {}),
+      ...(list.letterHelp ? { b: 1 } : {}),
+      ...(list.silhouetteHelp ? { s: 1 } : {}),
       w: list.words.map((w) => [
         w.word,
-        mixed && hasTwoClues(w) && chosenClue(w, list) === "hard" ? w.vagueHint : w.hint,
-        mixed ? "" : w.vagueHint || "",
+        ...clues(w),
         w.answer || "",
         w.difficulty === "hard" ? 1 : 0,
+        ...(hasTwoClues(w) && chosenClue(w, list) === "random" ? [1] : []),
       ]),
     }),
   );
@@ -255,6 +275,7 @@ export const decodeWordlist = (payload: string): Wordlist | null => {
       vagueHint: w[2],
       answer: w[3],
       difficulty: w[4] === 1 ? "hard" : "easy",
+      ...(w[5] === 1 ? { clue: "random" } : {}),
     }));
     return safeList({
       id: "shared",
@@ -266,6 +287,9 @@ export const decodeWordlist = (payload: string): Wordlist | null => {
       mistakeSettingsLocked: raw.k,
       allowDifficultyChange: raw.a,
       hintDifficulty: raw.d,
+      mixedClues: raw.x === 1,
+      letterHelp: raw.b === 1,
+      silhouetteHelp: raw.s === 1,
       words,
       createdAt: Date.now(),
     });
@@ -281,6 +305,7 @@ export const toWordData = (list: Wordlist): WordData[] =>
     inputAlphabetId: list.lang,
     hint: w.hint || list.name,
     vagueHint: w.vagueHint || w.hint,
+    ...(w.clue === "random" && hasTwoClues(w) ? { randomClue: true } : {}),
     clueLanguage: list.hintLang ?? list.lang,
     category: `📚 ${list.name}`,
     difficulty: w.difficulty === "hard" ? "hard" : "easy",

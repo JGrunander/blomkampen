@@ -92,6 +92,25 @@ describe("anonymous teacher vocabulary", () => {
       },
     );
   }
+  it("shares the clue that the teacher chose for each word", () => {
+    const word = (word: string, clue?: "easy" | "hard" | "random") => ({ word, hint: "Lätt " + word, vagueHint: "Vag " + word, ...(clue ? { clue } : {}) });
+    const list = (words: Wordlist["words"], hintDifficulty: Wordlist["hintDifficulty"] = "easy"): Wordlist => ({ id: "x", name: "V", lang: "sv", hintLang: "sv", hintDifficulty, words, createdAt: 1 });
+    // The same choice for all: a setting of the list, exactly as in older links.
+    const same = decodeWordlist(encodeWordlist(list([word("KATT"), word("HUND")], "hard")))!;
+    expect(same).toMatchObject({ hintDifficulty: "hard", words: [{ hint: "Lätt KATT", vagueHint: "Vag KATT" }, { hint: "Lätt HUND" }] });
+    expect(same.mixedClues).toBeUndefined();
+    // Different choices: each word brings only its own clue, and chance only where it was chosen.
+    const mixed = decodeWordlist(encodeWordlist(list([word("KATT", "hard"), word("HUND"), word("HÄST", "random"), { word: "SNÖ", hint: "Egen" }])))!;
+    const data = toWordData(mixed);
+    expect(data.map(w => [w.hint, w.vagueHint, w.randomClue])).toEqual([
+      ["Vag KATT", "Vag KATT", undefined], ["Lätt HUND", "Lätt HUND", undefined], ["Lätt HÄST", "Vag HÄST", true], ["Egen", "Egen", undefined],
+    ]);
+    expect(mixed.mixedClues).toBe(true);
+    // Help at the end is only in lists that say so, so older links play as before.
+    expect(mixed.letterHelp).toBeUndefined();
+    expect(decodeWordlist(encodeWordlist({ ...list([word("KATT")]), letterHelp: true, silhouetteHelp: true }))).toMatchObject({ letterHelp: true, silhouetteHelp: true });
+    expect(toWordData(decodeWordlist(encodeWordlist(list([word("KATT")], "random")))!)[0].randomClue).toBe(true);
+  });
   it("keeps old self-contained links readable", () => {
     const payload = Buffer.from(
       JSON.stringify({
