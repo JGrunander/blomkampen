@@ -211,7 +211,7 @@ for (const viewport of desktopViewports) {
         await openSharedAlphabet(page,mode,route);
         if(viewport.width===1366 && viewport.height===768) {
           await expect(page.locator('html')).toHaveAttribute('lang','sv');
-          await expect(page.getByRole('button',{name:'Ledtråd på: English',exact:true})).toBeVisible();
+          await expect(page.getByRole('button',{name:'Ledtråd på: English (UK)',exact:true})).toBeVisible();
         }
         await verifyDesktopRound(page,mode);
       });

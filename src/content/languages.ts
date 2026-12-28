@@ -4,7 +4,7 @@ export const languageOptions:{code:ContentLanguage;countryCode:string;name:strin
  {code:'fi',countryCode:'FI',name:'Suomi',label:'finska'},
  {code:'da',countryCode:'DK',name:'Dansk',label:'danska'},
  {code:'nb',countryCode:'NO',name:'Norsk bokmål',label:'norska'},
- {code:'en',countryCode:'GB',name:'English',label:'engelska'},
+ {code:'en',countryCode:'GB',name:'English (UK)',label:'engelska'},
  {code:'es',countryCode:'ES',name:'Español',label:'spanska'},
  {code:'fr',countryCode:'FR',name:'Français',label:'franska'},
  {code:'de',countryCode:'DE',name:'Deutsch',label:'tyska'},

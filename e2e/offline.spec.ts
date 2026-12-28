@@ -6,7 +6,7 @@ test('production service worker caches the game, local flags and geography',asyn
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
  await context.setOffline(true);await page.reload();await expect(page.locator('body')).toContainText('BLOOMBATTLE');
- await page.getByRole('button',{name:'Word in: English',exact:true}).click();
+ await page.getByRole('button',{name:'Word in: English (UK)',exact:true}).click();
  await expect(page.getByRole('dialog').getByRole('button',{name:'한국어',exact:true})).toBeVisible();
  await page.keyboard.press('Escape');
  await page.goto('/lander');await expect(page.getByRole('heading',{name:'Länder – Flaggor & Kartor',exact:false})).toBeVisible();
