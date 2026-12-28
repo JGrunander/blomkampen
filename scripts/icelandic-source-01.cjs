@@ -166,6 +166,11 @@ function wasReplaced(bank, locale, saved, current) {
  for (const text of seen) for (const next of replacements.get(bank).get(locale + '|' + text) ?? []) seen.add(next);
  return seen.has(current);
 }
+// Swedish and English words show the clue that was read for the word itself.
+function isOwnClue(bank, reference, locale, field, text) {
+ return ['sv', 'en'].includes(locale) && ['sv', 'en'].includes(reference.language) && reference.language !== locale
+  && bank.entries.some(entry => entry.conceptId === reference.conceptId && entry.language === locale && formatHintText(entry[field], locale) === text);
+}
 function compile(source,bank){
  assert.equal(source.stage,'ordinary-source-candidate-not-runtime');
  assert.equal(source.wordLanguage,'is');assert.equal(source.locale,'is-IS');
@@ -227,10 +232,10 @@ function compile(source,bank){
      const savedText = formatHintText(saved[field], locale);
      if (revision) {
       assert.equal(reference.entryId, revision.referenceId, key);
-      if (!referenceWasReviewed(bank, reference, locale)) assert.equal(referenceText, revision.reference, key + ' reference changed');
+      if (!referenceWasReviewed(bank, reference, locale) && !isOwnClue(bank, reference, locale, field, referenceText)) assert.equal(referenceText, revision.reference, key + ' reference changed');
       assert.equal(savedText, revision.reviewed, key + ' reviewed clue changed');
      } else {
-      if (!wasReplaced(bank, locale, savedText, referenceText)) assert.equal(referenceText, savedText, key);
+      if (!wasReplaced(bank, locale, savedText, referenceText) && !isOwnClue(bank, reference, locale, field, referenceText)) assert.equal(referenceText, savedText, key);
      }
     }
    }

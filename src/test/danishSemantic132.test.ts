@@ -1,4 +1,4 @@
-import {withoutKeptCopies} from './readClues';
+import {latestAnswer,withoutKeptCopies} from './readClues';
 import icelandicReviews from '../../docs/content-review/icelandic-ordinary-swedish-links.json';
 import addedWords from "../../content/source/added-words.json";
 // Words added later are checked by their own tests, so they do not change these historical totals.
@@ -20,7 +20,7 @@ const entries=new Map(publishedCatalog.entries.map(e=>[e.entryId,e]));
 const words=new Map((Object.keys(publishedCatalog.languageVariants) as ContentLanguage[]).flatMap(l=>publishedWords(l)).map(w=>[w.entryId,w]));
 for(const row of source.rows)it('keeps context and reviewed Danish clues for '+row.entryId,()=>{
  const entry=entries.get(row.entryId)!;const change=source.changes.find(c=>c.entryId===row.entryId);const expected=change?.after??row.pair;
- expect(entry.displayWord).toBe(row.answer);expect(entry.acceptedAnswers).toEqual(row.acceptedAnswers);expect(entry.categoryIds).toEqual(row.categoryIds);
+ expect(entry.displayWord).toBe(latestAnswer(entry.entryId,row.answer));expect(entry.acceptedAnswers).toEqual(row.acceptedAnswers.map(word=>latestAnswer(entry.entryId,word)));expect(entry.categoryIds).toEqual(row.categoryIds);
  expect({hint:entry.hint,vagueHint:entry.vagueHint}).toEqual(reviewedOrApprovedClues(entry,row.original));expect(exerciseHint(publishedCatalog,entry,'da')).toEqual(expected);
  const result=getHintInLanguage(words.get(row.entryId)!,entry.language,'da');expect(result.translationAvailable).toBe(true);
  expect(result.hint).toBe(formatHintText(expected.hint,'da'));expect(result.vagueHint).toBe(formatHintText(expected.vagueHint,'da'));
