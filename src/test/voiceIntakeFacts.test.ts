@@ -1,5 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
+import { reviewedEnglishBeginnerBanks } from "@/content/beginnerEnglishReviewed";
+import { reviewedSwedishBeginnerBanks } from "@/content/beginnerSwedishReviewed";
 import { commonExpressions } from "@/content/commonExpressions";
 import { englishChallengeSpokenPrompt } from "@/content/englishOralChallenges";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
@@ -38,6 +40,9 @@ export function spokenTexts(language: "sv" | "en"): string[] {
   }
   // Vanliga uttryck is recorded before its pictures are finished.
   commonExpressions.forEach(phrase => add(phrase[language]));
+  // Blomkampen för nybörjare: the clue and the word. Small letters, so that a short word is not spelled out.
+  const beginner = language === "sv" ? reviewedSwedishBeginnerBanks : reviewedEnglishBeginnerBanks;
+  for (const level of ["easy", "medium", "hard"] as const) for (const row of beginner[level]) { add(row.word.toLocaleLowerCase(language)); spokenClueParts(row.clue, language, language).forEach(part => add(part.text)); }
   return [...texts.values()];
 }
 
