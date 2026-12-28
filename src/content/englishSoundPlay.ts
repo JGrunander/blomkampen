@@ -1,5 +1,6 @@
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {englishMemoryExcludedWords} from "./englishMemoryPolicy";
+import {britishSoundWords} from "./britishSoundWords";
 import pictureBank from "./englishSoundPlayPictures.json";
 import type { SoundPlayMode, SoundPlayRound } from "./swedishSoundPlayWords";
 
@@ -24,7 +25,8 @@ export const englishModes = [
 ] as const;
 
 export const englishMemoryWords = Object.keys(pictureBank).filter(word => !englishMemoryExcludedWords.has(word));
-export const englishPictures: Record<string, string> = {...pictureBank, rain: "🌧️", clock: "🕰️", piano: "🎹", cup: "☕", pan: "🍳", snow: "❄️"};
+const britishPictures = Object.fromEntries(Object.entries(britishSoundWords).filter(([word])=>word in pictureBank).map(([word,name])=>[name,(pictureBank as Record<string,string>)[word]]));
+export const englishPictures: Record<string, string> = {...britishPictures, ...pictureBank, rain: "🌧️", clock: "🕰️", piano: "🎹", cup: "☕", pan: "🍳", snow: "❄️"};
 
 const prompts = {
   rhyme: [["hat", "cat"], ["tree", "bee"], ["goat", "boat"], ["car", "star"], ["chair", "bear"], ["fog", "frog"],
