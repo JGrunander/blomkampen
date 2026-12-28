@@ -1,0 +1,166 @@
+{
+  "packageId": "en-compounds-20261228-E25-replacement-01",
+  "language": "en",
+  "status": "hold-F-receiver",
+  "plan": "E25",
+  "supplements": [
+    "en-compounds-20261228-E25-completion-01",
+    "en-compounds-20261228-E25-completion-02"
+  ],
+  "sourceRuntime": {
+    "bank": "80859f29d16cda743b0b82027c27704b861379d1",
+    "ledger": "a32c0219ef4a383076a7d413086cba82410238d1",
+    "addedPictures": "6f25091bd59ab0b34e733a92c72751d955afd57f",
+    "pictureBank": "658193b306c0b690234961d9b123e5994ac80183"
+  },
+  "notes": {
+    "navBlob": "78b32685a4e6b8119b8434b6124015eee44e1d4a",
+    "bildlistaBlob": "1bae428a90de8e5782dc5805d9305493004d6b75",
+    "reused": 2,
+    "new": 0,
+    "notAudioVerified": true,
+    "reason": "Replacement of blocked entries only; existing delivered packages are unchanged."
+  },
+  "exercises": [
+    {
+      "id": "en-compounds-20261228-E25-replacement-01-001",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "compounds",
+      "previous": null,
+      "next": [
+        "black",
+        "berry",
+        "blackberry",
+        "cat",
+        "moon"
+      ],
+      "question": "What word do you get when you put black and berry together?",
+      "parts": [
+        "black",
+        "berry"
+      ],
+      "answer": "blackberry",
+      "options": [
+        "blackberry",
+        "cat",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "black and berry make blackberry.",
+      "spokenPrompt": "What word do you get when you put black and berry together?",
+      "round": [
+        "What word do you get when you put black and berry together?",
+        "blackberry",
+        [
+          "blackberry",
+          "cat",
+          "moon"
+        ],
+        {
+          "stage": "compounds"
+        }
+      ],
+      "runtimeSourceRow": [
+        "black",
+        "berry",
+        "blackberry",
+        "cat",
+        "moon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The independent lexical parts retain their pronunciation in standard British English; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "blackberry": "src/assets/bornholmslek/bildbank/spraklekar-blackberry.webp",
+        "cat": "englishSoundPlayPictures.json:cat",
+        "moon": "englishSoundPlayPictures.json:moon"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-compounds-20261124-0946",
+        "path": "src/content/soundPlay/en-AU-compounds-20261124-0946-draft.json",
+        "blob": "a8d4ef882edeb9a92088a680c6c11d13ad5afbd5",
+        "id": "soundplay.en-AU.compounds.source.20261124-0946.219",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "replaces": {
+        "package": "en-compounds-20261228-E25-completion-01",
+        "key": "compounds|air+plane|airplane"
+      },
+      "status": "UTKAST"
+    },
+    {
+      "id": "en-compounds-20261228-E25-replacement-01-002",
+      "operation": "add",
+      "mode": "compounds",
+      "language": "en",
+      "target": "src/content/englishSoundPlayAdditions.json",
+      "field": "compounds",
+      "previous": null,
+      "next": [
+        "bread",
+        "roll",
+        "bread roll",
+        "cat",
+        "moon"
+      ],
+      "question": "What word do you get when you put bread and roll together?",
+      "parts": [
+        "bread",
+        "roll"
+      ],
+      "answer": "bread roll",
+      "options": [
+        "bread roll",
+        "cat",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "answerExplanation": "bread and roll make bread roll.",
+      "spokenPrompt": "What word do you get when you put bread and roll together?",
+      "round": [
+        "What word do you get when you put bread and roll together?",
+        "bread roll",
+        [
+          "bread roll",
+          "cat",
+          "moon"
+        ],
+        {
+          "stage": "compounds"
+        }
+      ],
+      "runtimeSourceRow": [
+        "bread",
+        "roll",
+        "bread roll",
+        "cat",
+        "moon"
+      ],
+      "pronunciationCheck": {
+        "editorial": "The independent lexical parts retain their pronunciation in standard British English; actual audio review pending."
+      },
+      "pictureEvidence": {
+        "bread roll": "src/assets/bornholmslek/bildbank/spraklekar-bread-roll.webp",
+        "cat": "englishSoundPlayPictures.json:cat",
+        "moon": "englishSoundPlayPictures.json:moon"
+      },
+      "source": {
+        "ref": "draft/bornholmslek-en-au-compounds-20261124-0946",
+        "path": "src/content/soundPlay/en-AU-compounds-20261124-0946-draft.json",
+        "blob": "a8d4ef882edeb9a92088a680c6c11d13ad5afbd5",
+        "id": "soundplay.en-AU.compounds.source.20261124-0946.227",
+        "locale": "en-AU",
+        "sourceOnly": true
+      },
+      "replaces": {
+        "package": "en-compounds-20261228-E25-completion-02",
+        "key": "compounds|tow+truck|tow truck"
+      },
+      "status": "UTKAST"
+    }
+  ]
+}
