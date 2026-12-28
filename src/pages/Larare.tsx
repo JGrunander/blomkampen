@@ -401,7 +401,7 @@ export default function Larare() {
     </ol>
   );
   const withSilhouette = entries.filter((w) => silhouetteForWord(w.word, lang));
-  const silhouettesOn = silhouetteHelp && (!withSilhouette.length || withSilhouette.some((w) => w.silhouette !== false));
+  const silhouettesOn = silhouetteHelp && withSilhouette.some((w) => w.silhouette !== false);
   const listed = new Set(entries.map((w) => normalizeLetter(w.word)));
   return (
     <main className="teacher-page">
@@ -621,10 +621,10 @@ export default function Larare() {
                 </label>
                 {!withoutFailure && ([
                   [say("Visa en bokstav", "Show a letter"), say("När blomman har två blad kvar", "When the flower has two petals left"), letterHelp, setLetterHelp],
-                  [say("Visa en siluett", "Show a silhouette"), withSilhouette.length
-                    ? say(`På sista bladet. ${withSilhouette.length} av ${entries.length} ord har en siluett.`, `On the last petal. ${withSilhouette.length} of ${entries.length} words have a silhouette.`)
-                    : say("Inget av orden har en siluett.", "None of the words has a silhouette."), silhouettesOn,
-                    (on: boolean) => { setSilhouetteHelp(on); setEntries((prev) => prev.map((w) => ({ ...w, silhouette: undefined }))); }],
+                  // Only when at least one word has a silhouette.
+                  ...(withSilhouette.length ? [[say("Visa en siluett", "Show a silhouette"),
+                    say(`På sista bladet. ${withSilhouette.length} av ${entries.length} ord har en siluett.`, `On the last petal. ${withSilhouette.length} of ${entries.length} words have a silhouette.`), silhouettesOn,
+                    (on: boolean) => { setSilhouetteHelp(on); setEntries((prev) => prev.map((w) => ({ ...w, silhouette: undefined }))); }] as const] : []),
                 ] as const).map(([label, when, on, set]) => (
                   <label key={label}><span>{label}<small>{when}</small></span>
                     <span className="teacher-onoff"><b aria-hidden="true">{on ? say("På", "On") : say("Av", "Off")}</b>

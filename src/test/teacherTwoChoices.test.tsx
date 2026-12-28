@@ -94,3 +94,15 @@ it("a word of your own can have two clues, just like the ready-made words", () =
   expect(JSON.parse(localStorage.getItem("blomkampen.teacher.wordlists")!)[0].words[0]).toMatchObject({ clue: "random", vagueHint: "Man kan bygga en gubbe av den" });
   localStorage.removeItem("blomkampen.menuLanguage");
 });
+
+it("the silhouette can only be chosen when a word has one", () => {
+  localStorage.setItem("blomkampen.menuLanguage", "sv");
+  render(<MemoryRouter initialEntries={["/larare?lang=sv"]}><Larare /></MemoryRouter>);
+  fireEvent.click(screen.getByRole("button", { name: "Skapa ordlista" }));
+  addOwnWord("rättvisa", "Att alla behandlas lika");
+  expect(screen.queryByRole("switch")).toBeNull();
+  fireEvent.click(screen.getByTestId("teacher-next"));
+  expect(screen.getByRole("switch", { name: /Visa en bokstav/ })).toBeChecked();
+  expect(screen.queryByRole("switch", { name: /siluett/i })).toBeNull();
+  localStorage.removeItem("blomkampen.menuLanguage");
+});
