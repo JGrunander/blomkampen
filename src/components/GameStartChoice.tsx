@@ -5,6 +5,8 @@ import posterSv from '@/assets/om-spelet/om-sv-film-whole.webp';
 import posterEn from '@/assets/om-spelet/om-en-film-whole.webp';
 import { WordGameDemo, wordGameDemoLabel } from './WordGameDemo';
 import type { ContentLanguage } from '@/content/validation';
+import { languageOption } from '@/content/languages';
+import PoleFlag from './PoleFlag';
 
 export type StartGame = 'word' | 'sound';
 export const START_CHOICE_KEY = 'blomkampen.startChoice.v1';
@@ -55,10 +57,10 @@ export function readStartChoice(): StartGame | null {
 /** Already set by the country. The names are written in their own language, so everybody finds theirs. */
 function StartLanguage({ language, onLanguage }: { language: ContentLanguage; onLanguage: (language: ContentLanguage) => void }) {
   return <div role="group" aria-label={language === 'sv' ? 'Språk' : 'Language'} className="mx-auto mb-4 flex w-max max-w-full gap-1 rounded-full border-2 border-purple-200 bg-white p-1">
-    {([['sv', 'Svenska'], ['en', 'English']] as const).map(([code, name]) => <button key={code} type="button" lang={code} data-start-language={code}
+    {(['sv', 'en'] as const).map(code => <button key={code} type="button" lang={code} data-start-language={code}
       aria-pressed={language === code} onClick={() => { if (language !== code) onLanguage(code); }}
-      className="group flex min-h-11 items-center gap-2 rounded-full px-3.5 text-lg font-extrabold text-purple-950 aria-pressed:bg-purple-800 aria-pressed:text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-purple-400">
-      <span aria-hidden="true" className="inline-flex h-7 min-w-9 items-center justify-center rounded-lg bg-[#503952] px-1.5 text-sm tracking-wide text-white group-aria-pressed:bg-white group-aria-pressed:text-purple-800">{code.toUpperCase()}</span>{name}
+      className="flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-base font-extrabold sm:gap-2 sm:px-3.5 sm:text-lg text-purple-950 aria-pressed:bg-purple-800 aria-pressed:text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-purple-400">
+      <span aria-hidden="true" className="inline-flex"><PoleFlag countryCode={languageOption(code).countryCode} style={{ width: '2.04em', height: '1.56em' }} /></span>{languageOption(code).name}
     </button>)}
   </div>;
 }

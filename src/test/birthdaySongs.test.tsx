@@ -72,7 +72,7 @@ describe('Birthday song progression',()=>{
  it('resets the song on language change but keeps the independently chosen clue language',()=>{
   render(<MemoryRouter initialEntries={['/fodelsedag?lang=en&hint=sv']}><BirthdaySongs/></MemoryRouter>);
   for(const key of ['H','A','P','Y'])fireEvent.keyDown(window,{key});
-  fireEvent.click(screen.getByRole('button',{name:'Song language English'}));
+  fireEvent.click(screen.getByRole('button',{name:'Song language English (UK)'}));
   fireEvent.click(screen.getByRole('button',{name:'Français'}));
   expect(screen.getByRole('combobox')).toHaveValue('fr-joyeux');
   expect(screen.getByRole('button',{name:'Langue des indices Svenska'})).toBeInTheDocument();

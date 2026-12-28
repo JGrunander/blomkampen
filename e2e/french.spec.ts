@@ -40,7 +40,7 @@ test('whole-word French grammar rejects wrong agreement and accepts the correct 
 test('whole-word French can switch a legacy concept to English without an unrelated replacement',async({page})=>{
  await page.goto('/ovningar?lang=fr&entry=extension.fr.sv.0089&support=sv');
  await page.getByRole('button',{name:/^Mot en :/}).click();
- await page.getByRole('dialog').getByRole('button',{name:'English',exact:true}).click();
+ await page.getByRole('dialog').getByRole('button',{name:'English (UK)',exact:true}).click();
  await page.getByRole('textbox').fill('ICE CREAM');
  await page.getByRole('button',{name:'Kontrollera svar',exact:true}).click();
  await expect(page.getByRole('status').filter({hasText:'Rätt!'})).toBeVisible();
