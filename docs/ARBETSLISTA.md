@@ -20,7 +20,7 @@
 
 **Så lite övervakning som möjligt (Joakim 27 december kl. 00.58):** kedjan övervakar sig själv. Granskningen 08.42 och 19.42 kontrollerar klockan, köerna, det publicerade spelet och testerna, rättar det den får och tar tillbaka ett övningspaket som gör spelet rött. Joakim hör bara av den när han behövs. Ett rött eller felaktigt paket får aldrig stoppa de andra.
 
-**ChatGPT-abonnemanget förnyas 5 januari 2027.** Bilderna, filmtexterna, ledtrådarna och övningarna som stod här är lämnade. **Svenska och engelska görs klart först (Joakim 29 december kl. 15.25):** teckenbilderna T07–T13 och uttrycken U01–U04. Därefter spanska, franska och serbiska. Paketen lämnas löpande, och ChatGPT har uppgifter ända till 5 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
+**ChatGPT-abonnemanget förnyas 5 januari 2027.** Bilderna, filmtexterna, ledtrådarna och övningarna som stod här är lämnade. **Svenska och engelska görs klart först (Joakim 29 december kl. 15.25):** teckenbilderna T07–T13 och uttrycken U01–U04. Därefter spanska, franska och serbiska. **Läget kl. 18.10: T07–T13 är lämnade. Kvar till svenska och engelska: U01–U04 och sedan T14.** Paketen lämnas löpande, och ChatGPT har uppgifter ända till 5 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
 
 Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
@@ -116,13 +116,14 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 | T04 | BÅT, FISKA, BRYGGA, ELEFANT, ZEBRA | ☑ | ☐ | ☐ |
 | T05 | KÄNGURU, GIRAFF, MÅNGA, TRE, FYRA | ☑ | ☐ | ☐ |
 | T06 | FEM, SEX, FÄRGER, RÖD, GUL | ☑ | ☐ | ☐ |
-| T07 | BLÅ, GRÖN, BRUN, LILA, ROSA | ☐ | ☐ | ☐ |
-| T08 | ORANGE, SVART, VIT, GRÅ | ☐ | ☐ | ☐ |
-| T09 | Handalfabetet: Ö ritas om skarpt i samma stil som de andra bokstäverna, med pil uppåt | ☐ | ☐ | ☐ |
-| T10 | NYA: MAMMA, PAPPA, BARN, KOMPIS, HUND, KATT, HÄST | ☐ | ☐ | ☐ |
-| T11 | NYA: SKOLA, LÄRARE, BOK, HUS, MAT, VATTEN, HJÄLP | ☐ | ☐ | ☐ |
-| T12 | NYA: ÄTA, DRICKA, SOVA, LEKA, GLAD, LEDSEN, NEJ | ☐ | ☐ | ☐ |
-| T13 | GÖRS OM: FISK, FISKA, KÄNGURU, GUL | ☐ | ☐ | ☐ |
+| T07 | BLÅ, GRÖN, BRUN, LILA, ROSA | ☑ | ☐ | ☐ |
+| T08 | ORANGE, SVART, VIT, GRÅ | ☑ | ☐ | ☐ |
+| T09 | Handalfabetet: Ö ritas om skarpt i samma stil som de andra bokstäverna, med pil uppåt | ☑ | ☐ | ☐ |
+| T10 | NYA: MAMMA, PAPPA, BARN, KOMPIS, HUND, KATT, HÄST | ☑ | ☐ | ☐ |
+| T11 | NYA: SKOLA, LÄRARE, BOK, HUS, MAT, VATTEN, HJÄLP | ☑ | ☐ | ☐ |
+| T12 | NYA: ÄTA, DRICKA, SOVA, LEKA, GLAD, LEDSEN, NEJ | ☑ | ☐ | ☐ |
+| T13 | GÖRS OM: FISK, FISKA, KÄNGURU, GUL | ☑ | ☐ | ☐ |
+| T14 | GÖRS OM: HJÄLP bild 2 (handflatorna ska vara uppåt), GRÖN, LILA | ☐ | ☐ | ☐ |
 
 **Uppslagna i lexikonet av Claude** (https://teckensprakslexikon.su.se/ord/ + numret): HEJ 00032 (flat hand vid pannan som förs framåt och utåt, alltså inte en vinkning), HEJDÅ 11736 eller 11770, SNÄLL 05061 eller 01090, FÖRLÅT 10053, HAV 04748, BLÄCKFISK 12062 (sprethand nedåtvänd som förs åt höger och uppåt medan fingrarna böjs), SJÖHÄST 07562, HAJ 08214 eller 12401, ELEFANT 01374, ZEBRA 01661, RÖD 02751. **SJÖSTJÄRNA finns inte i lexikonet.** Rita den inte, skriv vad du hittar under `osakra`. Slå upp de andra själv.
 
