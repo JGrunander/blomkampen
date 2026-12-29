@@ -9,6 +9,11 @@ const waiting = new Set([
   "HUND", "KATT", "HÄST", "SKOLA", "LÄRARE", "ÄTA", "GLAD", "LEDSEN", "FISK",
   // No card in the decided style.
   "JA", "SJÖHÄST", "SJÖSTJÄRNA", "BRYGGA", "GRÖN", "LILA",
+  // Clear picture, but it was the only colour left. It comes back together with the other colours.
+  "SVART",
+  // "Better twenty really good ones than some weak ones" (the owner, 29 December 2026):
+  // the two steps look almost the same, or the movement is hard to see.
+  "VATTEN", "DRICKA", "LEKA", "HAV", "HAJ", "BLÄCKFISK", "SNÄLL", "FISKA",
 ]);
 export const waitingSigns: ReadonlySet<string> = waiting;
 
