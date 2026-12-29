@@ -36,12 +36,14 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 **Fart går före, och Joakim ska inte behöva titta hela tiden.** Claude bygger i förväg och lägger in sådant som följer det Joakim redan har bestämt, när testerna är gröna och kvaliteten håller. ChatGPT dubbelkollar i efterhand, och fel rättas direkt. **Ny design, borttagning av innehåll och nya kostnader visas alltid för Joakim först**, samlat vid ett tillfälle.
 
+**Allt som läggs in utan att Joakim har sett det skrivs i `docs/ANDRINGSLOGG.md`.** Han får en summering med bilder varje morgon kl. 8.
+
 **ChatGPT: börja varje körning här.** Gör de öppna raderna före nästa paket. Skriv svaret i `docs/content-review/drafts/dubbelkoll/<nr>.json` på grenen `drafts/dubbelkoll/<nr>`: `godkanda` (lista) och `fel` (ord, vad som är fel, förslag). Var ärlig och kort. Ändra inga filer själv.
 
 | Nr | Vad | Underlag | ChatGPT klar | Claude rättat |
 |---|---|---|:---:|:---:|
-| D01 | 41 teckenkort: stämmer de lila pilarna och händerna med formbeskrivningen i teckenspråkslexikonet? Titta extra på KOMPIS, ELEFANT, GRÅ, BLÅ, BRUN, GLAD och FISK | `docs/blomkampen/dubbelkoll/D01-teckenkort-1.jpg` och `-2.jpg` | ☐ | ☐ |
-| D02 | De tolv förklaringarna och de 20 nya uttrycken så som de går in i spelet: språk, exempel och vilka bilder som kan förväxlas | `src/content/playTopicCards.ts` och `src/content/commonExpressions.ts` på grenen `innehall/fler-forklaringar-20261229` | ☐ | ☐ |
+| D01 | 41 teckenkort: stämmer de lila pilarna och händerna med formbeskrivningen i teckenspråkslexikonet? Titta extra på KOMPIS, ELEFANT, GRÅ, BLÅ, BRUN, GLAD och FISK | `docs/blomkampen/dubbelkoll/D01-teckenkort-1.jpg` och `-2.jpg` | ☑ | ☐ |
+| D02 | De tolv förklaringarna och de 20 nya uttrycken så som de går in i spelet: språk, exempel och vilka bilder som kan förväxlas | `src/content/playTopicCards.ts` och `src/content/commonExpressions.ts` på grenen `innehall/fler-forklaringar-20261229` | ☑ | ☐ |
 
 ### Arbetsordning för Claude (Joakim 29 december kl. 15.31–15.37)
 
@@ -135,6 +137,7 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 | T12 | NYA: ÄTA, DRICKA, SOVA, LEKA, GLAD, LEDSEN, NEJ | ☑ | ☐ | ☐ |
 | T13 | GÖRS OM: FISK, FISKA, KÄNGURU, GUL | ☑ | ☐ | ☐ |
 | T14 | GÖRS OM: HJÄLP bild 2 (handflatorna ska vara uppåt), GRÖN, LILA | ☑ | ☐ | ☐ |
+| T15 | GÖRS OM: KOMPIS. Två knutna händer med bara tummen ut, enligt 02531. Pekfingret ska vara böjt på båda händerna. Tummarna möts i bild 1, händerna är vridna från varandra i bild 2 | ☐ | ☐ | ☐ |
 
 **Uppslagna i lexikonet av Claude** (https://teckensprakslexikon.su.se/ord/ + numret): HEJ 00032 (flat hand vid pannan som förs framåt och utåt, alltså inte en vinkning), HEJDÅ 11736 eller 11770, SNÄLL 05061 eller 01090, FÖRLÅT 10053, HAV 04748, BLÄCKFISK 12062 (sprethand nedåtvänd som förs åt höger och uppåt medan fingrarna böjs), SJÖHÄST 07562, HAJ 08214 eller 12401, ELEFANT 01374, ZEBRA 01661, RÖD 02751. **SJÖSTJÄRNA finns inte i lexikonet.** Rita den inte, skriv vad du hittar under `osakra`. Slå upp de andra själv.
 
