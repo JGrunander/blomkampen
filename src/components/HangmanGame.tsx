@@ -53,7 +53,7 @@ import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
 import { beginnerWords } from "@/content/beginnerWords";
-import { expressionGroups, hasCommonExpressions } from "@/content/commonExpressions";
+import { expressionAnswerLanguage, expressionGroups, hasCommonExpressions } from "@/content/commonExpressions";
 import ExpressionPlay from "@/pages/ExpressionPlay";
 import ExpressionPicker from "./ExpressionPicker";
 import SoundPlayModePicker, {soundCategoryOptions, type SoundCategorySelection} from "./SoundPlayModePicker";
@@ -340,6 +340,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const [soundCategorySelections,setSoundCategorySelections]=useState<SoundCategorySelection[]>(() =>
     onlySharedSound?.mode === 'beginner' || onlySharedSound?.mode === 'expressions' ? [] : sharedSounds);
   const expressions = soundPlayMode === 'expressions';
+  const [chosenMeaningLanguage, setChosenMeaningLanguage] = useState<Language>();
+  const meaningLanguage = expressionAnswerLanguage(language === 'en' ? 'en' : 'sv', chosenMeaningLanguage);
   const soundCategoryId = soundCategory?.language === language && soundCategory.mode === soundPlayMode ? soundCategory.id : undefined;
 
   const urlLangLocked = (() => {
@@ -1100,6 +1102,21 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     onlyAvailable: icelandicWord,
     onSelect: () => changePilotClue(icelandicWord ? 'is-is' : 'sv-is'),
   } : undefined;
+  const changeSoundLanguage = (value: Language) => {
+    setMobileGameSettingsOpen(false);
+    if (value === language) return;
+    handleLanguageChange(value);
+    setHintLanguage(hintLanguage);
+    // Vanliga uttryck goes on in the new language, with the same group of phrases.
+    if (expressions && hasCommonExpressions(value)) { if (soundCategoryId) setSoundCategory({ language: value, mode: "expressions", id: soundCategoryId }); return; }
+    setSoundPlayMode(value === "sv" || value === "en" || value === "fi" ? "course" : "all");
+  };
+  // The language of the meaning (the owner's decision 29 December 2026): choosing the language of the phrases makes the two change places.
+  const changeMeaningLanguage = (value: Language) => {
+    setChosenMeaningLanguage(value);
+    if (value === language) changeSoundLanguage(meaningLanguage);
+  };
+
   const handleHintLanguageChange = (next: HintLanguage) => {
     if (launchEdition && next !== 'sv' && next !== 'en') return;
     if (icelandicWord && next !== 'sv') return;
@@ -1621,15 +1638,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         {/* Action Buttons - smaller on mobile */}
         <motion.div ref={gameSettingsRowRef} style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-[100] pointer-events-auto mb-1 sm:mb-2 flex w-full ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} justify-center items-center gap-1.5 sm:gap-3`}>
               {!hasCustomWords && !signFilter && !soundPlay && <LanguageSelector launchEdition={launchEdition} language={language} uiLanguage={uiLanguage} icelandic={pilotWordChoice} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value, value === 'sv' && icelandicClue ? 'sv-is' : null); if (!pilotMode) setHintLanguage(hintLanguage); /* Ledtråd på decides the clues (owner's decision 27 December 2026). */ }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
-              {!hasCustomWords && soundPlay && !isLockedSound && <LanguageSelector launchEdition={launchEdition} language={language} uiLanguage={uiLanguage} onLanguageChange={value => {
-                setMobileGameSettingsOpen(false);
-                if (value === language) return;
-                handleLanguageChange(value);
-                setHintLanguage(hintLanguage);
-                // Vanliga uttryck goes on in the new language, with the same group of phrases.
-                if (expressions && hasCommonExpressions(value)) { if (soundCategoryId) setSoundCategory({ language: value, mode: "expressions", id: soundCategoryId }); return; }
-                setSoundPlayMode(value === "sv" || value === "en" || value === "fi" ? "course" : "all");
-              }} />}
+              {!hasCustomWords && soundPlay && !isLockedSound && <LanguageSelector launchEdition={launchEdition} language={language} uiLanguage={uiLanguage} onLanguageChange={changeSoundLanguage} />}
               <div className="relative min-w-0 max-w-full">
               {!soundPlay && wordLevelNotice && <AutomaticWordLevelNotice
                 key={wordLevelNotice.levels.join(':') + ':' + wordLevelNotice.selections.join(':')}
@@ -1789,6 +1798,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           {mobileGameSettingsOpen && !sharedExercise && <WholeGameSearch language={language} uiLanguage={uiLanguage} reduced={!!sharedEdition} onSelect={openPractice} />}
           {mobileGameSettingsOpen && <GameTools language={uiLanguage} launchEdition={launchEdition} canTeach={!isPupilAssignment} onActiveChange={setToolActive} onStart={sharedExercise || sharedEdition ? () => setMobileGameSettingsOpen(false) : game => openPractice(game === 'sign' ? { filter: { type: 'category', categoryKey: 'Teckenspråk Alfabet' } } : game === 'game' ? { filter: mainGameWordFilter() } : { mode: game === 'beginner' ? 'beginner' : 'course' })} zoom={() => { leftTriggerRef.current?.focus(); setMobileGameSettingsOpen(false); if (!sizeMenuOpen) toggleSizeSettings(); }} />}
           </div>
+          {soundPlay && expressions && hasCommonExpressions(language) && !isLockedSound && <LanguageFlagSelector
+            launchEdition flagStyle="crayon" flagOnly label={gameText(uiLanguage, "Betyder på:", "Meaning in:", "Значи на:")}
+            language={meaningLanguage} onChange={changeMeaningLanguage} />}
           {!soundPlay && showHint && displayedHint && (
             <HintLanguageSelector
               launchEdition={launchEdition}
@@ -1802,7 +1814,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 </motion.div>
         </div>
 
-        {soundPlay ? (expressions && hasCommonExpressions(language) ? <ExpressionPlay key={`${language}:${soundPlaySelection}`} language={language} uiLanguage={uiLanguage === "sv" ? "sv" : "en"} group={soundCategoryId} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} uiLanguage={uiLanguage} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections.length>1?soundCategorySelections:undefined} onCourseComplete={() => setSoundPlayMode("all")} />) : <>
+        {soundPlay ? (expressions && hasCommonExpressions(language) ? <ExpressionPlay key={`${language}:${soundPlaySelection}`} language={language} uiLanguage={uiLanguage === "sv" ? "sv" : "en"} answerLanguage={meaningLanguage} group={soundCategoryId} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} uiLanguage={uiLanguage} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections.length>1?soundCategorySelections:undefined} onCourseComplete={() => setSoundPlayMode("all")} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">

@@ -4,7 +4,7 @@ import FlowerDisplay, { type FlowerType, type PotType } from "@/components/Flowe
 import RoundUndoButton from "@/components/RoundUndoButton";
 import SpeechSpeedControl from "@/components/SpeechSpeedControl";
 import { Button } from "@/components/ui/button";
-import { expressionPicture, expressionRounds, type Expression, type ExpressionLanguage, type ExpressionRound } from "@/content/commonExpressions";
+import { expressionPicture, expressionRounds, type Expression, type ExpressionLanguage, type ExpressionRound, expressionAnswerLanguage } from "@/content/commonExpressions";
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { useNextAsWideAsHear } from "@/hooks/useNextAsWideAsHear";
 import { isAudioMuted } from "@/utils/audioMute";
@@ -25,10 +25,10 @@ const start = (group?: string, last?: string): State => ({ rounds: expressionRou
 /** As large as the box and the height of the screen allow, without splitting the longest word. */
 const boxText = (text: string, largest: number) => `clamp(13px, ${Math.round(100 / (0.62 * Math.max(...text.split(" ").map(word => word.length))) * 10) / 10}cqw, max(${largest}px, min(${largest * 0.75}cqw, ${largest * 0.115}vh)))`;
 
-export default function ExpressionPlay({ language, uiLanguage = language, group, muted, flowerType, potType }: {
-  language: ExpressionLanguage; uiLanguage?: ExpressionLanguage; group?: string; muted?: boolean; flowerType?: FlowerType; potType?: PotType;
+export default function ExpressionPlay({ language, uiLanguage = language, answerLanguage, group, muted, flowerType, potType }: {
+  language: ExpressionLanguage; uiLanguage?: ExpressionLanguage; answerLanguage?: ExpressionLanguage; group?: string; muted?: boolean; flowerType?: FlowerType; potType?: PotType;
 }) {
-  const t = copy[uiLanguage], other = language === "sv" ? "en" : "sv";
+  const t = copy[uiLanguage], other = expressionAnswerLanguage(language, answerLanguage);
   const [state, setState] = useState<State>(() => start(group));
   const [issue, setIssue] = useState("");
   const undo = useNewWordUndo<State>(language);
