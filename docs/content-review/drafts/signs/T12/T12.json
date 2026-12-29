@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "paket": "T12",
+  "status": "granskningsutkast-sju-nya-tecken",
+  "kalla": "Svenskt teckenspråkslexikon, Stockholms universitet – egna formbeskrivningar; illustrationer framtagna från projektets karaktärsmallar, inga lexikonbilder kopierade.",
+  "modellbilder": [
+    "src/assets/teckensprak/tack-trimmad.png",
+    "public/sign-language/words/delfin.webp",
+    "public/sign-language/alphabet/s.png",
+    "public/sign-language/alphabet/n.png",
+    "docs/content-review/drafts/signs/T11/mat-1.png",
+    "docs/content-review/drafts/signs/T11/mat-2.png"
+  ],
+  "tecken": [
+    {
+      "ord": "ÄTA",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/01267",
+      "film": "ej sedd",
+      "hint": "Att tugga och svälja det som finns på tallriken.",
+      "vagueHint": "Det gör du när magen kurrar.",
+      "formbeskrivning": "Höger A-hand riktas uppåt med handflatan in mot tecknaren och nuddar munnen flera gånger.",
+      "steg": [
+        {
+          "fil": "ata-1.png",
+          "visar": "A-handen vid munnen.",
+          "rorelse": {
+            "riktning": "kort in mot munnen och ut igen",
+            "form": "rak",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "ata-2.png",
+          "visar": "Samma hand något frigjord från munnen.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Samma formbeskrivning som MAT 01266. Återanvänder exakt de verifierade MAT-stegen från T11 (commit 7c7885c7d01deea796b48a6a97b113bc78698685). Ingen påhittad skillnad. Ledtråd och ordklass skiljer substantivet MAT från verbet ÄTA. Kontrollera båda mot filmerna."
+    },
+    {
+      "ord": "DRICKA",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/01377",
+      "film": "ej sedd",
+      "hint": "Att ta vätska i munnen och svälja.",
+      "vagueHint": "Det gör du när du är törstig.",
+      "formbeskrivning": "Höger S-hand riktad framåt och vänd åt den egna vänstra sidan slås uppåt framför munnen.",
+      "steg": [
+        {
+          "fil": "dricka-1.png",
+          "visar": "S-handen öppen framför munnen.",
+          "rorelse": {
+            "riktning": "uppåt framför munnen med handledsslag",
+            "form": "böjd",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "dricka-2.png",
+          "visar": "S-handen vinklad uppåt med samma öppning.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Kontrollera S-hand, startens framåtriktning och uppåtslaget mot filmen."
+    },
+    {
+      "ord": "SOVA",
+      "antalSteg": 1,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00049",
+      "film": "ej sedd",
+      "hint": "Att vila med stängda ögon utan att vara vaken.",
+      "vagueHint": "Det gör du ofta hela natten i din säng.",
+      "formbeskrivning": "En uppåtriktad flat högerhand vänd åt egen vänster ligger mot kinden.",
+      "variantval": "00049 är den enkla stilla enhandsvarianten. Alternativet 03253 förändrar handformen vid ögat; den valda varianten passar bildformatet och är uppslagen i lexikonet.",
+      "steg": [
+        {
+          "fil": "sova-1.png",
+          "visar": "Höger flat hand vilande mot högra kinden, ögonen slutna.",
+          "rorelse": {
+            "riktning": "stilla",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Kontrollera vald variant och handflatsvinkel."
+    },
+    {
+      "ord": "LEKA",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/01092",
+      "film": "ej sedd",
+      "hint": "Att ha roligt genom att till exempel bygga eller låtsas.",
+      "vagueHint": "Det gör du med kompisar när rasten börjar.",
+      "formbeskrivning": "Höger vinkelhand riktas åt egen vänster med handflatan inåt och förs upp och ned med bibehållen kontakt vid kinden.",
+      "steg": [
+        {
+          "fil": "leka-1.png",
+          "visar": "Vinklade fingrar möter högra kindens övre del.",
+          "rorelse": {
+            "riktning": "uppåt och nedåt längs kinden med bibehållen kontakt",
+            "form": "rak",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "leka-2.png",
+          "visar": "Samma vinkelhand har förts ner en liten bit längs kinden.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Kontrollera vinkelhandens böjning och exakt kindkontakt."
+    },
+    {
+      "ord": "GLAD",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00165",
+      "film": "ej sedd",
+      "hint": "Så känner du dig när något roligt händer.",
+      "vagueHint": "Då har du ofta nära till ett stort leende.",
+      "formbeskrivning": "Höger flat hand pekar åt tecknarens vänster med handflatan mot kroppen. Handen nuddar bröstet flera gånger.",
+      "steg": [
+        {
+          "fil": "glad-1.png",
+          "visar": "Flat högerhand i kontakt med övre bröstet.",
+          "rorelse": {
+            "riktning": "mot bröstet och ut igen, korta upprepningar",
+            "form": "rak",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "glad-2.png",
+          "visar": "Samma hand något frigjord framför bröstet.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Valt enhandsvarianten 00165 i stället för tvåhandsvarianten 05136. Kontrollera den korta frigöringen och handens kontaktpunkt."
+    },
+    {
+      "ord": "LEDSEN",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00185",
+      "film": "ej sedd",
+      "hint": "Så kan du känna dig när du vill gråta.",
+      "vagueHint": "Så kan det kännas om du tappar din favoritnalle.",
+      "formbeskrivning": "Flat högerhand pekar åt egen vänster med handflatan in mot kroppen. Den förs i nedåtgående cirkelrörelse med fortsatt kontakt på bröstet.",
+      "steg": [
+        {
+          "fil": "ledsen-1.png",
+          "visar": "Flat högerhand på övre bröstet och ledset ansiktsuttryck.",
+          "rorelse": {
+            "riktning": "nedåtgående cirklar på bröstet",
+            "form": "böjd cirkel",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "ledsen-2.png",
+          "visar": "Samma flata hand lägre på bröstet, kontakten hålls.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Kontrollera cirkelrörelsens exakta riktning och kontakt på filmen."
+    },
+    {
+      "ord": "NEJ",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/03952",
+      "film": "ej sedd",
+      "hint": "Det motsatta svaret till ja.",
+      "vagueHint": "Så kan du svara om du inte vill.",
+      "formbeskrivning": "Höger N-hand riktas åt tecknarens vänster och vänds inåt mot kroppen. Handen sänks och slås nedåt samtidigt.",
+      "steg": [
+        {
+          "fil": "nej-1.png",
+          "visar": "Horisontell N-hand med pek- och långfingrar tillsammans och resterande fingrar böjda.",
+          "rorelse": {
+            "riktning": "nedåt med samtidigt handledsslag",
+            "form": "böjd",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "nej-2.png",
+          "visar": "Samma N-hand nedåt efter ett kort handledsslag.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "N-hand matchad mot projektets N-bild. 03952 ger ett tydligt nej som inte liknar en vinkning; kontrollera exakt avslutning."
+    }
+  ],
+  "osakra": [],
+  "bildformat": {
+    "leverans": "1024 x 1024 PNG, indexerad 256-färgspalett, under 700 kB; originalpaneler omskalade",
+    "oversikt": "T12-oversikt.png",
+    "sha256": {
+      "T12-oversikt.png": "8b6c0ea04069c367c565ef368c408ee6bb63530384e3171b87735e1186e2d823",
+      "ata-1.png": "e04335f01e03350d7eb9ea722769b60607e0969bd4933f3e8faf5b23fe41bd25",
+      "ata-2.png": "b870f55f8e86ca9e003476a88d387ecd8ed1b7ac8245840c53e6be779a31f494",
+      "dricka-1.png": "0f953555250971df7563db784d584e0a43dc84db60d571f5da5baef2248fe805",
+      "dricka-2.png": "7ec5579113f37beb310181fae45b4513f88650b77773eb0c21360fbc5990eeb6",
+      "glad-1.png": "81d4bddb080c26eb4ba2bdca3a75812f7c53fc5540eeaa43d681f900ffec1d86",
+      "glad-2.png": "184dd97a81c21b594a4029afe5164ebbf3ad57f514297b0740213d27a44453e2",
+      "ledsen-1.png": "2bc3748526d29bc517a266a5bff590c2b6dd5f99c3e763e70098d80bdf676e03",
+      "ledsen-2.png": "563619ecd5b65de48880ab42b8557169a4c1ca5402a95c7ce488f29f6950777b",
+      "leka-1.png": "6f1675b6fc2fedb9f3f92cb627ee58fc17ab75454af5f39f85bd848cbe2a9c6c",
+      "leka-2.png": "c9ea7a137312db5b8a3e7cc77877e8679dfe01e0f461da573bc9b130423f8703",
+      "nej-1.png": "598ff3e820b0f9a60a5665caf82cdba85631581a87b3bc604f1d8684eaef8e8a",
+      "nej-2.png": "656060cb0c3fd9b2838e091ab9eb277b60713f82943e5c41f3ce263da3767fdd",
+      "sova-1.png": "a783c02a732e913a0326cedbfd7ba0d72365c3a44f337f077438403a2f0d0e25"
+    },
+    "filstorlekByte": {
+      "T12-oversikt.png": 158871,
+      "ata-1.png": 184109,
+      "ata-2.png": 189212,
+      "dricka-1.png": 198528,
+      "dricka-2.png": 196754,
+      "glad-1.png": 173065,
+      "glad-2.png": 170859,
+      "ledsen-1.png": 178918,
+      "ledsen-2.png": 181424,
+      "leka-1.png": 182314,
+      "leka-2.png": 182534,
+      "nej-1.png": 179264,
+      "nej-2.png": 183031,
+      "sova-1.png": 185792
+    }
+  },
+  "notering": "Nya tecken: svensk lätt hint och vag vagueHint. Granskningsunderlag, ej spelklart. Inga pilar, nummer eller text i separata steg; översikt har etiketter. Alla tecken måste jämföras med lexikonets film innan Joakim godkänner och Claude lägger in dem. SOVA har en stilla bild. ÄTA återanvänder exakt två MAT-bilder eftersom lexikonet anger identisk handform och rörelse."
+}
