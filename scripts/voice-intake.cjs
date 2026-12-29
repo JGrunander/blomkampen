@@ -35,12 +35,14 @@ function plan({ facts, recorded, ordered, budget, numbers = {}, room = Infinity 
   let left = budget;
   for (const language of ['sv', 'en']) {
     const taken = new Set(), clips = [], first = (numbers[language] ?? 0) + 1;
+    // A beginner clue is often a clue in Blomkampen too, and then the rule for clues decides.
+    const clueKeys = new Set((facts.clues?.[language] ?? []).map(text => keyOf(language, plain(text))));
     const texts = [...facts[language].map(text => [text, readable]), ...(facts.clues?.[language] ?? []).map(text => [text, readableClue])];
     for (const [source, allowed] of texts) {
       const text = plain(source), key = keyOf(language, text);
       if (recorded.has(key) || ordered.has(key) || taken.has(key)) continue;
       taken.add(key);
-      if (!allowed(text)) { skipped.push(language + ': ' + text); continue; }
+      if (!allowed(text) && !(clueKeys.has(key) && readableClue(text))) { skipped.push(language + ': ' + text); continue; }
       // As many orders as needed, each with at most MAX_CLIPS.
       const name = String(first + Math.floor(clips.length / MAX_CLIPS)).padStart(3, '0');
       const clip = { id: `${language}-auto-${name}-${String(clips.length % MAX_CLIPS + 1).padStart(4, '0')}`, text, voice: VOICE[language] };

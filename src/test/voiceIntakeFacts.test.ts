@@ -57,6 +57,9 @@ export function clueTexts(): Record<"sv" | "en", string[]> {
       for (const part of spokenClueParts(shown, clueLanguage, wordLanguage)) texts[part.language as "sv" | "en"].add(part.text);
     }
   }
+  // The clues of Blomkampen för nybörjare follow the same rule, so that numbers and quotation marks are read too.
+  for (const language of ["sv", "en"] as const) for (const level of ["easy", "medium", "hard"] as const)
+    for (const row of (language === "sv" ? reviewedSwedishBeginnerBanks : reviewedEnglishBeginnerBanks)[level]) spokenClueParts(row.clue, language, language).forEach(part => texts[language].add(part.text));
   return { sv: [...texts.sv], en: [...texts.en] };
 }
 
