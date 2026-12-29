@@ -42,6 +42,27 @@ export const commonExpressions: readonly Expression[] = [
   { id: "vill-inte", group: "polite", sv: "Nej tack.", en: "No, thank you." },
   { id: "ja-tack", group: "polite", sv: "Ja, tack.", en: "Yes, please." },
   { id: "bra-jobbat", group: "play", sv: "Bra jobbat!", en: "Well done!" },
+  // 20 more, 29 December 2026.
+  { id: "vad-heter-du", group: "polite", sv: "Vad heter du?", en: "What's your name?" },
+  { id: "hur-mar-du", group: "feel", sv: "Hur mår du?", en: "How are you?" },
+  { id: "mar-bra", group: "feel", sv: "Jag mår bra.", en: "I'm fine." },
+  { id: "valkommen", group: "polite", sv: "Välkommen!", en: "Welcome!" },
+  { id: "ses-i-morgon", group: "polite", sv: "Vi ses i morgon!", en: "See you tomorrow!" },
+  { id: "fa-vatten", group: "help", sv: "Kan jag få vatten?", en: "Can I have some water?" },
+  { id: "saga-igen", group: "help", sv: "Kan du säga det igen?", en: "Can you say that again?" },
+  { id: "prata-langsammare", group: "help", sv: "Prata långsammare, tack.", en: "Please speak more slowly." },
+  { id: "vet-inte", group: "feel", sv: "Jag vet inte.", en: "I don't know." },
+  { id: "var-ar-min-vaska", group: "help", sv: "Var är min väska?", en: "Where's my bag?" },
+  { id: "gor-ont", group: "feel", sv: "Det gör ont.", en: "It hurts." },
+  { id: "radd", group: "feel", sv: "Jag är rädd.", en: "I'm scared." },
+  { id: "arg", group: "feel", sv: "Jag är arg.", en: "I'm angry." },
+  { id: "klar", group: "play", sv: "Jag är klar.", en: "I've finished." },
+  { id: "tycker-om-det", group: "feel", sv: "Jag tycker om det.", en: "I like it." },
+  { id: "ska-vi-leka", group: "play", sv: "Ska vi leka?", en: "Shall we play?" },
+  { id: "min-tur", group: "play", sv: "Det är min tur.", en: "It's my turn." },
+  { id: "din-tur", group: "play", sv: "Det är din tur.", en: "It's your turn." },
+  { id: "var-forsiktig", group: "play", sv: "Var försiktig!", en: "Be careful!" },
+  { id: "ingen-fara", group: "polite", sv: "Ingen fara!", en: "Don't worry!" },
 ];
 
 export const expressionGroups: readonly { id: ExpressionGroup; icon: string; sv: string; en: string }[] = [
@@ -56,7 +77,11 @@ const alike: readonly (readonly string[])[] = [
   ["hej", "hej-da", "kom-hit"], ["tack", "varsagod", "ja-tack", "vill-inte", "grattis"], ["trott", "god-natt", "god-morgon"],
   ["hungrig", "smaklig-maltid", "ont-i-magen", "torstig"], ["varm", "torstig"], ["ledsen", "forlat", "ont-i-magen", "fryser"],
   ["sluta", "vill-inte", "var-tyst"], ["vara-med", "vanta", "bra-jobbat"], ["glad", "bra-jobbat", "jag-vet", "grattis"],
-  ["forstar-inte", "hjalpa-mig"],
+  ["forstar-inte", "hjalpa-mig", "vet-inte", "saga-igen", "prata-langsammare"],
+  ["vad-heter-du", "hur-mar-du", "hej", "hej-da", "valkommen", "ses-i-morgon", "kom-hit"],
+  ["mar-bra", "glad", "tycker-om-det", "bra-jobbat", "jag-vet", "klar"], ["gor-ont", "ont-i-magen", "ledsen", "radd", "fryser"],
+  ["arg", "sluta", "ledsen", "vill-inte"], ["fa-vatten", "torstig", "hungrig", "ja-tack", "varsagod"],
+  ["ska-vi-leka", "vara-med", "min-tur", "din-tur", "vanta"], ["var-forsiktig", "sluta", "vanta"], ["ingen-fara", "forlat", "ledsen", "hjalpa-mig"],
 ];
 export const mayBeTogether = (a: string, b: string) => a !== b && !alike.some(set => set.includes(a) && set.includes(b));
 

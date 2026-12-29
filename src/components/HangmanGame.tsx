@@ -78,7 +78,8 @@ import { teacherText } from '@/content/teacherLocale';
 import { eligibleGameplayWords, levelsForMixedWordClasses, mainGameWordFilter, usesSeparateWordLevels, wordMatchesFilter } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import WordClassCard from "./WordClassCard";
-import { rememberWordClass, wordClassSeen } from "@/content/wordClassCards";
+import { rememberWordClass, wordClassSeen, type ExplanationKey } from "@/content/wordClassCards";
+import { isPlayTopic, topicForCategory } from "@/content/playTopicCards";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, explanationForFilter, extractCategoryName } from "@/utils/wordClassHelper";
 
 import { alphabetFor, emptyWord, exerciseInputLanguage, isGeographyFilterKey, guessLetters } from "@/utils/gameLanguageRules";
@@ -203,8 +204,9 @@ const signAlphabetNextLabels: Record<ContentLanguage, string> = {
   da: "Næste",
 };
 
-const unseenExplanation = (filter: WordFilter): WordClass | null => {
-  const wordClass = explanationForFilter(filter);
+const unseenExplanation = (filter: WordFilter, uiLanguage: string): ExplanationKey | null => {
+  const topic = filter.type === 'category' && (uiLanguage === 'sv' || uiLanguage === 'en') ? topicForCategory(filter.categoryKey) : null;
+  const wordClass = explanationForFilter(filter) ?? topic;
   return wordClass && !wordClassSeen(wordClass) ? wordClass : null;
 };
 
@@ -524,9 +526,19 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const [wordLevelNotice, setWordLevelNotice] = useState<WordLevelNotice | null>(null);
   const [pendingWordLevelNotice, setPendingWordLevelNotice] = useState<WordLevelNotice | null>(null);
   const closeWordLevelNotice = useCallback(() => setWordLevelNotice(null), []);
-  const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
+  const [chosenExplanation, setWordClassInfo] = useState<ExplanationKey | null>(null);
+  const [, setExplanationsClosed] = useState(0);
+  // An activity in Språklekar is explained the first time it is opened. Its own sound waits until the card is closed.
+  const soundTopic = !soundPlay || startDialogOpen || !launchEdition || (uiLanguage !== 'sv' && uiLanguage !== 'en') ? null
+    : expressions && hasCommonExpressions(language) ? 'commonExpressions' : soundPlayMode;
+  // The sign pages open directly, without a choice in the menu.
+  const signTopic = soundPlay || startDialogOpen || (uiLanguage !== 'sv' && uiLanguage !== 'en') ? null
+    : sharedEdition === 'sign-alphabet' ? 'signAlphabet' : sharedEdition === 'sign-common' ? 'commonSigns' : null;
+  const openTopic = soundTopic ?? signTopic;
+  const wordClassInfo = chosenExplanation ?? (isPlayTopic(openTopic) && !wordClassSeen(openTopic) ? openTopic : null);
   const closeWordClassInfo = useCallback(() => {
     if (wordClassInfo) rememberWordClass(wordClassInfo);
+    setExplanationsClosed(count => count + 1);
     setWordClassInfo(null);
     setWordLevelNotice(pendingWordLevelNotice);
     setPendingWordLevelNotice(null);
@@ -1162,7 +1174,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               ? [item.wordClass] : [])
           : [];
       const notice = { levels: addedLevels, selections: includedClasses };
-      if (!keepSignSettings && unseenExplanation(newFilter)) {
+      if (!keepSignSettings && unseenExplanation(newFilter, uiLanguage)) {
         setPendingWordLevelNotice(notice);
         setWordLevelNotice(null);
       } else {
@@ -1210,7 +1222,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       setCountryVisible(true);
     }
     // The explanation comes the first time only, and stays until the child closes it.
-    setWordClassInfo(unseenExplanation(newFilter));
+    setWordClassInfo(unseenExplanation(newFilter, uiLanguage));
   }, [language, difficulty, hintDifficulty, toddlerInputMode, toddlerMode, wordFilter, hasSharedMistakeSettings, pilotMode, pickWord, allowDifficultyChange, availableWords]);
 
   // Apply a shared menu selection once through the same path as a menu click.
@@ -1821,7 +1833,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 </motion.div>
         </div>
 
-        {soundPlay ? (expressions && hasCommonExpressions(language) ? <ExpressionPlay key={`${language}:${soundPlaySelection}`} language={language} uiLanguage={uiLanguage === "sv" ? "sv" : "en"} answerLanguage={meaningLanguage} group={soundCategoryId} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} uiLanguage={uiLanguage} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections.length>1?soundCategorySelections:undefined} onCourseComplete={() => setSoundPlayMode("all")} />) : <>
+        {soundPlay ? (expressions && hasCommonExpressions(language) ? <ExpressionPlay key={`${language}:${soundPlaySelection}`} language={language} uiLanguage={uiLanguage === "sv" ? "sv" : "en"} answerLanguage={meaningLanguage} group={soundCategoryId} muted={muted || startDialogOpen || !!wordClassInfo} flowerType={flowerType} potType={potType} /> : soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen || !!wordClassInfo} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} uiLanguage={uiLanguage} muted={muted || startDialogOpen || !!wordClassInfo} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} categorySelections={soundCategorySelections.length>1?soundCategorySelections:undefined} onCourseComplete={() => setSoundPlayMode("all")} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">

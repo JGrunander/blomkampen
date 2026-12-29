@@ -9,7 +9,8 @@ import { shortSoundPrompt } from "@/content/soundPlayAdaptive";
 import { questionForSoundRound } from "@/content/soundPlayQuestionCopy";
 import { swedishChallengeSpokenPrompt } from "@/content/swedishOralChallenges";
 import { publishedWords } from "@/content/runtime";
-import { spokenWordClassCard, wordClassCard, wordClassesWithCard } from "@/content/wordClassCards";
+import { explanationTitle, spokenWordClassCard, wordClassCard, wordClassesWithCard } from "@/content/wordClassCards";
+import { playTopics } from "@/content/playTopicCards";
 import { getWordClassLabel } from "@/utils/wordClassHelper";
 import { getHintInLanguage } from "@/utils/hintLanguageHelper";
 import { transformHintData } from "@/utils/hintTransformer";
@@ -43,6 +44,7 @@ export function spokenTexts(language: "sv" | "en"): string[] {
   // The explanation cards of the word classes, part by part. A few examples are in the other language.
   for (const own of ["sv", "en"] as const) for (const wordClass of wordClassesWithCard(own))
     for (const part of spokenWordClassCard(getWordClassLabel(wordClass, own), wordClassCard(wordClass, own)!, own)) if (part.language === language) add(part.text);
+  for (const topic of playTopics) for (const part of spokenWordClassCard(explanationTitle(topic, language), wordClassCard(topic, language)!, language)) add(part.text);
   // The answers to Vanliga tecken are read aloud when they are solved.
   if (language === "sv") for (const word of publishedWords("sv")) if (word.category === "Teckenspråk Vanliga") add(word.word.toLocaleLowerCase("sv"));
   // Vanliga uttryck is recorded before its pictures are finished.
