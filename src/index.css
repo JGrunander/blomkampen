@@ -2466,16 +2466,27 @@ button.round-graphite:hover { background: #373841; color: white; }
   }
 }
 
-.word-game-shell .sign-flower-row > .common-sign-card:has(> .common-sign-card-image--tack) {
-  padding-right: 1.625rem;
+/* The magnifier of a word sign sits outside the picture, joined to the lower right corner of the
+   card, on phones and larger screens alike (the owner's decision 29 December 2026). */
+.word-game-shell .sign-flower-row > button.common-sign-card {
+  border-bottom-right-radius: 0;
+  padding: .5rem;
 }
-.word-game-shell .common-sign-card:has(> .common-sign-card-image--tack) > span {
-  width: 1.125rem;
-  height: 1.125rem;
+.word-game-shell button.common-sign-card > [data-sign-zoom-icon] {
+  right: auto;
+  bottom: -2px;
+  left: 100%;
+  width: 2.25rem;
+  height: 2.5rem;
+  border: 2px solid hsl(var(--primary) / .3);
+  border-left: 0;
+  border-radius: 0 999px 999px 0;
+  background: #fff;
+  box-shadow: none;
 }
-.word-game-shell .common-sign-card:has(> .common-sign-card-image--tack) > span svg {
-  width: .75rem;
-  height: .75rem;
+@media (max-width: 599px) and (orientation: portrait) {
+  .word-game-shell button.common-sign-card > [data-sign-zoom-icon] { width: 1.625rem; height: 1.75rem; }
+  .word-game-shell button.common-sign-card > [data-sign-zoom-icon] svg { width: 1rem; height: 1rem; }
 }
 
 /* Hand alphabet on standing phones: 25% smaller magnifier, close to the corner and
@@ -2485,11 +2496,11 @@ button.round-graphite:hover { background: #373841; color: white; }
   .word-game-shell button:not(.common-sign-card) > [data-sign-zoom-icon] svg { width: .94rem; height: .94rem; }
 }
 
-/* Size the card to the cropped TACK artwork and its magnifier gutter. */
+/* Size the card to the cropped TACK artwork. */
 .word-game-shell .sign-flower-row.sign-flower-row:has(.common-sign-card-image--tack) {
   --tack-image-height: clamp(110px, 23dvh, 185px);
   --common-sign-flower-scale: .82;
-  grid-template-columns: minmax(0, calc(1.56 * var(--tack-image-height) + 38px))
+  grid-template-columns: minmax(0, calc(1.56 * var(--tack-image-height) + 20px))
     calc(192px * var(--common-sign-flower-scale));
   justify-content: center;
 }
@@ -2523,7 +2534,7 @@ button.round-graphite:hover { background: #373841; color: white; }
 }
 
 .word-game-shell .sign-flower-row:has(.common-sign-card-image--tack) {
-  --letter-hint-sign-width: calc(1.56 * var(--tack-image-height) + 38px);
+  --letter-hint-sign-width: calc(1.56 * var(--tack-image-height) + 20px);
 }
 
 @media (max-width: 767px) and (orientation: portrait) {
