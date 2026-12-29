@@ -26,7 +26,17 @@ for (const path of ['/', '/dela/alla-ord']) test(`hand alphabet can be played fr
 });
 for(const [i,word] of ['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA'].entries())test('restored word sign '+word,async({page})=>{
  await page.goto('/?lang=sv&entry=legacy.sv.'+String(616+i).padStart(4,'0'));
- const picture=page.getByTestId('word-sign-image');await expect(picture).toBeVisible();
+ const card=page.getByTestId('word-sign-image');await expect(card).toBeVisible();
+ // Since 29 December 2026 this sign has three steps, and then the picture is inside the card.
+ const threeSteps=word==='FÖRLÅT';
+ const picture=threeSteps?card.getByRole('img',{name:'Tecknets tre steg'}):card;
+ await expect.poll(()=>picture.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
+ if(threeSteps){
+  const source=(await picture.getAttribute('src'))!;
+  await page.getByRole('button',{name:'Förstora tecknet',exact:true}).click();
+  await expect(page.getByRole('dialog').getByRole('img',{name:'Tecknets tre steg'})).toHaveAttribute('src',source);
+  return;
+ }
  expect(await picture.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
  const zoomAlt = word === 'TACK'
    ? 'L-handen rör vid hakan och förs framåt.'
@@ -225,6 +235,7 @@ for (const viewport of [
   })).toBe(true);
 });
 
+// Right by the lower edge of the card since 29 December 2026 (owner's request).
 test('the hand alphabet magnifier is small and in the corner on standing phones only', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('blomkampen.audioIntroSeen', '1'));
   const measure = async (width: number, height: number, route: string) => {
@@ -243,7 +254,7 @@ test('the hand alphabet magnifier is small and in the corner on standing phones 
       return { width: parseFloat(style.width), right: parseFloat(style.right), bottom: parseFloat(style.bottom) };
     });
   };
-  expect(await measure(390, 844, '/dela/teckensprak/alfabet?lang=sv')).toEqual({ width: 24, right: 1, bottom: 1 });
-  expect(await measure(1024, 768, '/dela/teckensprak/alfabet?lang=sv')).toEqual({ width: 32, right: 4, bottom: 4 });
+  expect(await measure(390, 844, '/dela/teckensprak/alfabet?lang=sv')).toEqual({ width: 24, right: -5, bottom: -5 });
+  expect(await measure(1024, 768, '/dela/teckensprak/alfabet?lang=sv')).toEqual({ width: 32, right: -5, bottom: -5 });
   expect((await measure(390, 844, '/dela/teckensprak/vanliga-tecken?lang=sv')).right).not.toBe(1);
 });

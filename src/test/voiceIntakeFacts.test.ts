@@ -43,6 +43,8 @@ export function spokenTexts(language: "sv" | "en"): string[] {
   // The explanation cards of the word classes, part by part. A few examples are in the other language.
   for (const own of ["sv", "en"] as const) for (const wordClass of wordClassesWithCard(own))
     for (const part of spokenWordClassCard(getWordClassLabel(wordClass, own), wordClassCard(wordClass, own)!, own)) if (part.language === language) add(part.text);
+  // The answers to Vanliga tecken are read aloud when they are solved.
+  if (language === "sv") for (const word of publishedWords("sv")) if (word.category === "Teckenspråk Vanliga") add(word.word.toLocaleLowerCase("sv"));
   // Vanliga uttryck is recorded before its pictures are finished.
   commonExpressions.forEach(phrase => add(phrase[language]));
   // Blomkampen för nybörjare: the clue and the word. Small letters, so that a short word is not spelled out.
