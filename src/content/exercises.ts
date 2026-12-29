@@ -54,7 +54,8 @@ export function equivalentEntry(bank:ContentPackage,source:ContentEntry,language
  return sameLevel.length===1?sameLevel[0]:candidates.length===1?candidates[0]:null;
 }
 function meaningHint(bank:ContentPackage,entry:ContentEntry,language:ContentLanguage){
- if(entry.supportClueKey){
+ // In the word's own language the clue of the word itself is used, because it may have been rewritten for children.
+ if(entry.supportClueKey&&language!==entry.language){
   const clue=bank.clueSets?.[entry.supportClueKey]?.[language];
   if(!clue||!entry.exercisePrompt)return null;
   const append=(text:string)=>entry.exercisePrompt==='___'?(text.includes('___')?text:text+' ___'):text+'\n'+entry.exercisePrompt;

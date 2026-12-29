@@ -38,11 +38,16 @@ export function formatCatalogHints(source: ContentPackage): ContentPackage {
   return { ...source, clueSets, entries: source.entries.map(entry => {
     const prompt = entry.exercisePrompt && formatHintText(entry.exercisePrompt, entry.language);
     const support = entry.supportClueKey && clueSets?.[entry.supportClueKey]?.[entry.language];
-    const append = (text: string) => prompt === '___' ? (text.includes('___') ? text : text + ' ___') : text + '\n' + prompt;
+    const join = (text: string, sentence?: string) => sentence === '___' ? (text.includes('___') ? text : text + ' ___') : text + '\n' + sentence;
+    const append = (text: string) => join(text, prompt);
+    // A clue that has been rewritten for the word itself is shown instead of the shared clue it replaced.
+    const shared = entry.supportClueKey ? source.clueSets?.[entry.supportClueKey]?.[entry.language] : undefined;
+    const usesShared = (field: 'hint' | 'vagueHint') => Boolean(support && prompt && shared
+      && [join(shared[field], entry.exercisePrompt), append(support[field])].includes(entry[field] ?? ''));
     return {
     ...entry,
-    hint: support && prompt ? append(support.hint) : formatEntryHint(entry.hint, entry, entry.language),
-    vagueHint: support && prompt ? append(support.vagueHint) : entry.vagueHint === undefined ? undefined : formatEntryHint(entry.vagueHint, entry, entry.language),
+    hint: usesShared('hint') ? append(support!.hint) : formatEntryHint(entry.hint, entry, entry.language),
+    vagueHint: usesShared('vagueHint') ? append(support!.vagueHint) : entry.vagueHint === undefined ? undefined : formatEntryHint(entry.vagueHint, entry, entry.language),
     ...(entry.exercisePrompt ? { exercisePrompt: formatHintText(entry.exercisePrompt, entry.language) } : {}),
     ...(entry.hintTranslations ? { hintTranslations: Object.fromEntries(Object.entries(entry.hintTranslations).map(([language, pair]) => [language, {
       ...pair,

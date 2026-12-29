@@ -54,8 +54,10 @@ describe('language-specific grammar foundation',()=>{
     assert.ok(clue.vagueHint, `${context}: missing vague hint`);
     assert.notEqual(clue.hint, clue.vagueHint, `${context}: identical hints`);
     if (completesSentence) {
-     assert.ok(clue.hint.endsWith(sentenceSuffix), `${context}: direct hint is missing the sentence prompt`);
-     assert.ok(clue.vagueHint.endsWith(sentenceSuffix), `${context}: vague hint is missing the sentence prompt`);
+     // Six sentences were made clearer together with their clues (28 December 2026). Every clue still ends with a sentence to complete.
+     const ends = (text: string) => text.endsWith(sentenceSuffix) || language === entry.language && /\n[^\n]*___[^\n]*$/.test(text);
+     assert.ok(ends(clue.hint), `${context}: direct hint is missing the sentence prompt`);
+     assert.ok(ends(clue.vagueHint), `${context}: vague hint is missing the sentence prompt`);
     }
    }
   }
