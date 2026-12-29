@@ -113,6 +113,18 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 
 - [ ] **Bokstävernas röst i Hitta bokstaven och handalfabetet.** Gratisrösten i telefonen och datorn är bra men inte perfekt. Allt annat görs klart först. Claude provar sedan inspelade bokstavsnamn och Joakim lyssnar innan något byts.
 
+### Röster till spanska, franska och serbiska (Joakim 29 december kl. 15.14)
+
+Tre röster, en per språk, som bygger på samma logik för tempo och artikulation som Sofie och Sonia. Gratisrösten i enheten läser tills de är valda. **Ingen storskalig inspelning i Azure förrän en språkkunnig i språket har godkänt rösten.**
+
+- [ ] Texterna för språket är kontrollerade.
+- [ ] Claude gör ett litet ljudprov: två röster per språk, samma ord och meningar, två tempon. Först efter Joakims ja.
+- [ ] En språkkunnig per språk lyssnar och fyller i ett kort formulär: uttal, tempo, tydlighet för barn och ord som låter fel.
+- [ ] Claude rättar tempo och uttal ord för ord, på samma sätt som i svenskan och engelskan.
+- [ ] Joakim väljer rösten. Därefter spelas resten in under månadstaket.
+
+Kandidater: spanska Elvira eller Alvaro, franska Denise eller Henri, serbiska Sophie eller Nicholas.
+
 ### Till ChatGPT (29 december kl. 15.20): spanska, franska och serbiska speglar svenskan och engelskan
 
 **Ersätter uppdraget från kl. 15.10.** Paketen ES01–ES37 och FR01–FR39 gäller inte längre. Är något av dem redan lämnat används det ändå, gör inte om det.
