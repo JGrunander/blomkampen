@@ -10,9 +10,9 @@ describe('versioned content',()=>{
   const originalWords=new Set(['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA']);
   for(const l of ['sv','en','sr'] as const)expect(publishedWords(l).filter(w=>w.category.includes('Teckenspråk Vanliga')&&originalWords.has(w.word))).toHaveLength(6);
   // 19 more words were added on 29 December 2026.
-  const later=new Set(['MAMMA','PAPPA','BARN','KOMPIS','HUND','KATT','HÄST','SKOLA','LÄRARE','BOK','HUS','VATTEN','ÄTA','DRICKA','SOVA','LEKA','GLAD','LEDSEN','NEJ']);
+  const later=new Set(['MAMMA','PAPPA','BARN','HUND','KATT','HÄST','SKOLA','LÄRARE','BOK','HUS','VATTEN','ÄTA','DRICKA','SOVA','LEKA','GLAD','LEDSEN','NEJ']);
   const all=publishedCatalog.entries.filter(e=>e.entryId.startsWith('sv.sign.common.'));
-  expect(all).toHaveLength(52);expect(all.filter(e=>later.has(e.displayWord))).toHaveLength(19);
+  expect(all).toHaveLength(51);expect(all.filter(e=>later.has(e.displayWord))).toHaveLength(18);
   const additions=all.filter(e=>!later.has(e.displayWord));
   expect(additions).toHaveLength(33);expect(additions.every(e=>e.language==='sv'&&e.exerciseType==='swedish-sign'&&e.reviewStatus==='published'&&e.difficulty==='easy')).toBe(true);
   expect(new Set(additions.map(e=>e.entryId)).size).toBe(33);expect(new Set(additions.map(e=>e.requiredMediaId)).size).toBe(33);

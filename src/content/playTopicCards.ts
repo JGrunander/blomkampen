@@ -48,7 +48,7 @@ export const playTopicCards: Record<"sv" | "en", Record<PlayTopic, TopicCard>> =
     ending: {
       title: "Sista ljudet",
       text: "Det sista ljudet är det du hör allra sist i ett ord.",
-      examples: [["boll – sal", "boll, sal"], ["katt – fot", "katt, fot"]],
+      examples: [["bil – sol", "bil, sol"], ["katt – hatt", "katt, hatt"]],
       tip: "Säg ordet långsamt och lyssna på slutet.",
     },
     phonemes: {
@@ -139,9 +139,9 @@ export const playTopicCards: Record<"sv" | "en", Record<PlayTopic, TopicCard>> =
     },
     signAlphabet: {
       title: "Sign language: the alphabet",
-      text: "In the Swedish fingerspelling alphabet, each letter has its own handshape. You can spell your name with your hand.",
+      text: "In the Swedish hand alphabet, you make each letter with your hand. You can spell your name.",
       examples: [],
-      tip: "The pictures show your own right hand. Look at the handshape and copy it.",
+      tip: "Look at the shape of the hand and copy it. The pictures show your own right hand.",
     },
     commonSigns: {
       title: "Sign language: common signs",
