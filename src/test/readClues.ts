@@ -29,7 +29,11 @@ export function latestAnswer(entryId:string,word:string){
 export const latestClues=(entry:ContentEntry,pair:{hint:string;vagueHint:string})=>({
  hint:latestClue(entry,'hint',pair.hint),vagueHint:latestClue(entry,'vagueHint',pair.vagueHint),
 });
-export const clueReplacement=(entryId:string,field:Field)=>rows.map(review=>review.get(entryId+':'+field)).find(Boolean);
+/** From the first replaced text to the text used now, also when a clue has been rewritten in several rounds. */
+export function clueReplacement(entryId:string,field:Field):Row|undefined{
+ const found=rows.flatMap(review=>review.get(entryId+':'+field)??[]);
+ return found.length?{...found[0],reviewed:found[found.length-1].reviewed}:undefined;
+}
 /** Words in other languages keep the Swedish and English clues they were reviewed with. The build
  * stores such a copy only while it differs from the clue the Swedish or English word has now. */
 export function withoutKeptCopies(entry:ContentEntry,saved:object):ContentEntry{
