@@ -277,12 +277,6 @@ export const commonSignCards = [
     "theme": "Vardag"
   },
   {
-    "word": "HJÄLP",
-    "image": "hjalp.webp",
-    "partOfSpeech": "noun",
-    "theme": "Vardag"
-  },
-  {
     "word": "HUND",
     "image": "hund.webp",
     "partOfSpeech": "noun",
