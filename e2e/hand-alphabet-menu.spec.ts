@@ -32,8 +32,9 @@ for(const [i,word] of ['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA'].entries()
  const picture=threeSteps?card.getByRole('img',{name:'Tecknets tre steg'}):card;
  await expect.poll(()=>picture.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
  if(threeSteps){
+  const source=(await picture.getAttribute('src'))!;
   await page.getByRole('button',{name:'Förstora tecknet',exact:true}).click();
-  await expect(page.getByRole('dialog').getByRole('img',{name:'Tecknets tre steg'})).toHaveAttribute('src',(await picture.getAttribute('src'))!);
+  await expect(page.getByRole('dialog').getByRole('img',{name:'Tecknets tre steg'})).toHaveAttribute('src',source);
   return;
  }
  expect(await picture.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
