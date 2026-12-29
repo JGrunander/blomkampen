@@ -45,6 +45,8 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 - Bara om rörelsen inte syns annars: en liten lila rörelsepil vid handen.
 - Hela håret, båda händerna och alla fingrar ska synas, med lite luft runt om. Rätt antal fingrar.
 - Spegelvänd aldrig ett tecken.
+- Gör bara en hand tecknet, låt den andra armen hänga rakt ned som i DELFIN, så att ingen tror att den hör till tecknet.
+- Mallarna är kontrollerade mot lexikonet: TACK är 15805 (L-hand vid hakan som förs framåt) och DELFIN är 00823 (flat hand som förs åt vänster i vågor).
 
 **Hur många bilder:** två (början och slut) är det vanliga. Tre bara när två inte visar rörelsen. En enda bild när handen hålls stilla, till exempel en siffra.
 
