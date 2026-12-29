@@ -54,11 +54,11 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | Steg | Vad | Paket |
 |---:|---|---|
 | 1 | Öppna rader under Dubbelkoll | D |
-| 2 | Kontroll av alla övningar på svenska och engelska | E001–E113 |
-| 3 | Fler engelska övningar, där engelskan har färre än svenskan | F01–F10 |
-| 4 | Tecken som ska bli tydligare | T15–T22 |
-| 5 | Resten av spanska, franska och serbiska | S6–S8, G |
-| 6 | Texterna i menyer, knappar och Om spelet på de tre språken | I01–I03 |
+| 2 | **Lika många övningar på engelska som på svenska** | F01–F24 |
+| 3 | **De två målen som inte är nådda:** Ljuda ihop och Vad är det som låter? | J01–J03 |
+| 4 | Kontroll av alla övningar på svenska och engelska | E001–E113 |
+| 5 | Tecken som ska bli tydligare | T15–T22 |
+| 6 | Resten av spanska, franska och serbiska: S6–S8, G och sedan I01–I03 | S, G, I |
 | 7 | Underlag för röst och språkkunniga på de tre språken | K01–K03 |
 | 8 | Andra genomläsningen av de tre språken | `<paket>-r2` |
 | 9 | Reserv om allt annat är klart: tyska texter | DE |
@@ -73,20 +73,42 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 
 Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. Lämna `docs/content-review/drafts/ovningskontroll/<nr>.json` på grenen `drafts/dubbelkoll/<nr>` med `granskade` (antal), `fel` (`id`, `vad`, `forslag`) och `osakra`. Finns inget fel: lämna `fel: []`. Hitta inte på fel för att ha något att skriva.
 
-**F, fler engelska övningar.** Samma fält som i E-paketen och samma regler. Bara vanliga ord som barn känner till, brittisk engelska, inget som redan finns i E-paketen, och svar och val ska ha en bild som redan finns i spelet. **Kvalitet före antal:** tar bra ord slut blir det färre. Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/en-ovningar/<nr>`.
+**F, lika många på engelska (Joakim 29 december kl. 23.49).** Engelskan ska ha lika många övningar som svenskan, och det görs före de andra språken. Läs först vad som finns i E-paketen för samma övning, så att inget upprepas. Samma fält och regler som i E-paketen. Bara vanliga ord som barn på 7–9 år känner till, brittisk engelska, och svar och val ska ha en bild som redan finns i spelet (`src/content/soundPlayPictureBank.ts` på `main`). Bara ett val får vara rätt efter ljud. **Kvalitet före antal:** tar bra ord slut blir det färre, och det skrivs under `osakra` med antalet som saknas. Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/en-ovningar/<nr>`.
 
-| Paket | Innehåll | Högst | ChatGPT klar | Claude kontrollerat |
+| Paket | Innehåll | Mål | ChatGPT klar | Claude kontrollerat |
 |---|---|---:|:---:|:---:|
-| F01 | What rhymes with? | 80 | ☐ | ☐ |
-| F02 | What rhymes with?, fortsättning | 80 | ☐ | ☐ |
-| F03 | Which ends with the same sound? | 80 | ☐ | ☐ |
-| F04 | Which ends with the same sound?, fortsättning | 80 | ☐ | ☐ |
-| F05 | Which starts with the same sound? | 80 | ☐ | ☐ |
-| F06 | Which starts with the same sound?, fortsättning | 80 | ☐ | ☐ |
-| F07 | Which starts differently? | 80 | ☐ | ☐ |
-| F08 | What do the words make together? | 60 | ☐ | ☐ |
-| F09 | What is left? | 80 | ☐ | ☐ |
-| F10 | Which letter does the word start with? och Read the word | 80 | ☐ | ☐ |
+| F01 | What rhymes with?, del 1 | 63 | ☐ | ☐ |
+| F02 | What rhymes with?, del 2 | 63 | ☐ | ☐ |
+| F03 | What rhymes with?, del 3 | 62 | ☐ | ☐ |
+| F04 | What rhymes with?, del 4 | 62 | ☐ | ☐ |
+| F05 | Which ends with the same sound?, del 1 | 62 | ☐ | ☐ |
+| F06 | Which ends with the same sound?, del 2 | 62 | ☐ | ☐ |
+| F07 | Which ends with the same sound?, del 3 | 62 | ☐ | ☐ |
+| F08 | Which starts with the same sound?, del 1 | 50 | ☐ | ☐ |
+| F09 | Which starts with the same sound?, del 2 | 50 | ☐ | ☐ |
+| F10 | Which starts with the same sound?, del 3 | 50 | ☐ | ☐ |
+| F11 | Which starts with the same sound?, del 4 | 50 | ☐ | ☐ |
+| F12 | Which starts differently?, del 1 | 61 | ☐ | ☐ |
+| F13 | Which starts differently?, del 2 | 61 | ☐ | ☐ |
+| F14 | What do the words make together?, del 1 | 50 | ☐ | ☐ |
+| F15 | What do the words make together?, del 2 | 50 | ☐ | ☐ |
+| F16 | What is left?, del 1 | 54 | ☐ | ☐ |
+| F17 | What is left?, del 2 | 54 | ☐ | ☐ |
+| F18 | What is left?, del 3 | 53 | ☐ | ☐ |
+| F19 | What is left?, del 4 | 53 | ☐ | ☐ |
+| F20 | What is left?, del 5 | 53 | ☐ | ☐ |
+| F21 | Which letter does the word start with?, del 1 | 57 | ☐ | ☐ |
+| F22 | Which letter does the word start with?, del 2 | 57 | ☐ | ☐ |
+| F23 | Read the word, del 1 | 45 | ☐ | ☐ |
+| F24 | Read the word, del 2 | 45 | ☐ | ☐ |
+
+**J, de två målen som inte är nådda.** Bara text, inget ljud. Lämna på samma sätt som F.
+
+| Paket | Innehåll | Mål | ChatGPT klar | Claude kontrollerat |
+|---|---|---:|:---:|:---:|
+| J01 | Ljuda ihop, svenska: 36 korta ljudenliga ord med bild (2–4 ljud), ljuden i ordning med IPA, två andra val med bild. De 14 som finns: `src/content/soundPlayAdaptive.ts` | 36 | ☐ | ☐ |
+| J02 | Ljuda ihop, engelska: samma sak, brittiskt uttal | 50 | ☐ | ☐ |
+| J03 | Vad är det som låter?: 20 förslag på nya ljud som barn känner igen direkt och som inte liknar de 89 som finns (`src/content/objectSoundPlay.ts` och `objectSoundAdditions.json`). Skriv ordet på svenska och engelska, hur ljudet låter och vad det kan förväxlas med. Joakim väljer 11 | 20 | ☐ | ☐ |
 
 **T15–T22, tecken som ska bli tydligare.** De här tecknen är gömda i spelet, eftersom stegen ser nästan lika ut eller rörelsen är svår att se. Reglerna för T01–T13 gäller, med tre tillägg: **handen ska flyttas tydligt mellan stegen**, flickan vrids lite åt sidan när handen förs framåt, och kontakt med ansikte eller kropp ska synas. Slå upp varje tecken i lexikonet på nytt. Kan ett tecken inte bli tydligt i två eller tre bilder: rita det inte, skriv det under `osakra`. Inget av dem går in i spelet förrän Joakim har sett det.
 
