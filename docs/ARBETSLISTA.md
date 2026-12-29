@@ -49,11 +49,24 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 - Samma flicka som i TACK och DELFIN: rödbrunt lockigt hår i två tofsar, gula hårband och vit t-shirt. Samma ansikte, storlek och placering i varje steg.
 - Rent vit bakgrund, ingen ram, ingen text, inga siffror och inga pilar mellan stegen. Spelets kort får siffror och lila pilar av Claude, så att alla blir exakt lika.
-- Bara om rörelsen inte syns annars: en liten lila rörelsepil vid handen.
+- Rita **inga** pilar alls, inte heller rörelsepilar. Beskriv rörelsen i JSON-filen i stället, se designstandarden för pilar här nedanför.
 - Hela håret, båda händerna och alla fingrar ska synas, med lite luft runt om. Rätt antal fingrar.
 - Spegelvänd aldrig ett tecken.
 - Gör bara en hand tecknet, låt den andra armen hänga rakt ned som i DELFIN, så att ingen tror att den hör till tecknet.
 - Mallarna är kontrollerade mot lexikonet: TACK är 15805 (L-hand vid hakan som förs framåt) och DELFIN är 00823 (flat hand som förs åt vänster i vågor).
+
+#### Designstandard för pilar i alla teckenbilder (Joakim 29 december kl. 12.30)
+
+Gäller både de tecken som redan finns och alla nya, T01–T12.
+
+- **Rörelsepil vid handen:** en lila pil intill handen visar vart handen ska, när det gör rörelsen lättare att förstå. Pilen sitter i den bild där rörelsen börjar. En hand som hålls stilla får ingen pil.
+- **Form:** rak pil för rak rörelse, böjd pil för båge eller våg. En rörelse framåt, mot den som tittar, visas med en pil som är smal vid handen och blir bredare utåt.
+- **Plats:** pilen täcker aldrig ansikte, hand eller fingrar och går inte utanför bilden.
+- **Pilarna mellan stegen** är 25 % större än förut, på samma plats och i samma lila färg (#9200de).
+- **Illustration, layout och handform ändras inte** när pilar läggs till.
+- **Riktningen kontrolleras mot Svenskt teckenspråkslexikon** innan pilen ritas. Tecknarens vänster är till höger för den som tittar. Är riktningen osäker ritas ingen pil, och tecknet skrivs under `osakra`.
+- **Claude ritar alla pilar**, så att de blir exakt lika. ChatGPT lämnar bilderna rena och skriver `rorelse` för varje steg i JSON-filen: riktning sett från tecknaren, rak eller böjd, och om rörelsen upprepas.
+- Kontrollerat: TACK 15805 förs framåt från hakan. DELFIN 00823 förs åt vänster i vågor upp och ned.
 
 **Hur många bilder:** två (början och slut) är det vanliga. Tre bara när två inte visar rörelsen. En enda bild när handen hålls stilla, till exempel en siffra.
 
