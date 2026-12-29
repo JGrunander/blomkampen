@@ -86,13 +86,15 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 3. **FISK steg 3:** handen är för stor. Högst en fjärdedel större än i steg 1. Alla fyra fingrar ska vara raka och ihop, så att det syns att handen är flat.
 4. **Inga inritade pilar.** De lila pilarna i `fisk-2.png` och `blackfisk-2.png` tas bort. Tecknarens höger är till **vänster** för den som tittar, så pilen i BLÄCKFISK pekade åt fel håll. Claude ritar den rätta.
 
+**Granskat 29 december kl. 13.55 mot lexikonet: rätt, ska inte göras om:** HAV, BLÄCKFISK, HEJ, HEJDÅ, SNÄLL, FÖRLÅT, HAJ, VAL och BADA. Claude har byggt korten med siffror och pilar. **Kvar att göra om:** FISK. Vrid flickan lite åt sidan så att den flata handen syns från sidan med raka, ihoplagda fingrar. Då syns det också att handen förs framåt. Gör om FISK när T12 är klart. JA, SJÖHÄST och SJÖSTJÄRNA väntar på Claude.
+
 **Ordning:** rätta T01 som ovan och fortsätt direkt med T02–T12 och U01–U04 i rad utan frågor. Vänta inte på ny granskning. Målet är att allt är lämnat den 3 januari.
 
 | Paket | Tecken | ChatGPT klar | Joakim ja | Claude inlagt |
 |---|---|:---:|:---:|:---:|
-| T01 | FISK, HAV, BLÄCKFISK (prov på stilen) | ☐ | ☐ | ☐ |
-| T02 | HEJ, HEJDÅ, SNÄLL, FÖRLÅT, JA | ☐ | ☐ | ☐ |
-| T03 | SJÖSTJÄRNA, SJÖHÄST, HAJ, VAL, BADA | ☐ | ☐ | ☐ |
+| T01 | FISK, HAV, BLÄCKFISK (prov på stilen) | ☑ | ☐ | ☐ |
+| T02 | HEJ, HEJDÅ, SNÄLL, FÖRLÅT, JA | ☑ | ☐ | ☐ |
+| T03 | SJÖSTJÄRNA, SJÖHÄST, HAJ, VAL, BADA | ☑ | ☐ | ☐ |
 | T04 | BÅT, FISKA, BRYGGA, ELEFANT, ZEBRA | ☐ | ☐ | ☐ |
 | T05 | KÄNGURU, GIRAFF, MÅNGA, TRE, FYRA | ☐ | ☐ | ☐ |
 | T06 | FEM, SEX, FÄRGER, RÖD, GUL | ☐ | ☐ | ☐ |
