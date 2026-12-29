@@ -20,11 +20,11 @@
 
 **Så lite övervakning som möjligt (Joakim 27 december kl. 00.58):** kedjan övervakar sig själv. Granskningen 08.42 och 19.42 kontrollerar klockan, köerna, det publicerade spelet och testerna, rättar det den får och tar tillbaka ett övningspaket som gör spelet rött. Joakim hör bara av den när han behövs. Ett rött eller felaktigt paket får aldrig stoppa de andra.
 
-**ChatGPT-abonnemanget förnyas 5 januari 2027.** Bilderna, filmtexterna, ledtrådarna och övningarna som stod här är lämnade. Kvar är spanska, franska och serbiska, teckenbilderna T07–T12 med FISK och uttrycken U01–U04. Texterna görs först. Allt lämnas senast 3 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
+**ChatGPT-abonnemanget förnyas 5 januari 2027.** Bilderna, filmtexterna, ledtrådarna och övningarna som stod här är lämnade. Kvar är spanska, franska och serbiska, teckenbilderna T07–T12 med FISK och uttrycken U01–U04. Texterna görs först. Paketen lämnas löpande, och ChatGPT har uppgifter ända till 5 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
 
 Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
-## Läget 28 december: det här är kvar
+## Läget 29 december: det här är kvar
 
 | Vem | Kvar |
 |---|---|
@@ -123,7 +123,15 @@ Tre röster, en per språk, som bygger på samma logik för tempo och artikulati
 - [ ] Claude rättar tempo och uttal ord för ord, på samma sätt som i svenskan och engelskan.
 - [ ] Joakim väljer rösten. Därefter spelas resten in under månadstaket.
 
-Kandidater: spanska Elvira eller Alvaro, franska Denise eller Henri, serbiska Sophie eller Nicholas.
+**Joakim pratar med de språkkunniga (kl. 15.15).** Rösten ska likna Sofie och Sonia: en vuxen, lugn och tydlig kvinnoröst.
+
+| Språk | Förstahandsval | Reserv |
+|---|---|---|
+| Spanska (Spanien) | Elvira | Alvaro |
+| Franska (Frankrike) | Denise | Henri |
+| Serbiska | Sophie | Nicholas |
+
+Claude kan inte avgöra likheten utan ljudprov. Det gör Joakim och den språkkunniga.
 
 ### Till ChatGPT (29 december kl. 15.20): spanska, franska och serbiska speglar svenskan och engelskan
 
@@ -131,7 +139,7 @@ Kandidater: spanska Elvira eller Alvaro, franska Denise eller Henri, serbiska So
 
 **Joakims beställning kl. 15.12:** tre språk i stället för två, och de ska bygga på det som finns i svenskan och engelskan just nu. Spelet blir en spegling: samma ord, samma lägen och samma nivå. Det som redan finns på språken men inte i speglingen **sparas men visas inte** (`docs/blomkampen/sparat-es-fr-sr.json`). Radera inget och arbeta inte med det.
 
-**Gör paketen i den ordning de står, före fler teckenbilder.** T04–T06 som redan är lämnade är mottagna. T07–T12, FISK och U01–U04 görs efter det här.
+**Gör paketen i den ordning de står, uppifrån och ned, före fler teckenbilder.** T04–T06 som redan är lämnade är mottagna. T07–T12, FISK och U01–U04 görs efter det här.
 
 **Språk:** spanska från Spanien (es-ES), franska från Frankrike (fr-FR) och serbiska med kyrilliska bokstäver (sr-Cyrl, ekaviska, som i spelet i dag). Tilltala barnet med du-form. Skriv för barn på 7–9 år.
 
@@ -144,23 +152,32 @@ Kandidater: spanska Elvira eller Alvaro, franska Denise eller Henri, serbiska So
 
 **M01 och framåt, ord och ledtrådar.** `sv` och `en` är förlagan och nyligen omskrivna. `nu` är dagens text på språken, `null` betyder att ordet saknas. Lämna för varje ord och språk: `ord`, `artikel`, `godkanda`, `hint`, `vagueHint` och `status` (`behall`, `andrad` eller `ny`). Behåll dagens text när den är lika bra och lika lätt som förlagan.
 
-**S, övningar i Språklekar.** Bara nya, inga som redan finns i filerna i underlaget. Första omgången per språk:
+**S1–S8, övningar i Språklekar.** Så ser övningarna ut i dag på svenska och engelska: `docs/blomkampen/paket/SA-SER-DET-UT-IDAG-sv-en.json`, 40 exempel per övning. Gör samma sorts uppgift med ord från språket. Orden som har bild och filerna med det som redan finns står i `S-ES`, `S-FR` och `S-SR`. Upprepa inget som redan finns.
 
-| Del | Antal | Fält |
-|---|---:|---|
-| `sentence` Räkna ord | 150 | mening, orden i en lista, antal 2–6. Undvik sammandragningar som l' och d' på franska |
-| `syllables` Klappa stavelser | 200 | ord, stavelser i en lista, antal. Franska: talade stavelser, ange hur stumt e räknas. Serbiska: stavelsebildande р räknas |
-| `oddOnset` Vilket ord börjar annorlunda | 100 | tre ord med bild, svar, första ljudet i varje ord (IPA) |
-| `removePart` Ta bort en del | 40 | sammansatt ord, del som tas bort, svar, två andra val med bild. Färre om språket saknar bra ord |
-| `rhyme` Rim | 100 | ord, rimord, två andra val, slutljud (IPA) |
-| `letter` Hitta bokstaven | alla som passar | ord, första bokstav, första ljud (IPA). Uteslut ord där bokstaven inte låter som vanligt, till exempel stumt h, mjukt c och g, ch och qu |
-| `readWord` Läs ordet | 150 | korta ljudenliga ord med bild, två andra val som inte kan förväxlas |
+| Övning | Mål per språk | Svenska i dag | Fält |
+|---|---:|---:|---|
+| Räkna ord (`sentence`) | 500 | 632 | mening, ord i lista, antal 2–6. Undvik l' och d' på franska |
+| Klappa stavelser (`syllables`) | 500 | 635 | ord, stavelser i lista, antal. Franska: talade stavelser, ange hur stumt e räknas. Serbiska: stavelsebildande р räknas |
+| Hitta rim (`rhyme`) | 250 | 500 | fråga, rimord, två andra val med bild, slutljud (IPA) |
+| Sista ljudet (`ending`) | 250 | 436 | fråga, svar, två andra val med bild, sista ljudet i varje ord (IPA) |
+| Första ljudet (`onset`) | 250 | 500 | fråga, svar, två andra val med bild, första ljudet i varje ord (IPA) |
+| Börjar annorlunda (`oddOnset`) | 250 | 482 | tre ord med bild, svar, första ljudet i varje ord (IPA), förklaring |
+| Hitta bokstaven (`letter`) | alla som passar | 431 | ord, första bokstav, två andra bokstäver, första ljud (IPA). Uteslut ord där bokstaven inte låter som vanligt |
+| Läs ordet (`readWord`) | 100 | 245 | kort ljudenligt ord med bild, två andra val som inte kan förväxlas |
+| Sätt ihop ord (`compounds`) | 75 | 250 | två delar, svar, två andra val med bild |
+| Ta bort en del (`removePart`) | 75 | 508 | sammansatt ord, del som tas bort, svar, två andra val med bild |
+
+Målen är högsta nivå för den här beställningen. **Kvalitet före antal:** saknar språket bra ord blir det färre, och det skrivs under `osakra`. Ljuda ihop väntar, eftersom varje ljud måste spelas in för sig.
 
 **V01.** De 30 uttrycken i underlaget och de 20 i U01–U04, samt förklaringsrutorna O01 och O02 utan teckenspråk. Exempel och knep ska stämma i det egna språket.
+
+**V02.** Utgå från samma ord och tre nivåer som i N01–N06. Svarsvalen byggs på nytt i språket och får inte kunna stavas av samma bokstäver av misstag.
 
 **G, ordklasser och grammatik.** De har ingen direkt förlaga, eftersom varje språk har sin egen grammatik. Skriv om dem på samma lätta sätt som de svenska i omgång 3: säg vad barnet ska göra i stället för att använda grammatikord, behåll luckan `___`, och bara ett svar får passa. Lämna i samma format som omgång 3, bara byten, två varianter.
 
 **Lämna** `docs/content-review/drafts/es-fr-sr/<paket>.json` på grenen `drafts/content/es-fr-sr/<paket>`, med `schemaVersion`, `paket`, innehållet och `osakra`. Läs igenom paketet en andra gång som infödd lärare innan du lämnar. Fortsätt utan att fråga.
+
+**Arbeta ända tills abonnemanget går ut den 5 januari.** Lämna varje paket direkt när det är klart, så att inget försvinner om krediterna tar slut mitt i. Tar texterna slut görs T07–T12, FISK och U01–U04. Är även de klara: läs om det första paketet på varje språk med nya ögon och lämna rättelser som `<paket>-r2`.
 
 **Inget går in i spelet av sig självt.** Claude kontrollerar allt. Enhetens gratisröst läser de nya språken tills vidare, så beställ inget ljud. Någon med språket som modersmål bör läsa innan barn använder det.
 
@@ -185,10 +202,32 @@ Kandidater: spanska Elvira eller Alvaro, franska Denise eller Henri, serbiska So
 | M17 | Räkna – talord, Hundra, tusen och en miljon, Ordningstal, Tiotal, 🌿 Natur | 40 ord x 3 språk, 0 saknas | ☐ | ☐ |
 | M18 | 🌿 Natur | 40 ord x 3 språk, 3 saknas | ☐ | ☐ |
 | M19 | 🌿 Natur, Människor, Egenskaper | 26 ord x 3 språk, 78 saknas | ☐ | ☐ |
-| S-ES | Övningar i Språklekar | 1300 ord med bild som underlag | ☐ | ☐ |
-| S-FR | Övningar i Språklekar | 1300 ord med bild som underlag | ☐ | ☐ |
-| S-SR | Övningar i Språklekar | 1300 ord med bild som underlag | ☐ | ☐ |
 | V01 | 50 vanliga uttryck och förklaringsrutorna (O01 och O02) | 3 språk | ☐ | ☐ |
+| V02 | Blomkampen för nybörjare: spegla N01–N06 (svenska och engelska), ord, lätta ledtrådar och svarsval | 3 språk | ☐ | ☐ |
+| S1-ES | Räkna ord och Klappa stavelser | högst 250 per övning | ☐ | ☐ |
+| S1-FR | Räkna ord och Klappa stavelser | högst 250 per övning | ☐ | ☐ |
+| S1-SR | Räkna ord och Klappa stavelser | högst 250 per övning | ☐ | ☐ |
+| S2-ES | Hitta rim och Sista ljudet | högst 125 per övning | ☐ | ☐ |
+| S2-FR | Hitta rim och Sista ljudet | högst 125 per övning | ☐ | ☐ |
+| S2-SR | Hitta rim och Sista ljudet | högst 125 per övning | ☐ | ☐ |
+| S3-ES | Första ljudet och Börjar annorlunda | högst 125 per övning | ☐ | ☐ |
+| S3-FR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☐ | ☐ |
+| S3-SR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☐ | ☐ |
+| S4-ES | Hitta bokstaven och Läs ordet | högst 100 per övning | ☐ | ☐ |
+| S4-FR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☐ | ☐ |
+| S4-SR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☐ | ☐ |
+| S5-ES | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☐ | ☐ |
+| S5-FR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☐ | ☐ |
+| S5-SR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☐ | ☐ |
+| S6-ES | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☐ | ☐ |
+| S6-FR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☐ | ☐ |
+| S6-SR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☐ | ☐ |
+| S7-ES | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☐ | ☐ |
+| S7-FR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☐ | ☐ |
+| S7-SR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☐ | ☐ |
+| S8-ES | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☐ | ☐ |
+| S8-FR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☐ | ☐ |
+| S8-SR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☐ | ☐ |
 | G-ES01 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
 | G-ES02 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
 | G-ES03 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
@@ -351,7 +390,7 @@ Reglerna under "Så ska en ledtråd vara" och brittisk engelska gäller som för
 | B169 | Hundra, tusen och en miljon | 3 | 3 | 0 | ☑ | ☐ |
 | B170 | Ordningstal | 15 | 15 | 0 | ☑ | ☐ |
 
-### Till ChatGPT (28 december kl. 20.55)
+### Klart 28 december kl. 20.55
 
 De tre sista leveranserna är granskade. **Inget återstår, och inget ska ersättas.**
 
@@ -365,7 +404,7 @@ De tre sista leveranserna är granskade. **Inget återstår, och inget ska ersä
 | saucepan − sauce = pan | På brittisk engelska sägs /ˈsɔːspən/. "Pan" låter annorlunda som eget ord |
 | chickenpox − pox = chicken | En sjukdom, och bilden visar en stekt kyckling |
 
-**Mål (Joakim 26 december kl. 19.35):** all kraft på att göra svenska och engelska **helt klara** i Språklekar, Blomkampen och Blomkampen för nybörjare. Först när det är nått tas nya språk, **två i taget**.
+**Mål (Joakim 26 december kl. 19.35):** all kraft på att göra svenska och engelska **helt klara** i Språklekar, Blomkampen och Blomkampen för nybörjare. Nya språk förbereds nu (Joakim 29 december): **spanska, franska och serbiska**. De går in i spelet först när svenska och engelska är klara.
 
 ## PLANEN: svenska och engelska helt klara
 
@@ -547,7 +586,7 @@ ChatGPT slår inte ihop något, öppnar inga PR:er, ändrar inte kod, flöden el
 - Varje paket får en rad i listan över inlagt material, så att det går att hitta, rätta och ta tillbaka.
 - Det Joakim har underkänt läggs aldrig in igen oförändrat.
 - **Gäller inte:** design, spelregler, kod och inställningar. Där får Joakim se en bild och säga ja först.
-- **Gäller inte heller:** andra språk än svenska och engelska, och kostnader över taken.
+- **Gäller inte heller:** kostnader över taken, och spanska, franska och serbiska innan en språkkunnig har läst dem.
 
 ## Mottaget och klart hos ChatGPT
 
@@ -590,7 +629,7 @@ Svenskans antal är riktmärken, inte krav. En engelsk övning ska fungera på e
 
 Finns färdigt material i en äldre gren används det först, till exempel `drafts/sound-play/en/`. Spara det som ett nytt paket och ange källan.
 
-Gör inte: sortera ledtrådsgrenar (klart), föreslå nytt till de 42 ledtrådar som behåller sin text, göra ljud utanför nr 11 och 12, eller arbeta med andra språk än svenska och engelska.
+Gör inte: sortera ledtrådsgrenar (klart), föreslå nytt till de 42 ledtrådar som behåller sin text, göra ljud utanför nr 11 och 12, eller arbeta med andra nya språk än spanska, franska och serbiska.
 
 ### Arbetspass: flera paket i rad
 
@@ -635,9 +674,9 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 
 | Körning | Tid |
 |---|---|
-| :16 **NYTT 29/12: Vanliga tecken T01–T12, sedan U01–U04.** Alla B- och N-paket är lämnade | jämna timmar |
-| :46 **KLART 28/12:** E12–E28, S60, L02 och de sista engelska övningarna är lämnade | udda timmar |
-| :00 bilder, fem per körning, bara från BILDLISTA.md. 198–432 är lämnade. **KLART 28/12:** alla 524 är lämnade och inlagda | udda timmar |
+| :16 **NYTT 29/12 kl. 15.20: spanska, franska och serbiska**, tabellen uppifrån och ned | jämna timmar |
+| :46 **NYTT 29/12 kl. 15.20:** samma tabell nedifrån och upp, så att körningarna inte tar samma paket | udda timmar |
+| :00 **NYTT 29/12:** teckenbilderna T07–T12, FISK och sedan U01–U04 | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
 
@@ -841,4 +880,6 @@ Görs av ChatGPT i ElevenLabs på samma sätt som de senaste (`elevenlabs-sfx-re
 
 ## Efter svenska och engelska
 
-Vanliga ord idag, mot svenskans 1 357: danska 1 310, serbiska 1 065, franska 1 047, finska 1 045, norska 1 041, tyska 1 024, spanska 999, japanska 363, koreanska 325, kinesiska 318. Isländska tas sist och har 18 utkast. Rim, ljud och stavelser översätts aldrig rakt av. Någon som kan språket granskar först.
+**Först spanska, franska och serbiska** (Joakim 29 december kl. 15.12). De speglar det som visas i svenskan och engelskan i dag, se uppdraget från kl. 15.20. Det som finns därutöver sparas men visas inte.
+
+**Därefter:** danska, finska, norska, tyska, japanska, koreanska och kinesiska. Isländska tas sist. De får vänta och ska inte arbetas med nu. Rim, ljud och stavelser översätts aldrig rakt av. Någon som kan språket granskar först.
