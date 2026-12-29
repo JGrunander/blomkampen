@@ -21,6 +21,13 @@ const VOICES = {
   sofie: { locale: 'sv-SE', name: 'sv-SE-SofieNeural', rate: '-10%' },
   mattias: { locale: 'sv-SE', name: 'sv-SE-MattiasNeural', rate: '-10%' },
   sonia: { locale: 'en-GB', name: 'en-GB-SoniaNeural', rate: '-35%' },
+  // Trial voices for the next languages (owner's request 29 December 2026), each at two tempos.
+  elvira: { locale: 'es-ES', name: 'es-ES-ElviraNeural', rate: '-10%' },
+  'elvira-lugn': { locale: 'es-ES', name: 'es-ES-ElviraNeural', rate: '-20%' },
+  denise: { locale: 'fr-FR', name: 'fr-FR-DeniseNeural', rate: '-10%' },
+  'denise-lugn': { locale: 'fr-FR', name: 'fr-FR-DeniseNeural', rate: '-20%' },
+  sophie: { locale: 'sr-RS', name: 'sr-RS-SophieNeural', rate: '-10%' },
+  'sophie-lugn': { locale: 'sr-RS', name: 'sr-RS-SophieNeural', rate: '-20%' },
 };
 const demand = (ok, message) => { if (!ok) throw Error(message); };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
