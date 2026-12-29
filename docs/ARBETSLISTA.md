@@ -29,7 +29,7 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 | Vem | Kvar |
 |---|---|
 | **ChatGPT** | **Följ "Kö för ChatGPT till 5 januari" här nedanför. Den gäller före alla äldre ordningar i filen.** Vanliga tecken i den bestämda modellen och uttrycken, se "Till ChatGPT (29 december kl. 10.55)". Omgång 3 (B101–B170) är lämnad och kontrollerad: 70 av 70. Allt annat är lämnat och ska inte göras om |
-| **Claude** | 145 omskrivna ledtrådar (C10). Röst till Nybörjare (#950). Röst till resten av ledtrådarna. Ljuda ihop: svenska har 14 av 50 |
+| **Claude** | Rätta det som E-paketen hittar och kontrollera F-paketen. Ljuda ihop: svenska har 14 av 50 |
 | **Joakim** | Lyssna på provet med bokstavsljud. Lyssna på raketen i Vad är det som låter? Den är i spelet |
 
 ### Dubbelkoll mellan Claude och ChatGPT (Joakim 29 december kl. 18.26 och 18.28)
@@ -803,7 +803,7 @@ Claude gör själv **Hitta bokstaven**, **Läs ordet** (nya övningar, Joakims j
 | C5 | Paketfiler för B001–086 och N01–N06 | KLART 26/12 |
 | C6 | Bestämma hur svenska Ljuda ihop ska läsas | ☐ |
 | C7 | Automatisk mottagare för övningar och ord | Övningar KLART. Ord läggs in för hand |
-| C10 | Lägga in de sista omskrivna ledtrådarna från B- och N-paketen. De är lämnade men ligger inte i spelet. Antalet står som "kvar" i tabellerna | ☐ |
+| C10 | De sista omskrivna ledtrådarna från första omgången. Ersatta av omgång 3, där alla ledtrådar lästes om (#978 och #981). Nybörjarorden kontrolleras i E-paketen | KLART 29/12 |
 | C8 | Röst till allt nytt, högst 300 kr i månaden | Från 1 januari, ungefär två månader |
 | C9 | Slutkontroll av varje kategori: stickprov och provspelning | ☐ |
 
