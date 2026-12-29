@@ -2654,12 +2654,17 @@ button.round-graphite:hover { background: #373841; color: white; }
    centerline and dedicate the freed lower area to larger touch keys. The
    The target is 75% of the existing sm/md slot dimensions (48×56 / 56×64 at 16px rem). */
 .word-game-shell[data-sign-tablet-layout] .sign-flower-row.sign-flower-row {
-  display:flex;
+  /* The answer stands in the exact middle of the page, with the hand and the flower
+     equally far out on each side (owner decision 29 December). */
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
   align-items:center;
-  justify-content:center;
-  width:100%;
-  gap:clamp(48px,10.2vw,116px);
+  justify-items:center;
+  width:fit-content;
+  max-width:100%;
+  gap:clamp(40px,8.6vw,100px);
   margin-block:auto;
+  margin-inline:auto;
 }
 .word-game-shell[data-sign-tablet-layout] .sign-character.sign-character { margin-inline:0; }
 /* The flower is drawn in the middle half of its own box. Take away the empty
