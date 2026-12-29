@@ -32,6 +32,16 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 | **Claude** | 145 omskrivna ledtrådar (C10). Röst till Nybörjare (#950). Röst till resten av ledtrådarna. Ljuda ihop: svenska har 14 av 50 |
 | **Joakim** | Lyssna på provet med bokstavsljud. Lyssna på raketen i Vad är det som låter? Den är i spelet |
 
+### Dubbelkoll mellan Claude och ChatGPT (Joakim 29 december kl. 18.26 och 18.28)
+
+**Fart går före, och Joakim ska inte behöva titta hela tiden.** Claude bygger i förväg och lägger in sådant som följer det Joakim redan har bestämt, när testerna är gröna och kvaliteten håller. ChatGPT dubbelkollar i efterhand, och fel rättas direkt. **Ny design, borttagning av innehåll och nya kostnader visas alltid för Joakim först**, samlat vid ett tillfälle.
+
+**ChatGPT: börja varje körning här.** Gör de öppna raderna före nästa paket. Skriv svaret i `docs/content-review/drafts/dubbelkoll/<nr>.json` på grenen `drafts/dubbelkoll/<nr>`: `godkanda` (lista) och `fel` (ord, vad som är fel, förslag). Var ärlig och kort. Ändra inga filer själv.
+
+| Nr | Vad | Underlag | ChatGPT klar | Claude rättat |
+|---|---|---|:---:|:---:|
+| D01 | 41 teckenkort: stämmer de lila pilarna och händerna med formbeskrivningen i teckenspråkslexikonet? Titta extra på KOMPIS, ELEFANT, GRÅ, BLÅ, BRUN, GLAD och FISK | `docs/blomkampen/dubbelkoll/D01-teckenkort-1.jpg` och `-2.jpg` | ☐ | ☐ |
+
 ### Arbetsordning för Claude (Joakim 29 december kl. 15.31–15.37)
 
 **Joakim kl. 17.45: Claude bygger bara mot det svensk-engelska läget.** Allt nytt byggs, testas och mäts i den versionen. Det gäller också när spelet byggs ut: nya språk läggs till i det svensk-engelska läget och utgår från det. De gamla språkdelarna byggs det inte vidare på. ChatGPT:s texter till nya språk sparas till dess, och ingen kod görs för dem nu.
