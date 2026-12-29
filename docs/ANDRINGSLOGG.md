@@ -14,6 +14,8 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 29/12 | 2 306 omskrivna ledtrådar | #978, #981, #987 | i spelet | ja (19.52) | 29/12 |
 | 29/12 | Tolv förklaringsrutor (O02) | #1000 | i spelet | ja (19.55) | 29/12 |
 | 29/12 | 20 nya vanliga uttryck (U01–U04) | #1000 | i spelet | delvis | 29/12 |
-| 29/12 | KOMPIS: fel handform, tas bort tills bilden är omritad | #1002 | testas | nej | 29/12 |
+| 29/12 | KOMPIS: fel handform, tas bort tills bilden är omritad | #1002 | i spelet | nej | 29/12 |
 | 29/12 | Vanliga tecken: förslag på nya pilar, nya kort (HJÄLP, GRÖN, LILA) och omritning av BÅT, VIT, ORANGE, ROSA och HÄST. Arket ligger i `andringar/2026-12-30-tecken` | – | väntar på hans svar, han tittar 30/12 på datorn | nej | 29/12 |
-| 29/12 | Förklaringarna: lättare engelska om handalfabetet, nya exempel på sista ljudet (bil – sol, katt – hatt) | #1002 | testas | nej | |
+| 29/12 | Förklaringarna: lättare engelska om handalfabetet, nya exempel på sista ljudet (bil – sol, katt – hatt) | #1002 | i spelet | nej | |
+| 29/12 | Vanliga tecken: bara 30 tydliga visas, 27 göms tills bilden är omritad | #1005 | testas | delvis (han beslutade kl. 20.46, har inte sett listan på ord) | |
+| 29/12 | Röst till de 20 nya uttrycken och de tolv förklaringarna beställd (11 451 tecken) | #1004 | testas | nej | |
