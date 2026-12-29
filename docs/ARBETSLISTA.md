@@ -107,18 +107,18 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 | F18 | What is left?, del 3 | 53 | ☑ | ☑ |
 | F19 | What is left?, del 4 | 53 | ☑ | ☑ |
 | F20 | What is left?, del 5 | 53 | ☑ | ☑ |
-| F21 | Which letter does the word start with?, del 1 | 57 | ☐ | ☐ |
-| F22 | Which letter does the word start with?, del 2 | 57 | ☐ | ☐ |
-| F23 | Read the word, del 1 | 45 | ☐ | ☐ |
-| F24 | Read the word, del 2 | 45 | ☐ | ☐ |
+| F21 | Which letter does the word start with?, del 1 | 57 | ☑ | ☑ |
+| F22 | Which letter does the word start with?, del 2 | 57 | ☑ | ☑ |
+| F23 | Read the word, del 1 | 45 | ☑ | ☑ |
+| F24 | Read the word, del 2 | 45 | ☑ | ☑ |
 
 **J, de två målen som inte är nådda.** Bara text, inget ljud. Lämna på samma sätt som F.
 
 | Paket | Innehåll | Mål | ChatGPT klar | Claude kontrollerat |
 |---|---|---:|:---:|:---:|
-| J01 | Ljuda ihop, svenska: 36 korta ljudenliga ord med bild (2–4 ljud), ljuden i ordning med IPA, två andra val med bild. De 14 som finns: `src/content/soundPlayAdaptive.ts` | 36 | ☐ | ☐ |
-| J02 | Ljuda ihop, engelska: samma sak, brittiskt uttal | 50 | ☐ | ☐ |
-| J03 | Vad är det som låter?: 20 förslag på nya ljud som barn känner igen direkt och som inte liknar de 89 som finns (`src/content/objectSoundPlay.ts` och `objectSoundAdditions.json`). Skriv ordet på svenska och engelska, hur ljudet låter och vad det kan förväxlas med. Joakim väljer 11 | 20 | ☐ | ☐ |
+| J01 | Ljuda ihop, svenska: 36 korta ljudenliga ord med bild (2–4 ljud), ljuden i ordning med IPA, två andra val med bild. De 14 som finns: `src/content/soundPlayAdaptive.ts` | 36 | ☑ | ☐ |
+| J02 | Ljuda ihop, engelska: samma sak, brittiskt uttal | 50 | ☑ | ☐ |
+| J03 | Vad är det som låter?: 20 förslag på nya ljud som barn känner igen direkt och som inte liknar de 89 som finns (`src/content/objectSoundPlay.ts` och `objectSoundAdditions.json`). Skriv ordet på svenska och engelska, hur ljudet låter och vad det kan förväxlas med. Joakim väljer 11 | 20 | ☑ | ☐ |
 
 **T15–T22, tecken som ska bli tydligare.** De här tecknen är gömda i spelet, eftersom stegen ser nästan lika ut eller rörelsen är svår att se. Reglerna för T01–T13 gäller, med tre tillägg: **handen ska flyttas tydligt mellan stegen**, flickan vrids lite åt sidan när handen förs framåt, och kontakt med ansikte eller kropp ska synas. Slå upp varje tecken i lexikonet på nytt. Kan ett tecken inte bli tydligt i två eller tre bilder: rita det inte, skriv det under `osakra`. Inget av dem går in i spelet förrän Joakim har sett det.
 
@@ -146,27 +146,27 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 
 | Paket | Övning | Antal | ChatGPT klar | Claude rättat |
 |---|---|---:|:---:|:---:|
-| E001 | Hitta rim, svenska | 80 | ☐ | ☐ |
-| E002 | Hitta rim, svenska | 80 | ☐ | ☐ |
-| E003 | Hitta rim, svenska | 80 | ☐ | ☐ |
-| E004 | Hitta rim, svenska | 80 | ☐ | ☐ |
-| E005 | Hitta rim, svenska | 80 | ☐ | ☐ |
-| E006 | Hitta rim, svenska | 80 | ☐ | ☐ |
-| E007 | Hitta rim, svenska | 20 | ☐ | ☐ |
-| E008 | Hitta rim, engelska | 80 | ☐ | ☐ |
-| E009 | Hitta rim, engelska | 80 | ☐ | ☐ |
-| E010 | Hitta rim, engelska | 80 | ☐ | ☐ |
-| E011 | Hitta rim, engelska | 10 | ☐ | ☐ |
-| E012 | Sista ljudet, svenska | 80 | ☐ | ☐ |
-| E013 | Sista ljudet, svenska | 80 | ☐ | ☐ |
-| E014 | Sista ljudet, svenska | 80 | ☐ | ☐ |
-| E015 | Sista ljudet, svenska | 80 | ☐ | ☐ |
-| E016 | Sista ljudet, svenska | 80 | ☐ | ☐ |
-| E017 | Sista ljudet, svenska | 36 | ☐ | ☐ |
-| E018 | Sista ljudet, engelska | 80 | ☐ | ☐ |
-| E019 | Sista ljudet, engelska | 80 | ☐ | ☐ |
-| E020 | Sista ljudet, engelska | 80 | ☐ | ☐ |
-| E021 | Sista ljudet, engelska | 10 | ☐ | ☐ |
+| E001 | Hitta rim, svenska | 80 | ☑ | ☐ |
+| E002 | Hitta rim, svenska | 80 | ☑ | ☐ |
+| E003 | Hitta rim, svenska | 80 | ☑ | ☐ |
+| E004 | Hitta rim, svenska | 80 | ☑ | ☐ |
+| E005 | Hitta rim, svenska | 80 | ☑ | ☐ |
+| E006 | Hitta rim, svenska | 80 | ☑ | ☐ |
+| E007 | Hitta rim, svenska | 20 | ☑ | ☐ |
+| E008 | Hitta rim, engelska | 80 | ☑ | ☐ |
+| E009 | Hitta rim, engelska | 80 | ☑ | ☐ |
+| E010 | Hitta rim, engelska | 80 | ☑ | ☐ |
+| E011 | Hitta rim, engelska | 10 | ☑ | ☐ |
+| E012 | Sista ljudet, svenska | 80 | ☑ | ☐ |
+| E013 | Sista ljudet, svenska | 80 | ☑ | ☐ |
+| E014 | Sista ljudet, svenska | 80 | ☑ | ☐ |
+| E015 | Sista ljudet, svenska | 80 | ☑ | ☐ |
+| E016 | Sista ljudet, svenska | 80 | ☑ | ☐ |
+| E017 | Sista ljudet, svenska | 36 | ☑ | ☐ |
+| E018 | Sista ljudet, engelska | 80 | ☑ | ☐ |
+| E019 | Sista ljudet, engelska | 80 | ☑ | ☐ |
+| E020 | Sista ljudet, engelska | 80 | ☑ | ☐ |
+| E021 | Sista ljudet, engelska | 10 | ☑ | ☐ |
 | E022 | Första ljudet, svenska | 80 | ☐ | ☐ |
 | E023 | Första ljudet, svenska | 80 | ☐ | ☐ |
 | E024 | Första ljudet, svenska | 80 | ☐ | ☐ |
