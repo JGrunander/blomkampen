@@ -53,6 +53,8 @@ function scoreVoice(voice: SpeechSynthesisVoice, langTags: readonly string[]): n
   return score;
 }
 
+/** A phone sometimes accepts a text and never starts to read it. Then it gets one more try. */
+export const SPEECH_START_LIMIT = 2500;
 let speechRequestId = 0;
 export type SpeechResult = "spoken" | "cancelled" | "unavailable" | "error";
 let finishActiveSpeech: ((result: SpeechResult) => void) | undefined;
@@ -157,7 +159,9 @@ export async function speakText(
   if (requestId !== speechRequestId || isAudioMuted()) return "cancelled";
 
   const voice = getBestVoice(language, text);
-  if (!voice) {
+  // Some phones never tell which voices they have, but still read when they are told the language.
+  const unknownVoices = !voice && window.speechSynthesis.getVoices().length === 0;
+  if (!voice && !unknownVoices) {
     // Inform about the missing voice without intercepting the game keyboard.
     // This passive notice has no action button; it remains visible and announced.
     // Never shown to the child: the missing voice belongs to the device, not to the exercise.
@@ -166,26 +170,30 @@ export async function speakText(
 
   return new Promise<SpeechResult>((resolve) => {
     const finish = (result: SpeechResult) => {
+      clearTimeout(waiting);
       if (finishActiveSpeech === finish) finishActiveSpeech = undefined;
       resolve(result);
     };
+    let waiting: ReturnType<typeof setTimeout> | undefined;
     finishActiveSpeech = finish;
-    const startVoice = (selectedVoice: SpeechSynthesisVoice, retried = false) => {
-    const utterance = new SpeechSynthesisUtterance(/^\p{Lu}$/u.test(text.trim()) ? text.trim().toLocaleLowerCase(selectedVoice.lang || undefined) : text);
-    let started = false;
-    utterance.onstart = () => { started = true; };
-    utterance.voice = selectedVoice;
-    utterance.lang = selectedVoice.lang;
+    const startVoice = (selectedVoice: SpeechSynthesisVoice | null, retried = false) => {
+    const lang = selectedVoice?.lang || getLangTag(language);
+    const utterance = new SpeechSynthesisUtterance(/^\p{Lu}$/u.test(text.trim()) ? text.trim().toLocaleLowerCase(lang) : text);
+    let started = false, replaced = false;
+    utterance.onstart = () => { started = true; clearTimeout(waiting); };
+    if (selectedVoice) utterance.voice = selectedVoice;
+    utterance.lang = lang;
     utterance.rate = (options?.rate ?? 0.85) * speechSpeedFactor();
     utterance.pitch = options?.pitch ?? 1;
     utterance.volume = options?.volume ?? 1;
 
-    utterance.onend = () => finish("spoken");
+    utterance.onend = () => { if (!replaced) finish("spoken"); };
     utterance.onerror = (event) => {
+      if (replaced) return;
       if (requestId !== speechRequestId || isAudioMuted()) { finish("cancelled"); return; }
       // Retry once with another matching voice only if no speech has begun.
       if (!started && !retried && ["network", "voice-unavailable", "synthesis-unavailable", "synthesis-failed"].includes(event.error)) {
-        const fallback = getBestVoice(language, text, [selectedVoice]);
+        const fallback = getBestVoice(language, text, selectedVoice ? [selectedVoice] : []);
         if (fallback) { startVoice(fallback, true); return; }
       }
       finish(event.error === "canceled" || event.error === "interrupted" ? "cancelled" : "error");
@@ -199,6 +207,15 @@ export async function speakText(
       }
       try {
         window.speechSynthesis.speak(utterance);
+        waiting = setTimeout(() => {
+          if (started || requestId !== speechRequestId) return;
+          if (window.speechSynthesis.speaking) return;
+          if (retried) { finish("error"); return; }
+          replaced = true;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.resume?.();
+          startVoice(getBestVoice(language, text, selectedVoice ? [selectedVoice] : []) ?? getBestVoice(language, text), true);
+        }, SPEECH_START_LIMIT);
       } catch {
         finish("error");
       }
