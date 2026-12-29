@@ -26,7 +26,7 @@ function audit(){
  // A Danish word may use the clue of its own Swedish or English counterpart. When that clue was read again
  // and replaced, the review file with the text before and after is the source.
  const counterpart=new Map();
- for(const name of ['clue-review-words-20261228.json','british-answer-words.json']){
+ for(const name of ['clue-review-words-20261228.json','british-answer-words.json','clue-review-round3-20261229.json']){
   const source='content/source/'+name;if(!fs.existsSync(path.join(root,source)))continue;
   const data=read(source);
   for(const row of data.clues??data){const own=bank.entries.find(e=>e.entryId===row.entryId);if(own)counterpart.set(own.conceptId+'|'+own.language+'|'+hash(own),{source,location:row.entryId});}

@@ -1,6 +1,7 @@
 const assert=require('node:assert/strict');
 const {loadTS}=require('./content-tools.cjs');
 const {definiteNounMeaningAnchor}=require('./icelandic-ordinary-source-adapter.cjs');
+const {wasReplaced}=require('./icelandic-source-01.cjs');
 const {exerciseHint}=loadTS('src/content/exercises.ts');
 const definiteNounNumbers = new Map([['noun-definite-singular', 'singular'], ['noun-definite-plural', 'plural']]);
 function compileGrammar(source,vocabulary,bank){
@@ -52,8 +53,10 @@ function compileGrammar(source,vocabulary,bank){
    const expectedAnchor = definiteNounNumber
     ? definiteNounMeaningAnchor(parent, locale)
     : swedishBookGift ? 'En present.' : fragment;
-   assert.equal(row.reusedSemanticFragments[locale], expectedAnchor);
-   assert(row.pairs[locale].vagueHint.includes(expectedAnchor),'Missing meaning anchor');
+   // A clue that was read again and replaced later leaves the older, still correct text here.
+   const savedAnchor = row.reusedSemanticFragments[locale];
+   if (!['sv', 'en'].includes(locale) || !wasReplaced(bank, locale, savedAnchor, expectedAnchor)) assert.equal(savedAnchor, expectedAnchor);
+   assert(row.pairs[locale].vagueHint.includes(savedAnchor),'Missing meaning anchor');
   }
   const translations=Object.fromEntries(Object.entries(row.pairs).filter(([locale])=>locale!=='is'));
   const entry={entryId:row.entryId,conceptId:parent.conceptId,language:'is',categoryIds:[...parent.categoryIds],displayWord:row.displayWord,acceptedAnswers:[...row.acceptedAnswers],partOfSpeech:row.partOfSpeech,...row.target,...(row.partOfSpeech==='noun'?{grammaticalGender:parent.grammaticalGender}:{}),exerciseType:'grammar-completion',exerciseKey:row.entryId,exercisePrompt:row.context,hint:row.pairs.is.hint,vagueHint:row.pairs.is.vagueHint,hintTranslations:translations,inputAlphabetId:'is',difficulty:row.level,reviewStatus:'draft',learningGoals:[]};

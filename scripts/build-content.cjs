@@ -198,6 +198,14 @@ applyPublishedClueRevisions(bank, launchClueRevisions, equivalentEntry);
 applyReadClues(bank, require('../content/source/clue-review-words-20261228.json'));
 applyReadClues(bank, require('../content/source/clue-review-grammar-20261228.json'));
 applyBritishWords(bank, require('../content/source/british-answer-words.json'));
+// Round 3, 29 December 2026: ChatGPT and Claude each suggested easier texts and the best one was chosen.
+applyReadClues(bank, require('../content/source/clue-review-round3-20261229.json'));
+// The clue card showed and read the internal names of the three English compound categories.
+for(const [key,name] of [['OpenCompounds','Open compounds'],['HyphenatedCompounds','Hyphenated compounds'],['ClosedCompounds','Closed compounds']]){
+ const category=bank.categories.find(item=>item.filterKey===key);
+ if(!category)throw Error('Missing compound category: '+key);
+ category.labels.sv=name;category.labels.en=category.labels.en.replace(key,name);
+}
 console.log('Swedish and English words share '+shareReadClues(bank, sameExercise)+' more read clue pairs');
 assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.

@@ -2,12 +2,13 @@ import words from '../../content/source/clue-review-words-20261228.json';
 import british from '../../content/source/british-answer-words.json';
 import grammar from '../../content/source/clue-review-grammar-20261228.json';
 import {formatEntryHint} from '@/content/hintOrthography';
+import round3 from '../../content/source/clue-review-round3-20261229.json';
 import type {ContentEntry} from '@/content/validation';
 
 type Field='hint'|'vagueHint';
 type Row={entryId:string;field:string;previous:string;reviewed:string};
 // In the order the build applies them: a later file starts from the text of an earlier one.
-const reviews=[words,grammar,british.clues] as Row[][];
+const reviews=[words,grammar,british.clues,round3] as Row[][];
 const rows=reviews.map(list=>new Map(list.map(row=>[row.entryId+':'+row.field,row])));
 const answers=new Map(british.words.map(row=>[row.entryId,row]));
 
