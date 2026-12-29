@@ -41,6 +41,7 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 | Nr | Vad | Underlag | ChatGPT klar | Claude rättat |
 |---|---|---|:---:|:---:|
 | D01 | 41 teckenkort: stämmer de lila pilarna och händerna med formbeskrivningen i teckenspråkslexikonet? Titta extra på KOMPIS, ELEFANT, GRÅ, BLÅ, BRUN, GLAD och FISK | `docs/blomkampen/dubbelkoll/D01-teckenkort-1.jpg` och `-2.jpg` | ☐ | ☐ |
+| D02 | De tolv förklaringarna och de 20 nya uttrycken så som de går in i spelet: språk, exempel och vilka bilder som kan förväxlas | `src/content/playTopicCards.ts` och `src/content/commonExpressions.ts` på grenen `innehall/fler-forklaringar-20261229` | ☐ | ☐ |
 
 ### Arbetsordning för Claude (Joakim 29 december kl. 15.31–15.37)
 
@@ -50,8 +51,8 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 - [ ] **1. Rösterna klara (#993).** 255 färdiga inspelningar kopplas in och 2 281 nya beställs (180 661 tecken). Därefter kopplas de in och räknas på nytt. Målet är 100 % av de synliga ledtrådarna före 5 januari.
 - [x] **2. Förklaringsrutorna (#989), nio teckenkort (#990) och Hitta bokstaven (#991).**
-- [ ] **3. O02, tolv fler förklaringar:** bygg, visa Joakim, spela in.
-- [ ] **4. Teckenbilderna:** 41 kort av T04–T13 godkända kl. 18.25 och på väg in. Kvar: T14 och uttrycken U01–U04.
+- [ ] **3. O02, tolv fler förklaringar, och uttrycken U01–U04:** byggda (#1000), testas. Spelas in när de är inlagda.
+- [ ] **4. Teckenbilderna:** 41 kort av T04–T13 är inlagda (#999). Kvar: T14 (HJÄLP, GRÖN, LILA) och Ö.
 - [x] **5. Gör spelet mer kompakt (#995, inlagt 18.27).** 438 äldre bilder i PNG (153 MB) sparas om till cirka 16 MB med samma utseende. Silhuetterna är 111 MB av dem. **Joakims ja kl. 17.56 (#995).** Babblarnas bilder och de två kartorna tas bort, de ska inte vara med. Redan gjort: ungefär fyra inspelningar i varje ljudfil.
 - [ ] **6. Färre och snabbare tester**, så att GitHub kan stängas utan stora kostnader.
 - [ ] **7. Först när svenska och engelska är helt klart:** spanska, franska och serbiska, byggda i det svensk-engelska läget.
@@ -133,7 +134,7 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 | T11 | NYA: SKOLA, LÄRARE, BOK, HUS, MAT, VATTEN, HJÄLP | ☑ | ☐ | ☐ |
 | T12 | NYA: ÄTA, DRICKA, SOVA, LEKA, GLAD, LEDSEN, NEJ | ☑ | ☐ | ☐ |
 | T13 | GÖRS OM: FISK, FISKA, KÄNGURU, GUL | ☑ | ☐ | ☐ |
-| T14 | GÖRS OM: HJÄLP bild 2 (handflatorna ska vara uppåt), GRÖN, LILA | ☐ | ☐ | ☐ |
+| T14 | GÖRS OM: HJÄLP bild 2 (handflatorna ska vara uppåt), GRÖN, LILA | ☑ | ☐ | ☐ |
 
 **Uppslagna i lexikonet av Claude** (https://teckensprakslexikon.su.se/ord/ + numret): HEJ 00032 (flat hand vid pannan som förs framåt och utåt, alltså inte en vinkning), HEJDÅ 11736 eller 11770, SNÄLL 05061 eller 01090, FÖRLÅT 10053, HAV 04748, BLÄCKFISK 12062 (sprethand nedåtvänd som förs åt höger och uppåt medan fingrarna böjs), SJÖHÄST 07562, HAJ 08214 eller 12401, ELEFANT 01374, ZEBRA 01661, RÖD 02751. **SJÖSTJÄRNA finns inte i lexikonet.** Rita den inte, skriv vad du hittar under `osakra`. Slå upp de andra själv.
 
@@ -235,15 +236,15 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 
 | Paket | Innehåll | Mängd | ChatGPT klar | Claude kontrollerat |
 |---|---|---|:---:|:---:|
-| M01 | 🐾 Djur | 40 ord x 3 språk, 0 saknas | ☐ | ☐ |
-| M02 | 🐾 Djur, 🍎 Mat | 40 ord x 3 språk, 45 saknas | ☐ | ☐ |
-| M03 | 🍎 Mat | 40 ord x 3 språk, 0 saknas | ☐ | ☐ |
-| M04 | 🍎 Mat, Ord och uttryck | 40 ord x 3 språk, 33 saknas | ☐ | ☐ |
-| M05 | Ord och uttryck, 👨‍👩‍👧‍👦 Familj, 🎨 Färger | 40 ord x 3 språk, 0 saknas | ☐ | ☐ |
-| M06 | 🎨 Färger, 🏃 Handlingar | 40 ord x 3 språk, 0 saknas | ☐ | ☐ |
-| M07 | 🏃 Handlingar, 🏠 Hemma | 40 ord x 3 språk, 33 saknas | ☐ | ☐ |
-| M08 | 🏠 Hemma, 🎉 Högtider | 40 ord x 3 språk, 66 saknas | ☐ | ☐ |
-| M09 | 🎉 Högtider, 👗 Kläder | 40 ord x 3 språk, 1 saknas | ☐ | ☐ |
+| M01 | 🐾 Djur | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
+| M02 | 🐾 Djur, 🍎 Mat | 40 ord x 3 språk, 45 saknas | ☑ | ☐ |
+| M03 | 🍎 Mat | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
+| M04 | 🍎 Mat, Ord och uttryck | 40 ord x 3 språk, 33 saknas | ☑ | ☐ |
+| M05 | Ord och uttryck, 👨‍👩‍👧‍👦 Familj, 🎨 Färger | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
+| M06 | 🎨 Färger, 🏃 Handlingar | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
+| M07 | 🏃 Handlingar, 🏠 Hemma | 40 ord x 3 språk, 33 saknas | ☑ | ☐ |
+| M08 | 🏠 Hemma, 🎉 Högtider | 40 ord x 3 språk, 66 saknas | ☑ | ☐ |
+| M09 | 🎉 Högtider, 👗 Kläder | 40 ord x 3 språk, 1 saknas | ☑ | ☐ |
 | M10 | 👗 Kläder, 👋 Kroppen | 40 ord x 3 språk, 3 saknas | ☐ | ☐ |
 | M11 | 👋 Kroppen, 😊 Känslor, 🎯 Saker | 40 ord x 3 språk, 7 saknas | ☐ | ☐ |
 | M12 | 🎯 Saker | 40 ord x 3 språk, 0 saknas | ☐ | ☐ |
@@ -332,10 +333,10 @@ I dag finns 30 uttryck. De här gör det till 50. Rita en bild till varje i samm
 
 | Paket | Svenska = brittisk engelska | ChatGPT klar | Joakim ja | Claude inlagt |
 |---|---|:---:|:---:|:---:|
-| U01 | Vad heter du? = What's your name? · Hur mår du? = How are you? · Jag mår bra. = I'm fine. · Välkommen! = Welcome! · Vi ses i morgon! = See you tomorrow! | ☐ | ☐ | ☐ |
-| U02 | Kan jag få vatten? = Can I have some water? · Kan du säga det igen? = Can you say that again? · Prata långsammare, tack. = Please speak more slowly. · Jag vet inte. = I don't know. · Var är min väska? = Where's my bag? | ☐ | ☐ | ☐ |
-| U03 | Det gör ont. = It hurts. · Jag är rädd. = I'm scared. · Jag är arg. = I'm angry. · Jag är klar. = I've finished. · Jag tycker om det. = I like it. | ☐ | ☐ | ☐ |
-| U04 | Ska vi leka? = Shall we play? · Det är min tur. = It's my turn. · Det är din tur. = It's your turn. · Var försiktig! = Be careful! · Ingen fara! = Don't worry! | ☐ | ☐ | ☐ |
+| U01 | Vad heter du? = What's your name? · Hur mår du? = How are you? · Jag mår bra. = I'm fine. · Välkommen! = Welcome! · Vi ses i morgon! = See you tomorrow! | ☑ | ☐ | ☐ |
+| U02 | Kan jag få vatten? = Can I have some water? · Kan du säga det igen? = Can you say that again? · Prata långsammare, tack. = Please speak more slowly. · Jag vet inte. = I don't know. · Var är min väska? = Where's my bag? | ☑ | ☐ | ☐ |
+| U03 | Det gör ont. = It hurts. · Jag är rädd. = I'm scared. · Jag är arg. = I'm angry. · Jag är klar. = I've finished. · Jag tycker om det. = I like it. | ☑ | ☐ | ☐ |
+| U04 | Ska vi leka? = Shall we play? · Det är min tur. = It's my turn. · Det är din tur. = It's your turn. · Var försiktig! = Be careful! · Ingen fara! = Don't worry! | ☑ | ☐ | ☐ |
 
 ### Klart 29 december: omgång 3, alla ledtrådar en gång till
 
