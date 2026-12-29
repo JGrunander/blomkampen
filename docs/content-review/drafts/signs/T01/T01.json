@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "paket": "T01",
-  "status": "stilprov-vantar-pa-claudes-formgranskning-och-joakims-ja",
+  "status": "stil-godkand-vantar-pa-claudes-formgranskning-och-anpassning-till-pilstandard",
   "activationApproved": false,
   "modellbilder": [
     "src/assets/teckensprak/tack-trimmad.png",
@@ -18,15 +18,30 @@
       "steg": [
         {
           "fil": "fisk-1.png",
-          "visar": "Handen börjar framför kroppen med fingrarna riktade framåt."
+          "visar": "Handen börjar framför kroppen med fingrarna riktade framåt.",
+          "rorelse": {
+            "riktning": "framåt från tecknaren; handen vrids kring längdriktningen",
+            "form": "rak framåtrörelse med växlande vridning",
+            "upprepas": true
+          }
         },
         {
           "fil": "fisk-2.png",
-          "visar": "Handen vrids nedåt kring sin längdriktning, utan att fingrarna säras."
+          "visar": "Handen vrids nedåt kring sin längdriktning, utan att fingrarna säras.",
+          "rorelse": {
+            "riktning": "framåt, med växlande vridning nedåt och uppåt",
+            "form": "rak framåtrörelse med växlande vridning",
+            "upprepas": true
+          }
         },
         {
           "fil": "fisk-3.png",
-          "visar": "Handen förs längre fram och vrids tillbaka uppåt."
+          "visar": "Handen förs längre fram och vrids tillbaka uppåt.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
         }
       ],
       "granskning": "Stilprov. Kontrollera särskilt att perspektivet i steg 3 inte överdriver handens storlek och att handformen förstås som flat, inte knuten eller tummen upp."
@@ -40,11 +55,21 @@
       "steg": [
         {
           "fil": "hav-1.png",
-          "visar": "Vinklad högerhand vid hakan."
+          "visar": "Vinklad högerhand vid hakan.",
+          "rorelse": {
+            "riktning": "framåt från tecknarens haka",
+            "form": "rak",
+            "upprepas": false
+          }
         },
         {
           "fil": "hav-2.png",
-          "visar": "Samma handform har förts ut från hakan."
+          "visar": "Samma handform har förts ut från hakan.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
         }
       ],
       "granskning": "Kontrollera vinkelhanden och att andra steget tydligt är framåt, inte nedåt."
@@ -58,15 +83,30 @@
       "steg": [
         {
           "fil": "blackfisk-1.png",
-          "visar": "Spretande hand framför bröstet, riktad åt tecknarens vänster."
+          "visar": "Spretande hand framför bröstet, riktad åt tecknarens vänster.",
+          "rorelse": {
+            "riktning": "åt tecknarens höger och uppåt samtidigt som fingrarna böjs",
+            "form": "böjd; riktningen måste formgranskas",
+            "upprepas": true
+          }
         },
         {
           "fil": "blackfisk-2.png",
-          "visar": "Handen flyttas mot tecknarens högra sida och uppåt, fingrarna böjs."
+          "visar": "Handen flyttas mot tecknarens högra sida och uppåt, fingrarna böjs.",
+          "rorelse": {
+            "riktning": "fortsatt åt tecknarens höger och uppåt; fingrarna böjs upprepade gånger",
+            "form": "böjd; riktningen måste formgranskas",
+            "upprepas": true
+          }
         },
         {
           "fil": "blackfisk-3.png",
-          "visar": "Handen avslutar närmare höger axel med böjda fingrar."
+          "visar": "Handen avslutar närmare höger axel med böjda fingrar.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
         }
       ],
       "granskning": "Stilprov. Kontrollera tumläge, nedåtvänd handflata och att fingrarnas upprepade böjning är tydlig."
@@ -98,5 +138,17 @@
       "hav-2.png": "2e6e3a9427b7764191f12969ec1bac8ebacfa09703b6d35fa470c112532b9d48"
     }
   },
-  "notering": "AI-genererade originalillustrationer med Blomkampens egna mallbilder; lexikonets film och formbeskrivning användes endast för saklig referens. Inga lexikonbilder är kopierade. Ingen publicering i spelet eller ljudbeställning."
+  "notering": "AI-genererade originalillustrationer med Blomkampens egna mallbilder; lexikonets film och formbeskrivning användes endast för saklig referens. Inga lexikonbilder är kopierade. Ingen publicering i spelet eller ljudbeställning.",
+  "stilgodkannande": {
+    "godkant": true,
+    "datum": "2026-12-29",
+    "godkantAv": "Joakim",
+    "exaktSvar": "Det är perfekt",
+    "omfattning": "Designprov med blå stegnummer, cirka 25 % större lila mellanpilar, lokal rörelsepil intill hand och befintligt förstoringsglas. Ej godkännande av handform, rörelseriktning eller publicering."
+  },
+  "pilstandard": {
+    "kalla": "docs/ARBETSLISTA.md på nav/arbetslista, 29 december kl. 12.30",
+    "ansvar": "Claude ritar alla pilar. ChatGPT lämnar rena stegbilder med rörelser beskrivna per steg.",
+    "status": "T01-pilotens fisk-2.png och blackfisk-2.png har ännu inritade rörelsepilar; de ska tas bort innan Claude monterar kortet. Övriga stegbilder har inga pilar."
+  }
 }
