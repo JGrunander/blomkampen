@@ -1,11 +1,15 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const {auditBank,entrySignature}=require('./audit-existing-content.cjs');
+const round3=require('../content/source/clue-review-round3-20261229.json');
 function inspect(bank,baseline,expansion){
  const ids=new Map(bank.entries.map(e=>[e.entryId,e]));assert.equal(ids.size,bank.entries.length,'Duplicate entry ID');
  for(const {entryId,reviewed} of require('../content/source/launch-sv-clue-revisions.json')){
   const entry=ids.get(entryId);
-  assert.deepEqual({hint:entry?.hint,vagueHint:entry?.vagueHint},reviewed,'Missing reviewed launch clue pair '+entryId);
+  // The review of 29 December 2026 may replace exactly these texts, never any others.
+  const current={...reviewed};
+  for(const row of round3)if(row.entryId===entryId&&current[row.field]===row.previous)current[row.field]=row.reviewed;
+  assert.deepEqual({hint:entry?.hint,vagueHint:entry?.vagueHint},current,'Missing reviewed launch clue pair '+entryId);
  }
  const audit=auditBank(bank,[],baseline);
  for(const k of ['missingClueLookups','unresolvedLevelConflicts'])assert.equal(audit.summary[k],0,k);

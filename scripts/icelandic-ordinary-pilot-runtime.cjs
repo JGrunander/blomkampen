@@ -57,6 +57,7 @@ const sources = ['01', '02', '03', '04', '06', '07', '08', '09', '11', '14', '15
   rows: adaptIcelandicOrdinarySourceRows(require('../content/source/icelandic-252.json').rows),
 }, reviewedSchoolTechnologySource, reviewedHomeEntrySource, reviewedHomeFixtureSource, reviewedDoorPartsSource, reviewedShoeRackSource, reviewedCoatRackSource, reviewedPlumAndGarlicSource);
 
+const round3 = require('../content/source/clue-review-round3-20261229.json');
 function addReviewedSwedishPeerEntries(catalogue) {
   const approvals = new Map(Object.entries(linkedEntries.swedishLinks).map(([sourceId, decision]) => [decision.targetEntryId, {sourceId, decision}]));
   const sourceRows = new Map(sources.flatMap(source => source.rows.map(row => [row.entryId, row])));
@@ -85,7 +86,10 @@ function addReviewedSwedishPeerEntries(catalogue) {
           && peer.language === language
           // Swedish words show the English clue that was read for the English word itself (28 December 2026).
           && (language === 'en' || peer.hint === clue.hint && peer.vagueHint === clue.vagueHint))));
-      assert.deepEqual({...current, hintTranslations: {...storedOnPeer, ...current.hintTranslations}}, published);
+      // The review of 29 December 2026 may have replaced exactly the clue saved here.
+      const read = {...published};
+      for (const clue of round3) if (clue.entryId === entry.entryId && read[clue.field] === clue.previous) read[clue.field] = clue.reviewed;
+      assert.deepEqual({...current, hintTranslations: {...storedOnPeer, ...current.hintTranslations}}, read);
       continue;
     }
     const duplicate = catalogue.entries.some(peer => peer.language === 'sv' && peer.exerciseType === 'vocabulary'
