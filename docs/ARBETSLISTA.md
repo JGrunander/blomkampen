@@ -75,28 +75,38 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 
 **F, lika många på engelska (Joakim 29 december kl. 23.49).** Engelskan ska ha lika många övningar som svenskan, och det görs före de andra språken. Läs först vad som finns i E-paketen för samma övning, så att inget upprepas. Samma fält och regler som i E-paketen. Bara vanliga ord som barn på 7–9 år känner till, brittisk engelska, och svar och val ska ha en bild som redan finns i spelet (`src/content/soundPlayPictureBank.ts` på `main`). Bara ett val får vara rätt efter ljud. **Kvalitet före antal:** tar bra ord slut blir det färre, och det skrivs under `osakra` med antalet som saknas. Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/en-ovningar/<nr>`.
 
+**Läget 30 december kl. 00.35 (Claude):** F01–F20 är lästa. 619 övningar är inlämnade i #1011, 5 är underkända och resten stoppades av kontrollerna. Gör inte om dem. Till F21–F24 och J:
+
+- **Bilden måste vara kopplad till ordet i just den övningen.** Dessa ord stoppades oftast och ska inte användas som svar eller val: apple, rice, cheese, hat, water, hand, plate, glove, peach, milkshake, goldfish, hairbrush.
+- **Bilden ska visa samma betydelse.** Inte mus i mousemat eller penna i playpen.
+- **Ljuden ska vara tydligt olika.** Inte sh mot ch, som i fish och church.
+- **Ta bort en del:** bara ord som skrivs ihop. Alarm clock och back door går inte.
+- **Brittiska ord:** kennel, inte doghouse.
+
+**Ordningen (Joakim 30 december): svenska och engelska blir helt klara först, med kvalitet före antal. Därefter franska, som Joakims mamma granskar.** Spanska och serbiska kommer efter det.
+
 | Paket | Innehåll | Mål | ChatGPT klar | Claude kontrollerat |
 |---|---|---:|:---:|:---:|
-| F01 | What rhymes with?, del 1 | 63 | ☐ | ☐ |
-| F02 | What rhymes with?, del 2 | 63 | ☐ | ☐ |
-| F03 | What rhymes with?, del 3 | 62 | ☐ | ☐ |
-| F04 | What rhymes with?, del 4 | 62 | ☐ | ☐ |
-| F05 | Which ends with the same sound?, del 1 | 62 | ☐ | ☐ |
-| F06 | Which ends with the same sound?, del 2 | 62 | ☐ | ☐ |
-| F07 | Which ends with the same sound?, del 3 | 62 | ☐ | ☐ |
-| F08 | Which starts with the same sound?, del 1 | 50 | ☐ | ☐ |
-| F09 | Which starts with the same sound?, del 2 | 50 | ☐ | ☐ |
-| F10 | Which starts with the same sound?, del 3 | 50 | ☐ | ☐ |
-| F11 | Which starts with the same sound?, del 4 | 50 | ☐ | ☐ |
-| F12 | Which starts differently?, del 1 | 61 | ☐ | ☐ |
-| F13 | Which starts differently?, del 2 | 61 | ☐ | ☐ |
-| F14 | What do the words make together?, del 1 | 50 | ☐ | ☐ |
-| F15 | What do the words make together?, del 2 | 50 | ☐ | ☐ |
-| F16 | What is left?, del 1 | 54 | ☐ | ☐ |
-| F17 | What is left?, del 2 | 54 | ☐ | ☐ |
-| F18 | What is left?, del 3 | 53 | ☐ | ☐ |
-| F19 | What is left?, del 4 | 53 | ☐ | ☐ |
-| F20 | What is left?, del 5 | 53 | ☐ | ☐ |
+| F01 | What rhymes with?, del 1 | 63 | ☑ | ☑ |
+| F02 | What rhymes with?, del 2 | 63 | ☑ | ☑ |
+| F03 | What rhymes with?, del 3 | 62 | ☑ | ☑ |
+| F04 | What rhymes with?, del 4 | 62 | ☑ | ☑ |
+| F05 | Which ends with the same sound?, del 1 | 62 | ☑ | ☑ |
+| F06 | Which ends with the same sound?, del 2 | 62 | ☑ | ☑ |
+| F07 | Which ends with the same sound?, del 3 | 62 | ☑ | ☑ |
+| F08 | Which starts with the same sound?, del 1 | 50 | ☑ | ☑ |
+| F09 | Which starts with the same sound?, del 2 | 50 | ☑ | ☑ |
+| F10 | Which starts with the same sound?, del 3 | 50 | ☑ | ☑ |
+| F11 | Which starts with the same sound?, del 4 | 50 | ☑ | ☑ |
+| F12 | Which starts differently?, del 1 | 61 | ☑ | ☑ |
+| F13 | Which starts differently?, del 2 | 61 | ☑ | ☑ |
+| F14 | What do the words make together?, del 1 | 50 | ☑ | ☑ |
+| F15 | What do the words make together?, del 2 | 50 | ☑ | ☑ |
+| F16 | What is left?, del 1 | 54 | ☑ | ☑ |
+| F17 | What is left?, del 2 | 54 | ☑ | ☑ |
+| F18 | What is left?, del 3 | 53 | ☑ | ☑ |
+| F19 | What is left?, del 4 | 53 | ☑ | ☑ |
+| F20 | What is left?, del 5 | 53 | ☑ | ☑ |
 | F21 | Which letter does the word start with?, del 1 | 57 | ☐ | ☐ |
 | F22 | Which letter does the word start with?, del 2 | 57 | ☐ | ☐ |
 | F23 | Read the word, del 1 | 45 | ☐ | ☐ |
