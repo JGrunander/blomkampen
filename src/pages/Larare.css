@@ -55,6 +55,8 @@
 
 .teacher-words li { display: grid; grid-template-columns: 10rem 1fr auto; align-items: start; gap: .4rem 1rem; padding: .9rem 0; border-top: 2px solid #f3ecfb; }
 .teacher-words li:first-child { border-top: 0; }
+/* The chosen clue is the most important text of the row (the owner's choice A, 29 December 2026). */
+.teacher-words .teacher-clue > p { font-size: 1.25rem; font-weight: 800; line-height: 1.35; color: #2e0658; }
 .teacher-words li > strong { padding-top: .3rem; font-size: 1.2rem; overflow-wrap: anywhere; }
 .teacher-clue { min-width: 0; }
 .teacher-clue p { margin-top: .35rem; overflow-wrap: anywhere; }
