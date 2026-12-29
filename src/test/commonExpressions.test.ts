@@ -3,8 +3,8 @@ import { expressionAnswerLanguage, commonExpressions, expressionGroups, expressi
 import { playableSoundRounds } from "@/content/playableSoundRounds";
 
 it("has thirty phrases of its own, each in both languages and in one group", () => {
-  expect(commonExpressions).toHaveLength(30);
-  for (const key of ["id", "sv", "en"] as const) expect(new Set(commonExpressions.map(phrase => phrase[key])).size).toBe(30);
+  expect(commonExpressions).toHaveLength(50);
+  for (const key of ["id", "sv", "en"] as const) expect(new Set(commonExpressions.map(phrase => phrase[key])).size).toBe(50);
   for (const phrase of commonExpressions) expect(expressionGroups.some(group => group.id === phrase.group)).toBe(true);
 });
 

@@ -35,3 +35,11 @@ test('orders clues after the exercises, in orders of at most a thousand', () => 
 test('stops when the game has room for no more files', () => {
   assert.equal(plan({ ...base, room: 2 }).orders.flatMap(order => order.clips).length, 2);
 });
+
+test('a text that is also a clue may have numbers and quotation marks', () => {
+  const text = 'Ett ord i matematiken för till exempel 3 eller 25.';
+  const facts = { sv: [text, 'Räkna 4 katter.'], en: [], clues: { sv: [text], en: [] } };
+  const result = plan({ facts, recorded: new Set(), ordered: new Set(), budget: 1000 });
+  assert.deepEqual(result.orders[0].clips.map(clip => clip.text), [text]);
+  assert.deepEqual(result.skipped, ['sv: Räkna 4 katter.']);
+});

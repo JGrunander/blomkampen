@@ -1,4 +1,5 @@
-import type { WordClass } from "@/utils/wordClassHelper";
+import { getWordClassLabel, type WordClass } from "@/utils/wordClassHelper";
+import { isPlayTopic, playTopicCards, type PlayTopic } from "./playTopicCards";
 import type { SpokenPart } from "@/utils/spokenClue";
 
 /**
@@ -186,8 +187,11 @@ const cards: Record<"sv" | "en", Partial<Record<WordClass, WordClassCard>>> = {
   },
 };
 
-export const wordClassCard = (wordClass: WordClass, language: string): WordClassCard | undefined =>
-  language === "sv" || language === "en" ? cards[language][wordClass] : undefined;
+export type ExplanationKey = WordClass | PlayTopic;
+export const wordClassCard = (key: ExplanationKey, language: string): WordClassCard | undefined =>
+  language !== "sv" && language !== "en" ? undefined : isPlayTopic(key) ? playTopicCards[language][key] : cards[language][key];
+export const explanationTitle = (key: ExplanationKey, language: string): string =>
+  isPlayTopic(key) ? playTopicCards[language === "sv" ? "sv" : "en"][key].title : getWordClassLabel(key, language as Parameters<typeof getWordClassLabel>[1]);
 
 /** The card part by part, so that every sentence is recorded once and each language has its own voice. */
 export const spokenWordClassCard = (label: string, card: WordClassCard, language: string): SpokenPart[] => [
@@ -200,10 +204,10 @@ export const wordClassesWithCard = (language: "sv" | "en") => Object.keys(cards[
 
 // Each explanation comes by itself only the first time it is needed (owner request 29 December 2026).
 const SEEN = "blomkampen.wordClassSeen";
-export function wordClassSeen(wordClass: WordClass): boolean {
+export function wordClassSeen(wordClass: ExplanationKey): boolean {
   try { return (localStorage.getItem(SEEN) ?? "").split(",").includes(wordClass); } catch { return false; }
 }
-export function rememberWordClass(wordClass: WordClass): void {
+export function rememberWordClass(wordClass: ExplanationKey): void {
   try {
     const seen = new Set((localStorage.getItem(SEEN) ?? "").split(",").filter(Boolean));
     localStorage.setItem(SEEN, [...seen.add(wordClass)].join(","));
