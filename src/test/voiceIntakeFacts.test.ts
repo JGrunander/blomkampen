@@ -38,8 +38,6 @@ export function spokenTexts(language: "sv" | "en"): string[] {
     add(questionForSoundRound(language, round, mode));
     add(round[0]);
   }
-  // The answers to Vanliga tecken are read aloud when they are solved.
-  if (language === "sv") for (const word of publishedWords("sv")) if (word.category === "Teckenspråk Vanliga") add(word.word.toLocaleLowerCase("sv"));
   // Vanliga uttryck is recorded before its pictures are finished.
   commonExpressions.forEach(phrase => add(phrase[language]));
   // Blomkampen för nybörjare: the clue and the word. Small letters, so that a short word is not spelled out.
