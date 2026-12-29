@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, it, vi } from "vitest";
 import Larare from "@/pages/Larare";
@@ -39,4 +39,12 @@ it("lets only Swedish and English be chosen when teacher mode is opened from the
 it("keeps every language outside the part for players", () => {
   open("/larare?lang=fr");
   expect(document.documentElement.lang).toBe("fr");
+});
+
+it("shares only the choices that belong to the Swedish and English part", async () => {
+  open("/larare?lang=sv&from=sv-en");
+  fireEvent.click(screen.getByRole("button", { name: "Välj övning" }));
+  const picker = await screen.findByRole("dialog");
+  expect(within(picker).getByRole("radio", { name: /Välj en kategori inom Alla ord/ })).toBeVisible();
+  expect(picker).not.toHaveTextContent(/Babblarna|Högskoleprovet|Slumpa/);
 });

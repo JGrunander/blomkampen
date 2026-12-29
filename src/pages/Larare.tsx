@@ -430,7 +430,7 @@ export default function Larare() {
                 <button type="button" className="teacher-button" onClick={() => setSharing(true)}>{say("Välj övning", "Choose an activity")}</button>
               </div>
             </div>
-            {sharing && <GameCategorySelector teacherShare={{ onClose: () => setSharing(false) }} language={exerciseLang} uiLanguage={ui}
+            {sharing && <GameCategorySelector reduced={launchEdition} teacherShare={{ onClose: () => setSharing(false) }} language={exerciseLang} uiLanguage={ui}
               sharePath={launchEdition ? LAUNCH_PATH : undefined} wordFilter={{ type: "all" }} onWordFilterChange={() => undefined}
               onSoundPlay={() => undefined} onSoundCategories={() => undefined} />}
             <div className="teacher-card">
