@@ -1644,7 +1644,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
 </div>
               <div data-game-settings-overlay className={mobileGameSettingsOpen ? "game-menu absolute left-1/2 top-full z-[80] mt-1 flex overflow-y-auto overscroll-contain -translate-x-1/2 flex-col items-stretch rounded-2xl border border-primary/20 bg-background shadow-xl" : "hidden"}>
               {mobileGameSettingsOpen && <div className="game-menu-language">
-                <LanguageFlagSelector launchEdition={launchEdition} label={teacherText(uiLanguage, "ui")} language={uiLanguage} onChange={changeMenuLanguage} />
+                <LanguageFlagSelector launchEdition={launchEdition} flagStyle="code" label={teacherText(uiLanguage, "ui")} language={uiLanguage} onChange={changeMenuLanguage} />
               </div>}
 {!sharedExercise && <GameCategorySelector
                 reduced={!!sharedEdition}
