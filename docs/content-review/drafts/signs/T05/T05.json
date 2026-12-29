@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "paket": "T05",
+  "status": "granskningsutkast-fyra-tecken-ett-osakert",
+  "kalla": "Svenskt teckenspråkslexikon, Stockholms universitet – egna formbeskrivningar; fotografierna endast kontrollerade som sakunderlag, inte använt bildmaterial.",
+  "base": "3ba72461e9e506bf9c71c7b1ed4443233116ada5",
+  "nav": "44fecd89d2013a39ae44a77cf61977d89abbebe3",
+  "modellbilder": [
+    "src/assets/teckensprak/tack-trimmad.png",
+    "public/sign-language/words/delfin.webp"
+  ],
+  "tecken": [
+    {
+      "ord": "GIRAFF",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/01386",
+      "film": "ej sedd",
+      "formbeskrivning": "Höger måtthand med ett mellanrum mellan tumme och pekfinger vänds åt tecknarens vänster, med handflatan mot kroppen. Handen förs från halsnivå upp längs ansiktet.",
+      "steg": [
+        {
+          "fil": "giraff-1.png",
+          "visar": "Höger måtthand vid halsen, öppning åt tecknarens vänster.",
+          "rorelse": {
+            "riktning": "uppåt framför ansiktet",
+            "form": "rak",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "giraff-2.png",
+          "visar": "Samma handform vid pannan.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "variantval": "01386 väljs framför den mindre vanliga 20485; måtthanden och höjdrörelsen är tydliga i två steg.",
+      "granskning": "Kontrollera handflatans exakta vinkel och fingrarnas böjning mot film."
+    },
+    {
+      "ord": "MÅNGA",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/01061",
+      "film": "ej sedd",
+      "formbeskrivning": "Båda sprethänderna hålls uppåtriktade, handflatorna mot kroppen och händerna intill varandra. För dem åt varsin sida samtidigt som fingrarna spelar.",
+      "steg": [
+        {
+          "fil": "manga-1.png",
+          "visar": "Spretande fingrar, händerna intill varandra vid övre bröstet.",
+          "rorelse": {
+            "riktning": "höger hand åt tecknarens höger, vänster hand åt tecknarens vänster; fingrarna spelar",
+            "form": "rak utåtgående rörelse med fingerspel",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "manga-2.png",
+          "visar": "Händerna isär, med bibehållen riktning och spridda fingrar.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Fingerspelet är rörelseinformation, inte en markerad pil eller flera extra fingrar i bilden."
+    },
+    {
+      "ord": "TRE",
+      "antalSteg": 1,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/11880",
+      "film": "ej sedd",
+      "formbeskrivning": "Höger W-hand hålls upprätt och stilla, med handflatan mot tecknaren. Pek-, lång- och ringfinger uppåt; tummen håller det böjda lillfingret.",
+      "steg": [
+        {
+          "fil": "tre-1.png",
+          "visar": "Tre utsträckta fingrar, handrygg mot betraktaren. Tumme och böjt lillfinger är naturligt dolda mot handflatan.",
+          "rorelse": {
+            "riktning": "stilla",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ]
+    },
+    {
+      "ord": "FYRA",
+      "antalSteg": 1,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/11881",
+      "film": "ej sedd",
+      "formbeskrivning": "Höger 4-hand hålls upprätt och stilla, med handflatan mot tecknaren. Fyra fingrar är sträckta och tummen är vikt in mot handflatan.",
+      "steg": [
+        {
+          "fil": "fyra-1.png",
+          "visar": "Fyra utsträckta fingrar, handrygg mot betraktaren, tummen naturligt dold mot handflatan.",
+          "rorelse": {
+            "riktning": "stilla",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ]
+    }
+  ],
+  "osakra": [
+    {
+      "ord": "KÄNGURU",
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00213",
+      "alternativ": "https://teckensprakslexikon.su.se/ord/18338",
+      "film": "ej sedd",
+      "orsak": "Vinkelhanden med samlade fingrar böjda vid knogarna och som slås framåt i en båge blev inte tillräckligt tydlig i provillustrationen. Ingen bild lämnas."
+    }
+  ],
+  "bildformat": {
+    "leverans": "1024 x 1024 PNG, indexerad 256-färgspalett, under 700 kB; originalpaneler på 887x887 (GIRAFF, MÅNGA, FYRA) och 1254x1254 (TRE) har omskalats med vit marginal.",
+    "oversikt": "T05-oversikt.png",
+    "sha256": {
+      "T05-oversikt.png": "fdb79a75f8e750e31252fb48da38220c57d28493df94c2f17c37794ac8253faf",
+      "fyra-1.png": "33fbb03831424532c841a5e8c5cb7ecfc2051ef4fbf448361423f83e3ffb5fbf",
+      "giraff-1.png": "1bc05f56eeccdfe742245aaefcae6fea9350b974be855080c26e2983b2540659",
+      "giraff-2.png": "197711f56cec5966d7d0edb1dcb7505b5bb779baeefc316780040a5e57c17c3a",
+      "manga-1.png": "7b522a92beaf074629d16f5b655afcb9b1c2050e7ebbf8a1343648909b3dadee",
+      "manga-2.png": "c4593108d419d0282bd1d03cc2b387697c7705474de3dcb43541ec36be6c081e",
+      "tre-1.png": "79ce22e541eb10bd7b7aa5083345c054338107466a3d22f4ff8203f33a9d3ad7"
+    },
+    "filstorlekByte": {
+      "T05-oversikt.png": 144507,
+      "fyra-1.png": 153961,
+      "giraff-1.png": 158262,
+      "giraff-2.png": 157700,
+      "manga-1.png": 169774,
+      "manga-2.png": 173354,
+      "tre-1.png": 170591
+    }
+  },
+  "notering": "Originalillustrationer från projektets mallar. Inga inritade pilar, nummer eller text. Samtliga bildförslag kräver Claudes kontroll mot lexikonets film före användning."
+}
