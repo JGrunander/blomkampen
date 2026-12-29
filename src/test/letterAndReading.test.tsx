@@ -71,7 +71,8 @@ describe("on the screen", () => {
     await act(async () => { vi.advanceTimersByTime(3000); });
     expect(said()).not.toContain(word);
   });
-  it("shows big and small letters, and reads the name of each letter", async () => {
+  // The name is kept so that results can be compared. Since 29 December 2026 each letter has a play button.
+  it("shows big and small letters, and no play button before the letter sounds are recorded", async () => {
     const { container } = render(<SwedishSoundPlay language="sv" trainingMode="letter" />);
     const cards = [...container.querySelectorAll(".sound-play-letter")].map(card => card.textContent!);
     expect(cards).toHaveLength(3);
