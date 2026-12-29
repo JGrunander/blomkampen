@@ -2502,11 +2502,12 @@ button.round-graphite:hover { background: #373841; color: white; }
   .word-game-shell button:not(.common-sign-card) > [data-sign-zoom-icon] svg { width: .94rem; height: .94rem; }
 }
 
-/* Size the card to the cropped TACK artwork. */
+/* Size the card to the cropped TACK artwork. The newer signs with two steps are a little wider. */
+.word-game-shell .sign-flower-row:has(.common-sign-card-image--wide) { --two-step-ratio: 1.73; }
 .word-game-shell .sign-flower-row.sign-flower-row:has(.common-sign-card-image--tack) {
   --tack-image-height: clamp(110px, 23dvh, 185px);
   --common-sign-flower-scale: .82;
-  grid-template-columns: minmax(0, calc(1.56 * var(--tack-image-height) + 20px))
+  grid-template-columns: minmax(0, calc(var(--two-step-ratio, 1.56) * var(--tack-image-height) + 20px))
     calc(192px * var(--common-sign-flower-scale));
   justify-content: center;
 }
@@ -2540,7 +2541,7 @@ button.round-graphite:hover { background: #373841; color: white; }
 }
 
 .word-game-shell .sign-flower-row:has(.common-sign-card-image--tack) {
-  --letter-hint-sign-width: calc(1.56 * var(--tack-image-height) + 20px);
+  --letter-hint-sign-width: calc(var(--two-step-ratio, 1.56) * var(--tack-image-height) + 20px);
 }
 
 @media (max-width: 767px) and (orientation: portrait) {
