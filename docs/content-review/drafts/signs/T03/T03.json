@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "paket": "T03",
+  "status": "utkast-tre-tecken-levererade-tva-osakra",
+  "activationApproved": false,
+  "modellbilder": [
+    "src/assets/teckensprak/tack-trimmad.png",
+    "public/sign-language/words/delfin.webp"
+  ],
+  "kalla": "Svenskt teckenspråkslexikon, Stockholms universitet",
+  "tecken": [
+    {
+      "ord": "HAJ",
+      "antalSteg": 3,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/12401",
+      "film": "ej sedd",
+      "variantval": "12401 är ett självständigt tecken, medan 08214 bokstaveras H-A-J; därför används 12401 för att öva vanliga tecken framför bokstavering.",
+      "formbeskrivning": "En öppen, samlad högerhand hålls med fingrarna upp och handflatan åt tecknarens vänster. För handen framåt och vrid den omväxlande framåt och inåt ett par gånger.",
+      "steg": [
+        {
+          "fil": "haj-1.png",
+          "visar": "Flat hand upprätt framför bröstet, handflatan mot tecknarens vänster.",
+          "rorelse": {
+            "riktning": "framåt från kroppen, med vridning så handflatan vänds framåt",
+            "form": "rak framåtrörelse plus vridning",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "haj-2.png",
+          "visar": "Handflatan vänd framåt.",
+          "rorelse": {
+            "riktning": "framåt från kroppen, med vridning så handflatan vänds inåt",
+            "form": "rak framåtrörelse plus vridning",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "haj-3.png",
+          "visar": "Handryggen mot betraktaren; handflatan in mot tecknaren.",
+          "rorelse": {
+            "riktning": "upprepa vridning framåt och inåt samtidigt som handen förs framåt",
+            "form": "rak framåtrörelse plus vridning",
+            "upprepas": true
+          }
+        }
+      ],
+      "granskning": "Verifiera rörelsens amplitud i film och att handens riktning framåt inte tolkas som vinkning."
+    },
+    {
+      "ord": "VAL",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/18342",
+      "film": "ej sedd",
+      "variantval": "Lexikonets djurbetydelse, engelska whale; inte val i betydelsen att välja.",
+      "formbeskrivning": "Högerhanden gör en rund O-form med fingrarna riktade uppåt och handflatan framåt. Handen vidrör hjässan under hela tecknet medan fingrarna öppnas till en sprethand.",
+      "steg": [
+        {
+          "fil": "val-1.png",
+          "visar": "Rund O-hand med handbasen i kontakt med hjässan.",
+          "rorelse": {
+            "riktning": "fingrarna öppnas uppåt och utåt i en sprethand; handen ligger kvar mot hjässan",
+            "form": "böjd fingeröppning",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "val-2.png",
+          "visar": "Fem utspärrade fingrar, fortfarande kontakt med hjässan.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ]
+    },
+    {
+      "ord": "BADA",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00529",
+      "film": "ej sedd",
+      "formbeskrivning": "Båda öppna händerna ligger med handflatorna inåt mot bröstet, fingrarna pekar mot varandra. Den ena handen ligger högre än den andra. Händerna rör sig upp och ned några gånger i fortsatt kontakt med bröstet.",
+      "steg": [
+        {
+          "fil": "bada-1.png",
+          "visar": "Höger hand över vänster, båda flata på bröstet.",
+          "rorelse": {
+            "riktning": "höger hand nedåt och vänster hand uppåt längs bröstet; båda behåller kontakt",
+            "form": "rak",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "bada-2.png",
+          "visar": "Vänster hand över höger, båda flata på bröstet.",
+          "rorelse": {
+            "riktning": "höger hand uppåt och vänster hand nedåt tillbaka; båda behåller kontakt",
+            "form": "rak",
+            "upprepas": true
+          }
+        }
+      ],
+      "granskning": "Kontrollera mot filmen om rörelsen sker med växelvis eller samtidig förflyttning; bilden visar växlande höjdlägen."
+    }
+  ],
+  "osakra": [
+    {
+      "ord": "SJÖSTJÄRNA",
+      "film": "ej sedd",
+      "orsak": "Ingen teckenpost i Svenskt teckenspråkslexikon enligt navet och ny sökning; ingen säker formbeskrivning. Ingen bild ritad."
+    },
+    {
+      "ord": "SJÖHÄST",
+      "lexikon": "https://teckensprakslexikon.su.se/ord/07562",
+      "film": "ej sedd",
+      "orsak": "Navet identifierar 07562, men både direktlänken och autoplay-länken gick inte att öppna, och sökningen gav ingen formbeskrivning för tecknet. Ingen bild ritad."
+    }
+  ],
+  "bildformat": {
+    "leverans": "1024 x 1024 PNG, indexerad 256-färgspalett, alla under 700 kB; originalpaneler 724x724 (HAJ 1–2), 1254x1254 (HAJ 3) och 887x887 (VAL, BADA) omskalade; vit marginal bevarad",
+    "oversikt": "T03-oversikt.png",
+    "sha256": {
+      "T03-oversikt.png": "8da1ffae280ff6533a94a239a7befc6f20057f40d2d9969652ba97651613fa8e",
+      "bada-1.png": "44ea33619aadef665730c682ba8bee1e0acad3f495cdbcf2d81bdd2b896b5bd8",
+      "bada-2.png": "93579a6aed08c8a528bc9ce55866d59556a4d68e8f4b78ced961c5f0274202c6",
+      "haj-1.png": "02483b241be978d7b1fd49be381e8f94d26ae0d27f6ea1bfb5cba06ce3be0c26",
+      "haj-2.png": "d8cf7832067a9acba777082cd65a5d0059e796da02f68e5a9d51713e9f80cc4f",
+      "haj-3.png": "a6f8dc394a9770d4e0b70462c0215a6d5ec934c15efc7fcbb881d56147640cff",
+      "val-1.png": "4089d9128e39c10421d7175309b1a6d5d67a571784db1174f8e3719e828cd7e9",
+      "val-2.png": "2fa93a2d421b828f6f1717b50b4b0c26306b0c2a4319110a11d685955eb9c5e1"
+    },
+    "filstorlekByte": {
+      "T03-oversikt.png": 133760,
+      "bada-1.png": 160803,
+      "bada-2.png": 162023,
+      "haj-1.png": 157679,
+      "haj-2.png": 159993,
+      "haj-3.png": 162192,
+      "val-1.png": 138343,
+      "val-2.png": 142219
+    }
+  },
+  "notering": "Originalbilder framställda med projektets egna mallar. Inga lexikonbilder kopierade, inga inritade pilar, ingen publicering och inget ljud. Claude måste kontrollera film och handformer före användning."
+}
