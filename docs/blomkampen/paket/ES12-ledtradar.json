@@ -1,0 +1,721 @@
+{
+ "paket": "ES12",
+ "sprak": "es",
+ "ord": [
+  {
+   "entryId": "core.bread.es",
+   "kategori": "food",
+   "ord": "pan",
+   "hint": "Un alimento hecho con masa que contiene harina y que a menudo se hornea.",
+   "vagueHint": "Se puede cortar en rebanadas para preparar bocadillos.",
+   "sv": {
+    "ord": "BRÖD",
+    "hint": "Något som bakas av deg och kan bli en limpa eller en fralla.",
+    "vagueHint": "Det kan skäras i skivor och användas till smörgåsar."
+   }
+  },
+  {
+   "entryId": "core.milk.es",
+   "kategori": "food",
+   "ord": "leche",
+   "hint": "Un líquido generalmente blanco que producen los mamíferos para sus crías y que también se bebe.",
+   "vagueHint": "Se puede echar sobre los cereales o usar para hacer queso.",
+   "sv": {
+    "ord": "MJÖLK",
+    "hint": "En vit dryck som bland annat kommer från kor.",
+    "vagueHint": "Du kan hälla den över flingorna eller ha den i ett glas."
+   }
+  },
+  {
+   "entryId": "core.cheese.es",
+   "kategori": "food",
+   "ord": "queso",
+   "hint": "Un alimento elaborado con leche que existe en muchas variedades.",
+   "vagueHint": "Se puede poner en un bocadillo o dejar que se derrita sobre una pizza.",
+   "sv": {
+    "ord": "OST",
+    "hint": "Mat gjord av mjölk som du kan ha i skivor på en macka.",
+    "vagueHint": "Det kan läggas på smörgåsen eller smälta på en pizza."
+   }
+  },
+  {
+   "entryId": "core.egg.es",
+   "kategori": "food",
+   "ord": "huevo",
+   "hint": "Lo que pone una gallina, con cáscara, yema y clara en su interior.",
+   "vagueHint": "Se puede cocer con cáscara o romper y cocinar en una sartén.",
+   "sv": {
+    "ord": "ÄGG",
+    "hint": "En höna lägger det. Det har skal och en gul del inuti.",
+    "vagueHint": "Det kan kokas i sitt skal eller knäckas i en stekpanna."
+   }
+  },
+  {
+   "entryId": "core.rice.es",
+   "kategori": "food",
+   "ord": "arroz",
+   "hint": "Granos de un cereal que suelen cocerse y servirse con una comida.",
+   "vagueHint": "Antes de cocinar, la cocinera mide los granos y los enjuaga antes de ponerlos en la olla.",
+   "sv": {
+    "ord": "RIS",
+    "hint": "Små korn från en växt. De kokas och äts ofta till en gryta.",
+    "vagueHint": "Det kan ligga runt gurka och fisk i en sushirulle."
+   }
+  },
+  {
+   "entryId": "core.soup.es",
+   "kategori": "food",
+   "ord": "sopa",
+   "hint": "Un plato líquido que suele tomarse con cuchara y puede servirse caliente o frío.",
+   "vagueHint": "En el cuento, al niño se le cae el pan en el cuenco y tiene que sacarlo con una cuchara.",
+   "sv": {
+    "ord": "SOPPA",
+    "hint": "En varm eller kall rätt som du äter med sked ur en skål.",
+    "vagueHint": "Du kan doppa brödet i den varma maten i skålen."
+   }
+  },
+  {
+   "entryId": "core.potato.es",
+   "kategori": "food",
+   "ord": "patata",
+   "hint": "Un tubérculo comestible que crece bajo tierra y se puede cocer o freír.",
+   "vagueHint": "Con él se puede hacer puré o preparar unas fritas.",
+   "sv": {
+    "ord": "POTATIS",
+    "hint": "En rund grönsak som växer i jorden och äts kokt eller stekt.",
+    "vagueHint": "Den används bland annat till mos och pommes frites."
+   }
+  },
+  {
+   "entryId": "core.carrot.es",
+   "kategori": "food",
+   "ord": "zanahoria",
+   "hint": "Hortaliza de raíz que suele ser naranja",
+   "vagueHint": "Se puede rallar para una ensalada o cortar en rodajas para un guiso.",
+   "sv": {
+    "ord": "MOROT",
+    "hint": "En lång orange grönsak som växer i jorden.",
+    "vagueHint": "En bit av den kan bli näsan på en snögubbe."
+   }
+  },
+  {
+   "entryId": "shared-game.strawberry.es",
+   "kategori": "food",
+   "ord": "Fresa",
+   "hint": "Fruta generalmente roja con pequeños puntos parecidos a semillas en la superficie.",
+   "vagueHint": "En la fiesta, la fruta roja ocupa un lugar encima de la nata blanca.",
+   "sv": {
+    "ord": "JORDGUBBE",
+    "hint": "Ett rött bär med små ljusa frön på utsidan.",
+    "vagueHint": "Den brukar ligga överst på en tårta med vispad grädde."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0101.es",
+   "kategori": "food",
+   "ord": "mantequilla",
+   "hint": "Grasa que se obtiene al batir la nata y se puede untar.",
+   "vagueHint": "Un trocito se derrite rápidamente sobre una tostada caliente.",
+   "sv": {
+    "ord": "SMÖR",
+    "hint": "Ett gult pålägg av grädde som du kan breda på en macka.",
+    "vagueHint": "En klick smälter snabbt på varmt rostat bröd."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0102.es",
+   "kategori": "food",
+   "ord": "mermelada",
+   "hint": "Preparación dulce de fruta cocida con azúcar para untar.",
+   "vagueHint": "Suele guardarse en un tarro y untarse sobre las tostadas del desayuno.",
+   "sv": {
+    "ord": "SYLT",
+    "hint": "En söt blandning av frukt eller bär som kokats med socker.",
+    "vagueHint": "Finns ofta i en burk och kan läggas på pannkakor eller rostat bröd."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0103.es",
+   "kategori": "food",
+   "ord": "carne",
+   "hint": "Parte comestible de un animal que se prepara como alimento.",
+   "vagueHint": "Se puede cortar en filetes, picar o cocinar lentamente en un guiso.",
+   "sv": {
+    "ord": "KÖTT",
+    "hint": "Mat från djur, till exempel gris, ko eller kyckling.",
+    "vagueHint": "Av det kan du göra biffar eller lägga bitar i en gryta."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0104.es",
+   "kategori": "food",
+   "ord": "pasta",
+   "hint": "Alimento de masa con formas como espaguetis o tubos, que se cuece en agua.",
+   "vagueHint": "En el restaurante, el comensal enrolla hebras largas en el tenedor antes del siguiente bocado con salsa.",
+   "sv": {
+    "ord": "PASTA",
+    "hint": "Mat som spaghetti och makaroner. Den kokas ofta i vatten.",
+    "vagueHint": "Vid bordet snurrar någon långa trådar runt gaffeln och doppar dem i såsen."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0105.es",
+   "kategori": "food",
+   "ord": "pera",
+   "hint": "Fruta jugosa, a menudo redonda abajo y más estrecha junto al tallo.",
+   "vagueHint": "Crece en un árbol y se puede comer fresca o cocinar en compota.",
+   "sv": {
+    "ord": "PÄRON",
+    "hint": "Saftig frukt som ofta är rund nedtill och smalare vid skaftet.",
+    "vagueHint": "Den växer på träd och är smal upptill och bred nertill."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0106.es",
+   "kategori": "food",
+   "ord": "uva",
+   "hint": "Fruta pequeña y jugosa que crece en racimos en una vid.",
+   "vagueHint": "Se puede comer fresca o secar para obtener una pasa.",
+   "sv": {
+    "ord": "DRUVA",
+    "hint": "En liten grön eller lila frukt som ofta sitter i en klase.",
+    "vagueHint": "Kan ätas färsk eller torkas till russin."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0107.es",
+   "kategori": "food",
+   "ord": "chocolate",
+   "hint": "Dulce hecho con cacao, a menudo en tabletas o trozos.",
+   "vagueHint": "Se puede partir una onza de una tableta y dejar que se derrita en la boca.",
+   "sv": {
+    "ord": "CHOKLAD",
+    "hint": "En sötsak som görs av kakao och ofta säljs som en platta med rutor.",
+    "vagueHint": "En tunn ruta kan brytas loss ur en större platta och smälta i munnen."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0108.es",
+   "kategori": "food",
+   "ord": "miel",
+   "hint": "Un alimento dulce que producen las abejas y almacenan en las celdas de los panales.",
+   "vagueHint": "Se puede añadir al yogur o usar para endulzar el té.",
+   "sv": {
+    "ord": "HONUNG",
+    "hint": "En söt klibbig mat som bin gör.",
+    "vagueHint": "Du kan hälla lite av den över yoghurt eller i te."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0111.es",
+   "kategori": "food",
+   "ord": "té",
+   "hint": "Bebida que se prepara dejando ciertas hojas en agua caliente.",
+   "vagueHint": "Una bolsita puede reposar en la taza antes de retirarla tirando del hilo.",
+   "sv": {
+    "ord": "TE",
+    "hint": "En dryck som görs genom att låta blad dra i varmt vatten.",
+    "vagueHint": "En liten påse kan ligga i koppen och lyftas med ett snöre."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0114.es",
+   "kategori": "food",
+   "ord": "yogur",
+   "hint": "Alimento de leche fermentada por bacterias, de sabor ligeramente ácido.",
+   "vagueHint": "Según su espesor, se puede tomar con cereales o beber en un vaso.",
+   "sv": {
+    "ord": "YOGHURT",
+    "hint": "Något tjockt gjort av mjölk som smakar lite syrligt och äts med sked.",
+    "vagueHint": "Du kan äta den med flingor eller frukt till frukost."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0115.es",
+   "kategori": "food",
+   "ord": "nuez",
+   "hint": "Fruto de cáscara dura cuyo interior tiene pliegues parecidos a un cerebro.",
+   "vagueHint": "El niño pone un pequeño mástil en media cáscara vacía y la convierte en un barquito de juguete.",
+   "sv": {
+    "ord": "VALNÖT",
+    "hint": "En veckad kärna som liknar en liten hjärna, inuti ett hårt skal.",
+    "vagueHint": "En tom skalhalva kan flyta som en liten båt."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0116.es",
+   "kategori": "food",
+   "ord": "almendra",
+   "hint": "Semilla comestible alargada, de piel marrón e interior claro.",
+   "vagueHint": "Se puede moler con azúcar para hacer mazapán o cortar en láminas para decorar pasteles.",
+   "sv": {
+    "ord": "MANDEL",
+    "hint": "En långsmal nöt med tunt brunt skal som är ljus inuti.",
+    "vagueHint": "Du kan blanda den med socker och göra marsipan till en tårta."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0119.es",
+   "kategori": "food",
+   "ord": "pepino",
+   "hint": "Hortaliza alargada y verde, crujiente y con mucha agua.",
+   "vagueHint": "Se suele cortar en rodajas verdes finas para ensaladas o bocadillos.",
+   "sv": {
+    "ord": "GURKA",
+    "hint": "En lång, grön grönsak med ljus insida och små mjuka frön.",
+    "vagueHint": "Skärs ofta i tunna gröna skivor till en sallad eller smörgås."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0120.es",
+   "kategori": "food",
+   "ord": "tomate",
+   "hint": "Fruto jugoso, a menudo rojo, usado en ensaladas y salsas.",
+   "vagueHint": "Se puede cocinar para hacer una salsa roja para la pasta.",
+   "sv": {
+    "ord": "TOMAT",
+    "hint": "En rund röd frukt som du ofta har i sallad eller på smörgås.",
+    "vagueHint": "Kan kokas till en röd sås som passar till pasta."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0121.es",
+   "kategori": "food",
+   "ord": "brócoli",
+   "hint": "Verdura verde con un tallo grueso y grupos compactos de pequeños capullos florales.",
+   "vagueHint": "Suele dividirse en ramitos parecidos a pequeños árboles antes de cocinarse al vapor.",
+   "sv": {
+    "ord": "BROCCOLI",
+    "hint": "En grön grönsak med tjock stam och många små gröna toppar.",
+    "vagueHint": "På tallriken ser bitarna ut som små gröna träd."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0130.es",
+   "kategori": "food",
+   "ord": "piña",
+   "hint": "Fruta tropical de cáscara rugosa y corona de hojas puntiagudas.",
+   "vagueHint": "Se puede cortar en rodajas con un hueco al quitar el centro más duro.",
+   "sv": {
+    "ord": "ANANAS",
+    "hint": "En frukt med hårt skal, gult inre och långa blad högst upp.",
+    "vagueHint": "Kan skäras i ringar när den hårdare mitten har tagits bort."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0131.es",
+   "kategori": "food",
+   "ord": "aguacate",
+   "hint": "Fruta de pulpa verdosa y cremosa con un hueso grande.",
+   "vagueHint": "Se puede machacar para preparar guacamole o untar sobre una tostada.",
+   "sv": {
+    "ord": "AVOKADO",
+    "hint": "En frukt som är mjuk och grön inuti, med en stor kärna.",
+    "vagueHint": "Du kan mosa det gröna inuti och breda på en macka."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0136.es",
+   "kategori": "food",
+   "ord": "melocotón",
+   "hint": "Fruta jugosa de piel aterciopelada y hueso duro.",
+   "vagueHint": "Su pulpa madura puede ser blanca o amarilla y rodea un hueso grande con surcos.",
+   "sv": {
+    "ord": "PERSIKA",
+    "hint": "En saftig, gulröd frukt med mjukt och lite ludet skal.",
+    "vagueHint": "Halvor av den säljs ibland på burk i söt saft."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0139.es",
+   "kategori": "food",
+   "ord": "kiwi",
+   "hint": "Una fruta pequeña de piel marrón, pulpa verde o amarilla y pequeñas semillas negras.",
+   "vagueHint": "Se puede cortar por la mitad y comer con una cuchara directamente de la piel.",
+   "sv": {
+    "ord": "KIWI",
+    "hint": "En liten frukt med brunt skal, grönt eller gult inre och svarta frön.",
+    "vagueHint": "Kan halveras och ätas med sked direkt ur skalet."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0141.es",
+   "kategori": "food",
+   "ord": "limón",
+   "hint": "Un cítrico de piel generalmente amarilla y zumo muy ácido.",
+   "vagueHint": "Una rodaja fina puede dar sabor al agua, y su zumo se puede exprimir sobre el pescado.",
+   "sv": {
+    "ord": "CITRON",
+    "hint": "En gul frukt med mycket sur saft.",
+    "vagueHint": "En tunn skiva kan läggas i vatten, och saften kan pressas över fisk."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0089.es",
+   "kategori": "food",
+   "ord": "helado",
+   "hint": "Postre dulce y congelado que se sirve en un cucurucho o una copa.",
+   "vagueHint": "Se puede servir en bolas, pero se derrite si se deja fuera del congelador.",
+   "sv": {
+    "ord": "GLASS",
+    "hint": "En fryst söt efterrätt som du kan äta ur strut eller skål.",
+    "vagueHint": "Den kan bli till en liten pöl om den lämnas framme."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0090.es",
+   "kategori": "food",
+   "ord": "pizza",
+   "hint": "Una base de masa horneada, a menudo cubierta de salsa de tomate y queso.",
+   "vagueHint": "Suele compartirse en porciones triangulares y llegar en una caja de cartón plana.",
+   "sv": {
+    "ord": "PIZZA",
+    "hint": "En platt maträtt av deg, ofta med tomatsås och ost ovanpå.",
+    "vagueHint": "Den kommer ofta i en platt kartong och delas i trekanter."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0097.es",
+   "kategori": "food",
+   "ord": "zumo",
+   "hint": "Bebida obtenida al exprimir frutas o verduras.",
+   "vagueHint": "El cartón muestra frutas, pero puedes verter su contenido en un vaso.",
+   "sv": {
+    "ord": "JUICE",
+    "hint": "En dryck som görs genom att pressa frukt eller grönsaker.",
+    "vagueHint": "Du kan pressa en apelsin och få ett glas av det."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0110.es",
+   "kategori": "food",
+   "ord": "agua",
+   "hint": "Líquido transparente que necesitan las personas, los animales y las plantas para vivir.",
+   "vagueHint": "Se convierte en hielo al enfriarse lo suficiente y cae de las nubes como lluvia.",
+   "sv": {
+    "ord": "VATTEN",
+    "hint": "En dryck utan färg som människor, djur och växter behöver.",
+    "vagueHint": "Det blir is när det är kallt och faller från molnen som regn."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0112.es",
+   "kategori": "food",
+   "ord": "jamón",
+   "hint": "Carne de la pata trasera del cerdo, a menudo curada y servida en lonchas.",
+   "vagueHint": "En el cuento, el niño levanta la loncha de queso y encuentra debajo un relleno rosa para el bocadillo.",
+   "sv": {
+    "ord": "SKINKA",
+    "hint": "Kött från grisens bakben, som ofta äts i tunna skivor.",
+    "vagueHint": "Under osten på smörgåsen ligger en tunn, rosa skiva."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0127.es",
+   "kategori": "food",
+   "ord": "frambuesa",
+   "hint": "Fruta pequeña, a menudo roja, formada por muchas bolitas.",
+   "vagueHint": "Al recogerla suele quedar un hueco donde estaba unida a la planta.",
+   "sv": {
+    "ord": "HALLON",
+    "hint": "Ett oftast rött bär som består av många små, mjuka kulor som sitter ihop.",
+    "vagueHint": "När bäret plockas blir det ofta ihåligt där det satt på plantan."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0135.es",
+   "kategori": "food",
+   "ord": "cereza",
+   "hint": "Fruta pequeña y redonda con un tallo largo y un hueso duro dentro.",
+   "vagueHint": "Dos frutos unidos por sus tallos pueden parecer un par de pendientes.",
+   "sv": {
+    "ord": "KÖRSBÄR",
+    "hint": "En liten, ofta röd frukt med långt skaft och en hård kärna.",
+    "vagueHint": "Två som sitter ihop i skaften kan påminna om ett par örhängen."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0137.es",
+   "kategori": "food",
+   "ord": "albaricoque",
+   "hint": "Fruta pequeña y anaranjada de pulpa tierna y hueso duro.",
+   "vagueHint": "También se vende seca en mitades, sin hueso y con una textura más correosa.",
+   "sv": {
+    "ord": "APRIKOS",
+    "hint": "En liten orange frukt med mjukt skal och en hård kärna.",
+    "vagueHint": "Torkade halvor av den blir sega och passar som mellanmål."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0140.es",
+   "kategori": "food",
+   "ord": "mango",
+   "hint": "Una fruta tropical de pulpa dulce amarilla o naranja y un hueso grande y plano.",
+   "vagueHint": "En el cuento, la familia bate una fruta tropical dulce para preparar un batido dorado.",
+   "sv": {
+    "ord": "MANGO",
+    "hint": "En söt frukt som är gul inuti och har en stor platt kärna.",
+    "vagueHint": "Skär rutmönster i det gula inuti och vik skalet utåt."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0123.es",
+   "kategori": "food",
+   "ord": "crepe",
+   "hint": "Torta fina de masa líquida que se cocina en una sartén.",
+   "vagueHint": "La cocinera da un golpe de muñeca a la sartén y la comida fina salta y se da la vuelta en el aire.",
+   "sv": {
+    "ord": "PANNKAKA",
+    "hint": "En tunn, rund maträtt av smet med mjöl, mjölk och ägg.",
+    "vagueHint": "Kocken kan kasta upp den i luften för att vända den."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0124.es",
+   "kategori": "food",
+   "ord": "albóndigas",
+   "hint": "Pequeñas bolas de carne picada y condimentada que se cocinan.",
+   "vagueHint": "En el cuento, un trozo de la cena rueda por la salsa mientras el niño intenta pincharlo con el tenedor.",
+   "sv": {
+    "ord": "KÖTTBULLAR",
+    "hint": "Små runda stekta bitar av färs som ofta äts med potatis.",
+    "vagueHint": "De kan rulla iväg när du jagar dem med gaffeln."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0125.es",
+   "kategori": "food",
+   "ord": "sándwich",
+   "hint": "Comida con un relleno entre dos o más rebanadas de pan.",
+   "vagueHint": "Se puede envolver para un pícnic y comer con las manos sin usar cubiertos."
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0132.es",
+   "kategori": "food",
+   "ord": "pimiento",
+   "hint": "Hortaliza hueca de carne crujiente, que puede ser roja, amarilla o verde.",
+   "vagueHint": "Después de quitar las semillas, se puede rellenar o cortar en aros y tiras.",
+   "sv": {
+    "ord": "PAPRIKA",
+    "hint": "En krispig grönsak, ofta röd, gul eller grön, med frön inuti.",
+    "vagueHint": "När kärnorna tagits bort kan den fyllas eller skäras i ringar."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0138.es",
+   "kategori": "food",
+   "ord": "melón",
+   "hint": "Fruta redondeada de pulpa dulce y jugosa, con muchas semillas en el centro.",
+   "vagueHint": "Al partirla por la mitad, se pueden sacar las semillas del centro con una cuchara.",
+   "sv": {
+    "ord": "MELON",
+    "hint": "Rund frukt med saftigt sött fruktkött och många frön i mitten.",
+    "vagueHint": "När den delas kan fröna skrapas ur med en sked."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0091.es",
+   "kategori": "food",
+   "ord": "salchicha",
+   "hint": "Preparación de carne picada y condimentada dentro de una envoltura alargada.",
+   "vagueHint": "Se puede asar y servir con mostaza; la envoltura mantiene unido el relleno.",
+   "sv": {
+    "ord": "KORV",
+    "hint": "En lång rund bit kött som ofta steks eller grillas.",
+    "vagueHint": "På grillen blir den brun. Sedan äter många den med senap."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0128.es",
+   "kategori": "food",
+   "ord": "arándano",
+   "hint": "Pequeño fruto azul oscuro de arbustos silvestres bajos, frecuente en bosques y brezales europeos.",
+   "vagueHint": "Después de comer las bayas, el niño puede tener manchas moradas en los dedos y la lengua.",
+   "sv": {
+    "ord": "BLÅBÄR",
+    "hint": "Små mörka frukter som växer nära marken i svenska skogar.",
+    "vagueHint": "Efter mellanmålet kan fingrar och tunga ha fått lila fläckar."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0129.es",
+   "kategori": "food",
+   "ord": "sandía",
+   "hint": "Fruta grande de cáscara verde y pulpa muy jugosa, generalmente roja.",
+   "vagueHint": "El niño sostiene un gran triángulo y se limpia el jugo dulce de la barbilla.",
+   "sv": {
+    "ord": "VATTENMELON",
+    "hint": "En stor rund frukt med grönt skal och rött, saftigt inre.",
+    "vagueHint": "Barnet håller i en stor triangel och torkar söt saft från hakan."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0133.es",
+   "kategori": "food",
+   "ord": "champiñón",
+   "hint": "Hongo comestible cultivado, con sombrero redondeado blanco o marrón.",
+   "vagueHint": "Suele venderse en bandejas y cortarse en láminas para salsas o pizzas.",
+   "sv": {
+    "ord": "CHAMPINJON",
+    "hint": "En vanlig svamp med vit eller brun rund hatt som går att äta.",
+    "vagueHint": "Skivor av den brukar ligga på pizza eller stekas till sås."
+   }
+  },
+  {
+   "entryId": "shared.food.legacy.sv.0134.es",
+   "kategori": "food",
+   "ord": "arándano rojo europeo",
+   "hint": "Pequeños frutos rojos y ácidos de arbustos bajos que conservan sus hojas en invierno.",
+   "vagueHint": "En una comida sueca, una guarnición roja y ácida puede acompañar los pequeños trozos redondos de carne picada cocinada.",
+   "sv": {
+    "ord": "LINGON",
+    "hint": "Små sura röda bär som växer nära marken i skogen.",
+    "vagueHint": "Till köttbullar serveras ofta sylt gjord av de röda bären."
+   }
+  },
+  {
+   "entryId": "shared.next.0096.es",
+   "kategori": "food",
+   "ord": "golosinas",
+   "hint": "Pequeños dulces, como caramelos y gominolas.",
+   "vagueHint": "Se venden a menudo en bolsas de colores o se eligen de varios recipientes.",
+   "sv": {
+    "ord": "GODIS",
+    "hint": "Små söta bitar i olika färger, vissa hårda och andra mjuka.",
+    "vagueHint": "Kan plockas från flera lådor och vägas tillsammans i en påse."
+   }
+  },
+  {
+   "entryId": "shared.next.0100.es",
+   "kategori": "food",
+   "ord": "pastel",
+   "hint": "Preparación dulce horneada que suele cortarse en porciones.",
+   "vagueHint": "Al terminar la canción, quien cumple años sopla las velas que tiene encima.",
+   "sv": {
+    "ord": "KAKA",
+    "hint": "Något sött du bakar i ugnen och äter till fikat.",
+    "vagueHint": "Till fikat tar du en bit från fatet som kan smula."
+   }
+  },
+  {
+   "entryId": "shared.next.0109.es",
+   "kategori": "food",
+   "ord": "galleta",
+   "hint": "Pieza pequeña de masa horneada, seca y crujiente.",
+   "vagueHint": "Se desmenuza al morderla y puede acompañar una bebida caliente.",
+   "sv": {
+    "ord": "KEX",
+    "hint": "Ett tunt, torrt bakverk som knastrar när man biter i det.",
+    "vagueHint": "Smular lätt när man biter i det och kan serveras till en varm dryck."
+   }
+  },
+  {
+   "entryId": "shared.next.0113.es",
+   "kategori": "food",
+   "ord": "bollo dulce",
+   "hint": "Pieza pequeña y blanda de pan con azúcar, a veces aromatizada con canela.",
+   "vagueHint": "En la bandeja de la panadería hay pequeñas espirales que se servirán como merienda dulce.",
+   "sv": {
+    "ord": "BULLE",
+    "hint": "Ett litet, mjukt och sött bröd, ibland smaksatt med kanel.",
+    "vagueHint": "Den kan se ut som en snurra och lukta kanel."
+   }
+  },
+  {
+   "entryId": "shared.next.0122.es",
+   "kategori": "food",
+   "ord": "lechuga",
+   "hint": "Hortaliza de hojas verdes que suele comerse cruda.",
+   "vagueHint": "Sus hojas pueden formar un cogollo y dar una capa crujiente a una hamburguesa.",
+   "sv": {
+    "ord": "SALLAD",
+    "hint": "Gröna blad som du ofta har i en hamburgare eller på en macka.",
+    "vagueHint": "När man biter i hamburgaren kan ett grönt blad sticka ut och knastra."
+   }
+  },
+  {
+   "entryId": "shared.next.hamburger.es",
+   "kategori": "food",
+   "ord": "hamburguesa",
+   "hint": "Panecillo abierto con una porción de carne cocinada y otros ingredientes.",
+   "vagueHint": "Puede llegar en una cajita de cartón plegable junto a una bolsa de patatas fritas.",
+   "sv": {
+    "ord": "HAMBURGARE",
+    "hint": "Runt bröd med en platt stekt köttbit och ofta sallad.",
+    "vagueHint": "Den ligger ofta i en liten kartong bredvid pommes."
+   }
+  },
+  {
+   "entryId": "shared.next.blueberry.es",
+   "kategori": "food",
+   "ord": "arándano azul americano",
+   "hint": "Fruto azul cultivado, normalmente de pulpa clara, de un arbusto originario de Norteamérica.",
+   "vagueHint": "En la foto de la finca donde recoges tu fruta, los visitantes caminan entre filas de arbustos altos y recogen frutos azules.",
+   "sv": {
+    "ord": "AMERIKANSKT BLÅBÄR",
+    "hint": "Små mörka frukter som är ljusa inuti och växer på höga buskar.",
+    "vagueHint": "När du plockar dem behöver du ofta inte böja dig ner."
+   }
+  },
+  {
+   "entryId": "shared.next.potato-gratin.es",
+   "kategori": "food",
+   "ord": "gratinado de patatas",
+   "hint": "Plato de rodajas finas de patata horneadas con una salsa cremosa y una superficie dorada.",
+   "vagueHint": "En la receta, el ingrediente principal de las patatas fritas entra en un horno caliente acompañado de nata.",
+   "sv": {
+    "ord": "POTATISGRATÄNG",
+    "hint": "Tunna skivor av det man gör mos av, bakade i grädde.",
+    "vagueHint": "Den får en gyllenbrun yta när grädden bubblar i ugnen."
+   }
+  },
+  {
+   "entryId": "shared.next.fruit-salad.es",
+   "kategori": "food",
+   "ord": "ensalada de frutas",
+   "hint": "Plato de distintos frutos dulces cortados en trozos pequeños.",
+   "vagueHint": "Para el postre, la cocinera necesita una tabla, un cuchillo y varias frutas frescas.",
+   "sv": {
+    "ord": "FRUKTSALLAD",
+    "hint": "Äpple, päron, banan och andra söta bitar blandade i en skål.",
+    "vagueHint": "Alla får varsin skål där bitar i olika färger har blandats till efterrätt."
+   }
+  },
+  {
+   "entryId": "shared.next.tomato-soup.es",
+   "kategori": "food",
+   "ord": "sopa de tomate",
+   "hint": "Plato líquido preparado con tomates, servido a menudo caliente.",
+   "vagueHint": "Su color rojo viene del mismo fruto que el kétchup, pero este plato se toma con cuchara.",
+   "sv": {
+    "ord": "TOMATSOPPA",
+    "hint": "En röd maträtt som äts med sked och smakar lite som ketchup.",
+    "vagueHint": "En skål av detta värmer gott med en ostmacka till."
+   }
+  },
+  {
+   "entryId": "shared.next.chocolate-cake.es",
+   "kategori": "food",
+   "ord": "pastel de chocolate",
+   "hint": "Preparación dulce y blanda al horno que sabe a cacao.",
+   "vagueHint": "La panadera toma el sabor de un dulce que suele partirse en cuadraditos marrones.",
+   "sv": {
+    "ord": "CHOKLADKAKA",
+    "hint": "Ett mjukt, sött bakverk med kakaosmak som ofta gräddas i en form.",
+    "vagueHint": "Vid kalaset kan en brun bit serveras med vispad grädde."
+   }
+  },
+  {
+   "entryId": "shared.next.hot-dog.es",
+   "kategori": "food",
+   "ord": "perrito caliente",
+   "hint": "Salchicha caliente servida dentro de un pan alargado.",
+   "vagueHint": "En el cuento, una funda larga de papel protege los dedos del niño de la mostaza.",
+   "sv": {
+    "ord": "VARMKORV MED BRÖD",
+    "hint": "En lång bulle med en rulle av kött, ofta med senap.",
+    "vagueHint": "Du håller maten i papper så att senapen inte kladdar."
+   }
+  }
+ ]
+}

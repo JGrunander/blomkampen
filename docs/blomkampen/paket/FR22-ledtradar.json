@@ -1,0 +1,726 @@
+{
+ "paket": "FR22",
+ "sprak": "fr",
+ "ord": [
+  {
+   "entryId": "subject.body.spine.fr",
+   "kategori": "legacy-4b726f7070656e",
+   "ord": "colonne vertébrale",
+   "hint": "Ensemble d'os articulés qui longe le dos et soutient le corps.",
+   "vagueHint": "Elle protège une partie importante du système nerveux.",
+   "sv": {
+    "ord": "RYGGRAD",
+    "hint": "Många små ben som sitter ihop mitt bak på kroppen.",
+    "vagueHint": "Du böjer den när du lutar dig framåt."
+   }
+  },
+  {
+   "entryId": "subject.body.brain.fr",
+   "kategori": "legacy-4b726f7070656e",
+   "ord": "cerveau",
+   "hint": "Organe situé dans le crâne qui dirige de nombreuses fonctions du corps.",
+   "vagueHint": "Il intervient dans la pensée et la mémoire.",
+   "sv": {
+    "ord": "HJÄRNA",
+    "hint": "Det som finns inne i huvudet och hjälper dig att tänka.",
+    "vagueHint": "Den hjälper dig att minnas, prata och röra dig."
+   }
+  },
+  {
+   "entryId": "subject.body.lung.fr",
+   "kategori": "legacy-4b726f7070656e",
+   "ord": "poumon",
+   "hint": "Organe du thorax qui permet les échanges entre l'air et le sang.",
+   "vagueHint": "Quand tu gonfles un ballon, l’air a d’abord été dans un de ces organes.",
+   "sv": {
+    "ord": "LUNGA",
+    "hint": "En av två delar i bröstet som fylls med luft när du andas.",
+    "vagueHint": "Luften härifrån fyller ballongen när du blåser upp den."
+   }
+  },
+  {
+   "entryId": "subject.body.liver.fr",
+   "kategori": "legacy-4b726f7070656e",
+   "ord": "foie",
+   "hint": "Grand organe abdominal qui produit la bile et transforme de nombreuses substances.",
+   "vagueHint": "Il participe au traitement des nutriments après un repas.",
+   "sv": {
+    "ord": "LEVER",
+    "hint": "En stor del inuti kroppen som hjälper till att rena blodet.",
+    "vagueHint": "Den hjälper kroppen att ta bort sådant ur blodet som är skadligt."
+   }
+  },
+  {
+   "entryId": "subject.body.kidney.fr",
+   "kategori": "legacy-4b726f7070656e",
+   "ord": "rein",
+   "hint": "Organe qui filtre le sang et produit l'urine.",
+   "vagueHint": "Sur une image de l’intérieur du corps, tu peux chercher un de ces organes de chaque côté de la colonne vertébrale.",
+   "sv": {
+    "ord": "NJURE",
+    "hint": "En del i kroppen som silar blodet för att göra kiss.",
+    "vagueHint": "De flesta har två, en på var sin sida om ryggraden."
+   }
+  },
+  {
+   "entryId": "subject.body.muscle.fr",
+   "kategori": "legacy-4b726f7070656e",
+   "ord": "muscle",
+   "hint": "Tissu capable de se contracter pour produire un mouvement.",
+   "vagueHint": "Après l’entraînement, ce tissu peut être fatigué même si la peau est intacte.",
+   "sv": {
+    "ord": "MUSKEL",
+    "hint": "En del av kroppen som drar ihop sig när du rör dig.",
+    "vagueHint": "Den kan bli trött när du har lyft något tungt många gånger."
+   }
+  },
+  {
+   "entryId": "subject.body.skeleton.fr",
+   "kategori": "legacy-4b726f7070656e",
+   "ord": "squelette",
+   "hint": "Ensemble des os qui soutiennent le corps.",
+   "vagueHint": "Dans une classe, un modèle de tout ce système peut être suspendu à un support, sans peau ni vêtements.",
+   "sv": {
+    "ord": "SKELETT",
+    "hint": "Alla ben som tillsammans håller kroppen uppe och ger den form.",
+    "vagueHint": "I klassrummet kan en modell av det ha en dödskalle högst upp."
+   }
+  },
+  {
+   "entryId": "extension.fr.en.0629",
+   "kategori": "legacy-4b726f7070656e",
+   "ord": "radiographie",
+   "hint": "Image médicale permettant notamment d'observer les os.",
+   "vagueHint": "Après une chute, on cherche une fracture sur une image sans ouvrir la peau.",
+   "sv": {
+    "ord": "RÖNTGENBILD",
+    "hint": "Ett slags foto som kan visa benen inuti kroppen.",
+    "vagueHint": "Efter ett fall kan läkaren använda den för att hitta en spricka."
+   }
+  },
+  {
+   "entryId": "shared.feeling.happy.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "heureux",
+   "hint": "Qui ressent de la joie ou du bonheur.",
+   "vagueHint": "Une bonne nouvelle peut parfois faire remonter les coins de la bouche.",
+   "sv": {
+    "ord": "GLAD",
+    "hint": "Så känner du dig när något roligt händer och du mår bra.",
+    "vagueHint": "Du får höra något fint och ett leende kommer av sig självt."
+   }
+  },
+  {
+   "entryId": "shared.feeling.sad.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "triste",
+   "hint": "Qui éprouve du chagrin.",
+   "vagueHint": "L'absence d'une personne qui nous manque peut parfois provoquer ce sentiment.",
+   "sv": {
+    "ord": "LEDSEN",
+    "hint": "Så känner du dig när något tråkigt händer och tårarna kommer.",
+    "vagueHint": "En vän har flyttat. När du tänker på vännen kan tårarna komma."
+   }
+  },
+  {
+   "entryId": "shared.feeling.angry.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "fâché",
+   "hint": "Qui ressent de la colère contre quelqu'un ou quelque chose.",
+   "vagueHint": "Quand quelque chose semble injuste, on peut parfois avoir l’impression de bouillir intérieurement.",
+   "sv": {
+    "ord": "ARG",
+    "hint": "Så känner du dig när någon gjort dig riktigt illa eller varit orättvis.",
+    "vagueHint": "Du märker att någon fuskar och du knyter händerna hårt."
+   }
+  },
+  {
+   "entryId": "shared.feeling.scared.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "effrayé",
+   "hint": "Qui éprouve de la peur.",
+   "vagueHint": "Un bruit soudain et fort peut donner envie de se mettre à l'abri.",
+   "sv": {
+    "ord": "RÄDD",
+    "hint": "Du tror att något kan göra dig illa och vill gömma dig.",
+    "vagueHint": "En plötslig smäll kan få hjärtat att slå fort."
+   }
+  },
+  {
+   "entryId": "shared.feeling.tired.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "fatigué",
+   "hint": "Qui manque d'énergie et a besoin de repos.",
+   "vagueHint": "Après une longue journée, les paupières peuvent devenir lourdes.",
+   "sv": {
+    "ord": "TRÖTT",
+    "hint": "Har lite kraft kvar och behöver sova eller vila.",
+    "vagueHint": "Efter en lång dag har du svårt att hålla ögonen öppna."
+   }
+  },
+  {
+   "entryId": "shared.feeling.hungry.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "avoir faim",
+   "hint": "Expression avec un verbe pour dire que l'on ressent le besoin de manger.",
+   "vagueHint": "Le ventre peut gargouiller lorsqu'il y a longtemps qu'on a mangé.",
+   "sv": {
+    "ord": "HUNGRIG",
+    "hint": "Så känner du dig när kroppen vill ha mat.",
+    "vagueHint": "Magen kan kurra när det var länge sedan man åt."
+   }
+  },
+  {
+   "entryId": "shared.feeling.thirsty.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "avoir soif",
+   "hint": "Expression avec un verbe pour dire que l'on ressent le besoin de boire.",
+   "vagueHint": "Après avoir couru par une journée chaude, la bouche peut devenir sèche.",
+   "sv": {
+    "ord": "TÖRSTIG",
+    "hint": "Så känner du dig när kroppen behöver något att dricka.",
+    "vagueHint": "Efter att ha sprungit en varm dag kan munnen kännas torr."
+   }
+  },
+  {
+   "entryId": "shared.feeling.brave.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "courageux",
+   "hint": "Qui agit malgré la peur ou la difficulté.",
+   "vagueHint": "Parler devant la classe malgré la nervosité peut demander cette qualité.",
+   "sv": {
+    "ord": "MODIG",
+    "hint": "Du vågar göra något även när du är rädd.",
+    "vagueHint": "Hjärtat slår fort, men du går ändå fram inför klassen."
+   }
+  },
+  {
+   "entryId": "shared.feeling.calm.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "calme",
+   "hint": "Qui ressent de la tranquillité.",
+   "vagueHint": "Après un moment de repos, la respiration peut devenir lente et régulière.",
+   "sv": {
+    "ord": "LUGN",
+    "hint": "Du känner dig trygg, kan slappna av och har ingen brådska.",
+    "vagueHint": "Efter en stunds vila kan andningen kännas långsam och jämn."
+   }
+  },
+  {
+   "entryId": "shared.feeling.excited.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "enthousiaste",
+   "hint": "Qui attend ou accueille quelque chose avec une grande joie et beaucoup d'élan.",
+   "vagueHint": "La veille d'une sortie attendue depuis longtemps, on peut avoir du mal à s'endormir.",
+   "sv": {
+    "ord": "FÖRVÄNTANSFULL",
+    "hint": "Du längtar efter något roligt som snart ska hända.",
+    "vagueHint": "Du har svårt att somna kvällen innan en rolig utflykt."
+   }
+  },
+  {
+   "entryId": "shared.feeling.jealous.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "jaloux",
+   "hint": "Qui éprouve du déplaisir parce qu'une autre personne a quelque chose que l'on voudrait avoir.",
+   "vagueHint": "Un frère ou une sœur reçoit un cadeau très désiré et l'on aimerait qu'il soit à soi.",
+   "sv": {
+    "ord": "AVUNDSJUK",
+    "hint": "Du blir ledsen eller sur för att någon annan har det du vill ha.",
+    "vagueHint": "Ditt syskon får en present som du själv verkligen vill ha."
+   }
+  },
+  {
+   "entryId": "shared.feeling.proud.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "fier",
+   "hint": "Qui ressent de la satisfaction pour sa réussite ou celle d'une autre personne.",
+   "vagueHint": "Après beaucoup d'entraînement, l'équipe réussit enfin et on a parfois envie de le raconter.",
+   "sv": {
+    "ord": "STOLT",
+    "hint": "Du känner glädje över något som du eller någon annan gjort bra.",
+    "vagueHint": "Efter mycket övning lyckas laget och du vill berätta det för alla."
+   }
+  },
+  {
+   "entryId": "shared.feeling.nervous.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "nerveux",
+   "hint": "Qui ressent de l'inquiétude et de l'agitation.",
+   "vagueHint": "Avant de parler devant la classe, on peut sentir des papillons dans le ventre.",
+   "sv": {
+    "ord": "NERVÖS",
+    "hint": "Du är orolig för något som snart ska hända.",
+    "vagueHint": "Innan man ska tala inför klassen kan det pirra i magen."
+   }
+  },
+  {
+   "entryId": "shared.feeling.embarrassed.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "gêné",
+   "hint": "Qui se sent mal à l'aise dans une situation sociale.",
+   "vagueHint": "Après s'être trompé devant les autres, on peut souhaiter que personne ne l'ait remarqué.",
+   "sv": {
+    "ord": "GENERAD",
+    "hint": "Du vill helst gömma dig efter att ha gjort något tokigt.",
+    "vagueHint": "Du säger fel namn i klassen och kinderna blir varma."
+   }
+  },
+  {
+   "entryId": "shared.feeling.surprised.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "surpris",
+   "hint": "Qui réagit à un événement inattendu.",
+   "vagueHint": "Un colis reçu un jour où on ne l'attendait pas peut provoquer ce sentiment.",
+   "sv": {
+    "ord": "FÖRVÅNAD",
+    "hint": "Du spärrar kanske upp ögonen när något oväntat händer.",
+    "vagueHint": "Din kusin dyker upp fast du trodde att hen var bortrest."
+   }
+  },
+  {
+   "entryId": "shared.feeling.lonely.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "seul",
+   "hint": "Qui ressent un manque de compagnie ou de lien avec les autres.",
+   "vagueHint": "Même entouré de gens, on peut souhaiter avoir quelqu'un à qui parler.",
+   "sv": {
+    "ord": "ENSAM",
+    "hint": "Du saknar någon att prata eller leka med.",
+    "vagueHint": "Fast andra är nära saknar du någon att prata med."
+   }
+  },
+  {
+   "entryId": "shared.feeling.grateful.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "reconnaissant",
+   "hint": "Qui apprécie une aide ou un geste reçu.",
+   "vagueHint": "Quand quelqu'un nous soutient, on peut vouloir lui montrer combien cela a compté.",
+   "sv": {
+    "ord": "TACKSAM",
+    "hint": "Du blir glad för något du fått eller för att någon hjälpt dig.",
+    "vagueHint": "Du vill göra något snällt tillbaka när en vän hittar din mössa."
+   }
+  },
+  {
+   "entryId": "shared.feeling.frustrated.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "frustré",
+   "hint": "Qui ressent de la contrariété ou de la déception parce qu'un obstacle empêche d'obtenir ce qu'on souhaite.",
+   "vagueHint": "Une pièce du puzzle ne rentre toujours pas après plusieurs essais et la patience diminue.",
+   "sv": {
+    "ord": "FRUSTRERAD",
+    "hint": "Du blir sur när du försöker igen men ändå inte lyckas.",
+    "vagueHint": "Pusselbiten passar inte fast du provar och du vill ge upp."
+   }
+  },
+  {
+   "entryId": "shared.feeling.nostalgic.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "nostalgique",
+   "hint": "Qui pense avec tendresse, parfois mêlée de tristesse, à une époque passée.",
+   "vagueHint": "Une vieille chanson peut faire revenir de beaux souvenirs d'enfance.",
+   "sv": {
+    "ord": "NOSTALGISK",
+    "hint": "Du tänker på förr och blir glad men saknar kanske den tiden.",
+    "vagueHint": "En gammal sång kan väcka varma minnen från när man var liten."
+   }
+  },
+  {
+   "entryId": "shared.feeling.inspired.fr",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "inspiré",
+   "hint": "Qui a reçu des idées ou l'envie de créer ou d'agir grâce à une expérience.",
+   "vagueHint": "Après avoir vu un beau tableau, quelqu'un a envie de se mettre à peindre.",
+   "sv": {
+    "ord": "INSPIRERAD",
+    "hint": "Du får nya idéer och vill skapa något efter att ha sett något fint.",
+    "vagueHint": "Efter att ha sett en fin målning får någon lust att själv börja måla."
+   }
+  },
+  {
+   "entryId": "extension.fr.en.0615",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "cauchemar",
+   "hint": "Un rêve effrayant ou très angoissant.",
+   "vagueHint": "On peut se réveiller effrayé et découvrir que ce qui faisait peur ne s'est pas vraiment passé.",
+   "sv": {
+    "ord": "MARDRÖM",
+    "hint": "Otäcka saker du ser och tror händer medan du sover.",
+    "vagueHint": "Du vaknar rädd och märker att det otäcka inte hänt på riktigt."
+   }
+  },
+  {
+   "entryId": "extension.fr.en.0633",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "estime de soi",
+   "hint": "La manière dont une personne évalue sa propre valeur ; elle peut être haute ou basse.",
+   "vagueHint": "Le match s’est mal passé, mais tu te rappelles qu’un résultat ne décide pas de ta valeur.",
+   "sv": {
+    "ord": "SJÄLVKÄNSLA",
+    "hint": "Hur bra du känner att du duger precis som du är.",
+    "vagueHint": "Matchen gick dåligt, men du vet att du är värdefull ändå."
+   }
+  },
+  {
+   "entryId": "extension.fr.en.0643",
+   "kategori": "legacy-4bc3a46e736c6f72",
+   "ord": "chagrin d'amour",
+   "hint": "Une profonde tristesse qui peut suivre une rupture ou un amour non partagé.",
+   "vagueHint": "Quand la personne que l'on aime ne ressent pas la même chose, cela peut faire mal au cœur.",
+   "sv": {
+    "ord": "HJÄRTESORG",
+    "hint": "Så ledsen du blir när någon du är kär i lämnar dig.",
+    "vagueHint": "Du är kär i någon som inte känner likadant och du blir ledsen."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0416",
+   "kategori": "legacy-4e6f7264616d6572696b61",
+   "ord": "États-Unis",
+   "hint": "Pays d'Amérique du Nord composé de cinquante États.",
+   "vagueHint": "Les étoiles du drapeau représentent les États ; l'Alaska est séparé de la plupart d'entre eux.",
+   "sv": {
+    "ord": "USA",
+    "hint": "Landet vars huvudstad är Washington, D.C.",
+    "vagueHint": "Flaggans stjärnor visar delstaterna, och Alaska hör också till landet."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0417",
+   "kategori": "legacy-4e6f7264616d6572696b61",
+   "ord": "Canada",
+   "hint": "Pays d'Amérique du Nord dont la capitale est Ottawa.",
+   "vagueHint": "Une feuille d'érable rouge figure entre deux bandes rouges sur son drapeau.",
+   "sv": {
+    "ord": "KANADA",
+    "hint": "Landet vars huvudstad är Ottawa.",
+    "vagueHint": "Ett rött lönnlöv syns mellan två röda fält på flaggan."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0418",
+   "kategori": "legacy-4e6f7264616d6572696b61",
+   "ord": "Mexique",
+   "hint": "Pays d'Amérique du Nord situé au sud des États-Unis.",
+   "vagueHint": "Sur son drapeau, un aigle perché sur un cactus tient un serpent dans son bec.",
+   "sv": {
+    "ord": "MEXIKO",
+    "hint": "Ett nordamerikanskt land söder om USA, med Guatemala och Belize som grannar.",
+    "vagueHint": "På flaggan sitter en örn på en kaktus med en orm i näbben."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0419",
+   "kategori": "legacy-4e6f7264616d6572696b61",
+   "ord": "Cuba",
+   "hint": "Île des Caraïbes dont la capitale est La Havane.",
+   "vagueHint": "Sa longue île principale des Caraïbes se trouve au sud de la Floride.",
+   "sv": {
+    "ord": "KUBA",
+    "hint": "Landet vars huvudstad är Havanna.",
+    "vagueHint": "Den långa huvudön ligger söder om Florida i Karibiska havet."
+   }
+  },
+  {
+   "entryId": "geo.capital.CA.fr",
+   "kategori": "legacy-4e6f7264616d6572696b61",
+   "ord": "OTTAWA",
+   "hint": "La capitale du Canada.",
+   "vagueHint": "Capitale canadienne où le canal Rideau peut devenir une patinoire en hiver.",
+   "sv": {
+    "ord": "OTTAWA",
+    "hint": "Huvudstaden i Kanada.",
+    "vagueHint": "På vintern kan stadens Rideaukanal bli en lång skridskobana."
+   }
+  },
+  {
+   "entryId": "geo.capital.CU.fr",
+   "kategori": "legacy-4e6f7264616d6572696b61",
+   "ord": "LA HAVANE",
+   "hint": "La capitale de Cuba.",
+   "vagueHint": "Capitale cubaine connue pour ses vieilles voitures colorées et sa vieille ville.",
+   "sv": {
+    "ord": "HAVANNA",
+    "hint": "Huvudstaden i Kuba.",
+    "vagueHint": "Kubansk huvudstad känd för färgglada äldre bilar och sin gamla stad."
+   }
+  },
+  {
+   "entryId": "geo.capital.MX.fr",
+   "kategori": "legacy-4e6f7264616d6572696b61",
+   "ord": "MEXICO",
+   "hint": "La capitale du Mexique.",
+   "vagueHint": "Métropole construite à l’emplacement de la ville aztèque de Tenochtitlan.",
+   "sv": {
+    "ord": "MEXICO CITY",
+    "hint": "Huvudstaden i landet vars flagga visar en örn på en kaktus.",
+    "vagueHint": "Storstad byggd där aztekernas Tenochtitlán låg."
+   }
+  },
+  {
+   "entryId": "geo.capital.US.fr",
+   "kategori": "legacy-4e6f7264616d6572696b61",
+   "ord": "WASHINGTON",
+   "hint": "La capitale des États-Unis.",
+   "vagueHint": "Ville américaine où se trouvent la Maison-Blanche et le Capitole.",
+   "sv": {
+    "ord": "WASHINGTON DC",
+    "hint": "Huvudstaden i USA.",
+    "vagueHint": "Den amerikanska staden där Vita huset och Kapitolium ligger."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0424",
+   "kategori": "legacy-4f6365616e69656e",
+   "ord": "Australie",
+   "hint": "Grand pays d'Océanie dont la capitale est Canberra.",
+   "vagueHint": "Koalas et plusieurs sortes de kangourous sont originaires de ses paysages.",
+   "sv": {
+    "ord": "AUSTRALIEN",
+    "hint": "Landet vars huvudstad är Canberra.",
+    "vagueHint": "Koalor och flera sorters kängurur hör hemma i landets natur."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0425",
+   "kategori": "legacy-4f6365616e69656e",
+   "ord": "Nouvelle-Zélande",
+   "hint": "Pays d'Océanie dont la capitale est Wellington.",
+   "vagueHint": "Un oiseau qui ne vole pas symbolise ce pays aux deux grandes îles principales.",
+   "sv": {
+    "ord": "NYA ZEELAND",
+    "hint": "Landet vars huvudstad är Wellington.",
+    "vagueHint": "De två stora öarna är hem för kivin, en fågel som inte flyger."
+   }
+  },
+  {
+   "entryId": "geo.capital.AU.fr",
+   "kategori": "legacy-4f6365616e69656e",
+   "ord": "CANBERRA",
+   "hint": "La capitale de l’Australie.",
+   "vagueHint": "Capitale australienne à l’intérieur des terres, entre Sydney et Melbourne.",
+   "sv": {
+    "ord": "CANBERRA",
+    "hint": "Huvudstaden i Australien.",
+    "vagueHint": "Denna huvudstad ligger i inlandet, mellan Sydney och Melbourne."
+   }
+  },
+  {
+   "entryId": "geo.capital.NZ.fr",
+   "kategori": "legacy-4f6365616e69656e",
+   "ord": "WELLINGTON",
+   "hint": "La capitale de la Nouvelle-Zélande.",
+   "vagueHint": "Capitale de la Nouvelle-Zélande à la pointe sud de l’île du Nord.",
+   "sv": {
+    "ord": "WELLINGTON",
+    "hint": "Huvudstaden i Nya Zeeland.",
+    "vagueHint": "Huvudstaden ligger vid den stora Nordöns sydspets."
+   }
+  },
+  {
+   "entryId": "shared-game.umbrella.fr",
+   "kategori": "legacy-53616b6572",
+   "ord": "parapluie",
+   "hint": "Objet que l'on ouvre au-dessus de soi pour rester au sec.",
+   "vagueHint": "La toile se tend sur des baleines au-dessus de la tête.",
+   "sv": {
+    "ord": "PARAPLY",
+    "hint": "Något med ett skaft som du öppnar och håller över huvudet när det regnar.",
+    "vagueHint": "Du fäller ihop det innan du går in i affären."
+   }
+  },
+  {
+   "entryId": "shared-game.bicycle.fr",
+   "kategori": "legacy-53616b6572",
+   "ord": "vélo",
+   "hint": "Véhicule à deux roues que l'on fait avancer avec des pédales.",
+   "vagueHint": "Pédales, chaîne et guidon permettent d'avancer sur deux roues.",
+   "sv": {
+    "ord": "CYKEL",
+    "hint": "Ett fordon med två hjul som du får fart på genom att trampa på pedaler.",
+    "vagueHint": "Pedaler, kedja och styre hjälper dig fram på två hjul."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0182",
+   "kategori": "legacy-53616b6572",
+   "ord": "ballon",
+   "hint": "Objet rond que l'on lance, frappe ou fait rebondir pour jouer.",
+   "vagueHint": "On peut le faire rouler entre les joueurs ou le lancer en l'air.",
+   "sv": {
+    "ord": "BOLL",
+    "hint": "Ett runt föremål som man kan kasta, fånga eller sparka.",
+    "vagueHint": "Den kan studsa tillbaka när den träffar marken."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0183",
+   "kategori": "legacy-53616b6572",
+   "ord": "livre",
+   "hint": "Ensemble de pages reliées contenant du texte ou des images.",
+   "vagueHint": "On tourne les pages pour découvrir la suite du texte ou des images.",
+   "sv": {
+    "ord": "BOK",
+    "hint": "Många sidor med text eller bilder samlade mellan två pärmar.",
+    "vagueHint": "Du kan följa en berättelse och sedan fortsätta på nästa sida."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0184",
+   "kategori": "legacy-53616b6572",
+   "ord": "chaise",
+   "hint": "Siège avec un dossier pour une personne.",
+   "vagueHint": "Au dîner, un invité ne peut pas s’asseoir à table. Que peux-tu lui apporter ?",
+   "sv": {
+    "ord": "STOL",
+    "hint": "Något som en person sitter på, med en rygg att luta sig mot.",
+    "vagueHint": "Vid middagen hämtar du en extra när en gäst kommer."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0185",
+   "kategori": "legacy-53616b6572",
+   "ord": "lit",
+   "hint": "Meuble sur lequel on dort.",
+   "vagueHint": "Un matelas et des draps garnissent ce lieu de repos.",
+   "sv": {
+    "ord": "SÄNG",
+    "hint": "En möbel som man ligger i för att sova.",
+    "vagueHint": "Madrass, kudde och täcke hör ofta till den."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0186",
+   "kategori": "legacy-53616b6572",
+   "ord": "table",
+   "hint": "Meuble à plateau horizontal sur lequel on pose des objets.",
+   "vagueHint": "On pose assiettes, jeux ou papiers sur son plateau.",
+   "sv": {
+    "ord": "BORD",
+    "hint": "En möbel med en plan skiva att äta eller arbeta vid.",
+    "vagueHint": "Tallrikar, spel eller papper kan ligga på skivan framför dig."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0187",
+   "kategori": "legacy-53616b6572",
+   "ord": "porte",
+   "hint": "Panneau mobile qui ferme l'entrée d'une pièce.",
+   "vagueHint": "Une poignée et des charnières permettent le passage entre deux pièces.",
+   "sv": {
+    "ord": "DÖRR",
+    "hint": "En skiva du kan öppna och stänga för att gå in i ett rum.",
+    "vagueHint": "Handtag och gångjärn hjälper dig att passera mellan rum."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0188",
+   "kategori": "legacy-53616b6572",
+   "ord": "lampe",
+   "hint": "Objet qui produit de la lumière.",
+   "vagueHint": "Quand le jour baisse, elle éclaire le coin lecture.",
+   "sv": {
+    "ord": "LAMPA",
+    "hint": "Något du tänder för att få ljus i ett rum.",
+    "vagueHint": "När dagsljuset inte räcker kan den lysa över läsplatsen."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0189",
+   "kategori": "legacy-53616b6572",
+   "ord": "horloge",
+   "hint": "Appareil qui indique l'heure, souvent accroché au mur.",
+   "vagueHint": "Des aiguilles ou des chiffres aident à être à l'heure.",
+   "sv": {
+    "ord": "KLOCKA",
+    "hint": "Något med visare eller siffror som visar tiden.",
+    "vagueHint": "Visare eller siffror hjälper dig att passa en tid."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0190",
+   "kategori": "legacy-53616b6572",
+   "ord": "miroir",
+   "hint": "Surface qui renvoie l'image de ce qui se trouve devant.",
+   "vagueHint": "Si tu lèves la main devant, l'image suit ton geste.",
+   "sv": {
+    "ord": "SPEGEL",
+    "hint": "En blank yta där du kan se din egen bild.",
+    "vagueHint": "Lyfter du handen framför ytan följer bilden efter direkt."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0191",
+   "kategori": "legacy-53616b6572",
+   "ord": "poupée",
+   "hint": "Jouet représentant une personne.",
+   "vagueHint": "On peut habiller ce jouet et lui donner un rôle dans une histoire.",
+   "sv": {
+    "ord": "DOCKA",
+    "hint": "En leksak som ser ut som en människa, ofta ett barn.",
+    "vagueHint": "Leksaken kan få kläder och en roll i en påhittad berättelse."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0192",
+   "kategori": "legacy-53616b6572",
+   "ord": "voiture",
+   "hint": "Véhicule à moteur généralement muni de quatre roues.",
+   "vagueHint": "Le conducteur tourne le volant, les passagers sont à côté ou derrière.",
+   "sv": {
+    "ord": "BIL",
+    "hint": "Ett fordon med motor och oftast fyra hjul som man åker i.",
+    "vagueHint": "En person styr med en ratt och de andra sitter bredvid eller bakom."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0194",
+   "kategori": "legacy-53616b6572",
+   "ord": "bateau",
+   "hint": "Véhicule qui se déplace sur l'eau.",
+   "vagueHint": "Sa coque te porte sur l'eau et peut être amarrée à un ponton.",
+   "sv": {
+    "ord": "BÅT",
+    "hint": "Ett fordon som flyter och tar människor över vatten.",
+    "vagueHint": "Du kan knyta fast den vid en brygga när du går iland."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0195",
+   "kategori": "legacy-53616b6572",
+   "ord": "train",
+   "hint": "Véhicule composé de wagons qui circule sur des rails.",
+   "vagueHint": "Les wagons suivent la voie et les voyageurs attendent sur le quai.",
+   "sv": {
+    "ord": "TÅG",
+    "hint": "Ett fordon med vagnar som sitter ihop och går på räls.",
+    "vagueHint": "Vagnar följer samma spår och resenärer väntar vid perrongen."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0196",
+   "kategori": "legacy-53616b6572",
+   "ord": "Lego",
+   "hint": "Marque de petites briques de construction qui s'emboîtent.",
+   "vagueHint": "Cette marque danoise propose des briques à tenons qui s'emboîtent.",
+   "sv": {
+    "ord": "LEGO",
+    "hint": "Ett märke för byggklossar som kan sättas ihop med varandra.",
+    "vagueHint": "Det danska märket låter små byggdelar med knoppar klickas ihop."
+   }
+  },
+  {
+   "entryId": "extension.fr.sv.0197",
+   "kategori": "legacy-53616b6572",
+   "ord": "ours en peluche",
+   "hint": "Jouet doux représentant un animal aux oreilles rondes.",
+   "vagueHint": "Des oreilles rondes et un rembourrage doux invitent à câliner ce jouet.",
+   "sv": {
+    "ord": "NALLE",
+    "hint": "En mjuk björn som barn kan leka och gosa med.",
+    "vagueHint": "Runda öron och en mjuk mage gör den skön att krama."
+   }
+  }
+ ]
+}

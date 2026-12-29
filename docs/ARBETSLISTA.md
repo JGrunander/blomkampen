@@ -20,7 +20,7 @@
 
 **Så lite övervakning som möjligt (Joakim 27 december kl. 00.58):** kedjan övervakar sig själv. Granskningen 08.42 och 19.42 kontrollerar klockan, köerna, det publicerade spelet och testerna, rättar det den får och tar tillbaka ett övningspaket som gör spelet rött. Joakim hör bara av den när han behövs. Ett rött eller felaktigt paket får aldrig stoppa de andra.
 
-**ChatGPT-abonnemanget förnyas 5 januari 2027.** Bilderna, filmtexterna, ledtrådarna och övningarna som stod här är lämnade. Kvar är bara teckenbilderna T01–T12 och uttrycken U01–U04 här nedanför. Allt lämnas senast 3 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
+**ChatGPT-abonnemanget förnyas 5 januari 2027.** Bilderna, filmtexterna, ledtrådarna och övningarna som stod här är lämnade. Kvar är O02, spanska och franska (ES och FR), teckenbilderna T04–T12 med FISK och uttrycken U01–U04. Texterna görs först. Allt lämnas senast 3 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
 
 Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
@@ -28,7 +28,7 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 | Vem | Kvar |
 |---|---|
-| **ChatGPT** | **Vanliga tecken i den bestämda modellen, T01–T12, och uttrycken U01–U04**, se "Till ChatGPT (29 december kl. 10.55)". Omgång 3 (B101–B170) är lämnad och kontrollerad: 70 av 70. Allt annat är lämnat och ska inte göras om |
+| **ChatGPT** | **Ordning: 1. O02. 2. Spanska och franska (ES och FR). 3. T04–T12, U01–U04 och FISK.** Vanliga tecken i den bestämda modellen och uttrycken, se "Till ChatGPT (29 december kl. 10.55)". Omgång 3 (B101–B170) är lämnad och kontrollerad: 70 av 70. Allt annat är lämnat och ska inte göras om |
 | **Claude** | 145 omskrivna ledtrådar (C10). Röst till Nybörjare (#950). Röst till resten av ledtrådarna. Ljuda ihop: svenska har 14 av 50 |
 | **Joakim** | Lyssna på provet med bokstavsljud. Lyssna på raketen i Vad är det som låter? Den är i spelet |
 
@@ -88,7 +88,7 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 
 **Granskat 29 december kl. 13.55 mot lexikonet: rätt, ska inte göras om:** HAV, BLÄCKFISK, HEJ, HEJDÅ, SNÄLL, FÖRLÅT, HAJ, VAL och BADA. Claude har byggt korten med siffror och pilar. **Kvar att göra om:** FISK. Vrid flickan lite åt sidan så att den flata handen syns från sidan med raka, ihoplagda fingrar. Då syns det också att handen förs framåt. Gör om FISK när T12 är klart. JA, SJÖHÄST och SJÖSTJÄRNA väntar på Claude.
 
-**Ordning:** rätta T01 som ovan och fortsätt direkt med T02–T12 och U01–U04 i rad utan frågor. Vänta inte på ny granskning. Målet är att allt är lämnat den 3 januari.
+**Ordning (ändrad 29 december kl. 15.10):** O02 och ES/FR görs först. Fortsätt sedan med T04–T12 och U01–U04 i rad utan frågor. Vänta inte på ny granskning. Målet är att allt är lämnat den 3 januari.
 
 | Paket | Tecken | ChatGPT klar | Joakim ja | Claude inlagt |
 |---|---|:---:|:---:|:---:|
@@ -113,7 +113,109 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 
 - [ ] **Bokstävernas röst i Hitta bokstaven och handalfabetet.** Gratisrösten i telefonen och datorn är bra men inte perfekt. Allt annat görs klart först. Claude provar sedan inspelade bokstavsnamn och Joakim lyssnar innan något byts.
 
-### Till ChatGPT (29 december kl. 14.15): O01, förklaringsrutorna för ordklasser. Gör den här FÖRST, före T04
+### Till ChatGPT (29 december kl. 15.10): spanska och franska. Gör detta efter O02 och FÖRE T04
+
+**Joakims beställning kl. 15.08 och 15.09:** nya språk läggs på två i taget, först spanska och franska. Fyll det som saknas med svenskan och engelskan som förlaga. **Texterna går före bilderna**, eftersom de ska vara lämnade senast 3 januari. T04–T12, U01–U04 och FISK görs därefter.
+
+**Språk:** spanska från Spanien (es-ES) och franska från Frankrike (fr-FR), tilltal tú/tu. Skriv för barn på 7–9 år.
+
+**Kopiera innebörden, inte orden.**
+
+- **Får överföras från svenskan och engelskan:** ord, ledtrådar, uttryck och förklaringar. Skriv dem som en lärare i landet skulle säga dem, inte ord för ord. Grammatikförklaringar och exempel ska stämma i det egna språket.
+- **Får aldrig översättas:** rim, stavelser, första och sista ljud, bokstäver, sammansatta ord och ordräkning. De byggs på nytt av spanska och franska ord. "Katt – hatt" rimmar inte som "gato – sombrero".
+- Reglerna under "Så ska en ledtråd vara" och de fem frågorna i omgång 3 gäller. Svarsordet eller en böjning av det får inte stå i ledtråden.
+- Är du osäker: gissa inte. Skriv det under `osakra`.
+
+**ES01 och FR01, ord som saknas.** För varje `conceptId`: ord, artikel, ordklass, godkända svar (med och utan accent om båda ska godkännas), lätt ledtråd och vag ledtråd. Passar ordet inte i språket: skriv det under `osakra` med skäl.
+
+**ES02 och FR02, övningar.** Bara nya, inga som redan finns i filerna som står i underlaget. Använd i första hand orden i `ord_med_bild`:
+
+| Del | Antal per språk | Fält |
+|---|---:|---|
+| `sentence` Räkna ord | 150 | mening, orden i en lista, antal (2–6). Undvik sammandragningar som l' och d' på franska |
+| `syllables` Klappa stavelser | 200 | ord, stavelserna i en lista, antal. Franska: räkna talade stavelser och ange hur stumt e räknas |
+| `oddOnset` Vilket ord börjar annorlunda | 100 | tre ord med bild, svar, första ljudet i varje ord (IPA) |
+| `removePart` Ta bort en del | 40 | sammansatt ord, del som tas bort, svar, två andra val med bild |
+| `rhyme` Rim | 100 | ord, rimord, två andra val, slutljuden (IPA) |
+| `letter` Hitta bokstaven | alla ord som passar | ord, första bokstav, första ljud (IPA). Uteslut ord där bokstaven inte låter som vanligt, till exempel stumt h, mjukt c och g, ch och qu |
+| `readWord` Läs ordet | 150 | korta ljudenliga ord med bild, två andra val som inte kan förväxlas |
+
+**ES03 och FR03.** De 30 uttrycken i underlaget och de 20 i U01–U04 här nedanför, samt förklaringsrutorna för ordklasser (O01) och lägen (O02). Hoppa över teckenspråksrutorna. Exemplen ska komma från det egna språket.
+
+**ES10 och FR10 framåt, ledtrådar.** Läs båda ledtrådarna för varje ord. Den svenska står bredvid som jämförelse och är nyligen omskriven. Föreslå bara byten där ledtråden är svår, fel eller stel. Samma lämningsformat som i omgång 3, med två varianter.
+
+**Lämna** `docs/content-review/drafts/es-fr/<paket>.json` på grenen `drafts/content/es-fr/<paket>`, en fil per paket, med `schemaVersion`, `paket`, `sprak`, `lasta`, innehållet och `osakra`. Läs igenom varje paket en andra gång som infödd lärare innan du lämnar. Fortsätt till nästa utan att fråga.
+
+**Inget går in i spelet av sig självt.** Claude kontrollerar allt mot reglerna. Joakim väljer röster först, och beställ inget ljud. Någon med språket som modersmål bör läsa innan barn använder det.
+
+| Paket | Innehåll | Mängd | ChatGPT klar | Claude kontrollerat |
+|---|---|---|:---:|:---:|
+| ES01 | Ord som saknas på spanska | 127 ord | ☐ | ☐ |
+| FR01 | Ord som saknas på franska | 126 ord | ☐ | ☐ |
+| ES02 | Övningar i Språklekar | 1300 ord med bild som underlag | ☐ | ☐ |
+| FR02 | Övningar i Språklekar | 1300 ord med bild som underlag | ☐ | ☐ |
+| ES03 | Vanliga uttryck och förklaringsrutor | 50 uttryck, 17 + 12 rutor | ☐ | ☐ |
+| FR03 | Vanliga uttryck och förklaringsrutor | 50 uttryck, 17 + 12 rutor | ☐ | ☐ |
+| ES10 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR10 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES11 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR11 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES12 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR12 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES13 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR13 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES14 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR14 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES15 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR15 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES16 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR16 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES17 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR17 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES18 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR18 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES19 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR19 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES20 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR20 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES21 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR21 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES22 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR22 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES23 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR23 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES24 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR24 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES25 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR25 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES26 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR26 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES27 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR27 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES28 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR28 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES29 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR29 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES30 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR30 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES31 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR31 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES32 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR32 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES33 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR33 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES34 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR34 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES35 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR35 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES36 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR36 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| ES37 | Ledtrådar på spanska | 60 ord | ☐ | ☐ |
+| FR37 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| FR38 | Ledtrådar på franska | 60 ord | ☐ | ☐ |
+| FR39 | Ledtrådar på franska | 32 ord | ☐ | ☐ |
+
+### Till ChatGPT (29 december kl. 14.15): O01, förklaringsrutorna för ordklasser. Klar
 
 **Joakims beställning kl. 13.48:** Claude och ChatGPT ska tillsammans se till att rutorna är pedagogiskt skrivna för barn. Rutan visas första gången barnet väljer en ordklass och kan läsas upp.
 
@@ -128,7 +230,7 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 | O01 | 17 ordklasser på svenska och 17 på engelska | ☑ | ☑ | ☑ |
 | O02 | 12 fler förklaringar: Språklekar, teckenspråk, vanliga uttryck och ordningstal | ☐ | ☐ | ☐ |
 
-**O02 (Joakim 29 december kl. 14.53):** förklaringar till fler lägen där barnet behöver veta vad något betyder. Underlag på svenska: `docs/blomkampen/paket/O02-fler-forklaringar.json`. Granska på samma sätt som O01 och skriv dessutom hela den brittiska engelskan, med engelska exempel som stämmer i ljud (inte översatta svenska). Teckenspråket behövs bara på svenska och engelska som förklaringsspråk. Lämna `docs/content-review/drafts/wordclass/O02.json` på grenen `drafts/content/wordclass/O02`. Gör O02 före T04.
+**O02 (Joakim 29 december kl. 14.53):** förklaringar till fler lägen där barnet behöver veta vad något betyder. Underlag på svenska: `docs/blomkampen/paket/O02-fler-forklaringar.json`. Granska på samma sätt som O01 och skriv dessutom hela den brittiska engelskan, med engelska exempel som stämmer i ljud (inte översatta svenska). Teckenspråket behövs bara på svenska och engelska som förklaringsspråk. Lämna `docs/content-review/drafts/wordclass/O02.json` på grenen `drafts/content/wordclass/O02`. Gör O02 först av allt.
 
 ### Till ChatGPT (29 december kl. 11.15): 20 nya vanliga uttryck, efter T12
 

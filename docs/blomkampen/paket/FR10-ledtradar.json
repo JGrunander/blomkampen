@@ -1,0 +1,726 @@
+{
+ "paket": "FR10",
+ "sprak": "fr",
+ "ord": [
+  {
+   "entryId": "core.cat.fr",
+   "kategori": "animals",
+   "ord": "chat",
+   "hint": "Animal domestique qui miaule.",
+   "vagueHint": "Une pelote de laine trouve soudain un petit chasseur dans le salon.",
+   "sv": {
+    "ord": "KATT",
+    "hint": "Ett husdjur som jamar",
+    "vagueHint": "Den hoppar gärna efter en liten boll av garn."
+   }
+  },
+  {
+   "entryId": "core.dog.fr",
+   "kategori": "animals",
+   "ord": "chien",
+   "hint": "Animal domestique qui aboie.",
+   "vagueHint": "Quand la laisse apparaît, une queue se met à remuer près de la porte.",
+   "sv": {
+    "ord": "HUND",
+    "hint": "Ett husdjur som skäller",
+    "vagueHint": "När kopplet tas fram börjar en svans röra sig vid ytterdörren."
+   }
+  },
+  {
+   "entryId": "core.horse.fr",
+   "kategori": "animals",
+   "ord": "cheval",
+   "hint": "Grand animal à sabots que l'on peut monter.",
+   "vagueHint": "Le cavalier met son casque avant que les sabots résonnent sur le chemin.",
+   "sv": {
+    "ord": "HÄST",
+    "hint": "Ett djur som gnäggar och som människor kan rida på.",
+    "vagueHint": "Den äter hö i stallet och har ofta skor av järn."
+   }
+  },
+  {
+   "entryId": "core.fish.fr",
+   "kategori": "animals",
+   "ord": "poisson",
+   "hint": "Animal aquatique muni de nageoires et de branchies.",
+   "vagueHint": "Un habitant de l’aquarium peut se reposer derrière la vitre sans poser la tête sur un oreiller.",
+   "sv": {
+    "ord": "FISK",
+    "hint": "Ett djur som simmar med fenor och kan andas under vattnet.",
+    "vagueHint": "Du kan se den simma bakom glaset i ett akvarium."
+   }
+  },
+  {
+   "entryId": "core.cow.fr",
+   "kategori": "animals",
+   "ord": "vache",
+   "hint": "Femelle du bovin, souvent élevée pour son lait.",
+   "vagueHint": "À la ferme, un veau suit sa mère vers le pâturage.",
+   "sv": {
+    "ord": "KO",
+    "hint": "Den säger mu och ger mjölk",
+    "vagueHint": "På gården följer kalven sin mamma ut i hagen."
+   }
+  },
+  {
+   "entryId": "core.pig.fr",
+   "kategori": "animals",
+   "ord": "cochon",
+   "hint": "Animal de ferme au groin arrondi qui grogne.",
+   "vagueHint": "Une flaque de boue peut apporter de la fraîcheur par une chaude journée dans l’enclos.",
+   "sv": {
+    "ord": "GRIS",
+    "hint": "Ett djur på gården med platt nos som säger nöff.",
+    "vagueHint": "Den letar efter mat med nosen i jord och lera."
+   }
+  },
+  {
+   "entryId": "core.sheep.fr",
+   "kategori": "animals",
+   "ord": "mouton",
+   "hint": "Animal de troupeau dont on utilise la laine.",
+   "vagueHint": "Le voyage d’un pull chaud peut commencer quand on tond l’animal.",
+   "sv": {
+    "ord": "FÅR",
+    "hint": "Ett gårdsdjur med tjock ull som ofta säger bä.",
+    "vagueHint": "När pälsen klipps kan den bli garn till varma tröjor."
+   }
+  },
+  {
+   "entryId": "core.goat.fr",
+   "kategori": "animals",
+   "ord": "chèvre",
+   "hint": "Petit ruminant souvent muni de cornes et très agile.",
+   "vagueHint": "Un convive à sabots peut préférer une corniche rocheuse à un chemin facile.",
+   "sv": {
+    "ord": "GET",
+    "hint": "Ett gårdsdjur med horn som ofta har skägg under hakan.",
+    "vagueHint": "Den klättrar gärna där en stig går längs branta klippor."
+   }
+  },
+  {
+   "entryId": "core.lion.fr",
+   "kategori": "animals",
+   "ord": "lion",
+   "hint": "Grand félin dont le mâle porte souvent une crinière.",
+   "vagueHint": "Dans un conte de savane, une famille royale pourrait rugir au lieu de parler.",
+   "sv": {
+    "ord": "LEJON",
+    "hint": "Ett stort vilt kattdjur där hanen har tjockt hår runt huvudet.",
+    "vagueHint": "Den kan ryta högt medan de andra i gruppen ligger och vilar."
+   }
+  },
+  {
+   "entryId": "core.elephant.fr",
+   "kategori": "animals",
+   "ord": "éléphant",
+   "hint": "Très grand mammifère doté d'une trompe.",
+   "vagueHint": "Il peut s’asperger le dos avec un outil situé au milieu du visage.",
+   "sv": {
+    "ord": "ELEFANT",
+    "hint": "Ett stort djur med lång snabel och stora öron.",
+    "vagueHint": "När det badar kan det spruta vatten över sin egen rygg."
+   }
+  },
+  {
+   "entryId": "shared-game.butterfly.fr",
+   "kategori": "animals",
+   "ord": "papillon",
+   "hint": "Insecte aux larges ailes qui visite souvent les fleurs.",
+   "vagueHint": "Le visiteur qui voltige au jardin était bien différent quand il mâchait des feuilles.",
+   "sv": {
+    "ord": "FJÄRIL",
+    "hint": "En insekt med stora vingar som ofta besöker blommor.",
+    "vagueHint": "Innan den fick vingar kröp den omkring och åt blad."
+   }
+  },
+  {
+   "entryId": "subject.animal.duck.fr",
+   "kategori": "animals",
+   "ord": "canard",
+   "hint": "Oiseau aquatique au bec large, dont le cri fait coin-coin.",
+   "vagueHint": "Au bord de la mare, un visiteur peut être accueilli par des coin-coin même sans apporter de pain.",
+   "sv": {
+    "ord": "ANKA",
+    "hint": "En fågel som simmar, kvackar och har en bred, platt näbb.",
+    "vagueHint": "Vid dammen simmar en rad ungar efter en fågel."
+   }
+  },
+  {
+   "entryId": "subject.animal.hen.fr",
+   "kategori": "animals",
+   "ord": "poule",
+   "hint": "Femelle domestique de la basse-cour qui pond des œufs.",
+   "vagueHint": "L’œuf du jour attend peut-être d’être ramassé dans un nid à la ferme.",
+   "sv": {
+    "ord": "HÖNA",
+    "hint": "En fågel på gården som kacklar och lägger ägg.",
+    "vagueHint": "Den pickar efter frön på marken och sover på en pinne."
+   }
+  },
+  {
+   "entryId": "subject.animal.rooster.fr",
+   "kategori": "animals",
+   "ord": "coq",
+   "hint": "Mâle de la basse-cour qui chante cocorico.",
+   "vagueHint": "À la ferme, le réveil a parfois des plumes et une crête rouge.",
+   "sv": {
+    "ord": "TUPP",
+    "hint": "En fågel på gården som galer tidigt på morgonen.",
+    "vagueHint": "Den har ofta röd kam och långa, böjda fjädrar baktill."
+   }
+  },
+  {
+   "entryId": "subject.animal.mouse.fr",
+   "kategori": "animals",
+   "ord": "souris",
+   "hint": "Petit rongeur au museau pointu et à la longue queue fine.",
+   "vagueHint": "Un bruissement derrière l’armoire peut venir d’un visiteur minuscule qui grignote.",
+   "sv": {
+    "ord": "MUS",
+    "hint": "Ett litet djur med lång svans och spetsig nos som gnager.",
+    "vagueHint": "Den kan gömma sig bakom ett skåp och äta smulor."
+   }
+  },
+  {
+   "entryId": "subject.animal.bee.fr",
+   "kategori": "animals",
+   "ord": "abeille",
+   "hint": "Insecte qui récolte du nectar et peut fabriquer du miel.",
+   "vagueHint": "Sans les minuscules visiteurs, le jardin pourrait produire moins de fruits.",
+   "sv": {
+    "ord": "BI",
+    "hint": "En liten insekt som surrar. Vissa sorter gör honung.",
+    "vagueHint": "Den flyger mellan blommor och får gult damm på benen."
+   }
+  },
+  {
+   "entryId": "subject.animal.ant.fr",
+   "kategori": "animals",
+   "ord": "fourmi",
+   "hint": "Petit insecte vivant dans une colonie très organisée.",
+   "vagueHint": "Une miette tombée peut devenir un lourd travail de transport pour une toute petite équipe.",
+   "sv": {
+    "ord": "MYRA",
+    "hint": "En liten insekt som ofta går på led och bor i en stack.",
+    "vagueHint": "Flera små kryp hjälps åt att bära en brödsmula."
+   }
+  },
+  {
+   "entryId": "subject.animal.giraffe.fr",
+   "kategori": "animals",
+   "ord": "girafe",
+   "hint": "Grand mammifère africain au cou très long.",
+   "vagueHint": "Les feuilles les plus hautes sont loin du sol, mais ce convive n’a pas besoin d’échelle.",
+   "sv": {
+    "ord": "GIRAFF",
+    "hint": "Ett djur med mycket lång hals och långa ben.",
+    "vagueHint": "Den kan äta blad högt uppe i träden utan att klättra."
+   }
+  },
+  {
+   "entryId": "subject.animal.zebra.fr",
+   "kategori": "animals",
+   "ord": "zèbre",
+   "hint": "Animal africain proche du cheval, au pelage rayé de noir et de blanc.",
+   "vagueHint": "Quand le troupeau bouge, ses nombreux corps rayés peuvent être difficiles à distinguer.",
+   "sv": {
+    "ord": "ZEBRA",
+    "hint": "Ett djur från Afrika som har hovar och svartvita ränder.",
+    "vagueHint": "Den liknar en häst och lever i flock på Afrikas gräsmarker."
+   }
+  },
+  {
+   "entryId": "subject.animal.monkey.fr",
+   "kategori": "animals",
+   "ord": "singe",
+   "hint": "Primate qui utilise ses mains pour saisir et souvent grimper.",
+   "vagueHint": "Dans une aventure animale, une banane peut disparaître entre les branches dans deux mains qui agrippent.",
+   "sv": {
+    "ord": "APA",
+    "hint": "Ett djur med händer som gärna klättrar i träd.",
+    "vagueHint": "Den kan sitta högt i trädet och skala en banan."
+   }
+  },
+  {
+   "entryId": "subject.animal.chick.fr",
+   "kategori": "animals",
+   "ord": "poussin",
+   "hint": "Petit d'une poule, souvent couvert de duvet jaune.",
+   "vagueHint": "De petits coups dans l’œuf peuvent bientôt être suivis de pépiements.",
+   "sv": {
+    "ord": "KYCKLING",
+    "hint": "En hönas lilla unge som piper och ofta är gul och mjuk.",
+    "vagueHint": "Ett knackande inifrån ägget kan snart följas av små pip."
+   }
+  },
+  {
+   "entryId": "subject.animal.pigeon.fr",
+   "kategori": "animals",
+   "ord": "pigeon",
+   "hint": "Oiseau au corps arrondi, très courant sur les places des villes.",
+   "vagueHint": "Un petit message peut être attaché à sa patte avant le vol de retour.",
+   "sv": {
+    "ord": "DUVA",
+    "hint": "En ofta grå fågel som letar efter smulor på stadens torg.",
+    "vagueHint": "Förr kunde den flyga hem med ett litet brev på benet."
+   }
+  },
+  {
+   "entryId": "subject.animal.goose.fr",
+   "kategori": "animals",
+   "ord": "oie",
+   "hint": "Grand oiseau aquatique au long cou, parfois élevé à la ferme.",
+   "vagueHint": "Qui approche de la cour peut rencontrer un grand oiseau blanc qui siffle.",
+   "sv": {
+    "ord": "GÅS",
+    "hint": "En stor vattenfågel med lång hals som kan hållas på gårdar.",
+    "vagueHint": "Den kan väsa högt när någon kommer för nära på gården."
+   }
+  },
+  {
+   "entryId": "subject.animal.donkey.fr",
+   "kategori": "animals",
+   "ord": "âne",
+   "hint": "Animal proche du cheval, avec de longues oreilles, qui brait.",
+   "vagueHint": "Sur un vieux sentier, un animal aux longues oreilles porte des sacs sur le dos.",
+   "sv": {
+    "ord": "ÅSNA",
+    "hint": "Ett djur som liknar en häst, har långa öron och säger iaa.",
+    "vagueHint": "Den kan bära tunga väskor långa vägar längs en stig."
+   }
+  },
+  {
+   "entryId": "subject.animal.pony.fr",
+   "kategori": "animals",
+   "ord": "poney",
+   "hint": "Cheval appartenant à une race ou à un type de petite taille.",
+   "vagueHint": "À l’école d’équitation, le plus jeune enfant trouve un ami à quatre pattes à la bonne hauteur.",
+   "sv": {
+    "ord": "PONNY",
+    "hint": "En liten häst som är låg även när den är vuxen.",
+    "vagueHint": "På ridskolan får många barn lära sig rida på den."
+   }
+  },
+  {
+   "entryId": "subject.animal.parrot.fr",
+   "kategori": "animals",
+   "ord": "perroquet",
+   "hint": "Oiseau au bec crochu dont certaines espèces imitent la voix humaine.",
+   "vagueHint": "Soudain, un mot qui ressemble à une voix humaine vient du perchoir.",
+   "sv": {
+    "ord": "PAPEGOJA",
+    "hint": "En fågel med böjd näbb som ofta har starka färger.",
+    "vagueHint": "Plötsligt hörs ett ord från en fågel på en pinne."
+   }
+  },
+  {
+   "entryId": "subject.animal.turkey.fr",
+   "kategori": "animals",
+   "ord": "dindon",
+   "hint": "Grand oiseau de basse-cour dont le mâle déploie la queue en éventail.",
+   "vagueHint": "Lors d’un repas de fête américain, ce grand oiseau peut être le plat principal.",
+   "sv": {
+    "ord": "KALKON",
+    "hint": "En stor gårdsfågel som kan breda ut stjärten som en solfjäder.",
+    "vagueHint": "Den har ofta röd hud på halsen och nästan inga fjädrar där."
+   }
+  },
+  {
+   "entryId": "subject.animal.canary.fr",
+   "kategori": "animals",
+   "ord": "canari",
+   "hint": "Petit oiseau chanteur souvent jaune lorsqu'il est élevé en cage.",
+   "vagueHint": "Une petite cage peut remplir la pièce de chants d’oiseau.",
+   "sv": {
+    "ord": "KANARIEFÅGEL",
+    "hint": "Ett litet husdjur med näbb och ofta helt gula fjädrar.",
+    "vagueHint": "Från en bur kan man höra den sjunga vackert."
+   }
+  },
+  {
+   "entryId": "subject.animal.hamster.fr",
+   "kategori": "animals",
+   "ord": "hamster",
+   "hint": "Petit rongeur qui peut stocker de la nourriture dans ses joues.",
+   "vagueHint": "La nuit, une petite roue d’exercice peut se mettre à tourner dans sa cage.",
+   "sv": {
+    "ord": "HAMSTER",
+    "hint": "Ett litet husdjur som kan bära mat i sina kinder.",
+    "vagueHint": "När rummet har blivit mörkt börjar ett litet hjul snurra i buren."
+   }
+  },
+  {
+   "entryId": "subject.animal.stork.fr",
+   "kategori": "animals",
+   "ord": "cigogne",
+   "hint": "Grand oiseau aux longues pattes et au long bec droit.",
+   "vagueHint": "Un nid sur un haut bâtiment peut recevoir la visite d’un parent aux longues pattes.",
+   "sv": {
+    "ord": "STORK",
+    "hint": "En fågel med långa ben och lång, ofta röd näbb.",
+    "vagueHint": "Den kan bygga ett stort bo uppe på ett hustak."
+   }
+  },
+  {
+   "entryId": "subject.animal.bear.fr",
+   "kategori": "animals",
+   "ord": "ours",
+   "hint": "Grand mammifère au pelage épais et aux fortes pattes.",
+   "vagueHint": "Dans un conte, un pot de miel peut attirer un gros gourmand poilu.",
+   "sv": {
+    "ord": "BJÖRN",
+    "hint": "Ett stort vilt djur med tjock päls och starka tassar.",
+    "vagueHint": "Den kan sova i sitt ide en stor del av vintern."
+   }
+  },
+  {
+   "entryId": "subject.animal.rabbit.fr",
+   "kategori": "animals",
+   "ord": "lapin",
+   "hint": "Petit mammifère aux longues oreilles qui peut vivre dans un terrier.",
+   "vagueHint": "Dans le potager d’un conte, un visiteur aux longues oreilles voudrait goûter les carottes.",
+   "sv": {
+    "ord": "KANIN",
+    "hint": "Ett djur med långa öron som hoppar med sina starka bakben.",
+    "vagueHint": "Den kan mumsa på morötter och gräs i sin bur."
+   }
+  },
+  {
+   "entryId": "subject.animal.owl.fr",
+   "kategori": "animals",
+   "ord": "chouette",
+   "hint": "Rapace souvent nocturne, aux grands yeux tournés vers l'avant.",
+   "vagueHint": "Quand la plupart des gens dorment, un chasseur silencieux peut quitter sa branche.",
+   "sv": {
+    "ord": "UGGLA",
+    "hint": "En fågel med stora ögon framtill och ett brett, runt huvud.",
+    "vagueHint": "Den kan flyga nästan ljudlöst när den letar efter möss."
+   }
+  },
+  {
+   "entryId": "subject.animal.tiger.fr",
+   "kategori": "animals",
+   "ord": "tigre",
+   "hint": "Grand félin asiatique au pelage orange rayé de noir.",
+   "vagueHint": "Entre les arbres, le pelage du chasseur peut ressembler à une alternance de lumière et d’ombre.",
+   "sv": {
+    "ord": "TIGER",
+    "hint": "Ett stort kattdjur med orange päls och svarta ränder.",
+    "vagueHint": "Den jagar oftast ensam bland högt gräs och träd."
+   }
+  },
+  {
+   "entryId": "subject.animal.moose.fr",
+   "kategori": "animals",
+   "ord": "élan",
+   "hint": "Très grand cervidé du Nord, dont le mâle porte de larges bois.",
+   "vagueHint": "Un immense promeneur des bois peut surgir sur une route de campagne suédoise.",
+   "sv": {
+    "ord": "ÄLG",
+    "hint": "Ett mycket stort skogsdjur med långa ben och ofta breda horn.",
+    "vagueHint": "Den kan kliva ut på vägen framför bilen med sina långa ben."
+   }
+  },
+  {
+   "entryId": "subject.animal.fox.fr",
+   "kategori": "animals",
+   "ord": "renard",
+   "hint": "Mammifère au museau pointu et à la queue touffue, souvent roux.",
+   "vagueHint": "Dans un conte, un visiteur rusé près du poulailler cherche peut-être son dîner.",
+   "sv": {
+    "ord": "RÄV",
+    "hint": "Ett vilt djur med spetsig nos, tjock svans och ofta röd päls.",
+    "vagueHint": "Den kan smyga fram till hönshuset på jakt efter mat."
+   }
+  },
+  {
+   "entryId": "subject.animal.wolf.fr",
+   "kategori": "animals",
+   "ord": "loup",
+   "hint": "Canidé sauvage qui vit souvent en meute.",
+   "vagueHint": "Un hurlement lointain peut faire rentrer en hâte le voyageur d’un conte.",
+   "sv": {
+    "ord": "VARG",
+    "hint": "Ett vilt djur som liknar en stor hund och ofta lever i flock.",
+    "vagueHint": "Långt inne i skogen kan man höra den yla."
+   }
+  },
+  {
+   "entryId": "subject.animal.snake.fr",
+   "kategori": "animals",
+   "ord": "serpent",
+   "hint": "Reptile au corps allongé et sans pattes.",
+   "vagueHint": "Une vieille peau vide peut rester après que son propriétaire rampant a grandi.",
+   "sv": {
+    "ord": "ORM",
+    "hint": "Ett långt djur utan ben som slingrar sig fram.",
+    "vagueHint": "Ett tomt skinn kan ligga kvar på marken när djuret har vuxit."
+   }
+  },
+  {
+   "entryId": "subject.animal.frog.fr",
+   "kategori": "animals",
+   "ord": "grenouille",
+   "hint": "Amphibien qui saute et vit souvent près des mares.",
+   "vagueHint": "Après une vie parmi les nénuphars, un prince de conte pourrait avoir besoin d’un baiser.",
+   "sv": {
+    "ord": "GRODA",
+    "hint": "Ett djur som hoppar, kväker och ofta lever nära vatten.",
+    "vagueHint": "I sagan blir den en prins när den får en kyss."
+   }
+  },
+  {
+   "entryId": "subject.animal.swan.fr",
+   "kategori": "animals",
+   "ord": "cygne",
+   "hint": "Grand oiseau aquatique au cou long et courbé.",
+   "vagueHint": "Dans un conte célèbre, un oisillon moqué grandit et surprend tout le monde par sa beauté.",
+   "sv": {
+    "ord": "SVAN",
+    "hint": "En stor vattenfågel med lång, böjd hals. Många vuxna är vita.",
+    "vagueHint": "Den fula ankungen visar sig i sagan vara en sådan fågel."
+   }
+  },
+  {
+   "entryId": "subject.animal.eagle.fr",
+   "kategori": "animals",
+   "ord": "aigle",
+   "hint": "Grand rapace au bec crochu et aux serres puissantes.",
+   "vagueHint": "Une proie près de la surface peut être repérée par un chasseur qui plane haut au-dessus du lac.",
+   "sv": {
+    "ord": "ÖRN",
+    "hint": "En stor fågel som jagar djur och har stark näbb och klor.",
+    "vagueHint": "Den kan upptäcka en fisk i sjön från högt uppe i luften."
+   }
+  },
+  {
+   "entryId": "subject.animal.seal.fr",
+   "kategori": "animals",
+   "ord": "phoque",
+   "hint": "Mammifère marin au corps fuselé et aux membres transformés en nageoires.",
+   "vagueHint": "Une tête lisse peut sortir de la mer près des rochers où le groupe se repose.",
+   "sv": {
+    "ord": "SÄL",
+    "hint": "Ett havsdjur med slät päls som simmar med fenor.",
+    "vagueHint": "Du kan se ett runt huvud sticka upp ur vattnet nära klipporna."
+   }
+  },
+  {
+   "entryId": "subject.animal.whale.fr",
+   "kategori": "animals",
+   "ord": "baleine",
+   "hint": "Grand mammifère marin qui remonte à la surface pour respirer.",
+   "vagueHint": "La petite embarcation semble encore plus petite quand un dos immense perce la surface de la mer.",
+   "sv": {
+    "ord": "VAL",
+    "hint": "Ett mycket stort havsdjur som måste komma upp för att andas.",
+    "vagueHint": "En mycket stor rygg syns en stund innan den dyker igen."
+   }
+  },
+  {
+   "entryId": "subject.animal.shark.fr",
+   "kategori": "animals",
+   "ord": "requin",
+   "hint": "Poisson marin dont le squelette est surtout fait de cartilage.",
+   "vagueHint": "Dans un film, un aileron qui fend la mer peut faire regagner la plage aux baigneurs.",
+   "sv": {
+    "ord": "HAJ",
+    "hint": "En fisk som ofta jagar andra fiskar och har vassa tänder.",
+    "vagueHint": "När den simmar nära ytan sticker ofta en trekantig fena upp."
+   }
+  },
+  {
+   "entryId": "subject.animal.penguin.fr",
+   "kategori": "animals",
+   "ord": "manchot",
+   "hint": "Oiseau marin de l'hémisphère Sud qui nage mais ne vole pas.",
+   "vagueHint": "Ses pas paraissent maladroits sur la plage, mais sous l’eau il se déplace aisément.",
+   "sv": {
+    "ord": "PINGVIN",
+    "hint": "En havsfågel som inte flyger men använder vingarna för att simma.",
+    "vagueHint": "Den vaggar fram på land och många har svarta och vita fjädrar."
+   }
+  },
+  {
+   "entryId": "subject.animal.dolphin.fr",
+   "kategori": "animals",
+   "ord": "dauphin",
+   "hint": "Mammifère marin au corps fuselé, souvent visible en groupe.",
+   "vagueHint": "À côté d’un bateau, un cousin marin des baleines peut soudain bondir dans les airs.",
+   "sv": {
+    "ord": "DELFIN",
+    "hint": "Ett grått havsdjur med lång nos som ofta simmar i grupp.",
+    "vagueHint": "Den kan hoppa högt upp ur vattnet när den följer en båt."
+   }
+  },
+  {
+   "entryId": "subject.animal.crocodile.fr",
+   "kategori": "animals",
+   "ord": "crocodile",
+   "hint": "Grand reptile semi-aquatique au long museau et à la peau écailleuse.",
+   "vagueHint": "Un tronc près de la rivière se révèle avoir des yeux et une longue rangée de dents.",
+   "sv": {
+    "ord": "KROKODIL",
+    "hint": "Ett stort djur med fjällig hud, korta ben och en lång mun.",
+    "vagueHint": "Den kan ligga stilla i vattnet med bara ögonen ovanför ytan."
+   }
+  },
+  {
+   "entryId": "subject.animal.turtle.fr",
+   "kategori": "animals",
+   "ord": "tortue",
+   "hint": "Reptile dont le corps est protégé par une carapace.",
+   "vagueHint": "Quand le monde paraît dangereux, la tête peut se retirer derrière une protection dure.",
+   "sv": {
+    "ord": "SKÖLDPADDA",
+    "hint": "Ett djur med fyra ben och ett hårt skal runt kroppen.",
+    "vagueHint": "Många kan gömma huvudet i sitt hårda skal när de blir rädda."
+   }
+  },
+  {
+   "entryId": "subject.animal.hippo.fr",
+   "kategori": "animals",
+   "ord": "hippopotame",
+   "hint": "Très gros mammifère africain qui passe beaucoup de temps dans l'eau.",
+   "vagueHint": "Un grand dos dans la rivière peut cacher quatre pattes courtes sous l’eau.",
+   "sv": {
+    "ord": "FLODHÄST",
+    "hint": "Ett tungt djur med korta ben som ofta vilar i vatten.",
+    "vagueHint": "En jättestor mun kan öppnas när huvudet sticker upp ur vattnet."
+   }
+  },
+  {
+   "entryId": "subject.animal.rhino.fr",
+   "kategori": "animals",
+   "ord": "rhinocéros",
+   "hint": "Grand mammifère à la peau épaisse portant une ou deux cornes sur le nez.",
+   "vagueHint": "Une corne sur le nez donne à ce lourd herbivore une allure de créature de conte.",
+   "sv": {
+    "ord": "NOSHÖRNING",
+    "hint": "Ett stort grått djur med en eller två hårda spetsar i ansiktet.",
+    "vagueHint": "Den har tjock hud, äter växter och kan ändå springa fort."
+   }
+  },
+  {
+   "entryId": "subject.animal.hedgehog.fr",
+   "kategori": "animals",
+   "ord": "hérisson",
+   "hint": "Petit mammifère dont le dos est couvert de piquants.",
+   "vagueHint": "Une petite boule qui bruisse sous les feuilles n’est pas un jouet à prendre à mains nues.",
+   "sv": {
+    "ord": "IGELKOTT",
+    "hint": "Ett litet djur med vassa taggar över ryggen.",
+    "vagueHint": "När den blir rädd rullar den ihop sig till en boll."
+   }
+  },
+  {
+   "entryId": "subject.animal.squirrel.fr",
+   "kategori": "animals",
+   "ord": "écureuil",
+   "hint": "Petit rongeur arboricole à la queue touffue.",
+   "vagueHint": "Une noisette oubliée sous terre peut devenir par hasard le début d’un nouvel arbre.",
+   "sv": {
+    "ord": "EKORRE",
+    "hint": "Ett litet djur med yvig svans som klättrar snabbt i träd.",
+    "vagueHint": "Den gömmer nötter i marken och glömmer ibland var de ligger."
+   }
+  },
+  {
+   "entryId": "subject.animal.beaver.fr",
+   "kategori": "animals",
+   "ord": "castor",
+   "hint": "Rongeur semi-aquatique qui coupe du bois et construit des barrages.",
+   "vagueHint": "Un arbre abattu peut devenir le début d’un nouveau barrage dans le ruisseau.",
+   "sv": {
+    "ord": "BÄVER",
+    "hint": "Ett stort djur med platt svans som bygger dammar av grenar.",
+    "vagueHint": "Den gnager av trädstammar med sina stora framtänder."
+   }
+  },
+  {
+   "entryId": "subject.animal.flamingo.fr",
+   "kategori": "animals",
+   "ord": "flamant rose",
+   "hint": "Grand oiseau aux longues pattes et au plumage rosé.",
+   "vagueHint": "Ce convive des eaux peu profondes semble avoir besoin de bottes très longues.",
+   "sv": {
+    "ord": "FLAMINGO",
+    "hint": "En fågel med långa ben, böjd näbb och ofta rosa fjädrar.",
+    "vagueHint": "Den står ofta på ett ben i grunt vatten och letar mat."
+   }
+  },
+  {
+   "entryId": "subject.animal.panther.fr",
+   "kategori": "animals",
+   "ord": "panthère noire",
+   "hint": "Grand félin dont le pelage très sombre cache souvent des taches.",
+   "vagueHint": "Dans un conte de jungle, un grand félin sombre aide un garçon élevé parmi les loups.",
+   "sv": {
+    "ord": "PANTER",
+    "hint": "Ett stort vilt kattdjur med svart päls.",
+    "vagueHint": "Den smyger lätt i mörkret och kan klättra högt i träd."
+   }
+  },
+  {
+   "entryId": "subject.animal.leopard.fr",
+   "kategori": "animals",
+   "ord": "léopard",
+   "hint": "Grand félin au pelage marqué de taches en rosettes.",
+   "vagueHint": "Son repas peut être emporté sur une branche, à l’écart des autres animaux affamés.",
+   "sv": {
+    "ord": "LEOPARD",
+    "hint": "Ett stort kattdjur med mörka ringar och fläckar i pälsen.",
+    "vagueHint": "Den kan bära upp sin mat på en gren för att få äta ifred."
+   }
+  },
+  {
+   "entryId": "subject.animal.cheetah.fr",
+   "kategori": "animals",
+   "ord": "guépard",
+   "hint": "Félin élancé capable de courir très vite sur une courte distance.",
+   "vagueHint": "Le chasseur a des traits sombres sous les yeux, comme des larmes peintes sur les joues.",
+   "sv": {
+    "ord": "GEPARD",
+    "hint": "Ett fläckigt kattdjur som springer snabbare än alla andra landdjur.",
+    "vagueHint": "Den har mörka ränder från ögonen ner mot munnen."
+   }
+  },
+  {
+   "entryId": "subject.animal.camel.fr",
+   "kategori": "animals",
+   "ord": "chameau",
+   "hint": "Grand mammifère adapté aux régions sèches et portant des bosses.",
+   "vagueHint": "Quand la file des bêtes de somme s’arrête dans le sable, les cavaliers déchargent les sacs.",
+   "sv": {
+    "ord": "KAMEL",
+    "hint": "Ett stort ökendjur med en eller två pucklar på ryggen.",
+    "vagueHint": "Den kan bära människor och väskor långa vägar genom sanden."
+   }
+  },
+  {
+   "entryId": "subject.animal.kangaroo.fr",
+   "kategori": "animals",
+   "ord": "kangourou",
+   "hint": "Marsupial australien qui avance en sautant sur ses puissantes pattes arrière.",
+   "vagueHint": "Un petit peut passer la tête hors de la valise vivante sur le ventre de sa mère.",
+   "sv": {
+    "ord": "KÄNGURU",
+    "hint": "Ett australiskt djur som hoppar fram på sina starka bakben.",
+    "vagueHint": "Ungen kan åka med i en påse på mammans mage."
+   }
+  },
+  {
+   "entryId": "subject.animal.koala.fr",
+   "kategori": "animals",
+   "ord": "koala",
+   "hint": "Marsupial australien qui mange surtout des feuilles d'eucalyptus.",
+   "vagueHint": "Un dormeur gris serre une branche pendant que la forêt bouge autour de lui.",
+   "sv": {
+    "ord": "KOALA",
+    "hint": "Ett grått djur med runda öron som lever i träd i Australien.",
+    "vagueHint": "Den håller om en gren och sover en stor del av dagen."
+   }
+  }
+ ]
+}

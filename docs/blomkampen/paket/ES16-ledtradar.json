@@ -1,0 +1,726 @@
+{
+ "paket": "ES16",
+ "sprak": "es",
+ "ord": [
+  {
+   "entryId": "shared.next.0308.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "pariente",
+   "hint": "Persona que pertenece a tu familia extensa.",
+   "vagueHint": "Compartís un árbol familiar, por ejemplo como primos.",
+   "sv": {
+    "ord": "SLÄKTING",
+    "hint": "En person i din familj, till exempel en kusin eller farbror.",
+    "vagueHint": "Ni hör ihop genom familjen men kan bo i olika hus."
+   }
+  },
+  {
+   "entryId": "shared.next.0309.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "hijo del hermano",
+   "hint": "El hijo varón de tu hermano.",
+   "vagueHint": "Para él, eres un hermano o una hermana de su padre.",
+   "sv": {
+    "ord": "BRORSON",
+    "hint": "En pojke eller man vars pappa har samma mamma eller pappa som du.",
+    "vagueHint": "Hans pappa och du har minst en gemensam förälder."
+   }
+  },
+  {
+   "entryId": "shared.next.0310.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "hija del hermano",
+   "hint": "La hija de tu hermano.",
+   "vagueHint": "Para ella, eres un hermano o una hermana de su padre.",
+   "sv": {
+    "ord": "BRORSDOTTER",
+    "hint": "En flicka eller kvinna vars pappa har samma mamma eller pappa som du.",
+    "vagueHint": "Hennes pappa och du har minst en gemensam förälder."
+   }
+  },
+  {
+   "entryId": "shared.next.0311.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "madre de la abuela materna",
+   "hint": "La madre de la madre de tu madre.",
+   "vagueHint": "Sigue la línea de las madres tres generaciones hacia atrás.",
+   "sv": {
+    "ord": "GAMMELMORMOR",
+    "hint": "Kvinnan som är förälder till din mammas mamma.",
+    "vagueHint": "Din mammas mamma är hennes dotter."
+   }
+  },
+  {
+   "entryId": "shared.next.0312.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "padre del abuelo materno",
+   "hint": "El padre del padre de tu madre.",
+   "vagueHint": "Empieza por tu madre, sigue por su padre y después por el padre de él.",
+   "sv": {
+    "ord": "GAMMELMORFAR",
+    "hint": "Din mammas pappas pappa.",
+    "vagueHint": "Din mammas pappa är hans son."
+   }
+  },
+  {
+   "entryId": "shared.next.0313.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "gemelos",
+   "hint": "Dos hermanos nacidos del mismo embarazo.",
+   "vagueHint": "La ecografía muestra dos pequeños corazones. ¿Cómo se puede llamar a los bebés que vienen en camino?",
+   "sv": {
+    "ord": "TVILLINGAR",
+    "hint": "Två syskon som växte samtidigt i samma mage.",
+    "vagueHint": "Innan de föddes kunde deras föräldrar se två små hjärtan på en skärm."
+   }
+  },
+  {
+   "entryId": "shared.next.0314.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "hijastro",
+   "hint": "Hijo de tu pareja procedente de una relación anterior.",
+   "vagueHint": "Su padre o su madre se convierte en tu pareja y formáis una familia reconstituida.",
+   "sv": {
+    "ord": "STYVSON",
+    "hint": "En kille som inte är ditt eget barn, men vars förälder du är ihop med.",
+    "vagueHint": "Du får en ny familj när du blir ihop med hans förälder."
+   }
+  },
+  {
+   "entryId": "shared.next.0315.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "padrastro",
+   "hint": "La pareja masculina de tu madre, que no es tu padre.",
+   "vagueHint": "Forma parte de una familia reconstituida como pareja de la madre.",
+   "sv": {
+    "ord": "STYVPAPPA",
+    "hint": "En man som blir en del av familjen när din förälder blir ihop med honom.",
+    "vagueHint": "Han kan flytta in när din förälder får en ny partner."
+   }
+  },
+  {
+   "entryId": "shared.next.grandmother.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "abuela",
+   "hint": "La madre de tu padre o de tu madre.",
+   "vagueHint": "Eres su nieto o nieta, por el lado de tu padre o de tu madre.",
+   "sv": {
+    "ord": "MORMOR",
+    "hint": "Din mammas eller pappas mamma.",
+    "vagueHint": "Du är hennes barnbarn, oavsett vilken sida av familjen hon finns på."
+   }
+  },
+  {
+   "entryId": "shared.next.grandfather.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "abuelo",
+   "hint": "El padre de tu padre o de tu madre.",
+   "vagueHint": "Eres su nieto o nieta, por el lado de tu padre o de tu madre; es un hombre.",
+   "sv": {
+    "ord": "MORFAR",
+    "hint": "Din mammas eller pappas pappa.",
+    "vagueHint": "Du är hans barnbarn, oavsett vilken sida av familjen han finns på."
+   }
+  },
+  {
+   "entryId": "shared.next.uncle.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "tío",
+   "hint": "El hermano de tu padre o de tu madre.",
+   "vagueHint": "Sus hijos son tus primos; él y uno de tus padres son hermanos.",
+   "sv": {
+    "ord": "MORBROR",
+    "hint": "En pojke eller man som är din mammas eller pappas syskon.",
+    "vagueHint": "Om han har barn är de dina kusiner."
+   }
+  },
+  {
+   "entryId": "shared.next.aunt.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "tía",
+   "hint": "La hermana de tu padre o de tu madre.",
+   "vagueHint": "Sus hijos son tus primos; ella y uno de tus padres son hermanos.",
+   "sv": {
+    "ord": "MOSTER",
+    "hint": "En flicka eller kvinna som är din mammas eller pappas syskon.",
+    "vagueHint": "Om hon har barn är de dina kusiner."
+   }
+  },
+  {
+   "entryId": "shared.next.nephew.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "sobrino",
+   "hint": "El hijo de tu hermano o de tu hermana.",
+   "vagueHint": "Para ese niño, eres su tío o su tía.",
+   "sv": {
+    "ord": "BRORSON",
+    "hint": "En pojke eller man vars mamma eller pappa är ditt syskon.",
+    "vagueHint": "Hans förälder och du har minst en gemensam förälder."
+   }
+  },
+  {
+   "entryId": "shared.next.niece.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "sobrina",
+   "hint": "La hija de tu hermano o de tu hermana.",
+   "vagueHint": "Para esa niña, eres su tío o su tía.",
+   "sv": {
+    "ord": "BRORSDOTTER",
+    "hint": "En flicka eller kvinna vars mamma eller pappa är ditt syskon.",
+    "vagueHint": "Hennes förälder och du har minst en gemensam förälder."
+   }
+  },
+  {
+   "entryId": "shared.next.greatgrandmother.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "bisabuela",
+   "hint": "La madre de uno de tus cuatro abuelos.",
+   "vagueHint": "Una mujer situada tres generaciones antes que tú en el árbol familiar.",
+   "sv": {
+    "ord": "EN FARFÖRÄLDERS MOR",
+    "hint": "Din mammas eller pappas mamma eller pappa är hennes barn.",
+    "vagueHint": "På familjeträdet finns hon tre steg ovanför dig."
+   }
+  },
+  {
+   "entryId": "shared.next.greatgrandfather.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "bisabuelo",
+   "hint": "El padre de uno de tus cuatro abuelos.",
+   "vagueHint": "Un hombre situado tres generaciones antes que tú en el árbol familiar.",
+   "sv": {
+    "ord": "EN FARFÖRÄLDERS FAR",
+    "hint": "Din mammas eller pappas mamma eller pappa är hans barn.",
+    "vagueHint": "På familjeträdet finns han tre steg ovanför dig."
+   }
+  },
+  {
+   "entryId": "shared.next.mother-in-law.es",
+   "kategori": "legacy-46616d696c6a",
+   "ord": "suegra",
+   "hint": "La madre de tu cónyuge.",
+   "vagueHint": "Este parentesco con una mujer surge al casarte con su hijo o hija.",
+   "sv": {
+    "ord": "SVÄRMOR",
+    "hint": "Mamman till den person man är gift med.",
+    "vagueHint": "På bröllopet kan hon se sitt eget barn gifta sig med dig."
+   }
+  },
+  {
+   "entryId": "shared.next.0436.es",
+   "kategori": "legacy-46726f7374",
+   "ord": "Elsa",
+   "hint": "Hermana mayor de la familia real que puede crear hielo con las manos.",
+   "vagueHint": "Cuando sus emociones se complican, la habitación a su alrededor puede quedarse helada.",
+   "sv": {
+    "ord": "ELSA",
+    "hint": "Annas storasyster i Frost, med krafter som kan skapa is och snö.",
+    "vagueHint": "När hennes känslor blir svåra kan rummet omkring henne bli iskallt."
+   }
+  },
+  {
+   "entryId": "shared.next.0437.es",
+   "kategori": "legacy-46726f7374",
+   "ord": "Anna",
+   "hint": "Hermana menor de la familia real que busca a su hermana en las montañas.",
+   "vagueHint": "No abandona a su hermana, aunque el viaje se vuelva frío y peligroso.",
+   "sv": {
+    "ord": "ANNA",
+    "hint": "Elsas modiga lillasyster",
+    "vagueHint": "Hon ger inte upp hoppet om sin syster på den farliga vinterresan."
+   }
+  },
+  {
+   "entryId": "shared.next.0438.es",
+   "kategori": "legacy-46726f7374",
+   "ord": "Olaf",
+   "hint": "Alegre muñeco de nieve viviente al que le gusta el verano.",
+   "vagueHint": "El tiempo cálido parece maravilloso, pero podría ser un problema para este amigo.",
+   "sv": {
+    "ord": "OLAF",
+    "hint": "En glad snögubbe som älskar kramar",
+    "vagueHint": "Varmt väder låter härligt, men för den här vännen kan det bli ett problem."
+   }
+  },
+  {
+   "entryId": "shared.next.0439.es",
+   "kategori": "legacy-46726f7374",
+   "ord": "Sven",
+   "hint": "Reno fiel que acompaña al joven vendedor de hielo.",
+   "vagueHint": "El compañero de cuatro patas tira del trineo y acepta una zanahoria con gusto.",
+   "sv": {
+    "ord": "SVEN",
+    "hint": "Kristoffs renkompis",
+    "vagueHint": "Den fyrbenta vännen drar gärna släden och tackar inte nej till en morot."
+   }
+  },
+  {
+   "entryId": "shared.next.0440.es",
+   "kategori": "legacy-46726f7374",
+   "ord": "Kristoff",
+   "hint": "Joven vendedor de hielo que vive en las montañas con su reno.",
+   "vagueHint": "Su trabajo consiste en sacar algo frío de la naturaleza para venderlo.",
+   "sv": {
+    "ord": "KRISTOFF",
+    "hint": "Ishandlaren som hjälper Anna",
+    "vagueHint": "Hans arbete går ut på att hämta något kallt ur naturen och sälja det."
+   }
+  },
+  {
+   "entryId": "shared.next.0441.es",
+   "kategori": "legacy-46726f7374",
+   "ord": "Hans",
+   "hint": "Príncipe de las islas del sur que finge amar a la princesa menor.",
+   "vagueHint": "Una sonrisa amable oculta el deseo de poder del príncipe.",
+   "sv": {
+    "ord": "HANS",
+    "hint": "Prinsen som inte var så snäll",
+    "vagueHint": "Ett vänligt leende döljer att prinsen vill åt makten."
+   }
+  },
+  {
+   "entryId": "shared.next.0442.es",
+   "kategori": "legacy-46726f7374",
+   "ord": "Arendelle",
+   "hint": "Reino ficticio de las dos hermanas de la película sobre magia de hielo.",
+   "vagueHint": "Todo un reino espera el deshielo después de que la magia real salga mal.",
+   "sv": {
+    "ord": "ARENDAL",
+    "hint": "Kungariket där Elsa och Anna bor",
+    "vagueHint": "Ett helt rike får vänta på töväder efter att kunglig magi gått fel."
+   }
+  },
+  {
+   "entryId": "shared.next.0443.es",
+   "kategori": "legacy-46726f7374",
+   "ord": "muñeco de nieve",
+   "hint": "Figura hecha con bolas de precipitación blanca y fría apiladas.",
+   "vagueHint": "Después de nevar, una zanahoria puede encontrar un nuevo papel en el jardín.",
+   "sv": {
+    "ord": "SNÖGUBBE",
+    "hint": "Olaf är en sådan",
+    "vagueHint": "Efter snöfallet kan en morot få en helt ny uppgift mitt i trädgården."
+   }
+  },
+  {
+   "entryId": "shared.next.0444.es",
+   "kategori": "legacy-46726f7374",
+   "ord": "troles",
+   "hint": "Pequeñas criaturas mágicas de piedra que acogieron al joven vendedor de hielo.",
+   "vagueHint": "Las piedras del bosque pueden empezar de pronto a hablar con los visitantes.",
+   "sv": {
+    "ord": "TROLL",
+    "hint": "En magisk stenvarelse av det slag som tog hand om Kristoff.",
+    "vagueHint": "Stenarna i skogen kan plötsligt börja prata med besökarna."
+   }
+  },
+  {
+   "entryId": "shared.next.0445.es",
+   "kategori": "legacy-46726f7374",
+   "ord": "Marshmallow",
+   "hint": "Enorme guardián blanco creado para proteger el palacio de hielo de la hermana mayor.",
+   "vagueHint": "Quien se acerque al palacio de hielo puede encontrarse con un enorme guardián blanco.",
+   "sv": {
+    "ord": "MARSHMALLOW",
+    "hint": "Elsas stora ismonster som vaktar slottet",
+    "vagueHint": "Den som går för nära ispalatset kan få möta en mycket stor vit vakt."
+   }
+  },
+  {
+   "entryId": "shared.color.red.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "rojo",
+   "hint": "El color de un tomate maduro.",
+   "vagueHint": "El conductor espera en el cruce aunque la calle parezca vacía. ¿Qué color del semáforo lo retiene?",
+   "sv": {
+    "ord": "RÖD",
+    "hint": "Färgen på en mogen jordgubbe och tomtens luva.",
+    "vagueHint": "Bilar måste stanna när trafikljuset har den färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.blue.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "azul",
+   "hint": "El color del cielo en un día despejado.",
+   "vagueHint": "Un niño elige una cera para el mar de su dibujo.",
+   "sv": {
+    "ord": "BLÅ",
+    "hint": "Färgen på en klar himmel mitt på dagen.",
+    "vagueHint": "Barnet väljer en krita till havet i sin teckning."
+   }
+  },
+  {
+   "entryId": "shared.color.yellow.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "amarillo",
+   "hint": "El color de un limón maduro.",
+   "vagueHint": "En la excursión se pela un plátano maduro antes de la merienda.",
+   "sv": {
+    "ord": "GUL",
+    "hint": "Färgen på skalet hos en mogen citron.",
+    "vagueHint": "På utflykten väljer du den här kritan för att rita bananens skal."
+   }
+  },
+  {
+   "entryId": "shared.color.white.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "blanco",
+   "hint": "El color de la nieve recién caída.",
+   "vagueHint": "La hoja de impresora intacta espera el primer trazo del bolígrafo.",
+   "sv": {
+    "ord": "VIT",
+    "hint": "Den färg som ren snö brukar ha.",
+    "vagueHint": "Ett tomt ark i skrivaren har oftast den färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.green.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "verde",
+   "hint": "El color de la hierba fresca.",
+   "vagueHint": "Los guisantes del dibujo necesitan su propia cera.",
+   "sv": {
+    "ord": "GRÖN",
+    "hint": "Färgen på gräs och många blad på sommaren.",
+    "vagueHint": "Du använder den här kritan när du ritar ärtor på tallriken."
+   }
+  },
+  {
+   "entryId": "shared.color.black.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "negro",
+   "hint": "El color del carbón.",
+   "vagueHint": "El pianista pulsa las teclas cortas que sobresalen por encima de las otras.",
+   "sv": {
+    "ord": "SVART",
+    "hint": "En mycket mörk färg, som färgen på kol.",
+    "vagueHint": "De korta tangenterna mellan de vita på ett piano har den färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.brown.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "marrón",
+   "hint": "El color del chocolate con leche.",
+   "vagueHint": "En una taza se mezcla cacao con leche para preparar una bebida caliente.",
+   "sv": {
+    "ord": "BRUN",
+    "hint": "Färgen på choklad och många trädstammar.",
+    "vagueHint": "I en kopp rörs kakao ut med mjölk till en varm dryck."
+   }
+  },
+  {
+   "entryId": "shared.color.gray.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "gris",
+   "hint": "Este color se obtiene mezclando blanco y negro.",
+   "vagueHint": "El dibujo a lápiz tiene muchas sombras, pero no se ha usado ninguna cera de color.",
+   "sv": {
+    "ord": "GRÅ",
+    "hint": "Färgen som du får när du blandar svart med vitt.",
+    "vagueHint": "En mulen himmel har ofta den färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.pink.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "rosa",
+   "hint": "Un color claro que mezcla rojo y blanco.",
+   "vagueHint": "Las flores de cerezo dan al parque un resplandor suave en primavera.",
+   "sv": {
+    "ord": "ROSA",
+    "hint": "Färgen du får när du blandar rött med vitt.",
+    "vagueHint": "Sockervadd och flamingor har ofta den här färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.orange.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "naranja",
+   "hint": "El color de la piel de una mandarina madura.",
+   "vagueHint": "En la manualidad otoñal, la calabaza recibe una cáscara cálida alrededor de su luz.",
+   "sv": {
+    "ord": "ORANGE",
+    "hint": "Färgen på en apelsin",
+    "vagueHint": "På halloween ritas en pumpa ofta med den här färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.purple.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "morado",
+   "hint": "Un color que se obtiene mezclando rojo y azul.",
+   "vagueHint": "El jardinero elige la cera para las puntas floridas de la lavanda.",
+   "sv": {
+    "ord": "LILA",
+    "hint": "Färgen du får när du blandar rött med blått.",
+    "vagueHint": "På fruktbilden får mörka vindruvor ofta den här färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.gold.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "dorado",
+   "hint": "Brillante como una medalla de primer premio.",
+   "vagueHint": "Un adorno festivo recibe el brillo metálico cálido propio de una corona real.",
+   "sv": {
+    "ord": "GULD",
+    "hint": "En glänsande gul färg som många fina ringar har.",
+    "vagueHint": "Medaljen som vinnaren får i en tävling har ofta den färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.dark.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "oscuro",
+   "hint": "Así es un tono que tiene poca luminosidad.",
+   "vagueHint": "El pintor añade un poco de negro para dar mayor profundidad al tono.",
+   "sv": {
+    "ord": "MÖRK",
+    "hint": "Motsatsen till ljus, som en färg nära svart.",
+    "vagueHint": "Målaren blandar i lite svart innan färgen hamnar på penseln."
+   }
+  },
+  {
+   "entryId": "shared.color.light.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "claro",
+   "hint": "Así es un tono suave que se acerca al blanco.",
+   "vagueHint": "Un poco de blanco hace que la zona azul del cuadro parezca más pálida.",
+   "sv": {
+    "ord": "LJUS",
+    "hint": "En färg som ser ut att ha mycket vitt i sig.",
+    "vagueHint": "En skvätt vitt får målningens blå yta att se blekare ut."
+   }
+  },
+  {
+   "entryId": "shared.color.colorful.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "multicolor",
+   "hint": "Así es algo que tiene muchos colores diferentes.",
+   "vagueHint": "Para el traje de lunares del dragón hace falta casi toda la caja de ceras.",
+   "sv": {
+    "ord": "FÄRGGLAD",
+    "hint": "Så kallas något som är till exempel rött, gult och blått samtidigt.",
+    "vagueHint": "Du behöver nästan hela kritasken för att rita en sådan tröja."
+   }
+  },
+  {
+   "entryId": "shared.color.turquoise.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "turquesa",
+   "hint": "Un tono vivo entre el azul y el verde.",
+   "vagueHint": "Un buceador mira hacia arriba a través del agua poco profunda de una laguna transparente.",
+   "sv": {
+    "ord": "TURKOS",
+    "hint": "En klar färg mellan blått och grönt.",
+    "vagueHint": "I varma hav kan det grunda vattnet ha den här klara färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.beige.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "beis",
+   "hint": "Un tono claro y cálido parecido al de la arena.",
+   "vagueHint": "Un café con mucha leche ayuda al diseñador a elegir un tono suave y cálido.",
+   "sv": {
+    "ord": "BEIGE",
+    "hint": "En mycket ljusbrun färg som liknar sand.",
+    "vagueHint": "Häller du mycket mjölk i kaffe kan det få den färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.silver.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "plateado",
+   "hint": "Brillante como una medalla de segundo premio.",
+   "vagueHint": "El reflejo de una cuchara inspira un adorno de metal frío.",
+   "sv": {
+    "ord": "SILVER",
+    "hint": "En glänsande färg som liknar ljust grått.",
+    "vagueHint": "Den som kommer tvåa får ofta en medalj i den färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.violet.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "violeta",
+   "hint": "Un tono morado azulado que comparte nombre con una flor.",
+   "vagueHint": "La mirada sigue el arcoíris desde el borde rojo hasta el extremo contrario.",
+   "sv": {
+    "ord": "VIOLETT",
+    "hint": "En lila färg som drar mer åt blått än rött.",
+    "vagueHint": "Vissa penséer har en blåaktig lila färg."
+   }
+  },
+  {
+   "entryId": "shared.color.coral.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "coral",
+   "hint": "Un tono cálido entre el rosa y el naranja.",
+   "vagueHint": "El diseñador combina el rosa de una joya del mar con un toque cálido de naranja.",
+   "sv": {
+    "ord": "KORALL",
+    "hint": "En varm färg mellan rosa och orange.",
+    "vagueHint": "Vissa hårda havsdjur som bygger rev har den här färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.magenta.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "magenta",
+   "hint": "Un color intenso entre rojo y violeta usado en impresión.",
+   "vagueHint": "La impresora necesita su cartucho rosa rojizo intenso para mezclar los colores de la imagen.",
+   "sv": {
+    "ord": "MAGENTA",
+    "hint": "En stark färg mellan rosa och lila.",
+    "vagueHint": "Skrivaren använder ett starkt rosa bläck när den skriver ut färgbilder."
+   }
+  },
+  {
+   "entryId": "shared.color.indigo.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "índigo",
+   "hint": "Un azul intenso con un ligero matiz violeta.",
+   "vagueHint": "Unos vaqueros nuevos pueden teñir de azul profundo el agua de lavado.",
+   "sv": {
+    "ord": "INDIGO",
+    "hint": "En mörk färg mellan blått och lila.",
+    "vagueHint": "Nya mörkblå jeans kan göra vattnet blåviolett när de tvättas."
+   }
+  },
+  {
+   "entryId": "shared.color.rust.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "color óxido",
+   "hint": "Un marrón rojizo como el hierro oxidado.",
+   "vagueHint": "La cadena mojada de la bicicleta deja una mancha marrón rojiza en el trapo.",
+   "sv": {
+    "ord": "ROST",
+    "hint": "En varm färg mellan rött, orange och brunt.",
+    "vagueHint": "Den våta cykelkedjan lämnar ett rödbrunt spår på trasan."
+   }
+  },
+  {
+   "entryId": "shared.color.maroon.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "burdeos",
+   "hint": "Un rojo oscuro parecido al vino tinto.",
+   "vagueHint": "El pesado telón de terciopelo del teatro recibe un rojo profundo y solemne.",
+   "sv": {
+    "ord": "BORDEAUX",
+    "hint": "En mycket mörk röd färg med lite lila eller brunt i.",
+    "vagueHint": "Teaterns stora gardin kan ha den här djupa röda färgen."
+   }
+  },
+  {
+   "entryId": "shared.color.olive.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "verde oliva",
+   "hint": "Un verde amarillento como una aceituna sin madurar.",
+   "vagueHint": "Quien quiere pasar inadvertido entre hojas apagadas elige una chaqueta discreta entre verde y amarillo.",
+   "sv": {
+    "ord": "OLIVGRÖN",
+    "hint": "En lugn ton som du får genom att blanda gult, blått och grått.",
+    "vagueHint": "En jacka i den färgen kan smälta in bland buskar och blad."
+   }
+  },
+  {
+   "entryId": "shared.color.ochre.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "ocre",
+   "hint": "Un tono terroso entre amarillo y marrón.",
+   "vagueHint": "Una antigua pintura rupestre recibe su tono cálido de tierra molida para hacer pigmento.",
+   "sv": {
+    "ord": "OCKRA",
+    "hint": "En varm gulbrun färg som liknar jord eller lera.",
+    "vagueHint": "Förr använde människor jord i den här färgen för att måla i grottor."
+   }
+  },
+  {
+   "entryId": "shared.color.skyblue.es",
+   "kategori": "legacy-46c3a472676572",
+   "ord": "azul celeste",
+   "hint": "Un azul claro como el cielo en un día soleado.",
+   "vagueHint": "El niño deja las nubes blancas y pinta un azul muy pálido a su alrededor.",
+   "sv": {
+    "ord": "HIMMELSBLÅ",
+    "hint": "Den extra ljusa färgen ovanför oss en klar dag.",
+    "vagueHint": "Blanda mycket vitt med färgen på ett klart hav så får du den."
+   }
+  },
+  {
+   "entryId": "shared.action.run.es",
+   "kategori": "legacy-48616e646c696e676172",
+   "ord": "correr",
+   "hint": "Moverse rápidamente con las piernas.",
+   "vagueHint": "El autobús está a punto de salir y tus pasos se vuelven más largos y rápidos.",
+   "sv": {
+    "ord": "SPRINGA",
+    "hint": "Röra sig snabbt framåt med benen",
+    "vagueHint": "Bussen ska snart gå och dina steg blir långa och snabba."
+   }
+  },
+  {
+   "entryId": "shared.action.eat.es",
+   "kategori": "legacy-48616e646c696e676172",
+   "ord": "comer",
+   "hint": "Tomar alimentos y masticarlos.",
+   "vagueHint": "Dar energía al cuerpo con una comida.",
+   "sv": {
+    "ord": "ÄTA",
+    "hint": "Stoppa mat i munnen och tugga",
+    "vagueHint": "Du sitter vid bordet med tallrik, kniv och gaffel."
+   }
+  },
+  {
+   "entryId": "shared.action.sleep.es",
+   "kategori": "legacy-48616e646c696e676172",
+   "ord": "dormir",
+   "hint": "Descansar en un estado en el que no estás despierto.",
+   "vagueHint": "Apoyas la cabeza en la almohada; lo siguiente que notas es el despertador.",
+   "sv": {
+    "ord": "SOVA",
+    "hint": "Vila med slutna ögon utan att vara vaken.",
+    "vagueHint": "Du lägger huvudet på kudden och vaknar först när klockan ringer."
+   }
+  },
+  {
+   "entryId": "shared.action.play.es",
+   "kategori": "legacy-48616e646c696e676172",
+   "ord": "jugar",
+   "hint": "Divertirse con amigos o juguetes.",
+   "vagueHint": "Llenar el tiempo libre de imaginación y diversión.",
+   "sv": {
+    "ord": "LEKA",
+    "hint": "Ha roligt med leksaker eller kompisar",
+    "vagueHint": "Du kan hitta på roller och låtsas vara någon annan."
+   }
+  },
+  {
+   "entryId": "shared.action.draw.es",
+   "kategori": "legacy-48616e646c696e676172",
+   "ord": "dibujar",
+   "hint": "Crear una imagen con un lápiz sobre papel.",
+   "vagueHint": "Aparece una figurita en el margen mientras el lápiz recorre la página.",
+   "sv": {
+    "ord": "RITA",
+    "hint": "Göra bilder med penna på papper",
+    "vagueHint": "En liten figur växer fram när pennan rör sig över sidan."
+   }
+  },
+  {
+   "entryId": "shared.action.sing.es",
+   "kategori": "legacy-48616e646c696e676172",
+   "ord": "cantar",
+   "hint": "Producir una melodía con la voz.",
+   "vagueHint": "Cuando llega la tarta de cumpleaños, varias voces empiezan a seguir la misma melodía.",
+   "sv": {
+    "ord": "SJUNGA",
+    "hint": "Göra musik med rösten",
+    "vagueHint": "På kalaset använder flera barn sina röster för samma melodi."
+   }
+  }
+ ]
+}

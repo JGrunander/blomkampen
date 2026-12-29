@@ -1,0 +1,691 @@
+{
+ "paket": "ES18",
+ "sprak": "es",
+ "ord": [
+  {
+   "entryId": "subject.home.attic.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "desván",
+   "hint": "Espacio situado justo bajo el tejado.",
+   "vagueHint": "Las cajas viejas están arriba del todo y quizá tengas que agacharte bajo la parte inclinada.",
+   "sv": {
+    "ord": "VIND",
+    "hint": "Utrymme högst upp under taket",
+    "vagueHint": "Gamla lådor står här uppe och du får kanske ducka för taket."
+   }
+  },
+  {
+   "entryId": "subject.home.veranda.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "porche",
+   "hint": "Espacio exterior cubierto junto a la entrada de una casa.",
+   "vagueHint": "Llueve en el jardín, pero junto a la casa puedes seguir sentado bajo un techo protector.",
+   "sv": {
+    "ord": "VERANDA",
+    "hint": "En uteplats intill husets vägg som har tak.",
+    "vagueHint": "Du kan sitta här ute och hålla dig torr när det regnar."
+   }
+  },
+  {
+   "entryId": "subject.home.chimney.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "chimenea",
+   "hint": "Conducto que lleva al exterior el humo del fuego.",
+   "vagueHint": "Un deshollinador limpia su interior por encima del hogar.",
+   "sv": {
+    "ord": "SKORSTEN",
+    "hint": "Ett rör som leder röken från en eld ut ovanför huset.",
+    "vagueHint": "En person borstar bort svart smuts inuti den högt uppe på huset."
+   }
+  },
+  {
+   "entryId": "subject.home.mailbox.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "buzón",
+   "hint": "Recipiente donde se depositan las cartas que llegan.",
+   "vagueHint": "Aquí puede dejar el cartero los sobres con dirección y sello.",
+   "sv": {
+    "ord": "BREVLÅDA",
+    "hint": "Här lämnas posten vid ditt hus även när du är borta.",
+    "vagueHint": "Här kan du hitta ett födelsedagskort som har skickats till dig."
+   }
+  },
+  {
+   "entryId": "subject.home.garage-door.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "puerta de garaje",
+   "hint": "Cierre grande que se abre para meter el coche en su recinto.",
+   "vagueHint": "Debe abrirse para que el coche entre en su espacio cubierto.",
+   "sv": {
+    "ord": "GARAGEDÖRR",
+    "hint": "En stor lucka som öppnas så att bilen kan köras in.",
+    "vagueHint": "Den kan höjas med en knapp innan du kör iväg hemifrån."
+   }
+  },
+  {
+   "entryId": "subject.home.laundry-room.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "cuarto de lavado",
+   "hint": "Habitación destinada a limpiar la ropa con una máquina.",
+   "vagueHint": "Traes aquí el cesto de camisetas usadas y vuelves cuando termina la máquina.",
+   "sv": {
+    "ord": "TVÄTTSTUGA",
+    "hint": "Här finns maskiner som gör dina smutsiga kläder rena.",
+    "vagueHint": "Du bär hit korgen med använda kläder och hämtar dem rena."
+   }
+  },
+  {
+   "entryId": "subject.home.deck.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "terraza de madera",
+   "hint": "Plataforma exterior junto a la casa hecha de tablas.",
+   "vagueHint": "Fuera de casa pones la silla sobre tablas separadas por pequeñas juntas.",
+   "sv": {
+    "ord": "ALTAN",
+    "hint": "En plats av trä utanför huset där du kan ställa bord och stolar.",
+    "vagueHint": "Du ställer stolen på träbrädorna utanför huset."
+   }
+  },
+  {
+   "entryId": "subject.home.entrance.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "entrada",
+   "hint": "Lugar por el que se accede a un edificio.",
+   "vagueHint": "Suelen señalarte este lugar cuando preguntas por dónde deben pasar los visitantes.",
+   "sv": {
+    "ord": "ENTRÉ",
+    "hint": "Här går du in när du kommer till ett hus eller en skola.",
+    "vagueHint": "Här kan en skylt visa öppettider och välkomna besökare."
+   }
+  },
+  {
+   "entryId": "subject.home.garage.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "garaje",
+   "hint": "Recinto cerrado donde se guarda el coche.",
+   "vagueHint": "Si dejas aquí el coche, por la mañana no tendrás que quitar la nieve recién caída del parabrisas.",
+   "sv": {
+    "ord": "GARAGE",
+    "hint": "Rum eller byggnad där bilen parkeras.",
+    "vagueHint": "När bilen står här behöver du inte skrapa snö från rutan nästa morgon."
+   }
+  },
+  {
+   "entryId": "subject.home.hallway.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "pasillo",
+   "hint": "Espacio interior alargado que comunica habitaciones.",
+   "vagueHint": "Al salir de una habitación, puedes recorrerlo para llegar a otra.",
+   "sv": {
+    "ord": "KORRIDOR",
+    "hint": "En lång gång inne där dörrar leder till olika rum.",
+    "vagueHint": "Flera dörrar sitter på rad på vägen mellan två klassrum."
+   }
+  },
+  {
+   "entryId": "subject.home.patio.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "patio pavimentado",
+   "hint": "Espacio exterior para sentarse, con el suelo cubierto de losas.",
+   "vagueHint": "Entre las losas junto a la mesa del jardín pueden brotar hierbecillas.",
+   "sv": {
+    "ord": "STENLAGD UTEPLATS",
+    "hint": "Utomhus intill huset ligger hårda plattor där man kan ställa bord och stolar.",
+    "vagueHint": "Små gröna blad kan sticka upp mellan plattorna under bordet."
+   }
+  },
+  {
+   "entryId": "subject.home.yard.es",
+   "kategori": "legacy-48656d6d61",
+   "ord": "patio",
+   "hint": "Espacio al aire libre junto a un edificio.",
+   "vagueHint": "El espacio abierto junto a la casa donde se puede jugar o poner muebles de exterior.",
+   "sv": {
+    "ord": "GÅRD",
+    "hint": "Öppen mark intill ett hus.",
+    "vagueHint": "Där ute kan en boll rulla mellan huset och staketet."
+   }
+  },
+  {
+   "entryId": "beginner.es.20261104.basic.noun.03",
+   "kategori": "legacy-48656d6d61",
+   "ord": "jabón",
+   "hint": "Algo que hace espuma al lavarse las manos.",
+   "vagueHint": "Ayuda a quitar la suciedad de la piel."
+  },
+  {
+   "entryId": "beginner.es.20261104.basic.noun.04",
+   "kategori": "legacy-48656d6d61",
+   "ord": "jarrón",
+   "hint": "Un recipiente para poner flores en agua.",
+   "vagueHint": "El ramo queda dentro sobre la mesa."
+  },
+  {
+   "entryId": "beginner.es.20261104.basic.noun.05",
+   "kategori": "legacy-48656d6d61",
+   "ord": "cuenco",
+   "hint": "Un recipiente hondo para comer sopa.",
+   "vagueHint": "Sus bordes altos mantienen la comida dentro."
+  },
+  {
+   "entryId": "beginner.es.20261104.basic.noun.06",
+   "kategori": "legacy-48656d6d61",
+   "ord": "peine",
+   "hint": "Un utensilio con púas para arreglar el pelo.",
+   "vagueHint": "Sirve para ordenar el cabello al levantarse."
+  },
+  {
+   "entryId": "beginner.es.20261104.basic.noun.10",
+   "kategori": "legacy-48656d6d61",
+   "ord": "caja",
+   "hint": "Un recipiente para guardar cosas.",
+   "vagueHint": "Puede contener juguetes en una estantería."
+  },
+  {
+   "entryId": "beginner.es.20261104.basic.noun.12",
+   "kategori": "legacy-48656d6d61",
+   "ord": "taza",
+   "hint": "Un recipiente pequeño con asa para beber.",
+   "vagueHint": "En ella se puede servir chocolate caliente."
+  },
+  {
+   "entryId": "shared.next.0316.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "cumpleaños",
+   "hint": "Día del año en que se celebra el nacimiento de una persona.",
+   "vagueHint": "La fecha vuelve cada año, pero tu edad aumenta en uno.",
+   "sv": {
+    "ord": "FÖDELSEDAG",
+    "hint": "Dagen då man firar att någon kom till världen.",
+    "vagueHint": "Datumet är samma varje år, och då blir du ett år äldre."
+   }
+  },
+  {
+   "entryId": "shared.next.0317.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "regalo",
+   "hint": "Algo que damos a una persona para alegrarla.",
+   "vagueHint": "El papel y la cinta ocultan la sorpresa hasta que alguien la abre.",
+   "sv": {
+    "ord": "PRESENT",
+    "hint": "Något man ger till någon annan för att göra personen glad.",
+    "vagueHint": "Papper och snöre döljer vad som finns inuti tills någon öppnar."
+   }
+  },
+  {
+   "entryId": "shared.next.0318.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "globo",
+   "hint": "Envoltura elástica que se llena de aire o de otro gas para decorar.",
+   "vagueHint": "Inflas la envoltura y atas la abertura.",
+   "sv": {
+    "ord": "BALLONG",
+    "hint": "En tunn påse av gummi som kan fyllas med luft.",
+    "vagueHint": "På festen kan den sväva i taket med ett snöre."
+   }
+  },
+  {
+   "entryId": "shared.next.0319.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "vela",
+   "hint": "Objeto de cera con una mecha que produce luz al arder.",
+   "vagueHint": "Una pequeña llama baila sobre la mecha mientras se derrite la cera.",
+   "sv": {
+    "ord": "LJUS",
+    "hint": "En bit vax med en tråd i mitten som man kan tända.",
+    "vagueHint": "Det kan hjälpa dig att se när strömmen går."
+   }
+  },
+  {
+   "entryId": "shared.next.0320.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "tarta de celebración",
+   "hint": "Preparación dulce de varias porciones para una ocasión especial.",
+   "vagueHint": "Se corta en porciones para compartir el dulce con los invitados.",
+   "sv": {
+    "ord": "TÅRTA",
+    "hint": "Något sött med fyllning som ofta serveras i bitar på kalas.",
+    "vagueHint": "På kalaset får varje gäst en bit på sin tallrik."
+   }
+  },
+  {
+   "entryId": "shared.next.0321.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "Navidad",
+   "hint": "Fiesta de origen cristiano que celebra el nacimiento de Jesús.",
+   "vagueHint": "Un pesebre recuerda el nacimiento en Belén; muchas personas también decoran un árbol.",
+   "sv": {
+    "ord": "JUL",
+    "hint": "En högtid i december då kristna firar att Jesus föddes.",
+    "vagueHint": "Många pyntar ett träd och öppnar paket i december."
+   }
+  },
+  {
+   "entryId": "shared.next.0322.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "Pascua",
+   "hint": "Fiesta cristiana que celebra la resurrección de Jesús, a menudo asociada a huevos decorados.",
+   "vagueHint": "Los huevos pintados son una costumbre; la celebración cristiana recuerda la resurrección.",
+   "sv": {
+    "ord": "PÅSK",
+    "hint": "En högtid på våren då kristna firar att Jesus blev levande igen.",
+    "vagueHint": "Barn kan leta efter gömda, målade ägg."
+   }
+  },
+  {
+   "entryId": "shared.next.0323.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "árbol de Navidad",
+   "hint": "Planta de hoja perenne que se adorna con luces y bolas para una fiesta de diciembre.",
+   "vagueHint": "Las ramas llevan adornos y al pie pueden colocarse regalos.",
+   "sv": {
+    "ord": "JULGRAN",
+    "hint": "Ett grönt träd med barr som man pyntar i december.",
+    "vagueHint": "På grenarna hänger pynt och under dem ligger ofta paket."
+   }
+  },
+  {
+   "entryId": "shared.next.0324.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "espumillón",
+   "hint": "Tiras brillantes que se usan para adornar un árbol festivo.",
+   "vagueHint": "Tiras finas y brillantes reflejan la luz entre las ramas."
+  },
+  {
+   "entryId": "shared.next.0325.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "bola de Navidad",
+   "hint": "Adorno esférico que se cuelga de un árbol en una fiesta de diciembre.",
+   "vagueHint": "Un pequeño lazo sujeta el adorno redondo a una rama.",
+   "sv": {
+    "ord": "JULKULA",
+    "hint": "Runt pynt som man hänger i ett träd i december.",
+    "vagueHint": "En liten ögla håller pyntet fast vid grenen."
+   }
+  },
+  {
+   "entryId": "shared.next.0326.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "guirnalda de luces",
+   "hint": "Serie de pequeñas bombillas unidas por un cable para decorar.",
+   "vagueHint": "Rodeas la barandilla del balcón con el cable, lo enchufas y se encienden muchos puntitos.",
+   "sv": {
+    "ord": "LJUSSLINGA",
+    "hint": "Många små lampor som sitter på samma sladd.",
+    "vagueHint": "Den kan hänga längs ett räcke och glittra på kvällen."
+   }
+  },
+  {
+   "entryId": "shared.next.0327.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "bruja",
+   "hint": "Personaje femenino de los cuentos que hace magia y a veces vuela en escoba.",
+   "vagueHint": "En los cuentos puede preparar pociones y viajar en escoba.",
+   "sv": {
+    "ord": "HÄXA",
+    "hint": "En kvinna i en saga som kan trolla.",
+    "vagueHint": "I sagor kan hon koka magiska drycker och åka på en kvast."
+   }
+  },
+  {
+   "entryId": "shared.next.0328.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "disfraz",
+   "hint": "Ropa para parecer otro personaje durante una fiesta.",
+   "vagueHint": "La ropa te hace parecer un pirata, un animal o un personaje de cuento.",
+   "sv": {
+    "ord": "MASKERADDRÄKT",
+    "hint": "Kläder du tar på dig för att se ut som någon annan.",
+    "vagueHint": "Kläderna hjälper dig att se ut som en pirat, ett djur eller en sagofigur."
+   }
+  },
+  {
+   "entryId": "shared.next.0329.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "alegría",
+   "hint": "Sentimiento agradable cuando sucede algo bueno.",
+   "vagueHint": "Puede hacerte sonreír cuando ocurre algo que esperabas con ilusión.",
+   "sv": {
+    "ord": "GLÄDJE",
+    "hint": "En härlig känsla när något gör en riktigt lycklig.",
+    "vagueHint": "Du kan le stort när något du väntat på äntligen händer."
+   }
+  },
+  {
+   "entryId": "shared.next.0330.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "fiesta",
+   "hint": "Reunión alegre para celebrar una ocasión.",
+   "vagueHint": "Los invitados se reúnen para convivir y celebrar una ocasión.",
+   "sv": {
+    "ord": "KALAS",
+    "hint": "En fest med gäster som firar något tillsammans.",
+    "vagueHint": "Inbjudna gäster samlas för att umgås och fira något tillsammans."
+   }
+  },
+  {
+   "entryId": "shared.next.0331.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "fuegos artificiales",
+   "hint": "Luces de colores que estallan en el cielo durante una celebración.",
+   "vagueHint": "Figuras de colores iluminan el cielo nocturno, a menudo con estruendos.",
+   "sv": {
+    "ord": "FYRVERKERI",
+    "hint": "Färgglada gnistor och smällar som skickas upp på himlen vid firanden.",
+    "vagueHint": "Ljusa färgmönster breder ut sig mot natthimlen, ofta med knallar."
+   }
+  },
+  {
+   "entryId": "shared.next.0332.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "bufé navideño",
+   "hint": "Comida festiva sueca de diciembre con muchos platos fríos y calientes para servirse.",
+   "vagueHint": "Arenque, patatas y platos calientes se disponen para que cada invitado se sirva.",
+   "sv": {
+    "ord": "JULBORD",
+    "hint": "En stor måltid i december där gäster väljer bland flera olika rätter.",
+    "vagueHint": "Gästerna väljer själva bland sill, köttbullar och potatis."
+   }
+  },
+  {
+   "entryId": "shared.next.0333.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "jamón navideño",
+   "hint": "Pieza curada de la pata trasera del cerdo, típica de la mesa festiva sueca de diciembre.",
+   "vagueHint": "En Suecia, esta pieza de cerdo curada suele cubrirse con mostaza y pan rallado.",
+   "sv": {
+    "ord": "JULSKINKA",
+    "hint": "Saltat kött från grisens bakben som många äter i december.",
+    "vagueHint": "Den får ofta ett täcke av senap och ströbröd."
+   }
+  },
+  {
+   "entryId": "shared.next.0334.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "fiesta de Santa Lucía",
+   "hint": "Celebración sueca de la luz del 13 de diciembre con cantos y ropa blanca.",
+   "vagueHint": "En la oscuridad de diciembre, una persona con una corona de velas canta al frente de un cortejo vestido de blanco.",
+   "sv": {
+    "ord": "LUCIA",
+    "hint": "Ett firande den 13 december med sång, vita dräkter och ljus.",
+    "vagueHint": "En person med en krans av ljus leder gruppen som är klädd i vitt."
+   }
+  },
+  {
+   "entryId": "shared.next.0335.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "fiesta sueca de mediados de verano",
+   "hint": "Fiesta sueca de junio con bailes alrededor de un poste decorado.",
+   "vagueHint": "Las coronas de flores y los bailes en torno a un poste con hojas forman parte de esta celebración sueca de junio.",
+   "sv": {
+    "ord": "MIDSOMMAR",
+    "hint": "En svensk högtid i juni då man dansar runt en lövad stång.",
+    "vagueHint": "Många binder kransar av blommor och sjunger om små grodor."
+   }
+  },
+  {
+   "entryId": "shared.next.0336.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "carnaval",
+   "hint": "Fiesta con disfraces, música y desfiles.",
+   "vagueHint": "Máscaras y participantes disfrazados llenan las calles durante el desfile.",
+   "sv": {
+    "ord": "KARNEVAL",
+    "hint": "En stor fest med utklädnad och tåg genom gatorna.",
+    "vagueHint": "Deltagarna dansar ofta i färgglada dräkter med masker."
+   }
+  },
+  {
+   "entryId": "shared.next.0337.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "Año Nuevo",
+   "hint": "Comienzo del siguiente año del calendario.",
+   "vagueHint": "A medianoche termina la cuenta atrás y cambia el número del año.",
+   "sv": {
+    "ord": "NYÅR",
+    "hint": "En högtid på natten mellan 31 december och 1 januari.",
+    "vagueHint": "Vid midnatt räknar många ner innan fyrverkerierna lyser."
+   }
+  },
+  {
+   "entryId": "shared.next.0338.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "huevo de Pascua",
+   "hint": "Objeto ovalado decorado o de chocolate asociado a la celebración cristiana de la resurrección.",
+   "vagueHint": "Este objeto ovalado puede pintarse, esconderse o hacerse de chocolate.",
+   "sv": {
+    "ord": "PÅSKÄGG",
+    "hint": "En oval sak som målas eller fylls med godis på våren.",
+    "vagueHint": "Barn kan leta efter det på en hemlig plats."
+   }
+  },
+  {
+   "entryId": "shared.next.0339.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "Papá Noel",
+   "hint": "Personaje de barba y traje rojo que trae regalos en diciembre.",
+   "vagueHint": "Se suele representar con barba blanca, gorro rojo y un saco de regalos.",
+   "sv": {
+    "ord": "JULTOMTE",
+    "hint": "En sagofigur i rött som delar ut paket i december.",
+    "vagueHint": "Figuren brukar avbildas med vitt skägg, röd mössa och en säck med paket."
+   }
+  },
+  {
+   "entryId": "shared.next.0340.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "Adviento",
+   "hint": "Periodo cristiano de preparación para la fiesta de finales de diciembre.",
+   "vagueHint": "Primero se enciende una vela y el domingo siguiente, dos: una forma de contar la espera hasta Navidad.",
+   "sv": {
+    "ord": "ADVENT",
+    "hint": "Tiden då man räknar fyra söndagar före jul.",
+    "vagueHint": "Många tänder ett nytt ljus varje söndag under väntan."
+   }
+  },
+  {
+   "entryId": "shared.next.feast.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "banquete",
+   "hint": "Comida abundante y especial con muchos platos.",
+   "vagueHint": "En la gran celebración llega un plato tras otro y la mesa sigue llena después del primer servicio.",
+   "sv": {
+    "ord": "FESTMÅLTID",
+    "hint": "Mycket god mat och många olika rätter när man firar något.",
+    "vagueHint": "Gästerna njuter av rätt efter rätt långt in på kvällen."
+   }
+  },
+  {
+   "entryId": "shared.next.ham.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "jamón",
+   "hint": "Carne preparada de la pata trasera del cerdo.",
+   "vagueHint": "La carne de la pata trasera del cerdo puede curarse, ahumarse o cocerse.",
+   "sv": {
+    "ord": "SKINKA",
+    "hint": "Kött från grisens bakben som ofta saltas eller röks.",
+    "vagueHint": "Tunna skivor kan läggas på en smörgås med ost."
+   }
+  },
+  {
+   "entryId": "shared.next.slava-table.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "mesa de la Slava",
+   "hint": "Mesa con comida de una celebración familiar serbia en honor a su santo patrón.",
+   "vagueHint": "Pan, una vela y una comida compartida acompañan la celebración serbia del santo protector de la familia.",
+   "sv": {
+    "ord": "SLAVABORD",
+    "hint": "Mat som en serbisk familj dukar fram på sin stora festdag.",
+    "vagueHint": "Släkten samlas runt bröd och ett tänt ljus på familjens högtid."
+   }
+  },
+  {
+   "entryId": "shared.next.roast-meat.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "carne asada",
+   "hint": "Pieza de carne cocinada en el horno o al espetón.",
+   "vagueHint": "Una pieza grande de carne se corta en lonchas después de cocinarla en el horno.",
+   "sv": {
+    "ord": "STEK",
+    "hint": "Kött som tillagas i ett större stycke i ugn eller på spett.",
+    "vagueHint": "När köttet är färdigt skär man det stora stycket i skivor."
+   }
+  },
+  {
+   "entryId": "shared.next.ivan-day.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "Ivanjdan",
+   "hint": "Fiesta religiosa serbia por el nacimiento de Juan el Bautista, asociada a costumbres estivales y coronas de flores.",
+   "vagueHint": "Las coronas de flores acompañan las costumbres estivales serbias por el nacimiento de Juan el Bautista.",
+   "sv": {
+    "ord": "IVANJDAN",
+    "hint": "En serbisk högtid på sommaren då man gör kransar av blommor.",
+    "vagueHint": "I juli kan familjer i Serbien hänga en krans av blommor på dörren."
+   }
+  },
+  {
+   "entryId": "shared.next.advent-calendar.es",
+   "kategori": "legacy-48c3b6677469646572",
+   "ord": "calendario de Adviento",
+   "hint": "Objeto con pequeñas puertas que se abren una cada día de diciembre antes de una fiesta.",
+   "vagueHint": "Cada día de diciembre antes de Navidad, una nueva ventanita puede esconder una imagen o sorpresa.",
+   "sv": {
+    "ord": "JULKALENDER",
+    "hint": "Små luckor som man öppnar en i taget under december.",
+    "vagueHint": "Bakom en lucka kan det finnas en bild eller något litet varje decemberdag."
+   }
+  },
+  {
+   "entryId": "subject.clothing.trousers.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "pantalones",
+   "hint": "Prenda que cubre cada pierna por separado.",
+   "vagueHint": "Al atravesar hierba alta, la tela protege por separado cada pierna del niño.",
+   "sv": {
+    "ord": "BYXOR",
+    "hint": "De täcker benen från midjan ner till fötterna, ett ben i taget.",
+    "vagueHint": "Du stoppar ett ben i varje öppning när du klär på dig."
+   }
+  },
+  {
+   "entryId": "subject.clothing.sweater.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "jersey",
+   "hint": "Prenda de punto para el torso que se pasa por la cabeza.",
+   "vagueHint": "Las agujas de tejer suenan mientras toma forma una prenda suave para el invierno.",
+   "sv": {
+    "ord": "TRÖJA",
+    "hint": "Kläder som täcker armar, mage och rygg och håller dig varm.",
+    "vagueHint": "Du kan dra den över huvudet när det är kallt inomhus."
+   }
+  },
+  {
+   "entryId": "subject.clothing.jacket.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "chaqueta",
+   "hint": "Prenda corta de abrigo que se abre por delante.",
+   "vagueHint": "Junto a la puerta eliges una capa extra que puedes abrir si tienes calor.",
+   "sv": {
+    "ord": "JACKA",
+    "hint": "Kläder du tar på över tröjan när du går ut.",
+    "vagueHint": "Vid dörren drar du på den och stänger dragkedjan."
+   }
+  },
+  {
+   "entryId": "subject.clothing.winter-hat.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "gorro de invierno",
+   "hint": "Prenda blanda que cubre la cabeza cuando hace frío.",
+   "vagueHint": "Antes de jugar en la nieve, el niño busca algo suave para la coronilla y las orejas.",
+   "sv": {
+    "ord": "MÖSSA",
+    "hint": "Ett mjukt plagg som du har på huvudet för att hålla dig varm.",
+    "vagueHint": "Innan du går ut i snön drar du den över öronen."
+   }
+  },
+  {
+   "entryId": "subject.clothing.gloves.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "guantes",
+   "hint": "Prendas que cubren las manos y los dedos.",
+   "vagueHint": "Antes de hacer el muñeco de nieve, diez dedos necesitan una capa más.",
+   "sv": {
+    "ord": "VANTAR",
+    "hint": "Mjuka kläder för händerna där fyra fingrar ligger tillsammans.",
+    "vagueHint": "De behövs på händerna när du bygger en snögubbe."
+   }
+  },
+  {
+   "entryId": "subject.clothing.socks.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "calcetines",
+   "hint": "Prendas suaves para los pies, normalmente dentro del calzado.",
+   "vagueHint": "Después de lavar, una suave prenda para el pie ha perdido a su pareja.",
+   "sv": {
+    "ord": "STRUMPOR",
+    "hint": "Mjuka plagg som bärs närmast fötterna, ofta inuti skor.",
+    "vagueHint": "De kan bli blöta om du går på ett vått golv utan skor."
+   }
+  },
+  {
+   "entryId": "subject.clothing.shoes.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "zapatos",
+   "hint": "Prendas con suela que protegen los pies al caminar.",
+   "vagueHint": "Junto a la puerta espera un par que tocará la acera en lugar de los pies descalzos.",
+   "sv": {
+    "ord": "SKOR",
+    "hint": "Det du tar på fötterna innan du går ut.",
+    "vagueHint": "Du knyter kanske snörena på paret vid dörren innan du går ut."
+   }
+  },
+  {
+   "entryId": "subject.clothing.dress.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "vestido",
+   "hint": "Prenda de una pieza que une la parte superior con una falda.",
+   "vagueHint": "Cuando el invitado gira al bailar, la tela desde la cintura puede ondear alrededor de las piernas.",
+   "sv": {
+    "ord": "KLÄNNING",
+    "hint": "Kläder där en tröja och en kjol sitter ihop.",
+    "vagueHint": "När du snurrar på dansgolvet kan tyget fladdra runt benen."
+   }
+  },
+  {
+   "entryId": "subject.clothing.shorts.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "pantalones cortos",
+   "hint": "Prenda de dos perneras que termina a la altura de las rodillas o antes.",
+   "vagueHint": "En un día caluroso, el niño quiere las pantorrillas al aire pero una abertura para cada pierna.",
+   "sv": {
+    "ord": "SHORTS",
+    "hint": "Korta byxor som lämnar knäna och underbenen fria.",
+    "vagueHint": "När du springer efter en boll är dina knän bara."
+   }
+  },
+  {
+   "entryId": "subject.clothing.scarf.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "bufanda",
+   "hint": "Tira larga de tejido que se enrolla alrededor del cuello.",
+   "vagueHint": "Antes del paseo invernal, una tira larga y suave descansa bajo la barbilla.",
+   "sv": {
+    "ord": "HALSDUK",
+    "hint": "En lång bit mjukt tyg som du virar runt nacken när du fryser.",
+    "vagueHint": "När det är kallt ute virar du den precis under hakan."
+   }
+  },
+  {
+   "entryId": "subject.clothing.cap.es",
+   "kategori": "legacy-4b6cc3a4646572",
+   "ord": "gorra",
+   "hint": "Prenda para la cabeza con visera delantera.",
+   "vagueHint": "Cuando el sol deslumbra, el jugador baja un poco la visera delantera.",
+   "sv": {
+    "ord": "KEPS",
+    "hint": "Något du har på huvudet med en skärm över ögonen.",
+    "vagueHint": "När solen lyser starkt drar du ner skärmen över ögonen."
+   }
+  }
+ ]
+}
