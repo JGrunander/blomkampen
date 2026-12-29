@@ -28,11 +28,49 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 | Vem | Kvar |
 |---|---|
-| **ChatGPT** | **Omgång 3 av ledtrådarna, B101–B170**, se "Till ChatGPT (29 december)". Allt annat är lämnat och ska inte göras om |
+| **ChatGPT** | **Vanliga tecken i den bestämda modellen, T01–T08**, se "Till ChatGPT (29 december kl. 10.55)". Omgång 3 (B101–B170) är lämnad och kontrollerad: 70 av 70. Allt annat är lämnat och ska inte göras om |
 | **Claude** | 145 omskrivna ledtrådar (C10). Röst till Nybörjare (#950). Röst till resten av ledtrådarna. Ljuda ihop: svenska har 14 av 50 |
 | **Joakim** | Lyssna på provet med bokstavsljud. Lyssna på raketen i Vad är det som låter? Den är i spelet |
 
-### Till ChatGPT (29 december): omgång 3, alla ledtrådar en gång till
+### Till ChatGPT (29 december kl. 10.55): Vanliga tecken i den bestämda modellen
+
+**Joakims beställning 29 december kl. 10.38 och 10.44:** de vanliga tecknen görs klara i den modell som redan är bestämd. **TACK** är mallen för två bilder och **DELFIN** för tre. Inga nya ord läggs till, utan de 37 andra tecknen som redan finns i spelet ritas om.
+
+**Mallbilder:** `src/assets/teckensprak/tack-trimmad.png` och `public/sign-language/words/delfin.webp` på `main`. Så ser de ut i spelet: `docs/blomkampen/tecken/modell-telefon.png` och `modell-dator.png` på den här grenen. Regler: `docs/teckenkort-tre-steg.md`.
+
+**Så ska varje bild vara**
+
+- Samma flicka som i TACK och DELFIN: rödbrunt lockigt hår i två tofsar, gula hårband och vit t-shirt. Samma ansikte, storlek och placering i varje steg.
+- Rent vit bakgrund, ingen ram, ingen text, inga siffror och inga pilar mellan stegen. Spelets kort får siffror och lila pilar av Claude, så att alla blir exakt lika.
+- Bara om rörelsen inte syns annars: en liten lila rörelsepil vid handen.
+- Hela håret, båda händerna och alla fingrar ska synas, med lite luft runt om. Rätt antal fingrar.
+- Spegelvänd aldrig ett tecken.
+
+**Hur många bilder:** två (början och slut) är det vanliga. Tre bara när två inte visar rörelsen. En enda bild när handen hålls stilla, till exempel en siffra.
+
+**Så blir tecknet rätt:** slå upp ordet i Svenskt teckenspråkslexikon, https://teckensprakslexikon.su.se. Läs formbeskrivningen och se filmen innan du ritar. Kopiera eller rita aldrig av lexikonets bilder, eftersom de inte får användas kommersiellt. Finns flera varianter: välj den som passar ledtråden i spelet och skriv varför. Är du osäker på ett tecken: rita inte, skriv det under `osakra`.
+Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen upp, men lexikonet beskriver en flat hand (https://teckensprakslexikon.su.se/ord/00234).
+
+**Lämna** varje paket på grenen `drafts/images/signs/T01`:
+
+- `docs/content-review/drafts/signs/T01/<ord>-1.png`, `-2.png` och vid behov `-3.png`, 1024 x 1024. Små bokstäver utan å, ä och ö i filnamnet.
+- `T01.json` med ord, antal steg, länk till lexikonet, formbeskrivningen med egna ord, vad varje steg visar och eventuella `osakra`.
+- `T01-oversikt.png` med alla tecken i paketet, som Joakim kan titta på.
+
+**Ordning:** gör T01 först och stanna sedan tills Joakim har sagt ja till stilen. Efter det görs T02–T08 i rad utan frågor. Målet är att allt är lämnat den 3 januari.
+
+| Paket | Tecken | ChatGPT klar | Joakim ja | Claude inlagt |
+|---|---|:---:|:---:|:---:|
+| T01 | FISK, HAV, SJÖSTJÄRNA (prov på stilen) | ☐ | ☐ | ☐ |
+| T02 | HEJ, HEJDÅ, SNÄLL, FÖRLÅT, JA | ☐ | ☐ | ☐ |
+| T03 | BLÄCKFISK, SJÖHÄST, HAJ, VAL, BADA | ☐ | ☐ | ☐ |
+| T04 | BÅT, FISKA, BRYGGA, ELEFANT, ZEBRA | ☐ | ☐ | ☐ |
+| T05 | KÄNGURU, GIRAFF, MÅNGA, TRE, FYRA | ☐ | ☐ | ☐ |
+| T06 | FEM, SEX, FÄRGER, RÖD, GUL | ☐ | ☐ | ☐ |
+| T07 | BLÅ, GRÖN, BRUN, LILA, ROSA | ☐ | ☐ | ☐ |
+| T08 | ORANGE, SVART, VIT, GRÅ | ☐ | ☐ | ☐ |
+
+### Klart 29 december: omgång 3, alla ledtrådar en gång till
 
 **Joakims beställning 29 december kl. 01.15 och 01.16:** gå igenom alla ledtrådar igen, både lätta och vaga, och byt dem som barn har svårt att förstå. ChatGPT och Claude tar fram varianter var för sig, och den bästa väljs. Detta gäller före "Ingenting kvar" och före alla äldre rader om att B-paketen är klara.
 
@@ -66,76 +104,76 @@ Reglerna under "Så ska en ledtråd vara" och brittisk engelska gäller som för
 
 | Paket | Kategori | Svenska ord | Engelska ord | Flaggade | ChatGPT klar | Claude inlagt |
 |---|---|---:|---:|---:|:---:|:---:|
-| B101 | Djur | 40 | 40 | 5 | ☐ | ☐ |
-| B102 | Djur | 38 | 40 | 18 | ☐ | ☐ |
-| B103 | Färger | 27 | 27 | 9 | ☐ | ☐ |
-| B104 | Mat | 40 | 39 | 14 | ☐ | ☐ |
-| B105 | Mat | 34 | 40 | 15 | ☐ | ☐ |
-| B106 | Natur | 40 | 40 | 12 | ☐ | ☐ |
-| B107 | Natur | 17 | 19 | 3 | ☐ | ☐ |
-| B108 | Saker | 40 | 40 | 16 | ☐ | ☐ |
-| B109 | Saker | 37 | 40 | 13 | ☐ | ☐ |
-| B110 | Saker | 3 | 2 | 1 | ☐ | ☐ |
-| B111 | Kroppen | 37 | 37 | 7 | ☐ | ☐ |
-| B112 | Skola | 40 | 40 | 20 | ☐ | ☐ |
-| B113 | Skola | 22 | 22 | 27 | ☐ | ☐ |
-| B114 | Familj | 28 | 28 | 11 | ☐ | ☐ |
-| B115 | Högtider | 31 | 31 | 30 | ☐ | ☐ |
-| B116 | Handlingar | 40 | 30 | 8 | ☐ | ☐ |
-| B117 | Handlingar | 6 | 33 | 4 | ☐ | ☐ |
-| B118 | Tempus | 20 | 19 | 51 | ☐ | ☐ |
-| B119 | Barnvisor | 15 | 16 | 10 | ☐ | ☐ |
-| B120 | Sport | 35 | 36 | 36 | ☐ | ☐ |
-| B121 | Kläder | 30 | 28 | 15 | ☐ | ☐ |
-| B122 | Yrken | 26 | 26 | 24 | ☐ | ☐ |
-| B123 | Känslor | 24 | 24 | 9 | ☐ | ☐ |
-| B124 | Hemma | 40 | 40 | 13 | ☐ | ☐ |
-| B125 | Hemma | 10 | 10 | 18 | ☐ | ☐ |
-| B126 | Särskrivningar | 30 | 0 | 7 | ☐ | ☐ |
-| B127 | Tempus (engelska) | 0 | 1 | 1 | ☐ | ☐ |
-| B128 | Ord och uttryck | 14 | 14 | 13 | ☐ | ☐ |
-| B129 | OpenCompounds | 0 | 10 | 4 | ☐ | ☐ |
-| B130 | HyphenatedCompounds | 0 | 10 | 3 | ☐ | ☐ |
-| B131 | ClosedCompounds | 0 | 10 | 3 | ☐ | ☐ |
-| B132 | Antal och plural (svenska) | 1 | 0 | 1 | ☐ | ☐ |
-| B133 | Artiklar och bestämdhet (svenska) | 1 | 0 | 1 | ☐ | ☐ |
-| B134 | Verbformer (svenska) | 2 | 0 | 0 | ☐ | ☐ |
-| B135 | Kongruens (svenska) | 1 | 0 | 1 | ☐ | ☐ |
-| B136 | Antal och plural (engelska) | 0 | 1 | 0 | ☐ | ☐ |
-| B137 | Artiklar och bestämdhet (engelska) | 0 | 1 | 0 | ☐ | ☐ |
-| B138 | Verbformer (engelska) | 0 | 3 | 3 | ☐ | ☐ |
-| B139 | Räkna – talord | 22 | 22 | 0 | ☐ | ☐ |
-| B140 | Ordklasser i meningar (svenska) | 40 | 0 | 17 | ☐ | ☐ |
-| B141 | Ordklasser i meningar (svenska) | 40 | 0 | 16 | ☐ | ☐ |
-| B142 | Ordklasser i meningar (svenska) | 40 | 0 | 10 | ☐ | ☐ |
-| B143 | Ordklasser i meningar (svenska) | 40 | 0 | 20 | ☐ | ☐ |
-| B144 | Ordklasser i meningar (svenska) | 40 | 0 | 21 | ☐ | ☐ |
-| B145 | Ordklasser i meningar (svenska) | 40 | 0 | 18 | ☐ | ☐ |
-| B146 | Ordklasser i meningar (svenska) | 40 | 0 | 13 | ☐ | ☐ |
-| B147 | Ordklasser i meningar (svenska) | 40 | 0 | 7 | ☐ | ☐ |
-| B148 | Ordklasser i meningar (svenska) | 40 | 0 | 3 | ☐ | ☐ |
-| B149 | Ordklasser i meningar (svenska) | 40 | 0 | 5 | ☐ | ☐ |
-| B150 | Ordklasser i meningar (svenska) | 39 | 0 | 5 | ☐ | ☐ |
-| B151 | Ordklasser i meningar (engelska) | 0 | 40 | 12 | ☐ | ☐ |
-| B152 | Ordklasser i meningar (engelska) | 0 | 40 | 16 | ☐ | ☐ |
-| B153 | Ordklasser i meningar (engelska) | 0 | 40 | 19 | ☐ | ☐ |
-| B154 | Ordklasser i meningar (engelska) | 0 | 40 | 14 | ☐ | ☐ |
-| B155 | Ordklasser i meningar (engelska) | 0 | 40 | 8 | ☐ | ☐ |
-| B156 | Ordklasser i meningar (engelska) | 0 | 40 | 28 | ☐ | ☐ |
-| B157 | Ordklasser i meningar (engelska) | 0 | 40 | 37 | ☐ | ☐ |
-| B158 | Ordklasser i meningar (engelska) | 0 | 40 | 33 | ☐ | ☐ |
-| B159 | Ordklasser i meningar (engelska) | 0 | 40 | 9 | ☐ | ☐ |
-| B160 | Ordklasser i meningar (engelska) | 0 | 40 | 23 | ☐ | ☐ |
-| B161 | Ordklasser i meningar (engelska) | 0 | 40 | 9 | ☐ | ☐ |
-| B162 | Ordklasser i meningar (engelska) | 0 | 40 | 9 | ☐ | ☐ |
-| B163 | Ordklasser i meningar (engelska) | 0 | 40 | 13 | ☐ | ☐ |
-| B164 | Ordklasser i meningar (engelska) | 0 | 22 | 12 | ☐ | ☐ |
-| B165 | Egenskaper | 35 | 17 | 1 | ☐ | ☐ |
-| B166 | Egenskaper | 0 | 38 | 5 | ☐ | ☐ |
-| B167 | Människor | 3 | 3 | 2 | ☐ | ☐ |
-| B168 | Tiotal | 7 | 7 | 0 | ☐ | ☐ |
-| B169 | Hundra, tusen och en miljon | 3 | 3 | 0 | ☐ | ☐ |
-| B170 | Ordningstal | 15 | 15 | 0 | ☐ | ☐ |
+| B101 | Djur | 40 | 40 | 5 | ☑ | ☐ |
+| B102 | Djur | 38 | 40 | 18 | ☑ | ☐ |
+| B103 | Färger | 27 | 27 | 9 | ☑ | ☐ |
+| B104 | Mat | 40 | 39 | 14 | ☑ | ☐ |
+| B105 | Mat | 34 | 40 | 15 | ☑ | ☐ |
+| B106 | Natur | 40 | 40 | 12 | ☑ | ☐ |
+| B107 | Natur | 17 | 19 | 3 | ☑ | ☐ |
+| B108 | Saker | 40 | 40 | 16 | ☑ | ☐ |
+| B109 | Saker | 37 | 40 | 13 | ☑ | ☐ |
+| B110 | Saker | 3 | 2 | 1 | ☑ | ☐ |
+| B111 | Kroppen | 37 | 37 | 7 | ☑ | ☐ |
+| B112 | Skola | 40 | 40 | 20 | ☑ | ☐ |
+| B113 | Skola | 22 | 22 | 27 | ☑ | ☐ |
+| B114 | Familj | 28 | 28 | 11 | ☑ | ☐ |
+| B115 | Högtider | 31 | 31 | 30 | ☑ | ☐ |
+| B116 | Handlingar | 40 | 30 | 8 | ☑ | ☐ |
+| B117 | Handlingar | 6 | 33 | 4 | ☑ | ☐ |
+| B118 | Tempus | 20 | 19 | 51 | ☑ | ☐ |
+| B119 | Barnvisor | 15 | 16 | 10 | ☑ | ☐ |
+| B120 | Sport | 35 | 36 | 36 | ☑ | ☐ |
+| B121 | Kläder | 30 | 28 | 15 | ☑ | ☐ |
+| B122 | Yrken | 26 | 26 | 24 | ☑ | ☐ |
+| B123 | Känslor | 24 | 24 | 9 | ☑ | ☐ |
+| B124 | Hemma | 40 | 40 | 13 | ☑ | ☐ |
+| B125 | Hemma | 10 | 10 | 18 | ☑ | ☐ |
+| B126 | Särskrivningar | 30 | 0 | 7 | ☑ | ☐ |
+| B127 | Tempus (engelska) | 0 | 1 | 1 | ☑ | ☐ |
+| B128 | Ord och uttryck | 14 | 14 | 13 | ☑ | ☐ |
+| B129 | OpenCompounds | 0 | 10 | 4 | ☑ | ☐ |
+| B130 | HyphenatedCompounds | 0 | 10 | 3 | ☑ | ☐ |
+| B131 | ClosedCompounds | 0 | 10 | 3 | ☑ | ☐ |
+| B132 | Antal och plural (svenska) | 1 | 0 | 1 | ☑ | ☐ |
+| B133 | Artiklar och bestämdhet (svenska) | 1 | 0 | 1 | ☑ | ☐ |
+| B134 | Verbformer (svenska) | 2 | 0 | 0 | ☑ | ☐ |
+| B135 | Kongruens (svenska) | 1 | 0 | 1 | ☑ | ☐ |
+| B136 | Antal och plural (engelska) | 0 | 1 | 0 | ☑ | ☐ |
+| B137 | Artiklar och bestämdhet (engelska) | 0 | 1 | 0 | ☑ | ☐ |
+| B138 | Verbformer (engelska) | 0 | 3 | 3 | ☑ | ☐ |
+| B139 | Räkna – talord | 22 | 22 | 0 | ☑ | ☐ |
+| B140 | Ordklasser i meningar (svenska) | 40 | 0 | 17 | ☑ | ☐ |
+| B141 | Ordklasser i meningar (svenska) | 40 | 0 | 16 | ☑ | ☐ |
+| B142 | Ordklasser i meningar (svenska) | 40 | 0 | 10 | ☑ | ☐ |
+| B143 | Ordklasser i meningar (svenska) | 40 | 0 | 20 | ☑ | ☐ |
+| B144 | Ordklasser i meningar (svenska) | 40 | 0 | 21 | ☑ | ☐ |
+| B145 | Ordklasser i meningar (svenska) | 40 | 0 | 18 | ☑ | ☐ |
+| B146 | Ordklasser i meningar (svenska) | 40 | 0 | 13 | ☑ | ☐ |
+| B147 | Ordklasser i meningar (svenska) | 40 | 0 | 7 | ☑ | ☐ |
+| B148 | Ordklasser i meningar (svenska) | 40 | 0 | 3 | ☑ | ☐ |
+| B149 | Ordklasser i meningar (svenska) | 40 | 0 | 5 | ☑ | ☐ |
+| B150 | Ordklasser i meningar (svenska) | 39 | 0 | 5 | ☑ | ☐ |
+| B151 | Ordklasser i meningar (engelska) | 0 | 40 | 12 | ☑ | ☐ |
+| B152 | Ordklasser i meningar (engelska) | 0 | 40 | 16 | ☑ | ☐ |
+| B153 | Ordklasser i meningar (engelska) | 0 | 40 | 19 | ☑ | ☐ |
+| B154 | Ordklasser i meningar (engelska) | 0 | 40 | 14 | ☑ | ☐ |
+| B155 | Ordklasser i meningar (engelska) | 0 | 40 | 8 | ☑ | ☐ |
+| B156 | Ordklasser i meningar (engelska) | 0 | 40 | 28 | ☑ | ☐ |
+| B157 | Ordklasser i meningar (engelska) | 0 | 40 | 37 | ☑ | ☐ |
+| B158 | Ordklasser i meningar (engelska) | 0 | 40 | 33 | ☑ | ☐ |
+| B159 | Ordklasser i meningar (engelska) | 0 | 40 | 9 | ☑ | ☐ |
+| B160 | Ordklasser i meningar (engelska) | 0 | 40 | 23 | ☑ | ☐ |
+| B161 | Ordklasser i meningar (engelska) | 0 | 40 | 9 | ☑ | ☐ |
+| B162 | Ordklasser i meningar (engelska) | 0 | 40 | 9 | ☑ | ☐ |
+| B163 | Ordklasser i meningar (engelska) | 0 | 40 | 13 | ☑ | ☐ |
+| B164 | Ordklasser i meningar (engelska) | 0 | 22 | 12 | ☑ | ☐ |
+| B165 | Egenskaper | 35 | 17 | 1 | ☑ | ☐ |
+| B166 | Egenskaper | 0 | 38 | 5 | ☑ | ☐ |
+| B167 | Människor | 3 | 3 | 2 | ☑ | ☐ |
+| B168 | Tiotal | 7 | 7 | 0 | ☑ | ☐ |
+| B169 | Hundra, tusen och en miljon | 3 | 3 | 0 | ☑ | ☐ |
+| B170 | Ordningstal | 15 | 15 | 0 | ☑ | ☐ |
 
 ### Till ChatGPT (28 december kl. 20.55)
 
@@ -421,7 +459,7 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 
 | Körning | Tid |
 |---|---|
-| :16 **NYTT 29/12: omgång 3, B101–B170.** B001–B086 och N01–N06 är lämnade | jämna timmar |
+| :16 **NYTT 29/12: Vanliga tecken, T01–T08.** Alla B- och N-paket är lämnade | jämna timmar |
 | :46 **KLART 28/12:** E12–E28, S60, L02 och de sista engelska övningarna är lämnade | udda timmar |
 | :00 bilder, fem per körning, bara från BILDLISTA.md. 198–432 är lämnade. **KLART 28/12:** alla 524 är lämnade och inlagda | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
