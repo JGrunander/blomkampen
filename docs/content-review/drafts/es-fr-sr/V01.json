@@ -1,0 +1,1474 @@
+{
+  "schemaVersion": 1,
+  "paket": "V01",
+  "sprak": [
+    "es-ES",
+    "fr-FR",
+    "sr-Cyrl (ekaviska)"
+  ],
+  "underlag": [
+    {
+      "ref": "b46a8e1b284fb78535edf1da5aa30e815d7f47a4",
+      "path": "docs/blomkampen/paket/V01-uttryck.json",
+      "blob": "c1a5318a76d32d1e7592a4e721c5dc5f08a969a0"
+    },
+    {
+      "ref": "b46a8e1b284fb78535edf1da5aa30e815d7f47a4",
+      "path": "docs/blomkampen/paket/O01-ordklassrutor.json",
+      "blob": "dabe95d1dd5ab2698271475f8eae67868e276470"
+    },
+    {
+      "ref": "b46a8e1b284fb78535edf1da5aa30e815d7f47a4",
+      "path": "docs/blomkampen/paket/O02-fler-forklaringar.json",
+      "blob": "b832cb4c1d47bbe4b6810dcbf69cdc4ff2d7d50b"
+    },
+    {
+      "ref": "1cb9b69fa465108ca751c271c1e42fec7ab0fd5b",
+      "path": "src/content/commonExpressions.ts",
+      "blob": "4cb724985b8e725e8789e2758c3619f2e22de7c0"
+    },
+    {
+      "ref": "1cb9b69fa465108ca751c271c1e42fec7ab0fd5b",
+      "path": "src/content/playTopicCards.ts",
+      "blob": "fda220a1023df99987fa1655e07ee2115691fbc4"
+    },
+    {
+      "ref": "1cb9b69fa465108ca751c271c1e42fec7ab0fd5b",
+      "path": "src/content/wordClassCards.ts",
+      "blob": "d0a9c44d8dd838177100a361e1fbad664f7985de"
+    }
+  ],
+  "uttryck": [
+    {
+      "id": "hej",
+      "grupp": "polite",
+      "sv": "Hej!",
+      "en": "Hello!",
+      "es": "¡Hola!",
+      "fr": "Salut !",
+      "sr": "Здраво!"
+    },
+    {
+      "id": "hej-da",
+      "grupp": "polite",
+      "sv": "Hej då!",
+      "en": "Goodbye!",
+      "es": "¡Adiós!",
+      "fr": "Au revoir !",
+      "sr": "Довиђења!"
+    },
+    {
+      "id": "god-morgon",
+      "grupp": "polite",
+      "sv": "God morgon!",
+      "en": "Good morning!",
+      "es": "¡Buenos días!",
+      "fr": "Bonjour !",
+      "sr": "Добро јутро!"
+    },
+    {
+      "id": "god-natt",
+      "grupp": "polite",
+      "sv": "God natt!",
+      "en": "Good night!",
+      "es": "¡Buenas noches!",
+      "fr": "Bonne nuit !",
+      "sr": "Лаку ноћ!"
+    },
+    {
+      "id": "tack",
+      "grupp": "polite",
+      "sv": "Tack!",
+      "en": "Thank you!",
+      "es": "¡Gracias!",
+      "fr": "Merci !",
+      "sr": "Хвала!"
+    },
+    {
+      "id": "varsagod",
+      "grupp": "polite",
+      "sv": "Varsågod!",
+      "en": "Here you are!",
+      "es": "¡Aquí tienes!",
+      "fr": "Tiens !",
+      "sr": "Изволи!"
+    },
+    {
+      "id": "forlat",
+      "grupp": "polite",
+      "sv": "Förlåt!",
+      "en": "Sorry!",
+      "es": "¡Perdón!",
+      "fr": "Pardon !",
+      "sr": "Извини!"
+    },
+    {
+      "id": "hjalpa-mig",
+      "grupp": "help",
+      "sv": "Kan du hjälpa mig?",
+      "en": "Can you help me?",
+      "es": "¿Me puedes ayudar?",
+      "fr": "Tu peux m'aider ?",
+      "sr": "Можеш ли да ми помогнеш?"
+    },
+    {
+      "id": "forstar-inte",
+      "grupp": "help",
+      "sv": "Jag förstår inte.",
+      "en": "I don't understand.",
+      "es": "No entiendo.",
+      "fr": "Je ne comprends pas.",
+      "sr": "Не разумем."
+    },
+    {
+      "id": "hungrig",
+      "grupp": "feel",
+      "sv": "Jag är hungrig.",
+      "en": "I'm hungry.",
+      "es": "Tengo hambre.",
+      "fr": "J'ai faim.",
+      "sr": "Гладан сам.",
+      "alternativ": {
+        "sr": [
+          "Гладна сам."
+        ]
+      }
+    },
+    {
+      "id": "torstig",
+      "grupp": "feel",
+      "sv": "Jag är törstig.",
+      "en": "I'm thirsty.",
+      "es": "Tengo sed.",
+      "fr": "J'ai soif.",
+      "sr": "Жедан сам.",
+      "alternativ": {
+        "sr": [
+          "Жедна сам."
+        ]
+      }
+    },
+    {
+      "id": "trott",
+      "grupp": "feel",
+      "sv": "Jag är trött.",
+      "en": "I'm tired.",
+      "es": "Estoy cansado.",
+      "fr": "Je suis fatigué.",
+      "sr": "Уморан сам.",
+      "alternativ": {
+        "es": [
+          "Estoy cansada."
+        ],
+        "fr": [
+          "Je suis fatiguée."
+        ],
+        "sr": [
+          "Уморна сам."
+        ]
+      }
+    },
+    {
+      "id": "ledsen",
+      "grupp": "feel",
+      "sv": "Jag är ledsen.",
+      "en": "I'm sad.",
+      "es": "Estoy triste.",
+      "fr": "Je suis triste.",
+      "sr": "Тужан сам.",
+      "alternativ": {
+        "sr": [
+          "Тужна сам."
+        ]
+      }
+    },
+    {
+      "id": "glad",
+      "grupp": "feel",
+      "sv": "Jag är glad.",
+      "en": "I'm happy.",
+      "es": "Estoy contento.",
+      "fr": "Je suis content.",
+      "sr": "Срећан сам.",
+      "alternativ": {
+        "es": [
+          "Estoy contenta."
+        ],
+        "fr": [
+          "Je suis contente."
+        ],
+        "sr": [
+          "Срећна сам."
+        ]
+      }
+    },
+    {
+      "id": "ont-i-magen",
+      "grupp": "help",
+      "sv": "Jag har ont i magen.",
+      "en": "I have a stomach ache.",
+      "es": "Me duele la barriga.",
+      "fr": "J'ai mal au ventre.",
+      "sr": "Боли ме стомак."
+    },
+    {
+      "id": "fryser",
+      "grupp": "feel",
+      "sv": "Jag fryser.",
+      "en": "I'm cold.",
+      "es": "Tengo frío.",
+      "fr": "J'ai froid.",
+      "sr": "Хладно ми је."
+    },
+    {
+      "id": "varm",
+      "grupp": "feel",
+      "sv": "Jag är varm.",
+      "en": "I'm hot.",
+      "es": "Tengo calor.",
+      "fr": "J'ai chaud.",
+      "sr": "Вруће ми је."
+    },
+    {
+      "id": "toaletten",
+      "grupp": "help",
+      "sv": "Jag behöver gå på toaletten.",
+      "en": "I need the toilet.",
+      "es": "Necesito ir al baño.",
+      "fr": "J'ai besoin d'aller aux toilettes.",
+      "sr": "Морам у тоалет."
+    },
+    {
+      "id": "vara-med",
+      "grupp": "play",
+      "sv": "Får jag vara med?",
+      "en": "Can I play too?",
+      "es": "¿Puedo jugar yo también?",
+      "fr": "Je peux jouer aussi ?",
+      "sr": "Могу ли и ја да се играм?"
+    },
+    {
+      "id": "vanta",
+      "grupp": "play",
+      "sv": "Vänta på mig!",
+      "en": "Wait for me!",
+      "es": "¡Espérame!",
+      "fr": "Attends-moi !",
+      "sr": "Чекај ме!"
+    },
+    {
+      "id": "kom-hit",
+      "grupp": "play",
+      "sv": "Kom hit!",
+      "en": "Come here!",
+      "es": "¡Ven aquí!",
+      "fr": "Viens ici !",
+      "sr": "Дођи овамо!"
+    },
+    {
+      "id": "titta",
+      "grupp": "play",
+      "sv": "Titta!",
+      "en": "Look!",
+      "es": "¡Mira!",
+      "fr": "Regarde !",
+      "sr": "Погледај!"
+    },
+    {
+      "id": "var-tyst",
+      "grupp": "play",
+      "sv": "Var tyst!",
+      "en": "Be quiet!",
+      "es": "¡Silencio!",
+      "fr": "Silence !",
+      "sr": "Тишина!"
+    },
+    {
+      "id": "sluta",
+      "grupp": "play",
+      "sv": "Sluta!",
+      "en": "Stop it!",
+      "es": "¡Para!",
+      "fr": "Arrête !",
+      "sr": "Престани!"
+    },
+    {
+      "id": "grattis",
+      "grupp": "polite",
+      "sv": "Grattis på födelsedagen!",
+      "en": "Happy birthday!",
+      "es": "¡Feliz cumpleaños!",
+      "fr": "Joyeux anniversaire !",
+      "sr": "Срећан рођендан!"
+    },
+    {
+      "id": "smaklig-maltid",
+      "grupp": "polite",
+      "sv": "Smaklig måltid!",
+      "en": "Enjoy your meal!",
+      "es": "¡Que aproveche!",
+      "fr": "Bon appétit !",
+      "sr": "Пријатно!"
+    },
+    {
+      "id": "jag-vet",
+      "grupp": "play",
+      "sv": "Jag kan!",
+      "en": "I can do it!",
+      "es": "¡Puedo hacerlo!",
+      "fr": "Je peux le faire !",
+      "sr": "Ја то могу!"
+    },
+    {
+      "id": "vill-inte",
+      "grupp": "polite",
+      "sv": "Nej tack.",
+      "en": "No, thank you.",
+      "es": "No, gracias.",
+      "fr": "Non, merci.",
+      "sr": "Не, хвала."
+    },
+    {
+      "id": "ja-tack",
+      "grupp": "polite",
+      "sv": "Ja, tack.",
+      "en": "Yes, please.",
+      "es": "Sí, por favor.",
+      "fr": "Oui, s'il te plaît.",
+      "sr": "Да, молим."
+    },
+    {
+      "id": "bra-jobbat",
+      "grupp": "play",
+      "sv": "Bra jobbat!",
+      "en": "Well done!",
+      "es": "¡Bien hecho!",
+      "fr": "Bravo !",
+      "sr": "Браво!"
+    },
+    {
+      "id": "vad-heter-du",
+      "grupp": "polite",
+      "sv": "Vad heter du?",
+      "en": "What's your name?",
+      "es": "¿Cómo te llamas?",
+      "fr": "Comment tu t'appelles ?",
+      "sr": "Како се зовеш?"
+    },
+    {
+      "id": "hur-mar-du",
+      "grupp": "feel",
+      "sv": "Hur mår du?",
+      "en": "How are you?",
+      "es": "¿Qué tal estás?",
+      "fr": "Comment vas-tu ?",
+      "sr": "Како си?"
+    },
+    {
+      "id": "mar-bra",
+      "grupp": "feel",
+      "sv": "Jag mår bra.",
+      "en": "I'm fine.",
+      "es": "Estoy bien.",
+      "fr": "Je vais bien.",
+      "sr": "Добро сам."
+    },
+    {
+      "id": "valkommen",
+      "grupp": "polite",
+      "sv": "Välkommen!",
+      "en": "Welcome!",
+      "es": "¡Bienvenido!",
+      "fr": "Bienvenue !",
+      "sr": "Добро дошао!",
+      "alternativ": {
+        "es": [
+          "¡Bienvenida!"
+        ],
+        "sr": [
+          "Добро дошла!"
+        ]
+      }
+    },
+    {
+      "id": "ses-i-morgon",
+      "grupp": "polite",
+      "sv": "Vi ses i morgon!",
+      "en": "See you tomorrow!",
+      "es": "¡Hasta mañana!",
+      "fr": "À demain !",
+      "sr": "Видимо се сутра!"
+    },
+    {
+      "id": "fa-vatten",
+      "grupp": "help",
+      "sv": "Kan jag få vatten?",
+      "en": "Can I have some water?",
+      "es": "¿Me puedes dar agua?",
+      "fr": "Je peux avoir de l'eau ?",
+      "sr": "Могу ли да добијем мало воде?"
+    },
+    {
+      "id": "saga-igen",
+      "grupp": "help",
+      "sv": "Kan du säga det igen?",
+      "en": "Can you say that again?",
+      "es": "¿Lo puedes repetir?",
+      "fr": "Tu peux le redire ?",
+      "sr": "Можеш ли то да поновиш?"
+    },
+    {
+      "id": "prata-langsammare",
+      "grupp": "help",
+      "sv": "Prata långsammare, tack.",
+      "en": "Please speak more slowly.",
+      "es": "Habla más despacio, por favor.",
+      "fr": "Parle plus lentement, s'il te plaît.",
+      "sr": "Причај спорије, молим те."
+    },
+    {
+      "id": "vet-inte",
+      "grupp": "feel",
+      "sv": "Jag vet inte.",
+      "en": "I don't know.",
+      "es": "No lo sé.",
+      "fr": "Je ne sais pas.",
+      "sr": "Не знам."
+    },
+    {
+      "id": "var-ar-min-vaska",
+      "grupp": "help",
+      "sv": "Var är min väska?",
+      "en": "Where's my bag?",
+      "es": "¿Dónde está mi mochila?",
+      "fr": "Où est mon sac ?",
+      "sr": "Где ми је торба?"
+    },
+    {
+      "id": "gor-ont",
+      "grupp": "feel",
+      "sv": "Det gör ont.",
+      "en": "It hurts.",
+      "es": "Me duele.",
+      "fr": "Ça fait mal.",
+      "sr": "Боли ме."
+    },
+    {
+      "id": "radd",
+      "grupp": "feel",
+      "sv": "Jag är rädd.",
+      "en": "I'm scared.",
+      "es": "Tengo miedo.",
+      "fr": "J'ai peur.",
+      "sr": "Плашим се."
+    },
+    {
+      "id": "arg",
+      "grupp": "feel",
+      "sv": "Jag är arg.",
+      "en": "I'm angry.",
+      "es": "Estoy enfadado.",
+      "fr": "Je suis en colère.",
+      "sr": "Љут сам.",
+      "alternativ": {
+        "es": [
+          "Estoy enfadada."
+        ],
+        "sr": [
+          "Љута сам."
+        ]
+      }
+    },
+    {
+      "id": "klar",
+      "grupp": "play",
+      "sv": "Jag är klar.",
+      "en": "I've finished.",
+      "es": "He terminado.",
+      "fr": "J'ai fini.",
+      "sr": "Завршио сам.",
+      "alternativ": {
+        "sr": [
+          "Завршила сам."
+        ]
+      }
+    },
+    {
+      "id": "tycker-om-det",
+      "grupp": "feel",
+      "sv": "Jag tycker om det.",
+      "en": "I like it.",
+      "es": "Me gusta.",
+      "fr": "Ça me plaît.",
+      "sr": "Свиђа ми се."
+    },
+    {
+      "id": "ska-vi-leka",
+      "grupp": "play",
+      "sv": "Ska vi leka?",
+      "en": "Shall we play?",
+      "es": "¿Jugamos?",
+      "fr": "On joue ?",
+      "sr": "Хоћемо ли да се играмо?"
+    },
+    {
+      "id": "min-tur",
+      "grupp": "play",
+      "sv": "Det är min tur.",
+      "en": "It's my turn.",
+      "es": "Es mi turno.",
+      "fr": "C'est mon tour.",
+      "sr": "Ја сам на реду."
+    },
+    {
+      "id": "din-tur",
+      "grupp": "play",
+      "sv": "Det är din tur.",
+      "en": "It's your turn.",
+      "es": "Es tu turno.",
+      "fr": "C'est ton tour.",
+      "sr": "Ти си на реду."
+    },
+    {
+      "id": "var-forsiktig",
+      "grupp": "play",
+      "sv": "Var försiktig!",
+      "en": "Be careful!",
+      "es": "¡Ten cuidado!",
+      "fr": "Fais attention !",
+      "sr": "Пази!"
+    },
+    {
+      "id": "ingen-fara",
+      "grupp": "polite",
+      "sv": "Ingen fara!",
+      "en": "Don't worry!",
+      "es": "¡No te preocupes!",
+      "fr": "Ne t'inquiète pas !",
+      "sr": "Не брини!"
+    }
+  ],
+  "forklaringsrutor": [
+    {
+      "ordklass": "substantiv",
+      "es": {
+        "rubrik": "Sustantivos",
+        "text": "Un sustantivo nombra una persona, un animal, una cosa, un lugar o un sentimiento.",
+        "exempel": [
+          "pelota",
+          "gato",
+          "maestra",
+          "escuela",
+          "alegría"
+        ],
+        "knep": "Prueba a poner «el» o «la» delante. Muchas veces funciona."
+      },
+      "fr": {
+        "rubrik": "Les noms",
+        "text": "Un nom désigne une personne, un animal, une chose, un lieu ou un sentiment.",
+        "exempel": [
+          "ballon",
+          "chat",
+          "maîtresse",
+          "école",
+          "joie"
+        ],
+        "knep": "Essaie de mettre « un » ou « une » devant le mot. Cela marche souvent."
+      },
+      "sr": {
+        "rubrik": "Именице",
+        "text": "Именица је реч која именује особу, животињу, ствар, место или осећање.",
+        "exempel": [
+          "лопта",
+          "мачка",
+          "учитељица",
+          "школа",
+          "радост"
+        ],
+        "knep": "Питај се: ко је то? Шта је то?"
+      }
+    },
+    {
+      "ordklass": "adjektiv",
+      "es": {
+        "rubrik": "Adjetivos",
+        "text": "Un adjetivo dice cómo es alguien o algo.",
+        "exempel": [
+          "una pelota roja",
+          "un perro grande",
+          "una niña alegre"
+        ],
+        "knep": "Pregúntate: ¿cómo es la pelota? ¿Cómo es el perro?"
+      },
+      "fr": {
+        "rubrik": "Les adjectifs",
+        "text": "Un adjectif dit comment est une personne ou une chose.",
+        "exempel": [
+          "un ballon rouge",
+          "un grand chien",
+          "une enfant joyeuse"
+        ],
+        "knep": "Demande-toi : de quelle couleur est le ballon ? Comment est le chien ?"
+      },
+      "sr": {
+        "rubrik": "Придеви",
+        "text": "Придев нам говори каква је особа, животиња или ствар.",
+        "exempel": [
+          "црвена лопта",
+          "велики пас",
+          "весело дете"
+        ],
+        "knep": "Питај се: каква је лопта? Какав је пас?"
+      }
+    },
+    {
+      "ordklass": "verb",
+      "es": {
+        "rubrik": "Verbos",
+        "text": "Un verbo dice qué hace alguien, qué ocurre o cómo está.",
+        "exempel": [
+          "correr",
+          "dormir",
+          "llover"
+        ],
+        "knep": "Prueba a decir «yo» y cambia la palabra: correr, yo corro."
+      },
+      "fr": {
+        "rubrik": "Les verbes",
+        "text": "Un verbe dit ce que quelqu'un fait, ce qui se passe ou comment quelqu'un est.",
+        "exempel": [
+          "courir",
+          "dormir",
+          "pleuvoir"
+        ],
+        "knep": "Essaie de changer le mot avec « je » : courir, je cours."
+      },
+      "sr": {
+        "rubrik": "Глаголи",
+        "text": "Глагол нам говори шта неко ради, шта се дешава или у каквом је стању.",
+        "exempel": [
+          "трчати",
+          "спавати",
+          "падати"
+        ],
+        "knep": "Пробај да кажеш шта ја радим: трчати, ја трчим."
+      }
+    },
+    {
+      "ordklass": "adverb",
+      "es": {
+        "rubrik": "Adverbios",
+        "text": "Un adverbio nos cuenta muchas veces cómo, cuándo o dónde pasa algo.",
+        "exempel": [
+          "Corre deprisa.",
+          "Vendrá mañana.",
+          "El gato está aquí."
+        ],
+        "knep": "Pregúntate: ¿cómo?, ¿cuándo?, ¿dónde?"
+      },
+      "fr": {
+        "rubrik": "Les adverbes",
+        "text": "Un adverbe indique souvent comment, quand ou où quelque chose se passe.",
+        "exempel": [
+          "Elle court vite.",
+          "Nous arrivons demain.",
+          "Le chat est ici."
+        ],
+        "knep": "Demande-toi : comment ? Quand ? Où ?"
+      },
+      "sr": {
+        "rubrik": "Прилози",
+        "text": "Прилог често показује како, када или где се нешто дешава.",
+        "exempel": [
+          "Она брзо трчи.",
+          "Стижемо сутра.",
+          "Мачка је овде."
+        ],
+        "knep": "Питај се: како? Када? Где?"
+      }
+    },
+    {
+      "ordklass": "preposition",
+      "es": {
+        "rubrik": "Preposiciones",
+        "text": "Una preposición es una palabra corta que a veces indica dónde está algo.",
+        "exempel": [
+          "sobre la mesa",
+          "debajo de la silla",
+          "en la mochila"
+        ],
+        "knep": "Coloca un juguete sobre la caja o dentro de ella. Compara las expresiones."
+      },
+      "fr": {
+        "rubrik": "Les prépositions",
+        "text": "Une préposition est un mot qui indique souvent où se trouve quelque chose.",
+        "exempel": [
+          "sur la table",
+          "sous la chaise",
+          "dans le sac"
+        ],
+        "knep": "Imagine un chat et une boîte. Le chat peut être dans la boîte ou sur la boîte."
+      },
+      "sr": {
+        "rubrik": "Предлози",
+        "text": "Предлог је кратка реч која често показује где се нешто налази.",
+        "exempel": [
+          "на столу",
+          "испод столице",
+          "у торби"
+        ],
+        "knep": "Замисли мачку и кутију. Мачка може бити у кутији, на њој или испод ње."
+      }
+    },
+    {
+      "ordklass": "pronoun",
+      "es": {
+        "rubrik": "Pronombres",
+        "text": "Un pronombre señala a alguien o algo sin decir su nombre.",
+        "exempel": [
+          "yo",
+          "tú",
+          "ella",
+          "Lucía lee. Ella sonríe."
+        ],
+        "knep": "Di «ella» en vez de «Lucía»."
+      },
+      "fr": {
+        "rubrik": "Les pronoms",
+        "text": "Un pronom désigne une personne ou une chose sans dire son nom.",
+        "exempel": [
+          "je",
+          "tu",
+          "nous",
+          "Léa lit. Elle sourit."
+        ],
+        "knep": "Remplace « Léa » par « elle »."
+      },
+      "sr": {
+        "rubrik": "Заменице",
+        "text": "Заменица може да покаже на некога или нешто без навођења имена.",
+        "exempel": [
+          "ја",
+          "ти",
+          "ми",
+          "Мила чита. Она се смеје."
+        ],
+        "knep": "Реци „она” уместо „Мила”."
+      }
+    },
+    {
+      "ordklass": "conjunction",
+      "es": {
+        "rubrik": "Conjunciones",
+        "text": "Una conjunción une palabras o partes de una frase.",
+        "exempel": [
+          "perros y gatos",
+          "té o agua",
+          "pequeño pero fuerte"
+        ],
+        "knep": "Imagina que es pegamento: une lo que hay a cada lado."
+      },
+      "fr": {
+        "rubrik": "Les conjonctions",
+        "text": "Une conjonction relie des mots ou des parties de phrase.",
+        "exempel": [
+          "chat et chien",
+          "thé ou eau",
+          "petit mais fort"
+        ],
+        "knep": "Pense à de la colle qui relie les mots."
+      },
+      "sr": {
+        "rubrik": "Везници",
+        "text": "Везник спаја речи или делове реченице.",
+        "exempel": [
+          "мачка и пас",
+          "чај или вода",
+          "мали али снажан"
+        ],
+        "knep": "Замисли лепак који спаја речи."
+      }
+    },
+    {
+      "ordklass": "subjunction",
+      "es": {
+        "rubrik": "Conjunciones subordinantes",
+        "text": "Algunas conjunciones introducen una parte que explica por qué o cuándo pasa algo.",
+        "exempel": [
+          "Me quedo en casa porque llueve.",
+          "Jugamos cuando llegas."
+        ],
+        "knep": "¿Por qué me quedo en casa? Porque llueve."
+      },
+      "fr": {
+        "rubrik": "Les conjonctions de subordination",
+        "text": "Certains mots introduisent une partie de phrase qui dit pourquoi ou quand quelque chose arrive.",
+        "exempel": [
+          "Je reste dedans parce qu’il pleut.",
+          "Nous mangeons quand tu arrives."
+        ],
+        "knep": "Pourquoi est-ce que je reste dedans ? Parce qu’il pleut."
+      },
+      "sr": {
+        "rubrik": "Зависни везници",
+        "text": "Неки везници уводе део реченице који објашњава зашто или када се нешто дешава.",
+        "exempel": [
+          "Остајем код куће јер пада киша.",
+          "Играмо се када дођеш."
+        ],
+        "knep": "Зашто остајем код куће? Јер пада киша."
+      }
+    },
+    {
+      "ordklass": "numeral",
+      "es": {
+        "rubrik": "Numerales",
+        "text": "Los numerales dicen cuántas cosas hay o en qué lugar están.",
+        "exempel": [
+          "dos",
+          "siete",
+          "primero",
+          "tercero"
+        ],
+        "knep": "Escribe los números con letras en vez de cifras."
+      },
+      "fr": {
+        "rubrik": "Les mots qui disent les nombres",
+        "text": "Ces mots disent combien il y en a ou à quelle place on se trouve.",
+        "exempel": [
+          "deux",
+          "sept",
+          "premier",
+          "troisième"
+        ],
+        "knep": "Écris le nombre en lettres plutôt qu’en chiffres."
+      },
+      "sr": {
+        "rubrik": "Бројеви",
+        "text": "Бројеви говоре колико нечега има или које место нешто заузима у реду.",
+        "exempel": [
+          "два",
+          "седам",
+          "први",
+          "трећи"
+        ],
+        "knep": "Запиши број словима, а не цифрама."
+      }
+    },
+    {
+      "ordklass": "interjection",
+      "es": {
+        "rubrik": "Interjecciones",
+        "text": "Una interjección es una palabra que expresa una emoción o sirve para saludar.",
+        "exempel": [
+          "¡Ay!",
+          "¡Oh!",
+          "¡Hurra!",
+          "¡Hola!"
+        ],
+        "knep": "Prueba a decirla sola: ya expresa algo."
+      },
+      "fr": {
+        "rubrik": "Les interjections",
+        "text": "Une interjection est une petite exclamation ou un mot pour saluer.",
+        "exempel": [
+          "Oh !",
+          "Aïe !",
+          "Hourra !",
+          "Salut !"
+        ],
+        "knep": "Tu peux dire ce mot tout seul."
+      },
+      "sr": {
+        "rubrik": "Узвици",
+        "text": "Узвик је реч којом изражавамо осећање или поздрављамо некога.",
+        "exempel": [
+          "Јао!",
+          "Ах!",
+          "Ура!",
+          "Здраво!"
+        ],
+        "knep": "Изговори је саму. И тако нешто поручује."
+      }
+    },
+    {
+      "ordklass": "particle",
+      "es": {
+        "rubrik": "Palabras que acompañan al verbo",
+        "text": "En español hay expresiones de varias palabras que juntas indican una acción.",
+        "exempel": [
+          "ir a jugar",
+          "volver a leer",
+          "dejar de correr"
+        ],
+        "knep": "Lee «leer» y «volver a leer». La segunda expresión indica que lo haces otra vez."
+      },
+      "fr": {
+        "rubrik": "Les petits mots qui accompagnent un verbe",
+        "text": "Certains petits mots changent le sens du verbe ou de la phrase.",
+        "exempel": [
+          "Je joue.",
+          "Je ne joue pas.",
+          "Je vais jouer."
+        ],
+        "knep": "Compare les deux premières phrases. Les mots « ne » et « pas » changent le sens."
+      },
+      "sr": {
+        "rubrik": "Речце",
+        "text": "Речца је кратка реч која може да промени значење реченице.",
+        "exempel": [
+          "Играш се.",
+          "Да ли се играш?",
+          "Не играш се."
+        ],
+        "knep": "Упореди реченице. „Ли” помаже да поставиш питање, а „не” нешто одриче."
+      }
+    },
+    {
+      "ordklass": "determiner",
+      "es": {
+        "rubrik": "Determinantes",
+        "text": "Un determinante acompaña al sustantivo y ayuda a saber a qué nos referimos.",
+        "exempel": [
+          "este libro",
+          "mi pelota",
+          "algunas manzanas"
+        ],
+        "knep": "Pregúntate: ¿cuál?, ¿de quién?, ¿cuántas?"
+      },
+      "fr": {
+        "rubrik": "Les déterminants",
+        "text": "Un déterminant accompagne un nom et aide à préciser de qui ou de quoi on parle.",
+        "exempel": [
+          "ce livre",
+          "mon ballon",
+          "des pommes"
+        ],
+        "knep": "Demande-toi : lequel ? À qui ? Combien ?"
+      },
+      "sr": {
+        "rubrik": "Речи које ближе одређују именицу",
+        "text": "Неке речи показују на шта мислиш, коме нешто припада или колико нечега има.",
+        "exempel": [
+          "ова књига",
+          "моја лопта",
+          "неке јабуке"
+        ],
+        "knep": "Питај се: која? Чија? Колико?"
+      }
+    },
+    {
+      "ordklass": "tempus",
+      "es": {
+        "rubrik": "Tiempos verbales",
+        "text": "El tiempo del verbo indica si algo sucede ahora, antes o después.",
+        "exempel": [
+          "Hoy juego.",
+          "Ayer jugué.",
+          "Mañana jugaré."
+        ],
+        "knep": "Compara «juego», «jugué» y «jugaré»."
+      },
+      "fr": {
+        "rubrik": "Les temps des verbes",
+        "text": "Le temps du verbe indique si quelque chose se passe maintenant, avant ou plus tard.",
+        "exempel": [
+          "Je joue aujourd’hui.",
+          "J’ai joué hier.",
+          "Je jouerai demain."
+        ],
+        "knep": "Compare « joue », « ai joué » et « jouerai »."
+      },
+      "sr": {
+        "rubrik": "Глаголска времена",
+        "text": "Глаголско време показује да ли се нешто дешава сада, раније или касније.",
+        "exempel": [
+          "Сада се играм.",
+          "Јуче сам се играо.",
+          "Сутра ћу се играти."
+        ],
+        "knep": "Упореди „играм се”, „играо сам се” и „играћу се”."
+      }
+    },
+    {
+      "ordklass": "särskrivning",
+      "es": {
+        "rubrik": "Palabras compuestas",
+        "text": "Algunas palabras están formadas por dos palabras que se unen.",
+        "exempel": [
+          "gira + sol = girasol",
+          "saca + puntas = sacapuntas"
+        ],
+        "knep": "Mira cómo se escribe cada palabra completa."
+      },
+      "fr": {
+        "rubrik": "Les mots composés",
+        "text": "Un mot composé se forme de plusieurs mots. Ils ne s’écrivent pas toujours de la même façon.",
+        "exempel": [
+          "portefeuille",
+          "chou-fleur",
+          "pomme de terre"
+        ],
+        "knep": "Observe les espaces et les petits traits de chaque exemple."
+      },
+      "sr": {
+        "rubrik": "Сложене речи",
+        "text": "Сложена реч настаје спајањем делова двеју или више речи.",
+        "exempel": [
+          "водопад",
+          "зубобоља",
+          "црно-бели"
+        ],
+        "knep": "Погледај да ли се реч пише спојено или са цртицом."
+      }
+    },
+    {
+      "ordklass": "open compound",
+      "es": {
+        "rubrik": "Expresiones con varias palabras",
+        "text": "Algunas expresiones tienen varias palabras separadas y nombran una sola cosa.",
+        "exempel": [
+          "pez espada",
+          "hombre rana",
+          "estrella de mar"
+        ],
+        "knep": "Lee toda la expresión para entender qué nombra."
+      },
+      "fr": {
+        "rubrik": "Les mots composés avec espaces",
+        "text": "Certains mots composés contiennent plusieurs mots séparés par des espaces.",
+        "exempel": [
+          "pomme de terre",
+          "salle de bains",
+          "arc de triomphe"
+        ],
+        "knep": "Lis tous les mots ensemble pour comprendre ce qu'ils désignent."
+      },
+      "sr": {
+        "rubrik": "Устаљени изрази са размаком",
+        "text": "Неке групе речи именују једну ствар, иако се пишу одвојено.",
+        "exempel": [
+          "морско прасе",
+          "бели медвед",
+          "Црно море"
+        ],
+        "knep": "Прочитај све речи заједно. Тако ћеш знати на шта се мисли."
+      }
+    },
+    {
+      "ordklass": "hyphenated compound",
+      "es": {
+        "rubrik": "Palabras unidas con guion",
+        "text": "A veces un guion une dos palabras que juntas expresan una idea.",
+        "exempel": [
+          "teórico-práctico",
+          "físico-químico"
+        ],
+        "knep": "Busca la rayita que une las palabras."
+      },
+      "fr": {
+        "rubrik": "Les mots avec un trait d’union",
+        "text": "Certains mots sont composés de parties reliées par un trait d’union.",
+        "exempel": [
+          "chou-fleur",
+          "porte-monnaie",
+          "arc-en-ciel"
+        ],
+        "knep": "Repère les petits traits qui relient les parties."
+      },
+      "sr": {
+        "rubrik": "Речи са цртицом",
+        "text": "Неке сложене речи имају цртицу између делова.",
+        "exempel": [
+          "црно-бели",
+          "плаво-зелени",
+          "црвено-бели"
+        ],
+        "knep": "Пронађи кратку цртицу која раздваја и повезује делове."
+      }
+    },
+    {
+      "ordklass": "closed compound",
+      "es": {
+        "rubrik": "Palabras compuestas sin espacios",
+        "text": "Algunas palabras compuestas se escriben juntas, sin dejar espacios.",
+        "exempel": [
+          "girasol",
+          "sacapuntas",
+          "lavaplatos"
+        ],
+        "knep": "¿Reconoces las dos partes de cada palabra?"
+      },
+      "fr": {
+        "rubrik": "Les mots composés soudés",
+        "text": "Certains mots composés s’écrivent en un seul mot, sans espace.",
+        "exempel": [
+          "porte + feuille = portefeuille",
+          "porte + manteau = portemanteau"
+        ],
+        "knep": "Cherche les deux parties de chaque mot."
+      },
+      "sr": {
+        "rubrik": "Сложенице без размака",
+        "text": "Неке сложене речи пишемо спојено, као једну реч.",
+        "exempel": [
+          "водопад",
+          "зубобоља",
+          "бубамара"
+        ],
+        "knep": "У речи „водопад” препознај делове „вод” и „пад”."
+      }
+    },
+    {
+      "ordklass": "rhyme",
+      "es": {
+        "rubrik": "Busca rimas",
+        "text": "Dos palabras riman cuando suenan igual desde la última vocal que suena más fuerte.",
+        "exempel": [
+          "gato – pato",
+          "luna – cuna",
+          "casa – masa"
+        ],
+        "knep": "Di las palabras en voz alta. Escucha cómo suenan al final."
+      },
+      "fr": {
+        "rubrik": "Trouve les rimes",
+        "text": "Deux mots riment quand on entend les mêmes sons à la fin.",
+        "exempel": [
+          "chat – rat",
+          "roue – joue",
+          "bateau – château"
+        ],
+        "knep": "Dis les mots à voix haute. Écoute les sons de la fin."
+      },
+      "sr": {
+        "rubrik": "Пронађи риму",
+        "text": "Речи се римују када им се гласови на крају подударају, од наглашеног самогласника.",
+        "exempel": [
+          "нос – кос",
+          "рак – мрак",
+          "сан – дан"
+        ],
+        "knep": "Изговори речи наглас. Слушај како звуче на крају."
+      }
+    },
+    {
+      "ordklass": "syllables",
+      "es": {
+        "rubrik": "Da palmadas por sílabas",
+        "text": "Una sílaba es una parte del sonido de una palabra. Da una palmada por cada sílaba.",
+        "exempel": [
+          "sol (1)",
+          "ca-sa (2)",
+          "ma-ri-po-sa (4)"
+        ],
+        "knep": "Di ca-sa despacio. Da una palmada en ca y otra en sa."
+      },
+      "fr": {
+        "rubrik": "Frappe les syllabes",
+        "text": "Tu peux entendre des syllabes quand tu dis un mot. Frappe une fois pour chaque syllabe.",
+        "exempel": [
+          "rat (1)",
+          "la-pin (2)",
+          "é-lé-phant (3)"
+        ],
+        "knep": "Dis la-pin lentement. Frappe une fois sur la et une fois sur pin. Compte les syllabes que tu entends."
+      },
+      "sr": {
+        "rubrik": "Тапши слогове",
+        "text": "Слог је део речи који чујеш када је изговориш. Тапни једном за сваки слог.",
+        "exempel": [
+          "пас (1)",
+          "ма-ма (2)",
+          "ја-бу-ка (3)",
+          "прст (1)"
+        ],
+        "knep": "Изговори ма-ма и тапни два пута. У речи прст глас р носи слог."
+      }
+    },
+    {
+      "ordklass": "compounds",
+      "es": {
+        "rubrik": "Une palabras",
+        "text": "Algunas palabras nuevas se forman juntando dos palabras.",
+        "exempel": [
+          "gira + sol = girasol",
+          "saca + puntas = sacapuntas"
+        ],
+        "knep": "Di primero gira y después sol. Ahora dilo todo seguido."
+      },
+      "fr": {
+        "rubrik": "Assemble les mots",
+        "text": "Tu peux parfois réunir deux mots pour en former un nouveau.",
+        "exempel": [
+          "chou + fleur = chou-fleur",
+          "porte + manteau = portemanteau"
+        ],
+        "knep": "Dis porte puis manteau. Maintenant dis le mot entier."
+      },
+      "sr": {
+        "rubrik": "Споји речи",
+        "text": "Од делова две речи понекад можемо да направимо нову реч.",
+        "exempel": [
+          "црно + бело = црно-бело",
+          "плаво + зелено = плаво-зелено"
+        ],
+        "knep": "Прочитај црно, па бело. Затим прочитај целу сложену реч."
+      }
+    },
+    {
+      "ordklass": "removePart",
+      "es": {
+        "rubrik": "Quita una parte",
+        "text": "Estas palabras tienen dos partes. Quita una y di la palabra que queda.",
+        "exempel": [
+          "girasol sin gira = sol",
+          "sacapuntas sin saca = puntas"
+        ],
+        "knep": "Di girasol. Quita gira. ¿Qué palabra queda?"
+      },
+      "fr": {
+        "rubrik": "Enlève une partie",
+        "text": "Ces mots ont deux parties. Enlève celle que l’on te donne et dis ce qui reste.",
+        "exempel": [
+          "chou-fleur sans chou = fleur",
+          "portemanteau sans porte = manteau"
+        ],
+        "knep": "Dis chou-fleur. Enlève chou. Quel mot reste-t-il ?"
+      },
+      "sr": {
+        "rubrik": "Уклони један део",
+        "text": "Ове речи имају два дела. Уклони један и реци шта остаје.",
+        "exempel": [
+          "црно-бело без црно = бело",
+          "плаво-зелено без плаво = зелено"
+        ],
+        "knep": "Изговори црно-бело. Уклони црно. Шта остаје?"
+      }
+    },
+    {
+      "ordklass": "onset",
+      "es": {
+        "rubrik": "Primer sonido",
+        "text": "El primer sonido es el que oyes justo al empezar una palabra.",
+        "exempel": [
+          "mano – mesa",
+          "casa – queso"
+        ],
+        "knep": "Escucha los sonidos, no las letras. Casa y queso empiezan con el mismo sonido."
+      },
+      "fr": {
+        "rubrik": "Le premier son",
+        "text": "Le premier son est celui que tu entends au tout début du mot.",
+        "exempel": [
+          "chat – chou",
+          "quatre – carotte"
+        ],
+        "knep": "Écoute les sons, pas le nom des lettres. Quatre et carotte commencent par le même son."
+      },
+      "sr": {
+        "rubrik": "Први глас",
+        "text": "Први глас је онај који чујеш на самом почетку речи.",
+        "exempel": [
+          "мачка – миш",
+          "сунце – сат"
+        ],
+        "knep": "Изговори почетак обе речи и слушај први глас."
+      }
+    },
+    {
+      "ordklass": "oddOnset",
+      "es": {
+        "rubrik": "¿Cuál empieza de forma distinta?",
+        "text": "Dos palabras empiezan con el mismo sonido. Una empieza con otro sonido.",
+        "exempel": [
+          "pato, perro, gato: gato empieza de forma distinta.",
+          "foca, foto, luna: luna empieza de forma distinta."
+        ],
+        "knep": "Di el inicio de cada palabra despacio y compara."
+      },
+      "fr": {
+        "rubrik": "Quel mot commence autrement ?",
+        "text": "Deux mots commencent par le même son. Un mot commence par un autre son.",
+        "exempel": [
+          "moto, mouton, lapin : lapin commence autrement.",
+          "chat, chou, lapin : lapin commence autrement."
+        ],
+        "knep": "Dis chaque mot lentement. Écoute son premier son."
+      },
+      "sr": {
+        "rubrik": "Која реч почиње другачије?",
+        "text": "Две речи почињу истим гласом. Једна почиње другим гласом.",
+        "exempel": [
+          "пас, патка, мачка: мачка почиње другачије.",
+          "риба, рак, сунце: сунце почиње другачије."
+        ],
+        "knep": "Изговори сваку реч и упореди први глас."
+      }
+    },
+    {
+      "ordklass": "ending",
+      "es": {
+        "rubrik": "Último sonido",
+        "text": "El último sonido es el que oyes al terminar una palabra.",
+        "exempel": [
+          "sol – papel",
+          "pan – tren"
+        ],
+        "knep": "Di cada palabra despacio y escucha justo el final."
+      },
+      "fr": {
+        "rubrik": "Le dernier son",
+        "text": "Le dernier son est celui que tu entends à la toute fin du mot.",
+        "exempel": [
+          "lac – sac",
+          "chat – rat"
+        ],
+        "knep": "Écoute la fin du mot, même si une lettre écrite ne se prononce pas."
+      },
+      "sr": {
+        "rubrik": "Последњи глас",
+        "text": "Последњи глас је онај који чујеш на самом крају речи.",
+        "exempel": [
+          "пас – нос",
+          "мак – рак"
+        ],
+        "knep": "Изговори речи полако и слушај последњи глас."
+      }
+    },
+    {
+      "ordklass": "phonemes",
+      "es": {
+        "rubrik": "Junta los sonidos",
+        "text": "Las palabras están hechas de sonidos. Al juntarlos puedes oír una palabra.",
+        "exempel": [
+          "s – o – l = sol",
+          "p – a – n = pan"
+        ],
+        "knep": "Di los sonidos, no el nombre de las letras. Dilos cada vez más juntos."
+      },
+      "fr": {
+        "rubrik": "Assemble les sons",
+        "text": "Les mots sont faits de sons. Mets les sons bout à bout pour entendre un mot.",
+        "exempel": [
+          "s – a – k = sac",
+          "m – u – r = mur"
+        ],
+        "knep": "Dis les sons, pas le nom des lettres. Rapproche les sons jusqu’à entendre le mot."
+      },
+      "sr": {
+        "rubrik": "Споји гласове",
+        "text": "Речи се састоје од гласова. Кад их спојиш, чућеш целу реч.",
+        "exempel": [
+          "м – а – к = мак",
+          "п – а – с = пас"
+        ],
+        "knep": "Изговори гласове, а не називе слова. Изговарај их све ближе један другом."
+      }
+    },
+    {
+      "ordklass": "commonExpressions",
+      "es": {
+        "rubrik": "Expresiones habituales",
+        "text": "Son palabras o frases que usamos a menudo al hablar con otras personas.",
+        "exempel": [
+          "¡Hola!",
+          "¡Buenas noches!",
+          "¡Gracias!"
+        ],
+        "knep": "Aprende la expresión entera y piensa cuándo puedes usarla."
+      },
+      "fr": {
+        "rubrik": "Les expressions courantes",
+        "text": "Ce sont des mots ou des phrases que nous utilisons souvent pour parler ensemble.",
+        "exempel": [
+          "Salut !",
+          "Bonne nuit !",
+          "Merci !"
+        ],
+        "knep": "Apprends l’expression entière. Pense au moment où tu pourrais la dire."
+      },
+      "sr": {
+        "rubrik": "Чести изрази",
+        "text": "То су речи или изрази које често користимо када разговарамо.",
+        "exempel": [
+          "Здраво!",
+          "Лаку ноћ!",
+          "Хвала!"
+        ],
+        "knep": "Научи цео израз и размисли када можеш да га употребиш."
+      }
+    },
+    {
+      "ordklass": "ordinals",
+      "es": {
+        "rubrik": "Números ordinales",
+        "text": "Un número ordinal indica el lugar de alguien o algo en una fila o una lista.",
+        "exempel": [
+          "primero",
+          "segundo",
+          "tercero"
+        ],
+        "knep": "Imagina una fila. ¿Quién va primero? ¿Quién va segundo?"
+      },
+      "fr": {
+        "rubrik": "Les nombres ordinaux",
+        "text": "Un nombre ordinal indique la place dans une file ou dans une liste.",
+        "exempel": [
+          "premier",
+          "deuxième",
+          "troisième"
+        ],
+        "knep": "Imagine une file. Qui est premier ? Qui est deuxième ?"
+      },
+      "sr": {
+        "rubrik": "Редни бројеви",
+        "text": "Редни број показује које је неко или нешто по реду.",
+        "exempel": [
+          "први",
+          "други",
+          "трећи"
+        ],
+        "knep": "Замисли ред деце. Ко је први? Ко је други?"
+      }
+    }
+  ],
+  "osakra": [
+    {
+      "id": "var-ar-min-vaska",
+      "problem": "Spanska mochila gäller ryggsäck, bolsa gäller väska/kasse. Kontrollera bilden uttryck-var-ar-min-vaska; byt till «¿Dónde está mi bolsa?» om den inte visar en ryggsäck."
+    },
+    {
+      "id": "alternativ",
+      "problem": "Vissa fraser böjs efter den som talar eller tilltalas. Alternativ anges separat där det behövs; Claude väljer visning och uppläsning, inget automatiskt införande."
+    },
+    {
+      "ordklass": "particle",
+      "problem": "Partikelverben i SV/EN har ingen direkt motsvarighet. ES föreslår verbfraser, FR småord som ändrar betydelse, SR речце. Kontrollera måltyp och lokal ordklass före användning."
+    },
+    {
+      "ordklass": "determiner",
+      "sprak": "sr-Cyrl",
+      "problem": "Ingen gemensam separat bestämningsordsklass som i engelskan; exemplen är pronomen/bestämningar. Kontrollera kategorimappningen."
+    },
+    {
+      "ordklass": "särskrivning",
+      "problem": "Sammansättningarnas sär-/hopskrivning varierar mellan språken. Rutorna beskriver respektive språks skrivsätt, inte svensk särskrivningsregel."
+    },
+    {
+      "ordklass": "open compound",
+      "sprak": "sr-Cyrl",
+      "problem": "Flerordsbenämningar (морско прасе, бели медвед) fungerar pedagogiskt men är inte nödvändigtvis en separat ordklass. Mappa först mot den nya språkversionen."
+    },
+    {
+      "ordklass": "hyphenated compound",
+      "sprak": "es-ES",
+      "problem": "Spanska bindestreckssammansättningar är få och exemplen teórico-práctico och físico-químico är svårare än övriga. Visa bara om motsvarande övning finns."
+    },
+    {
+      "ordklass": "phonemes",
+      "problem": "Ljudrutorna beskriver fonem, inte bokstavsnamn. FR: u i mur är /y/ och k i sac-exemplet representerar /k/. Kontrollera hur ljudtexten visas/läses när läget senare stöds."
+    }
+  ],
+  "notering": "Samtliga 50 stabila uttrycks-ID från aktuella commonExpressions; befintlig bildmapping behålls. 17 O01 och 10 O02-rutor per språk, teckenspråk undantaget. Ljud- och ordexempel har skapats för respektive språk. Förslag för Claude; modersmålsgranskning krävs före elevbruk. Ingen media beställd."
+}
