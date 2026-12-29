@@ -58,11 +58,12 @@ export default function ThreeStepSign({ src, mobileSrc, sideInset = 0, mobileSid
     <div data-testid="word-sign-image" className="common-sign-card three-step-sign-card pointer-events-auto text-center">
       <div className="relative mx-auto w-full"
         style={{ maxWidth: small ? `max(94px, calc(${mobilePreviewWidth} + 10px))` : `calc(20dvh * ${stripRatio} + 10px)` }}>
-        <div className="rounded-xl border border-primary/30 bg-white p-1">
+        <div className={`rounded-xl border border-primary/30 bg-white p-1 ${small ? "rounded-br-md" : "rounded-br-none"}`}>
           {view(false)}
         </div>
+        {/* Joined to the card: level with the numbers on a phone, at the lower edge on larger screens (the owner's decision 29 December 2026). */}
         <DialogTrigger aria-label="Förstora tecknet"
-          className="absolute bottom-3 left-full -ml-px grid h-10 w-9 place-items-center rounded-r-full border border-l-0 border-primary/30 bg-white text-foreground">
+          className={`absolute ${small ? "bottom-[5px]" : "bottom-0"} left-full -ml-px grid h-10 w-9 place-items-center rounded-r-full border border-l-0 border-primary/30 bg-white text-foreground`}>
           <Search className="size-5" />
         </DialogTrigger>
       </div>
