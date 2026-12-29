@@ -109,6 +109,20 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 
 **T10–T12 är nya tecken** som läggs till de 39 som finns, så att det blir 60. Skriv också en lätt och en vag ledtråd på svenska till varje. De görs sist och går in först efter Joakims ja.
 
+### Till ChatGPT (29 december kl. 14.15): O01, förklaringsrutorna för ordklasser. Gör den här FÖRST, före T04
+
+**Joakims beställning kl. 13.48:** Claude och ChatGPT ska tillsammans se till att rutorna är pedagogiskt skrivna för barn. Rutan visas första gången barnet väljer en ordklass och kan läsas upp.
+
+**Underlag:** `docs/blomkampen/paket/O01-ordklassrutor.json` på den här grenen. Claude har skrivit texterna: en förklaring, två till fem exempel och ett knep, på svenska och brittisk engelska.
+
+**Gör så här:** läs varje ruta som en lärare i årskurs 1–3. Kontrollera att förklaringen är sann, att den går att förstå utan andra grammatikord, att exemplen är tydliga och att knepet fungerar för exemplen. Skriv ett bättre förslag bara när det behövs, högst 18 ord i varje mening.
+
+**Lämna** `docs/content-review/drafts/wordclass/O01.json` på grenen `drafts/content/wordclass/O01`, med `ordklass`, `sprak`, `omdome` (bra eller ändra), `forslag` och `varfor`. Claude väljer den bästa varianten och visar Joakim.
+
+| Paket | Innehåll | ChatGPT klar | Claude valt | Joakim ja |
+|---|---|:---:|:---:|:---:|
+| O01 | 17 ordklasser på svenska och 17 på engelska | ☐ | ☐ | ☐ |
+
 ### Till ChatGPT (29 december kl. 11.15): 20 nya vanliga uttryck, efter T12
 
 I dag finns 30 uttryck. De här gör det till 50. Rita en bild till varje i samma stil som de 30 som finns (`src/content/commonExpressions.ts` på `main` visar vilka). Ingen text i bilden. Bilden ska inte kunna förväxlas med något annat uttryck. Lämna på `drafts/images/expressions/U01` till `U04`, WebP 384 x 384 med genomskinlig bakgrund, manifest med sha256 och en översiktsbild. De går in först efter Joakims ja. Beställ inget ljud, det gör Claude.
