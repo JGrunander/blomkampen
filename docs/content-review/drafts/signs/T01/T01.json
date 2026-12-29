@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "paket": "T01",
+  "status": "stilprov-vantar-pa-claudes-formgranskning-och-joakims-ja",
+  "activationApproved": false,
+  "modellbilder": [
+    "src/assets/teckensprak/tack-trimmad.png",
+    "public/sign-language/words/delfin.webp"
+  ],
+  "kalla": "Svenskt teckenspråkslexikon, Stockholms universitet",
+  "tecken": [
+    {
+      "ord": "FISK",
+      "antalSteg": 3,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00234",
+      "film": "sedd",
+      "formbeskrivning": "En rak och samlad högerhand, riktad framåt med handflatan åt tecknarens vänster. Handen förs framåt samtidigt som den växelvis vrids uppåt och nedåt.",
+      "steg": [
+        {
+          "fil": "fisk-1.png",
+          "visar": "Handen börjar framför kroppen med fingrarna riktade framåt."
+        },
+        {
+          "fil": "fisk-2.png",
+          "visar": "Handen vrids nedåt kring sin längdriktning, utan att fingrarna säras."
+        },
+        {
+          "fil": "fisk-3.png",
+          "visar": "Handen förs längre fram och vrids tillbaka uppåt."
+        }
+      ],
+      "granskning": "Stilprov. Kontrollera särskilt att perspektivet i steg 3 inte överdriver handens storlek och att handformen förstås som flat, inte knuten eller tummen upp."
+    },
+    {
+      "ord": "HAV",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/04748",
+      "film": "sedd",
+      "formbeskrivning": "Högerhanden vinklas vid fingerlederna, med fingrarna samlade i en vågrät linje. Den hålls först intill hakan och förs därefter fram från hakan utan att byta handform.",
+      "steg": [
+        {
+          "fil": "hav-1.png",
+          "visar": "Vinklad högerhand vid hakan."
+        },
+        {
+          "fil": "hav-2.png",
+          "visar": "Samma handform har förts ut från hakan."
+        }
+      ],
+      "granskning": "Kontrollera vinkelhanden och att andra steget tydligt är framåt, inte nedåt."
+    },
+    {
+      "ord": "BLÄCKFISK",
+      "antalSteg": 3,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/12062",
+      "film": "sedd",
+      "formbeskrivning": "Högerhanden är öppen med isärhållna fingrar, fingrarna pekar åt tecknarens vänster och handflatan är nedåt. Handen rör sig åt tecknarens höger och uppåt medan fingrarna böjs upprepade gånger.",
+      "steg": [
+        {
+          "fil": "blackfisk-1.png",
+          "visar": "Spretande hand framför bröstet, riktad åt tecknarens vänster."
+        },
+        {
+          "fil": "blackfisk-2.png",
+          "visar": "Handen flyttas mot tecknarens högra sida och uppåt, fingrarna böjs."
+        },
+        {
+          "fil": "blackfisk-3.png",
+          "visar": "Handen avslutar närmare höger axel med böjda fingrar."
+        }
+      ],
+      "granskning": "Stilprov. Kontrollera tumläge, nedåtvänd handflata och att fingrarnas upprepade böjning är tydlig."
+    }
+  ],
+  "osakra": [
+    {
+      "ord": "FISK",
+      "orsak": "Perspektiv och handstorlek i steg 3 behöver formgranskas; bildprovet får inte förväxlas med tummen upp."
+    },
+    {
+      "ord": "BLÄCKFISK",
+      "orsak": "Handflatans och tummens riktning samt synligheten av samtliga fem fingrar behöver formgranskas."
+    }
+  ],
+  "bildformat": {
+    "leverans": "PNG 1024 x 1024 per steg",
+    "ursprungligaPaneler": "FISK och BLÄCKFISK 724 x 724; HAV 887 x 887. Tekniskt omskalade till 1024 x 1024, inte nativt 1024.",
+    "oversikt": "T01-oversikt.png",
+    "sha256": {
+      "T01-oversikt.png": "e5e3c200e09fa0ffe4d60238d355b288ce0781e0bcd5d365beb973bd7e4c50fd",
+      "blackfisk-1.png": "aadf602a154a7a0c1cc83d1a685c70096aeb6f9d18d2ef3c4114fc7d64d2daf2",
+      "blackfisk-2.png": "f196340c3a83fc0121bad86e9f389da98f7aa521b05581701bf1501eac6498bf",
+      "blackfisk-3.png": "e9f73bb5b700e35456f0d5b73ad474840e1f732fec75418c6c48108a54ac0aec",
+      "fisk-1.png": "c9c0a275a1f51afd1d63d6ce7990e59d595d39cc9df9fbf5f1f5f7502a6822aa",
+      "fisk-2.png": "236aaa2b11a34761ba4ca66195cc4e03a1b6de37032009150510771592fc8550",
+      "fisk-3.png": "f0a17a94104c6157c43597444b5e5e522ec7c765ec4723d1585408b87bf6eb7f",
+      "hav-1.png": "8948b93eb2ca0f169f7887c50d0c6c86a37070a19eba3da0e389fbfe08fdd359",
+      "hav-2.png": "2e6e3a9427b7764191f12969ec1bac8ebacfa09703b6d35fa470c112532b9d48"
+    }
+  },
+  "notering": "AI-genererade originalillustrationer med Blomkampens egna mallbilder; lexikonets film och formbeskrivning användes endast för saklig referens. Inga lexikonbilder är kopierade. Ingen publicering i spelet eller ljudbeställning."
+}
