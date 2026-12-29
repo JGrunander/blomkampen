@@ -42,8 +42,8 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 | Nr | Vad | Underlag | ChatGPT klar | Claude rättat |
 |---|---|---|:---:|:---:|
-| D01 | 41 teckenkort: stämmer de lila pilarna och händerna med formbeskrivningen i teckenspråkslexikonet? Titta extra på KOMPIS, ELEFANT, GRÅ, BLÅ, BRUN, GLAD och FISK | `docs/blomkampen/dubbelkoll/D01-teckenkort-1.jpg` och `-2.jpg` | ☑ | ☐ |
-| D02 | De tolv förklaringarna och de 20 nya uttrycken så som de går in i spelet: språk, exempel och vilka bilder som kan förväxlas | `src/content/playTopicCards.ts` och `src/content/commonExpressions.ts` på grenen `innehall/fler-forklaringar-20261229` | ☑ | ☐ |
+| D01 | 41 teckenkort: stämmer de lila pilarna och händerna med formbeskrivningen i teckenspråkslexikonet? Titta extra på KOMPIS, ELEFANT, GRÅ, BLÅ, BRUN, GLAD och FISK | `docs/blomkampen/dubbelkoll/D01-teckenkort-1.jpg` och `-2.jpg` | ☑ | ☑ |
+| D02 | De tolv förklaringarna och de 20 nya uttrycken så som de går in i spelet: språk, exempel och vilka bilder som kan förväxlas | `src/content/playTopicCards.ts` och `src/content/commonExpressions.ts` på grenen `innehall/fler-forklaringar-20261229` | ☑ | ☑ |
 
 ### Arbetsordning för Claude (Joakim 29 december kl. 15.31–15.37)
 

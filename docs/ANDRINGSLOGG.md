@@ -12,7 +12,9 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 29/12 | 41 teckenkort med lila pilar, 19 nya ord | #999 | i spelet | ja | – |
 | 29/12 | Mindre bildfiler, ny sol, Babblarna och kartor borttagna | #995 | i spelet | ja | – |
 | 29/12 | 2 306 omskrivna ledtrådar | #978, #981, #987 | i spelet | delvis | 29/12 |
-| 29/12 | Tolv förklaringsrutor (O02) | #1000 | testas | delvis | 29/12 |
-| 29/12 | 20 nya vanliga uttryck (U01–U04) | #1000 | testas | delvis | 29/12 |
-| 29/12 | KOMPIS: fel handform, tas bort tills bilden är omritad | – | rättas | nej | 29/12 |
+| 29/12 | Tolv förklaringsrutor (O02) | #1000 | i spelet | delvis | 29/12 |
+| 29/12 | 20 nya vanliga uttryck (U01–U04) | #1000 | i spelet | delvis | 29/12 |
+| 29/12 | KOMPIS: fel handform, tas bort tills bilden är omritad | #1002 | testas | nej | 29/12 |
 | 29/12 | Kontaktstreck i stället för dubbelpil på GLAD, HUND, BLÅ, BRUN, ÄTA | – | väntar på hans svar | nej | 29/12 |
+| 29/12 | Nya teckenkort: HJÄLP (nytt ord), GRÖN och LILA. GRÅ och LEDSEN får rund pil | #1002 | testas | nej | |
+| 29/12 | Förklaringarna: lättare engelska om handalfabetet, nya exempel på sista ljudet (bil – sol, katt – hatt) | #1002 | testas | nej | |
