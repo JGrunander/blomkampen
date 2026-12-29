@@ -22,7 +22,7 @@ describe("Reviewed Swedish beginner bank",()=>{
    for(let i=0;i<50;i++){
     const r=beginnerCurrent(session,banks);
     expect(seen.has(r.word)).toBe(false);seen.add(r.word);
-    expect([...beginnerPreFilled(session,banks)]).toEqual(level==="easy"?[r.word[0]]:[]);
+    expect([...beginnerPreFilled(session,banks)]).toEqual(level==="easy"?[r.word[0]]:level==="medium"?[r.word[2]]:[]);
     session=beginnerAdvance(session,banks,level,()=>.5);
    }
    expect(seen.size).toBe(50);

@@ -150,7 +150,8 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     const section=document.querySelector("[data-beginner-play]")!;
     fireEvent.click(screen.getByRole("button",{name:"Medel"}));
     expect(section.getAttribute("data-beginner-level")).toBe("medium");
-    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
+    // Medium has the last letter in place (the owner's decision 29 December 2026).
+    expect(screen.getByTestId("beginner-slots").textContent).toMatch(/^__[^_]$/);
     const id=section.getAttribute("data-beginner-current-id");
     fireEvent.click(screen.getByRole("button",{name:"Nytt ord"}));
     fireEvent.click(screen.getByRole("button",{name:"Ångra"}));

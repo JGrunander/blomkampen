@@ -17,6 +17,13 @@ test('younger suggestion opens listening games without storing age', async ({ pa
   expect(await page.evaluate(() => sessionStorage.getItem('blomkampen.startChoice.v1'))).toBe('sound');
   expect(await page.evaluate(() => localStorage.getItem('blomkampen.startChoice.v1'))).toBeNull();
 });
+test('younger children can start with three-letter words under the name of the main game', async ({ page }) => {
+  await page.goto('/?lang=sv');
+  await page.getByRole('button', { name: 'Under 7 år', exact: true }).click();
+  await page.locator('[data-start-game="beginner"]').click();
+  await expect(page.locator('[data-beginner-play]')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'BLOMKAMPEN', exact: true })).toBeVisible();
+});
 test('older suggestion still allows listening games', async ({ page }) => {
   await page.goto('/?lang=sv');
   await page.getByRole('button', { name: '7 år eller äldre', exact: true }).click();
