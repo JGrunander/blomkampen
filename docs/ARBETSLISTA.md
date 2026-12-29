@@ -79,7 +79,14 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 - `T01.json` med ord, antal steg, länk till lexikonet, formbeskrivningen med egna ord, vad varje steg visar och eventuella `osakra`.
 - `T01-oversikt.png` med alla tecken i paketet, som Joakim kan titta på.
 
-**Ordning:** gör T01 först och stanna sedan tills Joakim har sagt ja till stilen. Efter det görs T02–T12 och U01–U04 i rad utan frågor. Målet är att allt är lämnat den 3 januari.
+**Claudes granskning av T01 (29 december kl. 12.45).** Stilen är rätt: samma flicka, hår, tröja och linjer som mallarna. Fyra saker rättas, och reglerna gäller även T02–T12:
+
+1. **HAV går inte att öppna.** `hav-1.png`, `hav-2.png` och `T01-oversikt.png` är avklippta vid exakt 786 444 byte. Lämna dem igen. Håll varje fil **under 700 kB** (till exempel PNG med 256 färger eller mindre brus i den vita bakgrunden), hämta tillbaka den från GitHub och öppna den innan paketet räknas som klart.
+2. **BLÄCKFISK steg 1:** handflatan ska vara nedåt, som i steg 2 och 3. Nu ser man handryggen och tummen pekar uppåt.
+3. **FISK steg 3:** handen är för stor. Högst en fjärdedel större än i steg 1. Alla fyra fingrar ska vara raka och ihop, så att det syns att handen är flat.
+4. **Inga inritade pilar.** De lila pilarna i `fisk-2.png` och `blackfisk-2.png` tas bort. Tecknarens höger är till **vänster** för den som tittar, så pilen i BLÄCKFISK pekade åt fel håll. Claude ritar den rätta.
+
+**Ordning:** rätta T01 som ovan och fortsätt direkt med T02–T12 och U01–U04 i rad utan frågor. Vänta inte på ny granskning. Målet är att allt är lämnat den 3 januari.
 
 | Paket | Tecken | ChatGPT klar | Joakim ja | Claude inlagt |
 |---|---|:---:|:---:|:---:|
