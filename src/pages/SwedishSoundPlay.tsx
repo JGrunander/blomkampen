@@ -53,7 +53,7 @@ import {koreanChallengeSpokenPrompt,koreanChallengePictureOverrides} from "@/con
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
 import { isAudioMuted } from "@/utils/audioMute";
-import { recordedEffect, recordedSpeech } from "@/utils/privateAudio";
+import { recordedEffect } from "@/utils/privateAudio";
 import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { englishPictures } from "@/content/englishSoundPlay";
 import { swedishPictureOverrides } from "@/content/swedishPictureOverrides";
@@ -635,7 +635,7 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
 
   const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[pictureWord("en", word)];
   return <section translate="no" data-sound-play="" data-object-sound={environmental || undefined} data-round-count={rounds.length} data-oral-task-ids={deckTaskIds} data-oral-task-positions={deckTaskPositions} data-current-oral-task-id={activity?.oralTaskId} data-round-index={previousMode.current !== sessionKey ? 0 : index} data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={soundPlayDisplayName(language)} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
-      <div data-testid="sound-play-focus" className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
+      <div data-testid="sound-play-focus" className={lettered ? "sound-play-letter-focus sm:-mt-12" : "grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12"}>
         {revealedAnswer ? (
           <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
             className="sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] px-3 py-2 text-center text-purple-950 sm:px-4">
@@ -671,18 +671,18 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
             )}
           </div>
         ) : (
-          <div className={lettered ? "sound-play-flower sound-play-flower-beside col-start-1 row-start-1 justify-self-end" : "sound-play-flower col-start-2 row-start-1 justify-self-center"}>
+          <div className={lettered ? "sound-play-flower sound-play-flower-beside" : "sound-play-flower col-start-2 row-start-1 justify-self-center"}>
             <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} />
           </div>
         )}
-        {lettered && <div className="sound-play-letter-picture col-start-2 row-start-1">
+        {lettered && <div className="sound-play-letter-picture">
           <img src={wordIllustration(language as "sv" | "en", round[0])} alt="" aria-hidden="true" />
         </div>}
-        <div className="sound-play-count-hint-offer col-start-3 row-start-1 ml-2 min-w-0 max-w-full justify-self-start sm:ml-3">
+        {!lettered && <div className="sound-play-count-hint-offer col-start-3 row-start-1 ml-2 min-w-0 max-w-full justify-self-start sm:ml-3">
           <HintOffer show={canShowCountHint && !countHintOpen} type="revealLetter" language={language}
             buttonLabel={countHintButton[language]} onAccept={() => setCountHintOpen("picture")}
             onDismiss={() => setWrongChecks(0) /* offered again after two new wrong checks */} />
-        </div>
+        </div>}
       </div>
       <>
         <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}{reading && " "}
@@ -768,7 +768,7 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
             </span>}
             {!lettered && (!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
           </button>
-          {(!adaptiveBlend&&!reading||solved)&&(!lettered||recordedSpeech(word, language))&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[uiLanguage]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
+          {(!adaptiveBlend&&!reading||solved)&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[uiLanguage]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(lettered ? word.toLocaleUpperCase("sv") : soundPlayText(word)); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[uiLanguage]}</span>
           </button>}
           </div>)}</div>}
