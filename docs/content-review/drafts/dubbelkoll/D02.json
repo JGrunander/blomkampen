@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "paket": "D02",
+  "datum": "2026-12-29",
+  "status": "Efterkontroll, ej publiceringsgodkännande",
+  "underlag": [
+    "innehall/fler-forklaringar-20261229:src/content/playTopicCards.ts @ fda220a1023df99987fa1655e07ee2115691fbc4",
+    "innehall/fler-forklaringar-20261229:src/content/commonExpressions.ts @ 4cb724985b8e725e8789e2758c3619f2e22de7c0",
+    "U01–U04: samtliga fyra översiktsbilder och JSON-manifest"
+  ],
+  "metod": "Läst alla 12 förklaringskort i båda språken och samtliga 20 nya uttryckspar. Jämfört de 20 mot översiktsbilderna och befintlig alike-lista. De äldre 30 bilderna har inte öppnats här; jämförelser med dessa är riskförslag utifrån uttryckens innebörd. Inga ändringar i spelet.",
+  "godkanda": [
+    "sv/en rhyme",
+    "sv/en syllables",
+    "sv/en compounds",
+    "sv/en removePart",
+    "sv/en onset",
+    "sv/en oddOnset",
+    "en ending",
+    "sv/en commonExpressions",
+    "sv signAlphabet",
+    "sv/en commonSigns",
+    "sv/en ordinals",
+    "Samtliga 20 uttryckspar: naturlig svenska och brittisk engelska, rätt betydelse",
+    "vad-heter-du: namnbricka särskiljer motivet",
+    "valkommen: öppen dörr",
+    "ses-i-morgon: kalender med nästa soluppgång",
+    "fa-vatten: tomt glas och kanna",
+    "saga-igen: upprepningssymbol",
+    "prata-langsammare: sköldpadda och ljudvågor",
+    "var-ar-min-vaska: letande efter ryggsäck",
+    "gor-ont: ömt knä",
+    "radd: rädd min och skugga",
+    "arg: arg min",
+    "klar: färdig uppgift",
+    "tycker-om-det: hjärta och leksak",
+    "min-tur/din-tur: tydliga olika gester, redan spärrade inbördes",
+    "var-forsiktig: hal vattenpöl",
+    "ingen-fara: tröstar efter välta klossar"
+  ],
+  "fel": [
+    {
+      "ord": "sv/en phonemes",
+      "vad": "Uppläsningssträngen efter exemplet är bara hela ordet (mat/sil, map/sit). Eleven får inte höra de enskilda ljuden i modellen om kortets uppläsare använder andra texten.",
+      "forslag": "Visa att ljuden sägs var för sig och sedan ihop. Använd redan godkända isolerade fonemklipp där sådana finns; använd inte bokstavsnamn eller kalla hela-ord-uppläsningen ljudning. Bekräfta faktisk uppspelning i spelet."
+    },
+    {
+      "ord": "sv ending",
+      "vad": "boll – sal och katt – fot slutar på samma konsonantfonem men har olika konsonantlängd. Det kan göra det första exemplet svårare vid långsam uppläsning.",
+      "forslag": "Välj första exemplet bil – sil (kort/lång-kontrast undviks) och katt – hatt som andra om målet är att höra sista ljudet."
+    },
+    {
+      "ord": "en signAlphabet",
+      "vad": "Fingerspelling alphabet och handshape är korrekta fackord men onödigt svåra för 7–9 år.",
+      "forslag": "In the Swedish hand alphabet, you make each letter with your hand. You can spell your name. Tip: Look at the shape of the hand. The pictures show your own right hand."
+    },
+    {
+      "ord": "hur-mar-du",
+      "vad": "Vänligt samtal med öppna händer kan också tolkas som en annan fråga. Samtalsmotiven saga-igen och prata-langsammare ligger inte i samma alike-grupp.",
+      "forslag": "Lägg parvisa spärrar hur-mar-du/saga-igen, hur-mar-du/prata-langsammare; behåll befintliga hälsningsspärrar."
+    },
+    {
+      "ord": "vet-inte",
+      "vad": "Axelryckning och tomma kort kan även tolkas som Jag förstår inte, vilket redan är spärrat; namnbricka-frågan vad-heter-du kan också uppfattas som frågesituation.",
+      "forslag": "Behåll befintliga spärrar. Överväg vet-inte/vad-heter-du bara efter spelprov med barn."
+    },
+    {
+      "ord": "ska-vi-leka",
+      "vad": "Två barn och boll är tydligt lek men kan även uppfattas som Får jag vara med, vilket redan spärrats. Bollen och inbjudande gester skulle också kunna betyda Kom hit.",
+      "forslag": "Lägg till parvis spärr ska-vi-leka/kom-hit om den äldre bilden är lik."
+    },
+    {
+      "ord": "ingen-fara",
+      "vad": "Tröstande barnet och den ledsna kompisen kan tolkas som Jag är ledsen eller Förlåt (redan spärrat), alternativt Jag är rädd.",
+      "forslag": "Lägg parvis spärr ingen-fara/radd och pröva med barn. Övriga befintliga spärrar ska vara kvar."
+    },
+    {
+      "ord": "mar-bra",
+      "vad": "Tumme upp och leende är också möjligt Bra jobbat eller Jag är glad (redan spärrade). Hur mår du? och Jag mår bra. är fråga/svar och kan förväxlas i sammanhanget även om bilderna inte är identiska.",
+      "forslag": "Överväg parvis spärr hur-mar-du/mar-bra efter spelprov; befintliga spärrar mot glad och bra-jobbat ska vara kvar."
+    }
+  ],
+  "antal": {
+    "forklaringar": 12,
+    "sprakversioner": 24,
+    "uttryck": 20
+  },
+  "osakra": [
+    "Äldre 30 bilder behöver jämföras visuellt innan alla föreslagna parspärrar fastställs.",
+    "Ljuduppspelning i phonemes ej provad i liveversion.",
+    "Visuell riskbedömning är inte ett användartest."
+  ]
+}
