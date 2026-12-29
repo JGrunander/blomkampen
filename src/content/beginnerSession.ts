@@ -103,8 +103,13 @@ export function advanceBeginnerEasyDeck(deck:BeginnerEasyDeck,random:()=>number=
  return {order,next:0};
 }
 
+/** Easy starts with the first letter in place, Medium with the last one and Hard with none.
+ * Every level shows five keys, three of them right (the owner's decision 29 December 2026).
+ */
 /** Saved sessions can be restored by the existing three-second new-word undo. */
 export function beginnerPreFilled(session:BeginnerSession,banks:BeginnerBanks):ReadonlySet<string> {
  const round=beginnerCurrent(session,banks);
- return session.level==="easy"?new Set([Array.from(norm(round.word))[0]]):new Set();
+ const letters=Array.from(norm(round.word));
+ if(session.level==="easy")return new Set([letters[0]]);
+ return session.level==="medium"?new Set([letters[letters.length-1]]):new Set();
 }

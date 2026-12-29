@@ -32,7 +32,8 @@ describe("Beginner three-level queue",()=>{
   expect(firstLetterRevealed(beginnerCurrent(state,banks)).size).toBe(1);
   expect(beginnerVisibleKeys(beginnerCurrent(state,banks)).size).toBe(5);
   state=beginnerAdvance(state,banks,"medium",()=>0.2);
-  expect(beginnerPreFilled(state,banks).size).toBe(0);
+  // Medium has the last letter in place (the owner's decision 29 December 2026).
+  expect(beginnerPreFilled(state,banks).size).toBe(1);
   state=beginnerAdvance(state,banks,"hard",()=>0.2);
   expect(beginnerPreFilled(state,banks).size).toBe(0);
  });
@@ -138,7 +139,7 @@ describe("Partial reviewed beginner registration",()=>{
     const row=beginnerCurrent(state,banks);
     expect(row.level).toBe(level);
     expect(row.clue.toUpperCase()).not.toContain(row.word);
-    expect(beginnerPreFilled(state,banks).size).toBe(level==="easy"?1:0);
+    expect(beginnerPreFilled(state,banks).size).toBe(level==="hard"?0:1);
     all.add(row.word);
     state=beginnerAdvance(state,banks,level,()=>0.17);
    }
@@ -156,7 +157,7 @@ describe("Partial reviewed beginner registration",()=>{
    state=beginnerAdvance(state,banks,"medium",()=>0.19);
    expect(state.bags.easy).toBe(easyBag);
    expect(beginnerCurrent(state,banks).word).not.toBe(previous);
-   expect(beginnerPreFilled(state,banks).size).toBe(0);
+   expect(beginnerPreFilled(state,banks).size).toBe(1);
    const mediumBag=state.bags.medium;
    state=beginnerAdvance(state,banks,"easy",()=>0.19);
    expect(state.bags.medium).toBe(mediumBag);
