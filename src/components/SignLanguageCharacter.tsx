@@ -11,7 +11,7 @@ const threeStepSigns = new Set(["BLÄCKFISK", "SJÖSTJÄRNA", "DELFIN", "HAJ", "
 const twoStepSigns = new Set(["HAV", "HEJ", "HEJDÅ", "SNÄLL", "VAL", "BADA",
   // One step, in the same card size.
   "TRE", "FYRA", "FEM", "SEX", "SOVA",
-  "BÅT", "ZEBRA", "GIRAFF", "MÅNGA", "FÄRGER", "RÖD", "BLÅ", "BRUN", "ROSA", "ORANGE", "SVART", "VIT", "GRÅ", "MAMMA", "PAPPA", "BARN", "KOMPIS", "HUND", "KATT", "HÄST", "SKOLA", "LÄRARE", "BOK", "HUS", "ÄTA", "VATTEN", "DRICKA", "LEKA", "GLAD", "LEDSEN", "NEJ", "FISK", "FISKA", "KÄNGURU", "GUL"]);
+  "BÅT", "ZEBRA", "GIRAFF", "MÅNGA", "FÄRGER", "RÖD", "BLÅ", "BRUN", "ROSA", "ORANGE", "SVART", "VIT", "GRÅ", "MAMMA", "PAPPA", "BARN", "HUND", "KATT", "HÄST", "SKOLA", "LÄRARE", "BOK", "HUS", "ÄTA", "VATTEN", "DRICKA", "LEKA", "GLAD", "LEDSEN", "NEJ", "FISK", "FISKA", "KÄNGURU", "GUL"]);
 
 export function usesThreeStepSign(word: string, category: string) {
   return category.includes("Teckenspråk Vanliga") && threeStepSigns.has(word.toUpperCase());
