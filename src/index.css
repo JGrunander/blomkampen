@@ -3046,7 +3046,11 @@ button.round-graphite:hover { background: #373841; color: white; }
 }
 @media (max-height: 480px) { .sound-play-letter-picture { width: 3.4rem; padding: .3rem; border-radius: 1rem; } }
 .sound-play-letter-picture img { width: 100%; height: 100%; object-fit: contain; }
-.sound-play-flower-beside { margin-right: .75rem; }
+/* The flower and the picture stand together in the middle of the page (29 December). The flower has
+   empty space around it, so the margin takes that away on the outside. */
+.sound-play-letter-focus { display: flex; align-items: center; justify-content: center; gap: .75rem; }
+.sound-play-letter-focus > .sound-play-flower-beside { margin-left: -27px; }
+.word-game-shell[data-screen-layout="large"] .sound-play-letter-focus > .sound-play-flower-beside { margin-left: -39px; }
 .sound-play-letter {
   display: flex;
   align-items: center;
