@@ -83,6 +83,12 @@ describe("on the screen", () => {
     expect(play).toHaveLength(3);
     await act(async () => { fireEvent.click(play[0]); });
     expect(said().at(-1)).toBe(cards[0][0]);
+    // The letter itself is read too when it is pressed as the answer, right or wrong.
+    for (const [index, card] of [...container.querySelectorAll<HTMLButtonElement>(".sound-play-picture-card")].entries()) {
+      if (card.disabled) break;
+      await act(async () => { fireEvent.click(card); vi.advanceTimersByTime(1500); });
+      expect(said().at(-1)).toBe(cards[index][0]);
+    }
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Hör ordet" })); });
     expect(said().at(-1)).toMatch(/^Vilken bokstav börjar ordet på\? … \p{L}+/u);
   });

@@ -428,6 +428,11 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
   }, [sessionKey]);
 
 
+  // The name of the letter, by the voice of the phone or computer (owner's decision 29 December 2026).
+  function sayLetter(letter: string) {
+    stopPlayback();
+    if (!muted && !isAudioMuted()) void speakText(letter.toLocaleUpperCase("sv"), language, { deviceVoice: true });
+  }
   function say(text: string) {
     stopPlayback();
     // In the two oral challenges, picture-by-picture replay needs the same
@@ -625,6 +630,12 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
     setFeedback(adaptiveBlend&&!correct?"Försök igen.":reply);
     // Feedback is visual only; never start speech automatically after an answer.
     // The one exception is a word that the child has read: then the voice confirms it, after the tone.
+    // The letters: the child hears the name of the letter that was pressed, after the tone when it was right.
+    if (lettered && !correct) sayLetter(word);
+    if (lettered && correct && !solved) {
+      const generation = playbackGeneration.current;
+      confirmRead.current = setTimeout(() => { if (generation === playbackGeneration.current) sayLetter(word); }, READ_CONFIRMATION_MS);
+    }
     if (correct && !solved && reading) {
       const generation = playbackGeneration.current;
       confirmRead.current = setTimeout(() => {
@@ -768,7 +779,7 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
             </span>}
             {!lettered && (!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
           </button>
-          {(!adaptiveBlend&&!reading||solved)&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[uiLanguage]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else if (lettered) { stopPlayback(); if (!muted && !isAudioMuted()) void speakText(word.toLocaleUpperCase("sv"), language, { deviceVoice: true }); } else say(soundPlayText(word)); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
+          {(!adaptiveBlend&&!reading||solved)&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[uiLanguage]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else if (lettered) sayLetter(word); else say(soundPlayText(word)); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[uiLanguage]}</span>
           </button>}
           </div>)}</div>}
