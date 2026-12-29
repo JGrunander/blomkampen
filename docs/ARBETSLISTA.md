@@ -109,6 +109,10 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 
 **T10–T12 är nya tecken** som läggs till de 39 som finns, så att det blir 60. Skriv också en lätt och en vag ledtråd på svenska till varje. De görs sist och går in först efter Joakims ja.
 
+### Sparat till sist (Joakim 29 december kl. 15.02)
+
+- [ ] **Bokstävernas röst i Hitta bokstaven och handalfabetet.** Gratisrösten i telefonen och datorn är bra men inte perfekt. Allt annat görs klart först. Claude provar sedan inspelade bokstavsnamn och Joakim lyssnar innan något byts.
+
 ### Till ChatGPT (29 december kl. 14.15): O01, förklaringsrutorna för ordklasser. Gör den här FÖRST, före T04
 
 **Joakims beställning kl. 13.48:** Claude och ChatGPT ska tillsammans se till att rutorna är pedagogiskt skrivna för barn. Rutan visas första gången barnet väljer en ordklass och kan läsas upp.
