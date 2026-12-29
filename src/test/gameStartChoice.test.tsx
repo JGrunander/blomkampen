@@ -19,8 +19,24 @@ it('suggests Språklekar for younger children without restricting the other choi
   const { onChoose } = mount();
   fireEvent.click(screen.getByRole('button', { name: 'Under 7 år' }));
   expect(screen.getByRole('button', { name: /^Språklekar / }).getAttribute('data-recommended')).toBe('true');
+  // Under 7 the other choice is Blomkampen för nybörjare (the owner's decision 29 December 2026).
+  // The whole alphabet is still one tap away, under 7 år eller äldre.
+  expect(screen.queryByRole('button', { name: /Blomkampen Lätt/ })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: '7 år eller äldre' }));
   fireEvent.click(screen.getByRole('button', { name: /Blomkampen Lätt/ }));
   expect(onChoose).toHaveBeenCalledWith('word');
+});
+it.each([['sv', 'Under 7 år', /Blomkampen för nybörjare/], ['en', 'Under 7', /Bloombattle for beginners/]] as const)('starts the beginner game under 7 in %s and remembers it', (language, young, name) => {
+  const { onChoose } = mount(language);
+  fireEvent.click(screen.getByRole('button', { name: young }));
+  fireEvent.click(screen.getByRole('button', { name }));
+  expect(onChoose).toHaveBeenCalledWith('beginner');
+  expect(sessionStorage.getItem(START_CHOICE_KEY)).toBe('beginner');
+});
+it('keeps the easy word game under 7 in languages without a reviewed beginner game', () => {
+  mount('fi');
+  fireEvent.click(screen.getByRole('button', { name: 'Alle 7 vuotta' }));
+  expect(document.querySelector('[data-start-game="word"]')).toBeTruthy();
 });
 it('suggests the easy word game for older children while allowing sound games', () => {
   const { onChoose } = mount();

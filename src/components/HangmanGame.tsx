@@ -1467,9 +1467,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
         }}
         onOpenChange={setStartDialogOpen}
         onChoose={game => {
-          setSoundPlaySelected(game === 'sound');
+          setSoundPlaySelected(game !== 'word');
           setSoundCategory(undefined); setSoundCategorySelections([]);
-          if (game === 'sound') {
+          if (game === 'beginner') {
+            setSoundPlayMode(beginnerWords[language]?.length === 50 ? 'beginner' : 'all');
+          } else if (game === 'sound') {
             setSoundPlayMode(language === 'sv' || language === 'en' || language === 'fi' ? 'course' : 'all');
           } else {
             setWordFilter(mainGameWordFilter());
@@ -1608,7 +1610,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             style={autoView ? { zoom: 100 / activeViewScale } : undefined}
           >
             <span aria-hidden="true" className="title-size-trigger pointer-events-none"><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
-            <GameAbout language={uiLanguage} soundPlay={soundPlay} expressions={soundPlay && expressions} />
+            <GameAbout language={uiLanguage} soundPlay={soundPlay} expressions={soundPlay && expressions} beginner={soundPlayMode === "beginner"} />
             <span aria-hidden="true" className="title-size-trigger pointer-events-none"><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
           </div>
           {smallScreen && sizePanel}

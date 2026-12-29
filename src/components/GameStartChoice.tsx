@@ -10,7 +10,7 @@ import type { ContentLanguage } from '@/content/validation';
 import { languageOption } from '@/content/languages';
 import PoleFlag from './PoleFlag';
 
-export type StartGame = 'word' | 'sound';
+export type StartGame = 'word' | 'sound' | 'beginner';
 export const START_CHOICE_KEY = 'blomkampen.startChoice.v1';
 type Copy = { title: string; description: string; young: string; older: string; soundHelp: string; word: string; wordHelp: string; suggested: string; remember: string };
 const copies: Record<string, Copy> = {
@@ -26,6 +26,12 @@ const copies: Record<string, Copy> = {
   'zh-Hans': { title: '你几岁？', description: '选择想玩的游戏。你可以随时在类别菜单中切换。', young: '未满7岁', older: '7岁及以上', soundHelp: '听一听，选一选。从简单的游戏开始。', word: 'Blomkampen – 简单', wordHelp: '选择字符来猜词。', suggested: '推荐给你', remember: '在此设备上记住我的游戏选择' },
   ja: { title: 'なんさいですか？', description: 'はじめるゲームをえらぼう。カテゴリーのメニューでいつでもかえられるよ。', young: '7さいみまん', older: '7さいいじょう', soundHelp: 'きいて、えらぼう。やさしいあそびからはじめよう。', word: 'Blomkampen – かんたん', wordHelp: 'もじをえらんで、ことばをあてよう。', suggested: 'おすすめ', remember: 'このたんまつでゲームのえらびかたをおぼえる' },
   ko: { title: '몇 살인가요?', description: '시작할 게임을 골라요. 분류 메뉴에서 언제든 바꿀 수 있어요.', young: '7세 미만', older: '7세 이상', soundHelp: '듣고 골라요. 쉬운 놀이부터 시작해요.', word: 'Blomkampen – 쉬움', wordHelp: '글자를 골라 낱말을 맞혀요.', suggested: '추천해요', remember: '이 기기에서 선택한 게임 기억하기' },
+};
+
+/** Under 7 the word game is the one with three-letter words, where that game is reviewed. */
+const beginnerCopies: Partial<Record<ContentLanguage, [name: string, help: string]>> = {
+  sv: ['Blomkampen för nybörjare', 'Ord med tre bokstäver och få val.'],
+  en: ['Bloombattle for beginners', 'Three-letter words and few choices.'],
 };
 
 /** Two films, playable here without leaving the choice: one for everybody and one for teachers. */
@@ -59,7 +65,7 @@ function StartFilms({ films }: { films: Film[] }) {
 export function readStartChoice(): StartGame | null {
   try {
     const value = sessionStorage.getItem(START_CHOICE_KEY) ?? localStorage.getItem(START_CHOICE_KEY);
-    return value === 'word' || value === 'sound' ? value : null;
+    return value === 'word' || value === 'sound' || value === 'beginner' ? value : null;
   } catch { return null; }
 }
 
@@ -89,6 +95,7 @@ export default function GameStartChoice({ language, onLanguage, onChoose, onOpen
   chooseRef.current = onChoose;
   const copy = copies[language] ?? copies.en;
   const film = films[language];
+  const beginner = age === 'young' ? beginnerCopies[language] : undefined;
   useEffect(() => {
     if (initialized.current) return;
     initialized.current = true;
@@ -118,12 +125,12 @@ export default function GameStartChoice({ language, onLanguage, onChoose, onOpen
           <button type="button" aria-pressed={age === 'older'} onClick={() => setAge('older')} className="min-h-12 rounded-2xl border-2 border-purple-200 bg-white px-5 py-3 font-bold aria-pressed:border-purple-600 aria-pressed:bg-purple-100">{copy.older}</button>
         </div>
         <div className={film ? "grid grid-cols-2 gap-3 sm:gap-4" : "grid gap-4 sm:grid-cols-2"}>
-          {(['sound', 'word'] as const).map(game => {
-            const suggested = age === (game === 'sound' ? 'young' : 'older');
+          {(['sound', beginner ? 'beginner' : 'word'] as const).map(game => {
+            const suggested = age === (game === 'word' ? 'older' : 'young');
             return <button key={game} type="button" data-start-game={game} data-recommended={suggested} onClick={() => choose(game)} className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-3xl border-[3px] border-purple-100 bg-white p-3 sm:p-5 shadow-sm hover:border-purple-400 data-[recommended=true]:border-emerald-600 data-[recommended=true]:bg-emerald-50">
               <span aria-hidden="true" className="text-4xl">{game === 'sound' ? '👂' : '🌸'}</span>
-              <strong className="text-xl">{game === 'sound' ? soundPlayDisplayName(language) : copy.word}</strong>
-              <span>{game === 'sound' ? copy.soundHelp : copy.wordHelp}</span>
+              <strong className="text-xl">{game === 'sound' ? soundPlayDisplayName(language) : beginner?.[0] ?? copy.word}</strong>
+              <span>{game === 'sound' ? copy.soundHelp : beginner?.[1] ?? copy.wordHelp}</span>
               {suggested && <span className="rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-900">{copy.suggested}</span>}
             </button>;
           })}
