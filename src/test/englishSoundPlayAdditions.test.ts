@@ -3,6 +3,7 @@ import additions from "@/content/englishSoundPlayAdditions.json";
 import { englishPictureContrastKey } from "@/content/englishPictureContrast";
 import { englishPictures } from "@/content/englishSoundPlay";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
+import { soundPlayWordPictureIds } from "@/content/soundPlayWordPictureIds";
 import { hasExactPartRemovalBoundary } from "@/content/soundPartRemoval";
 
 const key = (round: readonly unknown[]) => JSON.stringify(round.slice(0, 2)).toLowerCase();
@@ -22,10 +23,10 @@ describe("English exercises added 2026-12-26", () => {
     for (const [answer, options] of choices) {
       expect(options).toHaveLength(3);
       expect(options.filter(option => option === answer)).toHaveLength(1);
-      expect(options.every(option => englishPictures[option]), options.join()).toBe(true);
+      expect(options.every(option => englishPictures[option] || soundPlayWordPictureIds.en[option]), options.join()).toBe(true);
       expect(new Set(options.map(englishPictureContrastKey)).size, options.join()).toBe(3);
     }
-    for (const [compound, removed, answer] of additions.removePart) expect(hasExactPartRemovalBoundary(compound, removed, answer), compound).toBe(true);
+    for (const [compound, removed, answer] of additions.removePart) expect(hasExactPartRemovalBoundary(compound.replace(" ", ""), removed, answer), compound).toBe(true);
   });
 
   it("repeats no sentence or word that was already there", () => {

@@ -24,6 +24,9 @@ const british = (text:string) => text.replace(nameIn,name=>{
 });
 const american = (text:string|undefined) => Boolean(text) && british(text!)!==text;
 
+/** A picture name that British children do not use: candy, tow truck. */
+export const isAmericanSoundWord = (word:string) => american(word)||onlyAmerican.test(word);
+
 /** One exercise in British English, or null when the exercise only works with the American word. */
 export function britishSoundRound(round:SoundPlayRound):SoundPlayRound|null {
   const [question,answer,options,details]=round;
