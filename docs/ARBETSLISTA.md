@@ -117,6 +117,7 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 
 Tre röster, en per språk, som bygger på samma logik för tempo och artikulation som Sofie och Sonia. Gratisrösten i enheten läser tills de är valda. **Ingen storskalig inspelning i Azure förrän en språkkunnig i språket har godkänt rösten.**
 
+- [ ] **Varje språk provas ut för sig (Joakim kl. 15.16):** en egen provlänk per språk med gratisrösten, som den språkkunniga kan spela. Inget går in i spelet före det.
 - [ ] Texterna för språket är kontrollerade.
 - [ ] Claude gör ett litet ljudprov: två röster per språk, samma ord och meningar, två tempon. Först efter Joakims ja.
 - [ ] En språkkunnig per språk lyssnar och fyller i ett kort formulär: uttal, tempo, tydlighet för barn och ord som låter fel.
@@ -130,6 +131,8 @@ Tre röster, en per språk, som bygger på samma logik för tempo och artikulati
 | Spanska (Spanien) | Elvira | Alvaro |
 | Franska (Frankrike) | Denise | Henri |
 | Serbiska | Sophie | Nicholas |
+
+**Azure:** december har använt 2 184 498 av 2 900 000 tecken (29 december kl. 15.17). Det som är kvar i december går till svenska och engelska. De nya språken får bara ett litet ljudprov, cirka 2 000 tecken per språk, tills rösterna är godkända.
 
 Claude kan inte avgöra likheten utan ljudprov. Det gör Joakim och den språkkunniga.
 
