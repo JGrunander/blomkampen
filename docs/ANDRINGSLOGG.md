@@ -22,4 +22,4 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 29/12 | Fler engelska ledtrådar upplästa: alla 1 462 engelska ord har nu inspelad ledtråd, lätt och vag | #1003 | inne kl. 21.20 | nej | |
 | 29/12 | Tecknet SVART göms, det var den enda färgen kvar. 29 tecken visas | #1009 | inne 30/12 kl. 00.40 (med #1010) | ja, hans beslut kl. 23.16 | |
 | 29/12 | Bara de 21 tydligaste tecknen visas. Även VATTEN, DRICKA, LEKA, HAV, HAJ, BLÄCKFISK, SNÄLL och FISKA göms | #1010 | inne 30/12 kl. 00.40 | delvis (beslut kl. 23.34; HAJ, BLÄCKFISK, SNÄLL och FISKA valde Claude) | |
-| 30/12 | 1 053 nya engelska övningar i Språklekar, så att engelskan får nästan lika många som svenskan. 151 bilder har fått engelska ord, och 437 ljud är beställda (16 787 tecken) | #1013 | testas | delvis (beställde det kl. 23.49, har inte läst övningarna) | |
+| 30/12 | 1 047 nya engelska övningar i Språklekar, så att engelskan får nästan lika många som svenskan. 151 bilder har fått engelska ord, och 435 ljud är beställda (16 710 tecken) | #1013 | testas | delvis (beställde det kl. 23.49, har inte läst övningarna) | |
