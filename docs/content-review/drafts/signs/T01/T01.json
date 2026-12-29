@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "paket": "T01",
-  "status": "stil-godkand-vantar-pa-claudes-formgranskning-och-anpassning-till-pilstandard",
+  "status": "reviderat-stilgodkant-utkast-vantar-pa-claudes-formgranskning",
   "activationApproved": false,
   "modellbilder": [
     "src/assets/teckensprak/tack-trimmad.png",
@@ -44,7 +44,7 @@
           }
         }
       ],
-      "granskning": "Stilprov. Kontrollera särskilt att perspektivet i steg 3 inte överdriver handens storlek och att handformen förstås som flat, inte knuten eller tummen upp."
+      "granskning": "Ny mindre steg 3-hand men fyra raka ihoplagda fingrar syns inte entydigt i frontal förkortning; inte spelklar. Behöver formgranskas; ingen pil vid osäker riktning."
     },
     {
       "ord": "HAV",
@@ -85,7 +85,7 @@
           "fil": "blackfisk-1.png",
           "visar": "Spretande hand framför bröstet, riktad åt tecknarens vänster.",
           "rorelse": {
-            "riktning": "åt tecknarens höger och uppåt samtidigt som fingrarna böjs",
+            "riktning": "åt tecknarens höger (betraktarens vänster) och uppåt, samtidigt som fingrarna böjs",
             "form": "böjd; riktningen måste formgranskas",
             "upprepas": true
           }
@@ -94,7 +94,7 @@
           "fil": "blackfisk-2.png",
           "visar": "Handen flyttas mot tecknarens högra sida och uppåt, fingrarna böjs.",
           "rorelse": {
-            "riktning": "fortsatt åt tecknarens höger och uppåt; fingrarna böjs upprepade gånger",
+            "riktning": "fortsatt åt tecknarens höger (betraktarens vänster) och uppåt, upprepade fingerböjningar",
             "form": "böjd; riktningen måste formgranskas",
             "upprepas": true
           }
@@ -109,17 +109,17 @@
           }
         }
       ],
-      "granskning": "Stilprov. Kontrollera tumläge, nedåtvänd handflata och att fingrarnas upprepade böjning är tydlig."
+      "granskning": "Steg 1 omritad med tummen nedåt, kontrollera att handflatan verkligen är nedåtvänd i alla steg och att fingrarna böjs upprepade gånger."
     }
   ],
   "osakra": [
     {
       "ord": "FISK",
-      "orsak": "Perspektiv och handstorlek i steg 3 behöver formgranskas; bildprovet får inte förväxlas med tummen upp."
+      "orsak": "Ny mindre steg 3-hand men fyra raka ihoplagda fingrar syns inte entydigt i frontal förkortning; inte spelklar. Behöver formgranskas; ingen pil vid osäker riktning."
     },
     {
       "ord": "BLÄCKFISK",
-      "orsak": "Handflatans och tummens riktning samt synligheten av samtliga fem fingrar behöver formgranskas."
+      "orsak": "Steg 1 omritad med tummen nedåt, kontrollera att handflatan verkligen är nedåtvänd i alla steg och att fingrarna böjs upprepade gånger."
     }
   ],
   "bildformat": {
@@ -127,18 +127,30 @@
     "ursprungligaPaneler": "FISK och BLÄCKFISK 724 x 724; HAV 887 x 887. Tekniskt omskalade till 1024 x 1024, inte nativt 1024.",
     "oversikt": "T01-oversikt.png",
     "sha256": {
-      "T01-oversikt.png": "e5e3c200e09fa0ffe4d60238d355b288ce0781e0bcd5d365beb973bd7e4c50fd",
-      "blackfisk-1.png": "aadf602a154a7a0c1cc83d1a685c70096aeb6f9d18d2ef3c4114fc7d64d2daf2",
-      "blackfisk-2.png": "f196340c3a83fc0121bad86e9f389da98f7aa521b05581701bf1501eac6498bf",
-      "blackfisk-3.png": "e9f73bb5b700e35456f0d5b73ad474840e1f732fec75418c6c48108a54ac0aec",
-      "fisk-1.png": "c9c0a275a1f51afd1d63d6ce7990e59d595d39cc9df9fbf5f1f5f7502a6822aa",
-      "fisk-2.png": "236aaa2b11a34761ba4ca66195cc4e03a1b6de37032009150510771592fc8550",
-      "fisk-3.png": "f0a17a94104c6157c43597444b5e5e522ec7c765ec4723d1585408b87bf6eb7f",
-      "hav-1.png": "8948b93eb2ca0f169f7887c50d0c6c86a37070a19eba3da0e389fbfe08fdd359",
-      "hav-2.png": "2e6e3a9427b7764191f12969ec1bac8ebacfa09703b6d35fa470c112532b9d48"
+      "T01-oversikt.png": "fe78e7bef2a4cdfaa6ae3f4d80fb096a3ad86da6c99284b46f8b741c662ab4dc",
+      "blackfisk-1.png": "35f1e8748a5e6dcd8aa2cc16e85968a197463ad474afd0dc245133972d9e30fa",
+      "blackfisk-2.png": "c5f40f89f9c3238457f3257bf9abf7aeb6c06ade10f23bc42b2c06bd74533359",
+      "blackfisk-3.png": "23a3a3477a16fdc021f60d7d92cd6d68244d608f24700a2b13ace580530679d9",
+      "fisk-1.png": "b91fd7865279f295d33ea7f29b34f628f30cd708e55486441070ddd819baf7d9",
+      "fisk-2.png": "6ebcfebcaa1c9134365ca86d0aecd8c10ac3ee0907a855e6823aed50878344ec",
+      "fisk-3.png": "6e1ab77a9fa1659003a55d8b9afdf82307ac6ac6e497ce8096d2368d5fddf2ee",
+      "hav-1.png": "19b28e04bf6bcadf577a170d042f3e0a11068626fb0463ddce8cc4f308632bf4",
+      "hav-2.png": "212fba301c280ed7cfcea8596f622f8b4de1ed0bb3912e6e53b4947e88916fc0"
+    },
+    "formatnotering": "Alla stegbilder är 1024 x 1024 PNG, indexerad 256-färgspalett för säker uppladdning. Tidigare original omskalade; omritningar genererades i 1254x1254 och skalades ned. Översikten 1086x1194.",
+    "filstorlekByte": {
+      "T01-oversikt.png": 192319,
+      "blackfisk-1.png": 168579,
+      "blackfisk-2.png": 162372,
+      "blackfisk-3.png": 217632,
+      "fisk-1.png": 188299,
+      "fisk-2.png": 186321,
+      "fisk-3.png": 158821,
+      "hav-1.png": 245168,
+      "hav-2.png": 246862
     }
   },
-  "notering": "AI-genererade originalillustrationer med Blomkampens egna mallbilder; lexikonets film och formbeskrivning användes endast för saklig referens. Inga lexikonbilder är kopierade. Ingen publicering i spelet eller ljudbeställning.",
+  "notering": "AI-genererade originalillustrationer med Blomkampens egna mallbilder; lexikonets film och formbeskrivning användes endast för saklig referens. Inga lexikonbilder är kopierade. Ingen publicering i spelet eller ljudbeställning. * i översikten markerar särskild formgranskning, inte färdig spelbild.",
   "stilgodkannande": {
     "godkant": true,
     "datum": "2026-12-29",
@@ -149,6 +161,24 @@
   "pilstandard": {
     "kalla": "docs/ARBETSLISTA.md på nav/arbetslista, 29 december kl. 12.30",
     "ansvar": "Claude ritar alla pilar. ChatGPT lämnar rena stegbilder med rörelser beskrivna per steg.",
-    "status": "T01-pilotens fisk-2.png och blackfisk-2.png har ännu inritade rörelsepilar; de ska tas bort innan Claude monterar kortet. Övriga stegbilder har inga pilar."
-  }
+    "status": "Inga inritade pilar i stegbilderna. Rörelser anges per steg; pilriktning och placering hanteras av Claude."
+  },
+  "ochGranskning29dec": [
+    {
+      "punkt": 1,
+      "status": "PNG8, samtliga bilder och översiktsbild under 700 kB; verifieras från GitHub separat."
+    },
+    {
+      "punkt": 2,
+      "status": "BLÄCKFISK steg 1 är omritat med tummen nedåt och sprethand; palmorientering behöver ännu bekräftas av Claude."
+    },
+    {
+      "punkt": 3,
+      "status": "FISK steg 3 har en betydligt mindre hand och fem fingrar. Perspektivet är fortfarande inte entydigt: fingrarna kan uppfattas som böjda. Behåll som granskningsutkast; ej spelklart."
+    },
+    {
+      "punkt": 4,
+      "status": "Rörelsepilar i fisk-2 och blackfisk-2 borttagna; tecknarens höger = betraktarens vänster, anges i metadata."
+    }
+  ]
 }
