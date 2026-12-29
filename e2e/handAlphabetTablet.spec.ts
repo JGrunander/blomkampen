@@ -42,7 +42,7 @@ for(const viewport of [{width:768,height:1024},{width:1024,height:768}]){
    await expect(keys).toHaveCount(29);
    await expect.poll(async()=>{
     const [i,a,f,k]=await Promise.all([img.boundingBox(),target.boundingBox(),visibleFlowerBox(page),keys.first().boundingBox()]);
-    return !!i&&!!a&&!!f&&!!k&&i.x+i.width<=a.x+2&&a.x+a.width<=f.x+2&&Math.abs((a.x-i.x-i.width)-(f.x-a.x-a.width))<=2&&Math.abs((i.y+i.height/2)-(a.y+a.height/2))<20&&Math.abs((f.y+f.height/2)-(a.y+a.height/2))<25&&a.width<i.width*.8&&k.height>=42&&k.y>=a.y+a.height&&k.x>=0;
+    return !!i&&!!a&&!!f&&!!k&&i.x+i.width<=a.x+2&&a.x+a.width<=f.x+2&&Math.abs(a.x+a.width/2-page.viewportSize()!.width/2)<=2&&Math.abs(2*(a.x+a.width/2)-(i.x+i.width/2)-(f.x+f.width/2))<=3&&Math.abs((i.y+i.height/2)-(a.y+a.height/2))<20&&Math.abs((f.y+f.height/2)-(a.y+a.height/2))<25&&a.width<i.width*.8&&k.height>=42&&k.y>=a.y+a.height&&k.x>=0;
    }).toBe(true);
    const wrong=keys.filter({hasNotText:new RegExp('^'+letter+'$')}).first();
    if(mode==='keyboard') await wrong.click();
@@ -149,10 +149,14 @@ async function verifyDesktopRound(page: Page, mode: 'keyboard' | 'drag', sizeMod
     const flowerGap=flowerBox.x-targetBox.x-targetBox.width;
     const imageCenterError=Math.abs(imageBox.y+imageBox.height/2-(targetBox.y+targetBox.height/2));
     const flowerCenterError=Math.abs(flowerBox.y+flowerBox.height/2-(targetBox.y+targetBox.height/2));
-    const valid=imageGap>=-2&&flowerGap>=-2&&Math.abs(imageGap-flowerGap)<=2
+    // The answer is in the middle of the page and the hand and the flower are equally far out (owner decision 29 December).
+    const middle=(box:{x:number,width:number})=>box.x+box.width/2;
+    const answerError=Math.abs(middle(targetBox)-page.viewportSize()!.width/2);
+    const sideError=Math.abs(middle(targetBox)*2-middle(imageBox)-middle(flowerBox));
+    const valid=imageGap>=-2&&flowerGap>=-2&&answerError<=2&&sideError<=3
       &&imageCenterError<20&&flowerCenterError<25
       &&keyBox.height>=(page.viewportSize()!.height<700?41:42)&&keyBox.y>=targetBox.y+targetBox.height&&keyBox.x>=0;
-    return valid?true:{imageGap,flowerGap,imageCenterError,flowerCenterError,target:targetBox,key:keyBox};
+    return valid?true:{imageGap,flowerGap,answerError,sideError,imageCenterError,flowerCenterError,target:targetBox,key:keyBox};
   }).toBe(true);
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2)).toBe(true);
   await expect.poll(async()=>{
