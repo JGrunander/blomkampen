@@ -1,0 +1,831 @@
+{
+ "paket": "B124",
+ "kategori": "🏠 Hemma",
+ "ord": [
+  {
+   "conceptId": "subject.home.kitchen",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0561",
+     "ord": "KÖK",
+     "hint": "Ett rum där man lagar mat, ofta med spis, ugn och diskho.",
+     "vagueHint": "Här puttrar ofta kastruller på spisen medan maten doftar."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0561",
+     "ord": "KITCHEN",
+     "hint": "The room where you cook food.",
+     "vagueHint": "You may smell dinner cooking here while pots bubble on the hob."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.bedroom",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0562",
+     "ord": "SOVRUM",
+     "hint": "Rummet där man sover",
+     "vagueHint": "Hit går man ofta när det är dags att dra täcket över sig."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0562",
+     "ord": "BEDROOM",
+     "hint": "A place at home where you usually go to sleep.",
+     "vagueHint": "You often go here when it is time to get under the covers."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.bathroom",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0563",
+     "ord": "BADRUM",
+     "hint": "En plats i hemmet där man kan duscha, tvätta sig och borsta tänderna.",
+     "vagueHint": "Här kan spegeln bli alldeles dimmig när varmt vatten rinner."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0563",
+     "ord": "BATHROOM",
+     "hint": "The place at home where you wash and brush your teeth.",
+     "vagueHint": "Towels and soap may be kept here beside a shower."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.living-room",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0564",
+     "ord": "VARDAGSRUM",
+     "hint": "Ett rum där man kan koppla av, ta emot gäster och umgås.",
+     "vagueHint": "Här slår gästerna sig ofta ned när middagen är över och samtalet fortsätter."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0564",
+     "ord": "LIVING ROOM",
+     "hint": "The place at home where the family sits together and relaxes.",
+     "vagueHint": "You may watch a film together on the sofa here."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.stairs",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0565",
+     "ord": "TRAPPA",
+     "hint": "En rad steg som man går upp eller ner för att komma mellan våningar.",
+     "vagueHint": "När hissen står stilla tar du en annan väg upp och blir kanske lite andfådd.",
+     "flagga": {
+      "vagueHint": [
+       "lång: 15 ord"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0565",
+     "ord": "STAIRS",
+     "hint": "You walk up them to the next floor.",
+     "vagueHint": "When the lift stops working, you take this route to another floor."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.window",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0566",
+     "ord": "FÖNSTER",
+     "hint": "En öppning med glas i en vägg som släpper in ljus.",
+     "vagueHint": "Från rummet kan du titta ut och se vad som händer på gatan."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0566",
+     "ord": "WINDOW",
+     "hint": "A glass-covered opening in a wall that lets you see outside.",
+     "vagueHint": "It lets daylight in and keeps rain out when shut.",
+     "flagga": {
+      "hint": [
+       "långa ord: glass-covered"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.roof",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0567",
+     "ord": "TAK",
+     "hint": "Den del högst upp på huset som skyddar rummen mot regn och snö.",
+     "vagueHint": "Om det läcker här kan det droppa ned i ett rum fast alla fönster är stängda.",
+     "flagga": {
+      "vagueHint": [
+       "lång: 16 ord"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0567",
+     "ord": "ROOF",
+     "hint": "The upper covering of a building that protects it from rain.",
+     "vagueHint": "If it leaks, water can drip inside even with the windows shut."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.floor",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0568",
+     "ord": "GOLV",
+     "hint": "Den plana ytan som du går på inne i huset.",
+     "vagueHint": "Om du tappar en penna inomhus hamnar den ofta här."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0568",
+     "ord": "FLOOR",
+     "hint": "The flat surface inside a room that you walk on.",
+     "vagueHint": "If you drop a pencil indoors, it often lands here."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.sofa",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0569",
+     "ord": "SOFFA",
+     "hint": "En mjuk möbel med ryggstöd där flera personer kan sitta.",
+     "vagueHint": "Här kan man sjunka ned bredvid någon under en filmkväll."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0569",
+     "ord": "SOFA",
+     "hint": "A padded seat with a back, made for two or more people.",
+     "vagueHint": "You might sink into this beside someone during a film night."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.fridge",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0570",
+     "ord": "KYLSKÅP",
+     "hint": "En apparat som håller mat och dryck kalla så att de inte blir dåliga.",
+     "vagueHint": "Här ställer man ofta in mjölken för att den ska hålla sig längre."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0570",
+     "ord": "FRIDGE",
+     "hint": "Keeps the food cold.",
+     "vagueHint": "Milk is often kept here to help it stay fresh longer."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.stove",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0571",
+     "ord": "SPIS",
+     "hint": "Något i köket med plattor som värmer kastruller och stekpannor.",
+     "vagueHint": "På den kan flera kastruller puttra samtidigt medan du rör om i såsen."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0571",
+     "ord": "COOKER",
+     "hint": "It has hot surfaces for heating pots and pans in the kitchen.",
+     "vagueHint": "Several pans can simmer on it at once while you stir the sauce."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.kitchen-sink",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0572",
+     "ord": "DISKHO",
+     "hint": "En nedsänkt del av köksbänken med kran och avlopp, där man sköljer av tallrikar och glas.",
+     "vagueHint": "Efter maten hamnar glasen här och vattnet rinner ned genom hålet i botten.",
+     "flagga": {
+      "hint": [
+       "lång: 16 ord"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0572",
+     "ord": "KITCHEN SINK",
+     "hint": "A deep bowl with a tap where you wash dishes.",
+     "vagueHint": "After dinner, used glasses go here and water runs down the drain."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.wardrobe",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0573",
+     "ord": "GARDEROB",
+     "hint": "Skåp där kläder kan hängas eller läggas.",
+     "vagueHint": "Bakom dess dörrar kan skjortor hänga på galgar."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0573",
+     "ord": "WARDROBE",
+     "hint": "A cupboard for hanging or storing clothes.",
+     "vagueHint": "Behind its doors, shirts may hang on hangers."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.rug",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0574",
+     "ord": "MATTA",
+     "hint": "Ett stycke tyg eller annat mjukt material som läggs på golvet.",
+     "vagueHint": "När du stiger ur sängen kan den värma dina bara fötter."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0574",
+     "ord": "RUG",
+     "hint": "A piece of thick fabric used to cover part of a floor.",
+     "vagueHint": "It can make your first step out of bed feel soft and warm."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.bookshelf",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0575",
+     "ord": "BOKHYLLA",
+     "hint": "En möbel där sagosamlingar och serietidningar kan stå på rad.",
+     "vagueHint": "För att hitta nästa berättelse läser du titlarna som står sida vid sida.",
+     "flagga": {
+      "hint": [
+       "långa ord: sagosamlingar, serietidningar"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0575",
+     "ord": "BOOKSHELF",
+     "hint": "Furniture where novels and comics can stand in a row.",
+     "vagueHint": "To find your next story, you scan the spines standing closely together on this."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.balcony",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0576",
+     "ord": "BALKONG",
+     "hint": "En liten yta utanför en övre våning där man kan stå. Ett räcke hindrar en från att falla.",
+     "vagueHint": "Här kan du se gatan långt nedanför utan att gå ut genom porten.",
+     "flagga": {
+      "hint": [
+       "lång: 18 ord"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0576",
+     "ord": "BALCONY",
+     "hint": "A small outdoor space high on a building, with a rail for safety.",
+     "vagueHint": "You can look down at the street without going out through the front door."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.basement",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0577",
+     "ord": "KÄLLARE",
+     "hint": "Ett rum eller en våning som ligger helt eller delvis under marken.",
+     "vagueHint": "På vägen ned till förrådet hamnar du lägre än gräsmattan utanför huset."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0577",
+     "ord": "BASEMENT",
+     "hint": "Room below ground level in the house",
+     "vagueHint": "Down here, you are lower than the grass outside the house."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.attic",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0578",
+     "ord": "VIND",
+     "hint": "Utrymme högst upp under taket",
+     "vagueHint": "Gamla lådor står här uppe och du får kanske ducka för taket."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0578",
+     "ord": "ATTIC",
+     "hint": "The space at the top of a house, just under the roof.",
+     "vagueHint": "Old boxes may be stored up here beneath the sloping ceiling."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.veranda",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0579",
+     "ord": "VERANDA",
+     "hint": "En uteplats intill husets vägg som har tak.",
+     "vagueHint": "Du kan sitta här ute och hålla dig torr när det regnar."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0579",
+     "ord": "VERANDA",
+     "hint": "An outdoor sitting area with a roof, next to the house.",
+     "vagueHint": "You can sit here outside and stay dry when it rains."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.chimney",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0580",
+     "ord": "SKORSTEN",
+     "hint": "Ett rör eller en kanal där rök från en eldstad kan gå ut ovanför huset.",
+     "vagueHint": "Sotaren gör rent inuti den ovanför eldstaden.",
+     "flagga": {
+      "hint": [
+       "lång: 15 ord"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0580",
+     "ord": "CHIMNEY",
+     "hint": "Smoke goes out through it",
+     "vagueHint": "Someone brushes soot out of it to keep it clean."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.mailbox",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0581",
+     "ord": "BREVLÅDA",
+     "hint": "Där posten landar",
+     "vagueHint": "Här hamnar dina kuvert från posten även när ingen är hemma."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0581",
+     "ord": "POSTBOX",
+     "hint": "Letters and cards are dropped into it through a slot.",
+     "vagueHint": "You push a birthday card into it before a van comes to collect everything.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: everything"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.garage-door",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0582",
+     "ord": "GARAGEDÖRR",
+     "hint": "En stor lucka som kan stänga ingången till bilens plats under tak.",
+     "vagueHint": "Den kan höjas med en knapp innan du kör iväg hemifrån."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "subject.home.garage-door.en",
+     "ord": "GARAGE DOOR",
+     "hint": "A large panel that opens and closes in front of covered parking.",
+     "vagueHint": "You may press a button to lift it before driving away."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.laundry-room",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0583",
+     "ord": "TVÄTTSTUGA",
+     "hint": "Rum med utrustning för att tvätta kläder.",
+     "vagueHint": "Du bär hit korgen med använda kläder och hämtar dem rena."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0583",
+     "ord": "UTILITY ROOM",
+     "hint": "A place with machines for washing and drying clothes.",
+     "vagueHint": "You bring a basket of dirty clothes here and take them back clean."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.deck",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0584",
+     "ord": "ALTAN",
+     "hint": "En uteplats av trä som ligger intill huset och ofta är lite upphöjd.",
+     "vagueHint": "Utanför huset ställer du stolen på brädorna; små springor syns mellan dem."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "subject.home.deck.en",
+     "ord": "DECKING",
+     "hint": "A wooden platform beside a house for sitting outside.",
+     "vagueHint": "Your garden chair stands on boards with small gaps between them."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.entrance",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0585",
+     "ord": "ENTRÉ",
+     "hint": "Plats där man kommer in i en byggnad.",
+     "vagueHint": "Här kan en skylt visa öppettider och välkomna besökare."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "subject.home.entrance.en",
+     "ord": "ENTRANCE",
+     "hint": "The place where you go into a building.",
+     "vagueHint": "A sign here may show opening hours and welcome visitors."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.garage",
+   "en": [
+    {
+     "entryId": "legacy.en.0582",
+     "ord": "GARAGE",
+     "hint": "A building or room where a car can be parked.",
+     "vagueHint": "The car stays sheltered here when snow falls outside."
+    }
+   ],
+   "sv": [
+    {
+     "entryId": "subject.home.garage.sv",
+     "ord": "GARAGE",
+     "hint": "Rum eller byggnad där bilen parkeras.",
+     "vagueHint": "När bilen står här behöver du inte skrapa snö från rutan nästa morgon."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.patio",
+   "en": [
+    {
+     "entryId": "legacy.en.0584",
+     "ord": "PATIO",
+     "hint": "A flat paved place outside a house for sitting or eating.",
+     "vagueHint": "A garden table stands here on slabs instead of grass."
+    }
+   ],
+   "sv": [
+    {
+     "entryId": "subject.home.patio.sv",
+     "ord": "STENLAGD UTEPLATS",
+     "hint": "Utomhus intill huset ligger hårda plattor där man kan ställa bord och stolar.",
+     "vagueHint": "Mellan plattorna vid trädgårdsbordet kan små ogräs sticka upp.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: trädgårdsbordet"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.hallway",
+   "en": [
+    {
+     "entryId": "legacy.en.0585",
+     "ord": "HALLWAY",
+     "hint": "A passage inside a building that connects rooms.",
+     "vagueHint": "Several doors line it on the way between classrooms.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: classrooms"
+      ]
+     }
+    }
+   ],
+   "sv": [
+    {
+     "entryId": "subject.home.hallway.sv",
+     "ord": "KORRIDOR",
+     "hint": "En lång gång inomhus som förbinder olika rum.",
+     "vagueHint": "Flera dörrar sitter på rad på vägen mellan två klassrum."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.home.yard",
+   "sv": [
+    {
+     "entryId": "subject.home.yard.sv",
+     "ord": "GÅRD",
+     "hint": "Öppen mark intill ett hus.",
+     "vagueHint": "Där ute kan en boll rulla mellan huset och staketet."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "subject.home.yard.en",
+     "ord": "YARD",
+     "hint": "An open area of ground next to a house.",
+     "vagueHint": "A ball might roll between the house and the fence."
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.03",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.03",
+     "ord": "TVÅL",
+     "hint": "Något som löddrar när du tvättar händerna med vatten.",
+     "vagueHint": "Den lilla biten vid handfatet blir hal när du tar i den."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.03.en",
+     "ord": "SOAP",
+     "hint": "A substance used with water to wash away dirt.",
+     "vagueHint": "It can make bubbles between your hands."
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.04",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.04",
+     "ord": "VAS",
+     "hint": "En behållare där man ställer blommor i vatten.",
+     "vagueHint": "Buketten får stå i den på bordet."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.04.en",
+     "ord": "VASE",
+     "hint": "A container used to hold cut flowers.",
+     "vagueHint": "A bouquet may stand in one on a table."
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.05",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.05",
+     "ord": "DUK",
+     "hint": "Ett stort tygstycke som man breder ut över bordet.",
+     "vagueHint": "Vid festen kan den skydda bordsskivan från fläckar."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.05.en",
+     "ord": "TABLECLOTH",
+     "hint": "A large piece of fabric used to cover a table.",
+     "vagueHint": "It protects the surface at a festive meal."
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.06",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.06",
+     "ord": "SKÅL",
+     "hint": "Ett djupt runt kärl som man kan äta soppa ur.",
+     "vagueHint": "Frukostflingor med mjölk brukar serveras i en sådan.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: Frukostflingor"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.06.en",
+     "ord": "BOWL",
+     "hint": "A deep, round container used for food.",
+     "vagueHint": "You might eat breakfast cereal from one."
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.07",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.07",
+     "ord": "LOCK",
+     "hint": "En del som stänger öppningen på en burk eller kastrull.",
+     "vagueHint": "Lyft på det för att se vad som finns i grytan."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.07.en",
+     "ord": "LID",
+     "hint": "A cover that closes the top of a container.",
+     "vagueHint": "Put it back on the jar so nothing spills."
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.08",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.08",
+     "ord": "KAM",
+     "hint": "Ett redskap med tänder som man ordnar håret med.",
+     "vagueHint": "Den kan reda ut håret efter natten."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.08.en",
+     "ord": "COMB",
+     "hint": "A tool with a row of teeth used to arrange hair.",
+     "vagueHint": "It helps remove tangles after a shower."
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.12",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.12",
+     "ord": "LÅDA",
+     "hint": "En behållare där man kan förvara saker.",
+     "vagueHint": "Den kan fyllas med leksaker och ställas på en hylla."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.12.en",
+     "ord": "BOX",
+     "hint": "A container, usually with flat sides, used for storing things.",
+     "vagueHint": "A new pair of shoes often comes in one."
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.13",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.13",
+     "ord": "LÅS",
+     "hint": "Något som hindrar obehöriga från att öppna till exempel en dörr.",
+     "vagueHint": "En nyckel eller kod kan behövas för att få upp det."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.13.en",
+     "ord": "LOCK",
+     "hint": "A device that prevents a door or container from being opened without a key or code.",
+     "vagueHint": "A key turns inside it.",
+     "flagga": {
+      "hint": [
+       "lång: 16 ord"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.14",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.14",
+     "ord": "KOPP",
+     "hint": "Ett litet kärl med handtag som man dricker ur.",
+     "vagueHint": "Varm choklad kan serveras i den."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.14.en",
+     "ord": "CUP",
+     "hint": "A small drinking container, often with a handle.",
+     "vagueHint": "You can lift one by its handle to drink tea."
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.15",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.15",
+     "ord": "FAT",
+     "hint": "En låg tallrik att ställa en kopp eller lägga kakor på.",
+     "vagueHint": "Det kan fånga droppar under tekoppen."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.15.en",
+     "ord": "SAUCER",
+     "hint": "A small, shallow plate placed underneath a cup.",
+     "vagueHint": "It catches drips when you put your tea down.",
+     "flagga": {
+      "hint": [
+       "långa ord: underneath"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.17",
+   "sv": [
+    {
+     "entryId": "beginner.sv.20261104.noun.17",
+     "ord": "KANNA",
+     "hint": "Ett kärl med handtag och pip som man häller dryck ur.",
+     "vagueHint": "Den kan fylla flera glas vid bordet."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "beginner.sv.20261104.noun.17.en",
+     "ord": "JUG",
+     "hint": "A container with a handle and spout for pouring liquids.",
+     "vagueHint": "You can fill it with water to serve at the table."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,826 @@
+{
+ "paket": "B106",
+ "kategori": "🌿 Natur",
+ "ord": [
+  {
+   "conceptId": "core.sun",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0142",
+     "ord": "SOL",
+     "hint": "Stjärnan som ger oss dagsljus",
+     "vagueHint": "På en teckning får en gul cirkel strålar runt sig."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0142",
+     "ord": "SUN",
+     "hint": "The star that gives us daylight.",
+     "vagueHint": "Children often draw a yellow circle with rays in the corner."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.moon",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0143",
+     "ord": "MÅNE",
+     "hint": "Ett stort klot som kretsar runt jorden och syns på himlen.",
+     "vagueHint": "Ibland ser du en tunn skära, ibland en halv skiva och ibland en hel rund skiva.",
+     "flagga": {
+      "vagueHint": [
+       "lång: 16 ord"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0143",
+     "ord": "MOON",
+     "hint": "A large round object that travels around Earth in space.",
+     "vagueHint": "Sometimes it looks like a thin curve, sometimes a full circle."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.tree",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0144",
+     "ord": "TRÄD",
+     "hint": "En stor växt med hård stam och många grenar.",
+     "vagueHint": "En fågel kan bygga bo ovanför dig medan du vilar i skuggan."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0144",
+     "ord": "TREE",
+     "hint": "A large plant with a hard trunk and branches.",
+     "vagueHint": "A bird can build a nest above you while you rest in the shade."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.rain",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0145",
+     "ord": "REGN",
+     "hint": "Vattendroppar som faller från moln.",
+     "vagueHint": "På promenaden börjar det smattra mot paraplyets tyg.",
+     "flagga": {
+      "hint": [
+       "långa ord: Vattendroppar"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0145",
+     "ord": "RAIN",
+     "hint": "Drops of liquid water falling from clouds.",
+     "vagueHint": "On a walk, you hear a pattering sound on your umbrella."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.snow",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0146",
+     "ord": "SNÖ",
+     "hint": "Vita flingor av is som faller från molnen.",
+     "vagueHint": "Barnet rullar tre vita bollar och letar efter en morot till näsan."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0146",
+     "ord": "SNOW",
+     "hint": "White flakes made of ice that fall from clouds.",
+     "vagueHint": "The child rolls three white balls and looks for a carrot for the nose."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.wind",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0147",
+     "ord": "VIND",
+     "hint": "Luft som rör sig.",
+     "vagueHint": "Den syns inte, men kan få löv och segel att röra sig."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0147",
+     "ord": "WIND",
+     "hint": "Air that is moving.",
+     "vagueHint": "You cannot see it, but it can move leaves and sails."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0148",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0148",
+     "ord": "MOLN",
+     "hint": "Vita eller grå former på himlen, av små droppar eller iskorn.",
+     "vagueHint": "Det driver över himlen och kan skymma solen."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0148",
+     "ord": "CLOUD",
+     "hint": "White or grey shapes in the sky made of tiny water drops or ice.",
+     "vagueHint": "It moves across the sky and can hide the sun."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0149",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0149",
+     "ord": "GRÄS",
+     "hint": "Låga växter med smala blad som kan täcka en grön yta.",
+     "vagueHint": "Efter klippningen fastnar korta gröna strån under skorna."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0149",
+     "ord": "GRASS",
+     "hint": "The low green plants that cover a lawn.",
+     "vagueHint": "Green bits stick to your shoes after the lawn is cut."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0150",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0150",
+     "ord": "SAND",
+     "hint": "Mycket små korn av sten eller mineral som ofta finns på stränder.",
+     "vagueHint": "När det är fuktigt kan du bygga ett slott av det."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0150",
+     "ord": "SAND",
+     "hint": "Tiny grains of rock often found on beaches.",
+     "vagueHint": "When damp, you can build a castle from it."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0151",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0151",
+     "ord": "STEN",
+     "hint": "En hård bit som kommer från berg eller finns lös på marken.",
+     "vagueHint": "En platt bit kan studsa över vattenytan när du kastar den."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0151",
+     "ord": "STONE",
+     "hint": "A small piece of hard rock.",
+     "vagueHint": "A flat one may skip across the water when thrown carefully."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0152",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0152",
+     "ord": "LÖV",
+     "hint": "En ofta grön och platt del som växer på en gren.",
+     "vagueHint": "Den kan få höstfärg och prassla när den har torkat."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0152",
+     "ord": "LEAF",
+     "hint": "An often green, flat part growing on a plant.",
+     "vagueHint": "It may change colour in autumn and rustle when dry."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0153",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0153",
+     "ord": "IS",
+     "hint": "Vatten som har frusit och blivit hårt.",
+     "vagueHint": "I saftglaset blir den kalla kuben allt mindre medan drycken kyls."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0153",
+     "ord": "ICE",
+     "hint": "Water that has frozen and become solid.",
+     "vagueHint": "In the juice glass, the cold cube gets smaller as the drink cools."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0154",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0154",
+     "ord": "HAV",
+     "hint": "En stor yta med salt vatten mellan länder eller världsdelar.",
+     "vagueHint": "Från kusten ser du ett fartyg försvinna långt bort."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0154",
+     "ord": "SEA",
+     "hint": "A large connected area of salt water.",
+     "vagueHint": "From the coast, you watch a ship disappear into the distance."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0155",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0155",
+     "ord": "BERG",
+     "hint": "En stor höjd i naturen, ofta med branta sidor av sten.",
+     "vagueHint": "På en vandring kan målet vara att nå dess topp."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0155",
+     "ord": "MOUNTAIN",
+     "hint": "A very high area of land, often with steep sides.",
+     "vagueHint": "You might hike for hours to reach its top."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.forest",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0156",
+     "ord": "SKOG",
+     "hint": "Ett större område där många träd växer.",
+     "vagueHint": "På utflykten följer klassen en stig under ett tak av grenar."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0156",
+     "ord": "FOREST",
+     "hint": "A large area where many trees grow.",
+     "vagueHint": "On an outing, you walk along a path beneath many branches."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.flower",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0157",
+     "ord": "BLOMMA",
+     "hint": "En växtdel som ofta har färgade kronblad.",
+     "vagueHint": "Till födelsedagen kan några av dem samlas i en bukett.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: födelsedagen"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0157",
+     "ord": "FLOWER",
+     "hint": "The part of a plant that often has colourful petals.",
+     "vagueHint": "Several of these can be put together in a bunch for a birthday."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0158",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0158",
+     "ord": "JORD",
+     "hint": "Material i marken där växter kan rota sig.",
+     "vagueHint": "När barnet har planterat finns bruna spår kvar under naglarna."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0158",
+     "ord": "SOIL",
+     "hint": "The material in the ground in which plants can take root.",
+     "vagueHint": "After planting, you find brown marks beneath your fingernails.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: fingernails"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0159",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0159",
+     "ord": "HIMMEL",
+     "hint": "Det du ser ovanför dig när du tittar upp utomhus. Där kan du se moln på dagen och stjärnor på natten.",
+     "vagueHint": "Barnet lyfter blicken för att följa den högt flygande draken.",
+     "flagga": {
+      "hint": [
+       "lång: 21 ord"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0159",
+     "ord": "SKY",
+     "hint": "The space we see above us outdoors, with clouds and objects in space.",
+     "vagueHint": "The child looks up to follow a kite flying high above."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0160",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0160",
+     "ord": "STRAND",
+     "hint": "En remsa sand eller småsten vid vatten.",
+     "vagueHint": "Badgästen breder ut sin handduk nära vågornas kant."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0160",
+     "ord": "BEACH",
+     "hint": "A sandy or stony area beside the sea or a lake.",
+     "vagueHint": "You spread a towel near the waves before going for a swim."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.river",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0161",
+     "ord": "FLOD",
+     "hint": "Ett stort vattendrag som rinner genom landet.",
+     "vagueHint": "Från en bro ser du vattnet fortsätta långt bort under dig."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0161",
+     "ord": "RIVER",
+     "hint": "A large natural flow of water moving across the land.",
+     "vagueHint": "Stand on a bridge and watch the water keep moving beneath you."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0162",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0162",
+     "ord": "SJÖ",
+     "hint": "En större vattenyta omgiven av land.",
+     "vagueHint": "På kartan är den en blå fläck som du kan ro över."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0162",
+     "ord": "LAKE",
+     "hint": "A large body of water surrounded by land.",
+     "vagueHint": "On a map it is a blue patch you can row across.",
+     "flagga": {
+      "hint": [
+       "långa ord: surrounded"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0163",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0163",
+     "ord": "ÄLV",
+     "hint": "Ett stort vattendrag som rinner genom ett landskap, särskilt i Norden.",
+     "vagueHint": "Förr kunde stockar flyta med strömmen från skogen till sågverket."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "shared.next.0163.en",
+     "ord": "LARGE RIVER",
+     "hint": "A broad natural stream that carries a lot of water.",
+     "vagueHint": "Long ago, logs floated along it from forests to sawmills."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0164",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0164",
+     "ord": "ÄNG",
+     "hint": "Öppen mark med gräs och blommor",
+     "vagueHint": "En fjäril fladdrar förbi medan du sitter på en utflyktsfilt.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: utflyktsfilt"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0164",
+     "ord": "MEADOW",
+     "hint": "Open land with grass and flowers",
+     "vagueHint": "A butterfly flutters past as you sit on a picnic blanket."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0165",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0165",
+     "ord": "DIMMA",
+     "hint": "Små vattendroppar i luften nära marken som gör att du ser sämre.",
+     "vagueHint": "Du måste gå nära för att kunna se grannens hus.",
+     "flagga": {
+      "hint": [
+       "långa ord: vattendroppar"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0165",
+     "ord": "FOG",
+     "hint": "Tiny water drops near the ground that make it hard to see.",
+     "vagueHint": "You can barely see the house across the street."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0166",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0166",
+     "ord": "ÅSKA",
+     "hint": "Det mullrande ljud som hör ihop med blixtar.",
+     "vagueHint": "Om mullret hörs nästan samtidigt som himlen lyser upp är ovädret nära."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0166",
+     "ord": "THUNDER",
+     "hint": "The rumbling sound you hear during an electrical storm.",
+     "vagueHint": "When a flash comes first, this sound may follow a moment later.",
+     "flagga": {
+      "hint": [
+       "långa ord: electrical"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0167",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0167",
+     "ord": "BLIXT",
+     "hint": "Ett kort och mycket starkt ljus på himlen när det åskar.",
+     "vagueHint": "Ett ögonblick blir de mörka molnen ljusa; mullret kan komma senare."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0167",
+     "ord": "LIGHTNING",
+     "hint": "A bright flash caused by electricity in storm clouds.",
+     "vagueHint": "Dark clouds suddenly glow and thunder may follow later.",
+     "flagga": {
+      "hint": [
+       "långa ord: electricity"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0168",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0168",
+     "ord": "REGNBÅGE",
+     "hint": "Flera färger i en böjd linje när solljus träffar vattendroppar.",
+     "vagueHint": "När skuren drar bort spanar barnet åt det hållet, med solen bakom ryggen.",
+     "flagga": {
+      "hint": [
+       "långa ord: vattendroppar"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0168",
+     "ord": "RAINBOW",
+     "hint": "A curved band of colours made when sunlight meets water drops.",
+     "vagueHint": "After a shower, look for it with the sun behind you."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.star",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0169",
+     "ord": "STJÄRNA",
+     "hint": "Ett mycket stort, hett gasklot som lyser med eget ljus. Solen är en sådan.",
+     "vagueHint": "Den ser liten ut på natthimlen men kan vara mycket större än jorden."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0169",
+     "ord": "STAR",
+     "hint": "An object in space that produces its own light, like the Sun.",
+     "vagueHint": "It looks tiny at night but can be much bigger than Earth."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0170",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0170",
+     "ord": "VULKAN",
+     "hint": "En öppning i marken där het lava och gas kan komma ut.",
+     "vagueHint": "Berget kan ha en rund öppning upptill och mörka spår längs sidorna."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0170",
+     "ord": "VOLCANO",
+     "hint": "An opening in the ground through which lava and gases can escape.",
+     "vagueHint": "A mountain may have a round opening and dark streaks down its sides."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0171",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0171",
+     "ord": "ÖKEN",
+     "hint": "Ett mycket torrt område där det nästan aldrig regnar.",
+     "vagueHint": "Resenären måste planera var det finns vatten längs vägen."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0171",
+     "ord": "DESERT",
+     "hint": "A large, very dry area where little rain falls.",
+     "vagueHint": "A traveller must plan carefully where to find the next water stop."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0172",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0172",
+     "ord": "VATTENFALL",
+     "hint": "En ström som störtar över en brant kant i naturen.",
+     "vagueHint": "Du hör dånet innan den vita strömmen syns mellan klipporna."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0172",
+     "ord": "WATERFALL",
+     "hint": "A stream that drops over a steep edge in the landscape.",
+     "vagueHint": "You hear a roar before the white stream appears between rocks."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0173",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0173",
+     "ord": "GLACIÄR",
+     "hint": "En stor ismassa på land som rör sig långsamt.",
+     "vagueHint": "Högt uppe i bergen kan du se djupa sprickor i den."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0173",
+     "ord": "GLACIER",
+     "hint": "A large mass of ice on land that moves slowly.",
+     "vagueHint": "High in the mountains you may see deep cracks across it."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0174",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0174",
+     "ord": "KORALLREV",
+     "hint": "En hård formation i havet byggd av många pyttesmå djurs skelett.",
+     "vagueHint": "Färgglada fiskar kan gömma sig bland de många grenarna."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0174",
+     "ord": "CORAL REEF",
+     "hint": "A hard structure beneath the sea built by many tiny animals.",
+     "vagueHint": "Colourful fish can find shelter among its many branches."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0175",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0175",
+     "ord": "DJUNGEL",
+     "hint": "Tät skog i varma och fuktiga delar av världen.",
+     "vagueHint": "Under vandringen får barnet flytta en hängande lian för att komma vidare."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0175",
+     "ord": "JUNGLE",
+     "hint": "A thick forest in a hot and damp part of the world.",
+     "vagueHint": "You push a hanging vine aside to follow the path among the trees."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0176",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0176",
+     "ord": "KLIPPA",
+     "hint": "En hög och brant vägg av sten i naturen.",
+     "vagueHint": "Vågorna slår mot stenen långt nedanför dig."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0176",
+     "ord": "CLIFF",
+     "hint": "A very steep, high face of rock.",
+     "vagueHint": "Waves crash against the rock far below its top."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0177",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0177",
+     "ord": "GROTTA",
+     "hint": "Ett naturligt hål i berget som är stort nog att gå in i.",
+     "vagueHint": "Utforskaren tänder pannlampan när stigen fortsätter in i berget."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0177",
+     "ord": "CAVE",
+     "hint": "A natural hollow space in rock that is large enough to enter.",
+     "vagueHint": "You turn on a headlamp when the path leads inside the rock."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0178",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0178",
+     "ord": "BÄCK",
+     "hint": "En smal ström som rinner genom naturen.",
+     "vagueHint": "Du kan ibland kliva över den på en enda sten."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0178",
+     "ord": "BROOK",
+     "hint": "A small stream of flowing water.",
+     "vagueHint": "You might cross it by stepping on just one stone."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0179",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0179",
+     "ord": "Ö",
+     "hint": "En bit land med vatten åt alla håll.",
+     "vagueHint": "Man kan åka båt runt hela landbiten."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0179",
+     "ord": "ISLAND",
+     "hint": "An area of ground surrounded by water on all sides.",
+     "vagueHint": "You can travel all the way around it by boat.",
+     "flagga": {
+      "hint": [
+       "långa ord: surrounded"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0180",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0180",
+     "ord": "DAL",
+     "hint": "Ett lågt område mellan berg eller höga kullar.",
+     "vagueHint": "En väg eller flod kan följa det låga stråket mellan höjderna."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0180",
+     "ord": "VALLEY",
+     "hint": "A low area between hills or mountains.",
+     "vagueHint": "A road or river may follow this low stretch between hills."
+    }
+   ]
+  },
+  {
+   "conceptId": "legacy.sv.0181",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0181",
+     "ord": "KÄLLA",
+     "hint": "Där vatten kommer upp ur marken",
+     "vagueHint": "En pöl kan fyllas underifrån utan att det finns en kran."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0181",
+     "ord": "SPRING",
+     "hint": "A place where water flows out of the ground.",
+     "vagueHint": "A pool fills from below, although there is no tap."
+    }
+   ]
+  }
+ ]
+}

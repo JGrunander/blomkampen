@@ -1,0 +1,791 @@
+{
+ "paket": "B101",
+ "kategori": "🐾 Djur",
+ "ord": [
+  {
+   "conceptId": "core.cat",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0000",
+     "ord": "KATT",
+     "hint": "Ett husdjur som jamar",
+     "vagueHint": "När ett garnnystan rullar över golvet hoppar någon fram och fångar det med tassarna."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0000",
+     "ord": "CAT",
+     "hint": "A pet that meows.",
+     "vagueHint": "When a ball of yarn rolls past, it pounces with its paws."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.dog",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0001",
+     "ord": "HUND",
+     "hint": "Ett husdjur som skäller",
+     "vagueHint": "När kopplet tas fram börjar en svans röra sig vid ytterdörren."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0001",
+     "ord": "DOG",
+     "hint": "A pet that barks.",
+     "vagueHint": "When the lead appears, a tail starts wagging by the front door."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.horse",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0002",
+     "ord": "HÄST",
+     "hint": "Ett djur med hovar och lång man som människor kan rida på.",
+     "vagueHint": "Den äter hö i stallet och har ofta skor av järn."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0002",
+     "ord": "HORSE",
+     "hint": "A large animal with hooves that people can ride.",
+     "vagueHint": "It eats hay in the stable and may wear metal shoes."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.fish",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0003",
+     "ord": "FISK",
+     "hint": "Ett djur som simmar med fenor och andas med gälar.",
+     "vagueHint": "Bakom glaset i akvariet glider någon mellan växterna."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0003",
+     "ord": "FISH",
+     "hint": "An animal that lives in water and has fins.",
+     "vagueHint": "It moves around an aquarium without using legs."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.duck",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0004",
+     "ord": "ANKA",
+     "hint": "En fågel som simmar, kvackar och har en bred, platt näbb.",
+     "vagueHint": "Vid dammen simmar en rad ungar efter en fågel."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0004",
+     "ord": "DUCK",
+     "hint": "A bird that swims and says quack.",
+     "vagueHint": "A wide, flat beak appears among the ripples on a pond."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.cow",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0005",
+     "ord": "KO",
+     "hint": "Den säger mu och ger mjölk",
+     "vagueHint": "På gården följer kalven sin mamma ut i hagen."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0005",
+     "ord": "COW",
+     "hint": "It says moo and gives milk.",
+     "vagueHint": "On the farm, a calf follows its mother to the field."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.pig",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0006",
+     "ord": "GRIS",
+     "hint": "Ett djur på gården med tryne som nöffar.",
+     "vagueHint": "I hagen bökar den gärna i jord och lera."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0006",
+     "ord": "PIG",
+     "hint": "A farm animal that says oink.",
+     "vagueHint": "A pink snout may poke out of the straw in its pen."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.sheep",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0007",
+     "ord": "FÅR",
+     "hint": "Ett gårdsdjur med tjock ull som ofta säger bä.",
+     "vagueHint": "När pälsen klipps kan den bli garn till varma tröjor."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0007",
+     "ord": "SHEEP",
+     "hint": "A farm animal with a thick coat of wool.",
+     "vagueHint": "Its coat can be clipped and made into warm jumpers."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.hen",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0008",
+     "ord": "HÖNA",
+     "hint": "En fågel på gården som kacklar och lägger ägg.",
+     "vagueHint": "Den pickar efter frön på marken och sover på en pinne."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0008",
+     "ord": "HEN",
+     "hint": "A farm bird that lays eggs and says cluck.",
+     "vagueHint": "It pecks for seeds and sleeps on a raised wooden bar."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.rooster",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0009",
+     "ord": "TUPP",
+     "hint": "En fågel på gården som är hönans hane och galer.",
+     "vagueHint": "Den har ofta en röd kam och långa, böjda stjärtfjädrar.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: stjärtfjädrar"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0009",
+     "ord": "COCKEREL",
+     "hint": "A male chicken that crows.",
+     "vagueHint": "It often has a red comb and long, curved tail feathers."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.goat",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0010",
+     "ord": "GET",
+     "hint": "Ett gårdsdjur med horn som ofta har skägg under hakan.",
+     "vagueHint": "Den klättrar gärna där en stig går längs branta klippor."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0010",
+     "ord": "GOAT",
+     "hint": "A farm animal with horns and a small beard.",
+     "vagueHint": "This hoofed animal may balance on a rocky ledge."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.mouse",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0011",
+     "ord": "MUS",
+     "hint": "Ett litet gnagande djur med lång svans och spetsig nos.",
+     "vagueHint": "Bakom skåpet hörs ett prassel. Någon liten har gnagt på en påse."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0011",
+     "ord": "MOUSE",
+     "hint": "A small animal with a long thin tail and little round ears.",
+     "vagueHint": "A tiny visitor may nibble a crumb behind the cupboard."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.bee",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0012",
+     "ord": "BI",
+     "hint": "En liten insekt som surrar. Vissa sorter gör honung.",
+     "vagueHint": "Den lilla besökaren flyger från blomma till blomma med gult damm på benen."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0012",
+     "ord": "BEE",
+     "hint": "A small flying insect; some kinds make honey.",
+     "vagueHint": "A buzzing visitor moves from one flower to another."
+    }
+   ]
+  },
+  {
+   "conceptId": "completed.animal.earthworm",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0013",
+     "ord": "DAGGMASK",
+     "hint": "Ett långsmalt djur utan ben som gräver gångar i jorden.",
+     "vagueHint": "Efter regnet kan den ligga på marken eller krypa över gångvägen."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0013",
+     "ord": "EARTHWORM",
+     "hint": "A long, legless animal that burrows through soil.",
+     "vagueHint": "After rain, it may crawl slowly across a garden path."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.ant",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0014",
+     "ord": "MYRA",
+     "hint": "En liten insekt som ofta går på led och bor i en stack.",
+     "vagueHint": "Flera små kryp hjälps åt att bära en brödsmula."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0014",
+     "ord": "ANT",
+     "hint": "A small insect that often walks in lines and lives in a nest.",
+     "vagueHint": "Several tiny insects can work together to carry a crumb."
+    }
+   ]
+  },
+  {
+   "conceptId": "core.lion",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0015",
+     "ord": "LEJON",
+     "hint": "Ett stort kattdjur. Hanen har ofta en tjock krans av hår runt huvudet.",
+     "vagueHint": "Ett högt rytande hörs över gräset där djurets flock vilar."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0015",
+     "ord": "LION",
+     "hint": "A large wild cat; the male often has a mane.",
+     "vagueHint": "Its family lives together and can roar loudly across the grasslands.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: grasslands"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "core.elephant",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0016",
+     "ord": "ELEFANT",
+     "hint": "Ett stort djur med lång snabel och stora öron.",
+     "vagueHint": "När det badar kan det spruta vatten över sin egen rygg."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0016",
+     "ord": "ELEPHANT",
+     "hint": "A very large land animal with a long trunk and big ears.",
+     "vagueHint": "At bath time, it can spray water all over its own back."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.giraffe",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0017",
+     "ord": "GIRAFF",
+     "hint": "Ett djur med mycket lång hals och långa ben.",
+     "vagueHint": "Den kan äta blad högt uppe i träden utan att klättra."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0017",
+     "ord": "GIRAFFE",
+     "hint": "A tall animal with a very long neck and long legs.",
+     "vagueHint": "It can eat leaves high in trees without climbing."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.zebra",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0018",
+     "ord": "ZEBRA",
+     "hint": "Ett djur från Afrika som har hovar och svartvita ränder.",
+     "vagueHint": "Den liknar en häst och lever i flock på Afrikas gräsmarker."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0018",
+     "ord": "ZEBRA",
+     "hint": "An animal like a horse with black and white stripes.",
+     "vagueHint": "It lives in herds and grazes on the African grasslands.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: grasslands"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.monkey",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0019",
+     "ord": "APA",
+     "hint": "Ett djur som kan gripa tag med händerna och ofta klättrar i träd.",
+     "vagueHint": "Högt uppe bland grenarna syns två händer som skalar en banan."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0019",
+     "ord": "MONKEY",
+     "hint": "An animal that uses its hands to climb trees.",
+     "vagueHint": "It may sit high in the branches and peel a banana."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.chick",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0020",
+     "ord": "KYCKLING",
+     "hint": "En liten unge till en höna. Den piper och har mjukt dun, ofta gult.",
+     "vagueHint": "Ett knackande inifrån ägget kan snart följas av små pip."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0020",
+     "ord": "CHICK",
+     "hint": "A hen's baby, often covered in soft yellow fluff.",
+     "vagueHint": "It peeps as it comes out of its egg."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.pigeon",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0021",
+     "ord": "DUVA",
+     "hint": "En fågel som ofta går på torg och kuttrar. Många är grå.",
+     "vagueHint": "Ett litet meddelande kan fästas vid benet före flygturen hem."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0021",
+     "ord": "PIGEON",
+     "hint": "A bird often seen in town squares, cooing and pecking for crumbs.",
+     "vagueHint": "A tiny message may be attached to its leg before the flight home."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.goose",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0022",
+     "ord": "GÅS",
+     "hint": "En stor vattenfågel med lång hals som kan hållas på gårdar.",
+     "vagueHint": "Den kan väsa högt när någon kommer för nära på gården."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0022",
+     "ord": "GOOSE",
+     "hint": "A large waterbird with a long neck that may hiss.",
+     "vagueHint": "This farm bird may chase a visitor while making a loud honking noise."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.donkey",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0023",
+     "ord": "ÅSNA",
+     "hint": "Ett hästlikt djur med långa öron som säger iaa.",
+     "vagueHint": "Den kan bära tunga väskor långa vägar längs en stig."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0023",
+     "ord": "DONKEY",
+     "hint": "An animal like a small horse with long ears.",
+     "vagueHint": "It carries bags along a trail and calls hee-haw."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.pony",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0024",
+     "ord": "PONNY",
+     "hint": "En liten häst som är låg även när den är vuxen.",
+     "vagueHint": "På ridskolan får många barn lära sig rida på den."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0024",
+     "ord": "PONY",
+     "hint": "A horse that stays small even when fully grown.",
+     "vagueHint": "A young rider may choose this animal because it is not too tall."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.parrot",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0025",
+     "ord": "PAPEGOJA",
+     "hint": "En fågel med böjd näbb som ofta har starka färger.",
+     "vagueHint": "Plötsligt hörs ett ord från en fågel på en pinne."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0025",
+     "ord": "PARROT",
+     "hint": "A bird with a curved beak and often bright, colourful feathers.",
+     "vagueHint": "A voice says hello, but the speaker is sitting on a perch."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.turkey",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0026",
+     "ord": "KALKON",
+     "hint": "En stor gårdsfågel som kan breda ut stjärten som en solfjäder.",
+     "vagueHint": "Den har ofta röd hud på halsen och nästan inga fjädrar där."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0026",
+     "ord": "TURKEY",
+     "hint": "A large farm bird whose male spreads its tail like a fan.",
+     "vagueHint": "It often has a wrinkly red neck with almost no feathers."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.canary",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0027",
+     "ord": "KANARIEFÅGEL",
+     "hint": "Ett litet husdjur med näbb och ofta helt gula fjädrar.",
+     "vagueHint": "Från en bur kan man höra den sjunga vackert."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0027",
+     "ord": "CANARY",
+     "hint": "A small pet bird that often has bright yellow feathers.",
+     "vagueHint": "You may hear it singing sweetly from a small cage."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.hamster",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0028",
+     "ord": "HAMSTER",
+     "hint": "Ett litet husdjur som kan bära mat i sina kinder.",
+     "vagueHint": "När rummet har blivit mörkt börjar ett litet hjul snurra i buren."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0028",
+     "ord": "HAMSTER",
+     "hint": "A small pet that stores food in its cheeks.",
+     "vagueHint": "A tiny exercise wheel starts turning in its cage at night."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.stork",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0029",
+     "ord": "STORK",
+     "hint": "En fågel med långa ben och lång, ofta röd näbb.",
+     "vagueHint": "Den kan bygga ett stort bo uppe på ett hustak."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0029",
+     "ord": "STORK",
+     "hint": "A bird with long legs and a long, often red beak.",
+     "vagueHint": "It can build a huge nest on top of a house."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.bear",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0030",
+     "ord": "BJÖRN",
+     "hint": "Ett stort vilt djur med tjock päls och starka tassar.",
+     "vagueHint": "Den kan sova i sitt ide en stor del av vintern."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0030",
+     "ord": "BEAR",
+     "hint": "A large, furry wild animal with strong paws.",
+     "vagueHint": "It may sleep in its den for much of the winter."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.rabbit",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0031",
+     "ord": "KANIN",
+     "hint": "Ett djur med långa öron som hoppar med sina starka bakben.",
+     "vagueHint": "Den kan mumsa på morötter och gräs i sin bur."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0031",
+     "ord": "RABBIT",
+     "hint": "An animal with long ears and strong back legs for hopping.",
+     "vagueHint": "It may nibble on a carrot while sitting in its cage."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.owl",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0032",
+     "ord": "UGGLA",
+     "hint": "En fågel med stora ögon framtill och ett brett, runt huvud.",
+     "vagueHint": "Den kan flyga nästan ljudlöst när den letar efter möss."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0032",
+     "ord": "OWL",
+     "hint": "A bird with big eyes that often hunts at night.",
+     "vagueHint": "It can fly almost silently as it looks for mice."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.tiger",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0033",
+     "ord": "TIGER",
+     "hint": "Ett stort kattdjur med orange päls och svarta ränder.",
+     "vagueHint": "Den jagar oftast ensam bland högt gräs och träd."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0033",
+     "ord": "TIGER",
+     "hint": "A large wild cat with dark stripes on its fur.",
+     "vagueHint": "It usually hunts alone among trees and tall grass."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.moose",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0034",
+     "ord": "ÄLG",
+     "hint": "Det största djuret i hjortfamiljen. Hanen kan ha breda, platta horn.",
+     "vagueHint": "Den kan kliva ut på vägen framför bilen med sina långa ben.",
+     "flagga": {
+      "hint": [
+       "långa ord: hjortfamiljen"
+      ]
+     }
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0034",
+     "ord": "MOOSE",
+     "hint": "A very large deer; the male has broad antlers.",
+     "vagueHint": "Drivers must watch for this long-legged animal on forest roads.",
+     "flagga": {
+      "vagueHint": [
+       "långa ord: long-legged"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.fox",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0035",
+     "ord": "RÄV",
+     "hint": "Ett vilt djur med spetsig nos, yvig svans och ofta rödbrun päls.",
+     "vagueHint": "Den kan smyga fram till hönshuset på jakt efter mat."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0035",
+     "ord": "FOX",
+     "hint": "A wild animal with a pointed face and a bushy tail.",
+     "vagueHint": "It may sneak up to a henhouse looking for a meal."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.wolf",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0036",
+     "ord": "VARG",
+     "hint": "Ett vilt djur som liknar en stor hund och ofta lever i flock.",
+     "vagueHint": "Långt inne i skogen kan man höra den yla."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0036",
+     "ord": "WOLF",
+     "hint": "A wild animal like a large dog that often lives in a pack.",
+     "vagueHint": "You may hear a long howl coming from the forest."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.snake",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0037",
+     "ord": "ORM",
+     "hint": "Ett långt djur utan ben som slingrar sig fram.",
+     "vagueHint": "Ett tomt skinn kan ligga kvar på marken när djuret har vuxit."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0037",
+     "ord": "SNAKE",
+     "hint": "A long animal that slithers and has no legs.",
+     "vagueHint": "Its old skin may be left behind after it has grown."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.frog",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0038",
+     "ord": "GRODA",
+     "hint": "Ett djur som hoppar, kväker och ofta lever nära vatten.",
+     "vagueHint": "I sagan blir den en prins när den får en kyss."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0038",
+     "ord": "FROG",
+     "hint": "An animal that jumps, croaks and often lives near water.",
+     "vagueHint": "In a fairy tale, it turns into a prince after a kiss."
+    }
+   ]
+  },
+  {
+   "conceptId": "subject.animal.swan",
+   "sv": [
+    {
+     "entryId": "legacy.sv.0039",
+     "ord": "SVAN",
+     "hint": "En stor vattenfågel med lång, böjd hals. Många vuxna är vita.",
+     "vagueHint": "Den fula ankungen visar sig i sagan vara en sådan fågel."
+    }
+   ],
+   "en": [
+    {
+     "entryId": "legacy.en.0039",
+     "ord": "SWAN",
+     "hint": "A large waterbird with a long, curved neck.",
+     "vagueHint": "In a famous story, an ugly duckling grows into this bird."
+    }
+   ]
+  }
+ ]
+}
