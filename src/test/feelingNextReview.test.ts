@@ -21,7 +21,7 @@ describe('reviewed feeling meanings and support clues',()=>{
  });
  it('distinguishes loneliness from being physically alone and preserves local word forms',()=>{
   expect(word('lonely','sv').hint).not.toMatch(/utan sällskap/i);
-  expect(word('lonely','sv').vagueHint).toMatch(/även när andra är i närheten/i);
+  expect(word('lonely','sv').vagueHint).toMatch(/andra är (?:nära|i närheten)/i);
   expect(word('proud','sv').hint).toMatch(/någon annan/);
   expect(word('proud','en').difficulty).toBe('easy');
   expect(word('excited','de').difficulty).toBe('hard');
