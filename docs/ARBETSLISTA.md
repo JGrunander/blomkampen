@@ -28,7 +28,7 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 | Vem | Kvar |
 |---|---|
-| **ChatGPT** | **Ordning: 1. Svenska och engelska klart: T07–T13 och U01–U04. 2. Spanska, franska och serbiska (M, V, S, G enligt tabellen).** O02 är lämnad. Vanliga tecken i den bestämda modellen och uttrycken, se "Till ChatGPT (29 december kl. 10.55)". Omgång 3 (B101–B170) är lämnad och kontrollerad: 70 av 70. Allt annat är lämnat och ska inte göras om |
+| **ChatGPT** | **Följ "Kö för ChatGPT till 5 januari" här nedanför. Den gäller före alla äldre ordningar i filen.** Vanliga tecken i den bestämda modellen och uttrycken, se "Till ChatGPT (29 december kl. 10.55)". Omgång 3 (B101–B170) är lämnad och kontrollerad: 70 av 70. Allt annat är lämnat och ska inte göras om |
 | **Claude** | 145 omskrivna ledtrådar (C10). Röst till Nybörjare (#950). Röst till resten av ledtrådarna. Ljuda ihop: svenska har 14 av 50 |
 | **Joakim** | Lyssna på provet med bokstavsljud. Lyssna på raketen i Vad är det som låter? Den är i spelet |
 
@@ -45,17 +45,200 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 | D01 | 41 teckenkort: stämmer de lila pilarna och händerna med formbeskrivningen i teckenspråkslexikonet? Titta extra på KOMPIS, ELEFANT, GRÅ, BLÅ, BRUN, GLAD och FISK | `docs/blomkampen/dubbelkoll/D01-teckenkort-1.jpg` och `-2.jpg` | ☑ | ☑ |
 | D02 | De tolv förklaringarna och de 20 nya uttrycken så som de går in i spelet: språk, exempel och vilka bilder som kan förväxlas | `src/content/playTopicCards.ts` och `src/content/commonExpressions.ts` på grenen `innehall/fler-forklaringar-20261229` | ☑ | ☑ |
 
+### Kö för ChatGPT till 5 januari (Joakim 29 december kl. 23.41–23.42)
+
+**Joakims beställning:** ChatGPT ska ha saker att göra hela tiden till den 5 januari. **Allt på svenska och engelska görs klart först**, sedan de nya språken. **Rösterna till de nya språken görs senare**, så beställ inget ljud. Den här kön gäller före alla äldre ordningar i filen.
+
+Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt när det är klart. Är ett paket redan påbörjat: gör klart det först.
+
+| Steg | Vad | Paket |
+|---:|---|---|
+| 1 | Öppna rader under Dubbelkoll | D |
+| 2 | Kontroll av alla övningar på svenska och engelska | E001–E113 |
+| 3 | Fler engelska övningar, där engelskan har färre än svenskan | F01–F10 |
+| 4 | Tecken som ska bli tydligare | T15–T22 |
+| 5 | Resten av spanska, franska och serbiska | S6–S8, G |
+| 6 | Texterna i menyer, knappar och Om spelet på de tre språken | I01–I03 |
+| 7 | Underlag för röst och språkkunniga på de tre språken | K01–K03 |
+| 8 | Andra genomläsningen av de tre språken | `<paket>-r2` |
+| 9 | Reserv om allt annat är klart: tyska texter | DE |
+
+**E, kontroll av övningarna.** Underlag: `docs/blomkampen/paket/<nr>-ovningar.json`, högst 80 övningar i varje, hämtade ur spelet den 29 december. `lasUpp` är det som rösten säger när det skiljer sig från `fraga`. Läs varje rad som en lärare i årskurs 1–3 och lyssna på orden i huvudet, efter ljud och inte stavning (rikssvenska, brittisk engelska):
+
+1. Är svaret rätt, och är det **bara ett** av valen som är rätt?
+2. Känner ett barn på 7–9 år till orden?
+3. Stämmer antalet stavelser eller ord? Stämmer rimmet, första ljudet eller sista ljudet?
+4. Är meningen naturlig, eller har den ett ord som kan läsas på två sätt?
+5. Nybörjare: leder ledtråden till ordet, och går ordet att stava av misstag med `felBokstaver`?
+
+Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. Lämna `docs/content-review/drafts/ovningskontroll/<nr>.json` på grenen `drafts/dubbelkoll/<nr>` med `granskade` (antal), `fel` (`id`, `vad`, `forslag`) och `osakra`. Finns inget fel: lämna `fel: []`. Hitta inte på fel för att ha något att skriva.
+
+**F, fler engelska övningar.** Samma fält som i E-paketen och samma regler. Bara vanliga ord som barn känner till, brittisk engelska, inget som redan finns i E-paketen, och svar och val ska ha en bild som redan finns i spelet. **Kvalitet före antal:** tar bra ord slut blir det färre. Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/en-ovningar/<nr>`.
+
+| Paket | Innehåll | Högst | ChatGPT klar | Claude kontrollerat |
+|---|---|---:|:---:|:---:|
+| F01 | What rhymes with? | 80 | ☐ | ☐ |
+| F02 | What rhymes with?, fortsättning | 80 | ☐ | ☐ |
+| F03 | Which ends with the same sound? | 80 | ☐ | ☐ |
+| F04 | Which ends with the same sound?, fortsättning | 80 | ☐ | ☐ |
+| F05 | Which starts with the same sound? | 80 | ☐ | ☐ |
+| F06 | Which starts with the same sound?, fortsättning | 80 | ☐ | ☐ |
+| F07 | Which starts differently? | 80 | ☐ | ☐ |
+| F08 | What do the words make together? | 60 | ☐ | ☐ |
+| F09 | What is left? | 80 | ☐ | ☐ |
+| F10 | Which letter does the word start with? och Read the word | 80 | ☐ | ☐ |
+
+**T15–T22, tecken som ska bli tydligare.** De här tecknen är gömda i spelet, eftersom stegen ser nästan lika ut eller rörelsen är svår att se. Reglerna för T01–T13 gäller, med tre tillägg: **handen ska flyttas tydligt mellan stegen**, flickan vrids lite åt sidan när handen förs framåt, och kontakt med ansikte eller kropp ska synas. Slå upp varje tecken i lexikonet på nytt. Kan ett tecken inte bli tydligt i två eller tre bilder: rita det inte, skriv det under `osakra`. Inget av dem går in i spelet förrän Joakim har sett det.
+
+| Paket | Tecken | ChatGPT klar | Joakim ja | Claude inlagt |
+|---|---|:---:|:---:|:---:|
+| T16 | VATTEN, DRICKA, LEKA, HAV, HAJ | ☐ | ☐ | ☐ |
+| T17 | BLÄCKFISK, SNÄLL, FISKA, HUND, KATT | ☐ | ☐ | ☐ |
+| T18 | HÄST, SKOLA, LÄRARE, ÄTA, GLAD | ☐ | ☐ | ☐ |
+| T19 | LEDSEN, FISK, JA, ELEFANT, MÅNGA | ☐ | ☐ | ☐ |
+| T20 | RÖD, BLÅ, GUL, VIT, BRUN | ☐ | ☐ | ☐ |
+| T21 | ROSA, ORANGE, GRÅ, GRÖN, LILA | ☐ | ☐ | ☐ |
+| T22 | BÅT, FÄRGER, HJÄLP, BRYGGA, SJÖHÄST | ☐ | ☐ | ☐ |
+
+**I01–I03, spelets egna texter.** I01 är spanska, I02 franska och I03 serbiska. Läs texterna på svenska och engelska i `src/content/gameLocale.ts`, `src/content/aboutGame.ts`, `src/content/soundPlayHelpCopy.ts` och `src/content/soundPlayQuestionCopy.ts` på `main`. Lista varje text med `fil`, `nyckel`, `sv`, `en`, `nu` och `forslag`. Knappar ska vara lika korta som de engelska. Lämna på `drafts/content/es-fr-sr/<nr>`.
+
+**K01–K03, underlag för röst och språkkunniga.** K01 är spanska, K02 franska och K03 serbiska. Gör inget ljud. Lämna på `drafts/content/es-fr-sr/<nr>`:
+
+- `uttal`: högst 150 ord ur M-paketen som en datorröst lätt läser fel, med IPA och vad som brukar bli fel.
+- `prov`: 20 korta texter som tillsammans visar språkets alla ljud, till ett ljudprov längre fram.
+- `granska`: de 60 ord och ledtrådar du är minst säker på, med en fråga till den språkkunniga på svenska.
+
+**`-r2`, andra genomläsningen.** Läs ditt eget paket med nya ögon, som en lärare i landet. Börja med M01 och gå genom M, V, S och G. Lämna bara rättelser.
+
+**DE, reserv.** Bara om allt ovan är klart. Tyska (de-DE, du-form) speglar svenskan och engelskan precis som M01–M19: använd `sv` och `en` i samma underlag och lämna `DE-M01`, `DE-M02` och så vidare på `drafts/content/de/<nr>`. Texterna sparas, och Joakim bestämmer om tyska ska byggas.
+
+| Paket | Övning | Antal | ChatGPT klar | Claude rättat |
+|---|---|---:|:---:|:---:|
+| E001 | Hitta rim, svenska | 80 | ☐ | ☐ |
+| E002 | Hitta rim, svenska | 80 | ☐ | ☐ |
+| E003 | Hitta rim, svenska | 80 | ☐ | ☐ |
+| E004 | Hitta rim, svenska | 80 | ☐ | ☐ |
+| E005 | Hitta rim, svenska | 80 | ☐ | ☐ |
+| E006 | Hitta rim, svenska | 80 | ☐ | ☐ |
+| E007 | Hitta rim, svenska | 20 | ☐ | ☐ |
+| E008 | Hitta rim, engelska | 80 | ☐ | ☐ |
+| E009 | Hitta rim, engelska | 80 | ☐ | ☐ |
+| E010 | Hitta rim, engelska | 80 | ☐ | ☐ |
+| E011 | Hitta rim, engelska | 10 | ☐ | ☐ |
+| E012 | Sista ljudet, svenska | 80 | ☐ | ☐ |
+| E013 | Sista ljudet, svenska | 80 | ☐ | ☐ |
+| E014 | Sista ljudet, svenska | 80 | ☐ | ☐ |
+| E015 | Sista ljudet, svenska | 80 | ☐ | ☐ |
+| E016 | Sista ljudet, svenska | 80 | ☐ | ☐ |
+| E017 | Sista ljudet, svenska | 36 | ☐ | ☐ |
+| E018 | Sista ljudet, engelska | 80 | ☐ | ☐ |
+| E019 | Sista ljudet, engelska | 80 | ☐ | ☐ |
+| E020 | Sista ljudet, engelska | 80 | ☐ | ☐ |
+| E021 | Sista ljudet, engelska | 10 | ☐ | ☐ |
+| E022 | Första ljudet, svenska | 80 | ☐ | ☐ |
+| E023 | Första ljudet, svenska | 80 | ☐ | ☐ |
+| E024 | Första ljudet, svenska | 80 | ☐ | ☐ |
+| E025 | Första ljudet, svenska | 80 | ☐ | ☐ |
+| E026 | Första ljudet, svenska | 80 | ☐ | ☐ |
+| E027 | Första ljudet, svenska | 80 | ☐ | ☐ |
+| E028 | Första ljudet, svenska | 20 | ☐ | ☐ |
+| E029 | Första ljudet, engelska | 80 | ☐ | ☐ |
+| E030 | Första ljudet, engelska | 80 | ☐ | ☐ |
+| E031 | Första ljudet, engelska | 80 | ☐ | ☐ |
+| E032 | Första ljudet, engelska | 60 | ☐ | ☐ |
+| E033 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
+| E034 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
+| E035 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
+| E036 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
+| E037 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
+| E038 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
+| E039 | Börjar annorlunda, svenska | 7 | ☐ | ☐ |
+| E040 | Börjar annorlunda, engelska | 80 | ☐ | ☐ |
+| E041 | Börjar annorlunda, engelska | 80 | ☐ | ☐ |
+| E042 | Börjar annorlunda, engelska | 80 | ☐ | ☐ |
+| E043 | Börjar annorlunda, engelska | 80 | ☐ | ☐ |
+| E044 | Börjar annorlunda, engelska | 45 | ☐ | ☐ |
+| E045 | Sätt ihop ord, svenska | 80 | ☐ | ☐ |
+| E046 | Sätt ihop ord, svenska | 80 | ☐ | ☐ |
+| E047 | Sätt ihop ord, svenska | 80 | ☐ | ☐ |
+| E048 | Sätt ihop ord, svenska | 10 | ☐ | ☐ |
+| E049 | Sätt ihop ord, engelska | 80 | ☐ | ☐ |
+| E050 | Sätt ihop ord, engelska | 70 | ☐ | ☐ |
+| E051 | Ta bort en del, svenska | 80 | ☐ | ☐ |
+| E052 | Ta bort en del, svenska | 80 | ☐ | ☐ |
+| E053 | Ta bort en del, svenska | 80 | ☐ | ☐ |
+| E054 | Ta bort en del, svenska | 80 | ☐ | ☐ |
+| E055 | Ta bort en del, svenska | 80 | ☐ | ☐ |
+| E056 | Ta bort en del, svenska | 80 | ☐ | ☐ |
+| E057 | Ta bort en del, svenska | 28 | ☐ | ☐ |
+| E058 | Ta bort en del, engelska | 80 | ☐ | ☐ |
+| E059 | Ta bort en del, engelska | 80 | ☐ | ☐ |
+| E060 | Ta bort en del, engelska | 80 | ☐ | ☐ |
+| E061 | Ta bort en del, engelska | 1 | ☐ | ☐ |
+| E062 | Hitta bokstaven, svenska | 80 | ☐ | ☐ |
+| E063 | Hitta bokstaven, svenska | 80 | ☐ | ☐ |
+| E064 | Hitta bokstaven, svenska | 80 | ☐ | ☐ |
+| E065 | Hitta bokstaven, svenska | 80 | ☐ | ☐ |
+| E066 | Hitta bokstaven, svenska | 80 | ☐ | ☐ |
+| E067 | Hitta bokstaven, svenska | 31 | ☐ | ☐ |
+| E068 | Hitta bokstaven, engelska | 80 | ☐ | ☐ |
+| E069 | Hitta bokstaven, engelska | 80 | ☐ | ☐ |
+| E070 | Hitta bokstaven, engelska | 80 | ☐ | ☐ |
+| E071 | Hitta bokstaven, engelska | 77 | ☐ | ☐ |
+| E072 | Läs ordet, svenska | 80 | ☐ | ☐ |
+| E073 | Läs ordet, svenska | 80 | ☐ | ☐ |
+| E074 | Läs ordet, svenska | 80 | ☐ | ☐ |
+| E075 | Läs ordet, svenska | 5 | ☐ | ☐ |
+| E076 | Läs ordet, engelska | 80 | ☐ | ☐ |
+| E077 | Läs ordet, engelska | 75 | ☐ | ☐ |
+| E078 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
+| E079 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
+| E080 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
+| E081 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
+| E082 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
+| E083 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
+| E084 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
+| E085 | Klappa stavelser, svenska | 75 | ☐ | ☐ |
+| E086 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
+| E087 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
+| E088 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
+| E089 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
+| E090 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
+| E091 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
+| E092 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
+| E093 | Klappa stavelser, engelska | 75 | ☐ | ☐ |
+| E094 | Räkna ord, svenska | 80 | ☐ | ☐ |
+| E095 | Räkna ord, svenska | 80 | ☐ | ☐ |
+| E096 | Räkna ord, svenska | 80 | ☐ | ☐ |
+| E097 | Räkna ord, svenska | 80 | ☐ | ☐ |
+| E098 | Räkna ord, svenska | 80 | ☐ | ☐ |
+| E099 | Räkna ord, svenska | 80 | ☐ | ☐ |
+| E100 | Räkna ord, svenska | 80 | ☐ | ☐ |
+| E101 | Räkna ord, svenska | 72 | ☐ | ☐ |
+| E102 | Räkna ord, engelska | 80 | ☐ | ☐ |
+| E103 | Räkna ord, engelska | 80 | ☐ | ☐ |
+| E104 | Räkna ord, engelska | 80 | ☐ | ☐ |
+| E105 | Räkna ord, engelska | 80 | ☐ | ☐ |
+| E106 | Räkna ord, engelska | 80 | ☐ | ☐ |
+| E107 | Räkna ord, engelska | 80 | ☐ | ☐ |
+| E108 | Räkna ord, engelska | 80 | ☐ | ☐ |
+| E109 | Räkna ord, engelska | 72 | ☐ | ☐ |
+| E110 | Blomkampen för nybörjare, svenska | 80 | ☐ | ☐ |
+| E111 | Blomkampen för nybörjare, svenska | 70 | ☐ | ☐ |
+| E112 | Blomkampen för nybörjare, engelska | 80 | ☐ | ☐ |
+| E113 | Blomkampen för nybörjare, engelska | 70 | ☐ | ☐ |
+
 ### Arbetsordning för Claude (Joakim 29 december kl. 15.31–15.37)
 
 **Joakim kl. 17.45: Claude bygger bara mot det svensk-engelska läget.** Allt nytt byggs, testas och mäts i den versionen. Det gäller också när spelet byggs ut: nya språk läggs till i det svensk-engelska läget och utgår från det. De gamla språkdelarna byggs det inte vidare på. ChatGPT:s texter till nya språk sparas till dess, och ingen kod görs för dem nu.
 
 **Regel för röst:** allt som läses upp på svenska och engelska ska ha röst från Azure (Sofie och Sonia), inom budgeten. Undantag är bara det Joakim har sagt ska behålla gratisrösten: bokstäverna i Hitta bokstaven och handalfabetet. **När en ledtråd eller annan text ändras ska den nya texten alltid spelas in på nytt.** Tills den är inspelad läser enhetens röst rätt text, och en gammal inspelning spelas aldrig till en ny text.
 
-- [ ] **1. Rösterna klara (#993).** 255 färdiga inspelningar kopplas in och 2 281 nya beställs (180 661 tecken). Därefter kopplas de in och räknas på nytt. Målet är 100 % av de synliga ledtrådarna före 5 januari.
+- [x] **1. Rösterna klara (29 december kl. 23.45): alla texter som läses upp på svenska och engelska är inspelade.** Tidigare: 255 färdiga inspelningar kopplas in och 2 281 nya beställs (180 661 tecken). Därefter kopplas de in och räknas på nytt. Målet är 100 % av de synliga ledtrådarna före 5 januari.
 - [x] **2. Förklaringsrutorna (#989), nio teckenkort (#990) och Hitta bokstaven (#991).**
-- [ ] **3. O02, tolv fler förklaringar, och uttrycken U01–U04:** byggda (#1000), testas. Spelas in när de är inlagda.
+- [x] **3. O02, tolv fler förklaringar, och uttrycken U01–U04:** inlagda (#1000) och inspelade.
 - [ ] **4. Teckenbilderna:** 41 kort av T04–T13 är inlagda (#999). Kvar: T14 (HJÄLP, GRÖN, LILA) och Ö.
-- [ ] **Joakim kl. 20.46: behåll bara de enkla tecknen.** 30 visas, 27 väntar i `src/content/clearSigns.ts` och tas fram när bilden är godkänd.
+- [ ] **Joakim kl. 20.46: behåll bara de enkla tecknen.** **Kl. 23.34: hellre 20 riktigt bra än några svaga.** 21 visas, 36 väntar i `src/content/clearSigns.ts` och tas fram när bilden är godkänd.
 - [ ] **Vanliga tecken tas sist (Joakim kl. 19.52).** De behöver en runda till. Allt enklare görs först. Inga nya eller ändrade teckenkort läggs in förrän han har svarat på förslagen. T15 (KOMPIS) ritas men läggs inte in.
 - [x] **5. Gör spelet mer kompakt (#995, inlagt 18.27).** 438 äldre bilder i PNG (153 MB) sparas om till cirka 16 MB med samma utseende. Silhuetterna är 111 MB av dem. **Joakims ja kl. 17.56 (#995).** Babblarnas bilder och de två kartorna tas bort, de ska inte vara med. Redan gjort: ungefär fyra inspelningar i varje ljudfil.
 - [ ] **6. Färre och snabbare tester**, så att GitHub kan stängas utan stora kostnader.
@@ -250,33 +433,33 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | M07 | 🏃 Handlingar, 🏠 Hemma | 40 ord x 3 språk, 33 saknas | ☑ | ☐ |
 | M08 | 🏠 Hemma, 🎉 Högtider | 40 ord x 3 språk, 66 saknas | ☑ | ☐ |
 | M09 | 🎉 Högtider, 👗 Kläder | 40 ord x 3 språk, 1 saknas | ☑ | ☐ |
-| M10 | 👗 Kläder, 👋 Kroppen | 40 ord x 3 språk, 3 saknas | ☐ | ☐ |
-| M11 | 👋 Kroppen, 😊 Känslor, 🎯 Saker | 40 ord x 3 språk, 7 saknas | ☐ | ☐ |
-| M12 | 🎯 Saker | 40 ord x 3 språk, 0 saknas | ☐ | ☐ |
-| M13 | 🎯 Saker, 🏫 Skola | 40 ord x 3 språk, 54 saknas | ☐ | ☐ |
-| M14 | 🏫 Skola | 40 ord x 3 språk, 36 saknas | ☐ | ☐ |
-| M15 | 🏫 Skola, 🏅 Sport | 40 ord x 3 språk, 18 saknas | ☐ | ☐ |
-| M16 | 🏅 Sport, 💼 Yrken, Räkna – talord | 40 ord x 3 språk, 0 saknas | ☐ | ☐ |
-| M17 | Räkna – talord, Hundra, tusen och en miljon, Ordningstal, Tiotal, 🌿 Natur | 40 ord x 3 språk, 0 saknas | ☐ | ☐ |
-| M18 | 🌿 Natur | 40 ord x 3 språk, 3 saknas | ☐ | ☐ |
-| M19 | 🌿 Natur, Människor, Egenskaper | 26 ord x 3 språk, 78 saknas | ☐ | ☐ |
-| V01 | 50 vanliga uttryck och förklaringsrutorna (O01 och O02) | 3 språk | ☐ | ☐ |
-| V02 | Blomkampen för nybörjare: spegla N01–N06 (svenska och engelska), ord, lätta ledtrådar och svarsval | 3 språk | ☐ | ☐ |
-| S1-ES | Räkna ord och Klappa stavelser | högst 250 per övning | ☐ | ☐ |
-| S1-FR | Räkna ord och Klappa stavelser | högst 250 per övning | ☐ | ☐ |
-| S1-SR | Räkna ord och Klappa stavelser | högst 250 per övning | ☐ | ☐ |
-| S2-ES | Hitta rim och Sista ljudet | högst 125 per övning | ☐ | ☐ |
-| S2-FR | Hitta rim och Sista ljudet | högst 125 per övning | ☐ | ☐ |
-| S2-SR | Hitta rim och Sista ljudet | högst 125 per övning | ☐ | ☐ |
-| S3-ES | Första ljudet och Börjar annorlunda | högst 125 per övning | ☐ | ☐ |
-| S3-FR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☐ | ☐ |
-| S3-SR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☐ | ☐ |
-| S4-ES | Hitta bokstaven och Läs ordet | högst 100 per övning | ☐ | ☐ |
-| S4-FR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☐ | ☐ |
-| S4-SR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☐ | ☐ |
-| S5-ES | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☐ | ☐ |
-| S5-FR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☐ | ☐ |
-| S5-SR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☐ | ☐ |
+| M10 | 👗 Kläder, 👋 Kroppen | 40 ord x 3 språk, 3 saknas | ☑ | ☐ |
+| M11 | 👋 Kroppen, 😊 Känslor, 🎯 Saker | 40 ord x 3 språk, 7 saknas | ☑ | ☐ |
+| M12 | 🎯 Saker | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
+| M13 | 🎯 Saker, 🏫 Skola | 40 ord x 3 språk, 54 saknas | ☑ | ☐ |
+| M14 | 🏫 Skola | 40 ord x 3 språk, 36 saknas | ☑ | ☐ |
+| M15 | 🏫 Skola, 🏅 Sport | 40 ord x 3 språk, 18 saknas | ☑ | ☐ |
+| M16 | 🏅 Sport, 💼 Yrken, Räkna – talord | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
+| M17 | Räkna – talord, Hundra, tusen och en miljon, Ordningstal, Tiotal, 🌿 Natur | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
+| M18 | 🌿 Natur | 40 ord x 3 språk, 3 saknas | ☑ | ☐ |
+| M19 | 🌿 Natur, Människor, Egenskaper | 26 ord x 3 språk, 78 saknas | ☑ | ☐ |
+| V01 | 50 vanliga uttryck och förklaringsrutorna (O01 och O02) | 3 språk | ☑ | ☐ |
+| V02 | Blomkampen för nybörjare: spegla N01–N06 (svenska och engelska), ord, lätta ledtrådar och svarsval | 3 språk | ☑ | ☐ |
+| S1-ES | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☐ |
+| S1-FR | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☐ |
+| S1-SR | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☐ |
+| S2-ES | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☐ |
+| S2-FR | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☐ |
+| S2-SR | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☐ |
+| S3-ES | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☐ |
+| S3-FR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☐ |
+| S3-SR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☐ |
+| S4-ES | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☐ |
+| S4-FR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☐ |
+| S4-SR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☐ |
+| S5-ES | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
+| S5-FR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
+| S5-SR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
 | S6-ES | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☐ | ☐ |
 | S6-FR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☐ | ☐ |
 | S6-SR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☐ | ☐ |
