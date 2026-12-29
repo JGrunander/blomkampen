@@ -113,6 +113,22 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 
 - [ ] **Bokstävernas röst i Hitta bokstaven och handalfabetet.** Gratisrösten i telefonen och datorn är bra men inte perfekt. Allt annat görs klart först. Claude provar sedan inspelade bokstavsnamn och Joakim lyssnar innan något byts.
 
+### Så speglas svenskan och engelskan (Joakim 29 december kl. 15.17)
+
+**Grundregel:** svenskan och engelskan är förlagan för innehållet. Varje nytt språk får samma kategorier, ord, lägen, nivåer och bilder, men följer sina egna regler för språket.
+
+| Speglas rakt av | Anpassas efter språket |
+|---|---|
+| Kategorier, ordlista, bilder, effektljud, lägen, nivåer, uttryckens betydelse | Ledtrådarnas formulering, artiklar, böjning, bokstäver och accenter |
+| Uppgiftstyper i Språklekar | Rim, stavelser, första och sista ljud, sammansatta ord, grammatik |
+
+**Claude, i januari:**
+
+- [ ] Bygg speglingen i spelet: ett språk visar bara det som finns i förlagan, och resten sparas dolt.
+- [ ] En kontroll per språk som visar vad som saknas mot svenskan och engelskan.
+- [ ] Kontrollera ChatGPT:s paket och lägg in dem bakom en provlänk, ett språk i taget: spanska, franska, serbiska.
+- [ ] Ljudprov och inspelning när den språkkunniga har godkänt.
+
 ### Röster till spanska, franska och serbiska (Joakim 29 december kl. 15.14)
 
 Tre röster, en per språk, som bygger på samma logik för tempo och artikulation som Sofie och Sonia. Gratisrösten i enheten läser tills de är valda. **Ingen storskalig inspelning i Azure förrän en språkkunnig i språket har godkänt rösten.**
