@@ -31,7 +31,6 @@ import { ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, Volume2, Volum
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
-import BabblarnaCharacter from "./BabblarnaCharacter";
 import SignLanguageCharacter from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
 import { motion, AnimatePresence } from "framer-motion";
@@ -1871,7 +1870,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
           )}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className={`flower-row ${isSignCategory ? "sign-flower-row" : ""} relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none`}>
-            <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={(!gameOver || tabletSignLayout) && isCurrentWordSpecial} />
             {tabletSignLayout && <div className="sign-tablet-answer">
               <span className="sign-tablet-answer-label">{partOfSpeechLabel(currentWord.partOfSpeech,uiLanguage) || gameText(uiLanguage,"Bokstav","Letter","Слово")}</span>
