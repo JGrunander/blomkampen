@@ -7,6 +7,7 @@ import {useClueTitleWidth} from '@/hooks/useClueTitleWidth';
 import { useGameScreenFit } from '@/hooks/useGameScreenFit';
 import {renderLyricGap} from '@/utils/lyricGap';
 import { buildingMedia, commonSignTheme, commonSignThemes } from '@/content/media';
+import { isWaitingSign } from '@/content/clearSigns';
 import { WORD_LEVELS, selectedWordLevels, gameplayWordLevel, wordLevelLabels, type WordLevel, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {readSharedSignSettings, sharedSelection} from '@/utils/categorySharing';
@@ -1147,7 +1148,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
     (wordFilter.categoryKey === signCommon.categoryKey ||
       wordFilter.categoryKey === 'id:legacy-5465636b656e737072c3a56b2056616e6c696761');
   const availableSignThemes = commonSignsSelected
-    ? new Set(availableWords(language).filter(word => word.exerciseType === 'swedish-sign').map(word => commonSignTheme(word.word)))
+    // A theme needs a few signs to choose between.
+    ? new Set(commonSignThemes.filter(theme => availableWords(language).filter(word => word.exerciseType === 'swedish-sign' && !isWaitingSign(word) && commonSignTheme(word.word) === theme).length > 2))
     : null;
 
   // Handle word filter change
