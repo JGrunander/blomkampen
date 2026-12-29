@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "paket": "S5-SR",
+  "sprak": "sr-Cyrl",
+  "underlag": [
+    {
+      "path": "docs/blomkampen/paket/S-SR-ovningar.json",
+      "ref": "584a8a815e88fa46d1fe0841292d6bfc68078712",
+      "blob": "bc6995d4cea6336a8f7f58f650a86dbc98c190c0"
+    },
+    {
+      "path": "docs/blomkampen/paket/SA-SER-DET-UT-IDAG-sv-en.json",
+      "ref": "584a8a815e88fa46d1fe0841292d6bfc68078712",
+      "blob": "6c816ac108b77e5789be33a07bcb313450c9dce2"
+    },
+    {
+      "path": "src/content/serbianListeningPath.ts",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "0732aa0c783cbf2d17e133b0020fda1660f1910c"
+    },
+    {
+      "path": "src/content/serbianOralChallenges.ts",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "255b6c1a08f3331645b7aa72a13d530627801155"
+    },
+    {
+      "path": "src/content/soundPlay/sr.json",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "865456f3029b001d6cede7714f2d9846153c9565"
+    },
+    {
+      "path": "src/content/soundPlay/activities.json",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "f907ea08e3a7386b5f7e74f625c12c15b1592d49"
+    },
+    {
+      "path": "src/content/playableSoundRounds.ts",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "4cb795e474f1680deb17eff161c076dffbf3a1d5"
+    },
+    {
+      "path": "src/content/approvedSoundPlayBanks.ts",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "5119004782af3e5d365fbd741c0b42e46794e2cf"
+    }
+  ],
+  "antal": {
+    "compounds": 2,
+    "removePart": 0
+  },
+  "compounds": [
+    {
+      "id": "S5-SR-compounds-001",
+      "fraga": "Коју реч добијаш када спојиш „ауто“ и „пут“?",
+      "delar": [
+        "ауто",
+        "пут"
+      ],
+      "svar": "аутопут",
+      "val": [
+        "аутопут",
+        "мачка",
+        "риба"
+      ],
+      "bilder": {
+        "аутопут": "🛣",
+        "мачка": "🐈",
+        "риба": "🐟"
+      },
+      "forklaring": "Када спојиш „ауто“ и „пут“, добијаш реч „аутопут“."
+    },
+    {
+      "id": "S5-SR-compounds-002",
+      "fraga": "Коју реч добијаш када спојиш „фото“ и „апарат“?",
+      "delar": [
+        "фото",
+        "апарат"
+      ],
+      "svar": "фотоапарат",
+      "val": [
+        "пас",
+        "воз",
+        "фотоапарат"
+      ],
+      "bilder": {
+        "пас": "🐕",
+        "воз": "🚆",
+        "фотоапарат": "📷"
+      },
+      "forklaring": "Када спојиш „фото“ и „апарат“, добијаш реч „фотоапарат“."
+    }
+  ],
+  "removePart": [],
+  "osakra": [
+    "Två bildbelagda ord med genomskinliga, direkt sammanfogade delar. 73 av max 75 sammansättningar och alla 75 nya Ta bort en del-uppgifter är ej fyllda: befintliga bildord ger inte nya säkra direkt delbara ord med bild på den kvarvarande delen. Befintliga 12 removePart återupprepas inte.",
+    "Exempel: мишоловка får inte delas som миш + оловка (mus + blyertspenna); det är en falsk betydelseanalys. носорог, кишобран och flera andra har fogevokal eller stamändring och passar inte exakt delborttagning. видео игра, видео камера och супер херој är märkningar med mellanrum i bildbanken men en annan sammanskrivning i befintliga övningar; håll tills rätt ord–bild-mappning verifierats.",
+    "Modersmålsgranskning och bildkoppling i svensk-engelska läget återstår. Inga nya bilder eller ljud."
+  ],
+  "notering": "Serbiska kyrilliska sammansättningar, inte översättningar. Tom removePart-lista är avsiktlig. Inga kodändringar."
+}
