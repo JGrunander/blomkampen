@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "paket": "T10",
+  "status": "granskningsutkast-sju-nya-tecken",
+  "kalla": "Svenskt teckenspråkslexikon, Stockholms universitet – egna formbeskrivningar; illustrationer framtagna från projektets karaktärsmallar, inga lexikonbilder kopierade.",
+  "modellbilder": [
+    "src/assets/teckensprak/tack-trimmad.png",
+    "public/sign-language/words/delfin.webp"
+  ],
+  "tecken": [
+    {
+      "ord": "MAMMA",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00188",
+      "film": "ej sedd",
+      "hint": "Hon är din kvinnliga förälder.",
+      "vagueHint": "Många firar henne på mors dag.",
+      "formbeskrivning": "En flat högerhand pekar åt tecknarens vänster med handflatan mot bröstet. Handen förs upp till hakan och vrids framåt på vägen.",
+      "steg": [
+        {
+          "fil": "mamma-1.png",
+          "visar": "Flat högerhand mot övre bröstet.",
+          "rorelse": {
+            "riktning": "uppåt mot hakan, samtidig framåtvridning",
+            "form": "rak förflyttning med vridning",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "mamma-2.png",
+          "visar": "Flata handen mot hakan med handflatan vänd framåt.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "00188 omfattar bröst till haka och visar rörelsen tydligt. Kontrollera exakt kontakt på hakan och rotation."
+    },
+    {
+      "ord": "PAPPA",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/02557",
+      "film": "ej sedd",
+      "hint": "Han är din manliga förälder.",
+      "vagueHint": "Många firar honom på fars dag.",
+      "formbeskrivning": "Höger pekfinger hålls horisontellt åt tecknarens vänster, handflatan nedåt. Fingret nuddar pannan och därefter hakan.",
+      "steg": [
+        {
+          "fil": "pappa-1.png",
+          "visar": "Höger pekfinger vid pannan.",
+          "rorelse": {
+            "riktning": "nedåt från pannan till hakan med ny kontakt",
+            "form": "rak",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "pappa-2.png",
+          "visar": "Samma pekfinger har förts ner till hakan.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Kontrollera att samma orientering hålls i båda lägena."
+    },
+    {
+      "ord": "BARN",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/06020",
+      "film": "ej sedd",
+      "hint": "En människa som ännu inte är vuxen.",
+      "vagueHint": "Du är en sådan tills du fyller arton.",
+      "formbeskrivning": "Höger flat hand riktas fram med handflatan nedåt och förs en kort sträcka nedåt.",
+      "steg": [
+        {
+          "fil": "barn-1.png",
+          "visar": "Öppen flat hand på midjehöjd, riktad framåt.",
+          "rorelse": {
+            "riktning": "kort rakt nedåt",
+            "form": "rak",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "barn-2.png",
+          "visar": "Handen i ett något lägre läge, samma flata handform.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Valt 06020 eftersom ordet är i singular. 00257 med sidoförflyttning och upprepningar används också för barn. Kontrollera handens riktning och rörelselängd."
+    },
+    {
+      "ord": "KOMPIS",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/02531",
+      "film": "ej sedd",
+      "hint": "En person som du tycker om att vara med.",
+      "vagueHint": "Ni leker ofta tillsammans på rasten.",
+      "formbeskrivning": "Båda händer är tumhänder. Vänster hand pekar åt egen höger med handflatan inåt, höger riktas fram med handflatan nedåt. Händerna möts och vrids sedan från varandra.",
+      "steg": [
+        {
+          "fil": "kompis-1.png",
+          "visar": "Två tumhänder i kontakt framför bröstet.",
+          "rorelse": {
+            "riktning": "vrid händerna från varandra åt var sin sida",
+            "form": "böjd vridning",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "kompis-2.png",
+          "visar": "Samma två tumhänder vridna från varandra.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Kontrollera tumkontakt och vinkel mellan händernas vridningar."
+    },
+    {
+      "ord": "HUND",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00222",
+      "film": "ej sedd",
+      "hint": "Ett djur som skäller och viftar på svansen.",
+      "vagueHint": "Den vill gärna följa med ut och nosa.",
+      "formbeskrivning": "Höger flat hand pekar nedåt med handflatan in mot kroppen och klappar upprepat mot benets utsida.",
+      "steg": [
+        {
+          "fil": "hund-1.png",
+          "visar": "Högerhand mot högra låret, rak och nedåtriktad.",
+          "rorelse": {
+            "riktning": "mot lårets utsida och ut igen",
+            "form": "rak",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "hund-2.png",
+          "visar": "Handen något från högra låret; samma riktning och form.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Den vanliga 00222-varianten. Något vidare utsnitt och mörka byxor behövs för att visa benets kontaktpunkt."
+    },
+    {
+      "ord": "KATT",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00344",
+      "film": "ej sedd",
+      "hint": "Ett husdjur som jamar och spinner.",
+      "vagueHint": "Den smyger gärna på möss och fåglar.",
+      "formbeskrivning": "Vänster flat hand hålls framåt med handflatan nedåt. Höger flat hand riktas åt egen vänster och ligger med handflatan nedåt ovanpå vänster handen. Högerhanden stryks upprepat in mot kroppen med kvarvarande kontakt.",
+      "steg": [
+        {
+          "fil": "katt-1.png",
+          "visar": "Höger hand ligger ovanpå den nedåtvända vänsterhanden.",
+          "rorelse": {
+            "riktning": "inåt mot tecknarens kropp över vänsterhanden",
+            "form": "rak",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "katt-2.png",
+          "visar": "Höger hand närmare vänster handled, fortfarande med kontakt.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Kontrollera högerhandens vänsterriktning samt kontakt under hela strykningen."
+    },
+    {
+      "ord": "HÄST",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/04399",
+      "film": "ej sedd",
+      "hint": "Ett stort djur med man som du kan rida på.",
+      "vagueHint": "Den kan galoppera över en äng.",
+      "formbeskrivning": "Höger dubbelkrok hålls upp med handflatan framåt. Pek- och långfingrar böjs till två krokar, övriga fingrar är böjda. Handen slås framåt flera gånger.",
+      "steg": [
+        {
+          "fil": "hast-1.png",
+          "visar": "Dubbelkroken i höjd med höger axel, handflatan framåt.",
+          "rorelse": {
+            "riktning": "kort framåt med återgående hand och upprepning",
+            "form": "böjt handledsslag",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "hast-2.png",
+          "visar": "Samma hand något framför kroppen efter framåtslaget.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Kontrollera dubbelkrokens två ledvinklar och att inga andra fingrar sträcks upp."
+    }
+  ],
+  "osakra": [],
+  "bildformat": {
+    "leverans": "1024 x 1024 PNG, indexerad 256-färgspalett, under 700 kB; originalpaneler på 887 x 887 omskalade",
+    "oversikt": "T10-oversikt.png",
+    "sha256": {
+      "T10-oversikt.png": "d22695a7d76e5706311a8dab3f46a40a88c24cd822813acc1124f01df84f22d3",
+      "barn-1.png": "7cab504dd2b9fb8d98a86fb19e166edcb6159d1b15a22ce7fcdd5f2365d0b8d9",
+      "barn-2.png": "9adbbe8c77ba2954fff3e1c212c78bfc025ddf4e278de2adfe384f7f33f877be",
+      "hast-1.png": "56783d927158422b721c252161bd970cabe5cafa7b0a649767537d4f1e97ec6b",
+      "hast-2.png": "8f0e6bfcc36bcf0578d823a06812ce32dbadc7de541fce8200a85177ad93c589",
+      "hund-1.png": "d3dd7bd4ac32eeb29922e5643e861695fb1e7947385a31a97422a3141a977828",
+      "hund-2.png": "7d618b561e124e20538ab18ca3adc43b898f7b4918454e2dd5ec25943e73a44e",
+      "katt-1.png": "5d1f3a58774aa999ab1339753c752e7d2b2fc6f53fd18caede8a4705e58723ac",
+      "katt-2.png": "304b2952293c9d7c051eccee9a6e552c92781428afc93acd42e6b701fe0a1e5c",
+      "kompis-1.png": "eb6ddb19b9eed53a5d2ac52897fa11ba5ade239d3939aaa71c89d7e81ae39dce",
+      "kompis-2.png": "83eadc35c56e2cbb24adb9fabf8385ab46981ec7d8f09dbbedd15faad9aca1ef",
+      "mamma-1.png": "5d7bc0194e0e0f953171618f6c0fcc3c583c929d2b19128b79fc69864b1fb795",
+      "mamma-2.png": "37c1cc1a82338ad4fce3661bba3a6d015f2063c6abb2b9f8cd6f7a690ea2f73c",
+      "pappa-1.png": "15754f3a43bf75c9582bb844209a0ca0f841792fc84cbf32ca04689b16f16e41",
+      "pappa-2.png": "f253150958f0b785b8713a6c5cee2a4e050580df5f2dd58a2c8503303922baa4"
+    },
+    "filstorlekByte": {
+      "T10-oversikt.png": 170675,
+      "barn-1.png": 171322,
+      "barn-2.png": 172572,
+      "hast-1.png": 178103,
+      "hast-2.png": 175008,
+      "hund-1.png": 179767,
+      "hund-2.png": 185292,
+      "katt-1.png": 172478,
+      "katt-2.png": 175064,
+      "kompis-1.png": 166400,
+      "kompis-2.png": 161855,
+      "mamma-1.png": 172505,
+      "mamma-2.png": 167610,
+      "pappa-1.png": 177849,
+      "pappa-2.png": 178770
+    }
+  },
+  "notering": "Nya tecken: svensk lätt hint och vag vagueHint. Granskningsunderlag, ej spelklart. Inga pilar, nummer eller text i separata steg; översikt har etiketter. Alla tecken måste jämföras med lexikonets film innan Joakim godkänner och Claude lägger in dem. Hund kräver större utsnitt för kontakt med låret."
+}
