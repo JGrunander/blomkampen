@@ -4,6 +4,10 @@ import type { ContentLanguage } from "./validation";
 // "Vanliga uttryck" (owner's yes 27 December 2026): phrases that people use every day. The child
 // hears one and chooses its picture. Only by its own choice, never in mixed or random exercises.
 export type ExpressionLanguage = "sv" | "en";
+/** The language that explains the phrase. It is never the language of the phrases, so with two languages it is the other one. */
+export const expressionLanguages: readonly ExpressionLanguage[] = ["sv", "en"];
+export const expressionAnswerLanguage = (phrases: ExpressionLanguage, chosen?: string): ExpressionLanguage =>
+  expressionLanguages.find(language => language === chosen && language !== phrases) ?? expressionLanguages.find(language => language !== phrases)!;
 export type ExpressionGroup = "polite" | "help" | "feel" | "play";
 export type Expression = { readonly id: string; readonly group: ExpressionGroup } & Readonly<Record<ExpressionLanguage, string>>;
 

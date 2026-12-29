@@ -2233,6 +2233,12 @@ button[data-undo-glow="true"] > svg {
   .word-game-shell .menu-row > .language-flag-selector .clue-language-symbol {
     display: none;
   }
+  /* Vanliga uttryck: the meaning has a flag alone, so the row has room for Ord på on one line. */
+  .word-game-shell .menu-row:has(> [data-flag-only]) > .language-flag-selector > button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
 }
 
 /* Upright phones: reserve the lower controls and let the clue and flower scroll
