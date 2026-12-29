@@ -20,7 +20,7 @@
 
 **Så lite övervakning som möjligt (Joakim 27 december kl. 00.58):** kedjan övervakar sig själv. Granskningen 08.42 och 19.42 kontrollerar klockan, köerna, det publicerade spelet och testerna, rättar det den får och tar tillbaka ett övningspaket som gör spelet rött. Joakim hör bara av den när han behövs. Ett rött eller felaktigt paket får aldrig stoppa de andra.
 
-**ChatGPT-abonnemanget förnyas 5 januari 2027.** Före dess görs i ChatGPT, i den här ordningen: 1) alla bilder (191–197, 58–190), 2) T01 och F00, 3) ledtrådar B002–086 och N01–06, 4) övningar S/E. Allt lämnas senast 3 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
+**ChatGPT-abonnemanget förnyas 5 januari 2027.** Bilderna, filmtexterna, ledtrådarna och övningarna som stod här är lämnade. Kvar är bara teckenbilderna T01–T12 och uttrycken U01–U04 här nedanför. Allt lämnas senast 3 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
 
 Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
@@ -37,6 +37,13 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 **Joakims beställning 29 december kl. 10.38 och 10.44:** de vanliga tecknen görs klara i den modell som redan är bestämd. **TACK** är mallen för två bilder och **DELFIN** för tre. Först ritas de 37 andra tecknen som redan finns i spelet om (T01–T08). Sedan kommer 21 nya (T10–T12).
 
 **Mallbilder:** `src/assets/teckensprak/tack-trimmad.png` och `public/sign-language/words/delfin.webp` på `main`. Så ser de ut i spelet: `docs/blomkampen/tecken/modell-telefon.png` och `modell-dator.png` på den här grenen. Regler: `docs/teckenkort-tre-steg.md`.
+
+**Läs detta först, så att inget blandas ihop:**
+
+- **T01 betyder här teckenbilderna FISK, HAV och BLÄCKFISK.** Filmtexterna som också hette T01 (beställda 27 december) är klara och ska inte göras om.
+- `docs/teckenkort-tre-steg.md` beskriver hur **spelet** visar det färdiga kortet. Breda bilder, siffror, pilar mellan stegen, ram, förstoringsglas och mobilfiler gör Claude. Du lämnar bara en ren kvadratisk bild per steg.
+- Öppna båda mallbilderna och använd dem som bildreferens varje gång du ritar, inte bara för det första tecknet. Lägg varje ny bild bredvid mallen innan du sparar: samma ansikte, hår, tröja, linjer, färger och storlek.
+- Kan du inte se filmen i lexikonet: gå efter formbeskrivningen och skriv `film: ej sedd` i JSON-filen. Claude jämför varje tecken med lexikonet innan Joakim tittar.
 
 **Så ska varje bild vara**
 
