@@ -32,6 +32,20 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 | **Claude** | 145 omskrivna ledtrådar (C10). Röst till Nybörjare (#950). Röst till resten av ledtrådarna. Ljuda ihop: svenska har 14 av 50 |
 | **Joakim** | Lyssna på provet med bokstavsljud. Lyssna på raketen i Vad är det som låter? Den är i spelet |
 
+### Arbetsordning för Claude (Joakim 29 december kl. 15.31–15.37)
+
+**Regel för röst:** allt som läses upp på svenska och engelska ska ha röst från Azure (Sofie och Sonia), inom budgeten. Undantag är bara det Joakim har sagt ska behålla gratisrösten: bokstäverna i Hitta bokstaven och handalfabetet. **När en ledtråd eller annan text ändras ska den nya texten alltid spelas in på nytt.** Tills den är inspelad läser enhetens röst rätt text, och en gammal inspelning spelas aldrig till en ny text.
+
+- [ ] **1. Rösterna klara (#993).** 255 färdiga inspelningar kopplas in och 2 281 nya beställs (180 661 tecken). Därefter kopplas de in och räknas på nytt. Målet är 100 % av de synliga ledtrådarna före 5 januari.
+- [ ] **2. Förklaringsrutorna (#989), nio teckenkort (#990) och Hitta bokstaven (#991).**
+- [ ] **3. O02, tolv fler förklaringar:** bygg, visa Joakim, spela in.
+- [ ] **4. Teckenbilderna T04–T13 och uttrycken U01–U04:** kontrollera, visa Joakim, lägg in.
+- [ ] **5. Gör spelet mer kompakt.** 438 äldre bilder i PNG (153 MB) sparas om till cirka 16 MB med samma utseende. Silhuetterna är 111 MB av dem. Visa före och efter för Joakim innan det går in. Redan gjort: ungefär fyra inspelningar i varje ljudfil.
+- [ ] **6. Färre och snabbare tester**, så att GitHub kan stängas utan stora kostnader.
+- [ ] **7. Spegling till spanska, franska och serbiska.**
+
+Klart: det ljusa hålet i drag och släpp i handalfabetet är i spelet sedan 14.44 (#984).
+
 ### Till ChatGPT (29 december kl. 10.55): Vanliga tecken i den bestämda modellen
 
 **Joakims beställning 29 december kl. 10.38 och 10.44:** de vanliga tecknen görs klara i den modell som redan är bestämd. **TACK** är mallen för två bilder och **DELFIN** för tre. Först ritas de 37 andra tecknen som redan finns i spelet om (T01–T08). Sedan kommer 21 nya (T10–T12).
