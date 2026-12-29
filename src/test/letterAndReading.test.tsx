@@ -71,13 +71,17 @@ describe("on the screen", () => {
     await act(async () => { vi.advanceTimersByTime(3000); });
     expect(said()).not.toContain(word);
   });
-  it("shows big and small letters, and no play button before the letter sounds are recorded", async () => {
+  it("shows big and small letters, and reads the name of each letter", async () => {
     const { container } = render(<SwedishSoundPlay language="sv" trainingMode="letter" />);
     const cards = [...container.querySelectorAll(".sound-play-letter")].map(card => card.textContent!);
     expect(cards).toHaveLength(3);
     cards.forEach(text => expect(text).toBe(text[1].toLocaleUpperCase("sv") + text[1]));
     expect(container.querySelector(".sound-play-letter-picture img")!.getAttribute("src")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: /^Spela upp/ })).toBeNull();
+    // The voice of the phone or computer reads the letter names, as in the hand alphabet (owner's decision 29 December 2026).
+    const play = screen.getAllByRole("button", { name: /^Spela upp/ });
+    expect(play).toHaveLength(3);
+    await act(async () => { fireEvent.click(play[0]); });
+    expect(said().at(-1)).toBe(cards[0][0]);
     await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Hör ordet" })); });
     expect(said().at(-1)).toMatch(/^Vilken bokstav börjar ordet på\? … \p{L}+/u);
   });
