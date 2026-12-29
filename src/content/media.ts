@@ -257,6 +257,120 @@ export const commonSignCards = [
     "image": "svart.webp",
     "partOfSpeech": "adjective",
     "theme": "Färger"
+  },
+  {
+    "word": "MAMMA",
+    "image": "mamma.webp",
+    "partOfSpeech": "noun",
+    "theme": "Vardag"
+  },
+  {
+    "word": "PAPPA",
+    "image": "pappa.webp",
+    "partOfSpeech": "noun",
+    "theme": "Vardag"
+  },
+  {
+    "word": "BARN",
+    "image": "barn.webp",
+    "partOfSpeech": "noun",
+    "theme": "Vardag"
+  },
+  {
+    "word": "KOMPIS",
+    "image": "kompis.webp",
+    "partOfSpeech": "noun",
+    "theme": "Vardag"
+  },
+  {
+    "word": "HUND",
+    "image": "hund.webp",
+    "partOfSpeech": "noun",
+    "theme": "Djur"
+  },
+  {
+    "word": "KATT",
+    "image": "katt.webp",
+    "partOfSpeech": "noun",
+    "theme": "Djur"
+  },
+  {
+    "word": "HÄST",
+    "image": "hast.webp",
+    "partOfSpeech": "noun",
+    "theme": "Djur"
+  },
+  {
+    "word": "SKOLA",
+    "image": "skola.webp",
+    "partOfSpeech": "noun",
+    "theme": "Vardag"
+  },
+  {
+    "word": "LÄRARE",
+    "image": "larare.webp",
+    "partOfSpeech": "noun",
+    "theme": "Vardag"
+  },
+  {
+    "word": "BOK",
+    "image": "bok.webp",
+    "partOfSpeech": "noun",
+    "theme": "Vardag"
+  },
+  {
+    "word": "HUS",
+    "image": "hus.webp",
+    "partOfSpeech": "noun",
+    "theme": "Vardag"
+  },
+  {
+    "word": "VATTEN",
+    "image": "vatten.webp",
+    "partOfSpeech": "noun",
+    "theme": "Vardag"
+  },
+  {
+    "word": "ÄTA",
+    "image": "ata.webp",
+    "partOfSpeech": "verb",
+    "theme": "Vardag"
+  },
+  {
+    "word": "DRICKA",
+    "image": "dricka.webp",
+    "partOfSpeech": "verb",
+    "theme": "Vardag"
+  },
+  {
+    "word": "SOVA",
+    "image": "sova.webp",
+    "partOfSpeech": "verb",
+    "theme": "Vardag"
+  },
+  {
+    "word": "LEKA",
+    "image": "leka.webp",
+    "partOfSpeech": "verb",
+    "theme": "Vardag"
+  },
+  {
+    "word": "GLAD",
+    "image": "glad.webp",
+    "partOfSpeech": "adjective",
+    "theme": "Vardag"
+  },
+  {
+    "word": "LEDSEN",
+    "image": "ledsen.webp",
+    "partOfSpeech": "adjective",
+    "theme": "Vardag"
+  },
+  {
+    "word": "NEJ",
+    "image": "nej.webp",
+    "partOfSpeech": "interjection",
+    "theme": "Vardag"
   }
 ] as const;
 const signThemesByWord = new Map<string, CommonSignTheme>(commonSignCards.map(card => [card.word, card.theme]));

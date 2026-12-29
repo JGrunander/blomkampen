@@ -33,6 +33,7 @@ it('retains the Swedish answers, alphabet, media and explicit exercise identitie
 });
 
 it('keeps the 33 new common-sign cards Swedish-only until separate localized-clue review',()=>{
- expect(newSwedishSigns).toHaveLength(33);expect(new Set(newSwedishSigns.map(e=>e.conceptId)).size).toBe(33);
+    // 33 at first, and 19 more words on 29 December 2026.
+ expect(newSwedishSigns).toHaveLength(52);expect(new Set(newSwedishSigns.map(e=>e.conceptId)).size).toBe(52);
  for(const e of newSwedishSigns){expect(e.language).toBe('sv');expect(e.exerciseType).toBe('swedish-sign');expect(e.requiredMediaId).toBe('sv-word-sign.'+e.acceptedAnswers[0]);}
 });
