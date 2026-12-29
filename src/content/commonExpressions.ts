@@ -81,7 +81,8 @@ const alike: readonly (readonly string[])[] = [
   ["vad-heter-du", "hur-mar-du", "hej", "hej-da", "valkommen", "ses-i-morgon", "kom-hit"],
   ["mar-bra", "glad", "tycker-om-det", "bra-jobbat", "jag-vet", "klar"], ["gor-ont", "ont-i-magen", "ledsen", "radd", "fryser"],
   ["arg", "sluta", "ledsen", "vill-inte"], ["fa-vatten", "torstig", "hungrig", "ja-tack", "varsagod"],
-  ["ska-vi-leka", "vara-med", "min-tur", "din-tur", "vanta"], ["var-forsiktig", "sluta", "vanta"], ["ingen-fara", "forlat", "ledsen", "hjalpa-mig"],
+  ["ska-vi-leka", "vara-med", "min-tur", "din-tur", "vanta"], ["var-forsiktig", "sluta", "vanta"], ["ingen-fara", "forlat", "ledsen", "hjalpa-mig", "radd"],
+  ["hur-mar-du", "saga-igen", "prata-langsammare", "mar-bra"], ["ska-vi-leka", "kom-hit"], ["vet-inte", "vad-heter-du"],
 ];
 export const mayBeTogether = (a: string, b: string) => a !== b && !alike.some(set => set.includes(a) && set.includes(b));
 

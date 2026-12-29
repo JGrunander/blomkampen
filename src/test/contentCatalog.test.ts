@@ -10,7 +10,7 @@ describe('versioned content',()=>{
   const originalWords=new Set(['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA']);
   for(const l of ['sv','en','sr'] as const)expect(publishedWords(l).filter(w=>w.category.includes('Teckenspråk Vanliga')&&originalWords.has(w.word))).toHaveLength(6);
   // 19 more words were added on 29 December 2026.
-  const later=new Set(['MAMMA','PAPPA','BARN','KOMPIS','HUND','KATT','HÄST','SKOLA','LÄRARE','BOK','HUS','VATTEN','ÄTA','DRICKA','SOVA','LEKA','GLAD','LEDSEN','NEJ']);
+  const later=new Set(['MAMMA','PAPPA','BARN','HJÄLP','HUND','KATT','HÄST','SKOLA','LÄRARE','BOK','HUS','VATTEN','ÄTA','DRICKA','SOVA','LEKA','GLAD','LEDSEN','NEJ']);
   const all=publishedCatalog.entries.filter(e=>e.entryId.startsWith('sv.sign.common.'));
   expect(all).toHaveLength(52);expect(all.filter(e=>later.has(e.displayWord))).toHaveLength(19);
   const additions=all.filter(e=>!later.has(e.displayWord));
