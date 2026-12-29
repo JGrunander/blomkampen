@@ -88,7 +88,7 @@ function addReviewedSwedishPeerEntries(catalogue) {
           && (language === 'en' || peer.hint === clue.hint && peer.vagueHint === clue.vagueHint))));
       // The review of 29 December 2026 may have replaced exactly the clue saved here.
       const read = {...published};
-      for (const clue of round3) if (clue.entryId === entry.entryId && read[clue.field] === clue.previous) read[clue.field] = clue.reviewed;
+      for (const clue of round3) if (clue.entryId === entry.entryId && read[clue.field] === clue.previous && current[clue.field] === clue.reviewed) read[clue.field] = clue.reviewed;
       assert.deepEqual({...current, hintTranslations: {...storedOnPeer, ...current.hintTranslations}}, read);
       continue;
     }
