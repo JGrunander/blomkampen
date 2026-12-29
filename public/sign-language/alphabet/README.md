@@ -13,3 +13,4 @@ Handformer och rörelser har enligt underlaget kontrollerats visuellt mot [SPSM:
 Ingen ny AI-generering och ingen bild från SPSM har använts. Båda är 1254 × 1254 px, 8-bitars RGB, förlustfritt komprimerade. Rättningen är gjord och kontrollerad av Claude, inte av någon teckenspråkskunnig.
 
 Detta är inte ett aktiverings- eller mergegodkännande. Publicering först enligt #731 och efter uttryckligt ägargodkännande.
+- `t.png` och `z.png`: nageln på det raka fingret är borttagen (Joakim 29 december 2026). Handflatan är vänd mot oss, så fingrets mjuka sida syns.
