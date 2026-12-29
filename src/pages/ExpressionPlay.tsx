@@ -6,6 +6,7 @@ import SpeechSpeedControl from "@/components/SpeechSpeedControl";
 import { Button } from "@/components/ui/button";
 import { expressionPicture, expressionRounds, type Expression, type ExpressionLanguage, type ExpressionRound } from "@/content/commonExpressions";
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
+import { useNextAsWideAsHear } from "@/hooks/useNextAsWideAsHear";
 import { isAudioMuted } from "@/utils/audioMute";
 import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
@@ -29,6 +30,8 @@ export default function ExpressionPlay({ language, uiLanguage = language, group,
   const [issue, setIssue] = useState("");
   const undo = useNewWordUndo<State>(language);
   const token = useRef(0);
+  const hearButton = useRef<HTMLButtonElement>(null);
+  useNextAsWideAsHear(hearButton);
   const { answer, choices } = state.rounds[state.index];
 
   const stop = useCallback(() => { token.current++; cancelSpeech(); stopBornholmslekSuccessTone(); }, []);
@@ -76,13 +79,13 @@ export default function ExpressionPlay({ language, uiLanguage = language, group,
         </p>
       </div>
       <div className="sound-play-hear-group">
-        <button type="button" onClick={() => say(answer, true)}
+        <button ref={hearButton} type="button" onClick={() => say(answer, true)}
           className="flex min-h-[var(--hear-height)] self-stretch items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-700 to-blue-700 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" /><span>{t.hear}</span>
         </button>
         <SpeechSpeedControl language={uiLanguage} taskKey={answer.id} />
       </div>
-      <div className="sound-play-next-pair grid w-full min-w-0 max-w-[216px] grid-cols-[minmax(5.75rem,1fr)_minmax(0,auto)] items-stretch self-stretch justify-self-start">
+      <div className="sound-play-next-pair grid w-full min-w-0 max-w-[216px] grid-cols-2 items-stretch self-stretch justify-self-start">
         <Button onClick={next} aria-label={t.next} className="relative mx-auto flex h-full min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-0 bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 font-extrabold leading-tight text-[#422454] shadow-sm hover:from-[#defbf5] hover:to-[#a5eae5]">
           <span aria-hidden="true" className="whitespace-nowrap text-sm font-black sm:text-base">{t.next}</span><span aria-hidden="true" className="text-base leading-none sm:text-xl">👉</span>
         </Button>
