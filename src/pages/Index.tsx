@@ -4,6 +4,7 @@ import { lazy, Suspense } from "react";
 const DevPanel=lazyWithReload(()=>import("./dev/DevPanel"));
 import { resolveIndexView } from "./dev/previewUrl";
 import {useLocation} from "react-router-dom";
+import { isPlayerHost } from "@/utils/launchEdition";
 import { LayoutGrid, Lock } from "lucide-react";
 
 const inIframe = (() => {
@@ -18,7 +19,8 @@ const Index = () => {
   const location=useLocation();
   const view = resolveIndexView(inIframe, window.location.hostname, window.location.search);
 
-  const game=<HangmanGame key={location.search}/>;
+  // Players get the limited category menu on the plain address too, not only on /dela/svenska/engelska.
+  const game=<HangmanGame key={location.search} sharedEdition={isPlayerHost(window.location.hostname) ? "words" : undefined}/>;
 
   // Published site / normal visit: always the plain game.
   if (view === "game") return game;
