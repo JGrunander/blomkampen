@@ -21,3 +21,4 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 29/12 | Röst till de 20 nya uttrycken och de tolv förklaringarna beställd (11 451 tecken) | #1004 | inne kl. 22.01, spelas in | nej | |
 | 29/12 | Fler engelska ledtrådar upplästa: alla 1 462 engelska ord har nu inspelad ledtråd, lätt och vag | #1003 | inne kl. 21.20 | nej | |
 | 29/12 | Tecknet SVART göms, det var den enda färgen kvar. 29 tecken visas | #1009 | testas | ja, hans beslut kl. 23.16 | |
+| 29/12 | Bara de 21 tydligaste tecknen visas. Även VATTEN, DRICKA, LEKA, HAV, HAJ, BLÄCKFISK, SNÄLL och FISKA göms | #1010 | testas | delvis (beslut kl. 23.34; HAJ, BLÄCKFISK, SNÄLL och FISKA valde Claude) | |
