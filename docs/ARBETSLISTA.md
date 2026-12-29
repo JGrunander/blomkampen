@@ -117,6 +117,8 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 
 **Grundregel:** svenskan och engelskan är förlagan för innehållet. Varje nytt språk får samma kategorier, ord, lägen, nivåer och bilder, men följer sina egna regler för språket.
 
+**Design och layout är gemensamma (Joakim kl. 15.24):** samma för alla språk, och en ändring går in på alla språk samtidigt. Inget språk får en egen variant av utseendet.
+
 | Speglas rakt av | Anpassas efter språket |
 |---|---|
 | Kategorier, ordlista, bilder, effektljud, lägen, nivåer, uttryckens betydelse | Ledtrådarnas formulering, artiklar, böjning, bokstäver och accenter |
@@ -125,6 +127,7 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 **Claude, i januari:**
 
 - [ ] Bygg speglingen i spelet: ett språk visar bara det som finns i förlagan, och resten sparas dolt.
+- [ ] Leta upp ställen där utseendet skiljer sig mellan språken i dag och gör dem gemensamma. Prova att längre ord och kyrilliska bokstäver får plats på mobil, surfplatta och dator.
 - [ ] En kontroll per språk som visar vad som saknas mot svenskan och engelskan.
 - [ ] Kontrollera ChatGPT:s paket och lägg in dem bakom en provlänk, ett språk i taget: spanska, franska, serbiska.
 - [ ] Ljudprov och inspelning när den språkkunniga har godkänt.
