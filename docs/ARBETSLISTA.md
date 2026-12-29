@@ -28,13 +28,13 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 | Vem | Kvar |
 |---|---|
-| **ChatGPT** | **Vanliga tecken i den bestämda modellen, T01–T08**, se "Till ChatGPT (29 december kl. 10.55)". Omgång 3 (B101–B170) är lämnad och kontrollerad: 70 av 70. Allt annat är lämnat och ska inte göras om |
+| **ChatGPT** | **Vanliga tecken i den bestämda modellen, T01–T12, och uttrycken U01–U04**, se "Till ChatGPT (29 december kl. 10.55)". Omgång 3 (B101–B170) är lämnad och kontrollerad: 70 av 70. Allt annat är lämnat och ska inte göras om |
 | **Claude** | 145 omskrivna ledtrådar (C10). Röst till Nybörjare (#950). Röst till resten av ledtrådarna. Ljuda ihop: svenska har 14 av 50 |
 | **Joakim** | Lyssna på provet med bokstavsljud. Lyssna på raketen i Vad är det som låter? Den är i spelet |
 
 ### Till ChatGPT (29 december kl. 10.55): Vanliga tecken i den bestämda modellen
 
-**Joakims beställning 29 december kl. 10.38 och 10.44:** de vanliga tecknen görs klara i den modell som redan är bestämd. **TACK** är mallen för två bilder och **DELFIN** för tre. Inga nya ord läggs till, utan de 37 andra tecknen som redan finns i spelet ritas om.
+**Joakims beställning 29 december kl. 10.38 och 10.44:** de vanliga tecknen görs klara i den modell som redan är bestämd. **TACK** är mallen för två bilder och **DELFIN** för tre. Först ritas de 37 andra tecknen som redan finns i spelet om (T01–T08). Sedan kommer 21 nya (T10–T12).
 
 **Mallbilder:** `src/assets/teckensprak/tack-trimmad.png` och `public/sign-language/words/delfin.webp` på `main`. Så ser de ut i spelet: `docs/blomkampen/tecken/modell-telefon.png` och `modell-dator.png` på den här grenen. Regler: `docs/teckenkort-tre-steg.md`.
 
@@ -59,18 +59,37 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 - `T01.json` med ord, antal steg, länk till lexikonet, formbeskrivningen med egna ord, vad varje steg visar och eventuella `osakra`.
 - `T01-oversikt.png` med alla tecken i paketet, som Joakim kan titta på.
 
-**Ordning:** gör T01 först och stanna sedan tills Joakim har sagt ja till stilen. Efter det görs T02–T08 i rad utan frågor. Målet är att allt är lämnat den 3 januari.
+**Ordning:** gör T01 först och stanna sedan tills Joakim har sagt ja till stilen. Efter det görs T02–T12 och U01–U04 i rad utan frågor. Målet är att allt är lämnat den 3 januari.
 
 | Paket | Tecken | ChatGPT klar | Joakim ja | Claude inlagt |
 |---|---|:---:|:---:|:---:|
-| T01 | FISK, HAV, SJÖSTJÄRNA (prov på stilen) | ☐ | ☐ | ☐ |
+| T01 | FISK, HAV, BLÄCKFISK (prov på stilen) | ☐ | ☐ | ☐ |
 | T02 | HEJ, HEJDÅ, SNÄLL, FÖRLÅT, JA | ☐ | ☐ | ☐ |
-| T03 | BLÄCKFISK, SJÖHÄST, HAJ, VAL, BADA | ☐ | ☐ | ☐ |
+| T03 | SJÖSTJÄRNA, SJÖHÄST, HAJ, VAL, BADA | ☐ | ☐ | ☐ |
 | T04 | BÅT, FISKA, BRYGGA, ELEFANT, ZEBRA | ☐ | ☐ | ☐ |
 | T05 | KÄNGURU, GIRAFF, MÅNGA, TRE, FYRA | ☐ | ☐ | ☐ |
 | T06 | FEM, SEX, FÄRGER, RÖD, GUL | ☐ | ☐ | ☐ |
 | T07 | BLÅ, GRÖN, BRUN, LILA, ROSA | ☐ | ☐ | ☐ |
 | T08 | ORANGE, SVART, VIT, GRÅ | ☐ | ☐ | ☐ |
+| T09 | Handalfabetet: Ö ritas om skarpt i samma stil som de andra bokstäverna, med pil uppåt | ☐ | ☐ | ☐ |
+| T10 | NYA: MAMMA, PAPPA, BARN, KOMPIS, HUND, KATT, HÄST | ☐ | ☐ | ☐ |
+| T11 | NYA: SKOLA, LÄRARE, BOK, HUS, MAT, VATTEN, HJÄLP | ☐ | ☐ | ☐ |
+| T12 | NYA: ÄTA, DRICKA, SOVA, LEKA, GLAD, LEDSEN, NEJ | ☐ | ☐ | ☐ |
+
+**Uppslagna i lexikonet av Claude** (https://teckensprakslexikon.su.se/ord/ + numret): HEJ 00032 (flat hand vid pannan som förs framåt och utåt, alltså inte en vinkning), HEJDÅ 11736 eller 11770, SNÄLL 05061 eller 01090, FÖRLÅT 10053, HAV 04748, BLÄCKFISK 12062 (sprethand nedåtvänd som förs åt höger och uppåt medan fingrarna böjs), SJÖHÄST 07562, HAJ 08214 eller 12401, ELEFANT 01374, ZEBRA 01661, RÖD 02751. **SJÖSTJÄRNA finns inte i lexikonet.** Rita den inte, skriv vad du hittar under `osakra`. Slå upp de andra själv.
+
+**T10–T12 är nya tecken** som läggs till de 39 som finns, så att det blir 60. Skriv också en lätt och en vag ledtråd på svenska till varje. De görs sist och går in först efter Joakims ja.
+
+### Till ChatGPT (29 december kl. 11.15): 20 nya vanliga uttryck, efter T12
+
+I dag finns 30 uttryck. De här gör det till 50. Rita en bild till varje i samma stil som de 30 som finns (`src/content/commonExpressions.ts` på `main` visar vilka). Ingen text i bilden. Bilden ska inte kunna förväxlas med något annat uttryck. Lämna på `drafts/images/expressions/U01` till `U04`, WebP 384 x 384 med genomskinlig bakgrund, manifest med sha256 och en översiktsbild. De går in först efter Joakims ja. Beställ inget ljud, det gör Claude.
+
+| Paket | Svenska = brittisk engelska | ChatGPT klar | Joakim ja | Claude inlagt |
+|---|---|:---:|:---:|:---:|
+| U01 | Vad heter du? = What's your name? · Hur mår du? = How are you? · Jag mår bra. = I'm fine. · Välkommen! = Welcome! · Vi ses i morgon! = See you tomorrow! | ☐ | ☐ | ☐ |
+| U02 | Kan jag få vatten? = Can I have some water? · Kan du säga det igen? = Can you say that again? · Prata långsammare, tack. = Please speak more slowly. · Jag vet inte. = I don't know. · Var är min väska? = Where's my bag? | ☐ | ☐ | ☐ |
+| U03 | Det gör ont. = It hurts. · Jag är rädd. = I'm scared. · Jag är arg. = I'm angry. · Jag är klar. = I've finished. · Jag tycker om det. = I like it. | ☐ | ☐ | ☐ |
+| U04 | Ska vi leka? = Shall we play? · Det är min tur. = It's my turn. · Det är din tur. = It's your turn. · Var försiktig! = Be careful! · Ingen fara! = Don't worry! | ☐ | ☐ | ☐ |
 
 ### Klart 29 december: omgång 3, alla ledtrådar en gång till
 
@@ -461,7 +480,7 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 
 | Körning | Tid |
 |---|---|
-| :16 **NYTT 29/12: Vanliga tecken, T01–T08.** Alla B- och N-paket är lämnade | jämna timmar |
+| :16 **NYTT 29/12: Vanliga tecken T01–T12, sedan U01–U04.** Alla B- och N-paket är lämnade | jämna timmar |
 | :46 **KLART 28/12:** E12–E28, S60, L02 och de sista engelska övningarna är lämnade | udda timmar |
 | :00 bilder, fem per körning, bara från BILDLISTA.md. 198–432 är lämnade. **KLART 28/12:** alla 524 är lämnade och inlagda | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
