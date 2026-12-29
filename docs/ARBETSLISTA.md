@@ -42,7 +42,7 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 - [x] **2. Förklaringsrutorna (#989), nio teckenkort (#990) och Hitta bokstaven (#991).**
 - [ ] **3. O02, tolv fler förklaringar:** bygg, visa Joakim, spela in.
 - [ ] **4. Teckenbilderna T04–T13 och uttrycken U01–U04:** kontrollera, visa Joakim, lägg in.
-- [ ] **5. Gör spelet mer kompakt.** 438 äldre bilder i PNG (153 MB) sparas om till cirka 16 MB med samma utseende. Silhuetterna är 111 MB av dem. Visa före och efter för Joakim innan det går in. Redan gjort: ungefär fyra inspelningar i varje ljudfil.
+- [ ] **5. Gör spelet mer kompakt.** 438 äldre bilder i PNG (153 MB) sparas om till cirka 16 MB med samma utseende. Silhuetterna är 111 MB av dem. **Joakims ja kl. 17.56 (#995).** Babblarnas bilder och de två kartorna tas bort, de ska inte vara med. Redan gjort: ungefär fyra inspelningar i varje ljudfil.
 - [ ] **6. Färre och snabbare tester**, så att GitHub kan stängas utan stora kostnader.
 - [ ] **7. Först när svenska och engelska är helt klart:** spanska, franska och serbiska, byggda i det svensk-engelska läget.
 
