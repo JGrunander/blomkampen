@@ -1,0 +1,5560 @@
+{
+  "schemaVersion": 1,
+  "paket": "S3-FR",
+  "sprak": "fr-FR",
+  "underlag": [
+    {
+      "path": "docs/blomkampen/paket/S-FR-ovningar.json",
+      "ref": "584a8a815e88fa46d1fe0841292d6bfc68078712",
+      "blob": "6f3228218494e32170ca298bd7147062dac5590c"
+    },
+    {
+      "path": "docs/blomkampen/paket/SA-SER-DET-UT-IDAG-sv-en.json",
+      "ref": "584a8a815e88fa46d1fe0841292d6bfc68078712",
+      "blob": "6c816ac108b77e5789be33a07bcb313450c9dce2"
+    },
+    {
+      "path": "src/content/frenchOralChallenges.ts",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "db13ab70684bc7858495ee68710c6f1df3f8637e"
+    },
+    {
+      "path": "src/content/frenchListeningPath.ts",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "1af7dd9171fe8e132d5b39096c5f27d200fd15ee"
+    },
+    {
+      "path": "src/content/soundPlay/fr.json",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "e8ef65f47319a688a36358720ab1f1144d6c12f9"
+    },
+    {
+      "path": "src/content/soundPlay/activities.json",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "f907ea08e3a7386b5f7e74f625c12c15b1592d49"
+    },
+    {
+      "path": "src/content/playableSoundRounds.ts",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "4cb795e474f1680deb17eff161c076dffbf3a1d5"
+    },
+    {
+      "path": "src/content/approvedSoundPlayBanks.ts",
+      "ref": "1011eca5415e8e3b089424fe15fc5575bea67be9",
+      "blob": "5119004782af3e5d365fbd741c0b42e46794e2cf"
+    }
+  ],
+  "antal": {
+    "onset": 125,
+    "oddOnset": 125
+  },
+  "onset": [
+    {
+      "id": "S3-FR-onset-001",
+      "fraga": "Quel mot commence par le même son que « abeille » ?",
+      "ord": "abeille",
+      "svar": "accordéon",
+      "val": [
+        "accordéon",
+        "aigle",
+        "ambulance"
+      ],
+      "bilder": {
+        "accordéon": "🪗",
+        "aigle": "🦅",
+        "ambulance": "🚑"
+      },
+      "forstaljud": {
+        "abeille": "/a/",
+        "accordéon": "/a/",
+        "aigle": "/ɛ/",
+        "ambulance": "/ɑ̃/"
+      },
+      "forklaring": "« abeille » et « accordéon » commencent par le son /a/."
+    },
+    {
+      "id": "S3-FR-onset-002",
+      "fraga": "Quel mot commence par le même son que « ampoule » ?",
+      "ord": "ampoule",
+      "svar": "ambulance",
+      "val": [
+        "abeille",
+        "aile",
+        "ambulance"
+      ],
+      "bilder": {
+        "abeille": "🐝",
+        "aile": "🪽",
+        "ambulance": "🚑"
+      },
+      "forstaljud": {
+        "ampoule": "/ɑ̃/",
+        "abeille": "/a/",
+        "aile": "/ɛ/",
+        "ambulance": "/ɑ̃/"
+      },
+      "forklaring": "« ampoule » et « ambulance » commencent par le son /ɑ̃/."
+    },
+    {
+      "id": "S3-FR-onset-003",
+      "fraga": "Quel mot commence par le même son que « aigle » ?",
+      "ord": "aigle",
+      "svar": "aile",
+      "val": [
+        "ampoule",
+        "aile",
+        "accordéon"
+      ],
+      "bilder": {
+        "ampoule": "💡",
+        "aile": "🪽",
+        "accordéon": "🪗"
+      },
+      "forstaljud": {
+        "aigle": "/ɛ/",
+        "ampoule": "/ɑ̃/",
+        "aile": "/ɛ/",
+        "accordéon": "/a/"
+      },
+      "forklaring": "« aigle » et « aile » commencent par le son /ɛ/."
+    },
+    {
+      "id": "S3-FR-onset-004",
+      "fraga": "Quel mot commence par le même son que « échelle » ?",
+      "ord": "échelle",
+      "svar": "école",
+      "val": [
+        "école",
+        "ail",
+        "aimant"
+      ],
+      "bilder": {
+        "école": "🏫",
+        "ail": "🧄",
+        "aimant": "🧲"
+      },
+      "forstaljud": {
+        "échelle": "/e/",
+        "école": "/e/",
+        "ail": "/a/",
+        "aimant": "/ɛ/"
+      },
+      "forklaring": "« échelle » et « école » commencent par le son /e/."
+    },
+    {
+      "id": "S3-FR-onset-005",
+      "fraga": "Quel mot commence par le même son que « olive » ?",
+      "ord": "olive",
+      "svar": "homard",
+      "val": [
+        "ananas",
+        "ancre",
+        "homard"
+      ],
+      "bilder": {
+        "ananas": "🍍",
+        "ancre": "⚓",
+        "homard": "🦞"
+      },
+      "forstaljud": {
+        "olive": "/ɔ/",
+        "ananas": "/a/",
+        "ancre": "/ɑ̃/",
+        "homard": "/ɔ/"
+      },
+      "forklaring": "« olive » et « homard » commencent par le son /ɔ/."
+    },
+    {
+      "id": "S3-FR-onset-006",
+      "fraga": "Quel mot commence par le même son que « hôpital » ?",
+      "ord": "hôpital",
+      "svar": "hôtel",
+      "val": [
+        "bague",
+        "hôtel",
+        "araignée"
+      ],
+      "bilder": {
+        "bague": "💍",
+        "hôtel": "🏨",
+        "araignée": "🕷"
+      },
+      "forstaljud": {
+        "hôpital": "/o/",
+        "bague": "/b/",
+        "hôtel": "/o/",
+        "araignée": "/a/"
+      },
+      "forklaring": "« hôpital » et « hôtel » commencent par le son /o/."
+    },
+    {
+      "id": "S3-FR-onset-007",
+      "fraga": "Quel mot commence par le même son que « œuf » ?",
+      "ord": "œuf",
+      "svar": "œil",
+      "val": [
+        "œil",
+        "ascenseur",
+        "baguette"
+      ],
+      "bilder": {
+        "œil": "👁",
+        "ascenseur": "🛗",
+        "baguette": "🥖"
+      },
+      "forstaljud": {
+        "œuf": "/œ/",
+        "œil": "/œ/",
+        "ascenseur": "/a/",
+        "baguette": "/b/"
+      },
+      "forklaring": "« œuf » et « œil » commencent par le son /œ/."
+    },
+    {
+      "id": "S3-FR-onset-008",
+      "fraga": "Quel mot commence par le même son que « oiseau » ?",
+      "ord": "oiseau",
+      "svar": "oie",
+      "val": [
+        "astronaute",
+        "balai",
+        "oie"
+      ],
+      "bilder": {
+        "astronaute": "🧑‍🚀",
+        "balai": "🧹",
+        "oie": "🪿"
+      },
+      "forstaljud": {
+        "oiseau": "/w/",
+        "astronaute": "/a/",
+        "balai": "/b/",
+        "oie": "/w/"
+      },
+      "forklaring": "« oiseau » et « oie » commencent par le son /w/."
+    },
+    {
+      "id": "S3-FR-onset-009",
+      "fraga": "Quel mot commence par le même son que « yoyo » ?",
+      "ord": "yoyo",
+      "svar": "yeux",
+      "val": [
+        "baleine",
+        "yeux",
+        "avion"
+      ],
+      "bilder": {
+        "baleine": "🐋",
+        "yeux": "👀",
+        "avion": "✈"
+      },
+      "forstaljud": {
+        "yoyo": "/j/",
+        "baleine": "/b/",
+        "yeux": "/j/",
+        "avion": "/a/"
+      },
+      "forklaring": "« yoyo » et « yeux » commencent par le son /j/."
+    },
+    {
+      "id": "S3-FR-onset-010",
+      "fraga": "Quel mot commence par le même son que « baguette » ?",
+      "ord": "baguette",
+      "svar": "bague",
+      "val": [
+        "bague",
+        "avocat",
+        "cactus"
+      ],
+      "bilder": {
+        "bague": "💍",
+        "avocat": "🥑",
+        "cactus": "🌵"
+      },
+      "forstaljud": {
+        "baguette": "/b/",
+        "bague": "/b/",
+        "avocat": "/a/",
+        "cactus": "/k/"
+      },
+      "forklaring": "« baguette » et « bague » commencent par le son /b/."
+    },
+    {
+      "id": "S3-FR-onset-011",
+      "fraga": "Quel mot commence par le même son que « panda » ?",
+      "ord": "panda",
+      "svar": "pain",
+      "val": [
+        "ballon",
+        "cadeau",
+        "pain"
+      ],
+      "bilder": {
+        "ballon": "🎈",
+        "cadeau": "🎁",
+        "pain": "🍞"
+      },
+      "forstaljud": {
+        "panda": "/p/",
+        "ballon": "/b/",
+        "cadeau": "/k/",
+        "pain": "/p/"
+      },
+      "forklaring": "« panda » et « pain » commencent par le son /p/."
+    },
+    {
+      "id": "S3-FR-onset-012",
+      "fraga": "Quel mot commence par le même son que « taxi » ?",
+      "ord": "taxi",
+      "svar": "tarte",
+      "val": [
+        "cafard",
+        "tarte",
+        "banane"
+      ],
+      "bilder": {
+        "cafard": "🪳",
+        "tarte": "🥧",
+        "banane": "🍌"
+      },
+      "forstaljud": {
+        "taxi": "/t/",
+        "cafard": "/k/",
+        "tarte": "/t/",
+        "banane": "/b/"
+      },
+      "forklaring": "« taxi » et « tarte » commencent par le son /t/."
+    },
+    {
+      "id": "S3-FR-onset-013",
+      "fraga": "Quel mot commence par le même son que « danseur » ?",
+      "ord": "danseur",
+      "svar": "dauphin",
+      "val": [
+        "dauphin",
+        "banque",
+        "calendrier"
+      ],
+      "bilder": {
+        "dauphin": "🐬",
+        "banque": "🏦",
+        "calendrier": "📅"
+      },
+      "forstaljud": {
+        "danseur": "/d/",
+        "dauphin": "/d/",
+        "banque": "/b/",
+        "calendrier": "/k/"
+      },
+      "forklaring": "« danseur » et « dauphin » commencent par le son /d/."
+    },
+    {
+      "id": "S3-FR-onset-014",
+      "fraga": "Quel mot commence par le même son que « cactus » ?",
+      "ord": "cactus",
+      "svar": "cadeau",
+      "val": [
+        "bateau",
+        "cerf",
+        "cadeau"
+      ],
+      "bilder": {
+        "bateau": "⛵",
+        "cerf": "🦌",
+        "cadeau": "🎁"
+      },
+      "forstaljud": {
+        "cactus": "/k/",
+        "bateau": "/b/",
+        "cerf": "/s/",
+        "cadeau": "/k/"
+      },
+      "forklaring": "« cactus » et « cadeau » commencent par le son /k/."
+    },
+    {
+      "id": "S3-FR-onset-015",
+      "fraga": "Quel mot commence par le même son que « gaufre » ?",
+      "ord": "gaufre",
+      "svar": "glace",
+      "val": [
+        "caméra",
+        "glace",
+        "biberon"
+      ],
+      "bilder": {
+        "caméra": "🎥",
+        "glace": "🍨",
+        "biberon": "🍼"
+      },
+      "forstaljud": {
+        "gaufre": "/ɡ/",
+        "caméra": "/k/",
+        "glace": "/ɡ/",
+        "biberon": "/b/"
+      },
+      "forklaring": "« gaufre » et « glace » commencent par le son /ɡ/."
+    },
+    {
+      "id": "S3-FR-onset-016",
+      "fraga": "Quel mot commence par le même son que « famille » ?",
+      "ord": "famille",
+      "svar": "fantôme",
+      "val": [
+        "fantôme",
+        "bijou",
+        "canard"
+      ],
+      "bilder": {
+        "fantôme": "👻",
+        "bijou": "💎",
+        "canard": "🦆"
+      },
+      "forstaljud": {
+        "famille": "/f/",
+        "fantôme": "/f/",
+        "bijou": "/b/",
+        "canard": "/k/"
+      },
+      "forklaring": "« famille » et « fantôme » commencent par le son /f/."
+    },
+    {
+      "id": "S3-FR-onset-017",
+      "fraga": "Quel mot commence par le même son que « vache » ?",
+      "ord": "vache",
+      "svar": "ville",
+      "val": [
+        "bison",
+        "canoë",
+        "ville"
+      ],
+      "bilder": {
+        "bison": "🦬",
+        "canoë": "🛶",
+        "ville": "🏙"
+      },
+      "forstaljud": {
+        "vache": "/v/",
+        "bison": "/b/",
+        "canoë": "/k/",
+        "ville": "/v/"
+      },
+      "forklaring": "« vache » et « ville » commencent par le son /v/."
+    },
+    {
+      "id": "S3-FR-onset-018",
+      "fraga": "Quel mot commence par le même son que « sac » ?",
+      "ord": "sac",
+      "svar": "cerf",
+      "val": [
+        "carotte",
+        "cerf",
+        "bouche"
+      ],
+      "bilder": {
+        "carotte": "🥕",
+        "cerf": "🦌",
+        "bouche": "👄"
+      },
+      "forstaljud": {
+        "sac": "/s/",
+        "carotte": "/k/",
+        "cerf": "/s/",
+        "bouche": "/b/"
+      },
+      "forklaring": "« sac » et « cerf » commencent par le son /s/."
+    },
+    {
+      "id": "S3-FR-onset-019",
+      "fraga": "Quel mot commence par le même son que « chat » ?",
+      "ord": "chat",
+      "svar": "chaise",
+      "val": [
+        "chaise",
+        "bouclier",
+        "cartable"
+      ],
+      "bilder": {
+        "chaise": "🪑",
+        "bouclier": "🛡",
+        "cartable": "🎒"
+      },
+      "forstaljud": {
+        "chat": "/ʃ/",
+        "chaise": "/ʃ/",
+        "bouclier": "/b/",
+        "cartable": "/k/"
+      },
+      "forklaring": "« chat » et « chaise » commencent par le son /ʃ/."
+    },
+    {
+      "id": "S3-FR-onset-020",
+      "fraga": "Quel mot commence par le même son que « girafe » ?",
+      "ord": "girafe",
+      "svar": "jambe",
+      "val": [
+        "bougie",
+        "castor",
+        "jambe"
+      ],
+      "bilder": {
+        "bougie": "🕯",
+        "castor": "🦫",
+        "jambe": "🦵"
+      },
+      "forstaljud": {
+        "girafe": "/ʒ/",
+        "bougie": "/b/",
+        "castor": "/k/",
+        "jambe": "/ʒ/"
+      },
+      "forklaring": "« girafe » et « jambe » commencent par le son /ʒ/."
+    },
+    {
+      "id": "S3-FR-onset-021",
+      "fraga": "Quel mot commence par le même son que « main » ?",
+      "ord": "main",
+      "svar": "maison",
+      "val": [
+        "cerises",
+        "maison",
+        "bouquet"
+      ],
+      "bilder": {
+        "cerises": "🍒",
+        "maison": "🏠",
+        "bouquet": "💐"
+      },
+      "forstaljud": {
+        "main": "/m/",
+        "cerises": "/s/",
+        "maison": "/m/",
+        "bouquet": "/b/"
+      },
+      "forklaring": "« main » et « maison » commencent par le son /m/."
+    },
+    {
+      "id": "S3-FR-onset-022",
+      "fraga": "Quel mot commence par le même son que « nez » ?",
+      "ord": "nez",
+      "svar": "nuage",
+      "val": [
+        "nuage",
+        "boussole",
+        "cerveau"
+      ],
+      "bilder": {
+        "nuage": "☁",
+        "boussole": "🧭",
+        "cerveau": "🧠"
+      },
+      "forstaljud": {
+        "nez": "/n/",
+        "nuage": "/n/",
+        "boussole": "/b/",
+        "cerveau": "/s/"
+      },
+      "forklaring": "« nez » et « nuage » commencent par le son /n/."
+    },
+    {
+      "id": "S3-FR-onset-023",
+      "fraga": "Quel mot commence par le même son que « lama » ?",
+      "ord": "lama",
+      "svar": "langue",
+      "val": [
+        "brocoli",
+        "chaise",
+        "langue"
+      ],
+      "bilder": {
+        "brocoli": "🥦",
+        "chaise": "🪑",
+        "langue": "👅"
+      },
+      "forstaljud": {
+        "lama": "/l/",
+        "brocoli": "/b/",
+        "chaise": "/ʃ/",
+        "langue": "/l/"
+      },
+      "forklaring": "« lama » et « langue » commencent par le son /l/."
+    },
+    {
+      "id": "S3-FR-onset-024",
+      "fraga": "Quel mot commence par le même son que « raisin » ?",
+      "ord": "raisin",
+      "svar": "radio",
+      "val": [
+        "ciseaux",
+        "radio",
+        "chameau"
+      ],
+      "bilder": {
+        "ciseaux": "✂",
+        "radio": "📻",
+        "chameau": "🐫"
+      },
+      "forstaljud": {
+        "raisin": "/ʁ/",
+        "ciseaux": "/s/",
+        "radio": "/ʁ/",
+        "chameau": "/ʃ/"
+      },
+      "forklaring": "« raisin » et « radio » commencent par le son /ʁ/."
+    },
+    {
+      "id": "S3-FR-onset-025",
+      "fraga": "Quel mot commence par le même son que « accordéon » ?",
+      "ord": "accordéon",
+      "svar": "ail",
+      "val": [
+        "ail",
+        "champignon",
+        "citron"
+      ],
+      "bilder": {
+        "ail": "🧄",
+        "champignon": "🍄",
+        "citron": "🍋"
+      },
+      "forstaljud": {
+        "accordéon": "/a/",
+        "ail": "/a/",
+        "champignon": "/ʃ/",
+        "citron": "/s/"
+      },
+      "forklaring": "« accordéon » et « ail » commencent par le son /a/."
+    },
+    {
+      "id": "S3-FR-onset-026",
+      "fraga": "Quel mot commence par le même son que « ancre » ?",
+      "ord": "ancre",
+      "svar": "ampoule",
+      "val": [
+        "chapeau",
+        "citrouille",
+        "ampoule"
+      ],
+      "bilder": {
+        "chapeau": "🎩",
+        "citrouille": "🎃",
+        "ampoule": "💡"
+      },
+      "forstaljud": {
+        "ancre": "/ɑ̃/",
+        "chapeau": "/ʃ/",
+        "citrouille": "/s/",
+        "ampoule": "/ɑ̃/"
+      },
+      "forklaring": "« ancre » et « ampoule » commencent par le son /ɑ̃/."
+    },
+    {
+      "id": "S3-FR-onset-027",
+      "fraga": "Quel mot commence par le même son que « aile » ?",
+      "ord": "aile",
+      "svar": "aimant",
+      "val": [
+        "clé",
+        "aimant",
+        "chat"
+      ],
+      "bilder": {
+        "clé": "🔑",
+        "aimant": "🧲",
+        "chat": "🐈"
+      },
+      "forstaljud": {
+        "aile": "/ɛ/",
+        "clé": "/k/",
+        "aimant": "/ɛ/",
+        "chat": "/ʃ/"
+      },
+      "forklaring": "« aile » et « aimant » commencent par le son /ɛ/."
+    },
+    {
+      "id": "S3-FR-onset-028",
+      "fraga": "Quel mot commence par le même son que « école » ?",
+      "ord": "école",
+      "svar": "écureuil",
+      "val": [
+        "écureuil",
+        "château",
+        "cloche"
+      ],
+      "bilder": {
+        "écureuil": "🐿",
+        "château": "🏰",
+        "cloche": "🔔"
+      },
+      "forstaljud": {
+        "école": "/e/",
+        "écureuil": "/e/",
+        "château": "/ʃ/",
+        "cloche": "/k/"
+      },
+      "forklaring": "« école » et « écureuil » commencent par le son /e/."
+    },
+    {
+      "id": "S3-FR-onset-029",
+      "fraga": "Quel mot commence par le même son que « oreille » ?",
+      "ord": "oreille",
+      "svar": "homme",
+      "val": [
+        "chaussettes",
+        "coccinelle",
+        "homme"
+      ],
+      "bilder": {
+        "chaussettes": "🧦",
+        "coccinelle": "🐞",
+        "homme": "👨"
+      },
+      "forstaljud": {
+        "oreille": "/ɔ/",
+        "chaussettes": "/ʃ/",
+        "coccinelle": "/k/",
+        "homme": "/ɔ/"
+      },
+      "forklaring": "« oreille » et « homme » commencent par le son /ɔ/."
+    },
+    {
+      "id": "S3-FR-onset-030",
+      "fraga": "Quel mot commence par le même son que « bague » ?",
+      "ord": "bague",
+      "svar": "balai",
+      "val": [
+        "cochon",
+        "balai",
+        "chenille"
+      ],
+      "bilder": {
+        "cochon": "🐖",
+        "balai": "🧹",
+        "chenille": "🐛"
+      },
+      "forstaljud": {
+        "bague": "/b/",
+        "cochon": "/k/",
+        "balai": "/b/",
+        "chenille": "/ʃ/"
+      },
+      "forklaring": "« bague » et « balai » commencent par le son /b/."
+    },
+    {
+      "id": "S3-FR-onset-031",
+      "fraga": "Quel mot commence par le même son que « pain » ?",
+      "ord": "pain",
+      "svar": "panier",
+      "val": [
+        "panier",
+        "cheval",
+        "comète"
+      ],
+      "bilder": {
+        "panier": "🧺",
+        "cheval": "🐎",
+        "comète": "☄"
+      },
+      "forstaljud": {
+        "pain": "/p/",
+        "panier": "/p/",
+        "cheval": "/ʃ/",
+        "comète": "/k/"
+      },
+      "forklaring": "« pain » et « panier » commencent par le son /p/."
+    },
+    {
+      "id": "S3-FR-onset-032",
+      "fraga": "Quel mot commence par le même son que « dauphin » ?",
+      "ord": "dauphin",
+      "svar": "dent",
+      "val": [
+        "chèvre",
+        "concombre",
+        "dent"
+      ],
+      "bilder": {
+        "chèvre": "🐐",
+        "concombre": "🥒",
+        "dent": "🦷"
+      },
+      "forstaljud": {
+        "dauphin": "/d/",
+        "chèvre": "/ʃ/",
+        "concombre": "/k/",
+        "dent": "/d/"
+      },
+      "forklaring": "« dauphin » et « dent » commencent par le son /d/."
+    },
+    {
+      "id": "S3-FR-onset-033",
+      "fraga": "Quel mot commence par le même son que « cadeau » ?",
+      "ord": "cadeau",
+      "svar": "cafard",
+      "val": [
+        "cygne",
+        "cafard",
+        "chien"
+      ],
+      "bilder": {
+        "cygne": "🦢",
+        "cafard": "🪳",
+        "chien": "🐕"
+      },
+      "forstaljud": {
+        "cadeau": "/k/",
+        "cygne": "/s/",
+        "cafard": "/k/",
+        "chien": "/ʃ/"
+      },
+      "forklaring": "« cadeau » et « cafard » commencent par le son /k/."
+    },
+    {
+      "id": "S3-FR-onset-034",
+      "fraga": "Quel mot commence par le même son que « glace » ?",
+      "ord": "glace",
+      "svar": "glaçon",
+      "val": [
+        "glaçon",
+        "chou",
+        "corail"
+      ],
+      "bilder": {
+        "glaçon": "🧊",
+        "chou": "🥬",
+        "corail": "🪸"
+      },
+      "forstaljud": {
+        "glace": "/ɡ/",
+        "glaçon": "/ɡ/",
+        "chou": "/ʃ/",
+        "corail": "/k/"
+      },
+      "forklaring": "« glace » et « glaçon » commencent par le son /ɡ/."
+    },
+    {
+      "id": "S3-FR-onset-035",
+      "fraga": "Quel mot commence par le même son que « fantôme » ?",
+      "ord": "fantôme",
+      "svar": "femme",
+      "val": [
+        "chouette",
+        "couronne",
+        "femme"
+      ],
+      "bilder": {
+        "chouette": "🦉",
+        "couronne": "👑",
+        "femme": "👩"
+      },
+      "forstaljud": {
+        "fantôme": "/f/",
+        "chouette": "/ʃ/",
+        "couronne": "/k/",
+        "femme": "/f/"
+      },
+      "forklaring": "« fantôme » et « femme » commencent par le son /f/."
+    },
+    {
+      "id": "S3-FR-onset-036",
+      "fraga": "Quel mot commence par le même son que « chien » ?",
+      "ord": "chien",
+      "svar": "chameau",
+      "val": [
+        "danseur",
+        "chameau",
+        "crabe"
+      ],
+      "bilder": {
+        "danseur": "🕺",
+        "chameau": "🐫",
+        "crabe": "🦀"
+      },
+      "forstaljud": {
+        "chien": "/ʃ/",
+        "danseur": "/d/",
+        "chameau": "/ʃ/",
+        "crabe": "/k/"
+      },
+      "forklaring": "« chien » et « chameau » commencent par le son /ʃ/."
+    },
+    {
+      "id": "S3-FR-onset-037",
+      "fraga": "Quel mot commence par le même son que « jambe » ?",
+      "ord": "jambe",
+      "svar": "jongleur",
+      "val": [
+        "jongleur",
+        "cravate",
+        "dauphin"
+      ],
+      "bilder": {
+        "jongleur": "🤹‍♂️",
+        "cravate": "👔",
+        "dauphin": "🐬"
+      },
+      "forstaljud": {
+        "jambe": "/ʒ/",
+        "jongleur": "/ʒ/",
+        "cravate": "/k/",
+        "dauphin": "/d/"
+      },
+      "forklaring": "« jambe » et « jongleur » commencent par le son /ʒ/."
+    },
+    {
+      "id": "S3-FR-onset-038",
+      "fraga": "Quel mot commence par le même son que « maison » ?",
+      "ord": "maison",
+      "svar": "manteau",
+      "val": [
+        "crayon",
+        "dent",
+        "manteau"
+      ],
+      "bilder": {
+        "crayon": "✏",
+        "dent": "🦷",
+        "manteau": "🧥"
+      },
+      "forstaljud": {
+        "maison": "/m/",
+        "crayon": "/k/",
+        "dent": "/d/",
+        "manteau": "/m/"
+      },
+      "forklaring": "« maison » et « manteau » commencent par le son /m/."
+    },
+    {
+      "id": "S3-FR-onset-039",
+      "fraga": "Quel mot commence par le même son que « langue » ?",
+      "ord": "langue",
+      "svar": "lapin",
+      "val": [
+        "dindon",
+        "lapin",
+        "crevette"
+      ],
+      "bilder": {
+        "dindon": "🦃",
+        "lapin": "🐇",
+        "crevette": "🦐"
+      },
+      "forstaljud": {
+        "langue": "/l/",
+        "dindon": "/d/",
+        "lapin": "/l/",
+        "crevette": "/k/"
+      },
+      "forklaring": "« langue » et « lapin » commencent par le son /l/."
+    },
+    {
+      "id": "S3-FR-onset-040",
+      "fraga": "Quel mot commence par le même son que « rat » ?",
+      "ord": "rat",
+      "svar": "raisin",
+      "val": [
+        "raisin",
+        "crocodile",
+        "douche"
+      ],
+      "bilder": {
+        "raisin": "🍇",
+        "crocodile": "🐊",
+        "douche": "🚿"
+      },
+      "forstaljud": {
+        "rat": "/ʁ/",
+        "raisin": "/ʁ/",
+        "crocodile": "/k/",
+        "douche": "/d/"
+      },
+      "forklaring": "« rat » et « raisin » commencent par le son /ʁ/."
+    },
+    {
+      "id": "S3-FR-onset-041",
+      "fraga": "Quel mot commence par le même son que « ananas » ?",
+      "ord": "ananas",
+      "svar": "abeille",
+      "val": [
+        "croissant",
+        "dragon",
+        "abeille"
+      ],
+      "bilder": {
+        "croissant": "🥐",
+        "dragon": "🐉",
+        "abeille": "🐝"
+      },
+      "forstaljud": {
+        "ananas": "/a/",
+        "croissant": "/k/",
+        "dragon": "/d/",
+        "abeille": "/a/"
+      },
+      "forklaring": "« ananas » et « abeille » commencent par le son /a/."
+    },
+    {
+      "id": "S3-FR-onset-042",
+      "fraga": "Quel mot commence par le même son que « ambulance » ?",
+      "ord": "ambulance",
+      "svar": "ancre",
+      "val": [
+        "échelle",
+        "ancre",
+        "dromadaire"
+      ],
+      "bilder": {
+        "échelle": "🪜",
+        "ancre": "⚓",
+        "dromadaire": "🐪"
+      },
+      "forstaljud": {
+        "ambulance": "/ɑ̃/",
+        "échelle": "/e/",
+        "ancre": "/ɑ̃/",
+        "dromadaire": "/d/"
+      },
+      "forklaring": "« ambulance » et « ancre » commencent par le son /ɑ̃/."
+    },
+    {
+      "id": "S3-FR-onset-043",
+      "fraga": "Quel mot commence par le même son que « aimant » ?",
+      "ord": "aimant",
+      "svar": "aigle",
+      "val": [
+        "aigle",
+        "école",
+        "enfant"
+      ],
+      "bilder": {
+        "aigle": "🦅",
+        "école": "🏫",
+        "enfant": "🧒"
+      },
+      "forstaljud": {
+        "aimant": "/ɛ/",
+        "aigle": "/ɛ/",
+        "école": "/e/",
+        "enfant": "/ɑ̃/"
+      },
+      "forklaring": "« aimant » et « aigle » commencent par le son /ɛ/."
+    },
+    {
+      "id": "S3-FR-onset-044",
+      "fraga": "Quel mot commence par le même son que « écureuil » ?",
+      "ord": "écureuil",
+      "svar": "échelle",
+      "val": [
+        "enveloppe",
+        "escargot",
+        "échelle"
+      ],
+      "bilder": {
+        "enveloppe": "✉",
+        "escargot": "🐌",
+        "échelle": "🪜"
+      },
+      "forstaljud": {
+        "écureuil": "/e/",
+        "enveloppe": "/ɑ̃/",
+        "escargot": "/ɛ/",
+        "échelle": "/e/"
+      },
+      "forklaring": "« écureuil » et « échelle » commencent par le son /e/."
+    },
+    {
+      "id": "S3-FR-onset-045",
+      "fraga": "Quel mot commence par le même son que « oignon » ?",
+      "ord": "oignon",
+      "svar": "horloge",
+      "val": [
+        "famille",
+        "horloge",
+        "écureuil"
+      ],
+      "bilder": {
+        "famille": "👪",
+        "horloge": "⏲",
+        "écureuil": "🐿"
+      },
+      "forstaljud": {
+        "oignon": "/ɔ/",
+        "famille": "/f/",
+        "horloge": "/ɔ/",
+        "écureuil": "/e/"
+      },
+      "forklaring": "« oignon » et « horloge » commencent par le son /ɔ/."
+    },
+    {
+      "id": "S3-FR-onset-046",
+      "fraga": "Quel mot commence par le même son que « balai » ?",
+      "ord": "balai",
+      "svar": "baguette",
+      "val": [
+        "baguette",
+        "église",
+        "fantôme"
+      ],
+      "bilder": {
+        "baguette": "🥖",
+        "église": "⛪",
+        "fantôme": "👻"
+      },
+      "forstaljud": {
+        "balai": "/b/",
+        "baguette": "/b/",
+        "église": "/e/",
+        "fantôme": "/f/"
+      },
+      "forklaring": "« balai » et « baguette » commencent par le son /b/."
+    },
+    {
+      "id": "S3-FR-onset-047",
+      "fraga": "Quel mot commence par le même son que « panier » ?",
+      "ord": "panier",
+      "svar": "paon",
+      "val": [
+        "éléphant",
+        "femme",
+        "paon"
+      ],
+      "bilder": {
+        "éléphant": "🐘",
+        "femme": "👩",
+        "paon": "🦚"
+      },
+      "forstaljud": {
+        "panier": "/p/",
+        "éléphant": "/e/",
+        "femme": "/f/",
+        "paon": "/p/"
+      },
+      "forklaring": "« panier » et « paon » commencent par le son /p/."
+    },
+    {
+      "id": "S3-FR-onset-048",
+      "fraga": "Quel mot commence par le même son que « tambour » ?",
+      "ord": "tambour",
+      "svar": "taxi",
+      "val": [
+        "fenêtre",
+        "taxi",
+        "éponge"
+      ],
+      "bilder": {
+        "fenêtre": "🪟",
+        "taxi": "🚕",
+        "éponge": "🧽"
+      },
+      "forstaljud": {
+        "tambour": "/t/",
+        "fenêtre": "/f/",
+        "taxi": "/t/",
+        "éponge": "/e/"
+      },
+      "forklaring": "« tambour » et « taxi » commencent par le son /t/."
+    },
+    {
+      "id": "S3-FR-onset-049",
+      "fraga": "Quel mot commence par le même son que « dent » ?",
+      "ord": "dent",
+      "svar": "danseur",
+      "val": [
+        "danseur",
+        "étiquette",
+        "fermier"
+      ],
+      "bilder": {
+        "danseur": "🕺",
+        "étiquette": "🏷",
+        "fermier": "👨‍🌾"
+      },
+      "forstaljud": {
+        "dent": "/d/",
+        "danseur": "/d/",
+        "étiquette": "/e/",
+        "fermier": "/f/"
+      },
+      "forklaring": "« dent » et « danseur » commencent par le son /d/."
+    },
+    {
+      "id": "S3-FR-onset-050",
+      "fraga": "Quel mot commence par le même son que « cafard » ?",
+      "ord": "cafard",
+      "svar": "cactus",
+      "val": [
+        "étoile",
+        "feu",
+        "cactus"
+      ],
+      "bilder": {
+        "étoile": "⭐",
+        "feu": "🔥",
+        "cactus": "🌵"
+      },
+      "forstaljud": {
+        "cafard": "/k/",
+        "étoile": "/e/",
+        "feu": "/f/",
+        "cactus": "/k/"
+      },
+      "forklaring": "« cafard » et « cactus » commencent par le son /k/."
+    },
+    {
+      "id": "S3-FR-onset-051",
+      "fraga": "Quel mot commence par le même son que « glaçon » ?",
+      "ord": "glaçon",
+      "svar": "gaufre",
+      "val": [
+        "girafe",
+        "gaufre",
+        "feuille"
+      ],
+      "bilder": {
+        "girafe": "🦒",
+        "gaufre": "🧇",
+        "feuille": "🌿"
+      },
+      "forstaljud": {
+        "glaçon": "/ɡ/",
+        "girafe": "/ʒ/",
+        "gaufre": "/ɡ/",
+        "feuille": "/f/"
+      },
+      "forklaring": "« glaçon » et « gaufre » commencent par le son /ɡ/."
+    },
+    {
+      "id": "S3-FR-onset-052",
+      "fraga": "Quel mot commence par le même son que « femme » ?",
+      "ord": "femme",
+      "svar": "famille",
+      "val": [
+        "famille",
+        "gaufre",
+        "hache"
+      ],
+      "bilder": {
+        "famille": "👪",
+        "gaufre": "🧇",
+        "hache": "🪓"
+      },
+      "forstaljud": {
+        "femme": "/f/",
+        "famille": "/f/",
+        "gaufre": "/ɡ/",
+        "hache": "/a/"
+      },
+      "forklaring": "« femme » et « famille » commencent par le son /f/."
+    },
+    {
+      "id": "S3-FR-onset-053",
+      "fraga": "Quel mot commence par le même son que « valise » ?",
+      "ord": "valise",
+      "svar": "volcan",
+      "val": [
+        "fil",
+        "glace",
+        "volcan"
+      ],
+      "bilder": {
+        "fil": "🧶",
+        "glace": "🍨",
+        "volcan": "🌋"
+      },
+      "forstaljud": {
+        "valise": "/v/",
+        "fil": "/f/",
+        "glace": "/ɡ/",
+        "volcan": "/v/"
+      },
+      "forklaring": "« valise » et « volcan » commencent par le son /v/."
+    },
+    {
+      "id": "S3-FR-onset-054",
+      "fraga": "Quel mot commence par le même son que « chameau » ?",
+      "ord": "chameau",
+      "svar": "champignon",
+      "val": [
+        "glaçon",
+        "champignon",
+        "fille"
+      ],
+      "bilder": {
+        "glaçon": "🧊",
+        "champignon": "🍄",
+        "fille": "👧"
+      },
+      "forstaljud": {
+        "chameau": "/ʃ/",
+        "glaçon": "/ɡ/",
+        "champignon": "/ʃ/",
+        "fille": "/f/"
+      },
+      "forklaring": "« chameau » et « champignon » commencent par le son /ʃ/."
+    },
+    {
+      "id": "S3-FR-onset-055",
+      "fraga": "Quel mot commence par le même son que « journal » ?",
+      "ord": "journal",
+      "svar": "girafe",
+      "val": [
+        "girafe",
+        "flamant",
+        "gorille"
+      ],
+      "bilder": {
+        "girafe": "🦒",
+        "flamant": "🦩",
+        "gorille": "🦍"
+      },
+      "forstaljud": {
+        "journal": "/ʒ/",
+        "girafe": "/ʒ/",
+        "flamant": "/f/",
+        "gorille": "/ɡ/"
+      },
+      "forklaring": "« journal » et « girafe » commencent par le son /ʒ/."
+    },
+    {
+      "id": "S3-FR-onset-056",
+      "fraga": "Quel mot commence par le même son que « lapin » ?",
+      "ord": "lapin",
+      "svar": "lama",
+      "val": [
+        "flûte",
+        "grenouille",
+        "lama"
+      ],
+      "bilder": {
+        "flûte": "🪈",
+        "grenouille": "🐸",
+        "lama": "🦙"
+      },
+      "forstaljud": {
+        "lapin": "/l/",
+        "flûte": "/f/",
+        "grenouille": "/ɡ/",
+        "lama": "/l/"
+      },
+      "forklaring": "« lapin » et « lama » commencent par le son /l/."
+    },
+    {
+      "id": "S3-FR-onset-057",
+      "fraga": "Quel mot commence par le même son que « renard » ?",
+      "ord": "renard",
+      "svar": "rasoir",
+      "val": [
+        "guitare",
+        "rasoir",
+        "fourmi"
+      ],
+      "bilder": {
+        "guitare": "🎸",
+        "rasoir": "🪒",
+        "fourmi": "🐜"
+      },
+      "forstaljud": {
+        "renard": "/ʁ/",
+        "guitare": "/ɡ/",
+        "rasoir": "/ʁ/",
+        "fourmi": "/f/"
+      },
+      "forklaring": "« renard » et « rasoir » commencent par le son /ʁ/."
+    },
+    {
+      "id": "S3-FR-onset-058",
+      "fraga": "Quel mot commence par le même son que « araignée » ?",
+      "ord": "araignée",
+      "svar": "ananas",
+      "val": [
+        "ananas",
+        "fraise",
+        "hélicoptère"
+      ],
+      "bilder": {
+        "ananas": "🍍",
+        "fraise": "🍓",
+        "hélicoptère": "🚁"
+      },
+      "forstaljud": {
+        "araignée": "/a/",
+        "ananas": "/a/",
+        "fraise": "/f/",
+        "hélicoptère": "/e/"
+      },
+      "forklaring": "« araignée » et « ananas » commencent par le son /a/."
+    },
+    {
+      "id": "S3-FR-onset-059",
+      "fraga": "Quel mot commence par le même son que « enfant » ?",
+      "ord": "enfant",
+      "svar": "enveloppe",
+      "val": [
+        "frites",
+        "hamster",
+        "enveloppe"
+      ],
+      "bilder": {
+        "frites": "🍟",
+        "hamster": "🐹",
+        "enveloppe": "✉"
+      },
+      "forstaljud": {
+        "enfant": "/ɑ̃/",
+        "frites": "/f/",
+        "hamster": "/a/",
+        "enveloppe": "/ɑ̃/"
+      },
+      "forklaring": "« enfant » et « enveloppe » commencent par le son /ɑ̃/."
+    },
+    {
+      "id": "S3-FR-onset-060",
+      "fraga": "Quel mot commence par le même son que « escargot » ?",
+      "ord": "escargot",
+      "svar": "aigle",
+      "val": [
+        "harpe",
+        "aigle",
+        "fusée"
+      ],
+      "bilder": {
+        "harpe": "🪉",
+        "aigle": "🦅",
+        "fusée": "🚀"
+      },
+      "forstaljud": {
+        "escargot": "/ɛ/",
+        "harpe": "/a/",
+        "aigle": "/ɛ/",
+        "fusée": "/f/"
+      },
+      "forklaring": "« escargot » et « aigle » commencent par le son /ɛ/."
+    },
+    {
+      "id": "S3-FR-onset-061",
+      "fraga": "Quel mot commence par le même son que « église » ?",
+      "ord": "église",
+      "svar": "éléphant",
+      "val": [
+        "éléphant",
+        "hippopotame",
+        "homard"
+      ],
+      "bilder": {
+        "éléphant": "🐘",
+        "hippopotame": "🦛",
+        "homard": "🦞"
+      },
+      "forstaljud": {
+        "église": "/e/",
+        "éléphant": "/e/",
+        "hippopotame": "/i/",
+        "homard": "/ɔ/"
+      },
+      "forklaring": "« église » et « éléphant » commencent par le son /e/."
+    },
+    {
+      "id": "S3-FR-onset-062",
+      "fraga": "Quel mot commence par le même son que « homme » ?",
+      "ord": "homme",
+      "svar": "oignon",
+      "val": [
+        "hérisson",
+        "hôpital",
+        "oignon"
+      ],
+      "bilder": {
+        "hérisson": "🦔",
+        "hôpital": "🏥",
+        "oignon": "🧅"
+      },
+      "forstaljud": {
+        "homme": "/ɔ/",
+        "hérisson": "/e/",
+        "hôpital": "/o/",
+        "oignon": "/ɔ/"
+      },
+      "forklaring": "« homme » et « oignon » commencent par le son /ɔ/."
+    },
+    {
+      "id": "S3-FR-onset-063",
+      "fraga": "Quel mot commence par le même son que « baleine » ?",
+      "ord": "baleine",
+      "svar": "ballon",
+      "val": [
+        "hôtel",
+        "ballon",
+        "homme"
+      ],
+      "bilder": {
+        "hôtel": "🏨",
+        "ballon": "🎈",
+        "homme": "👨"
+      },
+      "forstaljud": {
+        "baleine": "/b/",
+        "hôtel": "/o/",
+        "ballon": "/b/",
+        "homme": "/ɔ/"
+      },
+      "forklaring": "« baleine » et « ballon » commencent par le son /b/."
+    },
+    {
+      "id": "S3-FR-onset-064",
+      "fraga": "Quel mot commence par le même son que « papillon » ?",
+      "ord": "papillon",
+      "svar": "parachute",
+      "val": [
+        "parachute",
+        "horloge",
+        "imprimante"
+      ],
+      "bilder": {
+        "parachute": "🪂",
+        "horloge": "⏲",
+        "imprimante": "🖨"
+      },
+      "forstaljud": {
+        "papillon": "/p/",
+        "parachute": "/p/",
+        "horloge": "/ɔ/",
+        "imprimante": "/ɛ̃/"
+      },
+      "forklaring": "« papillon » et « parachute » commencent par le son /p/."
+    },
+    {
+      "id": "S3-FR-onset-065",
+      "fraga": "Quel mot commence par le même son que « tarte » ?",
+      "ord": "tarte",
+      "svar": "tasse",
+      "val": [
+        "jambe",
+        "kangourou",
+        "tasse"
+      ],
+      "bilder": {
+        "jambe": "🦵",
+        "kangourou": "🦘",
+        "tasse": "🍵"
+      },
+      "forstaljud": {
+        "tarte": "/t/",
+        "jambe": "/ʒ/",
+        "kangourou": "/k/",
+        "tasse": "/t/"
+      },
+      "forklaring": "« tarte » et « tasse » commencent par le son /t/."
+    },
+    {
+      "id": "S3-FR-onset-066",
+      "fraga": "Quel mot commence par le même son que « dindon » ?",
+      "ord": "dindon",
+      "svar": "douche",
+      "val": [
+        "koala",
+        "douche",
+        "jongleur"
+      ],
+      "bilder": {
+        "koala": "🐨",
+        "douche": "🚿",
+        "jongleur": "🤹‍♂️"
+      },
+      "forstaljud": {
+        "dindon": "/d/",
+        "koala": "/k/",
+        "douche": "/d/",
+        "jongleur": "/ʒ/"
+      },
+      "forklaring": "« dindon » et « douche » commencent par le son /d/."
+    },
+    {
+      "id": "S3-FR-onset-067",
+      "fraga": "Quel mot commence par le même son que « calendrier » ?",
+      "ord": "calendrier",
+      "svar": "caméra",
+      "val": [
+        "caméra",
+        "journal",
+        "lama"
+      ],
+      "bilder": {
+        "caméra": "🎥",
+        "journal": "📰",
+        "lama": "🦙"
+      },
+      "forstaljud": {
+        "calendrier": "/k/",
+        "caméra": "/k/",
+        "journal": "/ʒ/",
+        "lama": "/l/"
+      },
+      "forklaring": "« calendrier » et « caméra » commencent par le son /k/."
+    },
+    {
+      "id": "S3-FR-onset-068",
+      "fraga": "Quel mot commence par le même son que « gorille » ?",
+      "ord": "gorille",
+      "svar": "grenouille",
+      "val": [
+        "juge",
+        "langue",
+        "grenouille"
+      ],
+      "bilder": {
+        "juge": "🧑‍⚖️",
+        "langue": "👅",
+        "grenouille": "🐸"
+      },
+      "forstaljud": {
+        "gorille": "/ɡ/",
+        "juge": "/ʒ/",
+        "langue": "/l/",
+        "grenouille": "/ɡ/"
+      },
+      "forklaring": "« gorille » et « grenouille » commencent par le son /ɡ/."
+    },
+    {
+      "id": "S3-FR-onset-069",
+      "fraga": "Quel mot commence par le même son que « fenêtre » ?",
+      "ord": "fenêtre",
+      "svar": "fermier",
+      "val": [
+        "main",
+        "fermier",
+        "lapin"
+      ],
+      "bilder": {
+        "main": "✋",
+        "fermier": "👨‍🌾",
+        "lapin": "🐇"
+      },
+      "forstaljud": {
+        "fenêtre": "/f/",
+        "main": "/m/",
+        "fermier": "/f/",
+        "lapin": "/l/"
+      },
+      "forklaring": "« fenêtre » et « fermier » commencent par le son /f/."
+    },
+    {
+      "id": "S3-FR-onset-070",
+      "fraga": "Quel mot commence par le même son que « ville » ?",
+      "ord": "ville",
+      "svar": "vague",
+      "val": [
+        "vague",
+        "léopard",
+        "maison"
+      ],
+      "bilder": {
+        "vague": "🌊",
+        "léopard": "🐆",
+        "maison": "🏠"
+      },
+      "forstaljud": {
+        "ville": "/v/",
+        "vague": "/v/",
+        "léopard": "/l/",
+        "maison": "/m/"
+      },
+      "forklaring": "« ville » et « vague » commencent par le son /v/."
+    },
+    {
+      "id": "S3-FR-onset-071",
+      "fraga": "Quel mot commence par le même son que « saxophone » ?",
+      "ord": "saxophone",
+      "svar": "cerises",
+      "val": [
+        "lézard",
+        "manteau",
+        "cerises"
+      ],
+      "bilder": {
+        "lézard": "🦎",
+        "manteau": "🧥",
+        "cerises": "🍒"
+      },
+      "forstaljud": {
+        "saxophone": "/s/",
+        "lézard": "/l/",
+        "manteau": "/m/",
+        "cerises": "/s/"
+      },
+      "forklaring": "« saxophone » et « cerises » commencent par le son /s/."
+    },
+    {
+      "id": "S3-FR-onset-072",
+      "fraga": "Quel mot commence par le même son que « champignon » ?",
+      "ord": "champignon",
+      "svar": "chapeau",
+      "val": [
+        "marteau",
+        "chapeau",
+        "licorne"
+      ],
+      "bilder": {
+        "marteau": "🔨",
+        "chapeau": "🎩",
+        "licorne": "🦄"
+      },
+      "forstaljud": {
+        "champignon": "/ʃ/",
+        "marteau": "/m/",
+        "chapeau": "/ʃ/",
+        "licorne": "/l/"
+      },
+      "forklaring": "« champignon » et « chapeau » commencent par le son /ʃ/."
+    },
+    {
+      "id": "S3-FR-onset-073",
+      "fraga": "Quel mot commence par le même son que « juge » ?",
+      "ord": "juge",
+      "svar": "journal",
+      "val": [
+        "journal",
+        "lion",
+        "méduse"
+      ],
+      "bilder": {
+        "journal": "📰",
+        "lion": "🦁",
+        "méduse": "🪼"
+      },
+      "forstaljud": {
+        "juge": "/ʒ/",
+        "journal": "/ʒ/",
+        "lion": "/l/",
+        "méduse": "/m/"
+      },
+      "forklaring": "« juge » et « journal » commencent par le son /ʒ/."
+    },
+    {
+      "id": "S3-FR-onset-074",
+      "fraga": "Quel mot commence par le même son que « marteau » ?",
+      "ord": "marteau",
+      "svar": "méduse",
+      "val": [
+        "lit",
+        "nez",
+        "méduse"
+      ],
+      "bilder": {
+        "lit": "🛏",
+        "nez": "👃",
+        "méduse": "🪼"
+      },
+      "forstaljud": {
+        "marteau": "/m/",
+        "lit": "/l/",
+        "nez": "/n/",
+        "méduse": "/m/"
+      },
+      "forklaring": "« marteau » et « méduse » commencent par le son /m/."
+    },
+    {
+      "id": "S3-FR-onset-075",
+      "fraga": "Quel mot commence par le même son que « licorne » ?",
+      "ord": "licorne",
+      "svar": "léopard",
+      "val": [
+        "nuage",
+        "léopard",
+        "melon"
+      ],
+      "bilder": {
+        "nuage": "☁",
+        "léopard": "🐆",
+        "melon": "🍈"
+      },
+      "forstaljud": {
+        "licorne": "/l/",
+        "nuage": "/n/",
+        "léopard": "/l/",
+        "melon": "/m/"
+      },
+      "forklaring": "« licorne » et « léopard » commencent par le son /l/."
+    },
+    {
+      "id": "S3-FR-onset-076",
+      "fraga": "Quel mot commence par le même son que « requin » ?",
+      "ord": "requin",
+      "svar": "rat",
+      "val": [
+        "rat",
+        "livre",
+        "micro"
+      ],
+      "bilder": {
+        "rat": "🐀",
+        "livre": "📖",
+        "micro": "🎤"
+      },
+      "forstaljud": {
+        "requin": "/ʁ/",
+        "rat": "/ʁ/",
+        "livre": "/l/",
+        "micro": "/m/"
+      },
+      "forklaring": "« requin » et « rat » commencent par le son /ʁ/."
+    },
+    {
+      "id": "S3-FR-onset-077",
+      "fraga": "Quel mot commence par le même son que « ascenseur » ?",
+      "ord": "ascenseur",
+      "svar": "araignée",
+      "val": [
+        "locomotive",
+        "miroir",
+        "araignée"
+      ],
+      "bilder": {
+        "locomotive": "🚂",
+        "miroir": "🪞",
+        "araignée": "🕷"
+      },
+      "forstaljud": {
+        "ascenseur": "/a/",
+        "locomotive": "/l/",
+        "miroir": "/m/",
+        "araignée": "/a/"
+      },
+      "forklaring": "« ascenseur » et « araignée » commencent par le son /a/."
+    },
+    {
+      "id": "S3-FR-onset-078",
+      "fraga": "Quel mot commence par le même son que « enveloppe » ?",
+      "ord": "enveloppe",
+      "svar": "ambulance",
+      "val": [
+        "montagne",
+        "ambulance",
+        "loup"
+      ],
+      "bilder": {
+        "montagne": "⛰",
+        "ambulance": "🚑",
+        "loup": "🐺"
+      },
+      "forstaljud": {
+        "enveloppe": "/ɑ̃/",
+        "montagne": "/m/",
+        "ambulance": "/ɑ̃/",
+        "loup": "/l/"
+      },
+      "forklaring": "« enveloppe » et « ambulance » commencent par le son /ɑ̃/."
+    },
+    {
+      "id": "S3-FR-onset-079",
+      "fraga": "Quel mot commence par le même son que « éléphant » ?",
+      "ord": "éléphant",
+      "svar": "éponge",
+      "val": [
+        "éponge",
+        "loutre",
+        "montre"
+      ],
+      "bilder": {
+        "éponge": "🧽",
+        "loutre": "🦦",
+        "montre": "⌚"
+      },
+      "forstaljud": {
+        "éléphant": "/e/",
+        "éponge": "/e/",
+        "loutre": "/l/",
+        "montre": "/m/"
+      },
+      "forklaring": "« éléphant » et « éponge » commencent par le son /e/."
+    },
+    {
+      "id": "S3-FR-onset-080",
+      "fraga": "Quel mot commence par le même son que « horloge » ?",
+      "ord": "horloge",
+      "svar": "olive",
+      "val": [
+        "luge",
+        "moto",
+        "olive"
+      ],
+      "bilder": {
+        "luge": "🛷",
+        "moto": "🏍",
+        "olive": "🫒"
+      },
+      "forstaljud": {
+        "horloge": "/ɔ/",
+        "luge": "/l/",
+        "moto": "/m/",
+        "olive": "/ɔ/"
+      },
+      "forklaring": "« horloge » et « olive » commencent par le son /ɔ/."
+    },
+    {
+      "id": "S3-FR-onset-081",
+      "fraga": "Quel mot commence par le même son que « ballon » ?",
+      "ord": "ballon",
+      "svar": "banane",
+      "val": [
+        "mouche",
+        "banane",
+        "lune"
+      ],
+      "bilder": {
+        "mouche": "🪰",
+        "banane": "🍌",
+        "lune": "🌙"
+      },
+      "forstaljud": {
+        "ballon": "/b/",
+        "mouche": "/m/",
+        "banane": "/b/",
+        "lune": "/l/"
+      },
+      "forklaring": "« ballon » et « banane » commencent par le son /b/."
+    },
+    {
+      "id": "S3-FR-onset-082",
+      "fraga": "Quel mot commence par le même son que « paon » ?",
+      "ord": "paon",
+      "svar": "papillon",
+      "val": [
+        "papillon",
+        "moustique",
+        "œil"
+      ],
+      "bilder": {
+        "papillon": "🦋",
+        "moustique": "🦟",
+        "œil": "👁"
+      },
+      "forstaljud": {
+        "paon": "/p/",
+        "papillon": "/p/",
+        "moustique": "/m/",
+        "œil": "/œ/"
+      },
+      "forklaring": "« paon » et « papillon » commencent par le son /p/."
+    },
+    {
+      "id": "S3-FR-onset-083",
+      "fraga": "Quel mot commence par le même son que « tente » ?",
+      "ord": "tente",
+      "svar": "téléphone",
+      "val": [
+        "mouton",
+        "œuf",
+        "téléphone"
+      ],
+      "bilder": {
+        "mouton": "🐑",
+        "œuf": "🥚",
+        "téléphone": "☎"
+      },
+      "forstaljud": {
+        "tente": "/t/",
+        "mouton": "/m/",
+        "œuf": "/œ/",
+        "téléphone": "/t/"
+      },
+      "forklaring": "« tente » et « téléphone » commencent par le son /t/."
+    },
+    {
+      "id": "S3-FR-onset-084",
+      "fraga": "Quel mot commence par le même son que « douche » ?",
+      "ord": "douche",
+      "svar": "dragon",
+      "val": [
+        "oignon",
+        "dragon",
+        "oie"
+      ],
+      "bilder": {
+        "oignon": "🧅",
+        "dragon": "🐉",
+        "oie": "🪿"
+      },
+      "forstaljud": {
+        "douche": "/d/",
+        "oignon": "/ɔ/",
+        "dragon": "/d/",
+        "oie": "/w/"
+      },
+      "forklaring": "« douche » et « dragon » commencent par le son /d/."
+    },
+    {
+      "id": "S3-FR-onset-085",
+      "fraga": "Quel mot commence par le même son que « caméra » ?",
+      "ord": "caméra",
+      "svar": "canard",
+      "val": [
+        "canard",
+        "oiseau",
+        "olive"
+      ],
+      "bilder": {
+        "canard": "🦆",
+        "oiseau": "🐦",
+        "olive": "🫒"
+      },
+      "forstaljud": {
+        "caméra": "/k/",
+        "canard": "/k/",
+        "oiseau": "/w/",
+        "olive": "/ɔ/"
+      },
+      "forklaring": "« caméra » et « canard » commencent par le son /k/."
+    },
+    {
+      "id": "S3-FR-onset-086",
+      "fraga": "Quel mot commence par le même son que « grenouille » ?",
+      "ord": "grenouille",
+      "svar": "guitare",
+      "val": [
+        "oreille",
+        "ours",
+        "guitare"
+      ],
+      "bilder": {
+        "oreille": "👂",
+        "ours": "🐻",
+        "guitare": "🎸"
+      },
+      "forstaljud": {
+        "grenouille": "/ɡ/",
+        "oreille": "/ɔ/",
+        "ours": "/u/",
+        "guitare": "/ɡ/"
+      },
+      "forklaring": "« grenouille » et « guitare » commencent par le son /ɡ/."
+    },
+    {
+      "id": "S3-FR-onset-087",
+      "fraga": "Quel mot commence par le même son que « fermier » ?",
+      "ord": "fermier",
+      "svar": "feu",
+      "val": [
+        "radio",
+        "feu",
+        "pain"
+      ],
+      "bilder": {
+        "radio": "📻",
+        "feu": "🔥",
+        "pain": "🍞"
+      },
+      "forstaljud": {
+        "fermier": "/f/",
+        "radio": "/ʁ/",
+        "feu": "/f/",
+        "pain": "/p/"
+      },
+      "forklaring": "« fermier » et « feu » commencent par le son /f/."
+    },
+    {
+      "id": "S3-FR-onset-088",
+      "fraga": "Quel mot commence par le même son que « scarabée » ?",
+      "ord": "scarabée",
+      "svar": "cerveau",
+      "val": [
+        "cerveau",
+        "panda",
+        "phoque"
+      ],
+      "bilder": {
+        "cerveau": "🧠",
+        "panda": "🐼",
+        "phoque": "🦭"
+      },
+      "forstaljud": {
+        "scarabée": "/s/",
+        "cerveau": "/s/",
+        "panda": "/p/",
+        "phoque": "/f/"
+      },
+      "forklaring": "« scarabée » et « cerveau » commencent par le son /s/."
+    },
+    {
+      "id": "S3-FR-onset-089",
+      "fraga": "Quel mot commence par le même son que « chapeau » ?",
+      "ord": "chapeau",
+      "svar": "chat",
+      "val": [
+        "panier",
+        "raisin",
+        "chat"
+      ],
+      "bilder": {
+        "panier": "🧺",
+        "raisin": "🍇",
+        "chat": "🐈"
+      },
+      "forstaljud": {
+        "chapeau": "/ʃ/",
+        "panier": "/p/",
+        "raisin": "/ʁ/",
+        "chat": "/ʃ/"
+      },
+      "forklaring": "« chapeau » et « chat » commencent par le son /ʃ/."
+    },
+    {
+      "id": "S3-FR-onset-090",
+      "fraga": "Quel mot commence par le même son que « jongleur » ?",
+      "ord": "jongleur",
+      "svar": "juge",
+      "val": [
+        "rasoir",
+        "juge",
+        "paon"
+      ],
+      "bilder": {
+        "rasoir": "🪒",
+        "juge": "🧑‍⚖️",
+        "paon": "🦚"
+      },
+      "forstaljud": {
+        "jongleur": "/ʒ/",
+        "rasoir": "/ʁ/",
+        "juge": "/ʒ/",
+        "paon": "/p/"
+      },
+      "forklaring": "« jongleur » et « juge » commencent par le son /ʒ/."
+    },
+    {
+      "id": "S3-FR-onset-091",
+      "fraga": "Quel mot commence par le même son que « méduse » ?",
+      "ord": "méduse",
+      "svar": "micro",
+      "val": [
+        "micro",
+        "papillon",
+        "rat"
+      ],
+      "bilder": {
+        "micro": "🎤",
+        "papillon": "🦋",
+        "rat": "🐀"
+      },
+      "forstaljud": {
+        "méduse": "/m/",
+        "micro": "/m/",
+        "papillon": "/p/",
+        "rat": "/ʁ/"
+      },
+      "forklaring": "« méduse » et « micro » commencent par le son /m/."
+    },
+    {
+      "id": "S3-FR-onset-092",
+      "fraga": "Quel mot commence par le même son que « lion » ?",
+      "ord": "lion",
+      "svar": "lézard",
+      "val": [
+        "parachute",
+        "règle",
+        "lézard"
+      ],
+      "bilder": {
+        "parachute": "🪂",
+        "règle": "📏",
+        "lézard": "🦎"
+      },
+      "forstaljud": {
+        "lion": "/l/",
+        "parachute": "/p/",
+        "règle": "/ʁ/",
+        "lézard": "/l/"
+      },
+      "forklaring": "« lion » et « lézard » commencent par le son /l/."
+    },
+    {
+      "id": "S3-FR-onset-093",
+      "fraga": "Quel mot commence par le même son que « radio » ?",
+      "ord": "radio",
+      "svar": "règle",
+      "val": [
+        "sac",
+        "règle",
+        "pastèque"
+      ],
+      "bilder": {
+        "sac": "👜",
+        "règle": "📏",
+        "pastèque": "🍉"
+      },
+      "forstaljud": {
+        "radio": "/ʁ/",
+        "sac": "/s/",
+        "règle": "/ʁ/",
+        "pastèque": "/p/"
+      },
+      "forklaring": "« radio » et « règle » commencent par le son /ʁ/."
+    },
+    {
+      "id": "S3-FR-onset-094",
+      "fraga": "Quel mot commence par le même son que « astronaute » ?",
+      "ord": "astronaute",
+      "svar": "ascenseur",
+      "val": [
+        "ascenseur",
+        "pelle",
+        "renard"
+      ],
+      "bilder": {
+        "ascenseur": "🛗",
+        "pelle": "🪏",
+        "renard": "🦊"
+      },
+      "forstaljud": {
+        "astronaute": "/a/",
+        "ascenseur": "/a/",
+        "pelle": "/p/",
+        "renard": "/ʁ/"
+      },
+      "forklaring": "« astronaute » et « ascenseur » commencent par le son /a/."
+    },
+    {
+      "id": "S3-FR-onset-095",
+      "fraga": "Quel mot commence par le même son que « éponge » ?",
+      "ord": "éponge",
+      "svar": "église",
+      "val": [
+        "perroquet",
+        "requin",
+        "église"
+      ],
+      "bilder": {
+        "perroquet": "🦜",
+        "requin": "🦈",
+        "église": "⛪"
+      },
+      "forstaljud": {
+        "éponge": "/e/",
+        "perroquet": "/p/",
+        "requin": "/ʁ/",
+        "église": "/e/"
+      },
+      "forklaring": "« éponge » et « église » commencent par le son /e/."
+    },
+    {
+      "id": "S3-FR-onset-096",
+      "fraga": "Quel mot commence par le même son que « homard » ?",
+      "ord": "homard",
+      "svar": "oreille",
+      "val": [
+        "réveil",
+        "oreille",
+        "piano"
+      ],
+      "bilder": {
+        "réveil": "⏰",
+        "oreille": "👂",
+        "piano": "🎹"
+      },
+      "forstaljud": {
+        "homard": "/ɔ/",
+        "réveil": "/ʁ/",
+        "oreille": "/ɔ/",
+        "piano": "/p/"
+      },
+      "forklaring": "« homard » et « oreille » commencent par le son /ɔ/."
+    },
+    {
+      "id": "S3-FR-onset-097",
+      "fraga": "Quel mot commence par le même son que « banane » ?",
+      "ord": "banane",
+      "svar": "baleine",
+      "val": [
+        "baleine",
+        "pied",
+        "rhinocéros"
+      ],
+      "bilder": {
+        "baleine": "🐋",
+        "pied": "🦶",
+        "rhinocéros": "🦏"
+      },
+      "forstaljud": {
+        "banane": "/b/",
+        "baleine": "/b/",
+        "pied": "/p/",
+        "rhinocéros": "/ʁ/"
+      },
+      "forklaring": "« banane » et « baleine » commencent par le son /b/."
+    },
+    {
+      "id": "S3-FR-onset-098",
+      "fraga": "Quel mot commence par le même son que « pastèque » ?",
+      "ord": "pastèque",
+      "svar": "pelle",
+      "val": [
+        "robe",
+        "salade",
+        "pelle"
+      ],
+      "bilder": {
+        "robe": "👗",
+        "salade": "🥗",
+        "pelle": "🪏"
+      },
+      "forstaljud": {
+        "pastèque": "/p/",
+        "robe": "/ʁ/",
+        "salade": "/s/",
+        "pelle": "/p/"
+      },
+      "forklaring": "« pastèque » et « pelle » commencent par le son /p/."
+    },
+    {
+      "id": "S3-FR-onset-099",
+      "fraga": "Quel mot commence par le même son que « tennis » ?",
+      "ord": "tennis",
+      "svar": "tente",
+      "val": [
+        "robot",
+        "tente",
+        "pieuvre"
+      ],
+      "bilder": {
+        "robot": "🤖",
+        "tente": "⛺",
+        "pieuvre": "🐙"
+      },
+      "forstaljud": {
+        "tennis": "/t/",
+        "robot": "/ʁ/",
+        "tente": "/t/",
+        "pieuvre": "/p/"
+      },
+      "forklaring": "« tennis » et « tente » commencent par le son /t/."
+    },
+    {
+      "id": "S3-FR-onset-100",
+      "fraga": "Quel mot commence par le même son que « dragon » ?",
+      "ord": "dragon",
+      "svar": "dindon",
+      "val": [
+        "dindon",
+        "pile",
+        "rocher"
+      ],
+      "bilder": {
+        "dindon": "🦃",
+        "pile": "🔋",
+        "rocher": "🪨"
+      },
+      "forstaljud": {
+        "dragon": "/d/",
+        "dindon": "/d/",
+        "pile": "/p/",
+        "rocher": "/ʁ/"
+      },
+      "forklaring": "« dragon » et « dindon » commencent par le son /d/."
+    },
+    {
+      "id": "S3-FR-onset-101",
+      "fraga": "Quel mot commence par le même son que « canard » ?",
+      "ord": "canard",
+      "svar": "calendrier",
+      "val": [
+        "pilule",
+        "rose",
+        "calendrier"
+      ],
+      "bilder": {
+        "pilule": "💊",
+        "rose": "🌹",
+        "calendrier": "📅"
+      },
+      "forstaljud": {
+        "canard": "/k/",
+        "pilule": "/p/",
+        "rose": "/ʁ/",
+        "calendrier": "/k/"
+      },
+      "forklaring": "« canard » et « calendrier » commencent par le son /k/."
+    },
+    {
+      "id": "S3-FR-onset-102",
+      "fraga": "Quel mot commence par le même son que « guitare » ?",
+      "ord": "guitare",
+      "svar": "gorille",
+      "val": [
+        "roue",
+        "gorille",
+        "pingouin"
+      ],
+      "bilder": {
+        "roue": "🛞",
+        "gorille": "🦍",
+        "pingouin": "🐧"
+      },
+      "forstaljud": {
+        "guitare": "/ɡ/",
+        "roue": "/ʁ/",
+        "gorille": "/ɡ/",
+        "pingouin": "/p/"
+      },
+      "forklaring": "« guitare » et « gorille » commencent par le son /ɡ/."
+    },
+    {
+      "id": "S3-FR-onset-103",
+      "fraga": "Quel mot commence par le même son que « feu » ?",
+      "ord": "feu",
+      "svar": "fenêtre",
+      "val": [
+        "fenêtre",
+        "pioche",
+        "savon"
+      ],
+      "bilder": {
+        "fenêtre": "🪟",
+        "pioche": "⛏",
+        "savon": "🧼"
+      },
+      "forstaljud": {
+        "feu": "/f/",
+        "fenêtre": "/f/",
+        "pioche": "/p/",
+        "savon": "/s/"
+      },
+      "forklaring": "« feu » et « fenêtre » commencent par le son /f/."
+    },
+    {
+      "id": "S3-FR-onset-104",
+      "fraga": "Quel mot commence par le même son que « violon » ?",
+      "ord": "violon",
+      "svar": "ville",
+      "val": [
+        "pizza",
+        "saxophone",
+        "ville"
+      ],
+      "bilder": {
+        "pizza": "🍕",
+        "saxophone": "🎷",
+        "ville": "🏙"
+      },
+      "forstaljud": {
+        "violon": "/v/",
+        "pizza": "/p/",
+        "saxophone": "/s/",
+        "ville": "/v/"
+      },
+      "forklaring": "« violon » et « ville » commencent par le son /v/."
+    },
+    {
+      "id": "S3-FR-onset-105",
+      "fraga": "Quel mot commence par le même son que « scie » ?",
+      "ord": "scie",
+      "svar": "ciseaux",
+      "val": [
+        "tambour",
+        "ciseaux",
+        "plume"
+      ],
+      "bilder": {
+        "tambour": "🥁",
+        "ciseaux": "✂",
+        "plume": "🪶"
+      },
+      "forstaljud": {
+        "scie": "/s/",
+        "tambour": "/t/",
+        "ciseaux": "/s/",
+        "plume": "/p/"
+      },
+      "forklaring": "« scie » et « ciseaux » commencent par le son /s/."
+    },
+    {
+      "id": "S3-FR-onset-106",
+      "fraga": "Quel mot commence par le même son que « chaise » ?",
+      "ord": "chaise",
+      "svar": "château",
+      "val": [
+        "château",
+        "poire",
+        "scarabée"
+      ],
+      "bilder": {
+        "château": "🏰",
+        "poire": "🍐",
+        "scarabée": "🪲"
+      },
+      "forstaljud": {
+        "chaise": "/ʃ/",
+        "château": "/ʃ/",
+        "poire": "/p/",
+        "scarabée": "/s/"
+      },
+      "forklaring": "« chaise » et « château » commencent par le son /ʃ/."
+    },
+    {
+      "id": "S3-FR-onset-107",
+      "fraga": "Quel mot commence par le même son que « melon » ?",
+      "ord": "melon",
+      "svar": "marteau",
+      "val": [
+        "poisson",
+        "scie",
+        "marteau"
+      ],
+      "bilder": {
+        "poisson": "🐟",
+        "scie": "🪚",
+        "marteau": "🔨"
+      },
+      "forstaljud": {
+        "melon": "/m/",
+        "poisson": "/p/",
+        "scie": "/s/",
+        "marteau": "/m/"
+      },
+      "forklaring": "« melon » et « marteau » commencent par le son /m/."
+    },
+    {
+      "id": "S3-FR-onset-108",
+      "fraga": "Quel mot commence par le même son que « lit » ?",
+      "ord": "lit",
+      "svar": "licorne",
+      "val": [
+        "seau",
+        "licorne",
+        "poivron"
+      ],
+      "bilder": {
+        "seau": "🪣",
+        "licorne": "🦄",
+        "poivron": "🫑"
+      },
+      "forstaljud": {
+        "lit": "/l/",
+        "seau": "/s/",
+        "licorne": "/l/",
+        "poivron": "/p/"
+      },
+      "forklaring": "« lit » et « licorne » commencent par le son /l/."
+    },
+    {
+      "id": "S3-FR-onset-109",
+      "fraga": "Quel mot commence par le même son que « rasoir » ?",
+      "ord": "rasoir",
+      "svar": "requin",
+      "val": [
+        "requin",
+        "pomme",
+        "sel"
+      ],
+      "bilder": {
+        "requin": "🦈",
+        "pomme": "🍎",
+        "sel": "🧂"
+      },
+      "forstaljud": {
+        "rasoir": "/ʁ/",
+        "requin": "/ʁ/",
+        "pomme": "/p/",
+        "sel": "/s/"
+      },
+      "forklaring": "« rasoir » et « requin » commencent par le son /ʁ/."
+    },
+    {
+      "id": "S3-FR-onset-110",
+      "fraga": "Quel mot commence par le même son que « avion » ?",
+      "ord": "avion",
+      "svar": "astronaute",
+      "val": [
+        "porte",
+        "serpent",
+        "astronaute"
+      ],
+      "bilder": {
+        "porte": "🚪",
+        "serpent": "🐍",
+        "astronaute": "🧑‍🚀"
+      },
+      "forstaljud": {
+        "avion": "/a/",
+        "porte": "/p/",
+        "serpent": "/s/",
+        "astronaute": "/a/"
+      },
+      "forklaring": "« avion » et « astronaute » commencent par le son /a/."
+    },
+    {
+      "id": "S3-FR-onset-111",
+      "fraga": "Quel mot commence par le même son que « étiquette » ?",
+      "ord": "étiquette",
+      "svar": "étoile",
+      "val": [
+        "singe",
+        "étoile",
+        "poule"
+      ],
+      "bilder": {
+        "singe": "🐒",
+        "étoile": "⭐",
+        "poule": "🐔"
+      },
+      "forstaljud": {
+        "étiquette": "/e/",
+        "singe": "/s/",
+        "étoile": "/e/",
+        "poule": "/p/"
+      },
+      "forklaring": "« étiquette » et « étoile » commencent par le son /e/."
+    },
+    {
+      "id": "S3-FR-onset-112",
+      "fraga": "Quel mot commence par le même son que « banque » ?",
+      "ord": "banque",
+      "svar": "bateau",
+      "val": [
+        "bateau",
+        "poussin",
+        "soleil"
+      ],
+      "bilder": {
+        "bateau": "⛵",
+        "poussin": "🐤",
+        "soleil": "☀"
+      },
+      "forstaljud": {
+        "banque": "/b/",
+        "bateau": "/b/",
+        "poussin": "/p/",
+        "soleil": "/s/"
+      },
+      "forklaring": "« banque » et « bateau » commencent par le son /b/."
+    },
+    {
+      "id": "S3-FR-onset-113",
+      "fraga": "Quel mot commence par le même son que « thermomètre » ?",
+      "ord": "thermomètre",
+      "svar": "tennis",
+      "val": [
+        "prince",
+        "souris",
+        "tennis"
+      ],
+      "bilder": {
+        "prince": "🤴",
+        "souris": "🐭",
+        "tennis": "🎾"
+      },
+      "forstaljud": {
+        "thermomètre": "/t/",
+        "prince": "/p/",
+        "souris": "/s/",
+        "tennis": "/t/"
+      },
+      "forklaring": "« thermomètre » et « tennis » commencent par le son /t/."
+    },
+    {
+      "id": "S3-FR-onset-114",
+      "fraga": "Quel mot commence par le même son que « dromadaire » ?",
+      "ord": "dromadaire",
+      "svar": "danseur",
+      "val": [
+        "sucette",
+        "danseur",
+        "princesse"
+      ],
+      "bilder": {
+        "sucette": "🍭",
+        "danseur": "🕺",
+        "princesse": "👸"
+      },
+      "forstaljud": {
+        "dromadaire": "/d/",
+        "sucette": "/s/",
+        "danseur": "/d/",
+        "princesse": "/p/"
+      },
+      "forklaring": "« dromadaire » et « danseur » commencent par le son /d/."
+    },
+    {
+      "id": "S3-FR-onset-115",
+      "fraga": "Quel mot commence par le même son que « canoë » ?",
+      "ord": "canoë",
+      "svar": "carotte",
+      "val": [
+        "carotte",
+        "tarte",
+        "vache"
+      ],
+      "bilder": {
+        "carotte": "🥕",
+        "tarte": "🥧",
+        "vache": "🐄"
+      },
+      "forstaljud": {
+        "canoë": "/k/",
+        "carotte": "/k/",
+        "tarte": "/t/",
+        "vache": "/v/"
+      },
+      "forklaring": "« canoë » et « carotte » commencent par le son /k/."
+    },
+    {
+      "id": "S3-FR-onset-116",
+      "fraga": "Quel mot commence par le même son que « feuille » ?",
+      "ord": "feuille",
+      "svar": "fil",
+      "val": [
+        "tasse",
+        "vague",
+        "fil"
+      ],
+      "bilder": {
+        "tasse": "🍵",
+        "vague": "🌊",
+        "fil": "🧶"
+      },
+      "forstaljud": {
+        "feuille": "/f/",
+        "tasse": "/t/",
+        "vague": "/v/",
+        "fil": "/f/"
+      },
+      "forklaring": "« feuille » et « fil » commencent par le son /f/."
+    },
+    {
+      "id": "S3-FR-onset-117",
+      "fraga": "Quel mot commence par le même son que « voiture » ?",
+      "ord": "voiture",
+      "svar": "volcan",
+      "val": [
+        "yeux",
+        "volcan",
+        "taxi"
+      ],
+      "bilder": {
+        "yeux": "👀",
+        "volcan": "🌋",
+        "taxi": "🚕"
+      },
+      "forstaljud": {
+        "voiture": "/v/",
+        "yeux": "/j/",
+        "volcan": "/v/",
+        "taxi": "/t/"
+      },
+      "forklaring": "« voiture » et « volcan » commencent par le son /v/."
+    },
+    {
+      "id": "S3-FR-onset-118",
+      "fraga": "Quel mot commence par le même son que « serpent » ?",
+      "ord": "serpent",
+      "svar": "citron",
+      "val": [
+        "citron",
+        "téléphone",
+        "valise"
+      ],
+      "bilder": {
+        "citron": "🍋",
+        "téléphone": "☎",
+        "valise": "🧳"
+      },
+      "forstaljud": {
+        "serpent": "/s/",
+        "citron": "/s/",
+        "téléphone": "/t/",
+        "valise": "/v/"
+      },
+      "forklaring": "« serpent » et « citron » commencent par le son /s/."
+    },
+    {
+      "id": "S3-FR-onset-119",
+      "fraga": "Quel mot commence par le même son que « château » ?",
+      "ord": "château",
+      "svar": "chaussettes",
+      "val": [
+        "tennis",
+        "vélo",
+        "chaussettes"
+      ],
+      "bilder": {
+        "tennis": "🎾",
+        "vélo": "🚲",
+        "chaussettes": "🧦"
+      },
+      "forstaljud": {
+        "château": "/ʃ/",
+        "tennis": "/t/",
+        "vélo": "/v/",
+        "chaussettes": "/ʃ/"
+      },
+      "forklaring": "« château » et « chaussettes » commencent par le son /ʃ/."
+    },
+    {
+      "id": "S3-FR-onset-120",
+      "fraga": "Quel mot commence par le même son que « micro » ?",
+      "ord": "micro",
+      "svar": "miroir",
+      "val": [
+        "ville",
+        "miroir",
+        "tente"
+      ],
+      "bilder": {
+        "ville": "🏙",
+        "miroir": "🪞",
+        "tente": "⛺"
+      },
+      "forstaljud": {
+        "micro": "/m/",
+        "ville": "/v/",
+        "miroir": "/m/",
+        "tente": "/t/"
+      },
+      "forklaring": "« micro » et « miroir » commencent par le son /m/."
+    },
+    {
+      "id": "S3-FR-onset-121",
+      "fraga": "Quel mot commence par le même son que « livre » ?",
+      "ord": "livre",
+      "svar": "lit",
+      "val": [
+        "lit",
+        "théière",
+        "violon"
+      ],
+      "bilder": {
+        "lit": "🛏",
+        "théière": "🫖",
+        "violon": "🎻"
+      },
+      "forstaljud": {
+        "livre": "/l/",
+        "lit": "/l/",
+        "théière": "/t/",
+        "violon": "/v/"
+      },
+      "forklaring": "« livre » et « lit » commencent par le son /l/."
+    },
+    {
+      "id": "S3-FR-onset-122",
+      "fraga": "Quel mot commence par le même son que « robe » ?",
+      "ord": "robe",
+      "svar": "renard",
+      "val": [
+        "thermomètre",
+        "voiture",
+        "renard"
+      ],
+      "bilder": {
+        "thermomètre": "🌡",
+        "voiture": "🚗",
+        "renard": "🦊"
+      },
+      "forstaljud": {
+        "robe": "/ʁ/",
+        "thermomètre": "/t/",
+        "voiture": "/v/",
+        "renard": "/ʁ/"
+      },
+      "forklaring": "« robe » et « renard » commencent par le son /ʁ/."
+    },
+    {
+      "id": "S3-FR-onset-123",
+      "fraga": "Quel mot commence par le même son que « avocat » ?",
+      "ord": "avocat",
+      "svar": "avion",
+      "val": [
+        "volcan",
+        "avion",
+        "tigre"
+      ],
+      "bilder": {
+        "volcan": "🌋",
+        "avion": "✈",
+        "tigre": "🐅"
+      },
+      "forstaljud": {
+        "avocat": "/a/",
+        "volcan": "/v/",
+        "avion": "/a/",
+        "tigre": "/t/"
+      },
+      "forklaring": "« avocat » et « avion » commencent par le son /a/."
+    },
+    {
+      "id": "S3-FR-onset-124",
+      "fraga": "Quel mot commence par le même son que « étoile » ?",
+      "ord": "étoile",
+      "svar": "hélicoptère",
+      "val": [
+        "hélicoptère",
+        "toboggan",
+        "yoyo"
+      ],
+      "bilder": {
+        "hélicoptère": "🚁",
+        "toboggan": "🛝",
+        "yoyo": "🪀"
+      },
+      "forstaljud": {
+        "étoile": "/e/",
+        "hélicoptère": "/e/",
+        "toboggan": "/t/",
+        "yoyo": "/j/"
+      },
+      "forklaring": "« étoile » et « hélicoptère » commencent par le son /e/."
+    },
+    {
+      "id": "S3-FR-onset-125",
+      "fraga": "Quel mot commence par le même son que « bateau » ?",
+      "ord": "bateau",
+      "svar": "biberon",
+      "val": [
+        "tomate",
+        "zèbre",
+        "biberon"
+      ],
+      "bilder": {
+        "tomate": "🍅",
+        "zèbre": "🦓",
+        "biberon": "🍼"
+      },
+      "forstaljud": {
+        "bateau": "/b/",
+        "tomate": "/t/",
+        "zèbre": "/z/",
+        "biberon": "/b/"
+      },
+      "forklaring": "« bateau » et « biberon » commencent par le son /b/."
+    }
+  ],
+  "oddOnset": [
+    {
+      "id": "S3-FR-oddOnset-001",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "aigle",
+      "val": [
+        "aigle",
+        "abeille",
+        "accordéon"
+      ],
+      "bilder": {
+        "aigle": "🦅",
+        "abeille": "🐝",
+        "accordéon": "🪗"
+      },
+      "forstaljud": {
+        "aigle": "/ɛ/",
+        "abeille": "/a/",
+        "accordéon": "/a/"
+      },
+      "forklaring": "« abeille » et « accordéon » commencent par le son /a/ ; « aigle » commence par /ɛ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-002",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "abeille",
+      "val": [
+        "ampoule",
+        "ancre",
+        "abeille"
+      ],
+      "bilder": {
+        "ampoule": "💡",
+        "ancre": "⚓",
+        "abeille": "🐝"
+      },
+      "forstaljud": {
+        "ampoule": "/ɑ̃/",
+        "ancre": "/ɑ̃/",
+        "abeille": "/a/"
+      },
+      "forklaring": "« ampoule » et « ancre » commencent par le son /ɑ̃/ ; « abeille » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-003",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "accordéon",
+      "val": [
+        "aile",
+        "accordéon",
+        "aigle"
+      ],
+      "bilder": {
+        "aile": "🪽",
+        "accordéon": "🪗",
+        "aigle": "🦅"
+      },
+      "forstaljud": {
+        "aile": "/ɛ/",
+        "accordéon": "/a/",
+        "aigle": "/ɛ/"
+      },
+      "forklaring": "« aigle » et « aile » commencent par le son /ɛ/ ; « accordéon » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-004",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "ail",
+      "val": [
+        "ail",
+        "échelle",
+        "école"
+      ],
+      "bilder": {
+        "ail": "🧄",
+        "échelle": "🪜",
+        "école": "🏫"
+      },
+      "forstaljud": {
+        "ail": "/a/",
+        "échelle": "/e/",
+        "école": "/e/"
+      },
+      "forklaring": "« échelle » et « école » commencent par le son /e/ ; « ail » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-005",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "aile",
+      "val": [
+        "olive",
+        "oreille",
+        "aile"
+      ],
+      "bilder": {
+        "olive": "🫒",
+        "oreille": "👂",
+        "aile": "🪽"
+      },
+      "forstaljud": {
+        "olive": "/ɔ/",
+        "oreille": "/ɔ/",
+        "aile": "/ɛ/"
+      },
+      "forklaring": "« olive » et « oreille » commencent par le son /ɔ/ ; « aile » commence par /ɛ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-006",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "aimant",
+      "val": [
+        "hôtel",
+        "aimant",
+        "hôpital"
+      ],
+      "bilder": {
+        "hôtel": "🏨",
+        "aimant": "🧲",
+        "hôpital": "🏥"
+      },
+      "forstaljud": {
+        "hôtel": "/o/",
+        "aimant": "/ɛ/",
+        "hôpital": "/o/"
+      },
+      "forklaring": "« hôpital » et « hôtel » commencent par le son /o/ ; « aimant » commence par /ɛ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-007",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "ambulance",
+      "val": [
+        "ambulance",
+        "œuf",
+        "œil"
+      ],
+      "bilder": {
+        "ambulance": "🚑",
+        "œuf": "🥚",
+        "œil": "👁"
+      },
+      "forstaljud": {
+        "ambulance": "/ɑ̃/",
+        "œuf": "/œ/",
+        "œil": "/œ/"
+      },
+      "forklaring": "« œuf » et « œil » commencent par le son /œ/ ; « ambulance » commence par /ɑ̃/."
+    },
+    {
+      "id": "S3-FR-oddOnset-008",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "ampoule",
+      "val": [
+        "oiseau",
+        "oie",
+        "ampoule"
+      ],
+      "bilder": {
+        "oiseau": "🐦",
+        "oie": "🪿",
+        "ampoule": "💡"
+      },
+      "forstaljud": {
+        "oiseau": "/w/",
+        "oie": "/w/",
+        "ampoule": "/ɑ̃/"
+      },
+      "forklaring": "« oiseau » et « oie » commencent par le son /w/ ; « ampoule » commence par /ɑ̃/."
+    },
+    {
+      "id": "S3-FR-oddOnset-009",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "ananas",
+      "val": [
+        "yeux",
+        "ananas",
+        "yoyo"
+      ],
+      "bilder": {
+        "yeux": "👀",
+        "ananas": "🍍",
+        "yoyo": "🪀"
+      },
+      "forstaljud": {
+        "yeux": "/j/",
+        "ananas": "/a/",
+        "yoyo": "/j/"
+      },
+      "forklaring": "« yoyo » et « yeux » commencent par le son /j/ ; « ananas » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-010",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "ancre",
+      "val": [
+        "ancre",
+        "baguette",
+        "bague"
+      ],
+      "bilder": {
+        "ancre": "⚓",
+        "baguette": "🥖",
+        "bague": "💍"
+      },
+      "forstaljud": {
+        "ancre": "/ɑ̃/",
+        "baguette": "/b/",
+        "bague": "/b/"
+      },
+      "forklaring": "« baguette » et « bague » commencent par le son /b/ ; « ancre » commence par /ɑ̃/."
+    },
+    {
+      "id": "S3-FR-oddOnset-011",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "araignée",
+      "val": [
+        "panda",
+        "pain",
+        "araignée"
+      ],
+      "bilder": {
+        "panda": "🐼",
+        "pain": "🍞",
+        "araignée": "🕷"
+      },
+      "forstaljud": {
+        "panda": "/p/",
+        "pain": "/p/",
+        "araignée": "/a/"
+      },
+      "forklaring": "« panda » et « pain » commencent par le son /p/ ; « araignée » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-012",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "ascenseur",
+      "val": [
+        "tasse",
+        "ascenseur",
+        "taxi"
+      ],
+      "bilder": {
+        "tasse": "🍵",
+        "ascenseur": "🛗",
+        "taxi": "🚕"
+      },
+      "forstaljud": {
+        "tasse": "/t/",
+        "ascenseur": "/a/",
+        "taxi": "/t/"
+      },
+      "forklaring": "« taxi » et « tasse » commencent par le son /t/ ; « ascenseur » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-013",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "astronaute",
+      "val": [
+        "astronaute",
+        "danseur",
+        "dauphin"
+      ],
+      "bilder": {
+        "astronaute": "🧑‍🚀",
+        "danseur": "🕺",
+        "dauphin": "🐬"
+      },
+      "forstaljud": {
+        "astronaute": "/a/",
+        "danseur": "/d/",
+        "dauphin": "/d/"
+      },
+      "forklaring": "« danseur » et « dauphin » commencent par le son /d/ ; « astronaute » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-014",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "avion",
+      "val": [
+        "cactus",
+        "cadeau",
+        "avion"
+      ],
+      "bilder": {
+        "cactus": "🌵",
+        "cadeau": "🎁",
+        "avion": "✈"
+      },
+      "forstaljud": {
+        "cactus": "/k/",
+        "cadeau": "/k/",
+        "avion": "/a/"
+      },
+      "forklaring": "« cactus » et « cadeau » commencent par le son /k/ ; « avion » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-015",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "avocat",
+      "val": [
+        "glace",
+        "avocat",
+        "gaufre"
+      ],
+      "bilder": {
+        "glace": "🍨",
+        "avocat": "🥑",
+        "gaufre": "🧇"
+      },
+      "forstaljud": {
+        "glace": "/ɡ/",
+        "avocat": "/a/",
+        "gaufre": "/ɡ/"
+      },
+      "forklaring": "« gaufre » et « glace » commencent par le son /ɡ/ ; « avocat » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-016",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "bague",
+      "val": [
+        "bague",
+        "famille",
+        "fantôme"
+      ],
+      "bilder": {
+        "bague": "💍",
+        "famille": "👪",
+        "fantôme": "👻"
+      },
+      "forstaljud": {
+        "bague": "/b/",
+        "famille": "/f/",
+        "fantôme": "/f/"
+      },
+      "forklaring": "« famille » et « fantôme » commencent par le son /f/ ; « bague » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-017",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "baguette",
+      "val": [
+        "vache",
+        "vague",
+        "baguette"
+      ],
+      "bilder": {
+        "vache": "🐄",
+        "vague": "🌊",
+        "baguette": "🥖"
+      },
+      "forstaljud": {
+        "vache": "/v/",
+        "vague": "/v/",
+        "baguette": "/b/"
+      },
+      "forklaring": "« vache » et « vague » commencent par le son /v/ ; « baguette » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-018",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "balai",
+      "val": [
+        "salade",
+        "balai",
+        "sac"
+      ],
+      "bilder": {
+        "salade": "🥗",
+        "balai": "🧹",
+        "sac": "👜"
+      },
+      "forstaljud": {
+        "salade": "/s/",
+        "balai": "/b/",
+        "sac": "/s/"
+      },
+      "forklaring": "« sac » et « salade » commencent par le son /s/ ; « balai » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-019",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "baleine",
+      "val": [
+        "baleine",
+        "girafe",
+        "jambe"
+      ],
+      "bilder": {
+        "baleine": "🐋",
+        "girafe": "🦒",
+        "jambe": "🦵"
+      },
+      "forstaljud": {
+        "baleine": "/b/",
+        "girafe": "/ʒ/",
+        "jambe": "/ʒ/"
+      },
+      "forklaring": "« girafe » et « jambe » commencent par le son /ʒ/ ; « baleine » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-020",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "banane",
+      "val": [
+        "main",
+        "maison",
+        "banane"
+      ],
+      "bilder": {
+        "main": "✋",
+        "maison": "🏠",
+        "banane": "🍌"
+      },
+      "forstaljud": {
+        "main": "/m/",
+        "maison": "/m/",
+        "banane": "/b/"
+      },
+      "forklaring": "« main » et « maison » commencent par le son /m/ ; « banane » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-021",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "banque",
+      "val": [
+        "langue",
+        "banque",
+        "lama"
+      ],
+      "bilder": {
+        "langue": "👅",
+        "banque": "🏦",
+        "lama": "🦙"
+      },
+      "forstaljud": {
+        "langue": "/l/",
+        "banque": "/b/",
+        "lama": "/l/"
+      },
+      "forklaring": "« lama » et « langue » commencent par le son /l/ ; « banque » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-022",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "bateau",
+      "val": [
+        "bateau",
+        "raisin",
+        "rat"
+      ],
+      "bilder": {
+        "bateau": "⛵",
+        "raisin": "🍇",
+        "rat": "🐀"
+      },
+      "forstaljud": {
+        "bateau": "/b/",
+        "raisin": "/ʁ/",
+        "rat": "/ʁ/"
+      },
+      "forklaring": "« raisin » et « rat » commencent par le son /ʁ/ ; « bateau » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-023",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "biberon",
+      "val": [
+        "accordéon",
+        "ananas",
+        "biberon"
+      ],
+      "bilder": {
+        "accordéon": "🪗",
+        "ananas": "🍍",
+        "biberon": "🍼"
+      },
+      "forstaljud": {
+        "accordéon": "/a/",
+        "ananas": "/a/",
+        "biberon": "/b/"
+      },
+      "forklaring": "« accordéon » et « ananas » commencent par le son /a/ ; « biberon » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-024",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "bijou",
+      "val": [
+        "ambulance",
+        "bijou",
+        "ancre"
+      ],
+      "bilder": {
+        "ambulance": "🚑",
+        "bijou": "💎",
+        "ancre": "⚓"
+      },
+      "forstaljud": {
+        "ambulance": "/ɑ̃/",
+        "bijou": "/b/",
+        "ancre": "/ɑ̃/"
+      },
+      "forklaring": "« ancre » et « ambulance » commencent par le son /ɑ̃/ ; « bijou » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-025",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "bison",
+      "val": [
+        "bison",
+        "aile",
+        "aimant"
+      ],
+      "bilder": {
+        "bison": "🦬",
+        "aile": "🪽",
+        "aimant": "🧲"
+      },
+      "forstaljud": {
+        "bison": "/b/",
+        "aile": "/ɛ/",
+        "aimant": "/ɛ/"
+      },
+      "forklaring": "« aile » et « aimant » commencent par le son /ɛ/ ; « bison » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-026",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "bouche",
+      "val": [
+        "école",
+        "écureuil",
+        "bouche"
+      ],
+      "bilder": {
+        "école": "🏫",
+        "écureuil": "🐿",
+        "bouche": "👄"
+      },
+      "forstaljud": {
+        "école": "/e/",
+        "écureuil": "/e/",
+        "bouche": "/b/"
+      },
+      "forklaring": "« école » et « écureuil » commencent par le son /e/ ; « bouche » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-027",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "bouclier",
+      "val": [
+        "oignon",
+        "bouclier",
+        "oreille"
+      ],
+      "bilder": {
+        "oignon": "🧅",
+        "bouclier": "🛡",
+        "oreille": "👂"
+      },
+      "forstaljud": {
+        "oignon": "/ɔ/",
+        "bouclier": "/b/",
+        "oreille": "/ɔ/"
+      },
+      "forklaring": "« oreille » et « oignon » commencent par le son /ɔ/ ; « bouclier » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-028",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cactus",
+      "val": [
+        "cactus",
+        "bague",
+        "balai"
+      ],
+      "bilder": {
+        "cactus": "🌵",
+        "bague": "💍",
+        "balai": "🧹"
+      },
+      "forstaljud": {
+        "cactus": "/k/",
+        "bague": "/b/",
+        "balai": "/b/"
+      },
+      "forklaring": "« bague » et « balai » commencent par le son /b/ ; « cactus » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-029",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "bougie",
+      "val": [
+        "pain",
+        "panier",
+        "bougie"
+      ],
+      "bilder": {
+        "pain": "🍞",
+        "panier": "🧺",
+        "bougie": "🕯"
+      },
+      "forstaljud": {
+        "pain": "/p/",
+        "panier": "/p/",
+        "bougie": "/b/"
+      },
+      "forklaring": "« pain » et « panier » commencent par le son /p/ ; « bougie » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-030",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "bouquet",
+      "val": [
+        "tambour",
+        "bouquet",
+        "tasse"
+      ],
+      "bilder": {
+        "tambour": "🥁",
+        "bouquet": "💐",
+        "tasse": "🍵"
+      },
+      "forstaljud": {
+        "tambour": "/t/",
+        "bouquet": "/b/",
+        "tasse": "/t/"
+      },
+      "forklaring": "« tasse » et « tambour » commencent par le son /t/ ; « bouquet » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-031",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "boussole",
+      "val": [
+        "boussole",
+        "dauphin",
+        "dent"
+      ],
+      "bilder": {
+        "boussole": "🧭",
+        "dauphin": "🐬",
+        "dent": "🦷"
+      },
+      "forstaljud": {
+        "boussole": "/b/",
+        "dauphin": "/d/",
+        "dent": "/d/"
+      },
+      "forklaring": "« dauphin » et « dent » commencent par le son /d/ ; « boussole » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-032",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "brocoli",
+      "val": [
+        "cadeau",
+        "cafard",
+        "brocoli"
+      ],
+      "bilder": {
+        "cadeau": "🎁",
+        "cafard": "🪳",
+        "brocoli": "🥦"
+      },
+      "forstaljud": {
+        "cadeau": "/k/",
+        "cafard": "/k/",
+        "brocoli": "/b/"
+      },
+      "forklaring": "« cadeau » et « cafard » commencent par le son /k/ ; « brocoli » commence par /b/."
+    },
+    {
+      "id": "S3-FR-oddOnset-033",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cadeau",
+      "val": [
+        "glaçon",
+        "cadeau",
+        "glace"
+      ],
+      "bilder": {
+        "glaçon": "🧊",
+        "cadeau": "🎁",
+        "glace": "🍨"
+      },
+      "forstaljud": {
+        "glaçon": "/ɡ/",
+        "cadeau": "/k/",
+        "glace": "/ɡ/"
+      },
+      "forklaring": "« glace » et « glaçon » commencent par le son /ɡ/ ; « cadeau » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-034",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cafard",
+      "val": [
+        "cafard",
+        "fantôme",
+        "femme"
+      ],
+      "bilder": {
+        "cafard": "🪳",
+        "fantôme": "👻",
+        "femme": "👩"
+      },
+      "forstaljud": {
+        "cafard": "/k/",
+        "fantôme": "/f/",
+        "femme": "/f/"
+      },
+      "forklaring": "« fantôme » et « femme » commencent par le son /f/ ; « cafard » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-035",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "calendrier",
+      "val": [
+        "vague",
+        "valise",
+        "calendrier"
+      ],
+      "bilder": {
+        "vague": "🌊",
+        "valise": "🧳",
+        "calendrier": "📅"
+      },
+      "forstaljud": {
+        "vague": "/v/",
+        "valise": "/v/",
+        "calendrier": "/k/"
+      },
+      "forklaring": "« vague » et « valise » commencent par le son /v/ ; « calendrier » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-036",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "caméra",
+      "val": [
+        "savon",
+        "caméra",
+        "salade"
+      ],
+      "bilder": {
+        "savon": "🧼",
+        "caméra": "🎥",
+        "salade": "🥗"
+      },
+      "forstaljud": {
+        "savon": "/s/",
+        "caméra": "/k/",
+        "salade": "/s/"
+      },
+      "forklaring": "« salade » et « savon » commencent par le son /s/ ; « caméra » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-037",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "canard",
+      "val": [
+        "canard",
+        "chien",
+        "chameau"
+      ],
+      "bilder": {
+        "canard": "🦆",
+        "chien": "🐕",
+        "chameau": "🐫"
+      },
+      "forstaljud": {
+        "canard": "/k/",
+        "chien": "/ʃ/",
+        "chameau": "/ʃ/"
+      },
+      "forklaring": "« chien » et « chameau » commencent par le son /ʃ/ ; « canard » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-038",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "canoë",
+      "val": [
+        "jambe",
+        "journal",
+        "canoë"
+      ],
+      "bilder": {
+        "jambe": "🦵",
+        "journal": "📰",
+        "canoë": "🛶"
+      },
+      "forstaljud": {
+        "jambe": "/ʒ/",
+        "journal": "/ʒ/",
+        "canoë": "/k/"
+      },
+      "forklaring": "« jambe » et « journal » commencent par le son /ʒ/ ; « canoë » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-039",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cartable",
+      "val": [
+        "manteau",
+        "cartable",
+        "maison"
+      ],
+      "bilder": {
+        "manteau": "🧥",
+        "cartable": "🎒",
+        "maison": "🏠"
+      },
+      "forstaljud": {
+        "manteau": "/m/",
+        "cartable": "/k/",
+        "maison": "/m/"
+      },
+      "forklaring": "« maison » et « manteau » commencent par le son /m/ ; « cartable » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-040",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "castor",
+      "val": [
+        "castor",
+        "langue",
+        "lapin"
+      ],
+      "bilder": {
+        "castor": "🦫",
+        "langue": "👅",
+        "lapin": "🐇"
+      },
+      "forstaljud": {
+        "castor": "/k/",
+        "langue": "/l/",
+        "lapin": "/l/"
+      },
+      "forklaring": "« langue » et « lapin » commencent par le son /l/ ; « castor » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-041",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cerf",
+      "val": [
+        "rat",
+        "renard",
+        "cerf"
+      ],
+      "bilder": {
+        "rat": "🐀",
+        "renard": "🦊",
+        "cerf": "🦌"
+      },
+      "forstaljud": {
+        "rat": "/ʁ/",
+        "renard": "/ʁ/",
+        "cerf": "/s/"
+      },
+      "forklaring": "« rat » et « renard » commencent par le son /ʁ/ ; « cerf » commence par /s/."
+    },
+    {
+      "id": "S3-FR-oddOnset-042",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cerises",
+      "val": [
+        "araignée",
+        "cerises",
+        "ananas"
+      ],
+      "bilder": {
+        "araignée": "🕷",
+        "cerises": "🍒",
+        "ananas": "🍍"
+      },
+      "forstaljud": {
+        "araignée": "/a/",
+        "cerises": "/s/",
+        "ananas": "/a/"
+      },
+      "forklaring": "« ananas » et « araignée » commencent par le son /a/ ; « cerises » commence par /s/."
+    },
+    {
+      "id": "S3-FR-oddOnset-043",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cerveau",
+      "val": [
+        "cerveau",
+        "ambulance",
+        "enfant"
+      ],
+      "bilder": {
+        "cerveau": "🧠",
+        "ambulance": "🚑",
+        "enfant": "🧒"
+      },
+      "forstaljud": {
+        "cerveau": "/s/",
+        "ambulance": "/ɑ̃/",
+        "enfant": "/ɑ̃/"
+      },
+      "forklaring": "« ambulance » et « enfant » commencent par le son /ɑ̃/ ; « cerveau » commence par /s/."
+    },
+    {
+      "id": "S3-FR-oddOnset-044",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "chaise",
+      "val": [
+        "aimant",
+        "escargot",
+        "chaise"
+      ],
+      "bilder": {
+        "aimant": "🧲",
+        "escargot": "🐌",
+        "chaise": "🪑"
+      },
+      "forstaljud": {
+        "aimant": "/ɛ/",
+        "escargot": "/ɛ/",
+        "chaise": "/ʃ/"
+      },
+      "forklaring": "« aimant » et « escargot » commencent par le son /ɛ/ ; « chaise » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-045",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "chameau",
+      "val": [
+        "église",
+        "chameau",
+        "écureuil"
+      ],
+      "bilder": {
+        "église": "⛪",
+        "chameau": "🐫",
+        "écureuil": "🐿"
+      },
+      "forstaljud": {
+        "église": "/e/",
+        "chameau": "/ʃ/",
+        "écureuil": "/e/"
+      },
+      "forklaring": "« écureuil » et « église » commencent par le son /e/ ; « chameau » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-046",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "champignon",
+      "val": [
+        "champignon",
+        "oignon",
+        "homme"
+      ],
+      "bilder": {
+        "champignon": "🍄",
+        "oignon": "🧅",
+        "homme": "👨"
+      },
+      "forstaljud": {
+        "champignon": "/ʃ/",
+        "oignon": "/ɔ/",
+        "homme": "/ɔ/"
+      },
+      "forklaring": "« oignon » et « homme » commencent par le son /ɔ/ ; « champignon » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-047",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "chapeau",
+      "val": [
+        "balai",
+        "baleine",
+        "chapeau"
+      ],
+      "bilder": {
+        "balai": "🧹",
+        "baleine": "🐋",
+        "chapeau": "🎩"
+      },
+      "forstaljud": {
+        "balai": "/b/",
+        "baleine": "/b/",
+        "chapeau": "/ʃ/"
+      },
+      "forklaring": "« balai » et « baleine » commencent par le son /b/ ; « chapeau » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-048",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "château",
+      "val": [
+        "papillon",
+        "château",
+        "panier"
+      ],
+      "bilder": {
+        "papillon": "🦋",
+        "château": "🏰",
+        "panier": "🧺"
+      },
+      "forstaljud": {
+        "papillon": "/p/",
+        "château": "/ʃ/",
+        "panier": "/p/"
+      },
+      "forklaring": "« panier » et « papillon » commencent par le son /p/ ; « château » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-049",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "chaussettes",
+      "val": [
+        "chaussettes",
+        "tambour",
+        "tarte"
+      ],
+      "bilder": {
+        "chaussettes": "🧦",
+        "tambour": "🥁",
+        "tarte": "🥧"
+      },
+      "forstaljud": {
+        "chaussettes": "/ʃ/",
+        "tambour": "/t/",
+        "tarte": "/t/"
+      },
+      "forklaring": "« tambour » et « tarte » commencent par le son /t/ ; « chaussettes » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-050",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "chenille",
+      "val": [
+        "dent",
+        "dindon",
+        "chenille"
+      ],
+      "bilder": {
+        "dent": "🦷",
+        "dindon": "🦃",
+        "chenille": "🐛"
+      },
+      "forstaljud": {
+        "dent": "/d/",
+        "dindon": "/d/",
+        "chenille": "/ʃ/"
+      },
+      "forklaring": "« dent » et « dindon » commencent par le son /d/ ; « chenille » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-051",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cheval",
+      "val": [
+        "calendrier",
+        "cheval",
+        "cafard"
+      ],
+      "bilder": {
+        "calendrier": "📅",
+        "cheval": "🐎",
+        "cafard": "🪳"
+      },
+      "forstaljud": {
+        "calendrier": "/k/",
+        "cheval": "/ʃ/",
+        "cafard": "/k/"
+      },
+      "forklaring": "« cafard » et « calendrier » commencent par le son /k/ ; « cheval » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-052",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "chèvre",
+      "val": [
+        "chèvre",
+        "glaçon",
+        "gorille"
+      ],
+      "bilder": {
+        "chèvre": "🐐",
+        "glaçon": "🧊",
+        "gorille": "🦍"
+      },
+      "forstaljud": {
+        "chèvre": "/ʃ/",
+        "glaçon": "/ɡ/",
+        "gorille": "/ɡ/"
+      },
+      "forklaring": "« glaçon » et « gorille » commencent par le son /ɡ/ ; « chèvre » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-053",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "chou",
+      "val": [
+        "femme",
+        "fenêtre",
+        "chou"
+      ],
+      "bilder": {
+        "femme": "👩",
+        "fenêtre": "🪟",
+        "chou": "🥬"
+      },
+      "forstaljud": {
+        "femme": "/f/",
+        "fenêtre": "/f/",
+        "chou": "/ʃ/"
+      },
+      "forklaring": "« femme » et « fenêtre » commencent par le son /f/ ; « chou » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-054",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "chouette",
+      "val": [
+        "ville",
+        "chouette",
+        "valise"
+      ],
+      "bilder": {
+        "ville": "🏙",
+        "chouette": "🦉",
+        "valise": "🧳"
+      },
+      "forstaljud": {
+        "ville": "/v/",
+        "chouette": "/ʃ/",
+        "valise": "/v/"
+      },
+      "forklaring": "« valise » et « ville » commencent par le son /v/ ; « chouette » commence par /ʃ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-055",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "clé",
+      "val": [
+        "clé",
+        "savon",
+        "saxophone"
+      ],
+      "bilder": {
+        "clé": "🔑",
+        "savon": "🧼",
+        "saxophone": "🎷"
+      },
+      "forstaljud": {
+        "clé": "/k/",
+        "savon": "/s/",
+        "saxophone": "/s/"
+      },
+      "forklaring": "« savon » et « saxophone » commencent par le son /s/ ; « clé » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-056",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "ciseaux",
+      "val": [
+        "chameau",
+        "champignon",
+        "ciseaux"
+      ],
+      "bilder": {
+        "chameau": "🐫",
+        "champignon": "🍄",
+        "ciseaux": "✂"
+      },
+      "forstaljud": {
+        "chameau": "/ʃ/",
+        "champignon": "/ʃ/",
+        "ciseaux": "/s/"
+      },
+      "forklaring": "« chameau » et « champignon » commencent par le son /ʃ/ ; « ciseaux » commence par /s/."
+    },
+    {
+      "id": "S3-FR-oddOnset-057",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "citron",
+      "val": [
+        "juge",
+        "citron",
+        "journal"
+      ],
+      "bilder": {
+        "juge": "🧑‍⚖️",
+        "citron": "🍋",
+        "journal": "📰"
+      },
+      "forstaljud": {
+        "juge": "/ʒ/",
+        "citron": "/s/",
+        "journal": "/ʒ/"
+      },
+      "forklaring": "« journal » et « juge » commencent par le son /ʒ/ ; « citron » commence par /s/."
+    },
+    {
+      "id": "S3-FR-oddOnset-058",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "citrouille",
+      "val": [
+        "citrouille",
+        "manteau",
+        "marteau"
+      ],
+      "bilder": {
+        "citrouille": "🎃",
+        "manteau": "🧥",
+        "marteau": "🔨"
+      },
+      "forstaljud": {
+        "citrouille": "/s/",
+        "manteau": "/m/",
+        "marteau": "/m/"
+      },
+      "forklaring": "« manteau » et « marteau » commencent par le son /m/ ; « citrouille » commence par /s/."
+    },
+    {
+      "id": "S3-FR-oddOnset-059",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cloche",
+      "val": [
+        "lapin",
+        "licorne",
+        "cloche"
+      ],
+      "bilder": {
+        "lapin": "🐇",
+        "licorne": "🦄",
+        "cloche": "🔔"
+      },
+      "forstaljud": {
+        "lapin": "/l/",
+        "licorne": "/l/",
+        "cloche": "/k/"
+      },
+      "forklaring": "« lapin » et « licorne » commencent par le son /l/ ; « cloche » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-060",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "coccinelle",
+      "val": [
+        "requin",
+        "coccinelle",
+        "renard"
+      ],
+      "bilder": {
+        "requin": "🦈",
+        "coccinelle": "🐞",
+        "renard": "🦊"
+      },
+      "forstaljud": {
+        "requin": "/ʁ/",
+        "coccinelle": "/k/",
+        "renard": "/ʁ/"
+      },
+      "forklaring": "« renard » et « requin » commencent par le son /ʁ/ ; « coccinelle » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-061",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cochon",
+      "val": [
+        "cochon",
+        "araignée",
+        "ascenseur"
+      ],
+      "bilder": {
+        "cochon": "🐖",
+        "araignée": "🕷",
+        "ascenseur": "🛗"
+      },
+      "forstaljud": {
+        "cochon": "/k/",
+        "araignée": "/a/",
+        "ascenseur": "/a/"
+      },
+      "forklaring": "« araignée » et « ascenseur » commencent par le son /a/ ; « cochon » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-062",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "comète",
+      "val": [
+        "enfant",
+        "enveloppe",
+        "comète"
+      ],
+      "bilder": {
+        "enfant": "🧒",
+        "enveloppe": "✉",
+        "comète": "☄"
+      },
+      "forstaljud": {
+        "enfant": "/ɑ̃/",
+        "enveloppe": "/ɑ̃/",
+        "comète": "/k/"
+      },
+      "forklaring": "« enfant » et « enveloppe » commencent par le son /ɑ̃/ ; « comète » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-063",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "concombre",
+      "val": [
+        "aigle",
+        "concombre",
+        "escargot"
+      ],
+      "bilder": {
+        "aigle": "🦅",
+        "concombre": "🥒",
+        "escargot": "🐌"
+      },
+      "forstaljud": {
+        "aigle": "/ɛ/",
+        "concombre": "/k/",
+        "escargot": "/ɛ/"
+      },
+      "forklaring": "« escargot » et « aigle » commencent par le son /ɛ/ ; « concombre » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-064",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "corail",
+      "val": [
+        "corail",
+        "église",
+        "éléphant"
+      ],
+      "bilder": {
+        "corail": "🪸",
+        "église": "⛪",
+        "éléphant": "🐘"
+      },
+      "forstaljud": {
+        "corail": "/k/",
+        "église": "/e/",
+        "éléphant": "/e/"
+      },
+      "forklaring": "« église » et « éléphant » commencent par le son /e/ ; « corail » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-065",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "couronne",
+      "val": [
+        "homme",
+        "horloge",
+        "couronne"
+      ],
+      "bilder": {
+        "homme": "👨",
+        "horloge": "⏲",
+        "couronne": "👑"
+      },
+      "forstaljud": {
+        "homme": "/ɔ/",
+        "horloge": "/ɔ/",
+        "couronne": "/k/"
+      },
+      "forklaring": "« homme » et « horloge » commencent par le son /ɔ/ ; « couronne » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-066",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "crabe",
+      "val": [
+        "ballon",
+        "crabe",
+        "baleine"
+      ],
+      "bilder": {
+        "ballon": "🎈",
+        "crabe": "🦀",
+        "baleine": "🐋"
+      },
+      "forstaljud": {
+        "ballon": "/b/",
+        "crabe": "/k/",
+        "baleine": "/b/"
+      },
+      "forklaring": "« baleine » et « ballon » commencent par le son /b/ ; « crabe » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-067",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cravate",
+      "val": [
+        "cravate",
+        "papillon",
+        "paon"
+      ],
+      "bilder": {
+        "cravate": "👔",
+        "papillon": "🦋",
+        "paon": "🦚"
+      },
+      "forstaljud": {
+        "cravate": "/k/",
+        "papillon": "/p/",
+        "paon": "/p/"
+      },
+      "forklaring": "« papillon » et « paon » commencent par le son /p/ ; « cravate » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-068",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "crayon",
+      "val": [
+        "tarte",
+        "tente",
+        "crayon"
+      ],
+      "bilder": {
+        "tarte": "🥧",
+        "tente": "⛺",
+        "crayon": "✏"
+      },
+      "forstaljud": {
+        "tarte": "/t/",
+        "tente": "/t/",
+        "crayon": "/k/"
+      },
+      "forklaring": "« tarte » et « tente » commencent par le son /t/ ; « crayon » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-069",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "crevette",
+      "val": [
+        "douche",
+        "crevette",
+        "dindon"
+      ],
+      "bilder": {
+        "douche": "🚿",
+        "crevette": "🦐",
+        "dindon": "🦃"
+      },
+      "forstaljud": {
+        "douche": "/d/",
+        "crevette": "/k/",
+        "dindon": "/d/"
+      },
+      "forklaring": "« dindon » et « douche » commencent par le son /d/ ; « crevette » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-070",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "cygne",
+      "val": [
+        "cygne",
+        "calendrier",
+        "caméra"
+      ],
+      "bilder": {
+        "cygne": "🦢",
+        "calendrier": "📅",
+        "caméra": "🎥"
+      },
+      "forstaljud": {
+        "cygne": "/s/",
+        "calendrier": "/k/",
+        "caméra": "/k/"
+      },
+      "forklaring": "« calendrier » et « caméra » commencent par le son /k/ ; « cygne » commence par /s/."
+    },
+    {
+      "id": "S3-FR-oddOnset-071",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "crocodile",
+      "val": [
+        "gorille",
+        "grenouille",
+        "crocodile"
+      ],
+      "bilder": {
+        "gorille": "🦍",
+        "grenouille": "🐸",
+        "crocodile": "🐊"
+      },
+      "forstaljud": {
+        "gorille": "/ɡ/",
+        "grenouille": "/ɡ/",
+        "crocodile": "/k/"
+      },
+      "forklaring": "« gorille » et « grenouille » commencent par le son /ɡ/ ; « crocodile » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-072",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "croissant",
+      "val": [
+        "fermier",
+        "croissant",
+        "fenêtre"
+      ],
+      "bilder": {
+        "fermier": "👨‍🌾",
+        "croissant": "🥐",
+        "fenêtre": "🪟"
+      },
+      "forstaljud": {
+        "fermier": "/f/",
+        "croissant": "/k/",
+        "fenêtre": "/f/"
+      },
+      "forklaring": "« fenêtre » et « fermier » commencent par le son /f/ ; « croissant » commence par /k/."
+    },
+    {
+      "id": "S3-FR-oddOnset-073",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "danseur",
+      "val": [
+        "danseur",
+        "ville",
+        "vélo"
+      ],
+      "bilder": {
+        "danseur": "🕺",
+        "ville": "🏙",
+        "vélo": "🚲"
+      },
+      "forstaljud": {
+        "danseur": "/d/",
+        "ville": "/v/",
+        "vélo": "/v/"
+      },
+      "forklaring": "« ville » et « vélo » commencent par le son /v/ ; « danseur » commence par /d/."
+    },
+    {
+      "id": "S3-FR-oddOnset-074",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "dauphin",
+      "val": [
+        "saxophone",
+        "scarabée",
+        "dauphin"
+      ],
+      "bilder": {
+        "saxophone": "🎷",
+        "scarabée": "🪲",
+        "dauphin": "🐬"
+      },
+      "forstaljud": {
+        "saxophone": "/s/",
+        "scarabée": "/s/",
+        "dauphin": "/d/"
+      },
+      "forklaring": "« saxophone » et « scarabée » commencent par le son /s/ ; « dauphin » commence par /d/."
+    },
+    {
+      "id": "S3-FR-oddOnset-075",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "dent",
+      "val": [
+        "chapeau",
+        "dent",
+        "champignon"
+      ],
+      "bilder": {
+        "chapeau": "🎩",
+        "dent": "🦷",
+        "champignon": "🍄"
+      },
+      "forstaljud": {
+        "chapeau": "/ʃ/",
+        "dent": "/d/",
+        "champignon": "/ʃ/"
+      },
+      "forklaring": "« champignon » et « chapeau » commencent par le son /ʃ/ ; « dent » commence par /d/."
+    },
+    {
+      "id": "S3-FR-oddOnset-076",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "dindon",
+      "val": [
+        "dindon",
+        "juge",
+        "jongleur"
+      ],
+      "bilder": {
+        "dindon": "🦃",
+        "juge": "🧑‍⚖️",
+        "jongleur": "🤹‍♂️"
+      },
+      "forstaljud": {
+        "dindon": "/d/",
+        "juge": "/ʒ/",
+        "jongleur": "/ʒ/"
+      },
+      "forklaring": "« juge » et « jongleur » commencent par le son /ʒ/ ; « dindon » commence par /d/."
+    },
+    {
+      "id": "S3-FR-oddOnset-077",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "douche",
+      "val": [
+        "marteau",
+        "méduse",
+        "douche"
+      ],
+      "bilder": {
+        "marteau": "🔨",
+        "méduse": "🪼",
+        "douche": "🚿"
+      },
+      "forstaljud": {
+        "marteau": "/m/",
+        "méduse": "/m/",
+        "douche": "/d/"
+      },
+      "forklaring": "« marteau » et « méduse » commencent par le son /m/ ; « douche » commence par /d/."
+    },
+    {
+      "id": "S3-FR-oddOnset-078",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "dragon",
+      "val": [
+        "lion",
+        "dragon",
+        "licorne"
+      ],
+      "bilder": {
+        "lion": "🦁",
+        "dragon": "🐉",
+        "licorne": "🦄"
+      },
+      "forstaljud": {
+        "lion": "/l/",
+        "dragon": "/d/",
+        "licorne": "/l/"
+      },
+      "forklaring": "« licorne » et « lion » commencent par le son /l/ ; « dragon » commence par /d/."
+    },
+    {
+      "id": "S3-FR-oddOnset-079",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "dromadaire",
+      "val": [
+        "dromadaire",
+        "requin",
+        "radio"
+      ],
+      "bilder": {
+        "dromadaire": "🐪",
+        "requin": "🦈",
+        "radio": "📻"
+      },
+      "forstaljud": {
+        "dromadaire": "/d/",
+        "requin": "/ʁ/",
+        "radio": "/ʁ/"
+      },
+      "forklaring": "« requin » et « radio » commencent par le son /ʁ/ ; « dromadaire » commence par /d/."
+    },
+    {
+      "id": "S3-FR-oddOnset-080",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "échelle",
+      "val": [
+        "ascenseur",
+        "astronaute",
+        "échelle"
+      ],
+      "bilder": {
+        "ascenseur": "🛗",
+        "astronaute": "🧑‍🚀",
+        "échelle": "🪜"
+      },
+      "forstaljud": {
+        "ascenseur": "/a/",
+        "astronaute": "/a/",
+        "échelle": "/e/"
+      },
+      "forklaring": "« ascenseur » et « astronaute » commencent par le son /a/ ; « échelle » commence par /e/."
+    },
+    {
+      "id": "S3-FR-oddOnset-081",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "école",
+      "val": [
+        "ampoule",
+        "école",
+        "enveloppe"
+      ],
+      "bilder": {
+        "ampoule": "💡",
+        "école": "🏫",
+        "enveloppe": "✉"
+      },
+      "forstaljud": {
+        "ampoule": "/ɑ̃/",
+        "école": "/e/",
+        "enveloppe": "/ɑ̃/"
+      },
+      "forklaring": "« enveloppe » et « ampoule » commencent par le son /ɑ̃/ ; « école » commence par /e/."
+    },
+    {
+      "id": "S3-FR-oddOnset-082",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "enfant",
+      "val": [
+        "enfant",
+        "éléphant",
+        "éponge"
+      ],
+      "bilder": {
+        "enfant": "🧒",
+        "éléphant": "🐘",
+        "éponge": "🧽"
+      },
+      "forstaljud": {
+        "enfant": "/ɑ̃/",
+        "éléphant": "/e/",
+        "éponge": "/e/"
+      },
+      "forklaring": "« éléphant » et « éponge » commencent par le son /e/ ; « enfant » commence par /ɑ̃/."
+    },
+    {
+      "id": "S3-FR-oddOnset-083",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "écureuil",
+      "val": [
+        "horloge",
+        "homard",
+        "écureuil"
+      ],
+      "bilder": {
+        "horloge": "⏲",
+        "homard": "🦞",
+        "écureuil": "🐿"
+      },
+      "forstaljud": {
+        "horloge": "/ɔ/",
+        "homard": "/ɔ/",
+        "écureuil": "/e/"
+      },
+      "forklaring": "« horloge » et « homard » commencent par le son /ɔ/ ; « écureuil » commence par /e/."
+    },
+    {
+      "id": "S3-FR-oddOnset-084",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "église",
+      "val": [
+        "pastèque",
+        "église",
+        "paon"
+      ],
+      "bilder": {
+        "pastèque": "🍉",
+        "église": "⛪",
+        "paon": "🦚"
+      },
+      "forstaljud": {
+        "pastèque": "/p/",
+        "église": "/e/",
+        "paon": "/p/"
+      },
+      "forklaring": "« paon » et « pastèque » commencent par le son /p/ ; « église » commence par /e/."
+    },
+    {
+      "id": "S3-FR-oddOnset-085",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "éléphant",
+      "val": [
+        "éléphant",
+        "tente",
+        "tennis"
+      ],
+      "bilder": {
+        "éléphant": "🐘",
+        "tente": "⛺",
+        "tennis": "🎾"
+      },
+      "forstaljud": {
+        "éléphant": "/e/",
+        "tente": "/t/",
+        "tennis": "/t/"
+      },
+      "forklaring": "« tente » et « tennis » commencent par le son /t/ ; « éléphant » commence par /e/."
+    },
+    {
+      "id": "S3-FR-oddOnset-086",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "enveloppe",
+      "val": [
+        "douche",
+        "dragon",
+        "enveloppe"
+      ],
+      "bilder": {
+        "douche": "🚿",
+        "dragon": "🐉",
+        "enveloppe": "✉"
+      },
+      "forstaljud": {
+        "douche": "/d/",
+        "dragon": "/d/",
+        "enveloppe": "/ɑ̃/"
+      },
+      "forklaring": "« douche » et « dragon » commencent par le son /d/ ; « enveloppe » commence par /ɑ̃/."
+    },
+    {
+      "id": "S3-FR-oddOnset-087",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "éponge",
+      "val": [
+        "canard",
+        "éponge",
+        "caméra"
+      ],
+      "bilder": {
+        "canard": "🦆",
+        "éponge": "🧽",
+        "caméra": "🎥"
+      },
+      "forstaljud": {
+        "canard": "/k/",
+        "éponge": "/e/",
+        "caméra": "/k/"
+      },
+      "forklaring": "« caméra » et « canard » commencent par le son /k/ ; « éponge » commence par /e/."
+    },
+    {
+      "id": "S3-FR-oddOnset-088",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "escargot",
+      "val": [
+        "escargot",
+        "grenouille",
+        "guitare"
+      ],
+      "bilder": {
+        "escargot": "🐌",
+        "grenouille": "🐸",
+        "guitare": "🎸"
+      },
+      "forstaljud": {
+        "escargot": "/ɛ/",
+        "grenouille": "/ɡ/",
+        "guitare": "/ɡ/"
+      },
+      "forklaring": "« grenouille » et « guitare » commencent par le son /ɡ/ ; « escargot » commence par /ɛ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-089",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "étiquette",
+      "val": [
+        "fermier",
+        "feu",
+        "étiquette"
+      ],
+      "bilder": {
+        "fermier": "👨‍🌾",
+        "feu": "🔥",
+        "étiquette": "🏷"
+      },
+      "forstaljud": {
+        "fermier": "/f/",
+        "feu": "/f/",
+        "étiquette": "/e/"
+      },
+      "forklaring": "« fermier » et « feu » commencent par le son /f/ ; « étiquette » commence par /e/."
+    },
+    {
+      "id": "S3-FR-oddOnset-090",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "étoile",
+      "val": [
+        "violon",
+        "étoile",
+        "vélo"
+      ],
+      "bilder": {
+        "violon": "🎻",
+        "étoile": "⭐",
+        "vélo": "🚲"
+      },
+      "forstaljud": {
+        "violon": "/v/",
+        "étoile": "/e/",
+        "vélo": "/v/"
+      },
+      "forklaring": "« vélo » et « violon » commencent par le son /v/ ; « étoile » commence par /e/."
+    },
+    {
+      "id": "S3-FR-oddOnset-091",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "famille",
+      "val": [
+        "famille",
+        "scarabée",
+        "scie"
+      ],
+      "bilder": {
+        "famille": "👪",
+        "scarabée": "🪲",
+        "scie": "🪚"
+      },
+      "forstaljud": {
+        "famille": "/f/",
+        "scarabée": "/s/",
+        "scie": "/s/"
+      },
+      "forklaring": "« scarabée » et « scie » commencent par le son /s/ ; « famille » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-092",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "fantôme",
+      "val": [
+        "jongleur",
+        "girafe",
+        "fantôme"
+      ],
+      "bilder": {
+        "jongleur": "🤹‍♂️",
+        "girafe": "🦒",
+        "fantôme": "👻"
+      },
+      "forstaljud": {
+        "jongleur": "/ʒ/",
+        "girafe": "/ʒ/",
+        "fantôme": "/f/"
+      },
+      "forklaring": "« jongleur » et « girafe » commencent par le son /ʒ/ ; « fantôme » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-093",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "femme",
+      "val": [
+        "melon",
+        "femme",
+        "méduse"
+      ],
+      "bilder": {
+        "melon": "🍈",
+        "femme": "👩",
+        "méduse": "🪼"
+      },
+      "forstaljud": {
+        "melon": "/m/",
+        "femme": "/f/",
+        "méduse": "/m/"
+      },
+      "forklaring": "« méduse » et « melon » commencent par le son /m/ ; « femme » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-094",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "fenêtre",
+      "val": [
+        "fenêtre",
+        "lion",
+        "lit"
+      ],
+      "bilder": {
+        "fenêtre": "🪟",
+        "lion": "🦁",
+        "lit": "🛏"
+      },
+      "forstaljud": {
+        "fenêtre": "/f/",
+        "lion": "/l/",
+        "lit": "/l/"
+      },
+      "forklaring": "« lion » et « lit » commencent par le son /l/ ; « fenêtre » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-095",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "fermier",
+      "val": [
+        "radio",
+        "rasoir",
+        "fermier"
+      ],
+      "bilder": {
+        "radio": "📻",
+        "rasoir": "🪒",
+        "fermier": "👨‍🌾"
+      },
+      "forstaljud": {
+        "radio": "/ʁ/",
+        "rasoir": "/ʁ/",
+        "fermier": "/f/"
+      },
+      "forklaring": "« radio » et « rasoir » commencent par le son /ʁ/ ; « fermier » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-096",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "feu",
+      "val": [
+        "avion",
+        "feu",
+        "astronaute"
+      ],
+      "bilder": {
+        "avion": "✈",
+        "feu": "🔥",
+        "astronaute": "🧑‍🚀"
+      },
+      "forstaljud": {
+        "avion": "/a/",
+        "feu": "/f/",
+        "astronaute": "/a/"
+      },
+      "forklaring": "« astronaute » et « avion » commencent par le son /a/ ; « feu » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-097",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "feuille",
+      "val": [
+        "feuille",
+        "éponge",
+        "étiquette"
+      ],
+      "bilder": {
+        "feuille": "🌿",
+        "éponge": "🧽",
+        "étiquette": "🏷"
+      },
+      "forstaljud": {
+        "feuille": "/f/",
+        "éponge": "/e/",
+        "étiquette": "/e/"
+      },
+      "forklaring": "« éponge » et « étiquette » commencent par le son /e/ ; « feuille » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-098",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "fil",
+      "val": [
+        "homard",
+        "olive",
+        "fil"
+      ],
+      "bilder": {
+        "homard": "🦞",
+        "olive": "🫒",
+        "fil": "🧶"
+      },
+      "forstaljud": {
+        "homard": "/ɔ/",
+        "olive": "/ɔ/",
+        "fil": "/f/"
+      },
+      "forklaring": "« homard » et « olive » commencent par le son /ɔ/ ; « fil » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-099",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "fille",
+      "val": [
+        "banque",
+        "fille",
+        "banane"
+      ],
+      "bilder": {
+        "banque": "🏦",
+        "fille": "👧",
+        "banane": "🍌"
+      },
+      "forstaljud": {
+        "banque": "/b/",
+        "fille": "/f/",
+        "banane": "/b/"
+      },
+      "forklaring": "« banane » et « banque » commencent par le son /b/ ; « fille » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-100",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "flamant",
+      "val": [
+        "flamant",
+        "pastèque",
+        "pelle"
+      ],
+      "bilder": {
+        "flamant": "🦩",
+        "pastèque": "🍉",
+        "pelle": "🪏"
+      },
+      "forstaljud": {
+        "flamant": "/f/",
+        "pastèque": "/p/",
+        "pelle": "/p/"
+      },
+      "forklaring": "« pastèque » et « pelle » commencent par le son /p/ ; « flamant » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-101",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "flûte",
+      "val": [
+        "tennis",
+        "thermomètre",
+        "flûte"
+      ],
+      "bilder": {
+        "tennis": "🎾",
+        "thermomètre": "🌡",
+        "flûte": "🪈"
+      },
+      "forstaljud": {
+        "tennis": "/t/",
+        "thermomètre": "/t/",
+        "flûte": "/f/"
+      },
+      "forklaring": "« tennis » et « thermomètre » commencent par le son /t/ ; « flûte » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-102",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "fourmi",
+      "val": [
+        "dromadaire",
+        "fourmi",
+        "dragon"
+      ],
+      "bilder": {
+        "dromadaire": "🐪",
+        "fourmi": "🐜",
+        "dragon": "🐉"
+      },
+      "forstaljud": {
+        "dromadaire": "/d/",
+        "fourmi": "/f/",
+        "dragon": "/d/"
+      },
+      "forklaring": "« dragon » et « dromadaire » commencent par le son /d/ ; « fourmi » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-103",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "fraise",
+      "val": [
+        "fraise",
+        "canard",
+        "canoë"
+      ],
+      "bilder": {
+        "fraise": "🍓",
+        "canard": "🦆",
+        "canoë": "🛶"
+      },
+      "forstaljud": {
+        "fraise": "/f/",
+        "canard": "/k/",
+        "canoë": "/k/"
+      },
+      "forklaring": "« canard » et « canoë » commencent par le son /k/ ; « fraise » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-104",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "frites",
+      "val": [
+        "guitare",
+        "gaufre",
+        "frites"
+      ],
+      "bilder": {
+        "guitare": "🎸",
+        "gaufre": "🧇",
+        "frites": "🍟"
+      },
+      "forstaljud": {
+        "guitare": "/ɡ/",
+        "gaufre": "/ɡ/",
+        "frites": "/f/"
+      },
+      "forklaring": "« guitare » et « gaufre » commencent par le son /ɡ/ ; « frites » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-105",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "gaufre",
+      "val": [
+        "feuille",
+        "gaufre",
+        "feu"
+      ],
+      "bilder": {
+        "feuille": "🌿",
+        "gaufre": "🧇",
+        "feu": "🔥"
+      },
+      "forstaljud": {
+        "feuille": "/f/",
+        "gaufre": "/ɡ/",
+        "feu": "/f/"
+      },
+      "forklaring": "« feu » et « feuille » commencent par le son /f/ ; « gaufre » commence par /ɡ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-106",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "fusée",
+      "val": [
+        "fusée",
+        "violon",
+        "voiture"
+      ],
+      "bilder": {
+        "fusée": "🚀",
+        "violon": "🎻",
+        "voiture": "🚗"
+      },
+      "forstaljud": {
+        "fusée": "/f/",
+        "violon": "/v/",
+        "voiture": "/v/"
+      },
+      "forklaring": "« violon » et « voiture » commencent par le son /v/ ; « fusée » commence par /f/."
+    },
+    {
+      "id": "S3-FR-oddOnset-107",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "girafe",
+      "val": [
+        "scie",
+        "serpent",
+        "girafe"
+      ],
+      "bilder": {
+        "scie": "🪚",
+        "serpent": "🐍",
+        "girafe": "🦒"
+      },
+      "forstaljud": {
+        "scie": "/s/",
+        "serpent": "/s/",
+        "girafe": "/ʒ/"
+      },
+      "forklaring": "« scie » et « serpent » commencent par le son /s/ ; « girafe » commence par /ʒ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-108",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "glace",
+      "val": [
+        "château",
+        "glace",
+        "chaise"
+      ],
+      "bilder": {
+        "château": "🏰",
+        "glace": "🍨",
+        "chaise": "🪑"
+      },
+      "forstaljud": {
+        "château": "/ʃ/",
+        "glace": "/ɡ/",
+        "chaise": "/ʃ/"
+      },
+      "forklaring": "« chaise » et « château » commencent par le son /ʃ/ ; « glace » commence par /ɡ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-109",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "glaçon",
+      "val": [
+        "glaçon",
+        "melon",
+        "micro"
+      ],
+      "bilder": {
+        "glaçon": "🧊",
+        "melon": "🍈",
+        "micro": "🎤"
+      },
+      "forstaljud": {
+        "glaçon": "/ɡ/",
+        "melon": "/m/",
+        "micro": "/m/"
+      },
+      "forklaring": "« melon » et « micro » commencent par le son /m/ ; « glaçon » commence par /ɡ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-110",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "gorille",
+      "val": [
+        "lit",
+        "livre",
+        "gorille"
+      ],
+      "bilder": {
+        "lit": "🛏",
+        "livre": "📖",
+        "gorille": "🦍"
+      },
+      "forstaljud": {
+        "lit": "/l/",
+        "livre": "/l/",
+        "gorille": "/ɡ/"
+      },
+      "forklaring": "« lit » et « livre » commencent par le son /l/ ; « gorille » commence par /ɡ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-111",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "grenouille",
+      "val": [
+        "robe",
+        "grenouille",
+        "rasoir"
+      ],
+      "bilder": {
+        "robe": "👗",
+        "grenouille": "🐸",
+        "rasoir": "🪒"
+      },
+      "forstaljud": {
+        "robe": "/ʁ/",
+        "grenouille": "/ɡ/",
+        "rasoir": "/ʁ/"
+      },
+      "forklaring": "« rasoir » et « robe » commencent par le son /ʁ/ ; « grenouille » commence par /ɡ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-112",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "guitare",
+      "val": [
+        "guitare",
+        "avion",
+        "avocat"
+      ],
+      "bilder": {
+        "guitare": "🎸",
+        "avion": "✈",
+        "avocat": "🥑"
+      },
+      "forstaljud": {
+        "guitare": "/ɡ/",
+        "avion": "/a/",
+        "avocat": "/a/"
+      },
+      "forklaring": "« avion » et « avocat » commencent par le son /a/ ; « guitare » commence par /ɡ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-113",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "hache",
+      "val": [
+        "étiquette",
+        "étoile",
+        "hache"
+      ],
+      "bilder": {
+        "étiquette": "🏷",
+        "étoile": "⭐",
+        "hache": "🪓"
+      },
+      "forstaljud": {
+        "étiquette": "/e/",
+        "étoile": "/e/",
+        "hache": "/a/"
+      },
+      "forklaring": "« étiquette » et « étoile » commencent par le son /e/ ; « hache » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-114",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "hamster",
+      "val": [
+        "bateau",
+        "hamster",
+        "banque"
+      ],
+      "bilder": {
+        "bateau": "⛵",
+        "hamster": "🐹",
+        "banque": "🏦"
+      },
+      "forstaljud": {
+        "bateau": "/b/",
+        "hamster": "/a/",
+        "banque": "/b/"
+      },
+      "forklaring": "« banque » et « bateau » commencent par le son /b/ ; « hamster » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-115",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "harpe",
+      "val": [
+        "harpe",
+        "pelle",
+        "perroquet"
+      ],
+      "bilder": {
+        "harpe": "🪉",
+        "pelle": "🪏",
+        "perroquet": "🦜"
+      },
+      "forstaljud": {
+        "harpe": "/a/",
+        "pelle": "/p/",
+        "perroquet": "/p/"
+      },
+      "forklaring": "« pelle » et « perroquet » commencent par le son /p/ ; « harpe » commence par /a/."
+    },
+    {
+      "id": "S3-FR-oddOnset-116",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "hélicoptère",
+      "val": [
+        "thermomètre",
+        "théière",
+        "hélicoptère"
+      ],
+      "bilder": {
+        "thermomètre": "🌡",
+        "théière": "🫖",
+        "hélicoptère": "🚁"
+      },
+      "forstaljud": {
+        "thermomètre": "/t/",
+        "théière": "/t/",
+        "hélicoptère": "/e/"
+      },
+      "forklaring": "« thermomètre » et « théière » commencent par le son /t/ ; « hélicoptère » commence par /e/."
+    },
+    {
+      "id": "S3-FR-oddOnset-117",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "hérisson",
+      "val": [
+        "danseur",
+        "hérisson",
+        "dromadaire"
+      ],
+      "bilder": {
+        "danseur": "🕺",
+        "hérisson": "🦔",
+        "dromadaire": "🐪"
+      },
+      "forstaljud": {
+        "danseur": "/d/",
+        "hérisson": "/e/",
+        "dromadaire": "/d/"
+      },
+      "forklaring": "« dromadaire » et « danseur » commencent par le son /d/ ; « hérisson » commence par /e/."
+    },
+    {
+      "id": "S3-FR-oddOnset-118",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "hippopotame",
+      "val": [
+        "hippopotame",
+        "canoë",
+        "carotte"
+      ],
+      "bilder": {
+        "hippopotame": "🦛",
+        "canoë": "🛶",
+        "carotte": "🥕"
+      },
+      "forstaljud": {
+        "hippopotame": "/i/",
+        "canoë": "/k/",
+        "carotte": "/k/"
+      },
+      "forklaring": "« canoë » et « carotte » commencent par le son /k/ ; « hippopotame » commence par /i/."
+    },
+    {
+      "id": "S3-FR-oddOnset-119",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "homard",
+      "val": [
+        "feuille",
+        "fille",
+        "homard"
+      ],
+      "bilder": {
+        "feuille": "🌿",
+        "fille": "👧",
+        "homard": "🦞"
+      },
+      "forstaljud": {
+        "feuille": "/f/",
+        "fille": "/f/",
+        "homard": "/ɔ/"
+      },
+      "forklaring": "« feuille » et « fille » commencent par le son /f/ ; « homard » commence par /ɔ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-120",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "homme",
+      "val": [
+        "volcan",
+        "homme",
+        "voiture"
+      ],
+      "bilder": {
+        "volcan": "🌋",
+        "homme": "👨",
+        "voiture": "🚗"
+      },
+      "forstaljud": {
+        "volcan": "/v/",
+        "homme": "/ɔ/",
+        "voiture": "/v/"
+      },
+      "forklaring": "« voiture » et « volcan » commencent par le son /v/ ; « homme » commence par /ɔ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-121",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "hôpital",
+      "val": [
+        "hôpital",
+        "serpent",
+        "sel"
+      ],
+      "bilder": {
+        "hôpital": "🏥",
+        "serpent": "🐍",
+        "sel": "🧂"
+      },
+      "forstaljud": {
+        "hôpital": "/o/",
+        "serpent": "/s/",
+        "sel": "/s/"
+      },
+      "forklaring": "« serpent » et « sel » commencent par le son /s/ ; « hôpital » commence par /o/."
+    },
+    {
+      "id": "S3-FR-oddOnset-122",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "horloge",
+      "val": [
+        "château",
+        "chaussettes",
+        "horloge"
+      ],
+      "bilder": {
+        "château": "🏰",
+        "chaussettes": "🧦",
+        "horloge": "⏲"
+      },
+      "forstaljud": {
+        "château": "/ʃ/",
+        "chaussettes": "/ʃ/",
+        "horloge": "/ɔ/"
+      },
+      "forklaring": "« château » et « chaussettes » commencent par le son /ʃ/ ; « horloge » commence par /ɔ/."
+    },
+    {
+      "id": "S3-FR-oddOnset-123",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "hôtel",
+      "val": [
+        "miroir",
+        "hôtel",
+        "micro"
+      ],
+      "bilder": {
+        "miroir": "🪞",
+        "hôtel": "🏨",
+        "micro": "🎤"
+      },
+      "forstaljud": {
+        "miroir": "/m/",
+        "hôtel": "/o/",
+        "micro": "/m/"
+      },
+      "forklaring": "« micro » et « miroir » commencent par le son /m/ ; « hôtel » commence par /o/."
+    },
+    {
+      "id": "S3-FR-oddOnset-124",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "imprimante",
+      "val": [
+        "imprimante",
+        "livre",
+        "loup"
+      ],
+      "bilder": {
+        "imprimante": "🖨",
+        "livre": "📖",
+        "loup": "🐺"
+      },
+      "forstaljud": {
+        "imprimante": "/ɛ̃/",
+        "livre": "/l/",
+        "loup": "/l/"
+      },
+      "forklaring": "« livre » et « loup » commencent par le son /l/ ; « imprimante » commence par /ɛ̃/."
+    },
+    {
+      "id": "S3-FR-oddOnset-125",
+      "fraga": "Quel mot commence par un son différent ?",
+      "svar": "jambe",
+      "val": [
+        "robe",
+        "robot",
+        "jambe"
+      ],
+      "bilder": {
+        "robe": "👗",
+        "robot": "🤖",
+        "jambe": "🦵"
+      },
+      "forstaljud": {
+        "robe": "/ʁ/",
+        "robot": "/ʁ/",
+        "jambe": "/ʒ/"
+      },
+      "forklaring": "« robe » et « robot » commencent par le son /ʁ/ ; « jambe » commence par /ʒ/."
+    }
+  ],
+  "osakra": [
+    "Franska standarduttal (fr-FR) med förenklad fonemisk IPA; modersmålsgranskning och faktisk uppspelning återstår. Regionala uttalsvarianter kan särskilt påverka vokalkontraster. Inget ljud beställt.",
+    "De äldre rundorna har egna svarsfrekvenser över tre. Inga nya rätta svar har lagts till där äldre frekvensen redan nått tre."
+  ],
+  "notering": "125 nya första ljudet och 125 nya börjar annorlunda. Kontroller mot befintlig frågelista, omkastade par, olika bildalternativ och ett rätt svar. Textutkast för Claude; ej spelklart."
+}
