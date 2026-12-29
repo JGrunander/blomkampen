@@ -37,9 +37,9 @@ const cards: Record<"sv" | "en", Partial<Record<WordClass, WordClassCard>>> = {
       tip: "Tänk på en katt och en låda. Katten kan vara i, på, under eller bakom lådan.",
     },
     pronoun: {
-      text: "Ett pronomen är ett kort ord som du kan säga i stället för ett namn eller en sak.",
+      text: "Ett pronomen är ett ord som pekar på någon eller något utan att säga namnet.",
       examples: [["jag"], ["du"], ["vi"], ["Maja läser. Hon ler."]],
-      tip: "Byt ut namnet: ”Maja” blir ”hon”. ”Boken” blir ”den”.",
+      tip: "Säg ”hon” i stället för ”Maja”. Säg ”den” i stället för ”bollen”.",
     },
     conjunction: {
       text: "En konjunktion är ett litet ord som binder ihop ord eller meningar.",
@@ -47,9 +47,9 @@ const cards: Record<"sv" | "en", Partial<Record<WordClass, WordClassCard>>> = {
       tip: "Tänk på lim. Ordet håller ihop det som står före och efter.",
     },
     subjunction: {
-      text: "En subjunktion börjar en del av meningen som berättar mer, till exempel varför eller när.",
+      text: "En subjunktion börjar en del av meningen som ofta berättar varför eller när något händer.",
       examples: [["Jag stannar inne eftersom det regnar."], ["Vi äter när du kommer."]],
-      tip: "Fråga dig: Varför stannar jag inne? Svaret börjar med ordet ”eftersom”.",
+      tip: "Varför stannar jag inne? Eftersom det regnar. När äter vi? När du kommer.",
     },
     numeral: {
       text: "Ett räkneord berättar hur många det är eller vilken plats något har.",
@@ -64,7 +64,7 @@ const cards: Record<"sv" | "en", Partial<Record<WordClass, WordClassCard>>> = {
     particle: {
       text: "En partikel är ett litet ord som hör ihop med ett verb. Tillsammans kan de betyda något nytt.",
       examples: [["tycka om"], ["äta upp"], ["hälsa på"]],
-      tip: "Säg orden högt. Det lilla ordet låter starkast.",
+      tip: "Att äta upp betyder att äta allt. Att hälsa på betyder att besöka någon.",
     },
     determiner: {
       text: "Ett bestämningsord visar vilken sak du menar eller hur många det är.",
@@ -74,7 +74,7 @@ const cards: Record<"sv" | "en", Partial<Record<WordClass, WordClassCard>>> = {
     tempus: {
       text: "Tempus visar när något händer: nu, förut eller senare.",
       examples: [["Jag leker nu."], ["Jag lekte i går."], ["Jag ska leka i morgon."]],
-      tip: "Leta efter ord som ”nu”, ”i går” och ”i morgon”.",
+      tip: "Jämför ”leker”, ”lekte” och ”ska leka”. Orden visar när det händer.",
     },
     "särskrivning": {
       text: "Ett sammansatt ord är två eller flera ord som sitter ihop.",
@@ -121,12 +121,12 @@ const cards: Record<"sv" | "en", Partial<Record<WordClass, WordClassCard>>> = {
     preposition: {
       text: "A preposition is a little word that often shows where something is.",
       examples: [["on the table"], ["under the chair"], ["in the bag"]],
-      tip: "Think of a cat and a box. The cat can be in, on, under or behind the box.",
+      tip: "Picture a cat and a box. The cat can be in, on, under or behind it.",
     },
     pronoun: {
-      text: "A pronoun is a short word you can use instead of a name or a thing.",
+      text: "A pronoun is a word that points to someone or something without naming them.",
       examples: [["I"], ["you"], ["we"], ["Maya reads. She smiles."]],
-      tip: "Swap the name: “Maya” becomes “she”. “The book” becomes “it”.",
+      tip: "Say “she” instead of “Maya”. Say “it” instead of “the book”.",
     },
     conjunction: {
       text: "A conjunction is a little word that joins words or sentences.",
@@ -134,14 +134,14 @@ const cards: Record<"sv" | "en", Partial<Record<WordClass, WordClassCard>>> = {
       tip: "Think of glue. The word holds together what comes before and after.",
     },
     subjunction: {
-      text: "This word starts a part of the sentence that tells you why or when.",
+      text: "This kind of word starts a part of a sentence that often tells you why or when.",
       examples: [["I stay in because it is raining."], ["We eat when you arrive."]],
-      tip: "Ask yourself: Why do I stay in? The answer starts with “because”.",
+      tip: "Why do I stay in? Because it is raining. When do we eat? When you arrive.",
     },
     numeral: {
-      text: "A number word tells you how many there are or which place something has.",
+      text: "A number word tells you how many there are or where someone comes in a line.",
       examples: [["two"], ["seven"], ["first"], ["third"]],
-      tip: "Here you write the numbers with letters, not with digits.",
+      tip: "Write the numbers as words, not digits.",
     },
     interjection: {
       text: "An interjection is a word you call out, or a greeting.",
@@ -151,7 +151,7 @@ const cards: Record<"sv" | "en", Partial<Record<WordClass, WordClassCard>>> = {
     particle: {
       text: "A particle is a little word that belongs to a verb. Together they can mean something new.",
       examples: [["eat up"], ["take off"], ["give up"]],
-      tip: "Say both words together. Giving up is not the same as giving.",
+      tip: "To eat up means to eat everything. To give up means to stop trying.",
     },
     determiner: {
       text: "A determiner shows which thing you mean or how many there are.",
@@ -160,13 +160,13 @@ const cards: Record<"sv" | "en", Partial<Record<WordClass, WordClassCard>>> = {
     },
     tempus: {
       text: "Tense shows when something happens: now, before or later.",
-      examples: [["I play now."], ["I played yesterday."], ["I will play tomorrow."]],
-      tip: "Look for words like “now”, “yesterday” and “tomorrow”.",
+      examples: [["I am playing now."], ["I played yesterday."], ["I will play tomorrow."]],
+      tip: "Compare “am playing”, “played” and “will play”. The words tell you when it happens.",
     },
     "särskrivning": {
-      text: "In Swedish, words that belong together are written as one word.",
+      text: "In Swedish, a word made from two or more words is usually written without spaces.",
       examples: [["fot + boll = fotboll", "fot, boll, fotboll", "sv"], ["sol + ros = solros", "sol, ros, solros", "sv"]],
-      tip: "Leave no space. Fotboll means football and solros means sunflower.",
+      tip: "Join the parts if they make one word. Fotboll means football, and solros means sunflower.",
     },
     "open compound": {
       text: "Sometimes two words with a space between them name one thing.",
