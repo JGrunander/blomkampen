@@ -1,3 +1,4 @@
+import { isWaitingSign } from '@/content/clearSigns';
 import { commonSignTheme } from '@/content/media';
 import { WORD_LEVELS, gameplayWordLevel, selectedWordLevels, type WordLevelSelection } from './wordLevels';
 import type { ContentLanguage } from '@/content/validation';
@@ -25,6 +26,7 @@ export function mainGameWordFilter(filter: WordFilter = { type: 'all' }): WordFi
  return filter.type === 'all' ? { ...filter, excludeNursery: true } : filter;
 }
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
+ if(isWaitingSign(word))return false;
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
  if (filter.type === 'category' && filter.signTheme) {
   return word.exerciseType === 'swedish-sign' && commonSignTheme(word.word) === filter.signTheme;
