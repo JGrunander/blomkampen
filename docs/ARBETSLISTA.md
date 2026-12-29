@@ -20,7 +20,7 @@
 
 **Så lite övervakning som möjligt (Joakim 27 december kl. 00.58):** kedjan övervakar sig själv. Granskningen 08.42 och 19.42 kontrollerar klockan, köerna, det publicerade spelet och testerna, rättar det den får och tar tillbaka ett övningspaket som gör spelet rött. Joakim hör bara av den när han behövs. Ett rött eller felaktigt paket får aldrig stoppa de andra.
 
-**ChatGPT-abonnemanget förnyas 5 januari 2027.** Bilderna, filmtexterna, ledtrådarna och övningarna som stod här är lämnade. Kvar är spanska, franska och serbiska, teckenbilderna T07–T12 med FISK och uttrycken U01–U04. Texterna görs först. Paketen lämnas löpande, och ChatGPT har uppgifter ända till 5 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
+**ChatGPT-abonnemanget förnyas 5 januari 2027.** Bilderna, filmtexterna, ledtrådarna och övningarna som stod här är lämnade. **Svenska och engelska görs klart först (Joakim 29 december kl. 15.25):** teckenbilderna T07–T13 och uttrycken U01–U04. Därefter spanska, franska och serbiska. Paketen lämnas löpande, och ChatGPT har uppgifter ända till 5 januari. Därefter kan planen bytas till Plus, som bara gör bilder.
 
 Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
@@ -28,7 +28,7 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 | Vem | Kvar |
 |---|---|
-| **ChatGPT** | **Ordning: 1. Spanska, franska och serbiska (M, S, V, G). 2. T07–T12, FISK och U01–U04.** O02 är lämnad. Vanliga tecken i den bestämda modellen och uttrycken, se "Till ChatGPT (29 december kl. 10.55)". Omgång 3 (B101–B170) är lämnad och kontrollerad: 70 av 70. Allt annat är lämnat och ska inte göras om |
+| **ChatGPT** | **Ordning: 1. Svenska och engelska klart: T07–T13 och U01–U04. 2. Spanska, franska och serbiska (M, V, S, G enligt tabellen).** O02 är lämnad. Vanliga tecken i den bestämda modellen och uttrycken, se "Till ChatGPT (29 december kl. 10.55)". Omgång 3 (B101–B170) är lämnad och kontrollerad: 70 av 70. Allt annat är lämnat och ska inte göras om |
 | **Claude** | 145 omskrivna ledtrådar (C10). Röst till Nybörjare (#950). Röst till resten av ledtrådarna. Ljuda ihop: svenska har 14 av 50 |
 | **Joakim** | Lyssna på provet med bokstavsljud. Lyssna på raketen i Vad är det som låter? Den är i spelet |
 
@@ -86,9 +86,11 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 3. **FISK steg 3:** handen är för stor. Högst en fjärdedel större än i steg 1. Alla fyra fingrar ska vara raka och ihop, så att det syns att handen är flat.
 4. **Inga inritade pilar.** De lila pilarna i `fisk-2.png` och `blackfisk-2.png` tas bort. Tecknarens höger är till **vänster** för den som tittar, så pilen i BLÄCKFISK pekade åt fel håll. Claude ritar den rätta.
 
-**Granskat 29 december kl. 13.55 mot lexikonet: rätt, ska inte göras om:** HAV, BLÄCKFISK, HEJ, HEJDÅ, SNÄLL, FÖRLÅT, HAJ, VAL och BADA. Claude har byggt korten med siffror och pilar. **Kvar att göra om:** FISK. Vrid flickan lite åt sidan så att den flata handen syns från sidan med raka, ihoplagda fingrar. Då syns det också att handen förs framåt. Gör om FISK när T12 är klart. JA, SJÖHÄST och SJÖSTJÄRNA väntar på Claude.
+**Granskat 29 december kl. 13.55 mot lexikonet: rätt, ska inte göras om:** HAV, BLÄCKFISK, HEJ, HEJDÅ, SNÄLL, FÖRLÅT, HAJ, VAL och BADA. Claude har byggt korten med siffror och pilar. **Kvar att göra om:** FISK. Vrid flickan lite åt sidan så att den flata handen syns från sidan med raka, ihoplagda fingrar. Då syns det också att handen förs framåt. Gör om FISK i T13. JA, SJÖHÄST, SJÖSTJÄRNA och BRYGGA väntar på Claude.
 
-**Ordning (ändrad 29 december kl. 15.10):** Spanska, franska och serbiska görs först. Fortsätt sedan med T07–T12, FISK och U01–U04 i rad utan frågor. Vänta inte på ny granskning. Målet är att allt är lämnat den 3 januari.
+**T13, tecken som inte blev tydliga nog.** Gör ett nytt försök med handen i närbild som hjälp: rita först handformen stor, kontrollera antal fingrar och tumme, och rita sedan flickan. Välj den enklaste varianten i lexikonet. Blir det fortfarande osäkert: lämna den bästa bilden, skriv vad som är osäkert och gå vidare. Fastna inte.
+
+**Ordning (ändrad 29 december kl. 15.25):** T07–T13 och sedan U01–U04 i rad utan frågor. **Allt det här görs klart innan spanska, franska och serbiska påbörjas.** Vänta inte på ny granskning. Målet är att allt är lämnat den 3 januari.
 
 | Paket | Tecken | ChatGPT klar | Joakim ja | Claude inlagt |
 |---|---|:---:|:---:|:---:|
@@ -104,6 +106,7 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 | T10 | NYA: MAMMA, PAPPA, BARN, KOMPIS, HUND, KATT, HÄST | ☐ | ☐ | ☐ |
 | T11 | NYA: SKOLA, LÄRARE, BOK, HUS, MAT, VATTEN, HJÄLP | ☐ | ☐ | ☐ |
 | T12 | NYA: ÄTA, DRICKA, SOVA, LEKA, GLAD, LEDSEN, NEJ | ☐ | ☐ | ☐ |
+| T13 | GÖRS OM: FISK, FISKA, KÄNGURU, GUL | ☐ | ☐ | ☐ |
 
 **Uppslagna i lexikonet av Claude** (https://teckensprakslexikon.su.se/ord/ + numret): HEJ 00032 (flat hand vid pannan som förs framåt och utåt, alltså inte en vinkning), HEJDÅ 11736 eller 11770, SNÄLL 05061 eller 01090, FÖRLÅT 10053, HAV 04748, BLÄCKFISK 12062 (sprethand nedåtvänd som förs åt höger och uppåt medan fingrarna böjs), SJÖHÄST 07562, HAJ 08214 eller 12401, ELEFANT 01374, ZEBRA 01661, RÖD 02751. **SJÖSTJÄRNA finns inte i lexikonet.** Rita den inte, skriv vad du hittar under `osakra`. Slå upp de andra själv.
 
@@ -161,7 +164,7 @@ Claude kan inte avgöra likheten utan ljudprov. Det gör Joakim och den språkku
 
 **Joakims beställning kl. 15.12:** tre språk i stället för två, och de ska bygga på det som finns i svenskan och engelskan just nu. Spelet blir en spegling: samma ord, samma lägen och samma nivå. Det som redan finns på språken men inte i speglingen **sparas men visas inte** (`docs/blomkampen/sparat-es-fr-sr.json`). Radera inget och arbeta inte med det.
 
-**Gör paketen i den ordning de står, uppifrån och ned, före fler teckenbilder.** T04–T06 som redan är lämnade är mottagna. T07–T12, FISK och U01–U04 görs efter det här.
+**Börja inte här förrän T07–T13 och U01–U04 är lämnade (Joakim kl. 15.25).** Svenska och engelska görs klart först. Är något språkpaket redan påbörjat: lämna det och gå tillbaka. Gör sedan paketen i den ordning de står, uppifrån och ned.
 
 **Språk:** spanska från Spanien (es-ES), franska från Frankrike (fr-FR) och serbiska med kyrilliska bokstäver (sr-Cyrl, ekaviska, som i spelet i dag). Tilltala barnet med du-form. Skriv för barn på 7–9 år.
 
@@ -199,7 +202,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 
 **Lämna** `docs/content-review/drafts/es-fr-sr/<paket>.json` på grenen `drafts/content/es-fr-sr/<paket>`, med `schemaVersion`, `paket`, innehållet och `osakra`. Läs igenom paketet en andra gång som infödd lärare innan du lämnar. Fortsätt utan att fråga.
 
-**Arbeta ända tills abonnemanget går ut den 5 januari.** Lämna varje paket direkt när det är klart, så att inget försvinner om krediterna tar slut mitt i. Tar texterna slut görs T07–T12, FISK och U01–U04. Är även de klara: läs om det första paketet på varje språk med nya ögon och lämna rättelser som `<paket>-r2`.
+**Arbeta ända tills abonnemanget går ut den 5 januari.** Lämna varje paket direkt när det är klart, så att inget försvinner om krediterna tar slut mitt i. Tar paketen slut: läs om det första paketet på varje språk med nya ögon och lämna rättelser som `<paket>-r2`.
 
 **Inget går in i spelet av sig självt.** Claude kontrollerar allt. Enhetens gratisröst läser de nya språken tills vidare, så beställ inget ljud. Någon med språket som modersmål bör läsa innan barn använder det.
 
@@ -296,7 +299,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 
 **O02 (Joakim 29 december kl. 14.53):** förklaringar till fler lägen där barnet behöver veta vad något betyder. Underlag på svenska: `docs/blomkampen/paket/O02-fler-forklaringar.json`. Granska på samma sätt som O01 och skriv dessutom hela den brittiska engelskan, med engelska exempel som stämmer i ljud (inte översatta svenska). Teckenspråket behövs bara på svenska och engelska som förklaringsspråk. Lämna `docs/content-review/drafts/wordclass/O02.json` på grenen `drafts/content/wordclass/O02`. Gör O02 först av allt.
 
-### Till ChatGPT (29 december kl. 11.15): 20 nya vanliga uttryck, efter T12
+### Till ChatGPT (29 december kl. 11.15): 20 nya vanliga uttryck, efter T13
 
 I dag finns 30 uttryck. De här gör det till 50. Rita en bild till varje i samma stil som de 30 som finns (`src/content/commonExpressions.ts` på `main` visar vilka). Ingen text i bilden. Bilden ska inte kunna förväxlas med något annat uttryck. Lämna på `drafts/images/expressions/U01` till `U04`, WebP 384 x 384 med genomskinlig bakgrund, manifest med sha256 och en översiktsbild. De går in först efter Joakims ja. Beställ inget ljud, det gör Claude.
 
@@ -696,9 +699,9 @@ En JSON-fil per gren. Alla paket har `packageId`, `language`, `status: "hold-F-r
 
 | Körning | Tid |
 |---|---|
-| :16 **NYTT 29/12 kl. 15.20: spanska, franska och serbiska**, tabellen uppifrån och ned | jämna timmar |
-| :46 **NYTT 29/12 kl. 15.20:** samma tabell nedifrån och upp, så att körningarna inte tar samma paket | udda timmar |
-| :00 **NYTT 29/12:** teckenbilderna T07–T12, FISK och sedan U01–U04 | udda timmar |
+| :16 **NYTT 29/12 kl. 15.25:** T07–T13. När både T och U är lämnade: spanska, franska och serbiska, tabellen uppifrån och ned | jämna timmar |
+| :46 **NYTT 29/12 kl. 15.25:** U01–U04. När både T och U är lämnade: samma språktabell nedifrån och upp | udda timmar |
+| :00 **PAUSAD 29/12:** bilderna görs i :16 och :46, så att inget görs dubbelt | udda timmar |
 | 07:55 dagsrapport, högst en skärmsida | varje dag |
 | :30, :09, :25, :06 | pausade |
 
