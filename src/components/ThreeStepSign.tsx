@@ -62,8 +62,8 @@ export default function ThreeStepSign({ src, mobileSrc, sideInset = 0, mobileSid
           {view(false)}
         </div>
         <DialogTrigger aria-label="Förstora tecknet"
-          className="absolute bottom-0 left-full ml-1 grid size-8 place-items-center rounded-full border border-primary/30 bg-white text-foreground shadow-sm">
-          <Search className="size-4" />
+          className="absolute bottom-3 left-full -ml-px grid h-10 w-9 place-items-center rounded-r-full border border-l-0 border-primary/30 bg-white text-foreground">
+          <Search className="size-5" />
         </DialogTrigger>
       </div>
     </div>
