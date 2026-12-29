@@ -55,6 +55,7 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 - [x] **2. Förklaringsrutorna (#989), nio teckenkort (#990) och Hitta bokstaven (#991).**
 - [ ] **3. O02, tolv fler förklaringar, och uttrycken U01–U04:** byggda (#1000), testas. Spelas in när de är inlagda.
 - [ ] **4. Teckenbilderna:** 41 kort av T04–T13 är inlagda (#999). Kvar: T14 (HJÄLP, GRÖN, LILA) och Ö.
+- [ ] **Vanliga tecken tas sist (Joakim kl. 19.52).** De behöver en runda till. Allt enklare görs först. Inga nya eller ändrade teckenkort läggs in förrän han har svarat på förslagen. T15 (KOMPIS) ritas men läggs inte in.
 - [x] **5. Gör spelet mer kompakt (#995, inlagt 18.27).** 438 äldre bilder i PNG (153 MB) sparas om till cirka 16 MB med samma utseende. Silhuetterna är 111 MB av dem. **Joakims ja kl. 17.56 (#995).** Babblarnas bilder och de två kartorna tas bort, de ska inte vara med. Redan gjort: ungefär fyra inspelningar i varje ljudfil.
 - [ ] **6. Färre och snabbare tester**, så att GitHub kan stängas utan stora kostnader.
 - [ ] **7. Först när svenska och engelska är helt klart:** spanska, franska och serbiska, byggda i det svensk-engelska läget.
