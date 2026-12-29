@@ -29,7 +29,7 @@ for(const route of ["/","/dela/spraklekar"]){
     await expect(button).toBeDisabled();
    }
    await expect(game.locator('[aria-label*="fel av två möjliga"]')).toHaveCount(0);
-   for(const letter of row.word.slice(level==="easy"?1:0)) await game.getByRole("button",{name:letter,exact:true}).click();
+   for(const letter of level==="easy"?row.word.slice(1):level==="medium"?row.word.slice(0,2):row.word) await game.getByRole("button",{name:letter,exact:true}).click();
    const result=page.getByRole("dialog",{name:/BRA JOBBAT!/});
    await expect(result.getByText(row.word,{exact:true})).toBeVisible();
    await result.getByRole("button",{name:"Nästa"}).click();

@@ -22,6 +22,9 @@ type State = { rounds: ExpressionRound[]; index: number; solved: boolean; wrong:
 const start = (group?: string, last?: string): State => ({ rounds: expressionRounds(group, last), index: 0, solved: false, wrong: "" });
 
 /** Hear a phrase and choose its picture. The words stay hidden until the answer is right, so that nobody can read the answer. */
+/** As large as the box and the height of the screen allow, without splitting the longest word. */
+const boxText = (text: string, largest: number) => `clamp(13px, ${Math.round(100 / (0.62 * Math.max(...text.split(" ").map(word => word.length))) * 10) / 10}cqw, max(${largest}px, min(${largest * 0.75}cqw, ${largest * 0.115}vh)))`;
+
 export default function ExpressionPlay({ language, uiLanguage = language, group, muted, flowerType, potType }: {
   language: ExpressionLanguage; uiLanguage?: ExpressionLanguage; group?: string; muted?: boolean; flowerType?: FlowerType; potType?: PotType;
 }) {
@@ -104,8 +107,11 @@ export default function ExpressionPlay({ language, uiLanguage = language, group,
             <span className="sound-play-picture-art pointer-events-none grid aspect-square w-[92%] max-w-40 shrink-0 place-items-center [&>img]:h-full [&>img]:w-full [&>img]:object-contain">
               <img src={expressionPicture(phrase.id)} alt="" aria-hidden="true" />
             </span>
-            {state.solved && <span className="block w-full text-base font-black leading-tight [overflow-wrap:anywhere] sm:text-lg"><span lang={language}>{phrase[language]}</span>
-              {right && <span lang={other} className="mt-0.5 block text-sm font-bold leading-tight text-[#4a3a5c] sm:text-base">= {phrase[other]}</span>}
+            {state.solved && <span className="block w-full [container-type:inline-size] [overflow-wrap:anywhere]">
+              {/* First the language to learn, then the one the child knows, in a colour of its own and in every box
+                  (the owner's decision 29 December 2026). */}
+              <span lang={language} className="block font-black leading-tight" style={{ fontSize: boxText(phrase[language], 22) }}>{phrase[language]}</span>
+              <span lang={other} data-known-language="" className="mt-1 block font-extrabold leading-tight text-[#0b5583]" style={{ fontSize: boxText(phrase[other], 19) }}>{phrase[other]}</span>
             </span>}
           </button>
           {state.solved && <button type="button" aria-label={`${t.play}: ${phrase[language]}`} onClick={() => say(phrase, true)}

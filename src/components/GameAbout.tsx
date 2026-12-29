@@ -3,12 +3,14 @@ import { usePortraitTitleFit } from '@/hooks/usePortraitTitleFit';
 import { gameTitles } from '@/content/gameLocale';
 import type { ContentLanguage } from '@/content/validation';
 
-export function GameAbout({ language, soundPlay = false, expressions = false }: {
+export function GameAbout({ language, soundPlay = false, expressions = false, beginner = false }: {
+ /** Blomkampen för nybörjare keeps the name of the main game. */
+ beginner?: boolean;
  expressions?: boolean;
  language: ContentLanguage; soundPlay?: boolean;
  open?: boolean; onOpenChange?: (open: boolean) => void; studentView?: boolean;
 }) {
- const title = expressions ? (language === 'sv' ? 'UTTRYCK' : 'PHRASES') : soundPlay ? soundPlayDisplayName(language).toLocaleUpperCase() : gameTitles[language];
+ const title = expressions ? (language === 'sv' ? 'UTTRYCK' : 'PHRASES') : soundPlay && !beginner ? soundPlayDisplayName(language).toLocaleUpperCase() : gameTitles[language];
  const titleRef = usePortraitTitleFit<HTMLHeadingElement>(title, soundPlay);
  return <div className="parklek-title game-about-trigger game-about-title">
   <h1 ref={titleRef} aria-label={title}>
