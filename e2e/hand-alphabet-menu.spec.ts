@@ -26,7 +26,16 @@ for (const path of ['/', '/dela/alla-ord']) test(`hand alphabet can be played fr
 });
 for(const [i,word] of ['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA'].entries())test('restored word sign '+word,async({page})=>{
  await page.goto('/?lang=sv&entry=legacy.sv.'+String(616+i).padStart(4,'0'));
- const picture=page.getByTestId('word-sign-image');await expect(picture).toBeVisible();
+ const card=page.getByTestId('word-sign-image');await expect(card).toBeVisible();
+ // Since 29 December 2026 this sign has three steps, and then the picture is inside the card.
+ const threeSteps=word==='FÖRLÅT';
+ const picture=threeSteps?card.getByRole('img',{name:'Tecknets tre steg'}):card;
+ await expect.poll(()=>picture.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
+ if(threeSteps){
+  await page.getByRole('button',{name:'Förstora tecknet',exact:true}).click();
+  await expect(page.getByRole('dialog').getByRole('img',{name:'Tecknets tre steg'})).toHaveAttribute('src',(await picture.getAttribute('src'))!);
+  return;
+ }
  expect(await picture.evaluate((el:HTMLImageElement)=>el.complete&&el.naturalWidth>0)).toBe(true);
  const zoomAlt = word === 'TACK'
    ? 'L-handen rör vid hakan och förs framåt.'
