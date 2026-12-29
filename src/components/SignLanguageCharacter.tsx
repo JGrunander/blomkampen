@@ -6,9 +6,12 @@ const words='/sign-language/words/';
 const wordImages:Record<string,string>={HEJ:words+'hej.webp',HEJDÅ:words+'hejda.webp',TACK:tack,SNÄLL:words+'snall.webp',FÖRLÅT:words+'forlat.webp',JA:ja};
 import HandAlphabetLetter, {ZoomableSignImage} from './HandAlphabetLetter';
 import {handAlphabetCell} from '@/content/handAlphabet';
-const threeStepSigns = new Set(["BLÄCKFISK", "SJÖSTJÄRNA", "DELFIN", "HAJ", "FÖRLÅT"]);
+const threeStepSigns = new Set(["BLÄCKFISK", "SJÖSTJÄRNA", "DELFIN", "HAJ", "FÖRLÅT", "ELEFANT"]);
 // Two steps in one picture, drawn for Blomkampen with an arrow for the movement (29 December 2026).
-const twoStepSigns = new Set(["HAV", "HEJ", "HEJDÅ", "SNÄLL", "VAL", "BADA"]);
+const twoStepSigns = new Set(["HAV", "HEJ", "HEJDÅ", "SNÄLL", "VAL", "BADA",
+  // One step, in the same card size.
+  "TRE", "FYRA", "FEM", "SEX", "SOVA",
+  "BÅT", "ZEBRA", "GIRAFF", "MÅNGA", "FÄRGER", "RÖD", "BLÅ", "BRUN", "ROSA", "ORANGE", "SVART", "VIT", "GRÅ", "MAMMA", "PAPPA", "BARN", "KOMPIS", "HUND", "KATT", "HÄST", "SKOLA", "LÄRARE", "BOK", "HUS", "ÄTA", "VATTEN", "DRICKA", "LEKA", "GLAD", "LEDSEN", "NEJ", "FISK", "FISKA", "KÄNGURU", "GUL"]);
 
 export function usesThreeStepSign(word: string, category: string) {
   return category.includes("Teckenspråk Vanliga") && threeStepSigns.has(word.toUpperCase());
