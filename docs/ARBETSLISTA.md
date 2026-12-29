@@ -121,7 +121,10 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 
 | Paket | Innehåll | ChatGPT klar | Claude valt | Joakim ja |
 |---|---|:---:|:---:|:---:|
-| O01 | 17 ordklasser på svenska och 17 på engelska | ☐ | ☐ | ☐ |
+| O01 | 17 ordklasser på svenska och 17 på engelska | ☑ | ☑ | ☑ |
+| O02 | 12 fler förklaringar: Språklekar, teckenspråk, vanliga uttryck och ordningstal | ☐ | ☐ | ☐ |
+
+**O02 (Joakim 29 december kl. 14.53):** förklaringar till fler lägen där barnet behöver veta vad något betyder. Underlag på svenska: `docs/blomkampen/paket/O02-fler-forklaringar.json`. Granska på samma sätt som O01 och skriv dessutom hela den brittiska engelskan, med engelska exempel som stämmer i ljud (inte översatta svenska). Teckenspråket behövs bara på svenska och engelska som förklaringsspråk. Lämna `docs/content-review/drafts/wordclass/O02.json` på grenen `drafts/content/wordclass/O02`. Gör O02 före T04.
 
 ### Till ChatGPT (29 december kl. 11.15): 20 nya vanliga uttryck, efter T12
 
