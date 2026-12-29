@@ -199,7 +199,8 @@ test(`launch category QR stays in the launch edition and hides teacher tools onl
   await expect(hub.getByText(/Lärarläge|För pedagoger/)).toHaveCount(0);
   await page.reload();
   await expect(page.locator('[data-game-keyboard]')).toBeVisible();
-  await page.getByRole('button',{name:'Stäng',exact:true}).click();
+  // The word class card comes the first time only (owner's request 29 December 2026).
+  await expect(page.locator('.word-class-card')).toHaveCount(0);
   await page.getByRole('button',{name:'Spelinställningar',exact:true}).click();
   await expect(settings.getByRole('button',{name:'Om spelet',exact:true})).toBeVisible();
   await expect(settings.getByRole('button',{name:'Lärarläge',exact:true})).toHaveCount(0);

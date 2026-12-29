@@ -28,7 +28,7 @@ it('shows the automatic level notice after closing the selected word-class expla
   fireEvent.click(screen.getByRole('button', { name: /Träna på Pronomen/ }));
 
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
-  expect(screen.getByText('Pronomen', { selector: 'p' })).toBeInTheDocument();
+  expect(screen.getByRole('dialog', { name: 'Pronomen' })).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole('button', { name: 'Stäng' }));
   expect(screen.getByRole('status')).toHaveTextContent(

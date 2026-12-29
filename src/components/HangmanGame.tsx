@@ -78,7 +78,9 @@ import LanguageFlagSelector from './LanguageFlagSelector';
 import { teacherText } from '@/content/teacherLocale';
 import { eligibleGameplayWords, levelsForMixedWordClasses, mainGameWordFilter, usesSeparateWordLevels, wordMatchesFilter } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
-import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription, explanationForFilter, extractCategoryName } from "@/utils/wordClassHelper";
+import WordClassCard from "./WordClassCard";
+import { rememberWordClass, wordClassSeen } from "@/content/wordClassCards";
+import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, explanationForFilter, extractCategoryName } from "@/utils/wordClassHelper";
 
 import { alphabetFor, emptyWord, exerciseInputLanguage, isGeographyFilterKey, guessLetters } from "@/utils/gameLanguageRules";
 
@@ -200,6 +202,11 @@ const signAlphabetNextLabels: Record<ContentLanguage, string> = {
   fi: "Seuraava",
   nb: "Neste",
   da: "Næste",
+};
+
+const unseenExplanation = (filter: WordFilter): WordClass | null => {
+  const wordClass = explanationForFilter(filter);
+  return wordClass && !wordClassSeen(wordClass) ? wordClass : null;
 };
 
 const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailure, initialMistakeSettingsLocked, initialAllowDifficultyChange, initialHintDifficulty, initialLetterHelp, initialSilhouetteHelp, mixedClues, forcedLanguage, forcedHintLanguage, teacherBackLabel, sharedEdition }: HangmanGameProps = {}) => {
@@ -520,10 +527,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const closeWordLevelNotice = useCallback(() => setWordLevelNotice(null), []);
   const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
   const closeWordClassInfo = useCallback(() => {
+    if (wordClassInfo) rememberWordClass(wordClassInfo);
     setWordClassInfo(null);
     setWordLevelNotice(pendingWordLevelNotice);
     setPendingWordLevelNotice(null);
-  }, [pendingWordLevelNotice]);
+  }, [pendingWordLevelNotice, wordClassInfo]);
   
   // "BRA JOBBAT!" feedback popup
   const [showBraJobbat, setShowBraJobbat] = useState(false);
@@ -1155,7 +1163,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               ? [item.wordClass] : [])
           : [];
       const notice = { levels: addedLevels, selections: includedClasses };
-      if (!keepSignSettings && explanationForFilter(newFilter)) {
+      if (!keepSignSettings && unseenExplanation(newFilter)) {
         setPendingWordLevelNotice(notice);
         setWordLevelNotice(null);
       } else {
@@ -1202,8 +1210,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
       setCountryViewMode(null); // Show picker
       setCountryVisible(true);
     }
-    // Keep the explanation visible until the child closes it.
-    setWordClassInfo(explanationForFilter(newFilter));
+    // The explanation comes the first time only, and stays until the child closes it.
+    setWordClassInfo(unseenExplanation(newFilter));
   }, [language, difficulty, hintDifficulty, toddlerInputMode, toddlerMode, wordFilter, hasSharedMistakeSettings, pilotMode, pickWord, allowDifficultyChange, availableWords]);
 
   // Apply a shared menu selection once through the same path as a menu click.
@@ -2280,21 +2288,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
               transition={{ duration: 0.25 }}
               className="fixed inset-0 z-[10000] flex items-center justify-center pointer-events-none"
             >
-              <div className="relative backdrop-blur-md border-2 border-white/30 rounded-2xl shadow-2xl px-6 sm:px-12 py-12 max-w-lg w-[94vw] max-h-[85dvh] overflow-y-auto text-center pointer-events-auto" style={{ background: '#4D96FFee' }}>
-                <button
-                  onClick={closeWordClassInfo}
-                  className="absolute top-3 right-3 text-white hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/20 text-3xl font-extrabold"
-                  aria-label="Stäng"
-                >
-                  ✕
-                </button>
-                <p className="text-3xl sm:text-5xl break-words font-extrabold text-white mb-4 drop-shadow-md">
-                  {getWordClassLabel(wordClassInfo, uiLanguage)}
-                </p>
-                <p className="text-xl font-extrabold text-white leading-relaxed drop-shadow-md">
-                  {getWordClassDescription(wordClassInfo, uiLanguage)}
-                </p>
-              </div>
+              <WordClassCard wordClass={wordClassInfo} language={uiLanguage} onClose={closeWordClassInfo} />
             </motion.div>
           )}
         </AnimatePresence>
