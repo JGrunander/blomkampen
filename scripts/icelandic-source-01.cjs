@@ -148,7 +148,7 @@ function referenceWasReviewed(bank, reference, locale) {
 }
 // Clues read again on 28 December 2026: a saved text is still correct when exactly
 // that text was replaced by the one the reference shows today.
-const readClueFiles = ['clue-review-words-20261228.json','clue-review-grammar-20261228.json','british-answer-words.json']
+const readClueFiles = ['clue-review-words-20261228.json','clue-review-grammar-20261228.json','british-answer-words.json','clue-review-round3-20261229.json']
  .map(name => path.join(root, 'content/source', name)).filter(file => fs.existsSync(file))
  .map(file => JSON.parse(fs.readFileSync(file, 'utf8'))).map(data => Array.isArray(data) ? data : data.clues);
 const britishAnswers = new Map(require('../content/source/british-answer-words.json').words.map(row => [row.entryId, row.american + '|' + row.british]));
@@ -336,5 +336,5 @@ function validateIcelandicDraftCatalog(bank) {
  assert(result.valid,JSON.stringify(result.issues));
  return{vocabulary,grammar};
 }
-module.exports={compile,compileSources,candidatePair,candidateAnswerMatches,candidateAnswerInstruction,compileIcelandicFoodPluralsDraft,validateIcelandicDraftCatalog};
+module.exports={wasReplaced,compile,compileSources,candidatePair,candidateAnswerMatches,candidateAnswerInstruction,compileIcelandicFoodPluralsDraft,validateIcelandicDraftCatalog};
 if(require.main===module){const s=JSON.parse(fs.readFileSync(path.join(root,'content/source/icelandic-01.json'),'utf8'));const b=JSON.parse(fs.readFileSync(path.join(root,'src/content/published.json'),'utf8'));const c=compile(s,b);console.log(JSON.stringify({stagedEntries:c.entries.length,publishedEntries:0,sourcePairs:c.entries.length*c.clueLocales.length,visible:false,explicitLevelMappings:Object.keys(c.levels.is).length}));}
