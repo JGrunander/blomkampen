@@ -372,14 +372,14 @@ Sedan går vi vidare till franskan. Svenskan och engelskan är facit när allt d
 
 Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och dator, alla knappar har namn för skärmläsare, inga fel visades, och svaret står inte i någon lätt ledtråd.
 
-### Claudes plan för att använda abonnemanget fullt ut (förslag 30 december kl. 17.30, väntar på Joakims ja till fler körningar)
+### Claudes plan för att använda abonnemanget fullt ut (Joakims ja 30 december kl. 19.25: Granska språken 00.46 och 12.46, Bygg Blomkampen 03.44)
 
 Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
 
 1. **Klart på svenska och engelska:** det som är kvar med vikt 1 i A08 (delade länkar och QR-kod, synligt besked när ljudet inte kommer, skärmläsare) och Ljuda ihop.
 2. **Granska franskan:** M01–M19, V, S och G med `-r2`. Sedan spanskan och serbiskan.
 3. **Bygg franskan** i det svensk-engelska läget, dold för spelarna. Joakim ser den innan den visas. Sedan spanska och serbiska på samma sätt.
-4. **Färre och snabbare tester**, så att varje ändring går fortare in.
+4. **Färre och snabbare tester**, så att varje ändring går fortare in. Behövs före 8 januari, se `docs/PLAN-PRIVAT-REPO.md` (förslag, ändrade flöden kräver Joakims ja).
 
 ### Arbetsordning för Claude (Joakim 29 december kl. 15.31–15.37)
 
