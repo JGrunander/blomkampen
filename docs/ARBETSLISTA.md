@@ -51,20 +51,47 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt när det är klart. Är ett paket redan påbörjat: gör klart det först.
 
+**Ny ordning 30 december kl. 17.30 (Joakim: de tre språken ska ge ChatGPT mycket att göra).** Paketen T15–T22, W01–W16, A01–A08, L03, G, I01, I02, K02 och franskans `-r2` är lämnade. Gör inte om dem.
+
 | Steg | Vad | Paket |
 |---:|---|---|
 | 1 | Öppna rader under Dubbelkoll | D |
-| 2 | **Analys av hela spelet på svenska och engelska** | A01–A08 |
-| 3 | **Vanliga ord som saknas i Blomkampen, svenska och engelska** | W01–W16 |
-| 4 | **Elva nya effektljud i ElevenLabs (Joakims ja 30 december kl. 12.00) och åtta bilder till dem** | L03, bild 525–532 |
-| 5 | Resten av franskan (rösten Denise är godkänd): G, I02, K02 och andra genomläsningen | G-FR, I02, K02, `-r2` |
-| 6 | Resten av spanskan och serbiskan | S6–S8, G, I01, I03 |
-| 7 | Underlag för röst och språkkunniga | K01, K03 |
-| 8 | Andra genomläsningen av spanskan och serbiskan | `<paket>-r2` |
-| 9 | Speglingen av W-orden på franska, spanska och serbiska. **Utgå från de rättade orden i `content/source/everyday-words.json`** (på `main` när #1021 är inne, annars grenen `innehall/vanliga-ord-20261230`), inte från W-utkasten | `<paket>-FR`, `-ES`, `-SR` |
-| 10 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
+| 2 | Det sista i grunden för serbiska och spanska | I03, K01, K03 |
+| 3 | **KOMPIS och BADA ritas om** efter filmerna | T23 |
+| 4 | **Vanliga ord W01–W16 på de tre språken**, franska först, sedan spanska och serbiska. Utgå från de rättade orden i `content/source/everyday-words.json` på `main`, inte från W-utkasten | `<paket>-FR`, `-ES`, `-SR` |
+| 5 | **Fler övningar, så att varje språk får ungefär lika många som svenskan och engelskan** | S9–S14 |
+| 6 | Andra genomläsningen av spanskan och serbiskan: M, V, S och G | `<paket>-r2` |
+| 7 | **Jämför de tre språken med varandra** | X01–X19 |
+| 8 | Osäkra tecken ritas om, sist och bara om tiden räcker | T24, T25 |
+| 9 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
 
-Klart: F, J, E och T15–T22.
+**S9–S14, det som saknas (Claude har räknat paketen S1–S8 den 30 december).** Samma format och regler som S1–S8. Lämna ett paket per språk, till exempel `S9-FR`. Upprepa inget ur S1–S8 eller det som redan finns. **Kvalitet före antal:** tar bra ord slut blir det färre, och det skrivs under `osakra`.
+
+| Paket | Övning | Finns ES / FR / SR | Nya, högst per språk |
+|---|---|---|---:|
+| S9 | Klappa stavelser | 410 / 386 / 428 | upp till 500 totalt |
+| S10 | Hitta rim | 130 / 228 / 84 | upp till 250 totalt |
+| S11 | Första ljudet och Sista ljudet | 250 / 250 / 250 i var och en | 125 i var och en |
+| S12 | Börjar annorlunda och Första ljudet, andra delen | 250 / 250 / 250 | 125 i var och en |
+| S13 | Hitta bokstaven | 100 / 100 / 100 | 200 |
+| S14 | Läs ordet | 99 / 100 / 100 | 75 |
+
+Sätt ihop ord och Ta bort en del utökas inte. Språken har för få enkla sammansatta ord.
+
+**X01–X19, jämförelsen.** Ett paket för varje M-paket. Läs ordet på svenska, engelska, spanska, franska och serbiska bredvid varandra, med rättelserna i `-r2`. Svara bara på fem frågor: samma betydelse på alla språk? lika lätt? står svaret eller en böjning av det i ledtråden? passar något annat vanligt ord lika bra? är artikel och skiljetecken rätt? Lämna bara det som ska rättas, med `sprak`, `ord`, `fel` och `forslag`, på `drafts/content/es-fr-sr/<nr>`.
+
+**T23–T25, tecken efter film.** Claude har nu sett lexikonets filmer och beskriver dem här. Reglerna för T01–T22 gäller: samma flicka, vit bakgrund, inga pilar, 1024 x 1024. Vänster och höger är sett från den som tittar på bilden. **Claude jämför varje bild med filmen, och Joakim ser kortet innan det går in.**
+
+| Paket | Tecken | Så ser filmen ut |
+|---|---|---|
+| T23 | KOMPIS 02531 | Bild 1 i T15 är rätt, behåll den. Bild 2: handen till vänster är knuten med tummen rakt upp. **Handen till höger ska också vridas:** handryggen och knogarna kommer framåt mot den som tittar, fingrarna pekar snett nedåt och tummen snett uppåt vänster. Händerna är nära varandra |
+| T23 | BADA 00529 | Båda händerna är flata mot bröstet. Handen från vänster är **alltid överst**, handen från höger strax under. Bild 1: båda högt på bröstet. Bild 2: **båda har flyttats ned lika mycket** till magen. De byter aldrig plats |
+| T24 | BRUN 07996 | L-hand (pekfinger och tumme) mellan näsa och mun. Pekfingret ligger vågrätt mot höger. Bild 1: strax framför ansiktet. Bild 2: fingret rör vid huden ovanför munnen. Upprepas |
+| T24 | GLAD 00165 | Flat hand, fingrarna mot höger. Bild 1: handen en bit framför bröstet. Bild 2: hela handen mot bröstet. Upprepas |
+| T24 | ÄTA 01267 | Hand med ihopböjda fingrar, fingertopparna mot ansiktet. Bild 1: strax framför hakan. Bild 2: fingertopparna vid munnen. Upprepas |
+| T25 | ELEFANT 01374 | Rund, öppen hand som om den håller ett rör. Bild 1: vid näsan. Bild 2: nedförd framför bröstet. Bild 3: framåt, med öppningen uppåt. Vrid flickan lite åt sidan |
+| T25 | HÄST 04399 | Två böjda fingrar. Bild 1: handen upprätt framför axeln. Bild 2: handen fälld framåt i handleden. Upprepas |
+| T25 | RÖD 02751 | Bild 1: pekfingret rör vid munnen. Bild 2: handen strax under hakan med fingrarna böjda (E-hand) |
 
 **Facit (Joakim 30 december kl. 10.33):** svenskan och engelskan visar hur mycket varje nytt språk ska innehålla och hur det är upplagt. Varje språk ska ha **ungefär lika många övningar** i varje övningstyp och samma kategorier. Språkets egna regler styr skillnaderna: rim, stavelser, artiklar, böjning och bokstäver. Därför ska svenskan och engelskan vara helt klara först.
 
@@ -191,7 +218,7 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 
 **NB, DA och FI, mer reserv.** När tyskan är klar: gör på samma sätt på norska (bokmål), danska och finska, ett språk i taget. Börja med M, sedan V, S och G. Lämna `NB-M01`, `DA-M01`, `FI-M01` och så vidare på `drafts/content/nb/<nr>`, `drafts/content/da/<nr>` och `drafts/content/fi/<nr>`. Inget ljud. Joakim bestämmer om de ska byggas.
 
-**Läget 30 december kl. 10.20:** F, J, E och T15–T22 är lämnade. Fortsätt med det som är kvar i steg 6: resten av G på spanska, sedan serbiska (S6–S8 och G), därefter I01 och I03.
+**Läget 30 december kl. 17.30:** följ den nya ordningen överst i kön.
 
 | Paket | Övning | Antal | ChatGPT klar | Claude rättat |
 |---|---|---:|:---:|:---:|
@@ -345,6 +372,15 @@ Sedan går vi vidare till franskan. Svenskan och engelskan är facit när allt d
 
 Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och dator, alla knappar har namn för skärmläsare, inga fel visades, och svaret står inte i någon lätt ledtråd.
 
+### Claudes plan för att använda abonnemanget fullt ut (förslag 30 december kl. 17.30, väntar på Joakims ja till fler körningar)
+
+Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
+
+1. **Klart på svenska och engelska:** det som är kvar med vikt 1 i A08 (delade länkar och QR-kod, synligt besked när ljudet inte kommer, skärmläsare) och Ljuda ihop.
+2. **Granska franskan:** M01–M19, V, S och G med `-r2`. Sedan spanskan och serbiskan.
+3. **Bygg franskan** i det svensk-engelska läget, dold för spelarna. Joakim ser den innan den visas. Sedan spanska och serbiska på samma sätt.
+4. **Färre och snabbare tester**, så att varje ändring går fortare in.
+
 ### Arbetsordning för Claude (Joakim 29 december kl. 15.31–15.37)
 
 **Joakim kl. 17.45: Claude bygger bara mot det svensk-engelska läget.** Allt nytt byggs, testas och mäts i den versionen. Det gäller också när spelet byggs ut: nya språk läggs till i det svensk-engelska läget och utgår från det. De gamla språkdelarna byggs det inte vidare på. ChatGPT:s texter till nya språk sparas till dess, och ingen kod görs för dem nu.
@@ -355,7 +391,7 @@ Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och 
 - [x] **2. Förklaringsrutorna (#989), nio teckenkort (#990) och Hitta bokstaven (#991).**
 - [x] **3. O02, tolv fler förklaringar, och uttrycken U01–U04:** inlagda (#1000) och inspelade.
 - [ ] **4. Teckenbilderna:** 41 kort av T04–T13 är inlagda (#999). Kvar: T14 (HJÄLP, GRÖN, LILA) och Ö.
-- [ ] **Joakim kl. 20.46: behåll bara de enkla tecknen.** **Kl. 23.34: hellre 20 riktigt bra än några svaga.** 21 visas, 36 väntar i `src/content/clearSigns.ts` och tas fram när bilden är godkänd.
+- [ ] **Joakim kl. 20.46: behåll bara de enkla tecknen.** **Kl. 23.34: hellre 20 riktigt bra än några svaga.** 21 visas, 36 väntar i `src/content/clearSigns.ts` och tas fram när bilden är godkänd. **Joakims regel 30 december: bara tecken som vi vet är rätt visas.** Alla 21 är jämförda med lexikonets filmer (stillbilder). BADA var fel och göms. HUND, SKOLA och LEDSEN stämmer och går in (#1026). KOMPIS väntar på ny bild 2 (T23).
 - [ ] **Vanliga tecken tas sist (Joakim kl. 19.52).** De behöver en runda till. Allt enklare görs först. Inga nya eller ändrade teckenkort läggs in förrän han har svarat på förslagen. T15 (KOMPIS) ritas men läggs inte in.
 - [x] **5. Gör spelet mer kompakt (#995, inlagt 18.27).** 438 äldre bilder i PNG (153 MB) sparas om till cirka 16 MB med samma utseende. Silhuetterna är 111 MB av dem. **Joakims ja kl. 17.56 (#995).** Babblarnas bilder och de två kartorna tas bort, de ska inte vara med. Redan gjort: ungefär fyra inspelningar i varje ljudfil.
 - [ ] **6. Färre och snabbare tester**, så att GitHub kan stängas utan stora kostnader.
@@ -585,7 +621,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | S7-SR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☐ | ☐ |
 | S8-ES | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
 | S8-FR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
-| S8-SR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☐ | ☐ |
+| S8-SR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
 | G-ES01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-ES02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-ES03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
@@ -606,14 +642,14 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | G-FR08 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-FR09 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-FR10 | Ordklasser och grammatik i meningar | 48 ord | ☑ | ☐ |
-| G-SR01 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-SR02 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-SR03 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-SR04 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-SR05 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-SR06 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-SR07 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-SR08 | Ordklasser och grammatik i meningar | 42 ord | ☐ | ☐ |
+| G-SR01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-SR02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-SR03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-SR04 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-SR05 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-SR06 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-SR07 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-SR08 | Ordklasser och grammatik i meningar | 42 ord | ☑ | ☐ |
 
 ### Till ChatGPT (29 december kl. 14.15): O01, förklaringsrutorna för ordklasser. Klar
 
