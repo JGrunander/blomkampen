@@ -6,7 +6,7 @@
 const waiting = new Set([
   // The arrow or the hand shape is not clear enough yet.
   "BÅT", "ELEFANT", "MÅNGA", "FÄRGER", "RÖD", "BLÅ", "BRUN", "ROSA", "ORANGE", "VIT", "GRÅ", "GUL",
-  "HUND", "KATT", "HÄST", "SKOLA", "LÄRARE", "ÄTA", "GLAD", "LEDSEN", "FISK",
+  "KATT", "HÄST", "LÄRARE", "ÄTA", "GLAD", "FISK",
   // No card in the decided style.
   "JA", "SJÖHÄST", "SJÖSTJÄRNA", "BRYGGA", "GRÖN", "LILA",
   // Clear picture, but it was the only colour left. It comes back together with the other colours.
