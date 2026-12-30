@@ -91,22 +91,22 @@ Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/nya-or
 
 | Paket | Ord | Antal | ChatGPT klar | Claude inlagt |
 |---|---|---:|:---:|:---:|
-| W01 | Kök och mat: sked, gaffel, kniv, mugg med flera | 29 | ☐ | ☐ |
-| W02 | Hemma: hus, lägenhet, rum, hall med flera | 30 | ☐ | ☐ |
-| W03 | Tid och väder, del 1: dag, natt, morgon, kväll med flera | 18 | ☐ | ☐ |
-| W04 | Tid och väder, del 2: onsdag, torsdag, fredag, lördag med flera | 18 | ☐ | ☐ |
-| W05 | Fordon och staden, del 1: spårvagn, tunnelbana, fartyg, moped med flera | 20 | ☐ | ☐ |
-| W06 | Fordon och staden, del 2: affär, marknad, bibliotek, apotek med flera | 20 | ☐ | ☐ |
-| W07 | Yrken och människor: morfar, farmor, farfar, syskon med flera | 28 | ☐ | ☐ |
-| W08 | Leka och fritid: leksak, pussel, spel, kort med flera | 30 | ☐ | ☐ |
-| W09 | Djur: marsvin, älg, rådjur, grävling med flera | 20 | ☐ | ☐ |
-| W10 | Natur: jord, lera, eld, ros med flera | 12 | ☐ | ☐ |
-| W11 | Kropp och kläder: ansikte, kind, haka, nagel med flera | 19 | ☐ | ☐ |
-| W12 | Skola: klassrum, klass, bänk, lim med flera | 23 | ☐ | ☐ |
-| W13 | Göra, del 1: vara, cykla, åka, köra med flera | 17 | ☐ | ☐ |
-| W14 | Göra, del 2: betala, leta, tappa, slå med flera | 18 | ☐ | ☐ |
-| W15 | Hur det är: högljudd, ful, äcklig, rolig med flera | 10 | ☐ | ☐ |
-| W16 | Små ord: ja, nej, sedan, ut med flera | 18 | ☐ | ☐ |
+| W01 | Kök och mat: sked, gaffel, kniv, mugg med flera | 29 | ☑ | ☑ |
+| W02 | Hemma: hus, lägenhet, rum, hall med flera | 30 | ☑ | ☑ |
+| W03 | Tid och väder, del 1: dag, natt, morgon, kväll med flera | 18 | ☑ | ☑ |
+| W04 | Tid och väder, del 2: onsdag, torsdag, fredag, lördag med flera | 18 | ☑ | ☑ |
+| W05 | Fordon och staden, del 1: spårvagn, tunnelbana, fartyg, moped med flera | 20 | ☑ | ☑ |
+| W06 | Fordon och staden, del 2: affär, marknad, bibliotek, apotek med flera | 20 | ☑ | ☑ |
+| W07 | Yrken och människor: morfar, farmor, farfar, syskon med flera | 28 | ☑ | ☑ |
+| W08 | Leka och fritid: leksak, pussel, spel, kort med flera | 30 | ☑ | ☑ |
+| W09 | Djur: marsvin, älg, rådjur, grävling med flera | 20 | ☑ | ☑ |
+| W10 | Natur: jord, lera, eld, ros med flera | 12 | ☑ | ☑ |
+| W11 | Kropp och kläder: ansikte, kind, haka, nagel med flera | 19 | ☑ | ☑ |
+| W12 | Skola: klassrum, klass, bänk, lim med flera | 23 | ☑ | ☑ |
+| W13 | Göra, del 1: vara, cykla, åka, köra med flera | 17 | ☑ | ☑ |
+| W14 | Göra, del 2: betala, leta, tappa, slå med flera | 18 | ☑ | ☑ |
+| W15 | Hur det är: högljudd, ful, äcklig, rolig med flera | 10 | ☑ | ☑ |
+| W16 | Små ord: ja, nej, sedan, ut med flera | 18 | ☑ | ☑ |
 
 **E, kontroll av övningarna.** Underlag: `docs/blomkampen/paket/<nr>-ovningar.json`, högst 80 övningar i varje, hämtade ur spelet den 29 december. `lasUpp` är det som rösten säger när det skiljer sig från `fraga`. Läs varje rad som en lärare i årskurs 1–3 och lyssna på orden i huvudet, efter ljud och inte stavning (rikssvenska, brittisk engelska):
 

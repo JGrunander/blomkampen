@@ -31,5 +31,9 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 30/12 | 20 omritade tecken från ChatGPT (T15–T22), KOMPIS bland dem. 16 tecken gick inte att rita tydligt. Lexikonets filmer är inte sedda | – | utkast, inte i spelet | nej | 30/12 |
 | 30/12 | ChatGPT:s kontroll E001–E113: 8 219 övningar, 63 fynd, bland annat att cykel inte rimmar på nyckel | – | inte rättat | nej | 30/12 |
 | 30/12 | DOGHOUSE (amerikanskt) ligger kvar i Ta bort en del, fast ordet underkändes i en annan övning i samma paket | #1013 | inte rättat | nej | 30/12 |
-| 30/12 | Rättningar efter kontroll av alla 8 219 övningar: fem svenska rim, en sammansättning, förväxlingsbara bilder, ovanliga engelska ord, fem engelska meningar och fem ledtrådar i Nybörjare. 13 ljud beställda (895 tecken) | #1015 | inne 30/12 kl. 11.34, 13 ljud spelas in | nej | |
+| 30/12 | Rättningar efter kontroll av alla 8 219 övningar: fem svenska rim, en sammansättning, förväxlingsbara bilder, ovanliga engelska ord, fem engelska meningar och fem ledtrådar i Nybörjare. 13 ljud beställda (895 tecken) | #1015 | inne 30/12 kl. 11.34, 13 ljud inspelade | nej | |
 | 30/12 | Snabbare start på mobil: spelarna hämtar bara svenska och engelska ord. Ingen synlig ändring | #1016 | inne 30/12 kl. 12.05 | nej | |
+| 30/12 | Åtta nya bilder till Språklekar (525–532) | #1019 | inne 30/12 | nej | |
+| 30/12 | Elva nya ljud i Vad är det som låter?: hosta, gäspa, orm, sax, dragkedja, bowling, bordtennis, borrmaskin, speldosa, cykelpump, sugrör (Joakims ja kl. 12.00) | #1018, #1020 | går in när testerna är gröna | nej | |
+| 30/12 | 284 vanliga ord med egna ledtrådar på båda språken och två nya kategorier: Tid och väder, Fordon och staden (Joakims ja kl. 12.00). 1 135 ljud beställda (87 507 tecken). Bild skickad till Joakim | #1021 | går in när testerna är gröna | nej | |
+| 30/12 | Spelet blev en tom sida på iPad före iOS 16.4. Rättat, och lärarlänken öppnas nu även där. Prövat i en efterliknad äldre webbläsare, inte på en riktig iPad | #1022 | går in när testerna är gröna | nej | |
