@@ -54,14 +54,46 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | Steg | Vad | Paket |
 |---:|---|---|
 | 1 | Öppna rader under Dubbelkoll | D |
-| 2 | **Lika många övningar på engelska som på svenska** | F01–F24 |
-| 3 | **De två målen som inte är nådda:** Ljuda ihop och Vad är det som låter? | J01–J03 |
-| 4 | Kontroll av alla övningar på svenska och engelska | E001–E113 |
-| 5 | Tecken som ska bli tydligare | T15–T22 |
-| 6 | Resten av spanska, franska och serbiska: S6–S8, G och sedan I01–I03 | S, G, I |
-| 7 | Underlag för röst och språkkunniga på de tre språken | K01–K03 |
-| 8 | Andra genomläsningen av de tre språken | `<paket>-r2` |
+| 2 | **Analys av hela spelet på svenska och engelska** | A01–A08 |
+| 3 | **Vanliga ord som saknas i Blomkampen, svenska och engelska** | W01–W08 |
+| 4 | Resten av franskan (rösten Denise är godkänd): G, I02, K02 och andra genomläsningen | G-FR, I02, K02, `-r2` |
+| 5 | Resten av spanskan och serbiskan | S6–S8, G, I01, I03 |
+| 6 | Underlag för röst och språkkunniga | K01, K03 |
+| 7 | Andra genomläsningen av spanskan och serbiskan | `<paket>-r2` |
+| 8 | Speglingen av W-orden på franska, spanska och serbiska | `<paket>-FR`, `-ES`, `-SR` |
 | 9 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
+
+Klart: F, J, E och T15–T22.
+
+**Facit (Joakim 30 december kl. 10.33):** svenskan och engelskan visar hur mycket varje nytt språk ska innehålla och hur det är upplagt. Varje språk ska ha **ungefär lika många övningar** i varje övningstyp och samma kategorier. Språkets egna regler styr skillnaderna: rim, stavelser, artiklar, böjning och bokstäver. Därför ska svenskan och engelskan vara helt klara först.
+
+**Rollerna efter den 5 januari (Joakim 30 december kl. 10.30):** Claude är navet och bygger. ChatGPT Plus är bollplank, tittar och ger råd, men gör inga paket. Lämna därför allt som är halvfärdigt före den 5 januari.
+
+**A, analys (Joakim 30 december kl. 10.30).** Spela https://bkse.pages.dev om du kan, annars läs koden och underlagen på `main`. Skriv konkret: var det är, vad barnet eller läraren upplever, varför det spelar roll och en enkel lösning. **Föreslå bara. Ändra inget i design eller regler.** Sätt `vikt` 1 (måste rättas före delning), 2 (bör) eller 3 (senare). Högst 15 punkter per paket, viktigast först, och ta även med fem saker som är bra och ska behållas. Lämna `docs/content-review/drafts/analys/<nr>.json` på `drafts/analys/<nr>` med fälten `punkter` (`var`, `vad`, `varfor`, `forslag`, `vikt`) och `behall`.
+
+| Paket | Vad | ChatGPT klar | Claude läst |
+|---|---|:---:|:---:|
+| A01 | Ett barn på 7 år spelar för första gången, på mobil. Från länken till tionde rundan | ☐ | ☐ |
+| A02 | En lärare ska använda spelet i morgon: Lärarläge, glosor, dela med länk och QR-kod | ☐ | ☐ |
+| A03 | Blomkampens ordlista: är fördelningen mellan kategorier och nivåer rimlig? Vilka ord har fel nivå? Underlag: `A03-ordlista.json` | ☐ | ☐ |
+| A04 | Språklekar: ordningen mellan övningarna, svårighet, återkoppling vid rätt och fel | ☐ | ☐ |
+| A05 | Barn som läser långsamt, har dyslexi, ser eller hör sämre eller lär sig svenska: vad hindrar dem? | ☐ | ☐ |
+| A06 | Mot Lgr22 i svenska åk 1–3 och National Curriculum KS1–KS2: vad täcks, och vad saknas? | ☐ | ☐ |
+| A07 | Vad gör att barnet vill spela igen i morgon? Jämför med tre kända läs- och ordspel för barn | ☐ | ☐ |
+| A08 | Sammanfattning av A01–A07: de tio viktigaste sakerna före delning, i ordning | ☐ | ☐ |
+
+**W, vanliga ord som saknas.** Claudes kontroll 30 december: många vardagsord finns inte i Blomkampen. Varje ord ska finnas på båda språken med samma betydelse. Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/nya-ord/<nr>`, en rad per betydelse: `kategori` (en som redan finns i `A03-ordlista.json`), `sv` och `en` med `ord`, `latt`, `vag` och `niva` (`easy` eller `hard`), samt `bild` (namnet på en befintlig bild, eller `ny`). Följ "Så ska en ledtråd vara". Ledtråden får inte innehålla svaret, och den vaga får inte passa på många andra ord. Kontrollera mot `A03-ordlista.json` att ordet inte redan finns. Brittisk engelska. **Kvalitet före antal.**
+
+| Paket | Ord | Ungefär | ChatGPT klar | Claude inlagt |
+|---|---|---:|:---:|:---:|
+| W01 | Kök och mat: sked, gaffel, kniv, gryta, ugn, vindruva, sallad och liknande | 25 | ☐ | ☐ |
+| W02 | Hemma: vägg, täcke, nyckel, handduk, toalett, dusch, tv, hus och liknande | 25 | ☐ | ☐ |
+| W03 | Årstider, veckodagar och månader | 23 | ☐ | ☐ |
+| W04 | Fordon, yrken och staden: traktor, ambulans, doktor och liknande | 20 | ☐ | ☐ |
+| W05 | Leka och fritid: spel, drake, rutschkana, sandlåda och liknande | 20 | ☐ | ☐ |
+| W06 | Djur, natur, kropp och kläder: fågel, spindel, krabba, eld, rygg, kjol och liknande | 25 | ☐ | ☐ |
+| W07 | Skola, familj och vänner: klassrum, lim, matte, vän, farfar och liknande | 20 | ☐ | ☐ |
+| W08 | Vanliga verb och motsatser som saknas: köpa, cykla och liknande. Utgå från de ord barn använder oftast | 40 | ☐ | ☐ |
 
 **E, kontroll av övningarna.** Underlag: `docs/blomkampen/paket/<nr>-ovningar.json`, högst 80 övningar i varje, hämtade ur spelet den 29 december. `lasUpp` är det som rösten säger när det skiljer sig från `fraga`. Läs varje rad som en lärare i årskurs 1–3 och lyssna på orden i huvudet, efter ljud och inte stavning (rikssvenska, brittisk engelska):
 
@@ -403,7 +435,7 @@ Tre röster, en per språk, som bygger på samma logik för tempo och artikulati
 | Språk | Förstahandsval | Reserv |
 |---|---|---|
 | Spanska (Spanien) | Elvira | Alvaro |
-| Franska (Frankrike) | Denise | Henri |
+| Franska (Frankrike) | Denise. **Godkänd (Joakim 30 december kl. 10.30)** | Henri |
 | Serbiska | Sophie | Nicholas |
 
 **Azure:** december har använt 2 184 498 av 2 900 000 tecken (29 december kl. 15.17). Det som är kvar i december går till svenska och engelska. De nya språken får bara ett litet ljudprov, cirka 2 000 tecken per språk, tills rösterna är godkända.
