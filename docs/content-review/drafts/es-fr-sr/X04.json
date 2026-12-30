@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "paket": "X04",
+  "underlag": [
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/blomkampen/paket/M04-spegel.json",
+      "blob": "811d9d299a80846387f2c08c217d3ffa312c87cc"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M04",
+      "path": "docs/content-review/drafts/es-fr-sr/M04.json",
+      "blob": "85fd0fc2458aea24d6f33626b92854fa61c14fe2"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M04-ES-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M04-ES-r2.json",
+      "blob": "33f7051e5cb207013559caba52ed7c4d8dd175b2"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M04-FR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M04-FR-r2.json",
+      "blob": "78bc1ba1c23de88ed6345bcb9743ecf5038920f5"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M04-SR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M04-SR-r2.json",
+      "blob": "51d0649a6a05892a3aa69699efab77ac8daa3714"
+    }
+  ],
+  "granskade": 40,
+  "fel": [
+    {
+      "conceptId": "shared.expression.famous",
+      "sprak": "fr-FR",
+      "ord": "célèbre",
+      "falt": "godkanda",
+      "nu": [
+        "CÉLÈBRE"
+      ],
+      "fel": "Välkänd är inte alltid berömd. Connu är vanligare, och stämmer med alla språk.",
+      "forslag": [
+        "CÉLÈBRE",
+        "CONNU",
+        "CONNUE"
+      ]
+    },
+    {
+      "conceptId": "shared.expression.famous",
+      "sprak": "fr-FR",
+      "ord": "célèbre",
+      "falt": "hint",
+      "nu": "Connu par un grand nombre de personnes.",
+      "fel": "Connu får inte stå i ledtråden när det samtidigt godkänns som svar.",
+      "forslag": "Beaucoup de gens savent qui c'est ou de quoi il s'agit."
+    }
+  ],
+  "osakra": [
+    {
+      "conceptId": "shared.extra.blueberry",
+      "problem": "Myrtille américaine/arándano azul americano är artavgränsande termer. Behåll skillnaden från M03 och kontrollera att bilderna visar rätt bär."
+    }
+  ],
+  "notering": "Fem språk bredvid varandra med r2-förslagen tillämpade på kopior. Jämförelse av betydelse, enkelhet, svarsläckage, närliggande svar samt artikel och skiljetecken. Endast ytterligare föreslagna rättelser och avgränsade kontrollpunkter; varken original eller spel ändrade. Riktad textgranskning och strukturella kontroller, inte fullständig modersmåls- eller ljudacceptans."
+}
