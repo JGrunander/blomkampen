@@ -14,6 +14,9 @@ const waiting = new Set([
   // "Better twenty really good ones than some weak ones" (the owner, 29 December 2026):
   // the two steps look almost the same, or the movement is hard to see.
   "VATTEN", "DRICKA", "LEKA", "HAV", "HAJ", "BLÄCKFISK", "SNÄLL", "FISKA",
+  // Compared with the film in Svenskt teckenspråkslexikon (00529) on 30 December 2026: both hands go down and up together,
+  // the right hand always on top. Our picture shows the hands changing places.
+  "BADA",
 ]);
 export const waitingSigns: ReadonlySet<string> = waiting;
 
