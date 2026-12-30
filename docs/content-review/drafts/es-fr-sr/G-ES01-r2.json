@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "paket": "G-ES01-r2",
+  "sprak": "es-ES",
+  "underlag": {
+    "paket": "G-ES01",
+    "ref": "drafts/content/es-fr-sr/G-ES01",
+    "fil": "docs/content-review/drafts/es-fr-sr/G-ES01.json",
+    "blob": "0368c7f81209c72afc9d63612686c6ace6caeb3a",
+    "base": "e4fcb54e9cf002aa921bca52fe800e97deacb6c6",
+    "navBlob": "1b408fcce066324e780522a340c3f1d7d82fc34c"
+  },
+  "granskade": {
+    "ord": 60,
+    "ledtradar": 120,
+    "forslag": 98
+  },
+  "changes": [
+    {
+      "entryId": "wordclass.20261101.es.adverb.008.0",
+      "ord": "NUNCA",
+      "falt": "vagueHint",
+      "nu": [
+        "No ha estado ni una sola vez en ese lugar.\n___ he estado en la Luna.",
+        "Hasta este día, no ha hecho ese viaje ni una vez.\n___ he estado en la Luna."
+      ],
+      "forslag": [
+        "No he estado ni una sola vez en ese lugar.\n___ he estado en la Luna.",
+        "Hasta hoy no he hecho ese viaje ni una vez.\n___ he estado en la Luna."
+      ],
+      "varfor": "Byter tredje person till första så att instruktion och luckmening har samma perspektiv.",
+      "kalla": "no ocurrió ni una vez\n___ he estado en la Luna."
+    },
+    {
+      "entryId": "wordclass.20261101.es.preposition.002.0",
+      "ord": "BAJO",
+      "falt": "vagueHint",
+      "nu": [
+        "La mesa le hace sombra al gato.\nEl gato está ___ la mesa.",
+        "El gato queda escondido por el mueble.\nEl gato está ___ la mesa."
+      ],
+      "forslag": [
+        "El tablero queda por encima del gato.\nEl gato está ___ la mesa.",
+        "El gato queda escondido en el espacio inferior a la mesa.\nEl gato está ___ la mesa."
+      ],
+      "varfor": "Skugga/gömd kan även betyda bredvid; tydlig rumsrelation. Första varianten undviker därefter ordstammen bajo.",
+      "kalla": "el techo protege al gato\nEl gato está ___ la mesa."
+    }
+  ],
+  "osakra": [
+    {
+      "entryId": "wordclass.20261101.es.preposition.002.0",
+      "problem": "BAJO kan också besvaras med debajo de. Kontrollera vilka val som visas; endast avsedda svar bör konkurrera."
+    }
+  ],
+  "notering": "Andra genomläsning av grammatikkällan och befintliga varianter. Maskinell kontroll av luckor och exakt svarsläckage samt riktad språklig granskning. Förslag bevarar avsedd ordform och två varianter; ingen import eller ändring av källan. Faktiska svarsalternativ och full lokal modersmålskontroll återstår."
+}
