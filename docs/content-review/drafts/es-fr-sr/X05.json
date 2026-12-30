@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "paket": "X05",
+  "underlag": [
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/blomkampen/paket/M05-spegel.json",
+      "blob": "28f3bd6c5483861185c2669e044b7e30436cf387"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M05",
+      "path": "docs/content-review/drafts/es-fr-sr/M05.json",
+      "blob": "ed4714e00321321e6029da26587904ab19fddbc2"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M05-ES-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M05-ES-r2.json",
+      "blob": "78daae59f0a99f735a5cb1292fa1843992033a8e"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M05-FR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M05-FR-r2.json",
+      "blob": "cab89b7d53a86821c2ee4b88df4807730c1152b3"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M05-SR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M05-SR-r2.json",
+      "blob": "d481f9ea7103cc88e11db940ba9e94ac3090f5e2"
+    }
+  ],
+  "granskade": 40,
+  "fel": [
+    {
+      "conceptId": "legacy.sv.0306",
+      "sprak": "es-ES",
+      "ord": "primo o prima",
+      "falt": "godkanda",
+      "nu": [
+        "PRIMO O PRIMA"
+      ],
+      "fel": "Barn kan svara kusin i endera genus utan att skriva hela eller-frasen.",
+      "forslag": [
+        "PRIMO O PRIMA",
+        "PRIMO",
+        "PRIMA"
+      ]
+    },
+    {
+      "conceptId": "legacy.sv.0306",
+      "sprak": "sr-Cyrl",
+      "ord": "РОЂАК",
+      "falt": "godkanda",
+      "nu": [
+        "РОЂАК"
+      ],
+      "fel": "Kusinens kön är inte bestämt av ledtråden.",
+      "forslag": [
+        "РОЂАК",
+        "РОЂАКА"
+      ]
+    }
+  ],
+  "osakra": [
+    {
+      "conceptId": "shared.extra.uncle",
+      "problem": "De breda släktorden och de specifikt maternella orden delar ibland huvudord på svenska och serbiska. Befintliga godkanda innehåller båda relationerna; verifiera att spelet visar rätt ledtråd och inte kasserar den ena posten som dubblett."
+    },
+    {
+      "conceptId": "shared.expression.mother-in-law",
+      "problem": "Serbiskans свекрва/ташта accepteras redan för de två olika svärmödrarna. Huvudord och artikel/variantvisning måste följa vald betydelse."
+    }
+  ],
+  "notering": "Fem språk bredvid varandra med r2-förslagen tillämpade på kopior. Jämförelse av betydelse, enkelhet, svarsläckage, närliggande svar samt artikel och skiljetecken. Endast ytterligare föreslagna rättelser och avgränsade kontrollpunkter; varken original eller spel ändrade. Riktad textgranskning och strukturella kontroller, inte fullständig modersmåls- eller ljudacceptans."
+}
