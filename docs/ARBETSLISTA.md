@@ -55,7 +55,7 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 |---:|---|---|
 | 1 | Öppna rader under Dubbelkoll | D |
 | 2 | **Analys av hela spelet på svenska och engelska** | A01–A08 |
-| 3 | **Vanliga ord som saknas i Blomkampen, svenska och engelska** | W01–W08 |
+| 3 | **Vanliga ord som saknas i Blomkampen, svenska och engelska** | W01–W16 |
 | 4 | Resten av franskan (rösten Denise är godkänd): G, I02, K02 och andra genomläsningen | G-FR, I02, K02, `-r2` |
 | 5 | Resten av spanskan och serbiskan | S6–S8, G, I01, I03 |
 | 6 | Underlag för röst och språkkunniga | K01, K03 |
@@ -82,18 +82,28 @@ Klart: F, J, E och T15–T22.
 | A07 | Vad gör att barnet vill spela igen i morgon? Jämför med tre kända läs- och ordspel för barn | ☐ | ☐ |
 | A08 | Sammanfattning av A01–A07: de tio viktigaste sakerna före delning, i ordning | ☐ | ☐ |
 
-**W, vanliga ord som saknas.** Claudes kontroll 30 december: många vardagsord finns inte i Blomkampen. Varje ord ska finnas på båda språken med samma betydelse. Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/nya-ord/<nr>`, en rad per betydelse: `kategori` (en som redan finns i `A03-ordlista.json`), `sv` och `en` med `ord`, `latt`, `vag` och `niva` (`easy`, `medium` eller `hard`), samt `bild` (namnet på en befintlig bild, eller `ny`). Följ "Så ska en ledtråd vara". Ledtråden får inte innehålla svaret, och den vaga får inte passa på många andra ord. Kontrollera mot `A03-ordlista.json` att ordet inte redan finns. Brittisk engelska. **Kvalitet före antal.**
+**W, vanliga ord som saknas (Joakim 30 december kl. 10.49: täck igen alla luckor innan mallen används för nästa språk).** Claude har jämfört spelet med 793 vanliga ord i tretton teman. **330 betydelser saknas på minst ett av språken.** Underlaget `docs/blomkampen/paket/<nr>-ord.json` säger exakt vilka, och om ordet saknas på svenska, engelska eller båda.
 
-| Paket | Ord | Ungefär | ChatGPT klar | Claude inlagt |
+Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/nya-ord/<nr>`, en rad per betydelse: `kategori` (en som redan finns i `A03-ordlista.json`), `sv` och `en` med `ord`, `latt`, `vag` och `niva` (`easy`, `medium` eller `hard`), `ordklass`, samt `bild` (namnet på en befintlig bild, eller `ny`). Skriv alltid båda språken, även när ordet bara saknas på det ena. Följ "Så ska en ledtråd vara": högst 14 ord i den lätta, svaret får inte stå i ledtråden, och den vaga får inte passa på många andra ord. Kontrollera mot `A03-ordlista.json` att betydelsen inte redan finns med ett annat ord (då skrivs den under `finns`). Brittisk engelska. Passar ett ord inte att gissa, skriv det under `osakra` och gå vidare. **Kvalitet före antal.** Är du redan klar med ett äldre W-paket: lämna det och fortsätt med de nya, utan att upprepa orden.
+
+| Paket | Ord | Antal | ChatGPT klar | Claude inlagt |
 |---|---|---:|:---:|:---:|
-| W01 | Kök och mat: sked, gaffel, kniv, gryta, ugn, vindruva, sallad och liknande | 25 | ☐ | ☐ |
-| W02 | Hemma: vägg, täcke, nyckel, handduk, toalett, dusch, tv, hus och liknande | 25 | ☐ | ☐ |
-| W03 | Årstider, veckodagar och månader | 23 | ☐ | ☐ |
-| W04 | Fordon, yrken och staden: traktor, ambulans, doktor och liknande | 20 | ☐ | ☐ |
-| W05 | Leka och fritid: spel, drake, rutschkana, sandlåda och liknande | 20 | ☐ | ☐ |
-| W06 | Djur, natur, kropp och kläder: fågel, spindel, krabba, eld, rygg, kjol och liknande | 25 | ☐ | ☐ |
-| W07 | Skola, familj och vänner: klassrum, lim, matte, vän, farfar och liknande | 20 | ☐ | ☐ |
-| W08 | Vanliga verb och motsatser som saknas: köpa, cykla och liknande. Utgå från de ord barn använder oftast | 40 | ☐ | ☐ |
+| W01 | Kök och mat: sked, gaffel, kniv, mugg med flera | 29 | ☐ | ☐ |
+| W02 | Hemma: hus, lägenhet, rum, hall med flera | 30 | ☐ | ☐ |
+| W03 | Tid och väder, del 1: dag, natt, morgon, kväll med flera | 18 | ☐ | ☐ |
+| W04 | Tid och väder, del 2: onsdag, torsdag, fredag, lördag med flera | 18 | ☐ | ☐ |
+| W05 | Fordon och staden, del 1: spårvagn, tunnelbana, fartyg, moped med flera | 20 | ☐ | ☐ |
+| W06 | Fordon och staden, del 2: affär, marknad, bibliotek, apotek med flera | 20 | ☐ | ☐ |
+| W07 | Yrken och människor: morfar, farmor, farfar, syskon med flera | 28 | ☐ | ☐ |
+| W08 | Leka och fritid: leksak, pussel, spel, kort med flera | 30 | ☐ | ☐ |
+| W09 | Djur: marsvin, älg, rådjur, grävling med flera | 20 | ☐ | ☐ |
+| W10 | Natur: jord, lera, eld, ros med flera | 12 | ☐ | ☐ |
+| W11 | Kropp och kläder: ansikte, kind, haka, nagel med flera | 19 | ☐ | ☐ |
+| W12 | Skola: klassrum, klass, bänk, lim med flera | 23 | ☐ | ☐ |
+| W13 | Göra, del 1: vara, cykla, åka, köra med flera | 17 | ☐ | ☐ |
+| W14 | Göra, del 2: betala, leta, tappa, slå med flera | 18 | ☐ | ☐ |
+| W15 | Hur det är: högljudd, ful, äcklig, rolig med flera | 10 | ☐ | ☐ |
+| W16 | Små ord: ja, nej, sedan, ut med flera | 18 | ☐ | ☐ |
 
 **E, kontroll av övningarna.** Underlag: `docs/blomkampen/paket/<nr>-ovningar.json`, högst 80 övningar i varje, hämtade ur spelet den 29 december. `lasUpp` är det som rösten säger när det skiljer sig från `fraga`. Läs varje rad som en lärare i årskurs 1–3 och lyssna på orden i huvudet, efter ljud och inte stavning (rikssvenska, brittisk engelska):
 
@@ -296,11 +306,22 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 | E112 | Blomkampen för nybörjare, engelska | 80 | ☑ | ☑ |
 | E113 | Blomkampen för nybörjare, engelska | 70 | ☑ | ☑ |
 
+### När är svenskan och engelskan klara? (målet, Joakim 30 december kl. 10.50)
+
+Sedan går vi vidare till franskan. Svenskan och engelskan är facit när allt det här är avbockat:
+
+- [ ] De vanliga orden som saknas är inne på båda språken, med lätt och vag ledtråd och röst (W01–W16).
+- [ ] Analysen A01–A08 är läst, och allt med vikt 1 är åtgärdat.
+- [ ] Rättningarna efter kontrollen av alla övningar är inne (#1015).
+- [ ] Snabbare start är inne (#1016). **Regel framåt:** spelaren hämtar bara de språk som går att välja, aldrig alla.
+- [ ] Vad är det som låter? 100 ljud. 89 finns, Joakim väljer 11 av ChatGPT:s 20 förslag.
+- [ ] Tas sist: Ljuda ihop, bokstävernas röst och de omritade tecknen. De hindrar inte att franskan börjar.
+
 ### Claudes analys 30 december kl. 10.45 (första delen)
 
 | Vikt | Var | Vad | Åtgärd |
 |---:|---|---|---|
-| 1 | Blomkampens ordlista | 41 av 197 mycket vanliga svenska ord saknas helt, och engelskan har samma lucka | W01–W08, sedan bygger Claude |
+| 1 | Blomkampens ordlista | 305 av 793 vanliga ord saknas på svenska och 312 på engelska, i den större kontrollen kl. 10.52 | W01–W16, sedan bygger Claude |
 | 1 | Start på mobil | Startrutan syns efter cirka 8 sekunder i ett prov med 9 Mbit/s och långsam telefon. 3,7 MB av det är ordlistor för alla tolv språk | Byggt i #1016: bara svenska och engelska hämtas. 8 sekunder blev drygt 4 i samma prov |
 | – | Nivåer | **Rättat kl. 10.55: nivåerna är bra.** Första kontrollen läste ett gammalt fält. I spelet är GLAD, RÄDD, LEDSEN, SAD och HAPPY lätta, och HAN, HON, HE och SHE medel | Inget. `A03-ordlista.json` har nu rätt nivåer (`easy`, `medium`, `hard`) |
 | 2 | Ledtrådar | 73 svenska och 126 engelska lätta ledtrådar är längre än 14 ord, mest i Ordklasser i meningar | Kontrolleras i A05 |
