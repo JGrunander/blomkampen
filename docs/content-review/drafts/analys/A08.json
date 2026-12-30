@@ -1,0 +1,86 @@
+{
+  "packageId": "A08",
+  "language": "sv-en",
+  "status": "hold-F-receiver",
+  "activationApproved": false,
+  "underlag": "Återlästa A01–A07 på respektive drafts/analys-gren, NAV 30/12. Prioriteringslista för Claude, inga ändringar i spelet. Liveprov återstår där angivet.",
+  "punkter": [
+    {
+      "var": "1. Lärarläge → elevlänk och QR (A02)",
+      "vad": "Komprimerade länkar kräver kompatibel avkodning; stora listor kan överstiga QR-kapacitet.",
+      "varfor": "En elev som inte kan komma in kan inte träna alls.",
+      "forslag": "Testa på äldsta stödda skol-iPad/Chromebook, sv och en, med 10/30/100 ord. Visa tydlig reservväg när QR eller avkodning inte fungerar.",
+      "vikt": 1
+    },
+    {
+      "var": "2. Lärarläge → integritet och sparande (A02)",
+      "vad": "Länken innehåller okrypterat kodade övningsdata, och listorna är lokala.",
+      "varfor": "Läraren måste undvika personuppgifter samt veta hur arbetet sparas mellan enheter.",
+      "forslag": "Visa förklaringen vid sparande/delning och tydlig exportväg; ingen ny datainsamling.",
+      "vikt": 1
+    },
+    {
+      "var": "3. Språklekar → Hör (A04/A05)",
+      "vad": "Ljudfel kan vara osynligt för seende elever.",
+      "varfor": "Barnet kan tro att det är ett fel från sin sida eller vänta på tyst ljud.",
+      "forslag": "Testa nekad/avbruten ljudhämtning. Föreslå tydlig barnvänlig återspelningssignal vid befintlig Hör-knapp; inga tekniska röstmeddelanden.",
+      "vikt": 1
+    },
+    {
+      "var": "4. Tillgänglig träning (A05)",
+      "vad": "Vissa bilder är dolda för skärmläsare och ljuduppgifter kräver hörsel.",
+      "varfor": "Barn med syn- eller hörselnedsättning riskerar att inte kunna svara.",
+      "forslag": "Gör VoiceOver-prov av Läs ordet, Sätt ihop ord och Hitta bokstaven; ange pedagogiskt likvärdiga alternativa kategorier utan att avslöja facit.",
+      "vikt": 1
+    },
+    {
+      "var": "5. Första start och mobil (A01/A05)",
+      "vad": "NAV har visat långsam kallstart; liten text och träffytor är belagda som risk i kod och tidigare prov.",
+      "varfor": "Barnet måste kunna starta och styra spelet själv.",
+      "forslag": "Praktiskt prov från ny profil på liten mobil, svenska/engelska, långsamt nät, tio rundor. Inkludera ljud, hjälp, ångra och zoom. Visa Joakim bara belagda problem.",
+      "vikt": 1
+    },
+    {
+      "var": "6. Ordlistan, SV/EN (A03/A06)",
+      "vad": "330 vardagsbetydelser saknas på minst ett språk enligt uppdaterad NAV-inventering.",
+      "varfor": "Svenska och engelska är mall för kommande språk.",
+      "forslag": "Slutför W01–W16 med synonymkontroll och naturliga ledtrådar före spegling; kvalitet före antal.",
+      "vikt": 1
+    },
+    {
+      "var": "7. Fonologisk balans (A04/A06)",
+      "vad": "Engelsk Ljuda ihop har textunderlag men ljudträning är inte belagd som färdig.",
+      "varfor": "Ljudning är viktig för tidig avkodning och jämförbarhet.",
+      "forslag": "Kontrollera J01/J02 och faktisk spelbarhet när redan godkända ljud finns. Inga nya ljudbeställningar i analysen.",
+      "vikt": 1
+    },
+    {
+      "var": "8. Om spelet/lärarinfo (A06)",
+      "vad": "Ordspel och ljudövningar täcker delar av Lgr22 och KS1–KS2, inte hela läs- och skrivundervisningen.",
+      "varfor": "Läraren ska kunna välja rätt pedagogiskt verktyg och ha korrekta förväntningar.",
+      "forslag": "Beskriv som kompletterande språk- och lästräning. Ange träning av ordkunskap, ljud, bokstav och stavning samt vad som kräver undervisning utanför spelet.",
+      "vikt": 1
+    },
+    {
+      "var": "9. Återkoppling och hjälp (A01/A04/A05/A07)",
+      "vad": "Hjälp kan försvinna vid nästa gissning och vissa förklaringar är bara tillgängliga för skärmläsare.",
+      "varfor": "En elev behöver förstå nästa steg efter fel.",
+      "forslag": "Prova fel, hjälp, facit och ny runda med barn; föreslå begriplig frivillig förklaring utan att röra godkända regler eller feedbackmarkeringar.",
+      "vikt": 2
+    },
+    {
+      "var": "10. Kort men meningsfullt återbesök (A04/A07)",
+      "vad": "Blandad träning växlar typer men Course kan ge långa block; återkomst är inte uppmätt.",
+      "varfor": "Ett kort, begripligt mål kan upplevas som lättare att återvända till.",
+      "forslag": "Testa frivilliga små träningspass med tydlig slutpunkt och barnens egen respons. Ingen tidspress, ranking eller svitkrav. Ny design kräver Joakims godkännande.",
+      "vikt": 2
+    }
+  ],
+  "behall": [
+    "Blomman och den redan beslutade visuella återkopplingen.",
+    "Svenska och engelska med tydliga ålders- och språkval.",
+    "Lokal anonym lagring och delning utan elevkonto.",
+    "Fritt tempo, Hör igen, hjälp, nytt ord och möjlighet att ångra.",
+    "Befintliga kategorier, språkspecifik pedagogik och ingen upprepning före uttömning."
+  ]
+}
