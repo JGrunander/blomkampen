@@ -34,7 +34,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
    ['Språk och ledtrådar', 'Du kan välja språk för orden och för ledtrådarna var för sig. Använd högtalarknappen när du vill lyssna. Vilka röster som finns beror på din enhet.'],
    ['Anpassa träningen', 'Ordens svårighetsgrad och ledtrådarnas svårighetsgrad är separata val. Du kan välja en eller flera kategorier. Ordklasser och grammatikövningar varierar mellan språken.'],
    ['Särskilda kategorier', 'Babblarna och handalfabetet har drag och släpp. Teckenspråksdelen visar svenska tecken även när du byter textspråk. I Barnvisor hittar du ett saknat ord i en sångrad.'],
-   ['För lärare', 'Öppna lärarläget i spelinställningarna. Där kan du förbereda ordlistor och dela dem med en länk eller QR-kod. Ordlistorna sparas på den här enheten. En delad lista kan öppnas igen med samma länk.'],
+   ['För lärare', 'Öppna lärarläget i spelinställningarna. Där kan du förbereda ordlistor och dela dem med en länk eller QR-kod. Ordlistorna sparas på den här enheten. En delad lista kan öppnas igen med samma länk. Spelet är ett komplement till läsundervisningen och ersätter den inte.'],
    ['Läs och fortsätt', 'Stäng med knappen nedan eller Escape. Din pågående omgång finns kvar.'],
   ],
  },
@@ -43,7 +43,7 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['Languages and clues', 'Choose the word language and clue language separately. Use the speaker button to listen. Available voices depend on your device.'],
   ['Adjust your practice', 'Word difficulty and clue difficulty are separate settings. Choose one or more categories. Word classes and grammar exercises vary by language.'],
   ['Special categories', 'Babblarna and the fingerspelling alphabet use drag and drop. The sign language section shows Swedish signs even when the text language changes. In Nursery rhymes, find a missing word in a song line.'],
-  ['For teachers', 'Open teacher mode in game settings. Prepare word lists and share them with a link or QR code. Word lists are saved on this device. A shared list can be opened again using the same link.'],
+  ['For teachers', 'Open teacher mode in game settings. Prepare word lists and share them with a link or QR code. Word lists are saved on this device. A shared list can be opened again using the same link. The game supports your reading lessons and does not replace them.'],
   ['Read and continue', 'Close with the button below or Escape. Your current round is preserved.'],
  ]},
  de: { title: 'Über Blomkampen', back: 'Zurück zum Spiel', intro: 'Blomkampen ist ein Wortspiel zum Üben von Wortschatz, Rechtschreibung und Sprachen mithilfe von Hinweisen.', sections: [
