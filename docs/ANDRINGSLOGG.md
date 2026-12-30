@@ -41,5 +41,6 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 30/12 | Sex omritade tecken jämförda med beskrivningarna i Svenskt teckenspråkslexikon: KOMPIS, HUND, SKOLA, BRUN, LEDSEN, ELEFANT. Filmerna är inte sedda. De 14 andra ur T15–T22 visas inte | #1026 | se nästa rad | delvis | |
 | 30/12 | Vanliga tecken: de 21 som visas och fyra nya jämförda med lexikonets filmer. BADA var fel och göms, temat Hav visas då inte som eget val. HUND, SKOLA och LEDSEN går in med nya bilder. KOMPIS väntar på ny bild 2, BRUN och ELEFANT är gömda | #1026 | inne 30/12 kl. 17.40 | ja, såg korten och sa ja 30/12 | |
 | 30/12 | Rösten till de 284 nya orden: 566 ljud med Sonia och 569 med Sofie | #1025, #1027 | inne 30/12 kl. 18.11 | nej | |
-| 30/12 | Tre tester som ibland föll fast spelet fungerade väntar nu in spelet. Inget ändras för spelarna | #1028 | går in när testerna är gröna | nej | |
+| 30/12 | Tre tester som ibland föll fast spelet fungerade väntar nu in spelet. Inget ändras för spelarna | #1028 | inne 30/12 kl. 20.02 | nej | |
 | 30/12 | Förslag: gul ruta när ett ljud i Språklekar inte kan spelas. Den röda texten togs bort 15/12 | – | väntar på Joakims ja, bild skickad | nej | |
+| 30/12 | Skärmläsare: ordspelet säger nu om bokstaven var rätt och hur långt ordet har kommit. Syns inte. Startrutan, Språklekar, menyn och lärarläget genomgångna utan andra viktiga fel. Prövat med verktyg, inte med en riktig skärmläsare | #1029 | går in när testerna är gröna | nej | |
