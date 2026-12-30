@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "paket": "X03",
+  "underlag": [
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/blomkampen/paket/M03-spegel.json",
+      "blob": "4000a09aa1ecc9403e98b94202132135f56ce76d"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M03",
+      "path": "docs/content-review/drafts/es-fr-sr/M03.json",
+      "blob": "620e5f67c27f71eafa59a5d7d940b93108aaeed1"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M03-ES-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M03-ES-r2.json",
+      "blob": "06f8b3514052f6f62cf5ef68bed8ef86b3a0462a"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M03-FR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M03-FR-r2.json",
+      "blob": "926d865f0b9b2a777b3a7faa0f372b640d80b73c"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M03-SR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M03-SR-r2.json",
+      "blob": "e9f3354c6f4e9e2e9d4649836cf94a5090fb1c91"
+    }
+  ],
+  "granskade": 40,
+  "fel": [
+    {
+      "conceptId": "legacy.sv.0122",
+      "sprak": "sv-SE",
+      "ord": "SALLAD",
+      "falt": "godkanda",
+      "nu": [
+        "SALLAD"
+      ],
+      "fel": "Ledtråden avser lettuce, gröna blad, inte en blandad sallad.",
+      "forslag": [
+        "SALLAD",
+        "BLADSALLAD",
+        "SALLADSBLAD"
+      ]
+    },
+    {
+      "conceptId": "legacy.sv.0124",
+      "sprak": "en-GB",
+      "ord": "MEATBALL",
+      "falt": "ord",
+      "nu": "MEATBALL",
+      "fel": "Svenska, spanska, franska och serbiska svar är plural; engelskans singular avviker.",
+      "forslag": "MEATBALLS"
+    },
+    {
+      "conceptId": "legacy.sv.0124",
+      "sprak": "en-GB",
+      "ord": "MEATBALL",
+      "falt": "godkanda",
+      "nu": [
+        "MEATBALL"
+      ],
+      "fel": "Plural motsvarar källan; singular kan accepteras om bilden visar en köttbulle.",
+      "forslag": [
+        "MEATBALLS",
+        "MEATBALL"
+      ]
+    },
+    {
+      "conceptId": "legacy.sv.0124",
+      "sprak": "en-GB",
+      "ord": "MEATBALL",
+      "falt": "hint",
+      "nu": "A small round piece of cooked mince, often eaten with pasta and tomato sauce.",
+      "fel": "Avser köttbullar (plural), i nivå med de andra språken.",
+      "forslag": "Small round pieces of cooked mince, often eaten with potatoes or pasta."
+    },
+    {
+      "conceptId": "legacy.sv.0124",
+      "sprak": "en-GB",
+      "ord": "MEATBALL",
+      "falt": "vagueHint",
+      "nu": "This part of dinner can roll away from your fork.",
+      "fel": "Plural i andra ledtråden också.",
+      "forslag": "You can roll them from mince and serve them with a sauce."
+    }
+  ],
+  "osakra": [
+    {
+      "conceptId": "legacy.sv.0128",
+      "problem": "Arándano och myrtille kan användas bredare än skogsblåbär. Källans skogsledtråd skiljer från amerikanskt blåbär i M04; verifiera att bild och accepterade svar gör samma åtskillnad."
+    }
+  ],
+  "notering": "Fem språk bredvid varandra med r2-förslagen tillämpade på kopior. Jämförelse av betydelse, enkelhet, svarsläckage, närliggande svar samt artikel och skiljetecken. Endast ytterligare föreslagna rättelser och avgränsade kontrollpunkter; varken original eller spel ändrade. Riktad textgranskning och strukturella kontroller, inte fullständig modersmåls- eller ljudacceptans."
+}
