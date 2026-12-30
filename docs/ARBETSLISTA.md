@@ -61,7 +61,7 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | 6 | Resten av spanskan och serbiskan | S6–S8, G, I01, I03 |
 | 7 | Underlag för röst och språkkunniga | K01, K03 |
 | 8 | Andra genomläsningen av spanskan och serbiskan | `<paket>-r2` |
-| 9 | Speglingen av W-orden på franska, spanska och serbiska | `<paket>-FR`, `-ES`, `-SR` |
+| 9 | Speglingen av W-orden på franska, spanska och serbiska. **Utgå från de rättade orden i `content/source/everyday-words.json`** (på `main` när #1021 är inne, annars grenen `innehall/vanliga-ord-20261230`), inte från W-utkasten | `<paket>-FR`, `-ES`, `-SR` |
 | 10 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
 
 Klart: F, J, E och T15–T22.
