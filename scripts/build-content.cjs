@@ -207,6 +207,7 @@ for(const [key,name] of [['OpenCompounds','Open compounds'],['HyphenatedCompound
  category.labels.sv=name;category.labels.en=category.labels.en.replace(key,name);
 }
 console.log('Swedish and English words share '+shareReadClues(bank, sameExercise)+' more read clue pairs');
+require('./everyday-words.cjs').apply(bank);
 assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.

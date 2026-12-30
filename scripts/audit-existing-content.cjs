@@ -4,7 +4,9 @@ const crypto=require('node:crypto');
 const examProfiles=require('../src/content/examProfiles.json');
 const vocabulary=new Set(['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary','country-map','character-image']);
 const normal=value=>String(value||'').normalize('NFC').toLocaleLowerCase().trim();
-function entrySignature(e){return crypto.createHash('sha256').update(JSON.stringify([e.conceptId,e.language,e.displayWord,e.acceptedAnswers,e.categoryIds,e.hint,e.vagueHint,e.difficulty,e.partOfSpeech,e.inputAlphabetId,e.reading,e.inputMode,e.answerUnits,e.exerciseType,e.exerciseKey])).digest('hex');}
+// A theme that was added to a reviewed word later changes neither the word nor its clues.
+const laterThemes=new Set(require('../content/source/everyday-themes.json').map(theme=>theme.id));
+function entrySignature(e){return crypto.createHash('sha256').update(JSON.stringify([e.conceptId,e.language,e.displayWord,e.acceptedAnswers,e.categoryIds?.filter(id=>!laterThemes.has(id)),e.hint,e.vagueHint,e.difficulty,e.partOfSpeech,e.inputAlphabetId,e.reading,e.inputMode,e.answerUnits,e.exerciseType,e.exerciseKey])).digest('hex');}
 function auditBank(bank,corrections=[],decisions={}){
  const languages=Object.keys(bank.languageVariants);
  const cats=new Set(bank.categories.map(c=>c.id));

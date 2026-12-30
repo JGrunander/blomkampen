@@ -171,6 +171,8 @@ function isOwnClue(bank, reference, locale, field, text) {
  return ['sv', 'en'].includes(locale) && ['sv', 'en'].includes(reference.language) && reference.language !== locale
   && bank.entries.some(entry => entry.conceptId === reference.conceptId && entry.language === locale && formatHintText(entry[field], locale) === text);
 }
+// Themes that were added to existing Swedish and English words afterwards.
+const laterThemes=new Set(require('../content/source/everyday-themes.json').map(theme=>theme.id));
 function compile(source,bank){
  assert.equal(source.stage,'ordinary-source-candidate-not-runtime');
  assert.equal(source.wordLanguage,'is');assert.equal(source.locale,'is-IS');
@@ -217,7 +219,7 @@ function compile(source,bank){
    const reference=bank.entries.find(e=>e.entryId===row.reusedSupportEvidence.entryId);
    assert(reference&&(reference.displayWord===row.reusedSupportEvidence.answer||britishAnswers.get(reference.entryId)===row.reusedSupportEvidence.answer+'|'+reference.displayWord)&&reference.language===row.reusedSupportEvidence.language);
    assert.equal(reference.partOfSpeech,row.partOfSpeech);assert.equal(reference.exerciseType,'vocabulary');
-   assert.equal(reference.conceptId,row.conceptId);assert.deepEqual(reference.categoryIds,row.categoryIds);
+   assert.equal(reference.conceptId,row.conceptId);assert.deepEqual(reference.categoryIds.filter(id=>!laterThemes.has(id)),row.categoryIds);
    assert.deepEqual(Object.keys(row.hintTranslations),locales);
    // The runtime adapter applies the established hint orthography rules. Raw
    // source and adapted bank must agree after that same punctuation formatting.

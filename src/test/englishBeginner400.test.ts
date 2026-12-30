@@ -9,7 +9,7 @@ import addedWords from '../../content/source/added-words.json';
 // Words added later are checked by their own tests, so they do not change these historical totals.
 const laterWords = new Set(addedWords.map(entry => entry.entryId));
 const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
-const words=publishedWords('en').filter(word=>!laterWords.has(word.entryId!));
+const words=publishedWords('en').filter(word=>!laterWords.has(word.entryId!)&&!word.entryId!.startsWith('everyday.'));
 describe('Independently assessed English beginner vocabulary',()=>{
  it('has 400 distinct playable answers with no grammar or geography tasks in Easy',()=>{
   const pool=eligibleGameplayWords(words,'easy','en');
