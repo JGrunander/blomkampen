@@ -528,6 +528,14 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 522 | spraklekar-water-buffalo | vattenbuffel (svenska): En vattenbuffel | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 523 | spraklekar-open-sandwich | smörgås (svenska), sandwich (engelska): En smörgås med ost och gurka | BESTÄLLD 27/12 ny stil i stället för gammal bild |
 | 524 | spraklekar-test-tube | provrör (svenska): Ett provrör med färgad vätska | BESTÄLLD 27/12 ny stil i stället för gammal bild |
+| 525 | spraklekar-coughing | till ljudet coughing i L03: Ett barn som hostar i armvecket | BESTÄLLD 30/12 |
+| 526 | spraklekar-yawning | till ljudet yawning i L03: Ett barn som gäspar stort med handen nära munnen | BESTÄLLD 30/12 |
+| 527 | spraklekar-scissors | till ljudet scissors i L03: En barnsax, lite öppen | BESTÄLLD 30/12 |
+| 528 | spraklekar-zip | till ljudet zip i L03: En dragkedja på en jacka, halvt öppen, närbild | BESTÄLLD 30/12 |
+| 529 | spraklekar-bowling | till ljudet bowling i L03: Ett bowlingklot som träffar käglor | BESTÄLLD 30/12 |
+| 530 | spraklekar-power-drill | till ljudet power-drill i L03: En borrmaskin | BESTÄLLD 30/12 |
+| 531 | spraklekar-music-box | till ljudet music-box i L03: En öppen speldosa med en liten figur, inga noter och ingen text | BESTÄLLD 30/12 |
+| 532 | spraklekar-straw-bubbles | till ljudet straw-bubbles i L03: Ett glas med sugrör och bubblor i drycken | BESTÄLLD 30/12 |
 
 ## Krav
 

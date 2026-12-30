@@ -56,12 +56,13 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | 1 | Öppna rader under Dubbelkoll | D |
 | 2 | **Analys av hela spelet på svenska och engelska** | A01–A08 |
 | 3 | **Vanliga ord som saknas i Blomkampen, svenska och engelska** | W01–W16 |
-| 4 | Resten av franskan (rösten Denise är godkänd): G, I02, K02 och andra genomläsningen | G-FR, I02, K02, `-r2` |
-| 5 | Resten av spanskan och serbiskan | S6–S8, G, I01, I03 |
-| 6 | Underlag för röst och språkkunniga | K01, K03 |
-| 7 | Andra genomläsningen av spanskan och serbiskan | `<paket>-r2` |
-| 8 | Speglingen av W-orden på franska, spanska och serbiska | `<paket>-FR`, `-ES`, `-SR` |
-| 9 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
+| 4 | **Elva nya effektljud i ElevenLabs (Joakims ja 30 december kl. 12.00) och åtta bilder till dem** | L03, bild 525–532 |
+| 5 | Resten av franskan (rösten Denise är godkänd): G, I02, K02 och andra genomläsningen | G-FR, I02, K02, `-r2` |
+| 6 | Resten av spanskan och serbiskan | S6–S8, G, I01, I03 |
+| 7 | Underlag för röst och språkkunniga | K01, K03 |
+| 8 | Andra genomläsningen av spanskan och serbiskan | `<paket>-r2` |
+| 9 | Speglingen av W-orden på franska, spanska och serbiska | `<paket>-FR`, `-ES`, `-SR` |
+| 10 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
 
 Klart: F, J, E och T15–T22.
 
@@ -73,18 +74,20 @@ Klart: F, J, E och T15–T22.
 
 | Paket | Vad | ChatGPT klar | Claude läst |
 |---|---|:---:|:---:|
-| A01 | Ett barn på 7 år spelar för första gången, på mobil. Från länken till tionde rundan | ☐ | ☐ |
-| A02 | En lärare ska använda spelet i morgon: Lärarläge, glosor, dela med länk och QR-kod | ☐ | ☐ |
-| A03 | Blomkampens ordlista: är fördelningen mellan kategorier och nivåer rimlig? Vilka ord har fel nivå? Underlag: `A03-ordlista.json` | ☐ | ☐ |
-| A04 | Språklekar: ordningen mellan övningarna, svårighet, återkoppling vid rätt och fel | ☐ | ☐ |
-| A05 | Barn som läser långsamt, har dyslexi, ser eller hör sämre eller lär sig svenska: vad hindrar dem? | ☐ | ☐ |
-| A06 | Mot Lgr22 i svenska åk 1–3 och National Curriculum KS1–KS2: vad täcks, och vad saknas? | ☐ | ☐ |
-| A07 | Vad gör att barnet vill spela igen i morgon? Jämför med tre kända läs- och ordspel för barn | ☐ | ☐ |
-| A08 | Sammanfattning av A01–A07: de tio viktigaste sakerna före delning, i ordning | ☐ | ☐ |
+| A01 | Ett barn på 7 år spelar för första gången, på mobil. Från länken till tionde rundan | ☑ | ☑ |
+| A02 | En lärare ska använda spelet i morgon: Lärarläge, glosor, dela med länk och QR-kod | ☑ | ☑ |
+| A03 | Blomkampens ordlista: är fördelningen mellan kategorier och nivåer rimlig? Vilka ord har fel nivå? Underlag: `A03-ordlista.json` | ☑ | ☑ |
+| A04 | Språklekar: ordningen mellan övningarna, svårighet, återkoppling vid rätt och fel | ☑ | ☑ |
+| A05 | Barn som läser långsamt, har dyslexi, ser eller hör sämre eller lär sig svenska: vad hindrar dem? | ☑ | ☑ |
+| A06 | Mot Lgr22 i svenska åk 1–3 och National Curriculum KS1–KS2: vad täcks, och vad saknas? | ☑ | ☑ |
+| A07 | Vad gör att barnet vill spela igen i morgon? Jämför med tre kända läs- och ordspel för barn | ☑ | ☑ |
+| A08 | Sammanfattning av A01–A07: de tio viktigaste sakerna före delning, i ordning | ☑ | ☑ |
 
 **W, vanliga ord som saknas (Joakim 30 december kl. 10.49: täck igen alla luckor innan mallen används för nästa språk).** Claude har jämfört spelet med 793 vanliga ord i tretton teman. **330 betydelser saknas på minst ett av språken.** Underlaget `docs/blomkampen/paket/<nr>-ord.json` säger exakt vilka, och om ordet saknas på svenska, engelska eller båda.
 
-Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/nya-ord/<nr>`, en rad per betydelse: `kategori` (en som redan finns i `A03-ordlista.json`), `sv` och `en` med `ord`, `latt`, `vag` och `niva` (`easy`, `medium` eller `hard`), `ordklass`, samt `bild` (namnet på en befintlig bild, eller `ny`). Skriv alltid båda språken, även när ordet bara saknas på det ena. Följ "Så ska en ledtråd vara": högst 14 ord i den lätta, svaret får inte stå i ledtråden, och den vaga får inte passa på många andra ord. Kontrollera mot `A03-ordlista.json` att betydelsen inte redan finns med ett annat ord (då skrivs den under `finns`). Brittisk engelska. Passar ett ord inte att gissa, skriv det under `osakra` och gå vidare. **Kvalitet före antal.** Är du redan klar med ett äldre W-paket: lämna det och fortsätt med de nya, utan att upprepa orden.
+**Två nya kategorier (Joakims ja 30 december kl. 12.00):** `Tid och väder` / `Time and weather` för W03 och W04, och `Fordon och staden` / `Vehicles and the town` för W05 och W06. Claude bygger dem i menyn när orden är klara.
+
+Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/nya-ord/<nr>`, en rad per betydelse: `kategori` (en som redan finns i `A03-ordlista.json`, eller någon av de två nya), `sv` och `en` med `ord`, `latt`, `vag` och `niva` (`easy`, `medium` eller `hard`), `ordklass`, samt `bild` (namnet på en befintlig bild, eller `ny`). Skriv alltid båda språken, även när ordet bara saknas på det ena. Följ "Så ska en ledtråd vara": högst 14 ord i den lätta, svaret får inte stå i ledtråden, och den vaga får inte passa på många andra ord. Kontrollera mot `A03-ordlista.json` att betydelsen inte redan finns med ett annat ord (då skrivs den under `finns`). Brittisk engelska. Passar ett ord inte att gissa, skriv det under `osakra` och gå vidare. **Kvalitet före antal.** Är du redan klar med ett äldre W-paket: lämna det och fortsätt med de nya, utan att upprepa orden.
 
 | Paket | Ord | Antal | ChatGPT klar | Claude inlagt |
 |---|---|---:|:---:|:---:|
@@ -324,9 +327,9 @@ Sedan går vi vidare till franskan. Svenskan och engelskan är facit när allt d
 
 - [ ] De vanliga orden som saknas är inne på båda språken, med lätt och vag ledtråd och röst (W01–W16).
 - [ ] Analysen A01–A08 är läst, och allt med vikt 1 är åtgärdat.
-- [ ] Rättningarna efter kontrollen av alla övningar är inne (#1015).
-- [ ] Snabbare start är inne (#1016). **Regel framåt:** spelaren hämtar bara de språk som går att välja, aldrig alla.
-- [ ] Vad är det som låter? 100 ljud. 89 finns, Joakim väljer 11 av ChatGPT:s 20 förslag.
+- [x] Rättningarna efter kontrollen av alla övningar är inne (#1015).
+- [x] Snabbare start är inne (#1016, 30 december kl. 12.05). **Regel framåt:** spelaren hämtar bara de språk som går att välja, aldrig alla.
+- [ ] Vad är det som låter? 100 ljud. 89 finns. De elva sista har Joakims ja (L03).
 - [ ] Tas sist: Ljuda ihop, bokstävernas röst och de omritade tecknen. De hindrar inte att franskan börjar.
 
 ### Claudes analys 30 december kl. 10.45 (första delen)
@@ -1232,6 +1235,24 @@ Görs av ChatGPT i ElevenLabs på samma sätt som de senaste (`elevenlabs-sfx-re
 - Ett försök per ljud, och högst ett omtag om något blev fel. **Inga krediter köps.** Räcker inte krediterna: stanna, lämna det som är klart och skriv hur många som är kvar.
 - Vänta inte på bilderna och inte på nytt ja. Claude kontrollerar, lägger in, och Joakim lyssnar i spelet.
 - Harpan (`harp`) finns redan som ljud och har fått sin bild. Gör inte om. Claude lägger in den.
+
+### L03: elva nya effektljud (Joakims ja 30 december kl. 12.00)
+
+Samma sätt, filer och regler som L02: gren `drafts/elevenlabs/shared/L03-20261230` i det privata arkivet, `elevenlabs/sv/<ljud-id>.mp3`, `<ljud-id>.manifest.json` och originalet i `originals/`. Hur ljudet ska låta och vad det inte får likna står i J03. Ett försök per ljud och högst ett omtag. **Inga krediter köps.** Räcker de inte: stanna, lämna det som är klart och skriv hur många som är kvar.
+
+| J03 | Ljud-id | Svenska / engelska | Bild |
+|---|---|---|---|
+| 03 | coughing | Hosta / Cough | 525 |
+| 14 | yawning | Gäspning / Yawn | 526 |
+| 02 | snake | Orm / Snake | finns |
+| 20 | scissors | Sax / Scissors | 527 |
+| 16 | zip | Dragkedja / Zip | 528 |
+| 05 | bowling | Bowling / Bowling | 529 |
+| 08 | table-tennis | Bordtennis / Table tennis | finns |
+| 10 | power-drill | Borrmaskin / Drill | 530 |
+| 09 | music-box | Speldosa / Music box | 531 |
+| 13 | bike-pump | Cykelpump / Bike pump | finns |
+| 18 | straw-bubbles | Bubblor med sugrör / Bubbles in a drink | 532 |
 
 ## Efter svenska och engelska
 
