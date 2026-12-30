@@ -18,11 +18,12 @@ const americanOnly = ["backyard","mailbox","math","recess","sunscreen","truck","
   // Rare words that a seven-year-old does not know.
   "pail","ranch","rasp","mallet"];
 const names = Object.keys(britishSoundWords).sort((a,b)=>b.length-a.length);
-const nameIn = new RegExp("(?<![\\p{L}-])("+names.join("|")+")(?![\\p{L}-])","giu");
-const onlyAmerican = new RegExp("(?<![\\p{L}-])("+americanOnly.join("|")+")(?![\\p{L}-])","iu");
-const british = (text:string) => text.replace(nameIn,name=>{
+// Written without lookbehind: iPads before iOS 16.4 cannot read it, and then nothing in the game starts.
+const nameIn = new RegExp("(^|[^\\p{L}-])("+names.join("|")+")(?![\\p{L}-])","giu");
+const onlyAmerican = new RegExp("(?:^|[^\\p{L}-])("+americanOnly.join("|")+")(?![\\p{L}-])","iu");
+const british = (text:string) => text.replace(nameIn,(_all,before:string,name:string)=>{
   const word=britishSoundWords[name.toLowerCase()];
-  return name[0]===name[0].toUpperCase()?word[0].toUpperCase()+word.slice(1):word;
+  return before+(name[0]===name[0].toUpperCase()?word[0].toUpperCase()+word.slice(1):word);
 });
 const american = (text:string|undefined) => Boolean(text) && british(text!)!==text;
 

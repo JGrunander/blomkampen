@@ -149,11 +149,11 @@ export default function Larare() {
       .then((url) => {
         if (!active) return;
         setLink(url);
-        return QRCode.toDataURL(url, {
-          width: 1024,
-          margin: 2,
-          errorCorrectionLevel: "M",
-        })
+        const draw = (errorCorrectionLevel: "M" | "L") =>
+          QRCode.toDataURL(url, { width: 1024, margin: 2, errorCorrectionLevel });
+        // A long list still fits when the code carries less spare information.
+        return draw("M")
+          .catch(() => draw("L"))
           .then((v) => {
             if (active) setQr(v);
           })

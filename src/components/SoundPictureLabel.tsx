@@ -16,7 +16,7 @@ const breaks = soundLabelBreaks as Record<string, Record<string, number>>;
 
 /** The parts between which a label may be divided, in reading order and with the original spelling. */
 export function soundLabelParts(language: ContentLanguage, text: string): string[] {
-  if (/\s/u.test(text.trim())) return text.trim().split(/(?<=\s)/u);
+  if (/\s/u.test(text.trim())) return text.trim().match(/\S*\s|\S+/gu)!;
   const syllables = soundPictureSyllables(language, text);
   const at = breaks[language]?.[text];
   return syllables.length > 1 || !at ? syllables : [text.slice(0, at), text.slice(at)];

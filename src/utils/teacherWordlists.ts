@@ -354,11 +354,15 @@ export async function decodeSharedWordlist(
 ): Promise<Wordlist | null> {
   if (!payload.startsWith("z.")) return decodeWordlist(payload);
   try {
-    if (payload.length > 160000 || typeof DecompressionStream === "undefined")
-      return null;
+    if (payload.length > 160000) return null;
     const b64 = payload.slice(2).replace(/-/g, "+").replace(/_/g, "/");
     const bin = atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4));
-    const stream = new Blob([Uint8Array.from(bin, (c) => c.charCodeAt(0))])
+    const packed = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    if (typeof DecompressionStream === "undefined") {
+      const { gunzip } = await import("./gunzip");
+      return decodeWordlist(new TextDecoder().decode(gunzip(packed, 160000)));
+    }
+    const stream = new Blob([packed])
       .stream()
       .pipeThrough(new DecompressionStream("gzip"));
     const reader = stream.getReader();
