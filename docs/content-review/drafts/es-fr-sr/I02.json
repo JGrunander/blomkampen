@@ -1,0 +1,1807 @@
+{
+  "schemaVersion": 1,
+  "paket": "I02",
+  "sprak": "fr-FR",
+  "underlag": {
+    "ref": "003e99711e06ab5ea696e5e986305da24a784f03",
+    "nav": "114865fd2dcb3b545a21d3877e3a0d8fa36c62ae",
+    "filer": [
+      {
+        "path": "src/content/gameLocale.ts",
+        "blob": "2110656dcddb78f8ee051e67759169f792630edf"
+      },
+      {
+        "path": "src/content/aboutGame.ts",
+        "blob": "5d7bbeeaa7f051a0a2fc9719ec6558733bafc702"
+      },
+      {
+        "path": "src/content/soundPlayHelpCopy.ts",
+        "blob": "10f9a9c67bda91cb56eac6ce2d2f1d8d8e31c4bb"
+      },
+      {
+        "path": "src/content/soundPlayQuestionCopy.ts",
+        "blob": "e5396a817182498ab966e25a531caf6374056347"
+      }
+    ]
+  },
+  "texter": [
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "gameTitles.fr",
+      "sv": "BLOMKAMPEN",
+      "en": "BLOOMBATTLE",
+      "nu": "DUEL FLORAL",
+      "forslag": "DUEL FLORAL"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Close\"].fr",
+      "sv": "Stäng",
+      "en": "Close",
+      "nu": "Fermer",
+      "forslag": "Fermer",
+      "svKalla": {
+        "sv": "Stäng",
+        "path": "src/components/Keyboard.tsx",
+        "blob": "f1fc80107a875f7100ca121f0be8a1719dc833c7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Move to the next word level\"].fr",
+      "sv": "Gå vidare till nästa ordnivå",
+      "en": "Move to the next word level",
+      "nu": "Passe au niveau de mots suivant",
+      "forslag": "Passe au niveau suivant",
+      "svKalla": {
+        "sv": "Gå vidare till nästa ordnivå",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Medium\"].fr",
+      "sv": "Medel",
+      "en": "Medium",
+      "nu": "Moyen",
+      "forslag": "Moyen",
+      "svKalla": {
+        "sv": "Medel",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Turn hints off entirely\"].fr",
+      "sv": "Stäng av ledtrådarna helt",
+      "en": "Turn hints off entirely",
+      "nu": "Désactive tous les indices",
+      "forslag": "Désactive les indices",
+      "svKalla": {
+        "sv": "Stäng av ledtrådarna helt",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Try hints in English\"].fr",
+      "sv": "Prova ledtrådar på engelska",
+      "en": "Try hints in English",
+      "nu": "Essaie les indices en anglais",
+      "forslag": "Essaie les indices en anglais",
+      "svKalla": {
+        "sv": "Prova ledtrådar på engelska",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Change under Difficulty.\"].fr",
+      "sv": "Ändra under Svårighetsgrad.",
+      "en": "Change under Difficulty.",
+      "nu": "Modifie les réglages dans Difficulté.",
+      "forslag": "Modifie cela dans Difficulté.",
+      "svKalla": {
+        "sv": "Ändra under Svårighetsgrad.",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Keep playing\"].fr",
+      "sv": "Fortsätt spela",
+      "en": "Keep playing",
+      "nu": "Continuer à jouer",
+      "forslag": "Continuer",
+      "svKalla": {
+        "sv": "Fortsätt spela",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Change game size\"].fr",
+      "sv": null,
+      "en": "Change game size",
+      "nu": "Modifier la taille du jeu",
+      "forslag": "Taille du jeu"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Do not show this text again\"].fr",
+      "sv": null,
+      "en": "Do not show this text again",
+      "nu": "Ne plus afficher ce texte",
+      "forslag": "Ne plus afficher"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Unmute\"].fr",
+      "sv": "Sätt på ljud",
+      "en": "Unmute",
+      "nu": "Activer le son",
+      "forslag": "Activer le son",
+      "svKalla": {
+        "sv": "Sätt på ljud",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Mute\"].fr",
+      "sv": "Stäng av ljud",
+      "en": "Mute",
+      "nu": "Couper le son",
+      "forslag": "Couper le son",
+      "svKalla": {
+        "sv": "Stäng av ljud",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"SOUND ON\"].fr",
+      "sv": null,
+      "en": "SOUND ON",
+      "nu": "SON ACTIVÉ",
+      "forslag": "SON ACTIVÉ"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"SOUND OFF\"].fr",
+      "sv": null,
+      "en": "SOUND OFF",
+      "nu": "SON COUPÉ",
+      "forslag": "SON COUPÉ"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Exit fullscreen\"].fr",
+      "sv": "Avsluta helskärm",
+      "en": "Exit fullscreen",
+      "nu": "Quitter le plein écran",
+      "forslag": "Quitter le plein écran",
+      "svKalla": {
+        "sv": "Avsluta helskärm",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Fullscreen\"].fr",
+      "sv": "Helskärm",
+      "en": "Fullscreen",
+      "nu": "Plein écran",
+      "forslag": "Plein écran",
+      "svKalla": {
+        "sv": "Helskärm",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Leave fullscreen?\"].fr",
+      "sv": "Lämna helskärm?",
+      "en": "Leave fullscreen?",
+      "nu": "Quitter le plein écran ?",
+      "forslag": "Quitter le plein écran ?",
+      "svKalla": {
+        "sv": "Lämna helskärm?",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Are you sure you want to leave fullscreen?\"].fr",
+      "sv": "Är du säker på att du vill lämna helskärmsläget?",
+      "en": "Are you sure you want to leave fullscreen?",
+      "nu": "Voulez-vous vraiment quitter le mode plein écran ?",
+      "forslag": "Veux-tu vraiment quitter le plein écran ?",
+      "svKalla": {
+        "sv": "Är du säker på att du vill lämna helskärmsläget?",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Yes\"].fr",
+      "sv": "Ja",
+      "en": "Yes",
+      "nu": "Oui",
+      "forslag": "Oui",
+      "svKalla": {
+        "sv": "Ja",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"No\"].fr",
+      "sv": "Nej",
+      "en": "No",
+      "nu": "Non",
+      "forslag": "Non",
+      "svKalla": {
+        "sv": "Nej",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Page\"].fr",
+      "sv": "Helsida",
+      "en": "Page",
+      "nu": "Page",
+      "forslag": "Page entière",
+      "svKalla": {
+        "sv": "Helsida",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Rows\"].fr",
+      "sv": "Rader",
+      "en": "Rows",
+      "nu": "Rangées",
+      "forslag": "Lignes",
+      "svKalla": {
+        "sv": "Rader",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Letters\"].fr",
+      "sv": "Bokstäver",
+      "en": "Letters",
+      "nu": "Lettres",
+      "forslag": "Lettres",
+      "svKalla": {
+        "sv": "Bokstäver",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"New\"].fr",
+      "sv": null,
+      "en": "New",
+      "nu": "Nouveau",
+      "forslag": "Nouveau"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Hide\"].fr",
+      "sv": "Dölj",
+      "en": "Hide",
+      "nu": "Masquer",
+      "forslag": "Masquer",
+      "svKalla": {
+        "sv": "Dölj",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Show flag\"].fr",
+      "sv": "Visa flagga",
+      "en": "Show flag",
+      "nu": "Afficher le drapeau",
+      "forslag": "Afficher le drapeau",
+      "svKalla": {
+        "sv": "Visa flagga",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Show map\"].fr",
+      "sv": "Visa karta",
+      "en": "Show map",
+      "nu": "Afficher la carte",
+      "forslag": "Afficher la carte",
+      "svKalla": {
+        "sv": "Visa karta",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Choose a mode:\"].fr",
+      "sv": "Välj ett läge:",
+      "en": "Choose a mode:",
+      "nu": "Choisis un mode :",
+      "forslag": "Choisis un mode :",
+      "svKalla": {
+        "sv": "Välj ett läge:",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Flags\"].fr",
+      "sv": "Flaggor",
+      "en": "Flags",
+      "nu": "Drapeaux",
+      "forslag": "Drapeaux",
+      "svKalla": {
+        "sv": "Flaggor",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Maps\"].fr",
+      "sv": "Kartor",
+      "en": "Maps",
+      "nu": "Cartes",
+      "forslag": "Cartes",
+      "svKalla": {
+        "sv": "Kartor",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Keyboard\"].fr",
+      "sv": "Tangentbord",
+      "en": "Keyboard",
+      "nu": "Clavier",
+      "forslag": "Clavier",
+      "svKalla": {
+        "sv": "Tangentbord",
+        "path": "src/components/KeyboardLayoutToggle.tsx",
+        "blob": "6d9bde0a172f269fc4ced3591e12bb86a7cb0aaa"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Drag & Drop\"].fr",
+      "sv": "Dra & Släpp",
+      "en": "Drag & Drop",
+      "nu": "Glisser-déposer",
+      "forslag": "Glisser-déposer",
+      "svKalla": {
+        "sv": "Dra & Släpp",
+        "path": "src/components/Keyboard.tsx",
+        "blob": "f1fc80107a875f7100ca121f0be8a1719dc833c7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Wrong\"].fr",
+      "sv": "Fel",
+      "en": "Wrong",
+      "nu": "Erreurs",
+      "forslag": "Erreurs",
+      "svKalla": {
+        "sv": "Fel",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Teacher mode\"].fr",
+      "sv": "Lärarläge",
+      "en": "Teacher mode",
+      "nu": "Mode enseignant",
+      "forslag": "Mode enseignant",
+      "svKalla": {
+        "sv": "Lärarläge",
+        "path": "src/content/teacherLocale.ts",
+        "blob": "610c0f72b61f09b46767e699f69d8f2442f6ae4b"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"3 in a row!\"].fr",
+      "sv": "3 rätt i rad!",
+      "en": "3 in a row!",
+      "nu": "3 réussites de suite !",
+      "forslag": "3 réussites de suite !",
+      "svKalla": {
+        "sv": "3 rätt i rad!",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Want more challenge? Try:\"].fr",
+      "sv": "Vill du ha mer utmaning? Prova att:",
+      "en": "Want more challenge? Try:",
+      "nu": "Envie d'un plus grand défi ? Essaie :",
+      "forslag": "Envie d’un défi ? Essaie :",
+      "svKalla": {
+        "sv": "Vill du ha mer utmaning? Prova att:",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Switch to hard words\"].fr",
+      "sv": null,
+      "en": "Switch to hard words",
+      "nu": "Choisir des mots difficiles",
+      "forslag": "Mots difficiles"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Switch to vague hints\"].fr",
+      "sv": "Byt till vaga ledtrådar",
+      "en": "Switch to vague hints",
+      "nu": "Choisir des indices indirects",
+      "forslag": "Indices indirects",
+      "svKalla": {
+        "sv": "Byt till vaga ledtrådar",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Remove hints entirely\"].fr",
+      "sv": null,
+      "en": "Remove hints entirely",
+      "nu": "Masquer tous les indices",
+      "forslag": "Sans indices"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Reduce allowed wrong guesses\"].fr",
+      "sv": "Minska antalet tillåtna fel",
+      "en": "Reduce allowed wrong guesses",
+      "nu": "Réduire le nombre d'erreurs autorisées",
+      "forslag": "Autoriser moins d’erreurs",
+      "svKalla": {
+        "sv": "Minska antalet tillåtna fel",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Read hints in Swedish\"].fr",
+      "sv": null,
+      "en": "Read hints in Swedish",
+      "nu": "Lire les indices en suédois",
+      "forslag": "Indices en suédois"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Change in ⚙️ Difficulty\"].fr",
+      "sv": null,
+      "en": "Change in ⚙️ Difficulty",
+      "nu": "Modifier dans ⚙️ Difficulté",
+      "forslag": "Modifier dans ⚙️ Difficulté"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Got it!\"].fr",
+      "sv": null,
+      "en": "Got it!",
+      "nu": "Compris !",
+      "forslag": "Compris !"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"GREAT JOB!\"].fr",
+      "sv": "BRA JOBBAT!",
+      "en": "GREAT JOB!",
+      "nu": "BRAVO !",
+      "forslag": "BRAVO !",
+      "svKalla": {
+        "sv": "BRA JOBBAT!",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Back\"].fr",
+      "sv": "Tillbaka",
+      "en": "Back",
+      "nu": "Retour",
+      "forslag": "Retour",
+      "svKalla": {
+        "sv": "Tillbaka",
+        "path": "src/components/Keyboard.tsx",
+        "blob": "f1fc80107a875f7100ca121f0be8a1719dc833c7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Read category and hint aloud\"].fr",
+      "sv": null,
+      "en": "Read category and hint aloud",
+      "nu": "Lire la catégorie et l'indice à voix haute",
+      "forslag": "Écouter la catégorie et l’indice"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Listen\"].fr",
+      "sv": "Läs upp igen",
+      "en": "Listen",
+      "nu": "Écouter",
+      "forslag": "Écouter",
+      "svKalla": {
+        "sv": "Läs upp igen",
+        "path": "src/components/GameStatus.tsx",
+        "blob": "ac4c198dcc176ec57485318f11872ccdeb978c70"
+      },
+      "svAlternativ": [
+        "Hör"
+      ]
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"The word was: \"].fr",
+      "sv": "Ordet var: ",
+      "en": "The word was: ",
+      "nu": "Le mot était : ",
+      "forslag": "Le mot était : ",
+      "svKalla": {
+        "sv": "Ordet var: ",
+        "path": "src/components/GameStatus.tsx",
+        "blob": "ac4c198dcc176ec57485318f11872ccdeb978c70"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Hold and drag the letter to the box!\"].fr",
+      "sv": null,
+      "en": "Hold and drag the letter to the box!",
+      "nu": "Fais glisser la lettre dans la case !",
+      "forslag": "Fais glisser la lettre dans la case !"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Well done!\"].fr",
+      "sv": "Bra jobbat!",
+      "en": "Well done!",
+      "nu": "Bien joué !",
+      "forslag": "Bien joué !",
+      "svKalla": {
+        "sv": "Bra jobbat!",
+        "path": "src/components/ToddlerDragDrop.tsx",
+        "blob": "28709c0a00ddc98ebbb9443ce0bd69195305e397"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"New word\"].fr",
+      "sv": "Nytt ord",
+      "en": "New word",
+      "nu": "Nouveau mot",
+      "forslag": "Nouveau mot",
+      "svKalla": {
+        "sv": "Nytt ord",
+        "path": "src/components/HintCard.tsx",
+        "blob": "025c58eb228e9fd138f2b3c023fc74ee5931de8f"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Play again!\"].fr",
+      "sv": null,
+      "en": "Play again!",
+      "nu": "Rejouer !",
+      "forslag": "Rejouer !"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Try again!\"].fr",
+      "sv": "💪 Försök igen!",
+      "en": "Try again!",
+      "nu": "Réessaie !",
+      "forslag": "Réessaie !",
+      "svKalla": {
+        "sv": "💪 Försök igen!",
+        "path": "src/components/GameStatus.tsx",
+        "blob": "ac4c198dcc176ec57485318f11872ccdeb978c70"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Word in:\"].fr",
+      "sv": "Ord på:",
+      "en": "Word in:",
+      "nu": "Mot en :",
+      "forslag": "Mot en :",
+      "svKalla": {
+        "sv": "Ord på:",
+        "path": "src/components/LanguageSelector.tsx",
+        "blob": "5283d6d5c6b07b619f7bc0e2c728a9ae226fc728"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Hint in:\"].fr",
+      "sv": "Ledtråd på:",
+      "en": "Hint in:",
+      "nu": "Indice en :",
+      "forslag": "Indice en :",
+      "svKalla": {
+        "sv": "Ledtråd på:",
+        "path": "src/components/HintLanguageSelector.tsx",
+        "blob": "83224bc602446a45906c347e22219682f5e1d1d5"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"All\"].fr",
+      "sv": "Alla",
+      "en": "All",
+      "nu": "Tout",
+      "forslag": "Tout",
+      "svKalla": {
+        "sv": "Alla",
+        "path": "src/components/WordFilterDropdown.tsx",
+        "blob": "a20bb8dce812505b19659d22c2ba85c9dd896af3"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Categories\"].fr",
+      "sv": "Kategorier",
+      "en": "Categories",
+      "nu": "Catégories",
+      "forslag": "Catégories",
+      "svKalla": {
+        "sv": "Kategorier",
+        "path": "src/components/WordFilterDropdown.tsx",
+        "blob": "a20bb8dce812505b19659d22c2ba85c9dd896af3"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Word classes\"].fr",
+      "sv": "Ordklasser",
+      "en": "Word classes",
+      "nu": "Classes grammaticales",
+      "forslag": "Classes de mots",
+      "svKalla": {
+        "sv": "Ordklasser",
+        "path": "src/components/WordFilterDropdown.tsx",
+        "blob": "a20bb8dce812505b19659d22c2ba85c9dd896af3"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Noun\"].fr",
+      "sv": "Substantiv",
+      "en": "Noun",
+      "nu": "Nom",
+      "forslag": "Nom",
+      "svKalla": {
+        "sv": "Substantiv",
+        "path": "src/utils/wordClassHelper.ts",
+        "blob": "0569ed904f46eaa61fe03db1a4efdfc4015971a3"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Adjective\"].fr",
+      "sv": "Adjektiv",
+      "en": "Adjective",
+      "nu": "Adjectif",
+      "forslag": "Adjectif",
+      "svKalla": {
+        "sv": "Adjektiv",
+        "path": "src/utils/wordClassHelper.ts",
+        "blob": "0569ed904f46eaa61fe03db1a4efdfc4015971a3"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Verb\"].fr",
+      "sv": "Verb",
+      "en": "Verb",
+      "nu": "Verbe",
+      "forslag": "Verbe",
+      "svKalla": {
+        "sv": "Verb",
+        "path": "src/utils/wordClassHelper.ts",
+        "blob": "0569ed904f46eaa61fe03db1a4efdfc4015971a3"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Tense\"].fr",
+      "sv": "Tempus",
+      "en": "Tense",
+      "nu": "Temps verbal",
+      "forslag": "Temps verbal",
+      "svKalla": {
+        "sv": "Tempus",
+        "path": "src/utils/wordClassHelper.ts",
+        "blob": "0569ed904f46eaa61fe03db1a4efdfc4015971a3"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Compound word\"].fr",
+      "sv": "Särskrivning",
+      "en": "Compound word",
+      "nu": "Mot composé",
+      "forslag": "Mot composé",
+      "svKalla": {
+        "sv": "Särskrivning",
+        "path": "src/utils/wordClassHelper.ts",
+        "blob": "0569ed904f46eaa61fe03db1a4efdfc4015971a3"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Change difficulty:\"].fr",
+      "sv": "Ändra svårighetsgrad:",
+      "en": "Change difficulty:",
+      "nu": "Choisir la difficulté :",
+      "forslag": "Difficulté :",
+      "svKalla": {
+        "sv": "Ändra svårighetsgrad:",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Change difficulty\"].fr",
+      "sv": "Ändra svårighetsgrad",
+      "en": "Change difficulty",
+      "nu": "Modifier la difficulté",
+      "forslag": "Changer la difficulté",
+      "svKalla": {
+        "sv": "Ändra svårighetsgrad",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Easy words\"].fr",
+      "sv": "Enkla ord",
+      "en": "Easy words",
+      "nu": "Mots faciles",
+      "forslag": "Mots faciles",
+      "svKalla": {
+        "sv": "Enkla ord",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Hard words\"].fr",
+      "sv": "Svåra ord",
+      "en": "Hard words",
+      "nu": "Mots difficiles",
+      "forslag": "Mots difficiles",
+      "svKalla": {
+        "sv": "Svåra ord",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Choose number of wrong guesses (1-12)\"].fr",
+      "sv": "Välj antal felgissningar (1-12)",
+      "en": "Choose number of wrong guesses (1-12)",
+      "nu": "Choisir le nombre d'erreurs autorisées (1–12)",
+      "forslag": "Nombre d’erreurs autorisées (1–12)",
+      "svKalla": {
+        "sv": "Välj antal felgissningar (1-12)",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Super hard\"].fr",
+      "sv": "Supersvårt",
+      "en": "Super hard",
+      "nu": "Extrêmement difficile",
+      "forslag": "Ultra difficile",
+      "svKalla": {
+        "sv": "Supersvårt",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Very hard\"].fr",
+      "sv": "Mycket svårt",
+      "en": "Very hard",
+      "nu": "Très difficile",
+      "forslag": "Très difficile",
+      "svKalla": {
+        "sv": "Mycket svårt",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Hard\"].fr",
+      "sv": "Svår",
+      "en": "Hard",
+      "nu": "Difficile",
+      "forslag": "Difficile",
+      "svKalla": {
+        "sv": "Svår",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      },
+      "svAlternativ": [
+        "Svårt"
+      ]
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Normal\"].fr",
+      "sv": "Normal",
+      "en": "Normal",
+      "nu": "Normal",
+      "forslag": "Normal",
+      "svKalla": {
+        "sv": "Normal",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Easy\"].fr",
+      "sv": "Lätt",
+      "en": "Easy",
+      "nu": "Facile",
+      "forslag": "Facile",
+      "svKalla": {
+        "sv": "Lätt",
+        "path": "src/components/HangmanGame.tsx",
+        "blob": "87e7ec58161bf99b5ce81de3c3f0c69243c4fc17"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Very easy\"].fr",
+      "sv": "Mycket lätt",
+      "en": "Very easy",
+      "nu": "Très facile",
+      "forslag": "Très facile",
+      "svKalla": {
+        "sv": "Mycket lätt",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"wrong guesses allowed\"].fr",
+      "sv": "felgissningar tillåtna",
+      "en": "wrong guesses allowed",
+      "nu": "erreurs autorisées",
+      "forslag": "erreurs autorisées",
+      "svKalla": {
+        "sv": "felgissningar tillåtna",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Show hint\"].fr",
+      "sv": "Visa ledtråd",
+      "en": "Show hint",
+      "nu": "Afficher l'indice",
+      "forslag": "Voir l’indice",
+      "svKalla": {
+        "sv": "Visa ledtråd",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      },
+      "svAlternativ": [
+        "Visa\nledtråd"
+      ]
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Hint difficulty\"].fr",
+      "sv": "Ledtrådssvårighet",
+      "en": "Hint difficulty",
+      "nu": "Difficulté des indices",
+      "forslag": "Niveau des indices",
+      "svKalla": {
+        "sv": "Ledtrådssvårighet",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Clear\"].fr",
+      "sv": "Tydliga",
+      "en": "Clear",
+      "nu": "Directs",
+      "forslag": "Directs",
+      "svKalla": {
+        "sv": "Tydliga",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Vague\"].fr",
+      "sv": "Vaga",
+      "en": "Vague",
+      "nu": "Indirects",
+      "forslag": "Indirects",
+      "svKalla": {
+        "sv": "Vaga",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Detailed hints and categories\"].fr",
+      "sv": "Detaljerade ledtrådar och kategorier",
+      "en": "Detailed hints and categories",
+      "nu": "Indices détaillés et catégories",
+      "forslag": "Indices détaillés et catégories",
+      "svKalla": {
+        "sv": "Detaljerade ledtrådar och kategorier",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Vague hints and general categories\"].fr",
+      "sv": "Vaga ledtrådar och allmänna kategorier",
+      "en": "Vague hints and general categories",
+      "nu": "Indices indirects et catégories générales",
+      "forslag": "Indices indirects et catégories générales",
+      "svKalla": {
+        "sv": "Vaga ledtrådar och allmänna kategorier",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Adjust word difficulty\"].fr",
+      "sv": "Anpassa ordsvårighet",
+      "en": "Adjust word difficulty",
+      "nu": "Choisir la difficulté des mots",
+      "forslag": "Choisir la difficulté des mots",
+      "svKalla": {
+        "sv": "Anpassa ordsvårighet",
+        "path": "src/components/DifficultySettings.tsx",
+        "blob": "dd94714c491dd6d82c123ed78c50bda9adefacf7"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Help?\"].fr",
+      "sv": "Hjälp?",
+      "en": "Help?",
+      "nu": "Besoin d'aide ?",
+      "forslag": "Aide ?",
+      "svKalla": {
+        "sv": "Hjälp?",
+        "path": "src/components/HintOffer.tsx",
+        "blob": "7af7b8b9c7673af092cb9890d7fe4a9505ead3cb"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Easier hint\"].fr",
+      "sv": "Enklare\nledtråd",
+      "en": "Easier hint",
+      "nu": "Indice plus facile",
+      "forslag": "Indice plus simple",
+      "svKalla": {
+        "sv": "Enklare\nledtråd",
+        "path": "src/components/HintOffer.tsx",
+        "blob": "7af7b8b9c7673af092cb9890d7fe4a9505ead3cb"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Reveal a letter?\"].fr",
+      "sv": "Visa en\nbokstav",
+      "en": "Reveal a letter?",
+      "nu": "Révéler une lettre ?",
+      "forslag": "Voir une lettre ?",
+      "svKalla": {
+        "sv": "Visa en\nbokstav",
+        "path": "src/components/HintOffer.tsx",
+        "blob": "7af7b8b9c7673af092cb9890d7fe4a9505ead3cb"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Guess!\"].fr",
+      "sv": null,
+      "en": "Guess!",
+      "nu": "Devine !",
+      "forslag": "Devine !"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Enter one character\"].fr",
+      "sv": null,
+      "en": "Enter one character",
+      "nu": "Saisis un caractère",
+      "forslag": "Saisis un caractère"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Guess\"].fr",
+      "sv": null,
+      "en": "Guess",
+      "nu": "Valider",
+      "forslag": "Valider"
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Finish composing, then guess one character.\"].fr",
+      "sv": null,
+      "en": "Finish composing, then guess one character.",
+      "nu": "Termine la saisie du caractère, puis valide.",
+      "forslag": "Termine la saisie du caractère, puis valide."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"No words for this selection. Change the category or difficulty.\"].fr",
+      "sv": "Inga ord för det här valet. Byt kategori eller svårighetsgrad.",
+      "en": "No words for this selection. Change the category or difficulty.",
+      "nu": "Aucun mot pour cette sélection. Change de catégorie ou de difficulté.",
+      "forslag": "Aucun mot ne correspond. Change de catégorie ou de difficulté.",
+      "svKalla": {
+        "sv": "Inga ord för det här valet. Byt kategori eller svårighetsgrad.",
+        "path": "src/utils/gameLanguageRules.ts",
+        "blob": "9ae3a4a57cf80782fd7f55b25305e6400431e22b"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"No words\"].fr",
+      "sv": "Inga ord",
+      "en": "No words",
+      "nu": "Aucun mot",
+      "forslag": "Aucun mot",
+      "svKalla": {
+        "sv": "Inga ord",
+        "path": "src/utils/gameLanguageRules.ts",
+        "blob": "9ae3a4a57cf80782fd7f55b25305e6400431e22b"
+      }
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "translations[\"Hint unavailable\"].fr",
+      "sv": "Ledtråd saknas för detta ord",
+      "en": "Hint unavailable",
+      "nu": "Indice indisponible",
+      "forslag": "Indice indisponible",
+      "svKalla": {
+        "sv": "Ledtråd saknas för detta ord",
+        "path": "src/components/LanguageFlagSelector.tsx",
+        "blob": "e1b514e928541fba13a27d3a50369f990727720e"
+      }
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.title",
+      "sv": "Om Blomkampen",
+      "en": "About Blomkampen",
+      "nu": "À propos de Blomkampen",
+      "forslag": "À propos de Blomkampen"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.back",
+      "sv": "Tillbaka till spelet",
+      "en": "Back to the game",
+      "nu": "Retour au jeu",
+      "forslag": "Retour au jeu"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.intro",
+      "sv": "Blomkampen är ett ordspel där du tränar ord, stavning och språk med hjälp av ledtrådar.",
+      "en": "Blomkampen is a word game for practising vocabulary, spelling and languages with clues.",
+      "nu": "Blomkampen est un jeu de mots pour travailler le vocabulaire, l’orthographe et les langues à l’aide d’indices.",
+      "forslag": "Blomkampen est un jeu de mots pour travailler le vocabulaire, l’orthographe et les langues à l’aide d’indices."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[0][0]",
+      "sv": "Så spelar du",
+      "en": "How to play",
+      "nu": "Comment jouer",
+      "forslag": "Comment jouer"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[0][1]",
+      "sv": "Välj ett tema eller en ordklass. Läs ledtråden och välj bokstäver eller tecken för att hitta ordet. Rätt gissningar fyller i svaret. Felgissningar påverkar blomman. När omgången är klar kan du gå vidare till nästa ord.",
+      "en": "Choose a theme or word class. Read the clue and select letters or characters to find the word. Correct guesses fill in the answer. Wrong guesses affect the flower. Continue to the next word when the round ends.",
+      "nu": "Choisis un thème ou une classe grammaticale. Lis l’indice et sélectionne des lettres ou des caractères pour trouver le mot. Les bonnes réponses complètent le mot. Les erreurs modifient la fleur. À la fin de la manche, passe au mot suivant.",
+      "forslag": "Choisis un thème ou une classe de mots. Lis l’indice puis choisis des lettres ou des caractères pour trouver le mot. Les bonnes réponses complètent le mot. Les erreurs modifient la fleur. À la fin de la manche, passe au mot suivant."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[1][0]",
+      "sv": "Språk och ledtrådar",
+      "en": "Languages and clues",
+      "nu": "Langues et indices",
+      "forslag": "Langues et indices"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[1][1]",
+      "sv": "Du kan välja språk för orden och för ledtrådarna var för sig. Använd högtalarknappen när du vill lyssna. Vilka röster som finns beror på din enhet.",
+      "en": "Choose the word language and clue language separately. Use the speaker button to listen. Available voices depend on your device.",
+      "nu": "Choisis séparément la langue des mots et celle des indices. Utilise le bouton du haut-parleur pour écouter. Les voix disponibles dépendent de ton appareil.",
+      "forslag": "Choisis séparément la langue des mots et celle des indices. Utilise le bouton du haut-parleur pour écouter. Les voix disponibles dépendent de ton appareil."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[2][0]",
+      "sv": "Anpassa träningen",
+      "en": "Adjust your practice",
+      "nu": "Adapter les exercices",
+      "forslag": "Adapter les exercices"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[2][1]",
+      "sv": "Ordens svårighetsgrad och ledtrådarnas svårighetsgrad är separata val. Du kan välja en eller flera kategorier. Ordklasser och grammatikövningar varierar mellan språken.",
+      "en": "Word difficulty and clue difficulty are separate settings. Choose one or more categories. Word classes and grammar exercises vary by language.",
+      "nu": "La difficulté des mots et celle des indices se règlent séparément. Tu peux choisir une ou plusieurs catégories. Les classes grammaticales et les exercices varient selon la langue.",
+      "forslag": "La difficulté des mots et celle des indices se règlent séparément. Tu peux choisir une ou plusieurs catégories. Les classes de mots et les exercices de grammaire varient selon la langue."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[3][0]",
+      "sv": "Särskilda kategorier",
+      "en": "Special categories",
+      "nu": "Catégories particulières",
+      "forslag": "Catégories particulières"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[3][1]",
+      "sv": "Babblarna och handalfabetet har drag och släpp. Teckenspråksdelen visar svenska tecken även när du byter textspråk. I Barnvisor hittar du ett saknat ord i en sångrad.",
+      "en": "Babblarna and the fingerspelling alphabet use drag and drop. The sign language section shows Swedish signs even when the text language changes. In Nursery rhymes, find a missing word in a song line.",
+      "nu": "Babblarna et l’alphabet manuel utilisent le glisser-déposer. La partie langue des signes montre des signes suédois, même si tu changes la langue du texte. Dans Comptines, retrouve un mot manquant dans un vers.",
+      "forslag": "Dans Babblarna et l’alphabet manuel, tu peux faire glisser et déposer des lettres. La rubrique montre la langue des signes suédoise, même si tu changes la langue du texte. Dans Comptines, retrouve le mot manquant d’une ligne de chanson."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[4][0]",
+      "sv": "För lärare",
+      "en": "For teachers",
+      "nu": "Pour les enseignants",
+      "forslag": "Pour les enseignants"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[4][1]",
+      "sv": "Öppna lärarläget i spelinställningarna. Där kan du förbereda ordlistor och dela dem med en länk eller QR-kod. Ordlistorna sparas på den här enheten. En delad lista kan öppnas igen med samma länk.",
+      "en": "Open teacher mode in game settings. Prepare word lists and share them with a link or QR code. Word lists are saved on this device. A shared list can be opened again using the same link.",
+      "nu": "Ouvre le mode enseignant dans les paramètres du jeu. Prépare des listes de mots et partage-les par lien ou code QR. Les listes sont enregistrées sur cet appareil. Le même lien permet de rouvrir la liste.",
+      "forslag": "Ouvre le mode enseignant dans les paramètres du jeu. Prépare des listes de mots et partage-les par lien ou code QR. Les listes sont enregistrées sur cet appareil. Le même lien permet de rouvrir une liste partagée."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[5][0]",
+      "sv": "Läs och fortsätt",
+      "en": "Read and continue",
+      "nu": "Lire et continuer",
+      "forslag": "Lire et continuer"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutGame.fr.sections[5][1]",
+      "sv": "Stäng med knappen nedan eller Escape. Din pågående omgång finns kvar.",
+      "en": "Close with the button below or Escape. Your current round is preserved.",
+      "nu": "Ferme-les avec le bouton ci-dessous ou Échap. Ta manche en cours est conservée.",
+      "forslag": "Ferme cette page avec le bouton ci-dessous ou la touche Échap. Ta manche en cours est conservée."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.title",
+      "sv": "Om Språklekar",
+      "en": "About Language Play",
+      "nu": "À propos de Jeux de sons",
+      "forslag": "À propos des Jeux de sons"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.back",
+      "sv": "Tillbaka till Språklekar",
+      "en": "Back to Language Play",
+      "nu": "Retour à Jeux de sons",
+      "forslag": "Retour aux Jeux de sons"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.intro",
+      "sv": "Lek med rim, ord, stavelser och första eller sista ljudet i ord.",
+      "en": "Explore rhymes, words, syllables and the first or last sounds in words.",
+      "nu": "Joue avec les rimes, les mots, les syllabes et les sons du début ou de la fin des mots.",
+      "forslag": "Joue avec les rimes, les mots, les syllabes et les sons du début ou de la fin des mots."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.sections[0][0]",
+      "sv": "Så leker du",
+      "en": "How to play",
+      "nu": "Comment jouer",
+      "forslag": "Comment jouer"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.sections[0][1]",
+      "sv": "Öppna Spelinställningar och välj träning. Tryck på ljudknappen och lyssna. Välj en bild eller räkna ord och stavelser. Tryck på Nästa för att fortsätta.",
+      "en": "Open Game settings and choose an activity. Press the audio button and listen. Choose a picture or count words and syllables. Press Next to continue.",
+      "nu": "Ouvre les paramètres et choisis une activité. Appuie sur le bouton audio et écoute. Choisis une image ou compte les mots et les syllabes. Appuie sur Suivant.",
+      "forslag": "Ouvre les paramètres du jeu et choisis une activité. Appuie sur le bouton audio et écoute. Choisis une image ou compte les mots et les syllabes. Appuie sur Suivant pour continuer."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.sections[1][0]",
+      "sv": "Ledtråd och facit",
+      "en": "Hints and answers",
+      "nu": "Indice et solution",
+      "forslag": "Indice et solution"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.sections[1][1]",
+      "sv": "Visa ledtråden om du behöver hjälp. När du svarat rätt visas facit direkt på bakgrunden. I räkneövningar visas också antalet.",
+      "en": "Show a hint if you need help. After a correct answer, the solution appears directly on the background. Counting activities also show the total.",
+      "nu": "Affiche un indice si nécessaire. Après une bonne réponse, la solution apparaît directement sur le fond. Les exercices de comptage affichent aussi le total.",
+      "forslag": "Affiche un indice si nécessaire. Après une bonne réponse, la solution apparaît directement sur le fond. Les exercices de comptage affichent aussi le total."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.sections[2][0]",
+      "sv": "Blomkampen nybörjare",
+      "en": "Bloombattle for beginners",
+      "nu": "Débutant",
+      "forslag": "Duel floral pour débutants"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.sections[2][1]",
+      "sv": "Lyssna på en enkel ledtråd och gissa ett ord med tre bokstäver.",
+      "en": "Listen to a simple clue and guess a three-letter word.",
+      "nu": "Écoute un indice simple et devine un mot de trois lettres.",
+      "forslag": "Écoute un indice simple et devine un mot de trois lettres."
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.sections[3][0]",
+      "sv": "Lek tillsammans",
+      "en": "Play together",
+      "nu": "Jouer ensemble",
+      "forslag": "Jouer ensemble"
+    },
+    {
+      "fil": "src/content/aboutGame.ts",
+      "nyckel": "aboutBornholmslek.fr.sections[3][1]",
+      "sv": "Turas om att svara och klappa stavelser.",
+      "en": "Take turns answering and clapping syllables.",
+      "nu": "Répondez à tour de rôle et frappez les syllabes.",
+      "forslag": "Répondez à tour de rôle et tapez dans vos mains pour chaque syllabe."
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[0]",
+      "sv": "Lyssna på ljudet. Välj bilden som passar.",
+      "en": "Listen to the sound. Choose the matching picture.",
+      "nu": "Écoute le son. Choisis l’image qui correspond.",
+      "forslag": "Écoute le son. Choisis l’image qui correspond.",
+      "stage": "listen"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[1]",
+      "sv": "Lyssna på ordet. Välj bilden som rimmar.",
+      "en": "Listen to the word. Choose the picture that rhymes.",
+      "nu": "Écoute le mot. Choisis l’image dont le nom rime avec lui.",
+      "forslag": "Écoute le mot. Choisis l’image dont le nom rime avec ce mot.",
+      "stage": "rhyme"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[2]",
+      "sv": "Lyssna på meningen. Tryck en gång för varje ord. Kolla sedan svaret.",
+      "en": "Listen to the sentence. Tap once for each word. Then check your answer.",
+      "nu": "Écoute la phrase. Appuie une fois pour chaque mot. Puis vérifie ta réponse.",
+      "forslag": "Écoute la phrase. Appuie une fois pour chaque mot. Puis vérifie ta réponse.",
+      "stage": "sentence"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[3]",
+      "sv": "Lyssna på ordet. Klappa en gång för varje stavelse. Kolla sedan svaret.",
+      "en": "Listen to the word. Clap once for each syllable. Then check your answer.",
+      "nu": "Écoute le mot. Tape dans tes mains pour chaque syllabe. Puis vérifie ta réponse.",
+      "forslag": "Écoute le mot. Tape une fois dans tes mains pour chaque syllabe. Puis vérifie ta réponse.",
+      "stage": "syllables"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[4]",
+      "sv": "Lyssna på ordet. Välj bilden som passar.",
+      "en": "Listen to the word. Choose the matching picture.",
+      "nu": "Écoute le mot. Choisis l’image qui correspond.",
+      "forslag": "Écoute le mot. Choisis l’image qui correspond.",
+      "stage": "quantity"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[5]",
+      "sv": "Lyssna på delarna. Sätt ihop dem och välj rätt bild.",
+      "en": "Listen to the parts. Put them together and choose the picture.",
+      "nu": "Écoute les parties. Assemble-les et choisis l’image qui correspond.",
+      "forslag": "Écoute les parties. Assemble-les et choisis l’image du mot formé.",
+      "stage": "compounds"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[6]",
+      "sv": "Lyssna på ordet och delen som ska bort. Välj bilden för det som blir kvar.",
+      "en": "Listen to the word and the part to take away. Choose what is left.",
+      "nu": "Écoute le mot et la partie à enlever. Choisis l’image de ce qui reste.",
+      "forslag": "Écoute le mot et la partie à enlever. Choisis l’image du mot qui reste.",
+      "stage": "removePart"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[7]",
+      "sv": "Lyssna på första ljudet i ordet. Välj bilden som börjar likadant.",
+      "en": "Listen to the first sound. Choose the picture that starts the same way.",
+      "nu": "Écoute le premier son. Choisis l’image dont le nom commence pareil.",
+      "forslag": "Écoute le premier son du mot. Choisis l’image dont le nom commence par le même son.",
+      "stage": "onset"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[8]",
+      "sv": "Lyssna på orden. Välj bilden vars ord börjar med ett annat ljud.",
+      "en": "Listen to the words. Choose the one that starts with a different sound.",
+      "nu": "Écoute les mots. Choisis l’image dont le nom commence par un son différent.",
+      "forslag": "Écoute les mots. Choisis l’image dont le nom commence par un son différent.",
+      "stage": "oddOnset"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[9]",
+      "sv": "Lyssna på sista ljudet i ordet. Välj bilden som slutar likadant.",
+      "en": "Listen to the last sound. Choose the picture that ends the same way.",
+      "nu": "Écoute le dernier son. Choisis l’image dont le nom se termine pareil.",
+      "forslag": "Écoute le dernier son du mot. Choisis l’image dont le nom finit par le même son.",
+      "stage": "ending"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[10]",
+      "sv": "Lyssna på ljuden. Sätt ihop dem till ett ord och välj rätt bild.",
+      "en": "Listen to the sounds. Put them together and choose the word’s picture.",
+      "nu": "Écoute les sons. Assemble-les pour former un mot et choisis son image.",
+      "forslag": "Écoute les sons. Assemble-les pour former un mot et choisis son image.",
+      "stage": "phonemes"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[11]",
+      "sv": "Lyssna på alla orden. Välj bilden för ordet som kom först.",
+      "en": "Listen to all the words. Choose the picture for the first word.",
+      "nu": "Écoute tous les mots. Choisis l’image du premier mot.",
+      "forslag": "Écoute tous les mots. Choisis l’image du premier mot.",
+      "stage": "first"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[12]",
+      "sv": "Lyssna på alla orden. Välj bilden för ordet i mitten.",
+      "en": "Listen to all the words. Choose the picture for the middle word.",
+      "nu": "Écoute tous les mots. Choisis l’image du mot du milieu.",
+      "forslag": "Écoute tous les mots. Choisis l’image du mot du milieu.",
+      "stage": "middle"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[13]",
+      "sv": "Lyssna på alla orden. Välj bilden för ordet som kom sist.",
+      "en": "Listen to all the words. Choose the picture for the last word.",
+      "nu": "Écoute tous les mots. Choisis l’image du dernier mot.",
+      "forslag": "Écoute tous les mots. Choisis l’image du dernier mot.",
+      "stage": "last"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[14]",
+      "sv": "Titta på bilden. Välj bokstaven som ordet börjar på.",
+      "en": "Look at the picture. Choose the letter that the word starts with.",
+      "nu": null,
+      "forslag": "Regarde l’image. Choisis la lettre par laquelle commence le mot.",
+      "stage": "letter"
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "soundPlayHelp.fr[15]",
+      "sv": "Läs ordet. Välj bilden som passar.",
+      "en": "Read the word. Choose the matching picture.",
+      "nu": null,
+      "forslag": "Lis le mot. Choisis l’image qui correspond.",
+      "stage": "readWord"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[0]",
+      "sv": "Vad är det som låter?",
+      "en": "What is making that sound?",
+      "nu": "Qu'est-ce qui fait ce bruit ?",
+      "forslag": "Qu'est-ce qui fait ce bruit ?",
+      "stage": "listen"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[1]",
+      "sv": "Vad rimmar på?",
+      "en": "What rhymes with?",
+      "nu": "Qu'est-ce qui rime ?",
+      "forslag": "Quel mot rime avec celui que tu entends ?",
+      "stage": "rhyme"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[2]",
+      "sv": "Hur många ord hör du?",
+      "en": "How many words do you hear?",
+      "nu": "Combien de mots entends-tu ?",
+      "forslag": "Combien de mots entends-tu ?",
+      "stage": "sentence"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[3]",
+      "sv": "Hur många stavelser hör du?",
+      "en": "How many syllables do you hear?",
+      "nu": "Combien de syllabes entends-tu ?",
+      "forslag": "Combien de syllabes entends-tu ?",
+      "stage": "syllables"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[4]",
+      "sv": "Vilket ord hör du?",
+      "en": "Which word do you hear?",
+      "nu": "Quel mot entends-tu ?",
+      "forslag": "Quel mot entends-tu ?",
+      "stage": "quantity"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[5]",
+      "sv": "Vad blir orden tillsammans?",
+      "en": "What do the words make together?",
+      "nu": "Quel mot forment-ils ensemble ?",
+      "forslag": "Quel mot forment ces parties ?",
+      "stage": "compounds"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[6]",
+      "sv": "Vad blir kvar?",
+      "en": "What is left?",
+      "nu": "Que reste-t-il ?",
+      "forslag": "Que reste-t-il ?",
+      "stage": "removePart"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[7]",
+      "sv": "Vilket börjar med samma ljud?",
+      "en": "Which starts with the same sound?",
+      "nu": "Lequel commence par le même son ?",
+      "forslag": "Quel mot commence par le même son ?",
+      "stage": "onset"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[8]",
+      "sv": "Vilket börjar annorlunda?",
+      "en": "Which starts differently?",
+      "nu": "Lequel commence différemment ?",
+      "forslag": "Quel mot commence par un son différent ?",
+      "stage": "oddOnset"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[9]",
+      "sv": "Vilket slutar med samma ljud?",
+      "en": "Which ends with the same sound?",
+      "nu": "Lequel finit par le même son ?",
+      "forslag": "Quel mot finit par le même son ?",
+      "stage": "ending"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[10]",
+      "sv": "Vilket ord bildar ljuden?",
+      "en": "What word do the sounds make?",
+      "nu": "Quel mot forment les sons ?",
+      "forslag": "Quel mot forment les sons ?",
+      "stage": "phonemes"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[11]",
+      "sv": "Vilket ord hörde du först?",
+      "en": "Which word did you hear first?",
+      "nu": "Quel mot as-tu entendu en premier ?",
+      "forslag": "Quel mot as-tu entendu en premier ?",
+      "stage": "first"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[12]",
+      "sv": "Vilket ord hörde du i mitten?",
+      "en": "Which word did you hear in the middle?",
+      "nu": "Quel mot as-tu entendu au milieu ?",
+      "forslag": "Quel mot as-tu entendu au milieu ?",
+      "stage": "middle"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[13]",
+      "sv": "Vilket ord hörde du sist?",
+      "en": "Which word did you hear last?",
+      "nu": "Quel mot as-tu entendu en dernier ?",
+      "forslag": "Quel mot as-tu entendu en dernier ?",
+      "stage": "last"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[14]",
+      "sv": "Vilken bokstav börjar ordet på?",
+      "en": "Which letter does the word start with?",
+      "nu": null,
+      "forslag": "Par quelle lettre commence le mot ?",
+      "stage": "letter"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "questions.fr[15]",
+      "sv": "Läs ordet och välj rätt bild",
+      "en": "Read the word and choose the picture",
+      "nu": null,
+      "forslag": "Lis le mot et choisis la bonne image",
+      "stage": "readWord"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "replay.fr[0]",
+      "sv": "Hör ljudet",
+      "en": "Listen to the sound",
+      "nu": "Écoute le son",
+      "forslag": "Écoute le son"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "replay.fr[1]",
+      "sv": "Hör ordet",
+      "en": "Listen to the word",
+      "nu": "Écoute le mot",
+      "forslag": "Écoute le mot"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "replay.fr[2]",
+      "sv": "Hör meningen",
+      "en": "Listen to the sentence",
+      "nu": "Écoute la phrase",
+      "forslag": "Écoute la phrase"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "replay.fr[3]",
+      "sv": "Hör orden",
+      "en": "Listen to the words",
+      "nu": "Écoute les mots",
+      "forslag": "Écoute les mots"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "replay.fr[4]",
+      "sv": "Hör ljuden",
+      "en": "Listen to the sounds",
+      "nu": "Écoute les sons",
+      "forslag": "Écoute les sons"
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "replayLabelForSoundRound.readWord",
+      "sv": "Hör frågan",
+      "en": "Listen to the task",
+      "nu": "Listen to the task",
+      "forslag": "Écouter la consigne"
+    }
+  ],
+  "osakra": [
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Change game size",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Do not show this text again",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "SOUND ON",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "SOUND OFF",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "New",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Switch to hard words",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Remove hints entirely",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Read hints in Swedish",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Change in ⚙️ Difficulty",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Got it!",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Read category and hint aloud",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Hold and drag the letter to the box!",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Play again!",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Guess!",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Enter one character",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Guess",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Finish composing, then guess one character.",
+      "problem": "Svensk text finns inte i gameLocale.ts. Ingen exakt motsvarande svensk text återfunnen i avlästa anrop/komponenter på main; sv är null, fransk bedömning utgår från den exakta engelska nyckeln."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Compound word",
+      "problem": "Den belagda svenska motsvarigheten i wordClassHelper.ts är Särskrivning, medan en och fr beskriver sammansatta ord. Behåll nuvarande franska i utkast, Claude kontrollerar avsedd övning innan ändring."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "Page",
+      "problem": "Den belagda svenska texten är Helsida. Förslaget Page entière förtydligar detta och skiljer från Plein écran. Kontrollera bredd och avsedd layout."
+    },
+    {
+      "fil": "src/content/gameLocale.ts",
+      "nyckel": "gameTitles.fr",
+      "problem": "Fransk speltitel DUEL FLORAL medan fransk Om-text använder Blomkampen. Behåll båda som nu; namnvalet är Joakims, ingen namnändring i detta utkast."
+    },
+    {
+      "fil": "src/content/soundPlayHelpCopy.ts",
+      "nyckel": "letter/readWord",
+      "problem": "Franska arrayen innehåller bara index 0–13, svenska/engelska innehåller 0–15. Fyra saknade franska texter föreslås i texter; nu:null betyder saknad i källan. Claude får integrera först efter korrekt språkstöd."
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "letter/readWord",
+      "problem": "Franska arrayen innehåller bara index 0–13, svenska/engelska innehåller 0–15. Fyra saknade franska texter föreslås i texter; nu:null betyder saknad i källan. Claude får integrera först efter korrekt språkstöd."
+    },
+    {
+      "fil": "src/content/soundPlayQuestionCopy.ts",
+      "nyckel": "replayLabelForSoundRound.readWord",
+      "problem": "Nuvarande franska fall ger uttryckligen engelska 'Listen to the task' eftersom villkoret endast hanterar svenska; ny fransk text rekommenderas, Claude äger kodändringen."
+    }
+  ],
+  "notering": "Alla textposter i fyra angivna filer, inklusive replay och faktisk engelskspråkig fallback, genomlästa. Befintliga korrekta texter bevaras som identiska forslag. Svenska värden i gameLocale hämtas från belagda anropsställen eller lämnas null; inget gissat sv-original. Knappar förkortade där idiomatisk betydelse bevaras; franska kan kräva fler tecken än engelska (exempelvis Activer le son, Plein écran), faktisk bredd behöver Claude verifiera. Två egna genomgångar, inte modersmålsgranskning. Ingen kodändring.",
+  "lasta": 156
+}
