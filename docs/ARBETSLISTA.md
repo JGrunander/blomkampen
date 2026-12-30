@@ -325,11 +325,11 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 
 Sedan går vi vidare till franskan. Svenskan och engelskan är facit när allt det här är avbockat:
 
-- [ ] De vanliga orden som saknas är inne på båda språken, med lätt och vag ledtråd och röst (W01–W16).
+- [x] De vanliga orden som saknas är inne på båda språken (rösten spelas in), med lätt och vag ledtråd och röst (W01–W16).
 - [ ] Analysen A01–A08 är läst, och allt med vikt 1 är åtgärdat.
 - [x] Rättningarna efter kontrollen av alla övningar är inne (#1015).
 - [x] Snabbare start är inne (#1016, 30 december kl. 12.05). **Regel framåt:** spelaren hämtar bara de språk som går att välja, aldrig alla.
-- [ ] Vad är det som låter? 100 ljud. 89 finns. De elva sista har Joakims ja (L03).
+- [x] Vad är det som låter? 100 ljud finns.
 - [ ] Tas sist: Ljuda ihop, bokstävernas röst och de omritade tecknen. De hindrar inte att franskan börjar.
 
 ### Claudes analys 30 december kl. 10.45 (första delen)

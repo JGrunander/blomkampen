@@ -35,7 +35,7 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 30/12 | Snabbare start på mobil: spelarna hämtar bara svenska och engelska ord. Ingen synlig ändring | #1016 | inne 30/12 kl. 12.05 | nej | |
 | 30/12 | Åtta nya bilder till Språklekar (525–532) | #1019 | inne 30/12 | nej | |
 | 30/12 | Elva nya ljud i Vad är det som låter?: hosta, gäspa, orm, sax, dragkedja, bowling, bordtennis, borrmaskin, speldosa, cykelpump, sugrör (Joakims ja kl. 12.00) | #1018, #1020 | inne 30/12 | nej | |
-| 30/12 | 284 vanliga ord med egna ledtrådar på båda språken och två nya kategorier: Tid och väder, Fordon och staden (Joakims ja kl. 12.00). 1 135 ljud beställda (87 507 tecken). Bild skickad till Joakim | #1021 | går in när testerna är gröna | nej | |
+| 30/12 | 284 vanliga ord med egna ledtrådar på båda språken och två nya kategorier: Tid och väder, Fordon och staden (Joakims ja kl. 12.00). 1 135 ljud beställda (87 507 tecken). Bild skickad till Joakim | #1021 | inne 30/12 kl. 16.21 | nej | |
 | 30/12 | Spelet blev en tom sida på iPad före iOS 16.4. Rättat, och lärarlänken öppnas nu även där. Prövat i en efterliknad äldre webbläsare, inte på en riktig iPad | #1022 | inne 30/12 kl. 15.07 | nej | |
-| 30/12 | Två korta upplysningar till lärare: skriv inte elevernas namn, och spelet är ett komplement till läsundervisningen (Gult, bild skickad) | #1024 | går in när testerna är gröna | nej | |
+| 30/12 | Två korta upplysningar till lärare: skriv inte elevernas namn, och spelet är ett komplement till läsundervisningen (Gult, bild skickad) | #1024 | inne 30/12 kl. 16.21 | nej | |
 | 30/12 | Sex omritade tecken jämförda med beskrivningarna i Svenskt teckenspråkslexikon: KOMPIS, HUND, SKOLA, BRUN, LEDSEN, ELEFANT. Filmerna är inte sedda. De 14 andra ur T15–T22 visas inte | – | väntar på Joakims ja, inte i spelet | nej | |
