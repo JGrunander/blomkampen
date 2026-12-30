@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "paket": "T20",
+  "status": "granskningsutkast",
+  "kalla": {
+    "nav": "063f3647ff3e6e65832787122a4420d6591ba41f",
+    "main": "003e99711e06ab5ea696e5e986305da24a784f03",
+    "lexikon": "Svenskt teckenspråkslexikon, Stockholms universitet; formbeskrivningar och stillfoton studerade som sakreferens, inte återgivna."
+  },
+  "modellbilder": [
+    {
+      "fil": "src/assets/teckensprak/tack-trimmad.png",
+      "blob": "f2184ea7caed81465085d8c07e2a468ed9b44a9c"
+    },
+    {
+      "fil": "public/sign-language/words/delfin.webp",
+      "blob": "1d2e5025c9fbba3e23f40afa63b23770ede3eef1"
+    }
+  ],
+  "tecken": [
+    {
+      "ord": "VIT",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/02773",
+      "film": "ej sedd",
+      "formbeskrivning": "Höger pekfinger riktat in mot halsen med handflatan ned, förs framåt från kontakt bredvid halsen och slås samtidigt framåt.",
+      "steg": [
+        {
+          "fil": "vit-1.png",
+          "visar": "Pekfingret riktat in vid höger sida av halsen.",
+          "rorelse": {
+            "riktning": "framåt från sidan av halsen, pekfingret slås framåt",
+            "form": "rak",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "vit-2.png",
+          "visar": "Pekfingret framåt/nedåt och handen framför kroppen utan halskontakt.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Trevartsbilden skiljer halskontakt från framförläge. Kontrollera medial kontakt, handledens vinkel och slutets exakta pekfingerriktning i film."
+    },
+    {
+      "ord": "BRUN",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/07996",
+      "film": "ej sedd",
+      "formbeskrivning": "Höger L-hand med pekfingret riktat åt tecknarens vänster och handflatan in mot ansiktet, upprepade kontakter ovanför munnen.",
+      "steg": [
+        {
+          "fil": "brun-1.png",
+          "visar": "L-handen vid överläppen, pekfinger vågrätt åt tecknarens vänster.",
+          "rorelse": {
+            "riktning": "ut från ansiktet",
+            "form": "rak",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "brun-2.png",
+          "visar": "Samma L-hand framför ansiktet utan beröring.",
+          "rorelse": {
+            "riktning": "in mot området ovanför munnen för nästa kontakt",
+            "form": "rak",
+            "upprepas": true
+          }
+        }
+      ],
+      "granskning": "Kontakt och avstånd syns i två bilder, L-formen är synlig. Kontrollera exakt kontaktpunkt och riktning för upprepningen mot filmen."
+    }
+  ],
+  "osakra": [
+    {
+      "ord": "RÖD",
+      "lexikon": "https://teckensprakslexikon.su.se/ord/02751",
+      "film": "ej sedd",
+      "problem": "Två försök. Mundelen syns men slutets E-hand fick otydlig tum- och fingerplacering och i andra försöket felvänd handflata. Ingen PNG lämnas."
+    },
+    {
+      "ord": "BLÅ",
+      "lexikon": "https://teckensprakslexikon.su.se/ord/02647",
+      "film": "ej sedd",
+      "problem": "Två försök. Kontakt under ögat syns, men åtskillnaden mellan kontakt och frånläge blev otydlig eller försköts mot örat/lägre på kinden. Ingen PNG lämnas."
+    },
+    {
+      "ord": "GUL",
+      "lexikon": "https://teckensprakslexikon.su.se/ord/20017",
+      "film": "ej sedd",
+      "problem": "Två försök. Första försöket visar rätt sidoförflyttning men nyphandens tum är otydlig. Andra försöket visar tydligare tum, men fel/otydlig rörelse längs pekfingret och öppen nypform. Ingen PNG lämnas."
+    }
+  ],
+  "notering": "Originalillustrationer genererade för Blomkampen; ingen lexikonbild kopierad. Rena steg utan pilar, siffror eller text, pilar byggs senare av Claude. Inte sakgranskat eller publicerat, godkännande av Joakim krävs före spel.",
+  "filer": [
+    {
+      "fil": "T20-oversikt.png",
+      "byte": 86197,
+      "sha256": "2e3c9a7adaaa8feb772f4aac43854bec2b85f6e788052a25a661969d409a51b1",
+      "blob": "62ae385a959c9e21053c26df9d81f4e0becae9f9",
+      "dimensioner": "648x648"
+    },
+    {
+      "fil": "brun-1.png",
+      "byte": 152148,
+      "sha256": "023555f1219714c81e88e2424b4491cc56d57d208cbe577f991865f1f953e96f",
+      "blob": "49ee6d0080fa03107810661b2ddcc0852bda9b2d",
+      "dimensioner": "1024x1024"
+    },
+    {
+      "fil": "brun-2.png",
+      "byte": 155510,
+      "sha256": "b760b94b9d9af8fa55053e5dee59b7f5453ac71a16a5f94c974dcb0e55c051c6",
+      "blob": "f5308e85a90ba260183798362b6fd44a2e5612ee",
+      "dimensioner": "1024x1024"
+    },
+    {
+      "fil": "vit-1.png",
+      "byte": 153853,
+      "sha256": "364bbbcf4eb639b35a492c7323214d4b35d74293b7f9fbfe86e626832fc8ca33",
+      "blob": "da0588d6a1cdfbfa31128e3d3d4dd0772ce588f2",
+      "dimensioner": "1024x1024"
+    },
+    {
+      "fil": "vit-2.png",
+      "byte": 152023,
+      "sha256": "dea7702b601e8d77733a112926b1523aae2f176e4900e1bb30ec114fcd98ffad",
+      "blob": "b09400b3d37a647706b311315a42e8e8fd838ca3",
+      "dimensioner": "1024x1024"
+    }
+  ]
+}
