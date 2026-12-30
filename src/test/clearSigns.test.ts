@@ -10,7 +10,7 @@ const signs = () => publishedWords("sv").filter(word => word.category.includes("
 
 it("offers only the signs with a clear picture, and saves the others", () => {
   const offered = signs().filter(word => wordMatchesFilter(word, { type: "category", categoryKey: "Teckenspråk Vanliga" }));
-  expect(offered).toHaveLength(21);
+  expect(offered).toHaveLength(23);
   for (const word of offered) expect(waitingSigns.has(word.word)).toBe(false);
   for (const word of waitingSigns) expect(signs().some(sign => sign.word === word), word).toBe(true);
 });
