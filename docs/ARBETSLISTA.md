@@ -296,6 +296,19 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 | E112 | Blomkampen för nybörjare, engelska | 80 | ☑ | ☑ |
 | E113 | Blomkampen för nybörjare, engelska | 70 | ☑ | ☑ |
 
+### Claudes analys 30 december kl. 10.45 (första delen)
+
+| Vikt | Var | Vad | Åtgärd |
+|---:|---|---|---|
+| 1 | Blomkampens ordlista | 41 av 197 mycket vanliga svenska ord saknas helt, och engelskan har samma lucka | W01–W08, sedan bygger Claude |
+| 1 | Start på mobil | Startrutan syns efter cirka 8 sekunder i ett prov med 9 Mbit/s och långsam telefon. 3,7 MB av det är ordlistor för alla tolv språk | Claude: hämta bara språket som används. Ingen synlig ändring |
+| 2 | Nivåer | Vanliga ord ligger som svåra: GLAD, RÄDD, SJUK, HAN, HON, SAD, HE, SHE | Claude och A03 |
+| 2 | Ledtrådar | 73 svenska och 126 engelska lätta ledtrådar är längre än 14 ord, mest i Ordklasser i meningar | Kontrolleras i A05 |
+| 3 | Mobil | Ljud av och Helskärm är 28 × 28 punkter, och Hastighet har text på 10–11 punkter | Förslag visas för Joakim |
+| 3 | Dator | Allt är ganska litet på en stor skärm | Förslag visas för Joakim |
+
+Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och dator, alla knappar har namn för skärmläsare, inga fel visades, och svaret står inte i någon lätt ledtråd.
+
 ### Arbetsordning för Claude (Joakim 29 december kl. 15.31–15.37)
 
 **Joakim kl. 17.45: Claude bygger bara mot det svensk-engelska läget.** Allt nytt byggs, testas och mäts i den versionen. Det gäller också när spelet byggs ut: nya språk läggs till i det svensk-engelska läget och utgår från det. De gamla språkdelarna byggs det inte vidare på. ChatGPT:s texter till nya språk sparas till dess, och ingen kod görs för dem nu.
