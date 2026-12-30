@@ -376,7 +376,7 @@ Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och 
 
 Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
 
-1. **Klart på svenska och engelska:** det som är kvar med vikt 1 i A08 (delade länkar och QR-kod, synligt besked när ljudet inte kommer, skärmläsare) och Ljuda ihop.
+1. **Klart på svenska och engelska:** det som är kvar med vikt 1 i A08 (delade länkar och QR-kod, synligt besked när ljudet inte kommer). Skärmläsare är klart (#1029). Ljuda ihop tas sist.
 2. **Granska franskan:** M01–M19, V, S och G med `-r2`. Sedan spanskan och serbiskan.
 3. **Bygg franskan** i det svensk-engelska läget, dold för spelarna. Joakim ser den innan den visas. Sedan spanska och serbiska på samma sätt.
 4. **Färre och snabbare tester**, så att varje ändring går fortare in. Behövs före 8 januari, se `docs/PLAN-PRIVAT-REPO.md` (förslag, ändrade flöden kräver Joakims ja).

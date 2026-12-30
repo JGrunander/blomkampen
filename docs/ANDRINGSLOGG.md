@@ -43,4 +43,4 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 30/12 | Rösten till de 284 nya orden: 566 ljud med Sonia och 569 med Sofie | #1025, #1027 | inne 30/12 kl. 18.11 | nej | |
 | 30/12 | Tre tester som ibland föll fast spelet fungerade väntar nu in spelet. Inget ändras för spelarna | #1028 | inne 30/12 kl. 20.02 | nej | |
 | 30/12 | Förslag: gul ruta när ett ljud i Språklekar inte kan spelas. Den röda texten togs bort 15/12 | – | väntar på Joakims ja, bild skickad | nej | |
-| 30/12 | Skärmläsare: ordspelet säger nu om bokstaven var rätt och hur långt ordet har kommit. Syns inte. Startrutan, Språklekar, menyn och lärarläget genomgångna utan andra viktiga fel. Prövat med verktyg, inte med en riktig skärmläsare | #1029 | går in när testerna är gröna | nej | |
+| 30/12 | Skärmläsare: ordspelet säger nu om bokstaven var rätt och hur långt ordet har kommit. Syns inte. Startrutan, Språklekar, menyn och lärarläget genomgångna utan andra viktiga fel. Prövat med verktyg, inte med en riktig skärmläsare | #1029 | inne 30/12 kl. 21.30 | nej | |
