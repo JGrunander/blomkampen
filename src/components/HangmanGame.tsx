@@ -75,6 +75,7 @@ import {publishedWords} from '@/content/runtime';
 import {languageOptions,isContentLanguage} from '@/content/languages';
 import { automaticMenuLanguage, saveMenuLanguage, savedMenuLanguage, visitorCountry } from '@/utils/menuLanguage';
 import LanguageFlagSelector from './LanguageFlagSelector';
+import GuessAnnouncer from './GuessAnnouncer';
 import { teacherText } from '@/content/teacherLocale';
 import { eligibleGameplayWords, levelsForMixedWordClasses, mainGameWordFilter, usesSeparateWordLevels, wordMatchesFilter } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
@@ -1494,7 +1495,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   };
 
   return (
-    <div data-sign-alphabet={isSignAlphabet || undefined} data-sign-tablet-layout={tabletSignLayout || undefined} data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+    <div role="main" data-sign-alphabet={isSignAlphabet || undefined} data-sign-tablet-layout={tabletSignLayout || undefined} data-fullscreen={isFullscreen || undefined} data-compact-clue={landscapeClue && !soundPlay ? "true" : undefined} data-screen-layout={screenFit.large ? "large" : "mobile"} data-pilot-entry-id={pilotMode ? currentWord.entryId : undefined} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+      {!soundPlay && <GuessAnnouncer word={currentWord.word} guessed={guessedLetters} wrong={wrongGuesses} maxWrong={withoutFailure ? undefined : maxWrongGuesses} over={gameOver} uiLanguage={uiLanguage} />}
       {!signFilter && sharedEdition !== 'sound' && !hasCustomWords && !isSharedCategory && !isSharedSound && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && startLanguage && <GameStartChoice
         language={startLanguage ? (chosenMenuLanguage || country ? uiLanguage : startLanguage) : null}
         onLanguage={value => {
