@@ -1,4 +1,5 @@
 import type { SoundPlayRound } from "./swedishSoundPlayWords";
+import { isAmericanSoundWord } from "./britishSoundWords";
 import { soundPlayWordPictureIds } from "./soundPlayWordPictureIds";
 
 // "Hitta bokstaven" and "Läs ordet" (owner's yes 27 December 2026). Only words with a picture of
@@ -28,19 +29,21 @@ const alternatives: Record<Language, readonly string[]> = {
 // Short words that are still hard to read: the letters do not have their usual sounds.
 const hardToRead: Record<Language, RegExp> = {
   sv: /^(?:bagel|chili|citron|cykel|dusch|giraff|gitarr|zebra|get|gem|hjort|kiwi|pizza|kedja|kjol|varg|korg|älg|skunk|sked|manet|persika)$/u,
-  en: /^(?:onion|eagle|guitar|monkey|trophy|beaver|ear|whale|school|sword|knife|knee|lizard|castle|onions|peach|llama|bread|bear|pear|swan|mouth|horse|house|nose|mouse|bagel|shower|koala|waffle|turkey|cookie|cherry|goose|moose|violin|toilet|tomato|potato|orange|juice|zebra|spider|tiger|lion|mango|pizza|rocket)$/u,
+  en: /^(?:heart|island|knot|lamb|piano|pigeon|eyes|soup|phone|orange|honey|glove|bowl|crow|leaves|onion|eagle|guitar|monkey|trophy|beaver|ear|whale|school|sword|knife|knee|lizard|castle|onions|peach|llama|bread|bear|pear|swan|mouth|horse|house|nose|mouse|bagel|shower|koala|waffle|turkey|cookie|cherry|goose|moose|violin|toilet|tomato|potato|orange|juice|zebra|spider|tiger|lion|mango|pizza|rocket)$/u,
 };
 // Pictures that may be taken for each other are never two answers to the same word.
 const lookAlike: Record<Language, readonly (readonly string[])[]> = {
   sv: [["anka", "svan", "gås", "duva", "höna", "tupp", "örn", "fågel", "uggla"], ["ros", "solros", "tulpan"], ["mask", "orm", "larv"], ["räv", "varg", "hund"], ["mus", "råtta"],
     ["lama", "får", "get", "kamel"], ["skål", "tekopp", "kopp"], ["sten", "potatis"], ["apa", "gorilla"], ["fluga", "bi", "mygga", "myra", "geting"], ["stol", "soffa"], ["sko", "känga"], ["haj", "val", "fisk", "delfin", "säl"],
     ["bil", "polisbil"], ["ödla", "drake"], ["krabba", "hummer"], ["hus", "slott", "skola"], ["glass", "kaka", "tårta"], ["näsa", "öra", "mun"], ["groda", "padda"], ["gran", "träd"], ["ko", "häst", "hjort", "älg"]],
-  en: [["bird", "duck", "swan", "goose", "owl", "eagle", "hen", "rooster", "turkey"], ["bat", "bird"], ["fox", "dog", "wolf"], ["bee", "beetle", "ant", "fly"], ["fish", "whale", "shark", "seal", "dolphin"],
+  en: [["fork", "spoon"], ["bowl", "soup", "rice", "salad", "plate"], ["hat", "cap"], ["sheep", "lamb", "goat", "llama"], ["boot", "shoe", "sneaker"], ["chick", "hen", "crow", "pigeon", "bird", "duck"], ["stone", "rock", "potato"], ["milk", "water", "waves", "stream", "pool", "sea"], ["car", "bus", "lorry", "minibus", "tram", "train"], ["cake", "muffin", "pie"], ["jacket", "coat", "jumper", "blouse"], ["tower", "castle"], ["prince", "king"], ["apple", "peach", "orange", "tomato"], ["parcel", "gift", "box"], ["tree", "forest", "leaf"], ["sofa", "chair"], ["ball", "globe"], ["bird", "duck", "swan", "goose", "owl", "eagle", "hen", "rooster", "turkey"], ["bat", "bird"], ["fox", "dog", "wolf"], ["bee", "beetle", "ant", "fly"], ["fish", "whale", "shark", "seal", "dolphin"],
     ["bed", "chair", "sofa"], ["frog", "lizard"], ["crab", "shrimp", "lobster"], ["bus", "car", "train"], ["goat", "sheep", "llama"], ["snake", "worm", "snail"], ["cat", "tiger", "lion"], ["cow", "horse", "goat", "moose"], ["foot", "sock", "shoe"], ["tent", "house", "castle"], ["sun", "moon"]],
 };
 const single = (word: string) => /^\p{L}+$/u.test(word);
 const first = (word: string) => [...word][0];
-const words = (language: Language) => Object.keys(soundPlayWordPictureIds[language]).filter(single)
+// Swedish writes these in one word (cykelhjälm), English often in two (bike helmet).
+const named = (word: string) => /^\p{L}+(?: \p{L}+)?$/u.test(word);
+const words = (language: Language, fits: (word: string) => boolean) => Object.keys(soundPlayWordPictureIds[language]).filter(word => fits(word) && !(language === "en" && isAmericanSoundWord(word)))
   .map(word => word.toLocaleLowerCase(language)).filter((word, i, all) => all.indexOf(word) === i && word in soundPlayWordPictureIds[language]);
 const capital = (word: string) => first(word).toLocaleUpperCase("sv") + word.slice(first(word).length);
 
@@ -64,7 +67,7 @@ const pick = (from: readonly string[], index: number, fits: (candidate: string, 
 
 export function letterRounds(language: Language): SoundPlayRound[] {
   const mixed = (a: string, b: string) => a === b || alike[language].some(group => group.includes(a) && group.includes(b));
-  return words(language).filter(word => !otherFirstSound[language].test(word) && !otherSoundWords[language].has(word) && alternatives[language].concat(["j", "z", "v"]).includes(first(word)))
+  return words(language, language === "en" ? named : single).filter(word => !otherFirstSound[language].test(word) && !otherSoundWords[language].has(word) && !otherSoundWords[language].has(word.split(" ")[0]) && alternatives[language].concat(["j", "z", "v"]).includes(first(word)))
     .flatMap((word, index): SoundPlayRound[] => {
       const answer = first(word);
       const others = pick(alternatives[language], index, (candidate, chosen) => ![answer, ...chosen].some(letter => mixed(letter, candidate)));
@@ -75,7 +78,7 @@ export function letterRounds(language: Language): SoundPlayRound[] {
 
 export const MAX_READ_LENGTH = 6;
 export function readWordRounds(language: Language): SoundPlayRound[] {
-  const bank = words(language).filter(word => [...word].length <= MAX_READ_LENGTH && !hardToRead[language].test(word));
+  const bank = words(language, single).filter(word => [...word].length <= MAX_READ_LENGTH && !hardToRead[language].test(word));
   const mixed = (a: string, b: string) => first(a) === first(b) || lookAlike[language].some(group => group.includes(a) && group.includes(b));
   return bank.flatMap((word, index): SoundPlayRound[] => {
     const others = pick(bank, index + 7, (candidate, chosen) => ![word, ...chosen].some(other => mixed(other, candidate)));

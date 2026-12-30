@@ -77,7 +77,8 @@ function problem(task, language, facts) {
   const options = [task.answer, ...task.others];
   if (!options.every(word => Object.hasOwn(facts.pictures, word))) return 'bild saknas: ' + options.filter(word => !Object.hasOwn(facts.pictures, word)).join(', ');
   if (new Set(options.map(word => facts.pictures[word])).size !== 3) return 'två bilder är för lika';
-  if (task.mode === 'removePart' && ![task.removed + task.answer, task.answer + task.removed].includes(task.compound)) return 'delarna bildar inte ordet';
+  // English writes many of these words with a space: bus stop.
+  if (task.mode === 'removePart' && ![task.removed + task.answer, task.answer + task.removed].includes(language === 'en' ? task.compound.replace(/^(\S+) (\S+)$/, '$1$2') : task.compound)) return 'delarna bildar inte ordet';
   if (task.mode === 'syllableBlends') {
     if (task.parts.join('') !== task.answer) return 'stavelserna bildar inte ordet';
     if (facts.syllables[task.answer] && facts.syllables[task.answer] !== task.parts.join('|')) return 'annan stavelsedelning än i spelet';
