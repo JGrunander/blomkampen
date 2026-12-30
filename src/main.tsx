@@ -1,7 +1,7 @@
 import { applyDesign, defaultDesign } from "@/content/design";
 import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
 import OpenGate from "@/components/OpenGate";
+import { loadWholeBank, needsWholeBank } from "@/content/wholeBank";
 import { installChunkErrorRecovery } from "@/utils/lazyWithReload";
 import "./index.css";
 
@@ -9,7 +9,13 @@ import "./index.css";
 installChunkErrorRecovery();
 applyDesign(document.documentElement, defaultDesign);
 
-createRoot(document.getElementById("root")!).render(<OpenGate><App /></OpenGate>);
+/** The languages must be in place before the game reads the word bank. */
+async function start() {
+  if (needsWholeBank(window.location)) await loadWholeBank();
+  const { default: App } = await import("./App.tsx");
+  createRoot(document.getElementById("root")!).render(<OpenGate><App /></OpenGate>);
+}
+void start();
 
 
 /** Each open tab refreshes after 23:45 Stockholm time, including after sleep. */

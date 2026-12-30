@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
+import { splitVocabulary } from "./scripts/split-vocabulary";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -14,6 +15,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [
+    splitVocabulary(),
     react(),
     mode === "development" && componentTagger(),
     VitePWA({
@@ -109,6 +111,7 @@ export default defineConfig(({ mode }) => ({
         // existing offline limit, instead of combining it with all app code.
         manualChunks(id) {
           if (id.endsWith('/src/content/published.json')) return 'published-vocabulary';
+          if (id.endsWith('/src/content/otherLanguages.ts')) return 'other-languages';
           const geographyDetail = id.match(/\/src\/content\/geography-detail\/(\d+)\.json$/);
           if (geographyDetail) return `geography-detail-${geographyDetail[1]}`;
           if (id.endsWith('/src/content/geography.json')) return 'geography-world';
