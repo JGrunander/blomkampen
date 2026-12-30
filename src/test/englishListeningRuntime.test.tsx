@@ -81,7 +81,7 @@ it('plays an English instruction before the same environmental clip on replay',a
 
 it('handles missing English speech and mute without silently passing the task',async()=>{
   vi.mocked(speakText).mockResolvedValue('unavailable');const view=render(<SwedishSoundPlay language="en" trainingMode="syllables"/>);
-  await waitFor(()=>expect(screen.getByText(/Check the English voice/)).toBeTruthy());
+  await waitFor(()=>expect(screen.getByText(/The sound could not play/)).toBeTruthy());
   view.rerender(<SwedishSoundPlay language="en" trainingMode="syllables" muted/>);vi.mocked(speakText).mockClear();
   hear('Listen to the word');expect(speakText).not.toHaveBeenCalled();
   expect(screen.getByText(/Turn on sound/)).toBeTruthy();

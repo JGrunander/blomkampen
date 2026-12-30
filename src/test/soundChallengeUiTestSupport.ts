@@ -1,6 +1,7 @@
 import { playableSoundRounds } from "../content/playableSoundRounds";
 import { replayLabelForSoundRound } from "../content/soundPlayQuestionCopy";
 import type { ContentLanguage } from "../content/validation";
+import { soundChallengeVoiceCopy } from "../content/soundChallengeVoiceCopy";
 import { objectSoundCopy } from "../content/objectSoundPlay";
 
 export type ChallengeMode = "oddOnset" | "removePart";
@@ -24,11 +25,17 @@ export function expectedReplayAudioStatus(message: string, label: string): strin
   return "(" + (message.includes(label) ? message.replace(label, value => '"' + value + '"') : message) + ")";
 }
 
-// Recorded sound failures include an icon in the Swedish visible message.
-// Compare the entire normalized status text, including its punctuation.
+// Players choose Swedish or English. There a sound that cannot be played gives a visible yellow box
+// with one short text for every kind of failure (owner's decision 30 December 2026).
+export const visibleAudioFailure: Partial<Record<ContentLanguage, string>> = {
+  sv: "Ljudet kunde inte spelas. Tryck på Hör igen.",
+  en: "The sound could not play. Press Listen again.",
+};
 export function objectSoundErrorStatus(language: ContentLanguage): string {
-  return language === "sv" ? "(Ljudet kunde inte spelas – tryck på ” Hör” igen)"
-    : expectedReplayAudioStatus(objectSoundCopy[language].error, objectSoundCopy[language].play);
+  return visibleAudioFailure[language] ?? expectedReplayAudioStatus(objectSoundCopy[language].error, objectSoundCopy[language].play);
+}
+export function challengeFailureStatus(language: ContentLanguage, mode: ChallengeMode): string {
+  return visibleAudioFailure[language] ?? challengeAudioStatus(language, mode, soundChallengeVoiceCopy[language].failed);
 }
 
 export function exactAudioStatus(statuses: HTMLElement[], expected: string): HTMLElement | null {
