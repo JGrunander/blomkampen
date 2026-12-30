@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "paket": "X07",
+  "underlag": [
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/blomkampen/paket/M07-spegel.json",
+      "blob": "9f884e2722538345818dc036e06a826dd353dd59"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M07",
+      "path": "docs/content-review/drafts/es-fr-sr/M07.json",
+      "blob": "4f50e2a2fc4afc5dbbfe48d898337ed0c04a0a29"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M07-ES-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M07-ES-r2.json",
+      "blob": "6e9cbed7aede96ffa50385fe9f54f94433f09458"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M07-FR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M07-FR-r2.json",
+      "blob": "a38cf12a3634247b6a08d04db97a910e64106988"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M07-SR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M07-SR-r2.json",
+      "blob": "6c8175ab16a10857d3da8c5e7aff6753083b193a"
+    }
+  ],
+  "granskade": 40,
+  "fel": [
+    {
+      "conceptId": "subject.home.laundry-room",
+      "sprak": "en-GB",
+      "ord": "UTILITY ROOM",
+      "falt": "godkanda",
+      "nu": [
+        "UTILITY ROOM"
+      ],
+      "fel": "Ledtråden omfattar tvätt och torkning; även laundry room är vanlig brittisk engelska.",
+      "forslag": [
+        "UTILITY ROOM",
+        "LAUNDRY ROOM"
+      ]
+    },
+    {
+      "conceptId": "shared.action.clean",
+      "sprak": "sv-SE",
+      "ord": "STÄDA",
+      "falt": "hint",
+      "nu": "Göra rent och snyggt",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Göra rent och snyggt."
+    },
+    {
+      "conceptId": "shared.action.throw",
+      "sprak": "sv-SE",
+      "ord": "KASTA",
+      "falt": "hint",
+      "nu": "Slänga något genom luften",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Slänga något genom luften."
+    },
+    {
+      "conceptId": "shared.action.dig",
+      "sprak": "sv-SE",
+      "ord": "GRÄVA",
+      "falt": "hint",
+      "nu": "Göra hål i marken med spade",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Göra hål i marken med spade."
+    },
+    {
+      "conceptId": "shared.action.whistle",
+      "sprak": "sv-SE",
+      "ord": "VISSLA",
+      "falt": "hint",
+      "nu": "Göra ljud genom att blåsa luft mellan läpparna",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Göra ljud genom att blåsa luft mellan läpparna."
+    },
+    {
+      "conceptId": "shared.action.whistle",
+      "sprak": "en-GB",
+      "ord": "WHISTLE",
+      "falt": "hint",
+      "nu": "Make sound by blowing air between your lips",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Make sound by blowing air between your lips."
+    },
+    {
+      "conceptId": "subject.home.bedroom",
+      "sprak": "sv-SE",
+      "ord": "SOVRUM",
+      "falt": "hint",
+      "nu": "Rummet där man sover",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Rummet där man sover."
+    },
+    {
+      "conceptId": "subject.home.attic",
+      "sprak": "sv-SE",
+      "ord": "VIND",
+      "falt": "hint",
+      "nu": "Utrymme högst upp under taket",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Utrymme högst upp under taket."
+    },
+    {
+      "conceptId": "subject.home.chimney",
+      "sprak": "en-GB",
+      "ord": "CHIMNEY",
+      "falt": "hint",
+      "nu": "Smoke goes out through it",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Smoke goes out through it."
+    }
+  ],
+  "osakra": [
+    {
+      "conceptId": "subject.home.stove",
+      "problem": "Cocina betyder spis och kök; de två ledtrådarna skiljer men samma svar får inte medföra att en av posterna försvinner."
+    },
+    {
+      "conceptId": "subject.home.veranda",
+      "problem": "Fransk véranda är ofta inbyggd/inglasad medan svensk och serbisk ledtråd beskriver öppen taktäckt uteplats. Kontrollera bilden; om den är öppen kan terrasse couverte vara en bättre fransk variant."
+    }
+  ],
+  "notering": "Fem språk bredvid varandra med r2-förslagen tillämpade på kopior. Jämförelse av betydelse, enkelhet, svarsläckage, närliggande svar samt artikel och skiljetecken. Endast ytterligare föreslagna rättelser och avgränsade kontrollpunkter; varken original eller spel ändrade. Riktad textgranskning och strukturella kontroller, inte fullständig modersmåls- eller ljudacceptans."
+}
