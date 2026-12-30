@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "paket": "X12",
+  "underlag": [
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/blomkampen/paket/M12-spegel.json",
+      "blob": "ba233e74afb7766270c496b7676e89301e5458c2"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M12",
+      "path": "docs/content-review/drafts/es-fr-sr/M12.json",
+      "blob": "2ca2c36e6ca3056b24f1725f58e3f31a1e88b0f3"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M12-ES-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M12-ES-r2.json",
+      "blob": "ac4f333a3c8c820058790932979e56650117b49c"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M12-FR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M12-FR-r2.json",
+      "blob": "1a31b8a16826f81b7938a640d6f439e93bc5f2e6"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M12-SR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M12-SR-r2.json",
+      "blob": "4546072e61532215ea855536fd3b0bb42e78242c"
+    }
+  ],
+  "granskade": 40,
+  "fel": [
+    {
+      "conceptId": "legacy.sv.0202",
+      "sprak": "sv-SE",
+      "ord": "PENNA",
+      "falt": "hint",
+      "nu": "Något med en spets som du använder för att skriva på papper.",
+      "fel": "Skiljer bläckpenna från blyertspenna i M14 enligt övriga språk.",
+      "forslag": "Något med en spets som lämnar bläck på papper när du skriver."
+    },
+    {
+      "conceptId": "shared.extra.sunscreen",
+      "sprak": "es-ES",
+      "ord": "protector solar",
+      "falt": "godkanda",
+      "nu": [
+        "PROTECTOR SOLAR"
+      ],
+      "fel": "Ledtråden och svenska/engelska ordet gäller kräm man smörjer på.",
+      "forslag": [
+        "PROTECTOR SOLAR",
+        "CREMA SOLAR"
+      ]
+    },
+    {
+      "conceptId": "shared.extra.bookshelf",
+      "sprak": "es-ES",
+      "ord": "estantería para libros",
+      "falt": "godkanda",
+      "nu": [
+        "ESTANTERÍA PARA LIBROS"
+      ],
+      "fel": "Bokhylla heter också estantería och librería (möbel) i Spanien; ledtråden anger möbeln.",
+      "forslag": [
+        "ESTANTERÍA PARA LIBROS",
+        "ESTANTERÍA",
+        "LIBRERÍA"
+      ]
+    }
+  ],
+  "osakra": [
+    {
+      "conceptId": "shared.extra.bookshelf",
+      "problem": "M07 innehåller också BOKHYLLA. De två posterna kan vara avsiktliga kategorier; eliminera inte utan att kontrollera spelbankens regler."
+    },
+    {
+      "conceptId": "shared.extra.stroller",
+      "problem": "Pushchair anger sittvagn, svensk barnvagn kan även vara liggvagn. Bilden avgör om pram också ska godkännas."
+    }
+  ],
+  "notering": "Fem språk bredvid varandra med r2-förslagen tillämpade på kopior. Jämförelse av betydelse, enkelhet, svarsläckage, närliggande svar samt artikel och skiljetecken. Endast ytterligare föreslagna rättelser och avgränsade kontrollpunkter; varken original eller spel ändrade. Riktad textgranskning och strukturella kontroller, inte fullständig modersmåls- eller ljudacceptans."
+}
