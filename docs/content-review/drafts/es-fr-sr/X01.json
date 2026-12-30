@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "paket": "X01",
+  "underlag": [
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/blomkampen/paket/M01-spegel.json",
+      "blob": "a591a9c2736b952202389950d6cd7f6fe837bece"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M01",
+      "path": "docs/content-review/drafts/es-fr-sr/M01.json",
+      "blob": "a6e8f145d4f9df720b7847060f5d42ffba17e0fe"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M01-ES-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M01-ES-r2.json",
+      "blob": "ced000e7e79195aa30ea3a7b874340b4902cfbfe"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M01-FR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M01-FR-r2.json",
+      "blob": "a42198d8fc3c35023a19fc4b7b35e93f64922354"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M01-SR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M01-SR-r2.json",
+      "blob": "216dcf5c962fcf3cefa86e00aa3363bcffd64b67"
+    }
+  ],
+  "granskade": 40,
+  "fel": [
+    {
+      "conceptId": "subject.animal.owl",
+      "sprak": "es-ES",
+      "ord": "búho",
+      "falt": "godkanda",
+      "nu": [
+        "BÚHO"
+      ],
+      "fel": "Ledtråden säger bara stora ögon och nattjakt; båda uggletyperna passar. Kontrollera bilden vid behov.",
+      "forslag": [
+        "BÚHO",
+        "LECHUZA"
+      ]
+    },
+    {
+      "conceptId": "subject.animal.owl",
+      "sprak": "fr-FR",
+      "ord": "chouette",
+      "falt": "godkanda",
+      "nu": [
+        "CHOUETTE"
+      ],
+      "fel": "Franska skiljer ofta på två uggletyper. Den allmänna ledtråden motsvarar båda.",
+      "forslag": [
+        "CHOUETTE",
+        "HIBOU"
+      ]
+    },
+    {
+      "conceptId": "subject.animal.owl",
+      "sprak": "fr-FR",
+      "ord": "chouette",
+      "falt": "vagueHint",
+      "nu": "Elle peut voler presque sans bruit quand elle cherche des souris.",
+      "fel": "Neutralisera pronomen så både chouette och hibou kan passa.",
+      "forslag": "Cet oiseau peut voler presque sans bruit quand il cherche des souris."
+    },
+    {
+      "conceptId": "core.cat",
+      "sprak": "sv-SE",
+      "ord": "KATT",
+      "falt": "hint",
+      "nu": "Ett husdjur som jamar",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Ett husdjur som jamar."
+    },
+    {
+      "conceptId": "core.dog",
+      "sprak": "sv-SE",
+      "ord": "HUND",
+      "falt": "hint",
+      "nu": "Ett husdjur som skäller",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Ett husdjur som skäller."
+    },
+    {
+      "conceptId": "core.cow",
+      "sprak": "sv-SE",
+      "ord": "KO",
+      "falt": "hint",
+      "nu": "Den säger mu och ger mjölk",
+      "fel": "Avslutande skiljetecken saknas i en av ledtrådarna.",
+      "forslag": "Den säger mu och ger mjölk."
+    }
+  ],
+  "osakra": [
+    {
+      "conceptId": "subject.animal.owl",
+      "problem": "Kontrollera bildens art och hur artikel väljs för alternativa svar med olika genus (búho/lechuza och chouette/hibou)."
+    }
+  ],
+  "notering": "Fem språk bredvid varandra med r2-förslagen tillämpade på kopior. Jämförelse av betydelse, enkelhet, svarsläckage, närliggande svar samt artikel och skiljetecken. Endast ytterligare föreslagna rättelser och avgränsade kontrollpunkter; varken original eller spel ändrade. Riktad textgranskning och strukturella kontroller, inte fullständig modersmåls- eller ljudacceptans."
+}
