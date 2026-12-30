@@ -82,7 +82,7 @@ Klart: F, J, E och T15–T22.
 | A07 | Vad gör att barnet vill spela igen i morgon? Jämför med tre kända läs- och ordspel för barn | ☐ | ☐ |
 | A08 | Sammanfattning av A01–A07: de tio viktigaste sakerna före delning, i ordning | ☐ | ☐ |
 
-**W, vanliga ord som saknas.** Claudes kontroll 30 december: många vardagsord finns inte i Blomkampen. Varje ord ska finnas på båda språken med samma betydelse. Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/nya-ord/<nr>`, en rad per betydelse: `kategori` (en som redan finns i `A03-ordlista.json`), `sv` och `en` med `ord`, `latt`, `vag` och `niva` (`easy` eller `hard`), samt `bild` (namnet på en befintlig bild, eller `ny`). Följ "Så ska en ledtråd vara". Ledtråden får inte innehålla svaret, och den vaga får inte passa på många andra ord. Kontrollera mot `A03-ordlista.json` att ordet inte redan finns. Brittisk engelska. **Kvalitet före antal.**
+**W, vanliga ord som saknas.** Claudes kontroll 30 december: många vardagsord finns inte i Blomkampen. Varje ord ska finnas på båda språken med samma betydelse. Lämna `docs/content-review/drafts/content/<nr>.json` på `drafts/content/nya-ord/<nr>`, en rad per betydelse: `kategori` (en som redan finns i `A03-ordlista.json`), `sv` och `en` med `ord`, `latt`, `vag` och `niva` (`easy`, `medium` eller `hard`), samt `bild` (namnet på en befintlig bild, eller `ny`). Följ "Så ska en ledtråd vara". Ledtråden får inte innehålla svaret, och den vaga får inte passa på många andra ord. Kontrollera mot `A03-ordlista.json` att ordet inte redan finns. Brittisk engelska. **Kvalitet före antal.**
 
 | Paket | Ord | Ungefär | ChatGPT klar | Claude inlagt |
 |---|---|---:|:---:|:---:|
@@ -301,8 +301,8 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 | Vikt | Var | Vad | Åtgärd |
 |---:|---|---|---|
 | 1 | Blomkampens ordlista | 41 av 197 mycket vanliga svenska ord saknas helt, och engelskan har samma lucka | W01–W08, sedan bygger Claude |
-| 1 | Start på mobil | Startrutan syns efter cirka 8 sekunder i ett prov med 9 Mbit/s och långsam telefon. 3,7 MB av det är ordlistor för alla tolv språk | Claude: hämta bara språket som används. Ingen synlig ändring |
-| 2 | Nivåer | Vanliga ord ligger som svåra: GLAD, RÄDD, SJUK, HAN, HON, SAD, HE, SHE | Claude och A03 |
+| 1 | Start på mobil | Startrutan syns efter cirka 8 sekunder i ett prov med 9 Mbit/s och långsam telefon. 3,7 MB av det är ordlistor för alla tolv språk | Byggt i #1016: bara svenska och engelska hämtas. 8 sekunder blev drygt 4 i samma prov |
+| – | Nivåer | **Rättat kl. 10.55: nivåerna är bra.** Första kontrollen läste ett gammalt fält. I spelet är GLAD, RÄDD, LEDSEN, SAD och HAPPY lätta, och HAN, HON, HE och SHE medel | Inget. `A03-ordlista.json` har nu rätt nivåer (`easy`, `medium`, `hard`) |
 | 2 | Ledtrådar | 73 svenska och 126 engelska lätta ledtrådar är längre än 14 ord, mest i Ordklasser i meningar | Kontrolleras i A05 |
 | 3 | Mobil | Ljud av och Helskärm är 28 × 28 punkter, och Hastighet har text på 10–11 punkter | Förslag visas för Joakim |
 | 3 | Dator | Allt är ganska litet på en stor skärm | Förslag visas för Joakim |

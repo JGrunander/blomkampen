@@ -32,3 +32,4 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 30/12 | ChatGPT:s kontroll E001–E113: 8 219 övningar, 63 fynd, bland annat att cykel inte rimmar på nyckel | – | inte rättat | nej | 30/12 |
 | 30/12 | DOGHOUSE (amerikanskt) ligger kvar i Ta bort en del, fast ordet underkändes i en annan övning i samma paket | #1013 | inte rättat | nej | 30/12 |
 | 30/12 | Rättningar efter kontroll av alla 8 219 övningar: fem svenska rim, en sammansättning, förväxlingsbara bilder, ovanliga engelska ord, fem engelska meningar och fem ledtrådar i Nybörjare. 13 ljud beställda (895 tecken) | #1015 | testas | nej | |
+| 30/12 | Snabbare start på mobil: spelarna hämtar bara svenska och engelska ord. Ingen synlig ändring | #1016 | testas | nej | |
