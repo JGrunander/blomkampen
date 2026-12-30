@@ -28,8 +28,11 @@ function apply(bank, rows = source('everyday-words.json'), themes = source('ever
       assert(!byId.has(id) && word === word.toUpperCase(), 'Wrong word: ' + id);
       assert(['easy', 'medium', 'hard'].includes(level) && hint?.trim() && vagueHint?.trim() && hint !== vagueHint, 'Incomplete word: ' + id);
       for (const clue of [hint, vagueHint]) assert(!` ${words(clue).join(' ')} `.includes(` ${words(word).join(' ')} `), 'The clue gives the word away: ' + id);
+      // The older difficulty field is shared by every meaning of a word. The level itself is in word-levels.json.
+      const difficulty = bank.entries.find(entry => entry.language === language && entry.displayWord === word && entry.exerciseType === 'vocabulary')?.difficulty
+        ?? (level === 'hard' ? 'hard' : 'easy');
       const entry = { entryId: id, conceptId: peer?.conceptId ?? 'everyday.' + row.id, language, categoryIds: [row.category],
-        displayWord: word, acceptedAnswers: [word], hint, vagueHint, difficulty: level === 'hard' ? 'hard' : 'easy',
+        displayWord: word, acceptedAnswers: [word], hint, vagueHint, difficulty,
         exerciseType: 'vocabulary', reviewStatus: 'published', inputAlphabetId: language, partOfSpeech: row.partOfSpeech };
       bank.entries.push(entry); byId.set(id, entry);
     }

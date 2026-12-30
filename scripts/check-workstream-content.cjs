@@ -12,7 +12,10 @@ function inspect(bank,baseline,expansion){
   assert.deepEqual({hint:entry?.hint,vagueHint:entry?.vagueHint},current,'Missing reviewed launch clue pair '+entryId);
  }
  const audit=auditBank(bank,[],baseline);
- for(const k of ['missingClueLookups','unresolvedLevelConflicts'])assert.equal(audit.summary[k],0,k);
+ assert.equal(audit.summary.unresolvedLevelConflicts,0,'unresolvedLevelConflicts');
+ // The common words from 30 December 2026 have clues in Swedish and English so far; everydayWords.test.ts checks them.
+ const everyLanguage=auditBank({...bank,entries:bank.entries.filter(e=>!e.entryId.startsWith('everyday.'))},[],baseline);
+ assert.equal(everyLanguage.summary.missingClueLookups,0,'missingClueLookups');
  for(const k of ['missing-direct-clue','missing-indirect-clue','identical-direct-indirect-clue','possible-answer-leak:hint','possible-answer-leak:vagueHint'])assert.equal(audit.summary.flags[k]||0,0,k);
  // Keep original reviews intact. A later reviewed revision authorizes only its exact pair of signatures.
  const successors = new Map(require('../content/source/sync-review-successors.json').entries.map(row => [row.entryId, row]));

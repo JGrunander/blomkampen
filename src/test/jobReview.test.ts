@@ -4,7 +4,7 @@ import {exerciseHint} from '@/content/exercises';
 import {languageOptions} from '@/content/languages';
 const bank=publishedCatalog;
 const category=bank.categories.find(c=>c.filterKey==='Yrken')!.id;
-const jobs=bank.entries.filter(e=>e.categoryIds.includes(category));
+const jobs=bank.entries.filter(e=>e.categoryIds.includes(category)&&!e.entryId.startsWith('everyday.'));
 describe('reviewed job clues and language-specific levels',()=>{
  it('retains all 26 meanings and supplies distinct direct and indirect clues in every support language',()=>{
   expect(jobs).toHaveLength(234);expect(new Set(jobs.map(e=>e.conceptId)).size).toBe(26);
