@@ -9,12 +9,14 @@ export const britishSoundWords: Readonly<Record<string,string>> = {
   "delivery truck":"delivery lorry", "ear of corn":"sweetcorn", "face savoring food":"face savouring food", "file cabinet":"filing cabinet",
   "fishing pole":"fishing rod", flashlight:"torch", "french fries":"chips", ladybug:"ladybird",
   "man in tuxedo":"man in dinner jacket", "woman in tuxedo":"woman in dinner jacket", "person in tuxedo":"person in dinner jacket",
-  "motorized wheelchair":"motorised wheelchair", "movie camera":"film camera", necktie:"tie", rooster:"cockerel", "shopping cart":"shopping trolley",
+  "oven mitt":"oven glove", "motorized wheelchair":"motorised wheelchair", "movie camera":"film camera", necktie:"tie", rooster:"cockerel", "shopping cart":"shopping trolley",
   sled:"sledge", "takeout box":"takeaway box", "thong sandal":"flip-flop", wastebasket:"bin", wrench:"spanner", "hammer and wrench":"hammer and spanner",
   "zipper-mouth face":"zip-mouth face",
 };
 // Words that only work as American English. Their sounds, syllables or parts are the exercise itself.
-const americanOnly = ["backyard","mailbox","math","recess","sunscreen","truck","gumboot"];
+const americanOnly = ["backyard","mailbox","math","recess","sunscreen","truck","gumboot","birdhouse","rowboat","automobile","kickstand","leash",
+  // Rare words that a seven-year-old does not know.
+  "pail","ranch","rasp","mallet"];
 const names = Object.keys(britishSoundWords).sort((a,b)=>b.length-a.length);
 const nameIn = new RegExp("(?<![\\p{L}-])("+names.join("|")+")(?![\\p{L}-])","giu");
 const onlyAmerican = new RegExp("(?<![\\p{L}-])("+americanOnly.join("|")+")(?![\\p{L}-])","iu");

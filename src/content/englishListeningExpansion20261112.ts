@@ -591,15 +591,14 @@ export const additionalEnglishSentences: readonly (readonly [string, number, rea
     ]
   ],
   [
-    "Two children build a sand castle",
-    6,
+    "Two children build a sandcastle",
+    5,
     [
       "Two",
       "children",
       "build",
       "a",
-      "sand",
-      "castle"
+      "sandcastle"
     ]
   ],
   [
