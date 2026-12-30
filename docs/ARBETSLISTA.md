@@ -61,7 +61,7 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | 6 | Resten av spanska, franska och serbiska: S6–S8, G och sedan I01–I03 | S, G, I |
 | 7 | Underlag för röst och språkkunniga på de tre språken | K01–K03 |
 | 8 | Andra genomläsningen av de tre språken | `<paket>-r2` |
-| 9 | Reserv om allt annat är klart: tyska texter | DE |
+| 9 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
 
 **E, kontroll av övningarna.** Underlag: `docs/blomkampen/paket/<nr>-ovningar.json`, högst 80 övningar i varje, hämtade ur spelet den 29 december. `lasUpp` är det som rösten säger när det skiljer sig från `fraga`. Läs varje rad som en lärare i årskurs 1–3 och lyssna på orden i huvudet, efter ljud och inte stavning (rikssvenska, brittisk engelska):
 
@@ -124,13 +124,13 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 
 | Paket | Tecken | ChatGPT klar | Joakim ja | Claude inlagt |
 |---|---|:---:|:---:|:---:|
-| T16 | VATTEN, DRICKA, LEKA, HAV, HAJ | ☐ | ☐ | ☐ |
-| T17 | BLÄCKFISK, SNÄLL, FISKA, HUND, KATT | ☐ | ☐ | ☐ |
-| T18 | HÄST, SKOLA, LÄRARE, ÄTA, GLAD | ☐ | ☐ | ☐ |
-| T19 | LEDSEN, FISK, JA, ELEFANT, MÅNGA | ☐ | ☐ | ☐ |
-| T20 | RÖD, BLÅ, GUL, VIT, BRUN | ☐ | ☐ | ☐ |
-| T21 | ROSA, ORANGE, GRÅ, GRÖN, LILA | ☐ | ☐ | ☐ |
-| T22 | BÅT, FÄRGER, HJÄLP, BRYGGA, SJÖHÄST | ☐ | ☐ | ☐ |
+| T16 | VATTEN, DRICKA, LEKA, HAV, HAJ | ☑ | ☐ | ☐ |
+| T17 | BLÄCKFISK, SNÄLL, FISKA, HUND, KATT | ☑ | ☐ | ☐ |
+| T18 | HÄST, SKOLA, LÄRARE, ÄTA, GLAD | ☑ | ☐ | ☐ |
+| T19 | LEDSEN, FISK, JA, ELEFANT, MÅNGA | ☑ | ☐ | ☐ |
+| T20 | RÖD, BLÅ, GUL, VIT, BRUN | ☑ | ☐ | ☐ |
+| T21 | ROSA, ORANGE, GRÅ, GRÖN, LILA | ☑ | ☐ | ☐ |
+| T22 | BÅT, FÄRGER, HJÄLP, BRYGGA, SJÖHÄST | ☑ | ☐ | ☐ |
 
 **I01–I03, spelets egna texter.** I01 är spanska, I02 franska och I03 serbiska. Läs texterna på svenska och engelska i `src/content/gameLocale.ts`, `src/content/aboutGame.ts`, `src/content/soundPlayHelpCopy.ts` och `src/content/soundPlayQuestionCopy.ts` på `main`. Lista varje text med `fil`, `nyckel`, `sv`, `en`, `nu` och `forslag`. Knappar ska vara lika korta som de engelska. Lämna på `drafts/content/es-fr-sr/<nr>`.
 
@@ -144,121 +144,125 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 
 **DE, reserv.** Bara om allt ovan är klart. Tyska (de-DE, du-form) speglar svenskan och engelskan precis som M01–M19: använd `sv` och `en` i samma underlag och lämna `DE-M01`, `DE-M02` och så vidare på `drafts/content/de/<nr>`. Texterna sparas, och Joakim bestämmer om tyska ska byggas.
 
+**NB, DA och FI, mer reserv.** När tyskan är klar: gör på samma sätt på norska (bokmål), danska och finska, ett språk i taget. Börja med M, sedan V, S och G. Lämna `NB-M01`, `DA-M01`, `FI-M01` och så vidare på `drafts/content/nb/<nr>`, `drafts/content/da/<nr>` och `drafts/content/fi/<nr>`. Inget ljud. Joakim bestämmer om de ska byggas.
+
+**Läget 30 december kl. 10.20:** F, J, E och T15–T22 är lämnade. Fortsätt med det som är kvar i steg 6: resten av G på spanska, sedan serbiska (S6–S8 och G), därefter I01 och I03.
+
 | Paket | Övning | Antal | ChatGPT klar | Claude rättat |
 |---|---|---:|:---:|:---:|
-| E001 | Hitta rim, svenska | 80 | ☑ | ☐ |
-| E002 | Hitta rim, svenska | 80 | ☑ | ☐ |
-| E003 | Hitta rim, svenska | 80 | ☑ | ☐ |
-| E004 | Hitta rim, svenska | 80 | ☑ | ☐ |
-| E005 | Hitta rim, svenska | 80 | ☑ | ☐ |
-| E006 | Hitta rim, svenska | 80 | ☑ | ☐ |
-| E007 | Hitta rim, svenska | 20 | ☑ | ☐ |
-| E008 | Hitta rim, engelska | 80 | ☑ | ☐ |
-| E009 | Hitta rim, engelska | 80 | ☑ | ☐ |
-| E010 | Hitta rim, engelska | 80 | ☑ | ☐ |
-| E011 | Hitta rim, engelska | 10 | ☑ | ☐ |
-| E012 | Sista ljudet, svenska | 80 | ☑ | ☐ |
-| E013 | Sista ljudet, svenska | 80 | ☑ | ☐ |
-| E014 | Sista ljudet, svenska | 80 | ☑ | ☐ |
-| E015 | Sista ljudet, svenska | 80 | ☑ | ☐ |
-| E016 | Sista ljudet, svenska | 80 | ☑ | ☐ |
-| E017 | Sista ljudet, svenska | 36 | ☑ | ☐ |
-| E018 | Sista ljudet, engelska | 80 | ☑ | ☐ |
-| E019 | Sista ljudet, engelska | 80 | ☑ | ☐ |
-| E020 | Sista ljudet, engelska | 80 | ☑ | ☐ |
-| E021 | Sista ljudet, engelska | 10 | ☑ | ☐ |
-| E022 | Första ljudet, svenska | 80 | ☐ | ☐ |
-| E023 | Första ljudet, svenska | 80 | ☐ | ☐ |
-| E024 | Första ljudet, svenska | 80 | ☐ | ☐ |
-| E025 | Första ljudet, svenska | 80 | ☐ | ☐ |
-| E026 | Första ljudet, svenska | 80 | ☐ | ☐ |
-| E027 | Första ljudet, svenska | 80 | ☐ | ☐ |
-| E028 | Första ljudet, svenska | 20 | ☐ | ☐ |
-| E029 | Första ljudet, engelska | 80 | ☐ | ☐ |
-| E030 | Första ljudet, engelska | 80 | ☐ | ☐ |
-| E031 | Första ljudet, engelska | 80 | ☐ | ☐ |
-| E032 | Första ljudet, engelska | 60 | ☐ | ☐ |
-| E033 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
-| E034 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
-| E035 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
-| E036 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
-| E037 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
-| E038 | Börjar annorlunda, svenska | 80 | ☐ | ☐ |
-| E039 | Börjar annorlunda, svenska | 7 | ☐ | ☐ |
-| E040 | Börjar annorlunda, engelska | 80 | ☐ | ☐ |
-| E041 | Börjar annorlunda, engelska | 80 | ☐ | ☐ |
-| E042 | Börjar annorlunda, engelska | 80 | ☐ | ☐ |
-| E043 | Börjar annorlunda, engelska | 80 | ☐ | ☐ |
-| E044 | Börjar annorlunda, engelska | 45 | ☐ | ☐ |
-| E045 | Sätt ihop ord, svenska | 80 | ☐ | ☐ |
-| E046 | Sätt ihop ord, svenska | 80 | ☐ | ☐ |
-| E047 | Sätt ihop ord, svenska | 80 | ☐ | ☐ |
-| E048 | Sätt ihop ord, svenska | 10 | ☐ | ☐ |
-| E049 | Sätt ihop ord, engelska | 80 | ☐ | ☐ |
-| E050 | Sätt ihop ord, engelska | 70 | ☐ | ☐ |
-| E051 | Ta bort en del, svenska | 80 | ☐ | ☐ |
-| E052 | Ta bort en del, svenska | 80 | ☐ | ☐ |
-| E053 | Ta bort en del, svenska | 80 | ☐ | ☐ |
-| E054 | Ta bort en del, svenska | 80 | ☐ | ☐ |
-| E055 | Ta bort en del, svenska | 80 | ☐ | ☐ |
-| E056 | Ta bort en del, svenska | 80 | ☐ | ☐ |
-| E057 | Ta bort en del, svenska | 28 | ☐ | ☐ |
-| E058 | Ta bort en del, engelska | 80 | ☐ | ☐ |
-| E059 | Ta bort en del, engelska | 80 | ☐ | ☐ |
-| E060 | Ta bort en del, engelska | 80 | ☐ | ☐ |
-| E061 | Ta bort en del, engelska | 1 | ☐ | ☐ |
-| E062 | Hitta bokstaven, svenska | 80 | ☐ | ☐ |
-| E063 | Hitta bokstaven, svenska | 80 | ☐ | ☐ |
-| E064 | Hitta bokstaven, svenska | 80 | ☐ | ☐ |
-| E065 | Hitta bokstaven, svenska | 80 | ☐ | ☐ |
-| E066 | Hitta bokstaven, svenska | 80 | ☐ | ☐ |
-| E067 | Hitta bokstaven, svenska | 31 | ☐ | ☐ |
-| E068 | Hitta bokstaven, engelska | 80 | ☐ | ☐ |
-| E069 | Hitta bokstaven, engelska | 80 | ☐ | ☐ |
-| E070 | Hitta bokstaven, engelska | 80 | ☐ | ☐ |
-| E071 | Hitta bokstaven, engelska | 77 | ☐ | ☐ |
-| E072 | Läs ordet, svenska | 80 | ☐ | ☐ |
-| E073 | Läs ordet, svenska | 80 | ☐ | ☐ |
-| E074 | Läs ordet, svenska | 80 | ☐ | ☐ |
-| E075 | Läs ordet, svenska | 5 | ☐ | ☐ |
-| E076 | Läs ordet, engelska | 80 | ☐ | ☐ |
-| E077 | Läs ordet, engelska | 75 | ☐ | ☐ |
-| E078 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
-| E079 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
-| E080 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
-| E081 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
-| E082 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
-| E083 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
-| E084 | Klappa stavelser, svenska | 80 | ☐ | ☐ |
-| E085 | Klappa stavelser, svenska | 75 | ☐ | ☐ |
-| E086 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
-| E087 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
-| E088 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
-| E089 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
-| E090 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
-| E091 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
-| E092 | Klappa stavelser, engelska | 80 | ☐ | ☐ |
-| E093 | Klappa stavelser, engelska | 75 | ☐ | ☐ |
-| E094 | Räkna ord, svenska | 80 | ☐ | ☐ |
-| E095 | Räkna ord, svenska | 80 | ☐ | ☐ |
-| E096 | Räkna ord, svenska | 80 | ☐ | ☐ |
-| E097 | Räkna ord, svenska | 80 | ☐ | ☐ |
-| E098 | Räkna ord, svenska | 80 | ☐ | ☐ |
-| E099 | Räkna ord, svenska | 80 | ☐ | ☐ |
-| E100 | Räkna ord, svenska | 80 | ☐ | ☐ |
-| E101 | Räkna ord, svenska | 72 | ☐ | ☐ |
-| E102 | Räkna ord, engelska | 80 | ☐ | ☐ |
-| E103 | Räkna ord, engelska | 80 | ☐ | ☐ |
-| E104 | Räkna ord, engelska | 80 | ☐ | ☐ |
-| E105 | Räkna ord, engelska | 80 | ☐ | ☐ |
-| E106 | Räkna ord, engelska | 80 | ☐ | ☐ |
-| E107 | Räkna ord, engelska | 80 | ☐ | ☐ |
-| E108 | Räkna ord, engelska | 80 | ☐ | ☐ |
-| E109 | Räkna ord, engelska | 72 | ☐ | ☐ |
-| E110 | Blomkampen för nybörjare, svenska | 80 | ☐ | ☐ |
-| E111 | Blomkampen för nybörjare, svenska | 70 | ☐ | ☐ |
-| E112 | Blomkampen för nybörjare, engelska | 80 | ☐ | ☐ |
-| E113 | Blomkampen för nybörjare, engelska | 70 | ☐ | ☐ |
+| E001 | Hitta rim, svenska | 80 | ☑ | ☑ |
+| E002 | Hitta rim, svenska | 80 | ☑ | ☑ |
+| E003 | Hitta rim, svenska | 80 | ☑ | ☑ |
+| E004 | Hitta rim, svenska | 80 | ☑ | ☑ |
+| E005 | Hitta rim, svenska | 80 | ☑ | ☑ |
+| E006 | Hitta rim, svenska | 80 | ☑ | ☑ |
+| E007 | Hitta rim, svenska | 20 | ☑ | ☑ |
+| E008 | Hitta rim, engelska | 80 | ☑ | ☑ |
+| E009 | Hitta rim, engelska | 80 | ☑ | ☑ |
+| E010 | Hitta rim, engelska | 80 | ☑ | ☑ |
+| E011 | Hitta rim, engelska | 10 | ☑ | ☑ |
+| E012 | Sista ljudet, svenska | 80 | ☑ | ☑ |
+| E013 | Sista ljudet, svenska | 80 | ☑ | ☑ |
+| E014 | Sista ljudet, svenska | 80 | ☑ | ☑ |
+| E015 | Sista ljudet, svenska | 80 | ☑ | ☑ |
+| E016 | Sista ljudet, svenska | 80 | ☑ | ☑ |
+| E017 | Sista ljudet, svenska | 36 | ☑ | ☑ |
+| E018 | Sista ljudet, engelska | 80 | ☑ | ☑ |
+| E019 | Sista ljudet, engelska | 80 | ☑ | ☑ |
+| E020 | Sista ljudet, engelska | 80 | ☑ | ☑ |
+| E021 | Sista ljudet, engelska | 10 | ☑ | ☑ |
+| E022 | Första ljudet, svenska | 80 | ☑ | ☑ |
+| E023 | Första ljudet, svenska | 80 | ☑ | ☑ |
+| E024 | Första ljudet, svenska | 80 | ☑ | ☑ |
+| E025 | Första ljudet, svenska | 80 | ☑ | ☑ |
+| E026 | Första ljudet, svenska | 80 | ☑ | ☑ |
+| E027 | Första ljudet, svenska | 80 | ☑ | ☑ |
+| E028 | Första ljudet, svenska | 20 | ☑ | ☑ |
+| E029 | Första ljudet, engelska | 80 | ☑ | ☑ |
+| E030 | Första ljudet, engelska | 80 | ☑ | ☑ |
+| E031 | Första ljudet, engelska | 80 | ☑ | ☑ |
+| E032 | Första ljudet, engelska | 60 | ☑ | ☑ |
+| E033 | Börjar annorlunda, svenska | 80 | ☑ | ☑ |
+| E034 | Börjar annorlunda, svenska | 80 | ☑ | ☑ |
+| E035 | Börjar annorlunda, svenska | 80 | ☑ | ☑ |
+| E036 | Börjar annorlunda, svenska | 80 | ☑ | ☑ |
+| E037 | Börjar annorlunda, svenska | 80 | ☑ | ☑ |
+| E038 | Börjar annorlunda, svenska | 80 | ☑ | ☑ |
+| E039 | Börjar annorlunda, svenska | 7 | ☑ | ☑ |
+| E040 | Börjar annorlunda, engelska | 80 | ☑ | ☑ |
+| E041 | Börjar annorlunda, engelska | 80 | ☑ | ☑ |
+| E042 | Börjar annorlunda, engelska | 80 | ☑ | ☑ |
+| E043 | Börjar annorlunda, engelska | 80 | ☑ | ☑ |
+| E044 | Börjar annorlunda, engelska | 45 | ☑ | ☑ |
+| E045 | Sätt ihop ord, svenska | 80 | ☑ | ☑ |
+| E046 | Sätt ihop ord, svenska | 80 | ☑ | ☑ |
+| E047 | Sätt ihop ord, svenska | 80 | ☑ | ☑ |
+| E048 | Sätt ihop ord, svenska | 10 | ☑ | ☑ |
+| E049 | Sätt ihop ord, engelska | 80 | ☑ | ☑ |
+| E050 | Sätt ihop ord, engelska | 70 | ☑ | ☑ |
+| E051 | Ta bort en del, svenska | 80 | ☑ | ☑ |
+| E052 | Ta bort en del, svenska | 80 | ☑ | ☑ |
+| E053 | Ta bort en del, svenska | 80 | ☑ | ☑ |
+| E054 | Ta bort en del, svenska | 80 | ☑ | ☑ |
+| E055 | Ta bort en del, svenska | 80 | ☑ | ☑ |
+| E056 | Ta bort en del, svenska | 80 | ☑ | ☑ |
+| E057 | Ta bort en del, svenska | 28 | ☑ | ☑ |
+| E058 | Ta bort en del, engelska | 80 | ☑ | ☑ |
+| E059 | Ta bort en del, engelska | 80 | ☑ | ☑ |
+| E060 | Ta bort en del, engelska | 80 | ☑ | ☑ |
+| E061 | Ta bort en del, engelska | 1 | ☑ | ☑ |
+| E062 | Hitta bokstaven, svenska | 80 | ☑ | ☑ |
+| E063 | Hitta bokstaven, svenska | 80 | ☑ | ☑ |
+| E064 | Hitta bokstaven, svenska | 80 | ☑ | ☑ |
+| E065 | Hitta bokstaven, svenska | 80 | ☑ | ☑ |
+| E066 | Hitta bokstaven, svenska | 80 | ☑ | ☑ |
+| E067 | Hitta bokstaven, svenska | 31 | ☑ | ☑ |
+| E068 | Hitta bokstaven, engelska | 80 | ☑ | ☑ |
+| E069 | Hitta bokstaven, engelska | 80 | ☑ | ☑ |
+| E070 | Hitta bokstaven, engelska | 80 | ☑ | ☑ |
+| E071 | Hitta bokstaven, engelska | 77 | ☑ | ☑ |
+| E072 | Läs ordet, svenska | 80 | ☑ | ☑ |
+| E073 | Läs ordet, svenska | 80 | ☑ | ☑ |
+| E074 | Läs ordet, svenska | 80 | ☑ | ☑ |
+| E075 | Läs ordet, svenska | 5 | ☑ | ☑ |
+| E076 | Läs ordet, engelska | 80 | ☑ | ☑ |
+| E077 | Läs ordet, engelska | 75 | ☑ | ☑ |
+| E078 | Klappa stavelser, svenska | 80 | ☑ | ☑ |
+| E079 | Klappa stavelser, svenska | 80 | ☑ | ☑ |
+| E080 | Klappa stavelser, svenska | 80 | ☑ | ☑ |
+| E081 | Klappa stavelser, svenska | 80 | ☑ | ☑ |
+| E082 | Klappa stavelser, svenska | 80 | ☑ | ☑ |
+| E083 | Klappa stavelser, svenska | 80 | ☑ | ☑ |
+| E084 | Klappa stavelser, svenska | 80 | ☑ | ☑ |
+| E085 | Klappa stavelser, svenska | 75 | ☑ | ☑ |
+| E086 | Klappa stavelser, engelska | 80 | ☑ | ☑ |
+| E087 | Klappa stavelser, engelska | 80 | ☑ | ☑ |
+| E088 | Klappa stavelser, engelska | 80 | ☑ | ☑ |
+| E089 | Klappa stavelser, engelska | 80 | ☑ | ☑ |
+| E090 | Klappa stavelser, engelska | 80 | ☑ | ☑ |
+| E091 | Klappa stavelser, engelska | 80 | ☑ | ☑ |
+| E092 | Klappa stavelser, engelska | 80 | ☑ | ☑ |
+| E093 | Klappa stavelser, engelska | 75 | ☑ | ☑ |
+| E094 | Räkna ord, svenska | 80 | ☑ | ☑ |
+| E095 | Räkna ord, svenska | 80 | ☑ | ☑ |
+| E096 | Räkna ord, svenska | 80 | ☑ | ☑ |
+| E097 | Räkna ord, svenska | 80 | ☑ | ☑ |
+| E098 | Räkna ord, svenska | 80 | ☑ | ☑ |
+| E099 | Räkna ord, svenska | 80 | ☑ | ☑ |
+| E100 | Räkna ord, svenska | 80 | ☑ | ☑ |
+| E101 | Räkna ord, svenska | 72 | ☑ | ☑ |
+| E102 | Räkna ord, engelska | 80 | ☑ | ☑ |
+| E103 | Räkna ord, engelska | 80 | ☑ | ☑ |
+| E104 | Räkna ord, engelska | 80 | ☑ | ☑ |
+| E105 | Räkna ord, engelska | 80 | ☑ | ☑ |
+| E106 | Räkna ord, engelska | 80 | ☑ | ☑ |
+| E107 | Räkna ord, engelska | 80 | ☑ | ☑ |
+| E108 | Räkna ord, engelska | 80 | ☑ | ☑ |
+| E109 | Räkna ord, engelska | 72 | ☑ | ☑ |
+| E110 | Blomkampen för nybörjare, svenska | 80 | ☑ | ☑ |
+| E111 | Blomkampen för nybörjare, svenska | 70 | ☑ | ☑ |
+| E112 | Blomkampen för nybörjare, engelska | 80 | ☑ | ☑ |
+| E113 | Blomkampen för nybörjare, engelska | 70 | ☑ | ☑ |
 
 ### Arbetsordning för Claude (Joakim 29 december kl. 15.31–15.37)
 
@@ -354,7 +358,7 @@ Dagens bilder kan vara fel och är inget facit. FISK visar till exempel tummen u
 | T12 | NYA: ÄTA, DRICKA, SOVA, LEKA, GLAD, LEDSEN, NEJ | ☑ | ☐ | ☐ |
 | T13 | GÖRS OM: FISK, FISKA, KÄNGURU, GUL | ☑ | ☐ | ☐ |
 | T14 | GÖRS OM: HJÄLP bild 2 (handflatorna ska vara uppåt), GRÖN, LILA | ☑ | ☐ | ☐ |
-| T15 | GÖRS OM: KOMPIS. Två knutna händer med bara tummen ut, enligt 02531. Pekfingret ska vara böjt på båda händerna. Tummarna möts i bild 1, händerna är vridna från varandra i bild 2 | ☐ | ☐ | ☐ |
+| T15 | GÖRS OM: KOMPIS. Två knutna händer med bara tummen ut, enligt 02531. Pekfingret ska vara böjt på båda händerna. Tummarna möts i bild 1, händerna är vridna från varandra i bild 2 | ☑ | ☐ | ☐ |
 
 **Uppslagna i lexikonet av Claude** (https://teckensprakslexikon.su.se/ord/ + numret): HEJ 00032 (flat hand vid pannan som förs framåt och utåt, alltså inte en vinkning), HEJDÅ 11736 eller 11770, SNÄLL 05061 eller 01090, FÖRLÅT 10053, HAV 04748, BLÄCKFISK 12062 (sprethand nedåtvänd som förs åt höger och uppåt medan fingrarna böjs), SJÖHÄST 07562, HAJ 08214 eller 12401, ELEFANT 01374, ZEBRA 01661, RÖD 02751. **SJÖSTJÄRNA finns inte i lexikonet.** Rita den inte, skriv vad du hittar under `osakra`. Slå upp de andra själv.
 
@@ -492,35 +496,35 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | S5-ES | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
 | S5-FR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
 | S5-SR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
-| S6-ES | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☐ | ☐ |
-| S6-FR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☐ | ☐ |
+| S6-ES | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☐ |
+| S6-FR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☐ |
 | S6-SR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☐ | ☐ |
-| S7-ES | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☐ | ☐ |
-| S7-FR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☐ | ☐ |
+| S7-ES | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☐ |
+| S7-FR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☐ |
 | S7-SR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☐ | ☐ |
-| S8-ES | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☐ | ☐ |
-| S8-FR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☐ | ☐ |
+| S8-ES | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
+| S8-FR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
 | S8-SR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☐ | ☐ |
-| G-ES01 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-ES02 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-ES03 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-ES04 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-ES05 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-ES06 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-ES07 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-ES08 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-ES09 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-ES10 | Ordklasser och grammatik i meningar | 4 ord | ☐ | ☐ |
-| G-FR01 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-FR02 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-FR03 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-FR04 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-FR05 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-FR06 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-FR07 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-FR08 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-FR09 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
-| G-FR10 | Ordklasser och grammatik i meningar | 48 ord | ☐ | ☐ |
+| G-ES01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-ES02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-ES03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-ES04 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-ES05 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-ES06 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-ES07 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-ES08 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-ES09 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-ES10 | Ordklasser och grammatik i meningar | 4 ord | ☑ | ☐ |
+| G-FR01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-FR02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-FR03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-FR04 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-FR05 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-FR06 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-FR07 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-FR08 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-FR09 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-FR10 | Ordklasser och grammatik i meningar | 48 ord | ☑ | ☐ |
 | G-SR01 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
 | G-SR02 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
 | G-SR03 | Ordklasser och grammatik i meningar | 60 ord | ☐ | ☐ |
