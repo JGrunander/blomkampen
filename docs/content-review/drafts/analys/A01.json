@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "paket": "A01",
+  "underlag": "Kodgranskning main 30 december 2026: Index.tsx, HangmanGame.tsx (87e7ec58161bf99b5ce81de3c3f0c69243c4fc17), GameStartChoice.tsx, GameStatus.tsx, RoundWordActions.tsx och useNewWordUndo.ts. NAV:s tidigare mätning separat. Inget faktiskt mobilprov eller tio spelade rundor; risker och förslag behöver verifieras i verklig mobil.",
+  "punkter": [
+    {
+      "var": "Start, långsam mobil (NAV:s prov med 9 Mbit/s)",
+      "vad": "Enligt NAV tog start tidigare cirka åtta sekunder, efter #1016 drygt fyra i samma prov. Det aktuella bygget är inte ommätt här.",
+      "varfor": "En sjuåring kan tro att länken inte fungerar och trycka om.",
+      "forslag": "Gör ett nytt kallstartprov i båda språken; kontrollera att barnet ser en begriplig laddningssignal om väntan är flera sekunder och att inga dubbletttryck behövs. Behåll språkbegränsningen i #1016.",
+      "vikt": 1
+    },
+    {
+      "var": "Första valet, GameStartChoice.tsx",
+      "vad": "Barnet möter språkval, två filmer (varav en för lärare), åldersfråga och val av spel. Risk att filmer eller lärarvägen uppfattas som obligatoriska.",
+      "varfor": "En ny läsare behöver snabbt förstå vilken knapp som startar spelet.",
+      "forslag": "Prova med ett barn som inte får instruktioner: kan barnet välja 7 år eller äldre och starta Lätt utan att se en film? Om inte, visa tydligare att film är frivillig och spelvalet är nästa steg. Behåll befintlig design tills Joakim godkänt ändring.",
+      "vikt": 2
+    },
+    {
+      "var": "Första rundan, HangmanGame.tsx:1507–1523",
+      "vad": "Lätt väljer en slumpad uppgift ur den lätta ordpoolen; ordet är inte säkert ett mycket kort ord. Ingen särskild första övningssekvens framgår här.",
+      "varfor": "En tidig svår uppgift kan avskräcka trots vald lätt nivå.",
+      "forslag": "Kontrollera ett representativt urval kalla starter i SV/EN. Om barn fastnar, föreslå en frivillig demonstrationsrunda eller ett tydligt erbjudande om Nybörjare, inte en ändring av ordurvalet utan beslut.",
+      "vikt": 2
+    },
+    {
+      "var": "Hjälp vid fel, HangmanGame.tsx:898–930",
+      "vad": "Hjälperbjudandet styrs av exakt två återstående gissningar, inte två fel. Bokstavshjälpen kräver fler än två tomma fält och letterHelp.",
+      "varfor": "Ett barn kan behöva stöd tidigare; en tre- eller tvåbokstavsuppgift kan sakna erbjudandet trots svårighet.",
+      "forslag": "Provspela korta/långa ord med flera fel i följd och kontrollera att barnet vet hur ledtråden används. Föreslå tydligare förklaring av när stöd erbjuds; behåll reglerna tills Joakim beslutat.",
+      "vikt": 2
+    },
+    {
+      "var": "Hjälperbjudande, HangmanGame.tsx:799–820",
+      "vad": "En ny bokstavsgissning stänger erbjudandet för ordet, även om barnet inte avsåg att tacka nej.",
+      "varfor": "En oavsiktlig tryckning kan ta bort hjälpen när den behövs som mest.",
+      "forslag": "Testa med barn om detta förstås; föreslå vid behov ett uttryckligt val eller en väg att återfinna hjälp inom beslutad spelregel.",
+      "vikt": 2
+    },
+    {
+      "var": "Nytt ord/Ångra, useNewWordUndo.ts",
+      "vad": "Ångra finns i 3 sekunder efter byte. Ett barn som läser långsamt kan hinna upptäcka feltrycket först när möjligheten försvunnit.",
+      "varfor": "Barnet kan tappa ett ord som nästan var löst.",
+      "forslag": "Behåll det beslutade tresekundersintervallet i nuläget. Prova tio rundor med ett avsiktligt feltryck och mät om Ångra hittas; visa Joakim ett konkret förslag bara om problemet återkommer.",
+      "vikt": 2
+    },
+    {
+      "var": "Efter tre vinster, HangmanGame.tsx:936–952",
+      "vad": "Tre vinster utan extra hjälp kan utlösa ett utmaningsförslag i ordspelet.",
+      "varfor": "En sjuåring kan tolka ett förslag som ett krav och byta nivå för tidigt.",
+      "forslag": "Verifiera i båda språken att det är lätt att välja att fortsätta på samma nivå, även om barnet inte läser all text.",
+      "vikt": 2
+    },
+    {
+      "var": "Ljud och helskärm, HangmanGame.tsx:1528–1565",
+      "vad": "Ljudknappen har w-6 h-6 och helskärmsknappen kompakt padding. NAV:s mobilprov mätte båda till 28 × 28 punkter.",
+      "varfor": "Små tryckytor är svårare för yngre barn att träffa.",
+      "forslag": "Mät faktisk tryckyta på liten mobil efter nuvarande CSS; föreslå större osynlig tryckyta utan att ändra synlig ikon eller layout innan Joakims godkännande.",
+      "vikt": 2
+    },
+    {
+      "var": "Efter fel och rätt, GameStatus.tsx",
+      "vad": "Engelska resultatknappen heter New word medan svenska heter Nästa; övrig spelväg använder också Nytt ord/New word. Vid förlust kan texten vara Försök igen men knappen går till ett nytt ord.",
+      "varfor": "Barnet kan tro att det får samma ord igen trots att nästa ord väljs.",
+      "forslag": "Kontrollera förståelsen i båda språken efter första förlusten; föreslå konsekvent benämning på nästa uppgift och eventuellt tydligare återkoppling som inte lovar omspel.",
+      "vikt": 2
+    },
+    {
+      "var": "Runda 1–10, GameStatus.tsx",
+      "vad": "Nästa avbryter eventuell pågående uppläsning av facit.",
+      "varfor": "Barnet som trycker snabbt kan missa uttalet av ordet det just lärde sig.",
+      "forslag": "Prova med högtalare: får barnet tid att höra facit, hittar det Läs upp igen och kan det samtidigt gå vidare utan väntetvång? Behåll manuell kontroll.",
+      "vikt": 3
+    }
+  ],
+  "behall": [
+    "Svenska/English är synliga med språkens egna namn vid första valet.",
+    "Åldersvalet ger en rekommendation; läraruppgifter och delade kategorier undantas från startdialogen.",
+    "Lätt ordspel återställer svårighet och ledtrådar vid start.",
+    "Blandad ordlek begränsar upprepning; återställning av Ångra räknar inte samma resultat dubbelt.",
+    "Uppmuntrande resultat, synligt facit, uppläsning igen och fokus på Nästa; animation respekterar reducerad rörelse."
+  ]
+}
