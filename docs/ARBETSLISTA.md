@@ -306,9 +306,7 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 | E112 | Blomkampen för nybörjare, engelska | 80 | ☑ | ☑ |
 | E113 | Blomkampen för nybörjare, engelska | 70 | ☑ | ☑ |
 
-### Vem bestämmer vad (Claudes förslag 30 december kl. 11.40, VÄNTAR PÅ JOAKIM)
-
-Tills Joakim har svarat gäller de gamla reglerna: innehåll går in efter kontroll, design och regler visas först.
+### Vem bestämmer vad (Joakim gillar uppdelningen, 30 december kl. 11.58: GÄLLER)
 
 | Nivå | Vad |
 |---|---|
@@ -317,6 +315,8 @@ Tills Joakim har svarat gäller de gamla reglerna: innehåll går in efter kontr
 | Röd: Joakim säger ja först | 9 ny design, knappar, menyer, kategorier. 10 spelregler, poäng, nivåer. 11 tecken. 12 nya språk går live. 13 kostnader över budget. 14 dela, stänga eller radera för gott |
 
 **Backa:** varje ändring är ett eget paket med nummer i `ANDRINGSLOGG.md`. Säger Joakim "backa" tas just det paketet tillbaka. ChatGPT föreslår och kontrollerar men lägger aldrig in något själv.
+
+**Sparat i 30 dagar (Joakim 30 december kl. 11.58):** osäkert material som tas bort ur spelet sparas som backup i 30 dagar och raderas sedan. Är det tydligt att något ska bort för gott får Claude radera det direkt. Allt som tas bort skrivs i `docs/SPARAT.md` med datum och orsak. Gäller inte material som Joakim har sagt ska sparas för framtiden, och inte sådant som väntar på en ny version.
 
 ### När är svenskan och engelskan klara? (målet, Joakim 30 december kl. 10.50)
 
