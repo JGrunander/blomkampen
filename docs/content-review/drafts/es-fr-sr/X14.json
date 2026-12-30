@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "paket": "X14",
+  "underlag": [
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/blomkampen/paket/M14-spegel.json",
+      "blob": "c7ebe5ebefaeebbcab3b1593c8b71ef8f6ccd10c"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M14",
+      "path": "docs/content-review/drafts/es-fr-sr/M14.json",
+      "blob": "9c08eab2539b3994456adc1e79eccfa70e83d611"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M14-ES-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M14-ES-r2.json",
+      "blob": "6a4cecc43c923f472e6688a37284874eadb19c01"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M14-FR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M14-FR-r2.json",
+      "blob": "85833d0c60a9ed3d3faeb4b8a50004778a800a28"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M14-SR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M14-SR-r2.json",
+      "blob": "6417bf90bbe93cdf4f46b8daa1c666e7c9371e9c"
+    }
+  ],
+  "granskade": 40,
+  "fel": [
+    {
+      "conceptId": "shared.expression.high-school",
+      "sprak": "fr-FR",
+      "ord": "lycée",
+      "falt": "godkanda",
+      "nu": [
+        "LYCÉE"
+      ],
+      "fel": "Secondary school omfattar både collège och lycée; nuvarande svar täcker bara senare stadiet. Kräv bild-/skolstadiekontroll.",
+      "forslag": [
+        "LYCÉE",
+        "COLLÈGE"
+      ]
+    },
+    {
+      "conceptId": "shared.expression.high-school",
+      "sprak": "fr-FR",
+      "ord": "lycée",
+      "falt": "hint",
+      "nu": "École où les adolescents étudient après le collège.",
+      "fel": "Samma breda skolstadium som svenska/engelska; tidigare ledtråd avgränsade till lycée.",
+      "forslag": "École où les jeunes continuent à apprendre après l'école primaire."
+    },
+    {
+      "conceptId": "school.technology.headphones",
+      "sprak": "fr-FR",
+      "ord": "casque audio",
+      "falt": "godkanda",
+      "nu": [
+        "CASQUE AUDIO"
+      ],
+      "fel": "Svenskans hörlurar omfattar både på och i öronen.",
+      "forslag": [
+        "CASQUE AUDIO",
+        "ÉCOUTEURS"
+      ]
+    },
+    {
+      "conceptId": "school.technology.headphones",
+      "sprak": "fr-FR",
+      "ord": "casque audio",
+      "falt": "hint",
+      "nu": "Objet que tu portes sur les oreilles pour écouter des sons.",
+      "fel": "Samma innebörd som svenskans ledtråd.",
+      "forslag": "Objet que tu portes sur les oreilles ou dans les oreilles pour écouter des sons."
+    },
+    {
+      "conceptId": "school.technology.battery",
+      "sprak": "fr-FR",
+      "ord": "pile",
+      "falt": "godkanda",
+      "nu": [
+        "PILE"
+      ],
+      "fel": "Ficklampa och leksak kan använda engångscell eller laddningsbart batteri; ledtråden skiljer inte.",
+      "forslag": [
+        "PILE",
+        "BATTERIE"
+      ]
+    }
+  ],
+  "osakra": [
+    {
+      "conceptId": "shared.expression.high-school",
+      "problem": "Brittisk secondary school omfattar fler årskurser än franskt lycée och ofta serbisk средња школа. Frankrike har collège och lycée; fastställ avsedd åldersgrupp i spelet."
+    },
+    {
+      "conceptId": "shared.expression.notebook",
+      "problem": "M13 och M14 använder spanskans cuaderno och serbiskans свеска för både häfte och anteckningsbok. Kontexten behöver bevaras vid import."
+    }
+  ],
+  "notering": "Fem språk bredvid varandra med r2-förslagen tillämpade på kopior. Jämförelse av betydelse, enkelhet, svarsläckage, närliggande svar samt artikel och skiljetecken. Endast ytterligare föreslagna rättelser och avgränsade kontrollpunkter; varken original eller spel ändrade. Riktad textgranskning och strukturella kontroller, inte fullständig modersmåls- eller ljudacceptans."
+}
