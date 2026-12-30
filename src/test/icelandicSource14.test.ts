@@ -53,7 +53,8 @@ it('audits category/level/lexical coverage without granting acceptance or exposi
  expect(Object.values(result.levels).reduce((a,b)=>Number(a)+Number(b),0)).toBe(348);
  expect(result.ledger).toHaveLength(312);expect(new Set(result.ledger.map((r:{entryId:string})=>r.entryId)).size).toBe(312);
  expect(result.registeredCategoryInventory).toHaveLength(publishedCatalog.categories.length);
- expect(result.unrepresentedCategoryIds).toHaveLength(52);
+ // Two themes from December 2026 have only Swedish and English words so far.
+  expect(result.unrepresentedCategoryIds.filter((id:string)=>!['time-weather','vehicles-town'].includes(id))).toHaveLength(52);
  expect(result.unacceptedEasyVocabularyAnswers).toBe(57);
  for(const [id,category] of Object.entries(result.categories) as Array<[string,{entryIds:string[];vocabulary:number;grammar:number}]>){
   expect(category.entryIds).toHaveLength(category.vocabulary+category.grammar);

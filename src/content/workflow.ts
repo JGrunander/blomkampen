@@ -33,7 +33,7 @@ export function mergePackage(input:unknown,base:ContentPackage) {
  const result=validatePackage(input);
  if(!result.valid)return {...result,merged:undefined};
  const pkg=input as ContentPackage;
- if(pkg.entries.length>20000)return {valid:false,issues:[{field:'entries',message:'Högst 20 000 poster per import.'}],merged:undefined};
+ if(pkg.entries.length>40000)return {valid:false,issues:[{field:'entries',message:'Högst 40 000 poster per import.'}],merged:undefined};
  for(const [key,clues]of Object.entries(pkg.clueSets??{})){
   if(base.clueSets?.[key]&&JSON.stringify(base.clueSets[key])!==JSON.stringify(clues))return {valid:false,issues:[{field:'clueSets',message:'An existing shared meaning cannot be overwritten by an import: '+key}],merged:undefined};
  }

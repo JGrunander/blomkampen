@@ -1,4 +1,5 @@
 import categoryIndex from '@/content/category-index.json';
+import { isDrawnCategory, DrawnCategoryArt } from './DrawnCategoryArt';
 
 // Approved illustrated category set. Coordinates refer to the original atlas;
 // the WebP is half-size, but SVG's coordinate system keeps cropping independent.
@@ -27,6 +28,9 @@ const clean = (text: string) => text.replace(/^[^\p{L}\p{N}]+/u, '').trim();
 
 export default function CategoryLabel({label, categoryKey}: {label: string; categoryKey?: string}) {
   const category = categoryIndex.find(c => c.filterKey === categoryKey || 'id:' + c.id === categoryKey || Object.values(c.labels).some(value => value === label || clean(value) === clean(label)));
+  const drawn = category?.filterKey ?? categoryKey;
+  if (isDrawnCategory(drawn)) return <><svg aria-hidden="true" focusable="false" data-category-icon={drawn} viewBox="0 0 64 64"
+    style={{display:'inline-block',width:'1em',height:'1em',verticalAlign:'-.12em',flexShrink:0}}><DrawnCategoryArt name={drawn} /></svg>{' '}{clean(label)}</>;
   let index = keys.indexOf(category?.filterKey ?? categoryKey ?? '');
   if (index < 0) index = emojis.findIndex(emoji => label.startsWith(emoji));
   if (index < 0) return <>{label}</>;

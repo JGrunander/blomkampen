@@ -109,7 +109,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     fail("package", "Expected categories, languageVariants and entries");
     return { valid: false, issues };
   }
-  if(p.entries.length>20000 || p.categories.length>2000) return {valid:false,issues:[{field:"package",message:"Package exceeds content limits"}]};
+  if(p.entries.length>40000 || p.categories.length>2000) return {valid:false,issues:[{field:"package",message:"Package exceeds content limits"}]};
   const establishedLanguages: ContentLanguage[] = ["sv", "en", "sr", "de", "es", "zh-Hans", "ja", "ko", "fr"];
   const allowIcelandicDraft = options.allowIcelandicDraft === true && !options.forPublication;
   const languageIds: string[] = [
