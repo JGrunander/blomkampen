@@ -35,7 +35,7 @@ function installDailyRefresh() {
     busy = true;
     try {
       const response = await fetch('/?daily-refresh=' + Date.now(), {
-        cache: 'no-store', signal: AbortSignal.timeout(15000),
+        cache: 'no-store', signal: AbortSignal.timeout?.(15000),
       });
       if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return;
       if ('serviceWorker' in navigator) {
