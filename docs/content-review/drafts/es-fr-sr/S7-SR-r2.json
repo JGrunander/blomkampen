@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "paket": "S7-SR-r2",
+  "sprak": "sr-Cyrl",
+  "underlag": {
+    "paket": "S7-SR",
+    "ref": "drafts/content/es-fr-sr/S7-SR",
+    "fil": "docs/content-review/drafts/es-fr-sr/S7-SR.json",
+    "blob": "639866d4d4f35ca94380d10cf24d3a790a87dd13",
+    "navBlob": "1b408fcce066324e780522a340c3f1d7d82fc34c"
+  },
+  "granskade": 145,
+  "changes": [
+    {
+      "sourceId": "S7-SR-ending-081",
+      "ord": "во|сидро",
+      "falt": "post",
+      "nu": {
+        "id": "S7-SR-ending-081",
+        "fraga": "Која се реч завршава истим гласом као реч „сидро“?",
+        "ord": "сидро",
+        "svar": "во",
+        "val": [
+          "лав",
+          "сунце",
+          "во"
+        ],
+        "bilder": {
+          "лав": "🦁",
+          "сунце": "☀️",
+          "во": "🐂"
+        },
+        "slutljud": {
+          "сидро": "/o/",
+          "лав": "/ʋ/",
+          "сунце": "/e/",
+          "во": "/o/"
+        },
+        "forklaring": "Речи „сидро“ и „во“ завршавају се гласом /o/."
+      },
+      "forslag": null,
+      "operation": "remove-from-draft-before-import",
+      "varfor": "Redan samma övning/svarspar i S7-SR-ending-075; räkna inte dubbelt."
+    },
+    {
+      "sourceId": "S7-SR-ending-116",
+      "ord": "бицикл|хотел",
+      "falt": "post",
+      "nu": {
+        "id": "S7-SR-ending-116",
+        "fraga": "Која се реч завршава истим гласом као реч „бицикл“?",
+        "ord": "бицикл",
+        "svar": "хотел",
+        "val": [
+          "риба",
+          "хотел",
+          "пиле"
+        ],
+        "bilder": {
+          "риба": "🐟",
+          "хотел": "🏨",
+          "пиле": "🐥"
+        },
+        "slutljud": {
+          "бицикл": "/l/",
+          "риба": "/a/",
+          "хотел": "/l/",
+          "пиле": "/e/"
+        },
+        "forklaring": "Речи „бицикл“ и „хотел“ завршавају се гласом /l/."
+      },
+      "forslag": null,
+      "operation": "remove-from-draft-before-import",
+      "varfor": "Redan samma övning/svarspar i S7-SR-ending-115; räkna inte dubbelt."
+    }
+  ],
+  "osakra": [
+    {
+      "problem": "Serbisk betoning och kvantitet måste kontrolleras i varje rimpar med modersmålstalare innan import; markörernas överensstämmelse är inte ensam en uttalskontroll."
+    },
+    {
+      "problem": "Bildbankens emoji och ljudmarkörer är kontrollerade som text, men ingen faktisk TTS- eller bildvisning i spel har testats."
+    }
+  ],
+  "notering": "Struktur-, svarsalternativ-, dubblett- och ljudmarkörkontroll samt språkgranskning av riskord. Ingen ljudbeställning eller speländring."
+}
