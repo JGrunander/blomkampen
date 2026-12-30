@@ -1,0 +1,860 @@
+{
+  "schemaVersion": 1,
+  "paket": "M03",
+  "sprak": "fr-FR",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/M03",
+      "commit": "781eb37b6f6609c5e9355760f11049d6618da93c"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/M03-FR-r2",
+      "commit": "33d4334ce43b35b975bf8805df45098033504165"
+    }
+  ],
+  "antal": {
+    "rader": 40,
+    "godkanda": 39,
+    "rattadeRader": 15,
+    "rattadeFalt": 18,
+    "underkanda": 1,
+    "r2Rattelser": 13
+  },
+  "godkanda": [
+    {
+      "conceptId": "legacy.sv.0089",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0089",
+        "ord": "glace",
+        "artikel": "la",
+        "godkanda": [
+          "GLACE"
+        ],
+        "hint": "Dessert sucré et très froid que tu manges en boule ou en cornet.",
+        "vagueHint": "Si tu la laisses au soleil, elle fond et forme une petite flaque.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0090",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0090",
+        "ord": "pizza",
+        "artikel": "la",
+        "godkanda": [
+          "PIZZA"
+        ],
+        "hint": "Une pâte cuite au four, souvent garnie de sauce tomate et de fromage.",
+        "vagueHint": "Elle arrive souvent dans une boîte plate et se partage en triangles.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0091",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0091",
+        "ord": "saucisse",
+        "artikel": "la",
+        "godkanda": [
+          "SAUCISSE"
+        ],
+        "hint": "Viande hachée de forme longue et ronde que l'on fait souvent griller.",
+        "vagueHint": "Elle se mange souvent avec de la purée et un peu de moutarde.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.bread",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.bread.fr",
+        "ord": "pain",
+        "artikel": "le",
+        "godkanda": [
+          "PAIN"
+        ],
+        "hint": "Aliment fait avec de la farine et de l'eau, puis cuit au four.",
+        "vagueHint": "On peut le couper en tranches pour préparer des sandwiches.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.cheese",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.cheese.fr",
+        "ord": "fromage",
+        "artikel": "le",
+        "godkanda": [
+          "FROMAGE"
+        ],
+        "hint": "Aliment fabriqué avec du lait, que l'on peut couper en tranches.",
+        "vagueHint": "On peut le mettre dans un sandwich ou le faire fondre sur une pizza.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.milk",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.milk.fr",
+        "ord": "lait",
+        "artikel": "le",
+        "godkanda": [
+          "LAIT"
+        ],
+        "hint": "Boisson blanche qui vient par exemple des vaches.",
+        "vagueHint": "On peut en verser sur des céréales ou en boire dans un verre.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.egg",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.egg.fr",
+        "ord": "œuf",
+        "artikel": "l'",
+        "godkanda": [
+          "ŒUF"
+        ],
+        "hint": "Ce que pond une poule, avec une coquille, un jaune et un blanc.",
+        "vagueHint": "On peut le cuire dans sa coquille ou le casser dans une poêle.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0096",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0096",
+        "ord": "bonbons",
+        "artikel": "les",
+        "godkanda": [
+          "BONBONS"
+        ],
+        "hint": "Petites friandises sucrées de formes et de goûts variés.",
+        "vagueHint": "On peut en choisir de plusieurs couleurs et remplir un petit sachet.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0097",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0097",
+        "ord": "jus",
+        "artikel": "le",
+        "godkanda": [
+          "JUS"
+        ],
+        "hint": "Boisson obtenue en pressant des fruits ou des légumes.",
+        "vagueHint": "Tu peux presser une orange et remplir ton verre.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.soup",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.soup.fr",
+        "ord": "soupe",
+        "artikel": "la",
+        "godkanda": [
+          "SOUPE"
+        ],
+        "hint": "Un plat liquide souvent mangé à la cuillère, servi chaud ou froid.",
+        "vagueHint": "Tu peux tremper du pain dans le bol chaud.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.rice",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.rice.fr",
+        "ord": "riz",
+        "artikel": "le",
+        "godkanda": [
+          "RIZ"
+        ],
+        "hint": "Petits grains blancs qu'on fait cuire et qu'on mange souvent avec une sauce.",
+        "vagueHint": "On le trouve autour du concombre et du poisson dans un sushi.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0100",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0100",
+        "ord": "gâteau",
+        "artikel": "le",
+        "godkanda": [
+          "GÂTEAU"
+        ],
+        "hint": "Dessert sucré que l'on cuit au four et que l'on mange au goûter.",
+        "vagueHint": "Quand tu en coupes une part, elle peut faire des miettes dans l'assiette.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0101",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0101",
+        "ord": "beurre",
+        "artikel": "le",
+        "godkanda": [
+          "BEURRE"
+        ],
+        "hint": "Aliment jaunâtre fait avec de la crème que l'on étale sur le pain.",
+        "vagueHint": "Un petit morceau fond vite sur une tartine chaude.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0102",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0102",
+        "ord": "confiture",
+        "artikel": "la",
+        "godkanda": [
+          "CONFITURE"
+        ],
+        "hint": "Fruits cuits avec beaucoup de sucre, que l'on garde en pot.",
+        "vagueHint": "À la fraise ou à l'abricot, elle est bonne sur une tartine.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0103",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0103",
+        "ord": "viande",
+        "artikel": "la",
+        "godkanda": [
+          "VIANDE"
+        ],
+        "hint": "Aliment qui vient d'animaux comme le porc, la vache ou le poulet.",
+        "vagueHint": "On peut en faire des steaks ou la couper en morceaux pour un plat.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0104",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0104",
+        "ord": "pâtes",
+        "artikel": "les",
+        "godkanda": [
+          "PÂTES"
+        ],
+        "hint": "Aliment fait de farine, cuit dans l'eau, comme les spaghettis et les macaronis.",
+        "vagueHint": "À table, on peut enrouler les longs fils autour d'une fourchette.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0105",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0105",
+        "ord": "poire",
+        "artikel": "la",
+        "godkanda": [
+          "POIRE"
+        ],
+        "hint": "Fruit juteux, souvent arrondi en bas et plus étroit près de la tige.",
+        "vagueHint": "Dans un panier de fruits, sa forme ressemble un peu à une cloche.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0106",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0106",
+        "ord": "raisin",
+        "artikel": "le",
+        "godkanda": [
+          "RAISIN"
+        ],
+        "hint": "Petit fruit rond qui pousse en grappe sur la vigne.",
+        "vagueHint": "Vert ou noir, il se mange grain par grain.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0107",
+      "kategori": "🍎 Mat",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0107",
+        "ord": "chocolat",
+        "artikel": "le",
+        "godkanda": [
+          "CHOCOLAT"
+        ],
+        "hint": "Aliment sucré fabriqué avec du cacao.",
+        "vagueHint": "On peut casser un carré d'une tablette et le laisser fondre dans la bouche.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0108",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0108",
+        "ord": "miel",
+        "artikel": "le",
+        "godkanda": [
+          "MIEL"
+        ],
+        "hint": "Aliment sucré et collant fabriqué par les abeilles.",
+        "vagueHint": "On peut en verser sur un yaourt ou en ajouter pour sucrer le thé.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0109",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0109",
+        "ord": "biscuit",
+        "artikel": "le",
+        "godkanda": [
+          "BISCUIT"
+        ],
+        "hint": "Petit gâteau sec, souvent croquant.",
+        "vagueHint": "Il laisse des miettes quand on le croque et peut accompagner une tasse de thé.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0110",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0110",
+        "ord": "eau",
+        "artikel": "l'",
+        "godkanda": [
+          "EAU"
+        ],
+        "hint": "Liquide sans couleur dont les humains, les animaux et les plantes ont besoin.",
+        "vagueHint": "Elle coule du robinet et devient de la glace quand il gèle.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0111",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0111",
+        "ord": "thé",
+        "artikel": "le",
+        "godkanda": [
+          "THÉ"
+        ],
+        "hint": "Boisson préparée en laissant tremper des feuilles dans de l'eau chaude.",
+        "vagueHint": "Tu peux retirer un petit sachet de ta tasse par sa ficelle.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0112",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0112",
+        "ord": "jambon",
+        "artikel": "le",
+        "godkanda": [
+          "JAMBON"
+        ],
+        "hint": "Viande de la cuisse du porc, souvent servie en fines tranches.",
+        "vagueHint": "Dans ton sandwich, une fine tranche rose peut se cacher sous le fromage.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0114",
+      "kategori": "🍎 Mat",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0114",
+        "ord": "yaourt",
+        "artikel": "le",
+        "godkanda": [
+          "YAOURT"
+        ],
+        "hint": "Aliment épais fait avec du lait, qu'on mange souvent à la cuillère.",
+        "vagueHint": "Tu peux en manger avec des céréales ou des fruits au petit déjeuner.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0115",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0115",
+        "ord": "noix",
+        "artikel": "la",
+        "godkanda": [
+          "NOIX"
+        ],
+        "hint": "Fruit à coque dure dont l'intérieur ressemble à un petit cerveau.",
+        "vagueHint": "Une moitié de coque vide peut flotter comme un petit bateau.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0116",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0116",
+        "ord": "amande",
+        "artikel": "l'",
+        "godkanda": [
+          "AMANDE"
+        ],
+        "hint": "Petite graine ovale, brune dehors et blanche dedans, qu'on peut manger.",
+        "vagueHint": "On en met parfois de fines lamelles sur les gâteaux.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.carrot",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.carrot.fr",
+        "ord": "carotte",
+        "artikel": "la",
+        "godkanda": [
+          "CAROTTE"
+        ],
+        "hint": "Long légume orange qui pousse sous terre.",
+        "vagueHint": "Un morceau peut servir de nez à un bonhomme de neige.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.potato",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.potato.fr",
+        "ord": "pomme de terre",
+        "artikel": "la",
+        "godkanda": [
+          "POMME DE TERRE"
+        ],
+        "hint": "Légume qui pousse dans le sol et qu'on cuit pour le manger.",
+        "vagueHint": "On peut le réduire en purée ou le couper pour faire des frites.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0119",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0119",
+        "ord": "concombre",
+        "artikel": "le",
+        "godkanda": [
+          "CONCOMBRE"
+        ],
+        "hint": "Long légume vert à chair fraîche et croquante.",
+        "vagueHint": "On le coupe souvent en fines rondelles vertes pour une salade ou un sandwich.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0120",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0120",
+        "ord": "tomate",
+        "artikel": "la",
+        "godkanda": [
+          "TOMATE"
+        ],
+        "hint": "Fruit souvent rouge utilisé dans les salades et les sauces.",
+        "vagueHint": "On peut le cuire pour préparer une sauce rouge pour les pâtes.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0121",
+      "kategori": "🍎 Mat",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0121",
+        "ord": "brocoli",
+        "artikel": "le",
+        "godkanda": [
+          "BROCOLI"
+        ],
+        "hint": "Légume vert avec une tige épaisse et plein de petits bouquets verts.",
+        "vagueHint": "Dans l'assiette, les morceaux ressemblent à de petits arbres verts.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0122",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0122",
+        "ord": "laitue",
+        "artikel": "la",
+        "godkanda": [
+          "LAITUE"
+        ],
+        "hint": "Légume dont on mange les feuilles vertes, souvent crues.",
+        "vagueHint": "Dans un hamburger, une feuille verte peut dépasser et craquer sous la dent.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0123",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0123",
+        "ord": "crêpe",
+        "artikel": "la",
+        "godkanda": [
+          "CRÊPE"
+        ],
+        "hint": "Galette fine et ronde faite avec de la farine, du lait et des œufs.",
+        "vagueHint": "On peut la faire sauter dans la poêle pour la retourner.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0124",
+      "kategori": "🍎 Mat",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0124",
+        "ord": "boulettes de viande",
+        "artikel": "les",
+        "godkanda": [
+          "BOULETTES DE VIANDE"
+        ],
+        "hint": "Petits morceaux ronds de bœuf haché que l'on cuit à la poêle.",
+        "vagueHint": "Elles peuvent rouler quand tu essaies de les piquer avec ta fourchette.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared-game.strawberry",
+      "kategori": "🍎 Mat",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "shared-game.strawberry.fr",
+        "ord": "fraise",
+        "artikel": "la",
+        "godkanda": [
+          "FRAISE"
+        ],
+        "hint": "Petit fruit rouge qui porte de petits grains clairs à la surface.",
+        "vagueHint": "On la met souvent sur un gâteau avec de la crème fouettée.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0127",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0127",
+        "ord": "framboise",
+        "artikel": "la",
+        "godkanda": [
+          "FRAMBOISE"
+        ],
+        "hint": "Petit fruit, souvent rouge, formé de nombreuses petites boules.",
+        "vagueHint": "Quand on la cueille, elle est creuse à l'intérieur.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0128",
+      "kategori": "🍎 Mat",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0128",
+        "ord": "myrtille",
+        "artikel": "la",
+        "godkanda": [
+          "MYRTILLE"
+        ],
+        "hint": "Petite baie bleu foncé qui pousse tout près du sol dans les bois.",
+        "vagueHint": "Après en avoir mangé, tes doigts et ta langue peuvent être tachés de violet.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0129",
+      "kategori": "🍎 Mat",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0129",
+        "ord": "pastèque",
+        "artikel": "la",
+        "godkanda": [
+          "PASTÈQUE"
+        ],
+        "hint": "Gros fruit à la peau verte et à la chair rouge très juteuse.",
+        "vagueHint": "L'enfant tient un grand triangle et essuie le jus sucré sur son menton.",
+        "status": "andrad"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "conceptId": "legacy.sv.0090",
+      "ord": "pizza",
+      "falt": "vagueHint",
+      "fore": "On la partage en triangles et on la livre dans une boîte plate.",
+      "efter": "Elle arrive souvent dans une boîte plate et se partage en triangles.",
+      "skal": "Rätt ordning, och \"ofta\" som i förlagan."
+    },
+    {
+      "conceptId": "legacy.sv.0091",
+      "ord": "saucisse",
+      "falt": "vagueHint",
+      "fore": "Tu peux la mettre dans un long petit pain avec de la moutarde.",
+      "efter": "Elle se mange souvent avec de la purée et un peu de moutarde.",
+      "skal": "\"Un long petit pain\" låter konstigt, och meningen pekade på hot-dog."
+    },
+    {
+      "conceptId": "core.bread",
+      "ord": "pain",
+      "falt": "hint",
+      "fore": "Un aliment fait de pâte contenant de la farine, souvent cuit au four.",
+      "efter": "Aliment fait avec de la farine et de l'eau, puis cuit au four.",
+      "skal": "Den gamla var tung."
+    },
+    {
+      "conceptId": "legacy.sv.0101",
+      "ord": "beurre",
+      "falt": "vagueHint",
+      "fore": "Une noisette fond vite sur une tartine chaude.",
+      "efter": "Un petit morceau fond vite sur une tartine chaude.",
+      "skal": "\"Une noisette\" förstås som en hasselnöt av barn."
+    },
+    {
+      "conceptId": "legacy.sv.0102",
+      "ord": "confiture",
+      "falt": "hint",
+      "fore": "Préparation de fruits cuits avec du sucre.",
+      "efter": "Fruits cuits avec beaucoup de sucre, que l'on garde en pot.",
+      "skal": "Den gamla passade lika bra på kompott."
+    },
+    {
+      "conceptId": "legacy.sv.0102",
+      "ord": "confiture",
+      "falt": "vagueHint",
+      "fore": "Elle est souvent dans un pot et tu peux en mettre sur une tartine ou une crêpe.",
+      "efter": "À la fraise ou à l'abricot, elle est bonne sur une tartine.",
+      "skal": "Kortare och skiljer den från smör och honung."
+    },
+    {
+      "conceptId": "legacy.sv.0103",
+      "ord": "viande",
+      "falt": "vagueHint",
+      "fore": "On peut en faire des morceaux pour un plat en sauce ou des steaks.",
+      "efter": "On peut en faire des steaks ou la couper en morceaux pour un plat.",
+      "skal": "Den gamla ordföljden var otydlig."
+    },
+    {
+      "conceptId": "legacy.sv.0104",
+      "ord": "pâtes",
+      "falt": "hint",
+      "fore": "Aliment fait de farine qu'on cuit dans l'eau, en tubes ou longs fils.",
+      "efter": "Aliment fait de farine, cuit dans l'eau, comme les spaghettis et les macaronis.",
+      "skal": "\"En tubes ou longs fils\" är inte naturlig franska."
+    },
+    {
+      "conceptId": "legacy.sv.0106",
+      "ord": "raisin",
+      "falt": "vagueHint",
+      "fore": "On peut le manger frais ou le faire sécher.",
+      "efter": "Vert ou noir, il se mange grain par grain.",
+      "skal": "Torkad frukt passar lika bra på aprikos och fikon."
+    },
+    {
+      "conceptId": "legacy.sv.0110",
+      "ord": "eau",
+      "falt": "hint",
+      "fore": "Liquide sans couleur que les personnes, les animaux et les plantes doivent boire ou absorber.",
+      "efter": "Liquide sans couleur dont les humains, les animaux et les plantes ont besoin.",
+      "skal": "För lång och svår (absorber)."
+    },
+    {
+      "conceptId": "legacy.sv.0110",
+      "ord": "eau",
+      "falt": "vagueHint",
+      "fore": "On en remplit les verres au robinet. Au froid, elle devient de la glace.",
+      "efter": "Elle coule du robinet et devient de la glace quand il gèle.",
+      "skal": "Två meningar blev en."
+    },
+    {
+      "conceptId": "legacy.sv.0111",
+      "ord": "thé",
+      "falt": "hint",
+      "fore": "Boisson préparée en laissant des feuilles dans de l'eau chaude.",
+      "efter": "Boisson préparée en laissant tremper des feuilles dans de l'eau chaude.",
+      "skal": "Verbet saknades."
+    },
+    {
+      "conceptId": "core.potato",
+      "ord": "pomme de terre",
+      "falt": "hint",
+      "fore": "Légume qui pousse sous le sol et qu'on cuit pour le manger.",
+      "efter": "Légume qui pousse dans le sol et qu'on cuit pour le manger.",
+      "skal": "\"Sous le sol\" låter fel här."
+    },
+    {
+      "conceptId": "legacy.sv.0124",
+      "ord": "boulettes de viande",
+      "falt": "hint",
+      "fore": "Petites boules de chair hachée que l'on fait cuire.",
+      "efter": "Petits morceaux ronds de bœuf haché que l'on cuit à la poêle.",
+      "skal": "\"Boules\" är samma ordstam som svaret BOULETTES."
+    },
+    {
+      "conceptId": "shared-game.strawberry",
+      "ord": "fraise",
+      "falt": "vagueHint",
+      "fore": "On le met souvent au-dessus d'un gâteau à la crème fouettée.",
+      "efter": "On la met souvent sur un gâteau avec de la crème fouettée.",
+      "skal": "\"Le\" stämde inte med la fraise."
+    },
+    {
+      "conceptId": "legacy.sv.0127",
+      "ord": "framboise",
+      "falt": "vagueHint",
+      "fore": "Quand on le cueille, il reste souvent un petit creux à sa base.",
+      "efter": "Quand on la cueille, elle est creuse à l'intérieur.",
+      "skal": "\"Le\" stämde inte med la framboise, och meningen var svår."
+    },
+    {
+      "conceptId": "legacy.sv.0129",
+      "ord": "pastèque",
+      "falt": "hint",
+      "fore": "Gros fruit à peau verte et chair souvent rouge, très riche en eau.",
+      "efter": "Gros fruit à la peau verte et à la chair rouge très juteuse.",
+      "skal": "\"Très riche en eau\" är ett vuxet uttryck."
+    },
+    {
+      "conceptId": "legacy.sv.0129",
+      "ord": "pastèque",
+      "falt": "vagueHint",
+      "fore": "L’enfant tient un grand triangle et essuie le jus sucré sur son menton.",
+      "efter": "L'enfant tient un grand triangle et essuie le jus sucré sur son menton.",
+      "skal": "Samma apostrof som i resten av texterna."
+    }
+  ],
+  "underkanda": [
+    {
+      "conceptId": "legacy.sv.0113",
+      "ord": "petit pain sucré",
+      "hint": "Pâtisserie moelleuse qu'on mange au goûter, parfois parfumée à la cannelle.",
+      "vagueHint": "Il peut avoir une forme en spirale et sentir la cannelle.",
+      "skal": "Så säger inga franska barn, och ledtråden passar lika bra på brioche och pain aux raisins. Förslag: BRIOCHE (la), med ledtråden \"Petit pain très moelleux et sucré, fait avec du beurre et des œufs.\" Den språkkunniga får välja."
+    }
+  ],
+  "fraga": [
+    {
+      "conceptId": "legacy.sv.0113",
+      "ord": "petit pain sucré",
+      "fraga": "Vilket ord är bäst för en liten söt bulle: brioche, brioche à la cannelle eller pain au lait?"
+    },
+    {
+      "conceptId": "legacy.sv.0122",
+      "ord": "laitue",
+      "fraga": "Laitue eller salade för salladsbladet i en hamburgare?"
+    },
+    {
+      "conceptId": "legacy.sv.0100",
+      "ord": "gâteau",
+      "fraga": "Är det tydligt för barnet att det är gâteau och inte biscuit eller tarte?"
+    }
+  ]
+}

@@ -49,6 +49,16 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 **Joakims beställning:** ChatGPT ska ha saker att göra hela tiden till den 5 januari. **Allt på svenska och engelska görs klart först**, sedan de nya språken. **Rösterna till de nya språken görs senare**, så beställ inget ljud. Den här kön gäller före alla äldre ordningar i filen.
 
+**Regler efter Claudes granskning av franskan M01–M04 (31 december kl. 01). Gäller alla språk och alla nya paket:**
+
+1. **Lätt och vag ledtråd ska säga olika saker.** Fel: lejonet ryter i båda, papegojan härmar ord i båda.
+2. **Ordet "den" ska ha samma genus som svaret.** Fel: `banane` … `avant de le manger`. Rätt: `la manger`.
+3. **Den vaga får inte passa på ett annat vanligt ord.** Fel: "kryper på stigen efter regn" passar också på snigel.
+4. **Skriv som man säger i landet, inte ordagrant.** Fel: `fers aux pieds` (betyder fotbojor), `une noisette` för en smörklick, `doux` för söt.
+5. **Leta efter ord med samma stam som svaret.** Fel: `boules` i ledtråden till BOULETTES.
+6. **Högst 14 ord och bara ord som ett barn på 7 år kan.** Fel: `très riche en eau`, `assaisonner`.
+7. **Svaret ska vara ett ord som barn säger.** PETIT PAIN SUCRÉ är underkänt. Finns inget sådant ord: skriv det under `osakra`.
+
 Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt när det är klart. Är ett paket redan påbörjat: gör klart det först.
 
 **Ny ordning 30 december kl. 17.30 (Joakim: de tre språken ska ge ChatGPT mycket att göra).** Paketen T15–T22, W01–W16, A01–A08, L03, G, I01, I02, K02 och franskans `-r2` är lämnade. Gör inte om dem.
@@ -63,7 +73,11 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | 6 | Andra genomläsningen av spanskan och serbiskan: M, V, S och G | `<paket>-r2` |
 | 7 | **Jämför de tre språken med varandra** | X01–X19 |
 | 8 | Osäkra tecken ritas om, sist och bara om tiden räcker | T24, T25 |
-| 9 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
+| 9 | **Nytt 31 december: andra genomläsningen av de vanliga orden** med reglerna ovan, franska först, sedan spanska och serbiska. Bara rättelser | W01–W16, `<paket>-FR-r2`, `-ES-r2`, `-SR-r2` |
+| 10 | **Nytt 31 december: det som fortfarande saknas i Språklekar** | S15 |
+| 11 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
+
+**S15, ett paket per språk (`S15-FR`, `S15-ES`, `S15-SR`).** Samma format och regler som S9 och S14. Upprepa inget. Klappa stavelser: upp till 500 totalt (nu ES 419, FR 430, SR 453). Läs ordet: upp till 245 totalt som på svenska (nu ES 174, FR 175, SR 175). Tar bra ord slut blir det färre, och det skrivs under `osakra`.
 
 **S9–S14, det som saknas (Claude har räknat paketen S1–S8 den 30 december).** Samma format och regler som S1–S8. Lämna ett paket per språk, till exempel `S9-FR`. Upprepa inget ur S1–S8 eller det som redan finns. **Kvalitet före antal:** tar bra ord slut blir det färre, och det skrivs under `osakra`.
 
@@ -575,6 +589,14 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 
 **Inget går in i spelet av sig självt.** Claude kontrollerar allt. Enhetens gratisröst läser de nya språken tills vidare, så beställ inget ljud. Någon med språket som modersmål bör läsa innan barn använder det.
 
+**Claudes granskning, ett språk i taget.** Resultatet ligger i `docs/blomkampen/granskat/`. "Claude kontrollerat" kryssas i först när alla språk i paketet är granskade.
+
+| Språk | Granskade paket | Godkända rader | Varav rättade | Underkända |
+|---|---|---:|---:|---:|
+| Franska | M01, M02, M03, M04 | 159 | 52 | 1 |
+| Spanska | – | 0 | 0 | 0 |
+| Serbiska | – | 0 | 0 | 0 |
+
 | Paket | Innehåll | Mängd | ChatGPT klar | Claude kontrollerat |
 |---|---|---|:---:|:---:|
 | M01 | 🐾 Djur | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
@@ -615,10 +637,10 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | S5-SR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
 | S6-ES | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☐ |
 | S6-FR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☐ |
-| S6-SR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☐ | ☐ |
+| S6-SR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☐ |
 | S7-ES | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☐ |
 | S7-FR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☐ |
-| S7-SR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☐ | ☐ |
+| S7-SR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☐ |
 | S8-ES | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
 | S8-FR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
 | S8-SR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |

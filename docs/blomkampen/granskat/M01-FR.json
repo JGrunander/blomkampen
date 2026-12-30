@@ -1,0 +1,829 @@
+{
+  "schemaVersion": 1,
+  "paket": "M01",
+  "sprak": "fr-FR",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/M01",
+      "commit": "bd10f18d90dcb58a449fdb7071d497387187c73a"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/M01-FR-r2",
+      "commit": "8ddb030d8c7d0b2c80d9c4678a47b3f9b9c9b220"
+    }
+  ],
+  "antal": {
+    "rader": 40,
+    "godkanda": 40,
+    "rattadeRader": 10,
+    "rattadeFalt": 13,
+    "underkanda": 0,
+    "r2Rattelser": 10
+  },
+  "godkanda": [
+    {
+      "conceptId": "core.cat",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.cat.fr",
+        "ord": "chat",
+        "artikel": "le",
+        "godkanda": [
+          "CHAT"
+        ],
+        "hint": "Animal domestique qui miaule.",
+        "vagueHint": "Il aime courir après une pelote de laine.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.dog",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.dog.fr",
+        "ord": "chien",
+        "artikel": "le",
+        "godkanda": [
+          "CHIEN"
+        ],
+        "hint": "Animal domestique qui aboie.",
+        "vagueHint": "Il remue la queue dès que l'on sort la laisse.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.horse",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.horse.fr",
+        "ord": "cheval",
+        "artikel": "le",
+        "godkanda": [
+          "CHEVAL"
+        ],
+        "hint": "Grand animal qui hennit et que l'on peut monter.",
+        "vagueHint": "Il mange du foin à l'écurie et porte souvent des fers sous ses sabots.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.fish",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.fish.fr",
+        "ord": "poisson",
+        "artikel": "le",
+        "godkanda": [
+          "POISSON"
+        ],
+        "hint": "Animal qui nage avec des nageoires et respire sous l'eau.",
+        "vagueHint": "Tu peux le voir nager derrière la vitre d'un aquarium.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.duck",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.duck.fr",
+        "ord": "canard",
+        "artikel": "le",
+        "godkanda": [
+          "CANARD"
+        ],
+        "hint": "Oiseau qui nage, fait coin-coin et a un bec large et plat.",
+        "vagueHint": "À la mare, ses petits nagent en file derrière lui.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.cow",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.cow.fr",
+        "ord": "vache",
+        "artikel": "la",
+        "godkanda": [
+          "VACHE"
+        ],
+        "hint": "Animal de ferme qui fait meuh et donne du lait.",
+        "vagueHint": "À la ferme, un veau suit sa mère dans le pré.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.pig",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.pig.fr",
+        "ord": "cochon",
+        "artikel": "le",
+        "godkanda": [
+          "COCHON"
+        ],
+        "hint": "Animal de ferme au museau aplati qui grogne.",
+        "vagueHint": "Il cherche à manger avec son museau dans la terre et la boue.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.sheep",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.sheep.fr",
+        "ord": "mouton",
+        "artikel": "le",
+        "godkanda": [
+          "MOUTON"
+        ],
+        "hint": "Animal de ferme qui bêle et porte une épaisse laine.",
+        "vagueHint": "On le tond pour faire de la laine et tricoter des pulls chauds.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.hen",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.hen.fr",
+        "ord": "poule",
+        "artikel": "la",
+        "godkanda": [
+          "POULE"
+        ],
+        "hint": "Oiseau de ferme qui caquette et pond des œufs.",
+        "vagueHint": "Elle picore des graines par terre et dort sur une barre.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.rooster",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.rooster.fr",
+        "ord": "coq",
+        "artikel": "le",
+        "godkanda": [
+          "COQ"
+        ],
+        "hint": "Oiseau de ferme qui chante cocorico le matin.",
+        "vagueHint": "Il a souvent une crête rouge et de longues plumes recourbées à la queue.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.goat",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.goat.fr",
+        "ord": "chèvre",
+        "artikel": "la",
+        "godkanda": [
+          "CHÈVRE"
+        ],
+        "hint": "Animal de ferme qui a des cornes et souvent une petite barbe.",
+        "vagueHint": "Elle grimpe facilement sur les rochers, même très hauts.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.mouse",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.mouse.fr",
+        "ord": "souris",
+        "artikel": "la",
+        "godkanda": [
+          "SOURIS"
+        ],
+        "hint": "Petit animal qui ronge, au museau pointu et à la longue queue fine.",
+        "vagueHint": "Elle peut se cacher derrière un meuble et manger des miettes.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.bee",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.bee.fr",
+        "ord": "abeille",
+        "artikel": "l'",
+        "godkanda": [
+          "ABEILLE"
+        ],
+        "hint": "Petit insecte qui bourdonne. Certaines espèces fabriquent du miel.",
+        "vagueHint": "Elle vole de fleur en fleur avec du pollen jaune sur les pattes.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "completed.animal.earthworm",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "completed.animal.earthworm.fr",
+        "ord": "ver de terre",
+        "artikel": "le",
+        "godkanda": [
+          "VER DE TERRE"
+        ],
+        "hint": "Animal long et mou, sans pattes, qui creuse des galeries dans le sol.",
+        "vagueHint": "Après la pluie, il sort du sol et se tortille sur le chemin.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.ant",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.ant.fr",
+        "ord": "fourmi",
+        "artikel": "la",
+        "godkanda": [
+          "FOURMI"
+        ],
+        "hint": "Petit insecte qui marche souvent en file et vit en grand groupe.",
+        "vagueHint": "Plusieurs de ces petits animaux s'entraident pour porter une miette de pain.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.lion",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.lion.fr",
+        "ord": "lion",
+        "artikel": "le",
+        "godkanda": [
+          "LION"
+        ],
+        "hint": "Grand animal sauvage qui rugit. Le mâle porte souvent une crinière.",
+        "vagueHint": "On l'appelle souvent le roi des animaux.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.elephant",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.elephant.fr",
+        "ord": "éléphant",
+        "artikel": "l'",
+        "godkanda": [
+          "ÉLÉPHANT"
+        ],
+        "hint": "Très grand animal avec une longue trompe et de grandes oreilles.",
+        "vagueHint": "Quand il se baigne, il peut s'asperger le dos.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.giraffe",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.giraffe.fr",
+        "ord": "girafe",
+        "artikel": "la",
+        "godkanda": [
+          "GIRAFE"
+        ],
+        "hint": "Grand animal d'Afrique au cou très long.",
+        "vagueHint": "Elle mange les feuilles tout en haut des arbres sans grimper.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.zebra",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.zebra.fr",
+        "ord": "zèbre",
+        "artikel": "le",
+        "godkanda": [
+          "ZÈBRE"
+        ],
+        "hint": "Animal d'Afrique qui ressemble à un cheval avec des rayures noires et blanches.",
+        "vagueHint": "Il vit en groupe dans les grandes plaines d'Afrique.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.monkey",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.monkey.fr",
+        "ord": "singe",
+        "artikel": "le",
+        "godkanda": [
+          "SINGE"
+        ],
+        "hint": "Animal qui se sert de ses mains pour grimper aux arbres.",
+        "vagueHint": "Il peut éplucher une banane perché dans un arbre.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.chick",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.chick.fr",
+        "ord": "poussin",
+        "artikel": "le",
+        "godkanda": [
+          "POUSSIN"
+        ],
+        "hint": "Petit de la poule, souvent couvert de petites plumes jaunes.",
+        "vagueHint": "Il vient tout juste de sortir de sa coquille.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.pigeon",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.pigeon.fr",
+        "ord": "pigeon",
+        "artikel": "le",
+        "godkanda": [
+          "PIGEON"
+        ],
+        "hint": "Oiseau souvent gris qui picore des miettes sur les places des villes.",
+        "vagueHint": "Autrefois, il pouvait rapporter un message attaché à sa patte.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.goose",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.goose.fr",
+        "ord": "oie",
+        "artikel": "l'",
+        "godkanda": [
+          "OIE"
+        ],
+        "hint": "Grand oiseau qui nage, au long cou, parfois élevé à la ferme.",
+        "vagueHint": "Elle peut siffler si tu t'approches trop dans la cour.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.donkey",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.donkey.fr",
+        "ord": "âne",
+        "artikel": "l'",
+        "godkanda": [
+          "ÂNE"
+        ],
+        "hint": "Animal proche du cheval, aux longues oreilles, qui fait hi-han.",
+        "vagueHint": "Il peut porter de lourds sacs sur son dos le long d'un chemin.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.pony",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.pony.fr",
+        "ord": "poney",
+        "artikel": "le",
+        "godkanda": [
+          "PONEY"
+        ],
+        "hint": "Cheval qui reste petit même quand il est adulte.",
+        "vagueHint": "Beaucoup d'enfants commencent l'équitation avec lui, car il n'est pas très haut.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.parrot",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.parrot.fr",
+        "ord": "perroquet",
+        "artikel": "le",
+        "godkanda": [
+          "PERROQUET"
+        ],
+        "hint": "Oiseau au bec courbé, souvent de toutes les couleurs.",
+        "vagueHint": "Sur son perchoir, il peut répéter ce que tu dis.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.turkey",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.turkey.fr",
+        "ord": "dindon",
+        "artikel": "le",
+        "godkanda": [
+          "DINDON"
+        ],
+        "hint": "Grand oiseau de ferme qui ouvre sa queue en éventail.",
+        "vagueHint": "Sa tête est souvent rouge, avec très peu de plumes.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.canary",
+      "kategori": "🐾 Djur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.canary.fr",
+        "ord": "canari",
+        "artikel": "le",
+        "godkanda": [
+          "CANARI"
+        ],
+        "hint": "Petit oiseau de compagnie aux plumes souvent jaunes.",
+        "vagueHint": "Dans les maisons, il chante souvent dans sa petite cage.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.hamster",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.hamster.fr",
+        "ord": "hamster",
+        "artikel": "le",
+        "godkanda": [
+          "HAMSTER"
+        ],
+        "hint": "Petit animal de compagnie qui garde de la nourriture dans ses joues.",
+        "vagueHint": "La nuit, une petite roue peut se mettre à tourner dans sa cage.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.stork",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.stork.fr",
+        "ord": "cigogne",
+        "artikel": "la",
+        "godkanda": [
+          "CIGOGNE"
+        ],
+        "hint": "Grand oiseau aux longues pattes et au long bec, souvent rouge.",
+        "vagueHint": "Elle peut construire un grand nid sur le toit d'une maison.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.bear",
+      "kategori": "🐾 Djur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.bear.fr",
+        "ord": "ours",
+        "artikel": "l'",
+        "godkanda": [
+          "OURS"
+        ],
+        "hint": "Grand animal sauvage au pelage épais et aux pattes fortes.",
+        "vagueHint": "Il peut dormir dans sa tanière une grande partie de l'hiver.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.rabbit",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.rabbit.fr",
+        "ord": "lapin",
+        "artikel": "le",
+        "godkanda": [
+          "LAPIN"
+        ],
+        "hint": "Animal aux longues oreilles qui saute avec ses pattes arrière.",
+        "vagueHint": "Il peut grignoter des carottes et de l'herbe.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.owl",
+      "kategori": "🐾 Djur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.owl.fr",
+        "ord": "chouette",
+        "artikel": "la",
+        "godkanda": [
+          "CHOUETTE"
+        ],
+        "hint": "Oiseau aux grands yeux de face qui chasse souvent la nuit.",
+        "vagueHint": "Elle peut voler presque sans bruit quand elle cherche des souris.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.tiger",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.tiger.fr",
+        "ord": "tigre",
+        "artikel": "le",
+        "godkanda": [
+          "TIGRE"
+        ],
+        "hint": "Grand animal de la famille du chat, au pelage orange rayé de noir.",
+        "vagueHint": "Il chasse souvent seul entre les hautes herbes et les arbres.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.moose",
+      "kategori": "🐾 Djur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.moose.fr",
+        "ord": "élan",
+        "artikel": "l'",
+        "godkanda": [
+          "ÉLAN"
+        ],
+        "hint": "Grand animal de la famille du cerf, aux longues pattes et aux larges bois.",
+        "vagueHint": "En Suède, des panneaux avertissent qu'il peut traverser la route.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.fox",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.fox.fr",
+        "ord": "renard",
+        "artikel": "le",
+        "godkanda": [
+          "RENARD"
+        ],
+        "hint": "Animal sauvage au museau pointu, à la queue touffue et souvent roux.",
+        "vagueHint": "Il peut s'approcher sans bruit du poulailler pour chercher à manger.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.wolf",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.wolf.fr",
+        "ord": "loup",
+        "artikel": "le",
+        "godkanda": [
+          "LOUP"
+        ],
+        "hint": "Animal sauvage qui ressemble à un grand chien et vit souvent en groupe.",
+        "vagueHint": "On peut l'entendre hurler au loin dans la forêt.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.snake",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.snake.fr",
+        "ord": "serpent",
+        "artikel": "le",
+        "godkanda": [
+          "SERPENT"
+        ],
+        "hint": "Animal long et sans pattes qui rampe en ondulant.",
+        "vagueHint": "Il peut laisser une peau vide sur le sol en grandissant.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.frog",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.frog.fr",
+        "ord": "grenouille",
+        "artikel": "la",
+        "godkanda": [
+          "GRENOUILLE"
+        ],
+        "hint": "Animal qui saute, coasse et vit souvent près de l'eau.",
+        "vagueHint": "Dans un conte, elle se transforme en prince après un baiser.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.swan",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.animal.swan.fr",
+        "ord": "cygne",
+        "artikel": "le",
+        "godkanda": [
+          "CYGNE"
+        ],
+        "hint": "Grand oiseau au long cou courbé qui glisse sur l'eau.",
+        "vagueHint": "Dans le conte, le vilain petit canard devient cet oiseau.",
+        "status": "andrad"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "conceptId": "core.horse",
+      "ord": "cheval",
+      "falt": "vagueHint",
+      "fore": "Il mange du foin à l'écurie et porte parfois des fers aux pieds.",
+      "efter": "Il mange du foin à l'écurie et porte souvent des fers sous ses sabots.",
+      "skal": "\"Fers aux pieds\" betyder fotbojor på franska."
+    },
+    {
+      "conceptId": "completed.animal.earthworm",
+      "ord": "ver de terre",
+      "falt": "hint",
+      "fore": "Animal long et mou, sans pattes, qui vit sous nos pieds.",
+      "efter": "Animal long et mou, sans pattes, qui creuse des galeries dans le sol.",
+      "skal": "\"Under våra fötter\" var för oklart. Nu gräver den gångar, som i förlagan."
+    },
+    {
+      "conceptId": "completed.animal.earthworm",
+      "ord": "ver de terre",
+      "falt": "vagueHint",
+      "fore": "Après la pluie, tu peux le voir ramper sur le chemin.",
+      "efter": "Après la pluie, il sort du sol et se tortille sur le chemin.",
+      "skal": "Den gamla passade lika bra på snigel (escargot)."
+    },
+    {
+      "conceptId": "core.lion",
+      "ord": "lion",
+      "falt": "vagueHint",
+      "fore": "Il peut rugir très fort pendant que les autres se reposent.",
+      "efter": "On l'appelle souvent le roi des animaux.",
+      "skal": "Båda ledtrådarna sa att den ryter. Nu säger de olika saker."
+    },
+    {
+      "conceptId": "subject.animal.donkey",
+      "ord": "âne",
+      "falt": "hint",
+      "fore": "Animal proche du cheval, aux longues oreilles, qui brait.",
+      "efter": "Animal proche du cheval, aux longues oreilles, qui fait hi-han.",
+      "skal": "\"Brait\" är svårt för barn. Hi-han motsvarar iaa."
+    },
+    {
+      "conceptId": "subject.animal.pony",
+      "ord": "poney",
+      "falt": "vagueHint",
+      "fore": "Beaucoup d'enfants apprennent à monter sur son dos.",
+      "efter": "Beaucoup d'enfants commencent l'équitation avec lui, car il n'est pas très haut.",
+      "skal": "Den gamla passade lika bra på häst."
+    },
+    {
+      "conceptId": "subject.animal.parrot",
+      "ord": "perroquet",
+      "falt": "hint",
+      "fore": "Oiseau au bec courbé qui peut répéter les mots que tu dis.",
+      "efter": "Oiseau au bec courbé, souvent de toutes les couleurs.",
+      "skal": "Båda ledtrådarna handlade om att härma ord. Nu följer den förlagan."
+    },
+    {
+      "conceptId": "subject.animal.parrot",
+      "ord": "perroquet",
+      "falt": "vagueHint",
+      "fore": "Tu peux entendre un mot prononcé par un oiseau sur son perchoir.",
+      "efter": "Sur son perchoir, il peut répéter ce que tu dis.",
+      "skal": "Kortare och naturligare."
+    },
+    {
+      "conceptId": "subject.animal.turkey",
+      "ord": "dindon",
+      "falt": "hint",
+      "fore": "Grand oiseau de ferme dont le mâle ouvre sa queue en éventail.",
+      "efter": "Grand oiseau de ferme qui ouvre sa queue en éventail.",
+      "skal": "Dindon är redan hanen, så \"dont le mâle\" blev fel."
+    },
+    {
+      "conceptId": "subject.animal.canary",
+      "ord": "canari",
+      "falt": "hint",
+      "fore": "Petit oiseau qui chante et a souvent les plumes jaunes.",
+      "efter": "Petit oiseau de compagnie aux plumes souvent jaunes.",
+      "skal": "Båda ledtrådarna sa att den sjunger. Nu följer den förlagan."
+    },
+    {
+      "conceptId": "subject.animal.moose",
+      "ord": "élan",
+      "falt": "hint",
+      "fore": "Très grand animal des bois, aux longues pattes. Le mâle porte souvent de larges bois.",
+      "efter": "Grand animal de la famille du cerf, aux longues pattes et aux larges bois.",
+      "skal": "\"Bois\" stod två gånger med två betydelser."
+    },
+    {
+      "conceptId": "subject.animal.moose",
+      "ord": "élan",
+      "falt": "vagueHint",
+      "fore": "Le mâle peut avoir de grands bois larges comme des palettes.",
+      "efter": "En Suède, des panneaux avertissent qu'il peut traverser la route.",
+      "skal": "Båda ledtrådarna handlade om hornen, och \"palettes\" är oklart. Nu nära förlagan."
+    },
+    {
+      "conceptId": "core.dog",
+      "ord": "chien",
+      "falt": "vagueHint",
+      "fore": "Il remue la queue dès que l’on sort la laisse.",
+      "efter": "Il remue la queue dès que l'on sort la laisse.",
+      "skal": "Samma apostrof som i resten av texterna."
+    }
+  ],
+  "underkanda": [],
+  "fraga": [
+    {
+      "conceptId": "subject.animal.owl",
+      "ord": "chouette",
+      "fraga": "Uggla är både chouette (utan örontofsar) och hibou (med örontofsar). Bilden i Språklekar har örontofsar. Ska svaret vara HIBOU?"
+    },
+    {
+      "conceptId": "subject.animal.moose",
+      "ord": "élan",
+      "fraga": "Känner franska barn på 7–9 år till ordet élan?"
+    },
+    {
+      "conceptId": "core.pig",
+      "ord": "cochon",
+      "fraga": "Säger barnen cochon, eller porc?"
+    }
+  ]
+}
