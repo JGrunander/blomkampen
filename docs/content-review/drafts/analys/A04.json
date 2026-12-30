@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "paket": "A04",
+  "underlag": "Kodbaserad genomgång 30 december 2026: SwedishSoundPlay.tsx f27abbe370ce4b420f11009adde039ebef31f8d4, soundRoundQueue.ts 755dd6f8579ca6a2164c5bde44610748426c265c, playableSoundRounds.ts 4cb795e474f1680deb17eff161c076dffbf3a1d5, soundPlayAdaptive.ts f3632cd52b957366c0f861009a364b4af9b41495. Faktiskt ljud och mobilspel ej provat.",
+  "punkter": [
+    {
+      "var": "Språklekar → Hör, SwedishSoundPlay.tsx:327–405, 731–745",
+      "vad": "Vid ljudfel sätts audioIssue, men texten visas i sr-only. Ett seende barn utan skärmläsare kan därför höra tystnad utan synlig väg framåt.",
+      "varfor": "Ljud är själva uppgiften; tystnad kan få barnet att svara på måfå eller tro att spelet inte fungerar.",
+      "forslag": "Prova avbruten ljudhämtning och nekad uppspelning. Föreslå en diskret symbol vid befintlig Hör-knapp som uppmanar till nytt tryck, utan tekniska röstmeddelanden eller ny layout. Visa Joakim innan ändring.",
+      "vikt": 1
+    },
+    {
+      "var": "Stegvis väg, soundRoundQueue.ts:86–101",
+      "vad": "Course grupperar hela kortleken efter övningstyp. Med stora ord- och övningsbanker kan många uppgifter av samma typ komma före nästa.",
+      "varfor": "Barnet kan få lång ensidig träning i stället för en överskådlig progression mellan färdigheter.",
+      "forslag": "Mät hur många uppgifter som kommer innan varje nytt steg i SV/EN och jämför med barnets normala lektionstid. Föreslå ett kort frivilligt introduktionspass om den stegvisa vägen blir för lång; behåll fulla banker och spelregler.",
+      "vikt": 2
+    },
+    {
+      "var": "Blandad träning, soundRoundQueue.ts:25–50, 86–101",
+      "vad": "Varje typ kommer en gång per varv tills dess bank är slut. När små banker tar slut återstår en större andel av de stora bankerna.",
+      "varfor": "Med hundratals uppgifter i vissa kategorier kan variationen minska under långa pass.",
+      "forslag": "Kontrollera fördelningen under första 10, 30 och 100 rundor och när kortleken börjar ta slut. Behåll principen ingen upprepning före uttömning och ändra inget utan beslut.",
+      "vikt": 2
+    },
+    {
+      "var": "Sätt ihop ord / Ljuda ihop, playableSoundRounds.ts:139–142, 286–327 och SwedishSoundPlay.tsx:175",
+      "vad": "Adaptiv nivå för Sätt ihop ord finns endast för svenska. Engelska blandade banker saknar svenskans phonemes-bank; NAV:s J02 är textunderlag och inte ljudprov.",
+      "varfor": "Barnens progression och möjligheter att ljuda ihop blir olika även när innehållsantalet utökas.",
+      "forslag": "Kontrollera J01/J02 och faktisk spelbarhet när godkända inspelningar finns; redovisa skillnaden öppet för läraren tills dess. Beställ inget ljud i analysen.",
+      "vikt": 2
+    },
+    {
+      "var": "Återkoppling efter bildsvar, SwedishSoundPlay.tsx:627–631, 703–709 och 771–779",
+      "vad": "Svarskortet får grön färg och bock vid rätt; fel markeras gult och blomman blir ledsen. Den pedagogiska textförklaringen är dold visuellt (sr-only).",
+      "varfor": "Barnet ser vilken bild som är rätt men får inte alltid veta varför två ord rimmar eller börjar lika.",
+      "forslag": "Bevara godkänd återkoppling och avsaknad av stora rätt/fel-rutor. Prova om barnet kan förklara ett rim efter rätt svar; föreslå vid behov ett frivilligt kort förklaringsalternativ som inte stör nästa uppgift.",
+      "vikt": 2
+    },
+    {
+      "var": "Räkna ord och Klappa stavelser, SwedishSoundPlay.tsx:549–583",
+      "vad": "Efter två fel erbjuds visuell ledtråd; bara vissa svenska meningar har bildalternativ. Övriga får ord/stavelser som text.",
+      "varfor": "En elev som ännu inte läser kan fortfarande behöva stöd efter två fel.",
+      "forslag": "Provspela korta och längre meningar på svenska/engelska med en svag läsare. Om ledtråden inte hjälper, föreslå en lärarledd eller frivillig visuell/ljudlig demonstration utan att läsa upp facit i förväg.",
+      "vikt": 2
+    },
+    {
+      "var": "Nästa-knapp på liten mobil, SwedishSoundPlay.tsx:179–205, 719–727",
+      "vad": "Engelsk knapptext kan döljas när den inte ryms, så endast en pekande hand visas. Tillgängligt namn finns.",
+      "varfor": "Barnet kan missa att symbolen betyder nästa uppgift, särskilt i början.",
+      "forslag": "Verifiera i mobilporträtt med både språk och långsammare läsning. Om symbolen missförstås, föreslå kort konsekvent Next-etikett med samma godkända layout.",
+      "vikt": 2
+    },
+    {
+      "var": "Rim, SwedishSoundPlay.tsx:597–604",
+      "vad": "Svensk kod skapar uttrycklig rimförklaring från frågemallen. Engelsk reservförklaring känner bara igen start/slutljud och sammansättning; om answerExplanation saknas blir den enbart svarsordet.",
+      "varfor": "Engelska barn får då mindre förklarande återkoppling än svenska barn.",
+      "forslag": "Kontrollera engelska rimuppgifter som saknar answerExplanation och föreslå motsvarande korrekt engelsk rimförklaring, i befintlig tillgänglig återkoppling.",
+      "vikt": 2
+    },
+    {
+      "var": "Nästa före avslutad instruktion, SwedishSoundPlay.tsx:498–539",
+      "vad": "Nästa stoppar pågående tal, kan konsumeras som överhoppad runda och erbjuder Ångra i tre sekunder.",
+      "varfor": "Ett barn kan hoppa över en hel uppgift utan att höra den.",
+      "forslag": "Testa första mötet med varje övningstyp; behåll fritt tempo och Ångra. Om oavsiktliga hopp är vanliga, föreslå tydligare signal för aktiv uppläsning, inte obligatorisk väntetid.",
+      "vikt": 3
+    }
+  ],
+  "behall": [
+    "Hela instruktionen vid första mötet med kategori; efterföljande kort cue, Hör/Listen läser om hela enligt senaste NAV.",
+    "Felaktigt svar kan provas igen; inga tvingande förlustskärmar i bildövningarna.",
+    "Räkneövningar har tryckräknare, ångra ett tryck och visar facitets riktiga ord/stavelsedelar efter rätt svar.",
+    "Kortleken väljer en variant per uppgift, varierar positioner och försöker undvika samma svar i följd.",
+    "Läs ordet undviker att avslöja svarsord via röst innan barnet svarar; efter rätt kommer uppläst bekräftelse."
+  ]
+}
