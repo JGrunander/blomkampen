@@ -677,6 +677,7 @@ export default function Larare() {
                 <textarea readOnly value={link} rows={2} onFocus={(e) => e.target.select()} />
               </label>
               <p className="teacher-note">{t("snapshot")}</p>
+              <p className="teacher-note">{say("Skriv inte elevernas namn i listan. Alla som har länken kan se orden.", "Do not write pupils' names in the list. Everyone with the link can see the words.")}</p>
             </div>
             <div className="teacher-bar">
               <button type="button" className="teacher-button teacher-quiet" onClick={() => { open(qrList); setStep(2); }}>‹ {say("Tillbaka", "Back")}</button>
