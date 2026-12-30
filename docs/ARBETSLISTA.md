@@ -306,6 +306,18 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 | E112 | Blomkampen för nybörjare, engelska | 80 | ☑ | ☑ |
 | E113 | Blomkampen för nybörjare, engelska | 70 | ☑ | ☑ |
 
+### Vem bestämmer vad (Claudes förslag 30 december kl. 11.40, VÄNTAR PÅ JOAKIM)
+
+Tills Joakim har svarat gäller de gamla reglerna: innehåll går in efter kontroll, design och regler visas först.
+
+| Nivå | Vad |
+|---|---|
+| Grön: gör själva, syns i sammanfattningen kl. 08 | 1 rätta fel i ord, ledtrådar och övningar. 2 nya ord och övningar av en sort som finns. 3 röst med Sofie och Sonia inom budgeten. 4 tekniska fel och snabbhet |
+| Gul: gör, Joakim får en bild samma dag och kan backa | 5 nya bilder i godkänd stil. 6 små justeringar av storlek och avstånd. 7 gömma svagt innehåll, sparas alltid. 8 hjälptexter och Om spelet |
+| Röd: Joakim säger ja först | 9 ny design, knappar, menyer, kategorier. 10 spelregler, poäng, nivåer. 11 tecken. 12 nya språk går live. 13 kostnader över budget. 14 dela, stänga eller radera för gott |
+
+**Backa:** varje ändring är ett eget paket med nummer i `ANDRINGSLOGG.md`. Säger Joakim "backa" tas just det paketet tillbaka. ChatGPT föreslår och kontrollerar men lägger aldrig in något själv.
+
 ### När är svenskan och engelskan klara? (målet, Joakim 30 december kl. 10.50)
 
 Sedan går vi vidare till franskan. Svenskan och engelskan är facit när allt det här är avbockat:
