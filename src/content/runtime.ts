@@ -6,7 +6,15 @@ import type { ContentEntry, ContentLanguage, ContentPackage } from './validation
 import type { WordData } from '@/data/swedishWords';
 import {geographyEntityForEntry} from './geographyLinks';
 import {formatCatalogHints} from './hintOrthography';
-export const publishedCatalog=formatCatalogHints(applyCharacterClues(data as unknown as ContentPackage));
+/** In a production build published.json holds Swedish and English. The rest is here where it can be chosen (scripts/split-vocabulary.ts). */
+declare global{interface Window{blomkampenOtherLanguages?:{at:number[];entries:ContentEntry[]}}}
+export function wholeBank(bank:ContentPackage,rest=typeof window==='undefined'?undefined:window.blomkampenOtherLanguages):ContentPackage{
+ if(!rest)return bank;
+ const late=new Map(rest.at.map((place,index)=>[place,rest.entries[index]]));
+ let next=0;
+ return {...bank,entries:Array.from({length:bank.entries.length+late.size},(_,place)=>late.get(place)??bank.entries[next++])};
+}
+export const publishedCatalog=formatCatalogHints(applyCharacterClues(wholeBank(data as unknown as ContentPackage)));
 const publishedWordsCache = new Map<ContentLanguage, WordData[]>();
 export function publishedWords(language:ContentLanguage):WordData[]{
  const cached=publishedWordsCache.get(language);
