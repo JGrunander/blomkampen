@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 1,
+  "paket": "X16",
+  "underlag": [
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/blomkampen/paket/M16-spegel.json",
+      "blob": "9ce17c969fcdda184a5ffceb6121330ebd33abac"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M16",
+      "path": "docs/content-review/drafts/es-fr-sr/M16.json",
+      "blob": "4d8f488e81d48379ecb4fe419803e7e9c6ea4dd7"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M16-ES-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M16-ES-r2.json",
+      "blob": "44ee0bda2841bd0a1179be7ffc851acf031bf752"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M16-FR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M16-FR-r2.json",
+      "blob": "8d5263834d4fd543c751960c667a06ea4990abcc"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/M16-SR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/M16-SR-r2.json",
+      "blob": "f8cd883562a0c3b21f219813f7f6b4f0bac8f412"
+    }
+  ],
+  "granskade": 40,
+  "fel": [
+    {
+      "conceptId": "shared.extra.kayaking",
+      "sprak": "es-ES",
+      "ord": "piragüismo en kayak",
+      "falt": "godkanda",
+      "nu": [
+        "PIRAGÜISMO EN KAYAK"
+      ],
+      "fel": "Kort vardagsform för aktiviteten bör godtas om ledtråden anger sporten.",
+      "forslag": [
+        "PIRAGÜISMO EN KAYAK",
+        "KAYAK"
+      ]
+    },
+    {
+      "conceptId": "subject.job.nurse",
+      "sprak": "es-ES",
+      "ord": "enfermero",
+      "falt": "godkanda",
+      "nu": [
+        "ENFERMERO"
+      ],
+      "fel": "Yrket är könsneutralt i svenska/engelska.",
+      "forslag": [
+        "ENFERMERO",
+        "ENFERMERA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.nurse",
+      "sprak": "fr-FR",
+      "ord": "infirmier",
+      "falt": "godkanda",
+      "nu": [
+        "INFIRMIER"
+      ],
+      "fel": "Yrket är könsneutralt.",
+      "forslag": [
+        "INFIRMIER",
+        "INFIRMIÈRE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.nurse",
+      "sprak": "sr-Cyrl",
+      "ord": "МЕДИЦИНСКА СЕСТРА",
+      "falt": "godkanda",
+      "nu": [
+        "МЕДИЦИНСКА СЕСТРА"
+      ],
+      "fel": "Vanlig benämning för respektive könsform i Serbien; kontrollera professionens lokal motsvarighet.",
+      "forslag": [
+        "МЕДИЦИНСКА СЕСТРА",
+        "МЕДИЦИНСКИ ТЕХНИЧАР"
+      ]
+    },
+    {
+      "conceptId": "subject.job.mail-carrier",
+      "sprak": "en-GB",
+      "ord": "POSTMAN",
+      "falt": "godkanda",
+      "nu": [
+        "POSTMAN"
+      ],
+      "fel": "Brevbärare är könsneutralt; även vanlig brittisk postal worker passar.",
+      "forslag": [
+        "POSTMAN",
+        "POSTWOMAN",
+        "POSTAL WORKER",
+        "POSTAL DELIVERY WORKER"
+      ]
+    },
+    {
+      "conceptId": "subject.job.doctor",
+      "sprak": "es-ES",
+      "ord": "médico",
+      "falt": "godkanda",
+      "nu": [
+        "MÉDICO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "MÉDICO",
+        "MÉDICA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.firefighter",
+      "sprak": "es-ES",
+      "ord": "bombero",
+      "falt": "godkanda",
+      "nu": [
+        "BOMBERO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "BOMBERO",
+        "BOMBERA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.baker",
+      "sprak": "es-ES",
+      "ord": "panadero",
+      "falt": "godkanda",
+      "nu": [
+        "PANADERO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "PANADERO",
+        "PANADERA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.farmer",
+      "sprak": "es-ES",
+      "ord": "agricultor",
+      "falt": "godkanda",
+      "nu": [
+        "AGRICULTOR"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "AGRICULTOR",
+        "AGRICULTORA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.chef",
+      "sprak": "es-ES",
+      "ord": "cocinero",
+      "falt": "godkanda",
+      "nu": [
+        "COCINERO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "COCINERO",
+        "COCINERA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.hairdresser",
+      "sprak": "es-ES",
+      "ord": "peluquero",
+      "falt": "godkanda",
+      "nu": [
+        "PELUQUERO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "PELUQUERO",
+        "PELUQUERA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.bus-driver",
+      "sprak": "es-ES",
+      "ord": "conductor de autobús",
+      "falt": "godkanda",
+      "nu": [
+        "CONDUCTOR DE AUTOBÚS"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "CONDUCTOR DE AUTOBÚS",
+        "CONDUCTORA DE AUTOBÚS"
+      ]
+    },
+    {
+      "conceptId": "subject.job.house-painter",
+      "sprak": "es-ES",
+      "ord": "pintor de edificios",
+      "falt": "godkanda",
+      "nu": [
+        "PINTOR DE EDIFICIOS"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "PINTOR DE EDIFICIOS",
+        "PINTORA DE EDIFICIOS"
+      ]
+    },
+    {
+      "conceptId": "subject.job.carpenter",
+      "sprak": "es-ES",
+      "ord": "carpintero",
+      "falt": "godkanda",
+      "nu": [
+        "CARPINTERO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "CARPINTERO",
+        "CARPINTERA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.mail-carrier",
+      "sprak": "es-ES",
+      "ord": "cartero",
+      "falt": "godkanda",
+      "nu": [
+        "CARTERO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "CARTERO",
+        "CARTERA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.vet",
+      "sprak": "es-ES",
+      "ord": "veterinario",
+      "falt": "godkanda",
+      "nu": [
+        "VETERINARIO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "VETERINARIO",
+        "VETERINARIA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.archaeologist",
+      "sprak": "es-ES",
+      "ord": "arqueólogo",
+      "falt": "godkanda",
+      "nu": [
+        "ARQUEÓLOGO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ARQUEÓLOGO",
+        "ARQUEÓLOGA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.architect",
+      "sprak": "es-ES",
+      "ord": "arquitecto",
+      "falt": "godkanda",
+      "nu": [
+        "ARQUITECTO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ARQUITECTO",
+        "ARQUITECTA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.pharmacist",
+      "sprak": "es-ES",
+      "ord": "farmacéutico",
+      "falt": "godkanda",
+      "nu": [
+        "FARMACÉUTICO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "FARMACÉUTICO",
+        "FARMACÉUTICA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.diplomat",
+      "sprak": "es-ES",
+      "ord": "diplomático",
+      "falt": "godkanda",
+      "nu": [
+        "DIPLOMÁTICO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "DIPLOMÁTICO",
+        "DIPLOMÁTICA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.photographer",
+      "sprak": "es-ES",
+      "ord": "fotógrafo",
+      "falt": "godkanda",
+      "nu": [
+        "FOTÓGRAFO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "FOTÓGRAFO",
+        "FOTÓGRAFA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.mechanic",
+      "sprak": "es-ES",
+      "ord": "mecánico",
+      "falt": "godkanda",
+      "nu": [
+        "MECÁNICO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "MECÁNICO",
+        "MECÁNICA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.programmer",
+      "sprak": "es-ES",
+      "ord": "programador",
+      "falt": "godkanda",
+      "nu": [
+        "PROGRAMADOR"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "PROGRAMADOR",
+        "PROGRAMADORA"
+      ]
+    },
+    {
+      "conceptId": "shared.expression.gardener",
+      "sprak": "es-ES",
+      "ord": "jardinero",
+      "falt": "godkanda",
+      "nu": [
+        "JARDINERO"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "JARDINERO",
+        "JARDINERA"
+      ]
+    },
+    {
+      "conceptId": "subject.job.firefighter",
+      "sprak": "fr-FR",
+      "ord": "pompier",
+      "falt": "godkanda",
+      "nu": [
+        "POMPIER"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "POMPIER",
+        "POMPIÈRE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.police-officer",
+      "sprak": "fr-FR",
+      "ord": "policier",
+      "falt": "godkanda",
+      "nu": [
+        "POLICIER"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "POLICIER",
+        "POLICIÈRE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.baker",
+      "sprak": "fr-FR",
+      "ord": "boulanger",
+      "falt": "godkanda",
+      "nu": [
+        "BOULANGER"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "BOULANGER",
+        "BOULANGÈRE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.farmer",
+      "sprak": "fr-FR",
+      "ord": "agriculteur",
+      "falt": "godkanda",
+      "nu": [
+        "AGRICULTEUR"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "AGRICULTEUR",
+        "AGRICULTRICE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.chef",
+      "sprak": "fr-FR",
+      "ord": "cuisinier",
+      "falt": "godkanda",
+      "nu": [
+        "CUISINIER"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "CUISINIER",
+        "CUISINIÈRE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.hairdresser",
+      "sprak": "fr-FR",
+      "ord": "coiffeur",
+      "falt": "godkanda",
+      "nu": [
+        "COIFFEUR"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "COIFFEUR",
+        "COIFFEUSE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.bus-driver",
+      "sprak": "fr-FR",
+      "ord": "conducteur de bus",
+      "falt": "godkanda",
+      "nu": [
+        "CONDUCTEUR DE BUS"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "CONDUCTEUR DE BUS",
+        "CONDUCTRICE DE BUS"
+      ]
+    },
+    {
+      "conceptId": "subject.job.carpenter",
+      "sprak": "fr-FR",
+      "ord": "menuisier",
+      "falt": "godkanda",
+      "nu": [
+        "MENUISIER"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "MENUISIER",
+        "MENUISIÈRE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.mail-carrier",
+      "sprak": "fr-FR",
+      "ord": "facteur",
+      "falt": "godkanda",
+      "nu": [
+        "FACTEUR"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "FACTEUR",
+        "FACTRICE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.pharmacist",
+      "sprak": "fr-FR",
+      "ord": "pharmacien",
+      "falt": "godkanda",
+      "nu": [
+        "PHARMACIEN"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "PHARMACIEN",
+        "PHARMACIENNE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.electrician",
+      "sprak": "fr-FR",
+      "ord": "électricien",
+      "falt": "godkanda",
+      "nu": [
+        "ÉLECTRICIEN"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ÉLECTRICIEN",
+        "ÉLECTRICIENNE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.mechanic",
+      "sprak": "fr-FR",
+      "ord": "mécanicien",
+      "falt": "godkanda",
+      "nu": [
+        "MÉCANICIEN"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "MÉCANICIEN",
+        "MÉCANICIENNE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.programmer",
+      "sprak": "fr-FR",
+      "ord": "programmeur",
+      "falt": "godkanda",
+      "nu": [
+        "PROGRAMMEUR"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "PROGRAMMEUR",
+        "PROGRAMMEUSE"
+      ]
+    },
+    {
+      "conceptId": "shared.expression.gardener",
+      "sprak": "fr-FR",
+      "ord": "jardinier",
+      "falt": "godkanda",
+      "nu": [
+        "JARDINIER"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "JARDINIER",
+        "JARDINIÈRE"
+      ]
+    },
+    {
+      "conceptId": "subject.job.doctor",
+      "sprak": "sr-Cyrl",
+      "ord": "ЛЕКАР",
+      "falt": "godkanda",
+      "nu": [
+        "ЛЕКАР"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ЛЕКАР",
+        "ЛЕКАРКА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.firefighter",
+      "sprak": "sr-Cyrl",
+      "ord": "ВАТРОГАСАЦ",
+      "falt": "godkanda",
+      "nu": [
+        "ВАТРОГАСАЦ"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ВАТРОГАСАЦ",
+        "ВАТРОГАСКИЊА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.police-officer",
+      "sprak": "sr-Cyrl",
+      "ord": "ПОЛИЦАЈАЦ",
+      "falt": "godkanda",
+      "nu": [
+        "ПОЛИЦАЈАЦ"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ПОЛИЦАЈАЦ",
+        "ПОЛИЦАЈКА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.baker",
+      "sprak": "sr-Cyrl",
+      "ord": "ПЕКАР",
+      "falt": "godkanda",
+      "nu": [
+        "ПЕКАР"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ПЕКАР",
+        "ПЕКАРКА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.chef",
+      "sprak": "sr-Cyrl",
+      "ord": "КУВАР",
+      "falt": "godkanda",
+      "nu": [
+        "КУВАР"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "КУВАР",
+        "КУВАРИЦА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.hairdresser",
+      "sprak": "sr-Cyrl",
+      "ord": "ФРИЗЕР",
+      "falt": "godkanda",
+      "nu": [
+        "ФРИЗЕР"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ФРИЗЕР",
+        "ФРИЗЕРКА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.dentist",
+      "sprak": "sr-Cyrl",
+      "ord": "ЗУБАР",
+      "falt": "godkanda",
+      "nu": [
+        "ЗУБАР"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ЗУБАР",
+        "ЗУБАРКА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.mail-carrier",
+      "sprak": "sr-Cyrl",
+      "ord": "ПОШТАР",
+      "falt": "godkanda",
+      "nu": [
+        "ПОШТАР"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ПОШТАР",
+        "ПОШТАРКА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.vet",
+      "sprak": "sr-Cyrl",
+      "ord": "ВЕТЕРИНАР",
+      "falt": "godkanda",
+      "nu": [
+        "ВЕТЕРИНАР"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ВЕТЕРИНАР",
+        "ВЕТЕРИНАРКА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.journalist",
+      "sprak": "sr-Cyrl",
+      "ord": "НОВИНАР",
+      "falt": "godkanda",
+      "nu": [
+        "НОВИНАР"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "НОВИНАР",
+        "НОВИНАРКА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.pharmacist",
+      "sprak": "sr-Cyrl",
+      "ord": "АПОТЕКАР",
+      "falt": "godkanda",
+      "nu": [
+        "АПОТЕКАР"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "АПОТЕКАР",
+        "АПОТЕКАРКА"
+      ]
+    },
+    {
+      "conceptId": "subject.job.programmer",
+      "sprak": "sr-Cyrl",
+      "ord": "ПРОГРАМЕР",
+      "falt": "godkanda",
+      "nu": [
+        "ПРОГРАМЕР"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "ПРОГРАМЕР",
+        "ПРОГРАМЕРКА"
+      ]
+    },
+    {
+      "conceptId": "shared.expression.gardener",
+      "sprak": "sr-Cyrl",
+      "ord": "БАШТОВАН",
+      "falt": "godkanda",
+      "nu": [
+        "БАШТОВАН"
+      ],
+      "fel": "Yrkesledtråden är könsneutral. Godkänn även vanlig feminin yrkesform; artikel ska följa valt svar.",
+      "forslag": [
+        "БАШТОВАН",
+        "БАШТОВАНКА"
+      ]
+    }
+  ],
+  "osakra": [
+    {
+      "problem": "Artiklarna är knutna till huvudordens genus. Nya feminina alternativa svar ska få rätt artikel i visning/uppläsning; inga automatiska former utan granskning."
+    }
+  ],
+  "notering": "Fem språk bredvid varandra med r2-förslagen tillämpade på kopior. Jämförelse av betydelse, enkelhet, svarsläckage, närliggande svar samt artikel och skiljetecken. Endast ytterligare föreslagna rättelser och avgränsade kontrollpunkter; varken original eller spel ändrade. Riktad textgranskning och strukturella kontroller, inte fullständig modersmåls- eller ljudacceptans."
+}
