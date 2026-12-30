@@ -29,10 +29,15 @@ test.describe("published recordings in Språklekar",()=>{
       Object.defineProperty(window,"speechSynthesis",{configurable:true,value:synth});
       Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:Utterance});
     });
+    // Several recordings share a file, and the game cuts out the right part itself: what is played is then a blob.
+    // So the file is checked when the page fetches it.
+    const fetched:{url:string;status:number;type:string}[]=[];
+    page.on("response",answer=>{if(new URL(answer.url()).pathname.startsWith("/ljud/"))fetched.push({url:answer.url(),status:answer.status(),type:answer.headers()["content-type"]??""});});
     const heard=()=>page.evaluate(()=>(window as unknown as {__heard:string[]}).__heard);
     await page.goto("/dela/spraklekar?lang=sv");
     const sound=page.locator("[data-sound-play]");
-    await expect(sound).toBeVisible();
+    // The first visit after a release fetches everything anew, from another continent.
+    await expect(sound).toBeVisible({timeout:20000});
     const settings=page.getByRole("button",{name:"Spelinställningar"});
     if(await settings.getAttribute("aria-expanded")!=="true")await settings.click();
     await page.locator("[data-game-settings-overlay]").getByRole("button",{name:"Välj träning",exact:true}).click();
@@ -40,11 +45,19 @@ test.describe("published recordings in Språklekar",()=>{
     await expect.poll(async()=>Number(await sound.getAttribute("data-round-count"))).toBeGreaterThanOrEqual(minimum);
     const before=(await heard()).length;
     await sound.locator(".sound-play-hear-group > button").first().click();
-    await expect.poll(async()=>(await heard()).length).toBeGreaterThan(before);
+    // A short silence (data:) starts the player before the recording has come, and is not a recording.
+    const sources=async()=>(await heard()).slice(before).filter(source=>!source.startsWith("data:"));
     // New tasks use the device voice until their recordings are made; effects never do.
-    const files=(await heard()).slice(before).filter(source=>!source.startsWith("voice:"));
-    if(mode==="listen")expect(files.length).toBeGreaterThan(0);
-    for(const file of new Set(files)){
+    const files=async()=>(await sources()).filter(source=>/^https?:/.test(source));
+    await expect.poll(async()=>(await sources()).length,{timeout:15000}).toBeGreaterThan(0);
+    if(mode==="listen")await expect.poll(async()=>(await files()).length,{timeout:15000}).toBeGreaterThan(0);
+    if((await sources()).some(source=>source.startsWith("blob:")))expect(fetched.length).toBeGreaterThan(0);
+    for(const file of fetched){
+      // 206 is a part of a file, which a player asks for.
+      expect([200,206],file.url+" "+file.status).toContain(file.status);
+      expect(file.type,file.url).toContain("audio");
+    }
+    for(const file of new Set(await files())){
       const answer=await request.get(file);
       expect(answer.status(),file).toBe(200);
       expect(answer.headers()["content-type"]??"",file).toContain("audio");
