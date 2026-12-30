@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "paket": "T19",
+  "status": "granskningsutkast",
+  "kalla": {
+    "nav": "063f3647ff3e6e65832787122a4420d6591ba41f",
+    "main": "003e99711e06ab5ea696e5e986305da24a784f03",
+    "lexikon": "Svenskt teckenspråkslexikon, Stockholms universitet; formbeskrivningar och stillfoton studerade som sakreferens, inte återgivna."
+  },
+  "modellbilder": [
+    {
+      "fil": "src/assets/teckensprak/tack-trimmad.png",
+      "blob": "f2184ea7caed81465085d8c07e2a468ed9b44a9c"
+    },
+    {
+      "fil": "public/sign-language/words/delfin.webp",
+      "blob": "1d2e5025c9fbba3e23f40afa63b23770ede3eef1"
+    }
+  ],
+  "tecken": [
+    {
+      "ord": "LEDSEN",
+      "antalSteg": 3,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00185",
+      "film": "ej sedd",
+      "formbeskrivning": "Höger flat hand med fingrarna riktade åt tecknarens vänster, handflatan mot bröstet. Handen gör nedåtgående cirklar utan att lämna bröstet.",
+      "steg": [
+        {
+          "fil": "ledsen-1.png",
+          "visar": "Handen på övre bröstet.",
+          "rorelse": {
+            "riktning": "nedåt i cirkel över bröstet",
+            "form": "böjd",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "ledsen-2.png",
+          "visar": "Samma hand lägre på bröstet, kontakten bibehålls.",
+          "rorelse": {
+            "riktning": "runt och uppåt igen mot övre bröstet",
+            "form": "böjd",
+            "upprepas": true
+          }
+        },
+        {
+          "fil": "ledsen-3.png",
+          "visar": "Handen åter högt på bröstet.",
+          "rorelse": {
+            "riktning": "fortsatt cirkel nedåt vid upprepning",
+            "form": "böjd",
+            "upprepas": true
+          }
+        }
+      ],
+      "granskning": "Tre tydliga lägen; handflatan in mot tröjan, andra armen nere. Kontrollera cirkelns exakta väg och kontakt mot film före användning."
+    },
+    {
+      "ord": "JA",
+      "antalSteg": 2,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/09027",
+      "film": "ej sedd",
+      "formbeskrivning": "Höger flat tumhand riktad uppåt, handflatan mot tecknarens vänster, stängs till A-hand.",
+      "steg": [
+        {
+          "fil": "ja-1.png",
+          "visar": "Öppen uppåtriktad tumhand med raka ihoplagda fingrar.",
+          "rorelse": {
+            "riktning": "fingrarna böjs in till A-hand",
+            "form": "böjd",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "ja-2.png",
+          "visar": "Sluten A-hand vid brösthöjd.",
+          "rorelse": {
+            "riktning": "ingen förflyttning efter slutformen",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Väsentlig skillnad öppen/sluten hand. Kontrollera den exakta tumplaceringen och vänstervända attityden mot filmen."
+    },
+    {
+      "ord": "ELEFANT",
+      "antalSteg": 3,
+      "lexikon": "https://teckensprakslexikon.su.se/ord/01374",
+      "film": "ej sedd",
+      "formbeskrivning": "Höger S-hand vid näsan förs nedåt och vinklas framåt, därefter framåt och vinklas uppåt.",
+      "steg": [
+        {
+          "fil": "elefant-1.png",
+          "visar": "Böjd S-hand vid näsan med synlig kontakt.",
+          "rorelse": {
+            "riktning": "nedåt och framåt från näsan",
+            "form": "böjd",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "elefant-2.png",
+          "visar": "S-handen framför bröstet, handleden nedvinklad.",
+          "rorelse": {
+            "riktning": "framåt från kroppen, handleden vinklas upp",
+            "form": "böjd",
+            "upprepas": false
+          }
+        },
+        {
+          "fil": "elefant-3.png",
+          "visar": "Handen längre framför kroppen, handleden uppvinklad.",
+          "rorelse": {
+            "riktning": "slutläge",
+            "form": "ingen",
+            "upprepas": false
+          }
+        }
+      ],
+      "granskning": "Sidovyn visar snabelrörelsens längd och näskontakt; kontrollera S-hand och vridning i filmen."
+    }
+  ],
+  "osakra": [
+    {
+      "ord": "FISK",
+      "lexikon": "https://teckensprakslexikon.su.se/ord/00234",
+      "film": "ej sedd",
+      "problem": "Två försök. Förflyttningen framåt syns tydligt, men den platta handens vinkel/tumme och upprepade växelvridning är inte tillräckligt säker i bilderna. Lämnas utan PNG till sakgranskning."
+    },
+    {
+      "ord": "MÅNGA",
+      "lexikon": "https://teckensprakslexikon.su.se/ord/01061",
+      "film": "ej sedd",
+      "problem": "Två försök. Händerna separeras tydligt men de inåtvända uppåtriktade sprethänderna fick felorienterade tummar i illustrationerna; fingeraktiviteten är inte tillräckligt säker. Lämnas utan PNG."
+    }
+  ],
+  "notering": "Originalillustrationer genererade för Blomkampen; ingen lexikonbild kopierad. Rena steg utan pilar, siffror eller text, pilar byggs senare av Claude. Inte sakgranskat eller publicerat, godkännande av Joakim krävs före spel.",
+  "filer": [
+    {
+      "fil": "T19-oversikt.png",
+      "byte": 163857,
+      "sha256": "a79c1ce458b89ded1a36f402bacd7fc68f5afff69db074916aee6314e9b50278",
+      "blob": "05c1d986e56374adb62b3a5958c22353aaaf83cc",
+      "dimensioner": "990x990"
+    },
+    {
+      "fil": "elefant-1.png",
+      "byte": 151138,
+      "sha256": "49c776d011c1b192c34648a521449a71200cbcb7e77834cf0f37440a3c8d771f",
+      "blob": "59397031ba8525320f1a7dcd1fca4e4a72324374",
+      "dimensioner": "1024x1024"
+    },
+    {
+      "fil": "elefant-2.png",
+      "byte": 154401,
+      "sha256": "db532dd1545176f0e8052b6b33d95cce883105acd2b4133c98befdddb13b046b",
+      "blob": "b40a0da4baaa8b03f703014ca34b6fab26e8bcc3",
+      "dimensioner": "1024x1024"
+    },
+    {
+      "fil": "elefant-3.png",
+      "byte": 150044,
+      "sha256": "09577a4aa83a5b5771ec22ad340335a52e867c4ee226064f923d39cdf1c4c505",
+      "blob": "3ae37be9080f6c01fac3c4c67e9b23bee9a9fc13",
+      "dimensioner": "1024x1024"
+    },
+    {
+      "fil": "ja-1.png",
+      "byte": 161631,
+      "sha256": "0c33fa74628b10af95df26a406e1f8def71d6fc450daf9761aa1bb64fb94972e",
+      "blob": "6ca203a2de6c96fcc747bc1174bfb072382e2d01",
+      "dimensioner": "1024x1024"
+    },
+    {
+      "fil": "ja-2.png",
+      "byte": 162887,
+      "sha256": "a423a578b1e0a1f533670109c519292ed8cbdab01c00229a0cd90a9935aee4d1",
+      "blob": "8ce465cedeb5124fd803574ad16c606742b7dc91",
+      "dimensioner": "1024x1024"
+    },
+    {
+      "fil": "ledsen-1.png",
+      "byte": 128423,
+      "sha256": "896e23144669ecb0c5b3e2927e7bca39e368069781b8aeeb12d5cab2aeaaf176",
+      "blob": "4be3a276facae05326c23d629495c50b15cec4c4",
+      "dimensioner": "1024x1024"
+    },
+    {
+      "fil": "ledsen-2.png",
+      "byte": 132230,
+      "sha256": "2207cb124a6f1e1af3e84b5bc0b51e43e6fa563d7ff464d3a20d2b829238ac86",
+      "blob": "660e807fb75ed69634b9bcac06a9ff3121deee82",
+      "dimensioner": "1024x1024"
+    },
+    {
+      "fil": "ledsen-3.png",
+      "byte": 128136,
+      "sha256": "e09a1b5a7f4acd46a2cb3aac73671cfc15cdf1e7615863930b82fae3e2343714",
+      "blob": "6d059f471d3d14b64dc32e1b952e76346445f89e",
+      "dimensioner": "1024x1024"
+    }
+  ]
+}
