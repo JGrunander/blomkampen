@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "paket": "A05",
+  "underlag": "Kodbaserad genomgång 30 december 2026: SpeechSpeedControl.tsx, speechSpeed.ts, WordDisplay.tsx, wordMaskDescription.ts, Keyboard.tsx, HintOffer.tsx, SoundPictureLabel.tsx, SwedishSoundPlay.tsx, HangmanGame.tsx och A03-ordlistan (blob 5474144e53b7d861d8b0791cf45987ea652b6fb0). Ingen praktisk tillgänglighetsprovning, inget medicinskt omdöme och ingen deklaration om WCAG-efterlevnad.",
+  "punkter": [
+    {
+      "var": "Språklekar, Läs ordet, SwedishSoundPlay.tsx:553–559, 771–786",
+      "vad": "I Läs ordet och adaptiv Sätt ihop ord döljs svarstexterna, bilderna har aria-hidden och tom alt, knapparna har positionsbaserade tillgängliga namn. Ljud för varje svar saknas före rätt i dessa lägen.",
+      "varfor": "En elev som inte kan se bilderna kan inte avgöra deras betydelse; en uppläsning av alla svar kan samtidigt göra läsuppgiften för lätt.",
+      "forslag": "Prioritera ett praktiskt VoiceOver-prov. Föreslå en separat pedagogiskt likvärdig uppgift för elev som inte kan se bilderna, eller en vuxenledd anpassning. Lägg inte till uppläsning som avslöjar facit utan beslut.",
+      "vikt": 1
+    },
+    {
+      "var": "Språklekar, Vad är det som låter? och ljudbaserade uppgifter",
+      "vad": "Uppgiften förutsätter att eleven hör ljudet. Det finns avsiktligt inga fullständiga visuella facit före svar.",
+      "varfor": "Elever med större hörselnedsättning kan inte använda varje övning på samma villkor, även om menyerna är tillgängliga.",
+      "forslag": "Gör tydligt för pedagoger vilka uppgifter som kräver hörsel och vilka som går att utföra visuellt (t.ex. Läs ordet och Nybörjare med text). Ge ett likvärdigt alternativ via befintliga kategorier; ändra inte lärandemålet.",
+      "vikt": 1
+    },
+    {
+      "var": "Språklekar, Hitta bokstaven, SwedishSoundPlay.tsx:688–690",
+      "vad": "Motivbilden som ordet ska identifieras från är dekorativ för skärmläsare (alt tom och aria-hidden). Det måste kontrolleras att Hör faktiskt ger samma användbara ledtråd utan att avslöja bokstaven.",
+      "varfor": "En blind elev kan inte använda den visuella uppgiften som en seende elev gör.",
+      "forslag": "Prova med VoiceOver och ljud på. Föreslå ett tillgängligt sätt att höra motivets ord när det behövs, med samma uppgift och utan separat rätt svar.",
+      "vikt": 1
+    },
+    {
+      "var": "Språklekar, fel efter uppspelning, SwedishSoundPlay.tsx:731–745",
+      "vad": "audioIssue är enbart sr-only; en elev som inte använder skärmläsare får inte se att ljudet inte kom.",
+      "varfor": "Barnet kan inte skilja mellan tyst ljud, en missad instruktion och ett tekniskt fel.",
+      "forslag": "Samordna med A04: en diskret begriplig återspelningssignal vid Hör vid faktiskt fel, utan vuxna tekniska meddelanden.",
+      "vikt": 1
+    },
+    {
+      "var": "Läshastighet, SpeechSpeedControl.tsx och speechSpeed.ts",
+      "vad": "Hastighet kan sänkas från 100 till 50 procent och behållas, men kontrollen är en liten separat meny. NAV:s mobilprov mätte texten till 10–11 punkter.",
+      "varfor": "Just den elev som behöver en långsammare röst kan ha svårt att hitta och läsa valet.",
+      "forslag": "Praktiskt prov med låg synskärpa och liten skärm. Föreslå större tryckyta/tydligare namn utan att flytta den godkända knappen, om barnet inte hittar den.",
+      "vikt": 2
+    },
+    {
+      "var": "Blomkampen, långa ord, WordDisplay.tsx",
+      "vad": "Ord kan visas med en separat ruta per tecken; grundläget har flex-wrap och 28 × 36 px bokstavsruta på liten skärm. Vissa kontexter håller ihop ordet och anpassar storlek.",
+      "varfor": "Långa ord riskerar att bli små eller visuellt delas på svårtolkade ställen för en elev med lässvårigheter.",
+      "forslag": "Prova långa ord och svenska/engelska fraser vid ökad textstorlek och zoom. Kontrollera att barnet ser alla bokstäver, inga bokstäver klipps och att eventuell radbrytning följer ordgräns. Bevara beslutad design.",
+      "vikt": 2
+    },
+    {
+      "var": "Språklekar, text under bilder, SoundPictureLabel.tsx",
+      "vad": "Automatisk anpassning kan sänka textstorleken; 87 procent är tröskel för att försöka dela, inte en absolut minsta skala.",
+      "varfor": "Ett extremt långt ord kan ändå bli mindre än ett barn med syn- eller lässvårigheter kan läsa.",
+      "forslag": "Testa de längsta svenska/engelska etiketter i 320 och 375 px bredd samt förstoring. Om texten inte blir läsbar, föreslå tillgänglig förstoring utan att bryta beslutade radregler.",
+      "vikt": 2
+    },
+    {
+      "var": "Blomkampen, bokstavstangentbord, Keyboard.tsx",
+      "vad": "De minsta QWERTY-knapparna har klass 30 × 38 px och varianter har en egen 20 × 20 px pil. Verklig tryckyta påverkas av CSS och zoom.",
+      "varfor": "Barn med motoriska svårigheter kan göra oavsiktliga fel.",
+      "forslag": "Mät tryckytorna och prova tryck med ett finger på den minsta mobilen. Bevara möjlighet att ändra storlek och använda fysiskt tangentbord; föreslå större tryckyta endast vid belagt problem.",
+      "vikt": 2
+    },
+    {
+      "var": "Blomkampen, hjälp, HintOffer.tsx",
+      "vad": "För Visa ledtråd/Enklare ledtråd används 9 px text i en variant av hjälprutan, medan Visa en bokstav har betydligt större knapp.",
+      "varfor": "Små ord och låg tydlighet kan göra stöd svårt att hitta för dem som mest behöver det.",
+      "forslag": "Kontrollera faktisk storlek, kontrast och fokus i dessa två varianter. Föreslå läsbar text/tryckyta om mätning visar problem, utan att ändra innehåll eller spelregel.",
+      "vikt": 2
+    },
+    {
+      "var": "Ordlistans lätta ledtrådar, A03-underlaget",
+      "vad": "Fyra direkta ledtrådar över 14 ord i det aktuella utdraget: SUDD, BIKE, TRUMPET, DRUM. Ord som vehicle, tightly stretched och blyertspenna kan kräva mer läsförståelse än nödvändigt.",
+      "varfor": "Ledtråden ska hjälpa barnet även efter en uppläsning.",
+      "forslag": "SUDD: 'En liten sak som tar bort det du skrivit med penna.' BIKE: 'Something with two wheels that you move by pushing the pedals.' TRUMPET: 'A shiny instrument you blow into, usually with three buttons.' DRUM: 'A round instrument you hit with sticks or your hands.' Kontrollera entydighet mot andra ord innan ändring; inga automatiska textbyten här.",
+      "vikt": 2
+    },
+    {
+      "var": "Ordspel, språkstöd och läsförståelse",
+      "vad": "Ord på och Ledtråd på kan ha olika språk; ny elev kan behöva få det förklarat att det ena är svarsordets språk och det andra instruktionens.",
+      "varfor": "En elev som lär sig svenska kan tro att en engelsk ledtråd kräver engelskt svar.",
+      "forslag": "Prova ett svenskt ord med engelsk ledtråd och tvärtom; kontrollera att barnet förstår skillnaden. Föreslå en kort pedagogisk förklaring i befintliga inställningar vid behov.",
+      "vikt": 2
+    },
+    {
+      "var": "Ångra efter ny uppgift",
+      "vad": "Tre sekunder gäller även när eleven använder förstorad text eller behöver skärmläsare.",
+      "varfor": "En elev kan behöva mer tid för att uppfatta förändringen.",
+      "forslag": "Gör praktiskt tillgänglighetsprov av den beslutade 3-sekundersregeln, inklusive fokus och statusmeddelande. Redovisa problem för Joakim innan eventuell ändring.",
+      "vikt": 3
+    }
+  ],
+  "behall": [
+    "Röst kan sänkas utan att ändra djur- och effektljudens hastighet.",
+    "Ordmaskens tillgängliga beskrivning avslöjar inte ogissade bokstäver, och tangentbordsknappar har tillgängliga namn.",
+    "Både färg, bock och blommans uttryck används i återkopplingen; räknefacit har uppläst tillgänglig text.",
+    "Reducerad rörelse stöds i CSS och flera komponenter, med fokusindikatorer och stora huvudsvarsknappar.",
+    "Läsläge, nybörjarläge, språkstöd, text/bild och frivillig ledtråd ger flera vägar in för olika elever."
+  ]
+}
