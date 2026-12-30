@@ -14,12 +14,20 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 29/12 | 2 306 omskrivna ledtrådar | #978, #981, #987 | i spelet | ja (19.52) | 29/12 |
 | 29/12 | Tolv förklaringsrutor (O02) | #1000 | i spelet | ja (19.55) | 29/12 |
 | 29/12 | 20 nya vanliga uttryck (U01–U04) | #1000 | i spelet | delvis | 29/12 |
-| 29/12 | KOMPIS: fel handform, tas bort tills bilden är omritad | #1002 | i spelet | nej | 29/12 |
+| 29/12 | KOMPIS: fel handform, tas bort tills bilden är omritad | #1002 | inne 29/12 kl. 20.44 | nej | 29/12, 30/12 |
 | 29/12 | Vanliga tecken: förslag på nya pilar, nya kort (HJÄLP, GRÖN, LILA) och omritning av BÅT, VIT, ORANGE, ROSA och HÄST. Arket ligger i `andringar/2026-12-30-tecken` | – | väntar på hans svar, han tittar 30/12 på datorn | nej | 29/12 |
-| 29/12 | Förklaringarna: lättare engelska om handalfabetet, nya exempel på sista ljudet (bil – sol, katt – hatt) | #1002 | i spelet | nej | |
-| 29/12 | Vanliga tecken: bara 30 tydliga visas, 27 göms tills bilden är omritad | #1005 | inne kl. 22.00 | delvis (han beslutade kl. 20.46, har inte sett listan på ord) | |
-| 29/12 | Röst till de 20 nya uttrycken och de tolv förklaringarna beställd (11 451 tecken) | #1004 | inne kl. 22.01, spelas in | nej | |
-| 29/12 | Fler engelska ledtrådar upplästa: alla 1 462 engelska ord har nu inspelad ledtråd, lätt och vag | #1003 | inne kl. 21.20 | nej | |
-| 29/12 | Tecknet SVART göms, det var den enda färgen kvar. 29 tecken visas | #1009 | inne 30/12 kl. 00.40 (med #1010) | ja, hans beslut kl. 23.16 | |
-| 29/12 | Bara de 21 tydligaste tecknen visas. Även VATTEN, DRICKA, LEKA, HAV, HAJ, BLÄCKFISK, SNÄLL och FISKA göms | #1010 | inne 30/12 kl. 00.40 | delvis (beslut kl. 23.34; HAJ, BLÄCKFISK, SNÄLL och FISKA valde Claude) | |
-| 30/12 | 1 047 nya engelska övningar i Språklekar, så att engelskan får nästan lika många som svenskan. 151 bilder har fått engelska ord, och 435 ljud är beställda (16 710 tecken) | #1013 | inne 30/12 kl. 02.14, ljuden spelas in | delvis (beställde det kl. 23.49, har inte läst övningarna) | |
+| 29/12 | Förklaringarna: lättare engelska om handalfabetet, nya exempel på sista ljudet (bil – sol, katt – hatt) | #1002 | i spelet | nej | 30/12 |
+| 29/12 | Vanliga tecken: bara 30 tydliga visas, 27 göms tills bilden är omritad | #1005 | inne kl. 22.00 | delvis (han beslutade kl. 20.46, har inte sett listan på ord) | 30/12 |
+| 29/12 | Röst till de 20 nya uttrycken och de tolv förklaringarna beställd (11 451 tecken) | #1004 | inne kl. 22.01, spelas in | nej | 30/12 |
+| 29/12 | Fler engelska ledtrådar upplästa: alla 1 462 engelska ord har nu inspelad ledtråd, lätt och vag | #1003 | inne kl. 21.20 | nej | 30/12 |
+| 29/12 | Tecknet SVART göms, det var den enda färgen kvar. 29 tecken visas | #1009 | inne 30/12 kl. 00.40 (med #1010) | ja, hans beslut kl. 23.16 | – |
+| 29/12 | Bara de 21 tydligaste tecknen visas. Även VATTEN, DRICKA, LEKA, HAV, HAJ, BLÄCKFISK, SNÄLL och FISKA göms | #1010 | inne 30/12 kl. 00.40 | delvis (beslut kl. 23.34; HAJ, BLÄCKFISK, SNÄLL och FISKA valde Claude) | 30/12 |
+| 30/12 | 1 047 nya engelska övningar i Språklekar, så att engelskan får nästan lika många som svenskan. 151 bilder har fått engelska ord, och 435 ljud är beställda (16 710 tecken) | #1013 | inne 30/12 kl. 02.14, ljuden spelas in | delvis (beställde det kl. 23.49, har inte läst övningarna) | 30/12 |
+| 29/12 | Ny delningsbild och ny text för länken. Saknades i loggen | #970 | inne 29/12 kl. 08.45 | delvis (beställde det, inget ja till bilden är antecknat) | 30/12 |
+| 29/12 | Under 7 år föreslås Blomkampen för nybörjare i stället för Blomkampen Lätt. Saknades i loggen | #971 | inne 29/12 kl. 10.18 | nej (inget ja till bilden är antecknat) | 30/12 |
+| 29/12 | Förstoringsglaset sitter fast på teckenkortets kant. Saknades i loggen | #974 | inne 29/12 kl. 11.32 | nej (inget ja till bilden är antecknat) | 30/12 |
+| 29/12 | Förklaringsrutor för ordklasser. Saknades i loggen | #989 | inne 29/12 kl. 17.45 | delvis (beställde det, inget ja till bilden är antecknat) | 30/12 |
+| 29/12–30/12 | Inspelningarna till uttrycken, förklaringarna och de nya engelska övningarna är inlagda (71 + 104 + 435 ljud) | #1007, #1008, #1014 | inne 30/12 kl. 03.00 | nej | 30/12 |
+| 30/12 | 20 omritade tecken från ChatGPT (T15–T22), KOMPIS bland dem. 16 tecken gick inte att rita tydligt. Lexikonets filmer är inte sedda | – | utkast, inte i spelet | nej | 30/12 |
+| 30/12 | ChatGPT:s kontroll E001–E113: 8 219 övningar, 63 fynd, bland annat att cykel inte rimmar på nyckel | – | inte rättat | nej | 30/12 |
+| 30/12 | DOGHOUSE (amerikanskt) ligger kvar i Ta bort en del, fast ordet underkändes i en annan övning i samma paket | #1013 | inte rättat | nej | 30/12 |
