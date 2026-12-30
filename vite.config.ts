@@ -111,7 +111,6 @@ export default defineConfig(({ mode }) => ({
         // existing offline limit, instead of combining it with all app code.
         manualChunks(id) {
           if (id.endsWith('/src/content/published.json')) return 'published-vocabulary';
-          if (id.endsWith('/src/content/otherLanguages.ts')) return 'other-languages';
           const geographyDetail = id.match(/\/src\/content\/geography-detail\/(\d+)\.json$/);
           if (geographyDetail) return `geography-detail-${geographyDetail[1]}`;
           if (id.endsWith('/src/content/geography.json')) return 'geography-world';

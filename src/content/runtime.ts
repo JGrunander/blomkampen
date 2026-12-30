@@ -6,18 +6,16 @@ import type { ContentEntry, ContentLanguage, ContentPackage } from './validation
 import type { WordData } from '@/data/swedishWords';
 import {geographyEntityForEntry} from './geographyLinks';
 import {formatCatalogHints} from './hintOrthography';
-const prepare=(bank:ContentPackage)=>formatCatalogHints(applyCharacterClues(bank));
-export const publishedCatalog=prepare(data as unknown as ContentPackage);
-const publishedWordsCache = new Map<ContentLanguage, WordData[]>();
-/** Puts the languages that were fetched afterwards on their own places in the bank (see wholeBank.ts). */
-export function addEntries(at:readonly number[],entries:ContentEntry[]){
- if(!entries.length||publishedCatalog.entries.some(entry=>entry.entryId===entries[0].entryId))return;
- const late=new Map(prepare({...(data as unknown as ContentPackage),entries}).entries.map((entry,index)=>[at[index],entry]));
- const early=[...publishedCatalog.entries];
+/** In a production build published.json holds Swedish and English. The rest is here where it can be chosen (scripts/split-vocabulary.ts). */
+declare global{interface Window{blomkampenOtherLanguages?:{at:number[];entries:ContentEntry[]}}}
+export function wholeBank(bank:ContentPackage,rest=typeof window==='undefined'?undefined:window.blomkampenOtherLanguages):ContentPackage{
+ if(!rest)return bank;
+ const late=new Map(rest.at.map((place,index)=>[place,rest.entries[index]]));
  let next=0;
- publishedCatalog.entries.splice(0,early.length,...Array.from({length:early.length+late.size},(_,index)=>late.get(index)??early[next++]));
- publishedWordsCache.clear();
+ return {...bank,entries:Array.from({length:bank.entries.length+late.size},(_,place)=>late.get(place)??bank.entries[next++])};
 }
+export const publishedCatalog=formatCatalogHints(applyCharacterClues(wholeBank(data as unknown as ContentPackage)));
+const publishedWordsCache = new Map<ContentLanguage, WordData[]>();
 export function publishedWords(language:ContentLanguage):WordData[]{
  const cached=publishedWordsCache.get(language);
  if(cached)return [...cached];

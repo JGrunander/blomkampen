@@ -1,38 +1,52 @@
 import fs from "node:fs";
 import type { Plugin } from "vite";
 
-/** Players at bkse.pages.dev can only choose these, so they are the only words fetched at the start. */
+/** Players at bkse.pages.dev can only choose these, so they are the only words fetched there. */
 export const STARTING_LANGUAGES = ["sv", "en"];
 
+type Bank = { entries: { language: string }[] };
+const isStart = (entry: { language: string }) => STARTING_LANGUAGES.includes(entry.language);
+
+export const startingBank = (bank: Bank) => ({ ...bank, entries: bank.entries.filter(isStart) });
+/** The other languages and the place of each entry in the whole bank. */
+export const otherLanguages = (bank: Bank) => {
+  const at = bank.entries.flatMap((entry, index) => isStart(entry) ? [] : [index]);
+  return { at, entries: at.map(index => bank.entries[index]) };
+};
+
 /**
- * In a production build the word bank becomes two files: Swedish and English for everybody,
- * and all other languages in a file that src/content/wholeBank.ts fetches only where they can be chosen.
+ * Runs in the page before the game. Everywhere except on the players' address, and on the pages
+ * there that show every language, the other languages are fetched too. src/content/runtime.ts adds them.
+ */
+export const needsOtherLanguages = (hostname: string, pathname: string) =>
+  hostname !== "bkse.pages.dev" || /^\/(oversikt|docs|lander|ovningar|titel-preview)(\/|$)/.test(pathname);
+
+/**
+ * In a production build the word bank becomes two files: Swedish and English for everybody, and the rest.
  * The development server and the tests keep the whole bank in one piece.
  */
 export function splitVocabulary(): Plugin {
-  const bank = (file: string) => JSON.parse(fs.readFileSync(file, "utf8"));
-  const isStart = (entry: { language: string }) => STARTING_LANGUAGES.includes(entry.language);
-  let published = "";
+  let published = "", reference = "";
+  const bank = () => JSON.parse(fs.readFileSync(published, "utf8")) as Bank;
   return {
     name: "split-vocabulary",
     apply: "build",
     enforce: "pre",
     configResolved(config) { published = config.root.replace(/\\/g, "/") + "/src/content/published.json"; },
-    load(id) {
-      if (id === published) {
-        const source = bank(published);
-        return JSON.stringify({ ...source, entries: source.entries.filter(isStart) });
-      }
-      if (id.endsWith("/src/content/otherLanguages.ts")) {
-        const rest: { at: number[]; entries: unknown[] } = { at: [], entries: [] };
-        bank(published).entries.forEach((entry: { language: string }, index: number) => {
-          if (isStart(entry)) return;
-          rest.at.push(index);
-          rest.entries.push(entry);
-        });
-        // Read as text at runtime, like the other large JSON files.
-        return `export default JSON.parse(${JSON.stringify(JSON.stringify(rest))});`;
-      }
+    buildStart() {
+      const text = JSON.stringify(JSON.stringify(otherLanguages(bank())));
+      reference = this.emitFile({ type: "asset", name: "other-languages.js", source: `window.blomkampenOtherLanguages=JSON.parse(${text});` });
+    },
+    load(id) { return id === published ? JSON.stringify(startingBank(bank())) : undefined; },
+    transformIndexHtml: {
+      order: "post",
+      handler(html, context) {
+        const file = Object.values(context.bundle ?? {}).find(item => /(^|\/)other-languages-[^/]+\.js$/.test(item.fileName))?.fileName;
+        if (!file || !reference) throw new Error("The other languages are missing from the build");
+        // A deferred script keeps its place before the game itself, which is a module script.
+        const script = `if((${needsOtherLanguages.toString()})(location.hostname,location.pathname))document.write('<script defer src="/${file}"><\\/script>')`;
+        return html.replace("<head>", () => `<head>\n    <script>${script}</script>`);
+      },
     },
   };
 }
