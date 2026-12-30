@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "paket": "A06",
+  "underlag": "30 december 2026. Svenska Lgr22, åk 1–3, Skolverket: https://www.skolverket.se/undervisning/grundskolan/laroplan-lgr22-for-grundskolan-samt-for-forskoleklassen-och-fritidshemmet/curriculums/LGR22/GRGRSVE01. England, Department for Education, English programmes of study, KS1 och KS2 (uppdaterad 16 juli 2014, läst 30 december 2026): https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study. Blomkampens underlag: aktuella NAV, A03-ordlista.json, src/content/playableSoundRounds.ts, src/content/soundPlayAdaptive.ts, src/pages/SwedishSoundPlay.tsx, src/pages/BeginnerSoundPlay.tsx, src/pages/Larare.tsx. KS2 omfattar även äldre elever än huvudmålgruppen 7–9 år. Detta är en saklig täckningsanalys, inte ett intyg om läroplansuppfyllelse eller bevisad effekt. Spel och inspelningar har inte praktiskt provats här.",
+  "punkter": [
+    {
+      "var": "Marknadsföring och lärarinformation, båda läroplanerna",
+      "vad": "Spelet tränar avgränsade delfärdigheter i ordförråd, avkodning, stavning och lyssnande. Båda kursplanerna kräver även längre läsning, eget skrivande, samtal och förståelse.",
+      "varfor": "En skola behöver kunna välja rätt komplement och inte uppfatta ett ordspel som en hel kursplan.",
+      "forslag": "Beskriv Blomkampen som kompletterande språk- och lästräning. Ange tydligt vilka moment som stöds direkt och vilka som behöver undervisning utanför spelet.",
+      "vikt": 1
+    },
+    {
+      "var": "KS1, avkodning och ljud–bokstav; Lgr22, ljud och bokstav",
+      "vad": "Nybörjare, Hitta bokstaven, Läs ordet, rim och ljudanalys stöder delmoment. Engelska Ljuda ihop har enligt NAV textunderlag J02 men ännu inte färdig inspelad fonemträning. Systematisk ordning av bokstav–ljud-kopplingar är inte belagd.",
+      "varfor": "Att kunna känna igen första bokstaven eller gissa ett ord räcker inte för att visa att eleven kan ljuda ihop ett obekant ord.",
+      "forslag": "Låt Claude kontrollera J01/J02 och kartlägga vilka vanliga ljud–bokstavskopplingar som faktiskt tränas. Ge läraren råd att använda ordspelet efter explicit phonics-undervisning. Inget ljud beställs här.",
+      "vikt": 1
+    },
+    {
+      "var": "Lgr22, ord och begrepp; KS1/KS2, vocabulary",
+      "vad": "Alla ord, ledtrådar, bilder, glosor och uttryck stöder ordkunskap. NAV:s inventering visar samtidigt 330 betydelser som saknas på minst ett språk.",
+      "varfor": "Vanliga ord från elevens vardag är förutsättning för att förstå meningar och texter.",
+      "forslag": "Slutför W01–W16 före spegling. Använd sedan kategorierna som tematisk träning och föreslå att eleven använder orden i egna meningar tillsammans med en vuxen.",
+      "vikt": 1
+    },
+    {
+      "var": "Lgr22, läsförståelse; KS1/KS2, reading comprehension",
+      "vad": "Korta frågor, ledtrådar och ord i meningar tränar förståelse på ord- och meningsnivå. Räkna ord tränar segmentering, inte automatiskt förståelse av meningen. Sammanhängande texter med frågor om innehåll och inferenser är inte belagda som nuvarande spelläge.",
+      "varfor": "Att svara på en ordfråga är inte samma sak som att förstå och återberätta en text.",
+      "forslag": "I lärarmaterialet: låt läraren följa ett ordpass med läsning av en kort text och frågor om innehåll. Eventuellt nytt textläge är en separat framtida beställning.",
+      "vikt": 2
+    },
+    {
+      "var": "Lgr22, skrivande och skrivregler; KS1/KS2, spelling och writing",
+      "vad": "Bokstavsgissning och grammatikluckor stöder stavningsmedvetenhet och ordformer men kräver inte att eleven själv producerar eller reviderar text.",
+      "varfor": "Läroplanerna skiljer mellan stavning och förmåga att skapa och bearbeta egna texter.",
+      "forslag": "Föreslå en enkel lärarövning utanför spelet: välj tre glosor, skriv egna meningar och läs dem för en kamrat. Påstå inte att tangentbordsgissning mäter fri skrivförmåga.",
+      "vikt": 2
+    },
+    {
+      "var": "KS1, vanliga undantagsord och stavningsmönster",
+      "vad": "Nuvarande ordval följer främst vardagsbetydelse, bilder och ljudövningar; täckning av systematisk progression för common exception words, digrafer och flera stavningsalternativ är inte verifierad.",
+      "varfor": "Engelsk ortografi kräver mer än regelbunden ljudenlig stavning.",
+      "forslag": "Kartlägg redan existerande ord mot de relevanta årskursmålen och redovisa täckning. Gör inga nya ordpaket vid sidan av W-beställningen.",
+      "vikt": 2
+    },
+    {
+      "var": "Lgr22, alfabetisk ordning och grundläggande skrivkonventioner",
+      "vad": "Tangentbord och handalfabet hjälper till med igenkänning av bokstäver. En synlig ABC-layout bevisar inte att eleven kan ordna ord alfabetiskt. Systematisk övning av skiljetecken och versal i egen text har inte verifierats.",
+      "varfor": "De är separata skriv- och språkmål.",
+      "forslag": "Gör en pedagogisk checklista över befintliga övningar och sådant som läraren behöver täcka utanför spelet. Separat beslut om eventuella nya övningar.",
+      "vikt": 2
+    },
+    {
+      "var": "Lgr22, tala/lyssna/samtala; KS1–KS2, spoken language",
+      "vad": "Hör, olika röster, vanliga uttryck och språklekar stöder att ta emot instruktioner och känna igen ord. Samtal, muntligt berättande och att ge egna instruktioner bedöms inte i de beskrivna spellägena.",
+      "varfor": "Receptivt språk och aktiv kommunikation är olika färdigheter.",
+      "forslag": "Tipsa läraren om parövning: en elev beskriver ordet utan att säga det, den andra gissar. Spelet ger orden men läraren leder samtalet.",
+      "vikt": 2
+    },
+    {
+      "var": "KS2, år 3–6, och Lgr22 progression",
+      "vad": "Ordklasser, grammatik, ordformer och fler svåra ord ger relevanta delfärdigheter. Det finns inte här belägg för full KS2-täckning av morfologi, textstruktur, litteratur, flyt eller redigering.",
+      "varfor": "KS2 är bredare än 7–9 år; jämförelsen får inte bli ett krav på att fylla hela läroplanen före delning.",
+      "forslag": "Redovisa KS1 och lägre KS2 som huvudsaklig jämförelse. Märk svårare moment som kompletterande, inte obligatoriska för yngre barn.",
+      "vikt": 2
+    },
+    {
+      "var": "Lgr22, texter, källkritik och digital kommunikation",
+      "vad": "Spelet kombinerar ord, bild och ljud, men undervisning om olika texttyper, källors avsändare och ansvarsfull kommunikation är inte dokumenterad som speluppgift.",
+      "varfor": "Det ingår i svenskämnet men ligger utanför Blomkampens avgränsade kärna.",
+      "forslag": "Behåll spelets fokus. Lägg en kort hänvisning till lärarledd undervisning i dessa områden snarare än att bygga en ny del utan beställning.",
+      "vikt": 3
+    }
+  ],
+  "behall": [
+    "Ljudanalys och bokstavsigenkänning i flera lekformer är relevanta delfärdigheter i tidig avkodning.",
+    "Nybörjarläget med korta ord ger en avgränsad väg in i ordträning.",
+    "Ledtrådar, kategorier, bildstöd och ord i meningar ger flera vägar till ordkunskap.",
+    "Lärarens möjlighet att dela valda glosor och övningar stödjer riktad klassrumsträning utan elevkonto.",
+    "Språkens egna ljud, stavning och grammatik ska styra övningarna, inte mekanisk översättning mellan svenska och engelska."
+  ]
+}
