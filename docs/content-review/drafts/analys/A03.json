@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "paket": "A03",
+  "underlag": "docs/blomkampen/paket/A03-ordlista.json, nav/arbetslista, blob 5474144e53b7d861d8b0791cf45987ea652b6fb0, källa spelet 30 december 2026. Hela JSON läst maskinellt: 1 334 svenska rader, 1 433 engelska. Nivåer räknade ur niva. Granskningen är en inventering av rader och utvalda konkreta ordpar, inte en mätning av faktisk svårighetsgrad eller full semantisk parning; samma ord kan ha flera betydelser eller övningskategorier. Inga ändringar av nivåer föreslås som beslutade.",
+  "punkter": [
+    {
+      "var": "Vardagsord, NAV W01–W16",
+      "vad": "NAV redovisar 330 betydelser som saknas på minst ett språk efter jämförelse med 793 vanliga ord; många är grundläggande vardagsord.",
+      "varfor": "En stor ordlista kan ändå sakna ord som sjuåringar använder dagligen; förlagan blir ofullständig innan nästa språk speglas.",
+      "forslag": "Gör W01–W16 enligt de exakta underlagen. Kontrollera betydelse och synonym mot A03, inte bara stavning. Lägg inte till ord i denna analys.",
+      "vikt": 1
+    },
+    {
+      "var": "Ordklasser i meningar / Word classes in sentences",
+      "vad": "439 svenska (409 medel, 30 svår) och 542 engelska (486 medel, 56 svår). Det är olika antal och ingen lätt i utdraget.",
+      "varfor": "Grammatiken kan dominera jämförelsen av hela ordbanken och är inte automatiskt likvärdig vardagsordsträning.",
+      "forslag": "Redovisa ordklassmeningar separat från ord för ord och jämför täckning av grammatiska lärandemål snarare än att jämna ut med översättningar. Kontrollera hur kategorin visas i Lätt.",
+      "vikt": 2
+    },
+    {
+      "var": "Mat / Food",
+      "vad": "KORV easy–SAUSAGE hard, HALLON easy–RASPBERRY hard, JUICE hard–JUICE easy, KÖRSBÄR hard–CHERRY easy. Samtliga är vanliga betydelser men ordens stavning varierar.",
+      "varfor": "Barnet kan behöva ord det redan förstår i lätt läge, samtidigt som t.ex. SAUSAGE är svårare att stava på engelska.",
+      "forslag": "Prova de fyra paren i respektive språk med sjuåringar; överväg medel för svenska JUICE/KÖRSBÄR och engelska SAUSAGE/RASPBERRY om de svåra nivåerna visar sig vara onödiga. Ingen direkt nivåändring.",
+      "vikt": 2
+    },
+    {
+      "var": "Familj / Family",
+      "vad": "Svenska 5 lätta, 17 medel, 6 svåra; engelska 12 lätta, 5 medel, 11 svåra. MAMMA/MUM och PAPPA/DAD är lätta i båda.",
+      "varfor": "Familjekategorin kan ha för liten lätt variation på svenska. Släktskapsord skiljer sig mellan språken.",
+      "forslag": "Prioritera familjeorden i W07. Bevara skillnader som morfar/farfar mot grandfather; kontrollera i spelet att man inte tvingas till en enda engelsk översättning för två svenska betydelser.",
+      "vikt": 2
+    },
+    {
+      "var": "Handlingar / Actions",
+      "vad": "Svenska 46 rader (36 easy, 10 medium), engelska 63 (60 easy, 1 medium, 2 hard).",
+      "varfor": "Barn behöver vanliga verb för att uttrycka vad de gör, och engelskan kan ha en annan täckning än svenskan.",
+      "forslag": "Gör W13–W14 och jämför basbetydelser och ordformer per språk. Kontrollera om engelska lätta verb behöver fler alternativ i medelnivå; utgå från stavning och betydelse.",
+      "vikt": 2
+    },
+    {
+      "var": "Yrken / Jobs",
+      "vad": "Svenska 7 lätta, 11 medel, 8 svåra; engelska 9 lätta, 3 medel, 14 svåra.",
+      "varfor": "Engelska yrkesord kan vara längre eller sammansatta, men barn behöver även enkla yrken i lätt läge.",
+      "forslag": "Jämför konkreta vardagsyrken i W07 och verifiera om svåra engelska ord har lämplig ledtråd. Behåll språkberoende svårighetsgrad tills provspelning.",
+      "vikt": 2
+    },
+    {
+      "var": "Saker / Things, SKATEBOARD",
+      "vad": "Engelska utdraget har två SKATEBOARD i samma Things-kategori, båda easy, med två olika men betydelsemässigt likvärdiga direkta ledtrådar. Svenska SKATEBOARD finns i Saker och separat i Särskrivningar.",
+      "varfor": "Två engelska rader kan överrepresentera en betydelse i slumpningen eller öka räknat ordförråd utan mer variation. Svenska två kategorier kan däremot ha olika syften.",
+      "forslag": "Kontrollera entryId/conceptId och faktisk urvalslogik. Föreslå samordning av engelska rader endast om de är verkliga dubbletter; radera inget.",
+      "vikt": 2
+    },
+    {
+      "var": "Lätta ledtrådar i A03-utdraget",
+      "vad": "Räkning med blankstegsdelning ger en svensk över 14 ord (SUDD) och tre engelska (BIKE, TRUMPET, DRUM). Tidigare NAV-siffror 73/126 gäller annan nivåtolkning eller tidigare underlag och kan inte användas för detta utdrag.",
+      "varfor": "En lång uppläst ledtråd ökar belastningen på barnet, men det är viktigt att granska rätt nivåfält.",
+      "forslag": "A05 bör kontrollera de fyra konkreta exemplen och föreslå kortare ordval vid behov. Granska inte om alla redan bra ledtrådar på grund av äldre siffror.",
+      "vikt": 2
+    },
+    {
+      "var": "Övergripande nivåfördelning",
+      "vad": "SV 413 easy, 787 medium, 134 hard; EN 501 easy, 718 medium, 214 hard. Skillnaden inkluderar ordklasser, tecken och språkunika kategorier.",
+      "varfor": "En rå totalsiffra visar inte om ett barn faktiskt får likvärdiga chanser i ett visst spelläge.",
+      "forslag": "Räkna separat per spelläge och jämför aktiva betydelser med conceptId. Lägg inte en generell nivåjustering ovanpå korrekt nivådata.",
+      "vikt": 2
+    },
+    {
+      "var": "Natur / Nature",
+      "vad": "Ö easy–ISLAND hard och STJÄRNA hard–STAR easy. Betydelserna är kända men den engelska stumma bokstaven i ISLAND och svenskans STJ gör stavningen svårare.",
+      "varfor": "Skillnaderna kan vara motiverade av språkens stavning, inte ett fel i speglingen.",
+      "forslag": "Behåll tills vidare och använd dessa som kontrollpar för att förklara när ordnivåer avsiktligt skiljer sig. Överväg medel för STJÄRNA bara efter stavningsprov.",
+      "vikt": 3
+    },
+    {
+      "var": "Kläder / Clothes",
+      "vad": "SHORTS hard på svenska och easy på engelska; PYJAMAS hard på svenska, medium på engelska.",
+      "varfor": "Vanliga kläder bör gå att öva tidigt, men lånordens uttal och stavning kan motivera olika nivåer.",
+      "forslag": "Kontrollera SHORTS och PYJAMAS med barn; om de är för svåra som stavuppgift men kända som bildord, erbjud dem i enklare övningar snarare än automatisk omklassning.",
+      "vikt": 3
+    }
+  ],
+  "behall": [
+    "Alla rader i underlaget har giltig nivå easy, medium eller hard.",
+    "Vanliga känslor GLAD/RÄDD/LEDSEN och HAPPY/SCARED/SAD är lätta i båda språken.",
+    "Djur har en tydlig lätt bas: 54 svenska och 56 engelska lätta rader.",
+    "Grundläggande familjeord och vanliga saker som KATT/CAT, MAMMA/MUM, BOK/BOOK, BIL/CAR finns på lätt nivå.",
+    "Språkspecifika kategorier och stavningssvårigheter får skilja sig; samma innehållsmängd kräver inte identisk nivå för varje ord."
+  ]
+}
