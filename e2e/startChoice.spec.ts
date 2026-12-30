@@ -90,6 +90,8 @@ for (const viewport of [{width:390,height:844}, {width:1024,height:768}, {width:
     // Ord på changes the words only: the menus and the clue stay Swedish.
     await expect(page.getByRole('button',{name:'Ord på: English (UK)',exact:true})).toBeVisible();
     await expect(page).toHaveURL(/\/dela\/svenska\/engelska\?lang=en$/);
+    // The first menu must be gone, otherwise it can take the focus back and close the next one.
+    await expect(menu).toHaveCount(0);
     await page.getByRole('button',{name:'Ledtråd på: Svenska',exact:true}).click();
     const hintMenu = page.locator('[data-language-menu="crayon"]');
     await expect(hintMenu.locator('button[aria-label]')).toHaveCount(launchLanguages.length);

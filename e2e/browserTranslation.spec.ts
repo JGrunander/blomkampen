@@ -39,7 +39,8 @@ test('the word game goes on in a translated page and its letters stay', async ({
   await expect(page.locator('.word-letter-well font')).toHaveCount(0);
   // The guesses may have ended the round. Then the game has to go on to the next word.
   const next = page.getByRole('dialog').getByRole('button', { name: /Nästa/ });
-  if (await next.isVisible()) {
+  // The result comes a moment after the last letter, so give it time to open.
+  if (await next.waitFor({ state: 'visible', timeout: 4_000 }).then(() => true, () => false)) {
     await next.click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(page.locator('[data-game-keyboard] button:not([disabled])').first()).toBeVisible();

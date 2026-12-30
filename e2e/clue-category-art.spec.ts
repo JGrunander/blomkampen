@@ -21,7 +21,8 @@ for (const example of cases) {
       const category = card.locator('.hint-category-label');
       const illustration = category.locator(`[data-clue-category-art="${example.id}"]`);
       const divider = prefix.locator(':scope > [aria-hidden="true"]');
-      await expect(category).toHaveText(example.category);
+      // The first visit to the published game loads every file, which can take more than five seconds.
+      await expect(category).toHaveText(example.category, { timeout: 25_000 });
       await expect(illustration).toBeVisible();
       await expect(divider).toHaveCount(1);
       if (viewport.width >= 768) {
