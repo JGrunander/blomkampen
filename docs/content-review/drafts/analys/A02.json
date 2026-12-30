@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "paket": "A02",
+  "underlag": "Kodbaserad genomgång 30 december 2026: src/pages/Larare.tsx (1f6335129f5a99a2d5d09c551d04c9f7c35c8a06), src/utils/teacherWordlists.ts (88ea45114129d77c1ef96930076a0aacc795efab), src/pages/Spela.tsx. Inga verkliga QR-skanningar, utskrifter eller delningar utförda; föreslagna tester och risker är inte påstådda livefel.",
+  "punkter": [
+    {
+      "var": "Glosor → Dela, teacherWordlists.ts:333–381",
+      "vad": "En modern lärarwebbläsare kan skapa en gzip-komprimerad länk. En elevwebbläsare utan DecompressionStream returnerar null för samma länk.",
+      "varfor": "En QR-kod som fungerar på lärarens dator kan därmed inte öppnas på äldre elevutrustning.",
+      "forslag": "Prova QR och länk på skolans äldsta stödda iPad och Chromebook, inklusive svensk och engelsk lista. Om stödet saknas, föreslå kompatibel okomprimerad delningsväg eller tydlig förklaring med reservlänk.",
+      "vikt": 1
+    },
+    {
+      "var": "Lärarläge → listor och säkerhetskopia, Larare.tsx:437–468; teacherWordlists.ts:143–166",
+      "vad": "Listorna sparas lokalt i webbläsaren. Informationen om lokal lagring ligger under den hopfällbara Säkerhetskopia.",
+      "varfor": "Läraren kan förbereda på en dator och tro att listan automatiskt finns på klassrummets enhet, eller förlora den när webbläsardata rensas.",
+      "forslag": "Visa en kort upplysning vid listorna att de sparas på denna enhet och rekommendera export. Behåll lokal lagring och anonymitet.",
+      "vikt": 1
+    },
+    {
+      "var": "Delning av stora listor, Larare.tsx:146–170, 656–676",
+      "vad": "Upp till 100 ord kan sparas, men en lång URL kan överskrida QR-kapaciteten även efter komprimering. Kopierbar länk kan finnas fast QR misslyckats.",
+      "varfor": "En lärare som planerat att visa en QR på tavlan kan stå utan fungerande kod.",
+      "forslag": "Prova listor med 10, 30 och 100 ord och långa ledtrådar. Vid QR-fel ge konkret reservväg: kopiera länken eller dela listan i mindre delar. Ändra inte ordgränsen utan beslut.",
+      "vikt": 1
+    },
+    {
+      "var": "Delad elevlänk, teacherWordlists.ts:314–350",
+      "vad": "Länkens fragment innehåller listans ord, ledtrådar och inställningar i kodad form, inte krypterad form.",
+      "varfor": "Lärare behöver förstå att alla som får länken kan läsa uppgiften; den ska inte innehålla elevers namn eller annan känslig information.",
+      "forslag": "Kontrollera att texten före delning tydligt uppmanar till enbart övningsinnehåll utan personuppgifter; ingen inloggning eller ny insamling behövs.",
+      "vikt": 1
+    },
+    {
+      "var": "Lärarläge → utskrift, Larare.tsx:359–381",
+      "vad": "Om window.open blockeras avslutas print() utan meddelande.",
+      "varfor": "På skolans hanterade webbläsare kan läraren trycka Skriv ut och inget händer.",
+      "forslag": "Visa ett tydligt fel med hänvisning till Ladda ned QR som reserv; prova i miljö med blockerade popupfönster.",
+      "vikt": 2
+    },
+    {
+      "var": "Glosor → Klistra in, teacherWordlists.ts:174–193",
+      "vad": "Parsern behandlar bland annat kommatecken som avskiljare mellan ord och ledtråd; en enkel kommaseparerad rad behandlas annorlunda än flera rader.",
+      "varfor": "En inklistrad lista från ett läromedel kan tolkas oväntat, till exempel två ord som ett ord och en ledtråd.",
+      "forslag": "Visa ett kort exempel för varje accepterat format och låt läraren enkelt kontrollera tolkningen i den befintliga listan innan nästa steg.",
+      "vikt": 2
+    },
+    {
+      "var": "Glosor → Dela → Tillbaka, Larare.tsx:658–683",
+      "vad": "Efter att listan ändrats är en redan skickad länk en äldre ögonblicksbild; snapshot-notisen finns men bör förstås innan en rättning delas.",
+      "varfor": "Elever kan fortsätta träna felaktiga glosor via en tidigare QR.",
+      "forslag": "Verifiera att lärare förstår att de måste kopiera och ersätta tidigare länk efter ändring. Behåll snapshotmodellen och dess integritet.",
+      "vikt": 2
+    },
+    {
+      "var": "Delningsvyn, Larare.tsx:660–677",
+      "vad": "Kopiering använder navigator.clipboard.writeText och visar feltoast vid misslyckande. Den manuellt markerbara länken ligger längre ned.",
+      "varfor": "På låsta enheter kan urklippsbehörigheten nekas, vilket fördröjer lektionen.",
+      "forslag": "Prova nekad urklippsbehörighet; låt felmeddelandet hänvisa till det befintliga länkfältet för manuell kopiering.",
+      "vikt": 2
+    },
+    {
+      "var": "Lärarläge → regler, Larare.tsx:635–646 och Spela.tsx:64–77",
+      "vad": "Lås är gemensamt för elevens inställningar, men den upplåsta hjälpraden nämner enbart svårighet.",
+      "varfor": "Läraren kan missförstå om antal fel och andra inställningar också blir ändringsbara.",
+      "forslag": "Verifiera låst och upplåst elevvy, formulera därefter hjälpraden så att den beskriver exakt vilka val eleven får ändra.",
+      "vikt": 2
+    }
+  ],
+  "behall": [
+    "Tydlig start med Glosor respektive En språkövning.",
+    "Tre steg: Välj ord, Välj regler, Dela; validering av tomma ordlistor och ogiltiga ord/ledtrådar.",
+    "Anonyma elevuppgifter utan kontokrav eller resultatregistrering.",
+    "Delning via QR, kopierbar länk, storbild, nedladdning och testlänk; samma ögonblicksbild för eleverna.",
+    "Lokal säkerhetskopia/import och möjlighet att duplicera listor; bekräftelse före borttagning."
+  ]
+}
