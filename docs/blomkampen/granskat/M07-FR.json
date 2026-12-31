@@ -1,0 +1,954 @@
+{
+  "schemaVersion": 1,
+  "paket": "M07",
+  "sprak": "fr-FR",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/M07",
+      "commit": "e9258ba0ddbae3325d0add5a4d7768b2d919e181"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/M07-FR-r2",
+      "commit": "3ec8361cf9855b73298c62f23b3fe6575238dfe6"
+    }
+  ],
+  "antal": {
+    "rader": 40,
+    "godkanda": 40,
+    "rattadeRader": 23,
+    "rattadeFalt": 28,
+    "underkanda": 0,
+    "r2Rattelser": 9
+  },
+  "godkanda": [
+    {
+      "conceptId": "shared.action.clean",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": "shared.action.clean.fr",
+        "ord": "nettoyer",
+        "artikel": null,
+        "godkanda": [
+          "NETTOYER"
+        ],
+        "hint": "Enlever la saleté d'un objet ou d'un endroit.",
+        "vagueHint": "Il n'y a plus de miettes sous la table et il faut rincer le chiffon.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.action.throw",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": "shared.action.throw.fr",
+        "ord": "lancer",
+        "artikel": null,
+        "godkanda": [
+          "LANCER"
+        ],
+        "hint": "Envoyer un objet dans les airs avec le bras.",
+        "vagueHint": "Le ballon quitte ta main et vole vers un autre joueur.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.action.dig",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": "shared.action.dig.fr",
+        "ord": "creuser",
+        "artikel": null,
+        "godkanda": [
+          "CREUSER"
+        ],
+        "hint": "Faire un trou dans la terre avec une pelle.",
+        "vagueHint": "Avant de planter un petit arbre, tu dois faire de la place pour ses racines.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.action.fly",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": "shared.action.fly.fr",
+        "ord": "voler",
+        "artikel": null,
+        "godkanda": [
+          "VOLER"
+        ],
+        "hint": "Se déplacer dans l'air, comme un oiseau ou un avion.",
+        "vagueHint": "Depuis le hublot, tu vois les champs tout petits sous les nuages.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.action.whistle",
+      "kategori": "🏃 Handlingar",
+      "niva": "hard",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": "shared.action.whistle.fr",
+        "ord": "siffler",
+        "artikel": null,
+        "godkanda": [
+          "SIFFLER"
+        ],
+        "hint": "Faire un son en soufflant entre les lèvres.",
+        "vagueHint": "Tu fais entendre un air sans flûte et sans chanter.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "beginner.sv.verb.shout",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "crier",
+        "artikel": null,
+        "godkanda": [
+          "CRIER"
+        ],
+        "hint": "Parler très fort pour être entendu de loin.",
+        "vagueHint": "Tu veux que quelqu'un t'entende de l'autre côté de la cour.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "beginner.sv.verb.repair",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "réparer",
+        "artikel": null,
+        "godkanda": [
+          "RÉPARER"
+        ],
+        "hint": "Faire fonctionner à nouveau quelque chose qui est cassé.",
+        "vagueHint": "Ton vélo a un pneu crevé et tu veux rouler demain.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "beginner.sv.verb.sweep",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "balayer",
+        "artikel": null,
+        "godkanda": [
+          "BALAYER"
+        ],
+        "hint": "Nettoyer le sol en poussant la poussière avec une brosse à long manche.",
+        "vagueHint": "Tu rassembles les miettes en un petit tas.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "beginner.sv.verb.sew",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "coudre",
+        "artikel": null,
+        "godkanda": [
+          "COUDRE"
+        ],
+        "hint": "Assembler du tissu avec une aiguille et du fil.",
+        "vagueHint": "Tu fais passer le fil dans le tissu pour fermer le trou.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "beginner.sv.verb.tear",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "déchirer",
+        "artikel": null,
+        "godkanda": [
+          "DÉCHIRER"
+        ],
+        "hint": "Mettre quelque chose en morceaux en tirant dessus avec les mains.",
+        "vagueHint": "Le vieux papier finit en plusieurs morceaux, sans ciseaux.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "beginner.sv.verb.stand",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "être debout",
+        "artikel": null,
+        "godkanda": [
+          "ÊTRE DEBOUT"
+        ],
+        "hint": "Rester droit sur ses pieds, sans s'asseoir.",
+        "vagueHint": "Tu attends ton tour et il n'y a pas de chaise libre.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "beginner.sv.verb.search",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "chercher",
+        "artikel": null,
+        "godkanda": [
+          "CHERCHER"
+        ],
+        "hint": "Essayer de trouver quelque chose.",
+        "vagueHint": "Ta moufle perdue est peut-être sous le lit.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "beginner.en.verb.talk",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "parler",
+        "artikel": null,
+        "godkanda": [
+          "PARLER"
+        ],
+        "hint": "Dire des mots à une autre personne.",
+        "vagueHint": "Deux amis se racontent leur journée d'école.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "beginner.en.verb.cry",
+      "kategori": "🏃 Handlingar",
+      "niva": "easy",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "pleurer",
+        "artikel": null,
+        "godkanda": [
+          "PLEURER"
+        ],
+        "hint": "Avoir des larmes qui coulent des yeux, par exemple quand on est triste.",
+        "vagueHint": "Tes joues deviennent mouillées après une chute qui te fait mal.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "beginner.en.verb.count",
+      "kategori": "🏃 Handlingar",
+      "niva": "hard",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "compter",
+        "artikel": null,
+        "godkanda": [
+          "COMPTER"
+        ],
+        "hint": "Trouver combien il y a d'objets, un par un.",
+        "vagueHint": "Tu montres chaque cube du doigt en disant un, deux, trois.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "beginner.en.verb.help",
+      "kategori": "🏃 Handlingar",
+      "niva": "hard",
+      "ordklass": "verb",
+      "fr": {
+        "entryId": null,
+        "ord": "aider",
+        "artikel": null,
+        "godkanda": [
+          "AIDER"
+        ],
+        "hint": "Faire quelque chose pour rendre la tâche plus facile à quelqu'un.",
+        "vagueHint": "Ton ami porte trop de sacs, alors tu en prends un.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "subject.home.kitchen",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.kitchen.fr",
+        "ord": "cuisine",
+        "artikel": "la",
+        "godkanda": [
+          "CUISINE"
+        ],
+        "hint": "Pièce où l'on prépare les repas.",
+        "vagueHint": "Ça sent bon ici quand le repas chauffe dans les casseroles.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.bedroom",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.bedroom.fr",
+        "ord": "chambre",
+        "artikel": "la",
+        "godkanda": [
+          "CHAMBRE"
+        ],
+        "hint": "Une pièce avec un lit où tu dors.",
+        "vagueHint": "On s'y rend souvent quand vient le moment de se glisser sous les couvertures.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.bathroom",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.bathroom.fr",
+        "ord": "salle de bains",
+        "artikel": "la",
+        "godkanda": [
+          "SALLE DE BAINS"
+        ],
+        "hint": "Pièce où tu prends une douche et te brosses les dents.",
+        "vagueHint": "Le miroir peut se couvrir de buée quand l'eau chaude coule.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.living-room",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.living-room.fr",
+        "ord": "salon",
+        "artikel": "le",
+        "godkanda": [
+          "SALON"
+        ],
+        "hint": "Pièce où la famille peut se retrouver sur le canapé devant la télé.",
+        "vagueHint": "À la maison, tu te blottis ici quand un film commence.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.stairs",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.stairs.fr",
+        "ord": "escalier",
+        "artikel": "l'",
+        "godkanda": [
+          "ESCALIER"
+        ],
+        "hint": "Suite de marches pour monter ou descendre d'un étage à l'autre.",
+        "vagueHint": "Quand l'ascenseur est en panne, tu passes par là pour monter.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.window",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.window.fr",
+        "ord": "fenêtre",
+        "artikel": "la",
+        "godkanda": [
+          "FENÊTRE"
+        ],
+        "hint": "Ouverture avec une vitre dans le mur pour laisser entrer la lumière.",
+        "vagueHint": "Tu peux regarder dehors par là sans sortir de la maison.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.roof",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.roof.fr",
+        "ord": "toit",
+        "artikel": "le",
+        "godkanda": [
+          "TOIT"
+        ],
+        "hint": "Le dessus d'une maison, qui la protège de la pluie.",
+        "vagueHint": "S'il y a une fuite ici, l'eau entre même quand les fenêtres sont fermées.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.floor",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.floor.fr",
+        "ord": "sol",
+        "artikel": "le",
+        "godkanda": [
+          "SOL"
+        ],
+        "hint": "Ce sur quoi tu marches dans une pièce.",
+        "vagueHint": "Si tu lâches un crayon dans une pièce, il tombe généralement ici.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.sofa",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.sofa.fr",
+        "ord": "canapé",
+        "artikel": "le",
+        "godkanda": [
+          "CANAPÉ"
+        ],
+        "hint": "Siège long et moelleux où plusieurs personnes peuvent s'asseoir.",
+        "vagueHint": "On peut s'y enfoncer à deux pour une soirée cinéma.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.fridge",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.fridge.fr",
+        "ord": "réfrigérateur",
+        "artikel": "le",
+        "godkanda": [
+          "RÉFRIGÉRATEUR"
+        ],
+        "hint": "Appareil qui garde les aliments au froid.",
+        "vagueHint": "On y met souvent le lait pour qu'il reste frais plus longtemps.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.stove",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.stove.fr",
+        "ord": "cuisinière",
+        "artikel": "la",
+        "godkanda": [
+          "CUISINIÈRE"
+        ],
+        "hint": "Appareil avec des plaques ou des feux pour chauffer les casseroles.",
+        "vagueHint": "Tu y poses la poêle pour faire des crêpes.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.kitchen-sink",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.kitchen-sink.fr",
+        "ord": "évier",
+        "artikel": "l'",
+        "godkanda": [
+          "ÉVIER"
+        ],
+        "hint": "Endroit creux sous le robinet où tu laves les assiettes.",
+        "vagueHint": "Après le repas, tu y poses les verres, puis l'eau part par un petit trou.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.wardrobe",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.wardrobe.fr",
+        "ord": "armoire",
+        "artikel": "l'",
+        "godkanda": [
+          "ARMOIRE"
+        ],
+        "hint": "Grand meuble avec des portes où tu ranges tes vêtements.",
+        "vagueHint": "Derrière ses portes, des chemises peuvent être suspendues à des cintres.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.rug",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.rug.fr",
+        "ord": "tapis",
+        "artikel": "le",
+        "godkanda": [
+          "TAPIS"
+        ],
+        "hint": "Pièce de tissu épais que l'on pose sur le sol.",
+        "vagueHint": "Il garde tes pieds nus au chaud quand tu sors du lit.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.bookshelf",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.bookshelf.fr",
+        "ord": "bibliothèque",
+        "artikel": "la",
+        "godkanda": [
+          "BIBLIOTHÈQUE"
+        ],
+        "hint": "Meuble avec des étagères pour ranger les livres.",
+        "vagueHint": "Tu y cherches ta prochaine histoire avant d'aller au lit.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.balcony",
+      "kategori": "🏠 Hemma",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.balcony.fr",
+        "ord": "balcon",
+        "artikel": "le",
+        "godkanda": [
+          "BALCON"
+        ],
+        "hint": "Petit espace dehors à l'étage, protégé par une rambarde.",
+        "vagueHint": "D'ici, tu vois les voitures dans la rue, bien en dessous de toi.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.basement",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.basement.fr",
+        "ord": "sous-sol",
+        "artikel": "le",
+        "godkanda": [
+          "SOUS-SOL"
+        ],
+        "hint": "Étage d'une maison qui se trouve plus bas que la rue.",
+        "vagueHint": "Tu descends l'escalier pour y aller, et il y fait souvent sombre.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.attic",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.attic.fr",
+        "ord": "grenier",
+        "artikel": "le",
+        "godkanda": [
+          "GRENIER"
+        ],
+        "hint": "Espace situé directement sous le toit.",
+        "vagueHint": "Là-haut, tu trouves de vieilles boîtes et tu dois parfois baisser la tête.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.veranda",
+      "kategori": "🏠 Hemma",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.veranda.fr",
+        "ord": "véranda",
+        "artikel": "la",
+        "godkanda": [
+          "VÉRANDA"
+        ],
+        "hint": "Espace couvert contre la maison, souvent avec de grandes vitres.",
+        "vagueHint": "Tu peux t'y asseoir et regarder la pluie tomber dans le jardin.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.chimney",
+      "kategori": "🏠 Hemma",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.chimney.fr",
+        "ord": "cheminée",
+        "artikel": "la",
+        "godkanda": [
+          "CHEMINÉE"
+        ],
+        "hint": "Tuyau qui fait sortir la fumée du feu au-dessus du toit.",
+        "vagueHint": "Le Père Noël passe par là pour entrer dans la maison.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.mailbox",
+      "kategori": "🏠 Hemma",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.mailbox.fr",
+        "ord": "boîte aux lettres",
+        "artikel": "la",
+        "godkanda": [
+          "BOÎTE AUX LETTRES"
+        ],
+        "hint": "Le facteur y dépose le courrier devant chez toi.",
+        "vagueHint": "Tu y trouves parfois une carte d'anniversaire envoyée par ta grand-mère.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.garage-door",
+      "kategori": "🏠 Hemma",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.garage-door.fr",
+        "ord": "porte de garage",
+        "artikel": "la",
+        "godkanda": [
+          "PORTE DE GARAGE"
+        ],
+        "hint": "Grand panneau qui s'ouvre pour laisser entrer la voiture.",
+        "vagueHint": "Elle se lève toute seule quand on appuie sur un bouton.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.laundry-room",
+      "kategori": "🏠 Hemma",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.laundry-room.fr",
+        "ord": "buanderie",
+        "artikel": "la",
+        "godkanda": [
+          "BUANDERIE"
+        ],
+        "hint": "Pièce où se trouve la machine à laver.",
+        "vagueHint": "Tu y apportes le panier de vêtements sales et tu repars avec du linge propre.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.home.deck",
+      "kategori": "🏠 Hemma",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.home.deck.fr",
+        "ord": "terrasse en bois",
+        "artikel": "la",
+        "godkanda": [
+          "TERRASSE EN BOIS"
+        ],
+        "hint": "Espace fait de planches, à côté de la maison, pour manger dehors.",
+        "vagueHint": "En été, tu y marches pieds nus, mais attention aux échardes !",
+        "status": "andrad"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "conceptId": "shared.action.clean",
+      "ord": "nettoyer",
+      "falt": "vagueHint",
+      "fore": "Ensuite, il ne reste plus de miettes sous la table et il faut rincer le chiffon.",
+      "efter": "Il n'y a plus de miettes sous la table et il faut rincer le chiffon.",
+      "skal": "\"Ensuite\" först i meningen saknar sammanhang."
+    },
+    {
+      "conceptId": "shared.action.throw",
+      "ord": "lancer",
+      "falt": "vagueHint",
+      "fore": "Tu fais partir le ballon vers un autre joueur.",
+      "efter": "Le ballon quitte ta main et vole vers un autre joueur.",
+      "skal": "Passade också på att sparka. Nu syns handen, som i förlagan."
+    },
+    {
+      "conceptId": "shared.action.dig",
+      "ord": "creuser",
+      "falt": "vagueHint",
+      "fore": "Avant de planter un petit arbre, tu dois faire de la place à ses racines.",
+      "efter": "Avant de planter un petit arbre, tu dois faire de la place pour ses racines.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "shared.action.whistle",
+      "ord": "siffler",
+      "falt": "vagueHint",
+      "fore": "Tu peux jouer un air avec tes lèvres, sans flûte.",
+      "efter": "Tu fais entendre un air sans flûte et sans chanter.",
+      "skal": "\"Lèvres\" stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.verb.repair",
+      "ord": "réparer",
+      "falt": "vagueHint",
+      "fore": "Ton vélo est cassé et tu veux pouvoir rouler avec.",
+      "efter": "Ton vélo a un pneu crevé et tu veux rouler demain.",
+      "skal": "\"Cassé\" stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.verb.sweep",
+      "ord": "balayer",
+      "falt": "hint",
+      "fore": "Rassembler les miettes du sol à l'aide d'un long outil à poils.",
+      "efter": "Nettoyer le sol en poussant la poussière avec une brosse à long manche.",
+      "skal": "\"Outil à poils\" låter konstigt."
+    },
+    {
+      "conceptId": "beginner.sv.verb.sweep",
+      "ord": "balayer",
+      "falt": "vagueHint",
+      "fore": "Tu rassembles les miettes du sol en un petit tas.",
+      "efter": "Tu rassembles les miettes en un petit tas.",
+      "skal": "Nästan samma mening som den lätta."
+    },
+    {
+      "conceptId": "beginner.en.verb.count",
+      "ord": "compter",
+      "falt": "vagueHint",
+      "fore": "Tu pointes chaque cube en disant un, deux, trois.",
+      "efter": "Tu montres chaque cube du doigt en disant un, deux, trois.",
+      "skal": "\"Pointer\" är ordagrant översatt."
+    },
+    {
+      "conceptId": "subject.home.living-room",
+      "ord": "salon",
+      "falt": "vagueHint",
+      "fore": "Tu t'installes ici avec les autres quand un film commence.",
+      "efter": "À la maison, tu te blottis ici quand un film commence.",
+      "skal": "Passade också på biograf."
+    },
+    {
+      "conceptId": "subject.home.window",
+      "ord": "fenêtre",
+      "falt": "vagueHint",
+      "fore": "Tu regardes dehors par cette vitre sans sortir de la maison.",
+      "efter": "Tu peux regarder dehors par là sans sortir de la maison.",
+      "skal": "\"Vitre\" stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.home.roof",
+      "ord": "toit",
+      "falt": "hint",
+      "fore": "Partie supérieure d'un bâtiment qui protège de la pluie.",
+      "efter": "Le dessus d'une maison, qui la protège de la pluie.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.home.stove",
+      "ord": "cuisinière",
+      "falt": "vagueHint",
+      "fore": "Plusieurs casseroles peuvent chauffer pendant que tu remues la sauce.",
+      "efter": "Tu y poses la poêle pour faire des crêpes.",
+      "skal": "Kastruller som värms stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.home.kitchen-sink",
+      "ord": "évier",
+      "falt": "vagueHint",
+      "fore": "Après le repas tu y poses les verres, puis l'eau part par un petit trou.",
+      "efter": "Après le repas, tu y poses les verres, puis l'eau part par un petit trou.",
+      "skal": "Komma saknades."
+    },
+    {
+      "conceptId": "subject.home.rug",
+      "ord": "tapis",
+      "falt": "vagueHint",
+      "fore": "En sortant du lit, tes pieds nus y trouvent un peu de chaleur.",
+      "efter": "Il garde tes pieds nus au chaud quand tu sors du lit.",
+      "skal": "Meningen var fel byggd: fötterna steg ur sängen."
+    },
+    {
+      "conceptId": "subject.home.bookshelf",
+      "ord": "bibliothèque",
+      "falt": "vagueHint",
+      "fore": "Tu cherches ta prochaine histoire parmi les livres rangés en ligne.",
+      "efter": "Tu y cherches ta prochaine histoire avant d'aller au lit.",
+      "skal": "\"Livres\" och \"ranger\" stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.home.balcony",
+      "ord": "balcon",
+      "falt": "vagueHint",
+      "fore": "D'ici tu vois les voitures dans la rue, bien en dessous de toi.",
+      "efter": "D'ici, tu vois les voitures dans la rue, bien en dessous de toi.",
+      "skal": "Komma saknades."
+    },
+    {
+      "conceptId": "subject.home.basement",
+      "ord": "sous-sol",
+      "falt": "hint",
+      "fore": "Partie basse d'une maison, située plus bas que la rue.",
+      "efter": "Étage d'une maison qui se trouve plus bas que la rue.",
+      "skal": "\"Basse\" och \"bas\" i samma mening."
+    },
+    {
+      "conceptId": "subject.home.basement",
+      "ord": "sous-sol",
+      "falt": "vagueHint",
+      "fore": "Ici tu es plus bas que la pelouse dehors.",
+      "efter": "Tu descends l'escalier pour y aller, et il y fait souvent sombre.",
+      "skal": "\"Plus bas\" stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.home.attic",
+      "ord": "grenier",
+      "falt": "vagueHint",
+      "fore": "De vieilles boîtes sont tout en haut, où tu dois parfois baisser la tête.",
+      "efter": "Là-haut, tu trouves de vieilles boîtes et tu dois parfois baisser la tête.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.home.veranda",
+      "ord": "véranda",
+      "falt": "vagueHint",
+      "fore": "Il pleut dans le jardin, mais contre la maison tu peux rester assis à l'abri d'un toit.",
+      "efter": "Tu peux t'y asseoir et regarder la pluie tomber dans le jardin.",
+      "skal": "För lång, och \"contre la maison\" stod i båda."
+    },
+    {
+      "conceptId": "subject.home.chimney",
+      "ord": "cheminée",
+      "falt": "hint",
+      "fore": "Conduit qui fait sortir la fumée du feu au-dessus du toit.",
+      "efter": "Tuyau qui fait sortir la fumée du feu au-dessus du toit.",
+      "skal": "\"Conduit\" är svårt."
+    },
+    {
+      "conceptId": "subject.home.chimney",
+      "ord": "cheminée",
+      "falt": "vagueHint",
+      "fore": "On monte sur le toit pour enlever les traces noires à l'intérieur.",
+      "efter": "Le Père Noël passe par là pour entrer dans la maison.",
+      "skal": "\"Toit\" stod i båda efter r2. Nu en bild som alla franska barn känner till."
+    },
+    {
+      "conceptId": "subject.home.mailbox",
+      "ord": "boîte aux lettres",
+      "falt": "hint",
+      "fore": "Petit rangement où le facteur vient déposer le courrier.",
+      "efter": "Le facteur y dépose le courrier devant chez toi.",
+      "skal": "\"Rangement\" är fel ord här."
+    },
+    {
+      "conceptId": "subject.home.mailbox",
+      "ord": "boîte aux lettres",
+      "falt": "vagueHint",
+      "fore": "Le facteur peut y déposer des enveloppes portant une adresse et un timbre.",
+      "efter": "Tu y trouves parfois une carte d'anniversaire envoyée par ta grand-mère.",
+      "skal": "Brevbäraren stod i båda. Nu som förlagan."
+    },
+    {
+      "conceptId": "subject.home.garage-door",
+      "ord": "porte de garage",
+      "falt": "vagueHint",
+      "fore": "Il peut se lever quand tu appuies sur un bouton avant de partir en voiture.",
+      "efter": "Elle se lève toute seule quand on appuie sur un bouton.",
+      "skal": "Pronomenet ska ha samma genus som svaret."
+    },
+    {
+      "conceptId": "subject.home.laundry-room",
+      "ord": "buanderie",
+      "falt": "hint",
+      "fore": "Pièce où une machine rend tes vêtements sales propres.",
+      "efter": "Pièce où se trouve la machine à laver.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.home.laundry-room",
+      "ord": "buanderie",
+      "falt": "vagueHint",
+      "fore": "Tu y apportes le panier de vêtements sales et repars avec du linge propre.",
+      "efter": "Tu y apportes le panier de vêtements sales et tu repars avec du linge propre.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.home.deck",
+      "ord": "terrasse en bois",
+      "falt": "vagueHint",
+      "fore": "Dehors, tu poses ta chaise sur les planches.",
+      "efter": "En été, tu y marches pieds nus, mais attention aux échardes !",
+      "skal": "\"Planches\" stod i båda ledtrådarna."
+    }
+  ],
+  "underkanda": [],
+  "fraga": [
+    {
+      "conceptId": "subject.home.living-room",
+      "ord": "salon",
+      "fraga": "Ska SÉJOUR också godtas för vardagsrum?"
+    },
+    {
+      "conceptId": "subject.home.fridge",
+      "ord": "réfrigérateur",
+      "fraga": "Ska FRIGO också godtas? Det är så barn säger."
+    },
+    {
+      "conceptId": "subject.home.basement",
+      "ord": "sous-sol",
+      "fraga": "Sous-sol eller cave för källare?"
+    },
+    {
+      "conceptId": "subject.home.veranda",
+      "ord": "véranda",
+      "fraga": "Véranda är ofta inglasad i Frankrike. Passar ordet till bilden?"
+    }
+  ]
+}
