@@ -102,7 +102,7 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 
 **NY-SV och NY-EN.** Använd bara ord från BILD-paketen som är lämnade, och ord som redan har bild. Högst 100 nya i var och en av Läs ordet, Hitta bokstaven och Första ljudet, i samma format och med samma regler som F-paketen. Lyssna efter ljudet, inte stavningen. Bara ett svar får vara rätt, och inget felsvar får användas fler än 8 gånger. Lämna på `drafts/content/en-ovningar/NY-SV` och `NY-EN`.
 
-**BT, blindtest.** Du får ledtrådarna men inte svaret, precis som barnet. Svenska och engelska görs i steg 2, franska i steg 4. Underlag: `docs/blomkampen/paket/BT-SV01.json` till `BT-SV10`, `BT-EN01` till `BT-EN10` och `BT-FR01` till `BT-FR07`, 100 rader i varje. **Öppna inte `docs/blomkampen/facit/`, och slå inte upp svaret.** Skriv för varje rad: `nr`, `vagGissning` (upp till tre ord som passar på den vaga ledtråden och antalet bokstäver, det troligaste först), `lattGissning` (ett ord) och `svartOrd` (ord i ledtråden som ett barn på 7–9 år inte kan, annars tom lista). `bokstaver` "4 2 4" betyder tre ord. Gissar du fel gör det inget: det är då vi ser att ledtråden är dålig. Lämna `docs/content-review/drafts/blindtest/<paket>.json` på `drafts/blindtest/<paket>`. Claude jämför med facit.
+**BT, blindtest.** Du får ledtrådarna men inte svaret, precis som barnet. Svenska och engelska görs i steg 2, franska i steg 4. Underlag: `docs/blomkampen/paket/BT-SV01.json` till `BT-SV10`, `BT-EN01` till `BT-EN10` och `BT-FR01` till `BT-FR07`, 100 rader i varje. **Öppna inte `docs/blomkampen/facit/`, och slå inte upp svaret.** **Nytt 31 december kl. 23:** de lätta ledtrådarna ligger nu i en egen fil, `<paket>-latt.json`. Gissa först på alla 100 vaga och skriv ned dem. Öppna sedan den lätta filen och ändra inte de vaga gissningarna. `BT-SV01`–`03` är klara och görs inte om. Skriv för varje rad: `nr`, `vagGissning` (**alltid tre olika ord** som passar på den vaga ledtråden och antalet bokstäver, det troligaste först), `lattGissning` (ett ord) och `svartOrd` (ord i ledtråden som ett barn på 7–9 år inte kan, annars tom lista). `bokstaver` "4 2 4" betyder tre ord. Gissar du fel gör det inget: det är då vi ser att ledtråden är dålig. Lämna `docs/content-review/drafts/blindtest/<paket>.json` på `drafts/blindtest/<paket>`. Claude jämför med facit.
 
 **R4, skriv om de utpekade raderna.** Underlag: `docs/blomkampen/paket/`: `R4-FR-W01`–`03`, `R4-ES-M01`–`08`, `R4-ES-W01`–`03`, `R4-SR-M01`–`07`, `R4-SR-W01`–`03`. Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
 
@@ -235,9 +235,9 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 
 | Paket | Innehåll | Mål | ChatGPT klar | Claude kontrollerat |
 |---|---|---:|:---:|:---:|
-| J01 | Ljuda ihop, svenska: 36 korta ljudenliga ord med bild (2–4 ljud), ljuden i ordning med IPA, två andra val med bild. De 14 som finns: `src/content/soundPlayAdaptive.ts` | 36 | ☑ | ☐ |
-| J02 | Ljuda ihop, engelska: samma sak, brittiskt uttal | 50 | ☑ | ☐ |
-| J03 | Vad är det som låter?: 20 förslag på nya ljud som barn känner igen direkt och som inte liknar de 89 som finns (`src/content/objectSoundPlay.ts` och `objectSoundAdditions.json`). Skriv ordet på svenska och engelska, hur ljudet låter och vad det kan förväxlas med. Joakim väljer 11 | 20 | ☑ | ☐ |
+| J01 | Ljuda ihop, svenska: 36 korta ljudenliga ord med bild (2–4 ljud), ljuden i ordning med IPA, två andra val med bild. De 14 som finns: `src/content/soundPlayAdaptive.ts` | 36 | ☑ | ☑ |
+| J02 | Ljuda ihop, engelska: samma sak, brittiskt uttal | 50 | ☑ | ☑ |
+| J03 | Vad är det som låter?: 20 förslag på nya ljud som barn känner igen direkt och som inte liknar de 89 som finns (`src/content/objectSoundPlay.ts` och `objectSoundAdditions.json`). Skriv ordet på svenska och engelska, hur ljudet låter och vad det kan förväxlas med. Joakim väljer 11 | 20 | ☑ | ☑ |
 
 **T15–T22, tecken som ska bli tydligare.** De här tecknen är gömda i spelet, eftersom stegen ser nästan lika ut eller rörelsen är svår att se. Reglerna för T01–T13 gäller, med tre tillägg: **handen ska flyttas tydligt mellan stegen**, flickan vrids lite åt sidan när handen förs framåt, och kontakt med ansikte eller kropp ska synas. Slå upp varje tecken i lexikonet på nytt. Kan ett tecken inte bli tydligt i två eller tre bilder: rita det inte, skriv det under `osakra`. Inget av dem går in i spelet förrän Joakim har sett det.
 
@@ -423,7 +423,7 @@ Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och 
 
 Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
 
-0. **Svenska och engelska först (Joakim 31 december kl. 21.50).** Läs B171 och framåt samt blindtesten på svenska och engelska före alla språkpaket. Granska J01–J03. Först när det inte finns något oläst på svenska och engelska tas franska, sedan spanska och serbiska.
+0. **Svenska och engelska först (Joakim 31 december kl. 21.50).** Läs B171 och framåt samt blindtesten på svenska och engelska före alla språkpaket. J01–J03 är granskade (`granskat/J01.json` och `J02.json`, J03 är använd i L03). **Bygg in:** raderna under `attRatta` i `docs/blomkampen/blindtest/`, till exempel att AFFÄR även godtar BUTIK. **Det som inte kostar görs först (Joakim 31 december kl. 22.40):** beställ ingen ny röst till de nya språken. Först när det inte finns något oläst på svenska och engelska tas franska, sedan spanska och serbiska.
 1. **Klart på svenska och engelska:** det som är kvar med vikt 1 i A08 (delade länkar och QR-kod, synligt besked när ljudet inte kommer). Skärmläsare är klart (#1029). Ljuda ihop tas sist.
 2. **Granska franskan:** M01–M19, V, S och G med `-r2`. Sedan spanskan och serbiskan.
 3. **Bygg franskan** i det svensk-engelska läget, dold för spelarna. Joakim ser den innan den visas. Sedan spanska och serbiska på samma sätt.
@@ -568,7 +568,7 @@ Tre röster, en per språk, som bygger på samma logik för tempo och artikulati
 | Språk | Förstahandsval | Reserv |
 |---|---|---|
 | Spanska (Spanien) | Elvira | Alvaro |
-| Franska (Frankrike) | Denise. **Godkänd (Joakim 30 december kl. 10.30)** | Henri |
+| Franska (Frankrike) | Denise. **Godkänd (Joakim 30 december kl. 10.30).** Beställningen på 2 026 texter är klar men **pausad (#1032, utkast)**: Joakim vill 31 december kl. 22.40 att svenska och engelska och det som inte kostar görs först. Cirka 29 kr | Henri |
 | Serbiska | Sophie | Nicholas |
 
 **Azure:** december har använt 2 184 498 av 2 900 000 tecken (29 december kl. 15.17). Det som är kvar i december går till svenska och engelska. De nya språken får bara ett litet ljudprov, cirka 2 000 tecken per språk, tills rösterna är godkända.
