@@ -536,6 +536,131 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 | 530 | spraklekar-power-drill | till ljudet power-drill i L03: En borrmaskin | BESTÄLLD 30/12 |
 | 531 | spraklekar-music-box | till ljudet music-box i L03: En öppen speldosa med en liten figur, inga noter och ingen text | BESTÄLLD 30/12 |
 | 532 | spraklekar-straw-bubbles | till ljudet straw-bubbles i L03: Ett glas med sugrör och bubblor i drycken | BESTÄLLD 30/12 |
+| 533 | spraklekar-casserole-pot | gryta (nya vanliga ord): En gryta med lock och två handtag | BESTÄLLD 31/12 |
+| 534 | spraklekar-oven | ugn (nya vanliga ord): En ugn med luckan öppen och en plåt bullar i | BESTÄLLD 31/12 |
+| 535 | spraklekar-freezer | frys (nya vanliga ord): En frys med öppen låda, glass och frysta ärtor, lite frost | BESTÄLLD 31/12 |
+| 536 | spraklekar-breakfast-cereal | flingor (nya vanliga ord): En skål flingor med mjölk och sked | BESTÄLLD 31/12 |
+| 537 | spraklekar-roast-chicken | kyckling (mat) (nya vanliga ord): En hel stekt kyckling på ett fat | BESTÄLLD 31/12 |
+| 538 | spraklekar-pepper-mill | peppar (nya vanliga ord): En pepparkvarn med några svarta pepparkorn bredvid | BESTÄLLD 31/12 |
+| 539 | spraklekar-flour | mjöl (nya vanliga ord): En öppen papperspåse mjöl utan text, med en liten hög mjöl | BESTÄLLD 31/12 |
+| 540 | spraklekar-juice-glass | saft (nya vanliga ord): En kanna röd saft och ett glas | BESTÄLLD 31/12 |
+| 541 | spraklekar-breakfast | frukost (nya vanliga ord): En frukostbricka: smörgås, ägg och ett glas mjölk | BESTÄLLD 31/12 |
+| 542 | spraklekar-lunch | lunch (nya vanliga ord): En tallrik med mat, ett glas och bestick på en skolbricka | BESTÄLLD 31/12 |
+| 543 | spraklekar-dinner | middag (nya vanliga ord): En familj som äter runt ett bord på kvällen, mörkt i fönstret | BESTÄLLD 31/12 |
+| 544 | spraklekar-apartment-building | lägenhet (nya vanliga ord): Ett flervåningshus där ett fönster lyser | BESTÄLLD 31/12 |
+| 545 | spraklekar-garden | trädgård (nya vanliga ord): En trädgård med gräs, blommor och ett träd | BESTÄLLD 31/12 |
+| 546 | spraklekar-brick-wall | vägg (nya vanliga ord): En tegelvägg | BESTÄLLD 31/12 |
+| 547 | spraklekar-duvet | täcke (nya vanliga ord): Ett tjockt täcke på en säng | BESTÄLLD 31/12 |
+| 548 | spraklekar-wall-shelf | hylla (nya vanliga ord): En vägghylla med några saker på | BESTÄLLD 31/12 |
+| 549 | spraklekar-curtain | gardin (nya vanliga ord): Ett fönster med gardiner | BESTÄLLD 31/12 |
+| 550 | spraklekar-washbasin | handfat (nya vanliga ord): Ett handfat med kran | BESTÄLLD 31/12 |
+| 551 | spraklekar-shampoo | schampo (nya vanliga ord): En schampoflaska utan text med lite lödder | BESTÄLLD 31/12 |
+| 552 | spraklekar-clothes-iron | strykjärn (nya vanliga ord): Ett strykjärn på en skjorta | BESTÄLLD 31/12 |
+| 553 | spraklekar-dustbin | soptunna (nya vanliga ord): En soptunna med lock | BESTÄLLD 31/12 |
+| 554 | spraklekar-daytime | dag (nya vanliga ord): Ett hus i dagsljus med sol på himlen | BESTÄLLD 31/12 |
+| 555 | spraklekar-night-time | natt (nya vanliga ord): Samma hus på natten med måne och stjärnor | BESTÄLLD 31/12 |
+| 556 | spraklekar-morning | morgon (nya vanliga ord): Ett barn som sträcker på sig i sängen när solen går upp | BESTÄLLD 31/12 |
+| 557 | spraklekar-evening | kväll (nya vanliga ord): Ett barn i pyjamas som borstar tänderna, mörkt i fönstret | BESTÄLLD 31/12 |
+| 558 | spraklekar-spring-season | vår (nya vanliga ord): Ett träd med knoppar och små blommor under | BESTÄLLD 31/12 |
+| 559 | spraklekar-summer-season | sommar (nya vanliga ord): Samma träd med tätt grönt lövverk och sol | BESTÄLLD 31/12 |
+| 560 | spraklekar-autumn-season | höst (nya vanliga ord): Samma träd med röda och gula löv som faller | BESTÄLLD 31/12 |
+| 561 | spraklekar-winter-season | vinter (nya vanliga ord): Samma träd utan löv, med snö | BESTÄLLD 31/12 |
+| 562 | spraklekar-storm | storm (nya vanliga ord): Ett träd som böjs hårt i regn och blåst | BESTÄLLD 31/12 |
+| 563 | spraklekar-moped | moped (nya vanliga ord): En moped från sidan | BESTÄLLD 31/12 |
+| 564 | spraklekar-motorcycle | motorcykel (nya vanliga ord): En motorcykel från sidan | BESTÄLLD 31/12 |
+| 565 | spraklekar-ambulance | ambulans (nya vanliga ord): En ambulans utan text | BESTÄLLD 31/12 |
+| 566 | spraklekar-excavator | grävmaskin (nya vanliga ord): En grävmaskin med skopan i jorden | BESTÄLLD 31/12 |
+| 567 | spraklekar-country-road | väg (nya vanliga ord): En väg som slingrar sig genom landskapet | BESTÄLLD 31/12 |
+| 568 | spraklekar-town-street | gata (nya vanliga ord): En stadsgata med hus på båda sidor | BESTÄLLD 31/12 |
+| 569 | spraklekar-road-tunnel | tunnel (nya vanliga ord): En bil som kör in i en tunnel | BESTÄLLD 31/12 |
+| 570 | spraklekar-airport | flygplats (nya vanliga ord): Ett flygplan vid en terminal med torn | BESTÄLLD 31/12 |
+| 571 | spraklekar-harbour | hamn (nya vanliga ord): Båtar vid en brygga | BESTÄLLD 31/12 |
+| 572 | spraklekar-grocery-shop | affär (nya vanliga ord): En liten affär med frukt utanför, ingen text | BESTÄLLD 31/12 |
+| 573 | spraklekar-market-stall | marknad (nya vanliga ord): Ett marknadsstånd med grönsaker | BESTÄLLD 31/12 |
+| 574 | spraklekar-library-room | bibliotek (nya vanliga ord): Barn bland höga bokhyllor | BESTÄLLD 31/12 |
+| 575 | spraklekar-pharmacy | apotek (nya vanliga ord): En person i vit rock bakom en disk med medicinburkar | BESTÄLLD 31/12 |
+| 576 | spraklekar-museum | museum (nya vanliga ord): Ett dinosaurieskelett i en sal med besökare | BESTÄLLD 31/12 |
+| 577 | spraklekar-cinema | bio (nya vanliga ord): Barn med popcorn framför en stor filmduk | BESTÄLLD 31/12 |
+| 578 | spraklekar-theatre-stage | teater (nya vanliga ord): En scen med röd ridå och skådespelare | BESTÄLLD 31/12 |
+| 579 | spraklekar-restaurant | restaurang (nya vanliga ord): En servitör som bär mat till ett dukat bord | BESTÄLLD 31/12 |
+| 580 | spraklekar-cafe | kafé (nya vanliga ord): Ett litet kafébord med kopp och bulle | BESTÄLLD 31/12 |
+| 581 | spraklekar-bakery | bageri (nya vanliga ord): En disk full av bröd och en bagare | BESTÄLLD 31/12 |
+| 582 | spraklekar-town-square | torg (nya vanliga ord): Ett torg med fontän och människor | BESTÄLLD 31/12 |
+| 583 | spraklekar-park | park (nya vanliga ord): En park med bänk, gräs och damm | BESTÄLLD 31/12 |
+| 584 | spraklekar-farm | bondgård (nya vanliga ord): En röd lada med ko och höns | BESTÄLLD 31/12 |
+| 585 | spraklekar-village | by (nya vanliga ord): Några små hus och en kyrka på landet | BESTÄLLD 31/12 |
+| 586 | spraklekar-city | stad (nya vanliga ord): Många höga hus tätt tillsammans | BESTÄLLD 31/12 |
+| 587 | spraklekar-countryside | land (landet) (nya vanliga ord): Åkrar, kullar och en ensam gård | BESTÄLLD 31/12 |
+| 588 | spraklekar-paper-map | karta (nya vanliga ord): En vikt papperskarta med vägar, utan text | BESTÄLLD 31/12 |
+| 589 | spraklekar-siblings | syskon (nya vanliga ord): En storasyster som håller sin lillebror i handen | BESTÄLLD 31/12 |
+| 590 | spraklekar-author | författare (nya vanliga ord): En person som skriver vid ett bord med en hög böcker | BESTÄLLD 31/12 |
+| 591 | spraklekar-artist | konstnär (nya vanliga ord): En person som målar vid ett staffli | BESTÄLLD 31/12 |
+| 592 | spraklekar-singer | sångare (nya vanliga ord): En person som sjunger i en mikrofon | BESTÄLLD 31/12 |
+| 593 | spraklekar-dancer | dansare (nya vanliga ord): En person mitt i ett danssteg | BESTÄLLD 31/12 |
+| 594 | spraklekar-queen | drottning (nya vanliga ord): En drottning med krona | BESTÄLLD 31/12 |
+| 595 | spraklekar-clown | clown (nya vanliga ord): En snäll clown med röd näsa | BESTÄLLD 31/12 |
+| 596 | spraklekar-knight | riddare (nya vanliga ord): En riddare i rustning | BESTÄLLD 31/12 |
+| 597 | spraklekar-wizard | trollkarl (nya vanliga ord): En trollkarl med hatt och trollstav | BESTÄLLD 31/12 |
+| 598 | spraklekar-toy-box | leksak (nya vanliga ord): En låda med leksaker | BESTÄLLD 31/12 |
+| 599 | spraklekar-board-game | spel (nya vanliga ord): Ett brädspel med pjäser och tärning, ingen text | BESTÄLLD 31/12 |
+| 600 | spraklekar-playing-cards | kort (nya vanliga ord): En hand med spelkort, bara färgade former | BESTÄLLD 31/12 |
+| 601 | spraklekar-sandpit | sandlåda (nya vanliga ord): En sandlåda med hink och spade | BESTÄLLD 31/12 |
+| 602 | spraklekar-climbing-frame | klätterställning (nya vanliga ord): En klätterställning med ett barn | BESTÄLLD 31/12 |
+| 603 | spraklekar-trampoline | trampolin (nya vanliga ord): Ett barn som hoppar på en trampolin | BESTÄLLD 31/12 |
+| 604 | spraklekar-comic | serietidning (nya vanliga ord): En öppen serietidning med rutor, ingen text | BESTÄLLD 31/12 |
+| 605 | spraklekar-sports-team | lag (nya vanliga ord): Fem barn i likadana tröjor | BESTÄLLD 31/12 |
+| 606 | spraklekar-scoring-goal | mål (nya vanliga ord): En fotboll i nätet och ett jublande barn | BESTÄLLD 31/12 |
+| 607 | spraklekar-guinea-pig | marsvin (nya vanliga ord): Ett marsvin | BESTÄLLD 31/12 |
+| 608 | spraklekar-wasp | geting (nya vanliga ord): En geting, tydligt smalare än spraklekar-bee | BESTÄLLD 31/12 |
+| 609 | spraklekar-fur | päls (nya vanliga ord): Närbild på ett djurs mjuka päls med en hand som klappar | BESTÄLLD 31/12 |
+| 610 | spraklekar-berries | bär (nya vanliga ord): En kvist med olika bär | BESTÄLLD 31/12 |
+| 611 | spraklekar-bush | buske (nya vanliga ord): En rund grön buske | BESTÄLLD 31/12 |
+| 612 | spraklekar-face | ansikte (nya vanliga ord): Ett barns ansikte framifrån | BESTÄLLD 31/12 |
+| 613 | spraklekar-cheek | kind (nya vanliga ord): Ett barn som pekar på sin kind | BESTÄLLD 31/12 |
+| 614 | spraklekar-chin | haka (nya vanliga ord): Ett barn som pekar på sin haka | BESTÄLLD 31/12 |
+| 615 | spraklekar-fingernail | nagel (nya vanliga ord): Närbild på en fingertopp med nagel | BESTÄLLD 31/12 |
+| 616 | spraklekar-back-body | rygg (nya vanliga ord): Ett barn sett bakifrån som pekar på sin rygg | BESTÄLLD 31/12 |
+| 617 | spraklekar-shirt | skjorta (nya vanliga ord): En skjorta med krage och knappar | BESTÄLLD 31/12 |
+| 618 | spraklekar-skirt | kjol (nya vanliga ord): En kjol | BESTÄLLD 31/12 |
+| 619 | spraklekar-mittens | vantar (nya vanliga ord): Ett par tumvantar | BESTÄLLD 31/12 |
+| 620 | spraklekar-slippers | tofflor (nya vanliga ord): Ett par tofflor | BESTÄLLD 31/12 |
+| 621 | spraklekar-necklace | halsband (nya vanliga ord): Ett pärlhalsband | BESTÄLLD 31/12 |
+| 622 | spraklekar-clothes-button | knapp (nya vanliga ord): En rund knapp med fyra hål | BESTÄLLD 31/12 |
+| 623 | spraklekar-pocket | ficka (nya vanliga ord): En jeansficka med en hand på väg ner | BESTÄLLD 31/12 |
+| 624 | spraklekar-classroom | klassrum (nya vanliga ord): Ett klassrum med bänkar och tavla, ingen text | BESTÄLLD 31/12 |
+| 625 | spraklekar-glue-stick | lim (nya vanliga ord): Ett limstift och papper som limmas | BESTÄLLD 31/12 |
+| 626 | spraklekar-paint-jars | färg (nya vanliga ord): Burkar med röd, gul och blå färg | BESTÄLLD 31/12 |
+| 627 | spraklekar-school-canteen | matsal (nya vanliga ord): Barn med brickor i en matsal | BESTÄLLD 31/12 |
+| 628 | spraklekar-school-yard | skolgård (nya vanliga ord): Barn som leker utanför en skola | BESTÄLLD 31/12 |
+| 629 | spraklekar-gym-hall | gympasal (nya vanliga ord): En gympasal med ribbstolar och matta | BESTÄLLD 31/12 |
+| 630 | spraklekar-folder | mapp (nya vanliga ord): En mapp med papper i | BESTÄLLD 31/12 |
+| 631 | spraklekar-riding-bike | cykla (nya vanliga ord): Ett barn som cyklar med hjälm | BESTÄLLD 31/12 |
+| 632 | spraklekar-driving-car | köra (nya vanliga ord): En vuxen som kör bil, sedd från sidan | BESTÄLLD 31/12 |
+| 633 | spraklekar-falling-over | ramla (nya vanliga ord): Ett barn som snubblar | BESTÄLLD 31/12 |
+| 634 | spraklekar-waking-up | vakna (nya vanliga ord): Ett barn som slår upp ögonen i sängen vid en väckarklocka | BESTÄLLD 31/12 |
+| 635 | spraklekar-washing-up | diska (nya vanliga ord): Ett barn som diskar en tallrik | BESTÄLLD 31/12 |
+| 636 | spraklekar-bathing | bada (nya vanliga ord): Ett barn i badkar med skum | BESTÄLLD 31/12 |
+| 637 | spraklekar-listening | höra (nya vanliga ord): Ett barn med handen bakom örat | BESTÄLLD 31/12 |
+| 638 | spraklekar-hugging | krama (nya vanliga ord): Två barn som kramas | BESTÄLLD 31/12 |
+| 639 | spraklekar-buying | köpa (nya vanliga ord): Ett barn som ger pengar och får ett äpple | BESTÄLLD 31/12 |
+| 640 | spraklekar-selling | sälja (nya vanliga ord): Ett barn bakom ett saftstånd | BESTÄLLD 31/12 |
+| 641 | spraklekar-searching | leta (nya vanliga ord): Ett barn som tittar under en säng | BESTÄLLD 31/12 |
+| 642 | spraklekar-dropping | tappa (nya vanliga ord): En tallrik som faller ur en hand | BESTÄLLD 31/12 |
+| 643 | spraklekar-pushing | knuffa (nya vanliga ord): Ett barn som trycker på en stor låda | BESTÄLLD 31/12 |
+| 644 | spraklekar-winning | vinna (nya vanliga ord): Ett barn först över mållinjen | BESTÄLLD 31/12 |
+| 645 | spraklekar-hiding | gömma (nya vanliga ord): Ett barn bakom ett träd | BESTÄLLD 31/12 |
+| 646 | spraklekar-mending | laga (nya vanliga ord): En vuxen som lagar en cykel | BESTÄLLD 31/12 |
+| 647 | spraklekar-travelling | resa (nya vanliga ord): En familj med väskor vid ett tåg | BESTÄLLD 31/12 |
+| 648 | spraklekar-phoning | ringa (nya vanliga ord): Ett barn som pratar i telefon | BESTÄLLD 31/12 |
+| 649 | spraklekar-waving | vinka (nya vanliga ord): Ett barn som vinkar | BESTÄLLD 31/12 |
+| 650 | spraklekar-petting | klappa (nya vanliga ord): Ett barn som klappar en hund | BESTÄLLD 31/12 |
+| 651 | spraklekar-blowing | blåsa (nya vanliga ord): Ett barn som blåser ut ljus | BESTÄLLD 31/12 |
+| 652 | spraklekar-too-loud | högljudd (nya vanliga ord): Ett barn som skriker och ett annat som håller för öronen | BESTÄLLD 31/12 |
+| 653 | spraklekar-disgusting | äcklig (nya vanliga ord): Ett barn som rynkar på näsan åt en möglig macka | BESTÄLLD 31/12 |
+| 654 | spraklekar-funny | rolig (nya vanliga ord): Ett barn som skrattar åt ett annat med en hatt av frukt | BESTÄLLD 31/12 |
+| 655 | spraklekar-boring | tråkig (nya vanliga ord): Ett barn med huvudet i handen | BESTÄLLD 31/12 |
+| 656 | spraklekar-full-up | mätt (nya vanliga ord): Ett barn som håller sig om magen vid en tom tallrik | BESTÄLLD 31/12 |
+| 657 | spraklekar-shy | blyg (nya vanliga ord): Ett barn som gömmer sig bakom en vuxens ben | BESTÄLLD 31/12 |
 
 ## Krav
 
@@ -553,7 +678,9 @@ Beställd av Joakim 26 december 2026. Bara bilder på den här listan får göra
 4. **Spara bilderna direkt på GitHub om du kan** (Joakim 27/12: innehåll ska gå in automatiskt): gren `drafts/images/shared/<paketnamn>`, WebP-filerna i `docs/content-review/drafts/pictures/<paketnamn>/` och `manifest.json` med filnamn, nummer i listan och sha256. Vänta inte på ja. Går det inte: en ZIP med samma innehåll till Joakim, varje dag.
 5. Joakim ger ZIP-filen till Claude, som kontrollerar, uppdaterar status här och lägger in bilderna.
 
-**NU (28/12 kl. 00.10): 198–432 är lämnade. Nästa är 433–524, i nummerordning. Först därefter fortsätter 112–190.**
+**NU (31/12 kl. 21): gör 533–657 i nummerordning. Allt till och med 532 är lämnat.** Läs "Kö för ChatGPT till 5 januari" i `docs/ARBETSLISTA.md`.
+
+**Äldre (28/12 kl. 00.10): 198–432 är lämnade. Nästa är 433–524, i nummerordning. Först därefter fortsätter 112–190.**
 
 **Gör 198–206 i de närmaste två körningarna** (till ljuden i L02, Joakims ja 27/12 kl. 17.09). 191–197 är klara. **Gör sedan 237–238** (de två sista ljuden utan ny bild) **och 207–236** (Vanliga uttryck, Joakims ja 27/12 kl. 18.56): vardagsscener med barn, som ska gå att skilja åt utan text, samma stil och samma krav som övriga. **Därefter 239–524** i nummerordning: de ersätter gamla bilder som redan syns i Hitta rim och de andra lekarna (Joakim 27/12 kl. 19.36: allt ska ha den nya stilen). **Sist P03** där den är. Pågående bilder görs klart först.
 

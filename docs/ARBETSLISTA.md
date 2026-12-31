@@ -45,6 +45,20 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 | D01 | 41 teckenkort: stämmer de lila pilarna och händerna med formbeskrivningen i teckenspråkslexikonet? Titta extra på KOMPIS, ELEFANT, GRÅ, BLÅ, BRUN, GLAD och FISK | `docs/blomkampen/dubbelkoll/D01-teckenkort-1.jpg` och `-2.jpg` | ☑ | ☑ |
 | D02 | De tolv förklaringarna och de 20 nya uttrycken så som de går in i spelet: språk, exempel och vilka bilder som kan förväxlas | `src/content/playTopicCards.ts` och `src/content/commonExpressions.ts` på grenen `innehall/fler-forklaringar-20261229` | ☑ | ☑ |
 
+### Vägen till släppet 15 januari (Joakim 31 december kl. 21: gör en tydlig väg och maxa både ChatGPT och Claude)
+
+**Målet:** barn och lärare får länken 15 januari. Svenska och engelska är klara och prövade. Franska kan vara med om Joakim har sagt ja och en franskspråkig har läst. Spanska och serbiska kommer efter släppet.
+
+| När | ChatGPT | Claude | Joakim |
+|---|---|---|---|
+| 31 dec – 4 jan | Skriver och ritar allt det Claude inte kan göra lika bra: nya bilder, blindtest och omskrivningar. Se kön nedanför | Granskar resten av franskan. Rättar det som blindtestet visar på svenska och engelska. Kortare tester (`PLAN-PRIVAT-REPO.md`, steg 1–3) | Säger ja eller nej till #1030, #1031 och privat repo |
+| 5–8 jan | Lämnar det som är halvfärdigt före den 5. Sedan bara råd | Bygger franskan, dold för spelarna. Granskar spanskan | Får svar om franskan från språkkunnig |
+| 9–11 jan | – | Granskar serbiskan. Söker igenom historiken efter nycklar. Hela spelet provas på mobil, platta och dator | Tittar på franskan. GitHub Pro och budget, om han har sagt ja |
+| 12–14 jan | – | Repot privat, om Joakim har sagt ja. Marginal för fel | Gör repot privat |
+| 15 jan | – | Kontrollerar att allt är grönt | Släpper länken |
+
+**Regel när tiden inte räcker:** stryk i den här ordningen: serbiska, spanska, franska, nya bilder. Svenska och engelska och testerna stryks aldrig.
+
 ### Kö för ChatGPT till 5 januari (Joakim 29 december kl. 23.41–23.42)
 
 **Joakims beställning:** ChatGPT ska ha saker att göra hela tiden till den 5 januari. **Allt på svenska och engelska görs klart först**, sedan de nya språken. **Rösterna till de nya språken görs senare**, så beställ inget ljud. Den här kön gäller före alla äldre ordningar i filen.
@@ -61,40 +75,31 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt när det är klart. Är ett paket redan påbörjat: gör klart det först.
 
-**Ny ordning 30 december kl. 17.30 (Joakim: de tre språken ska ge ChatGPT mycket att göra).** Paketen T15–T22, W01–W16, A01–A08, L03, G, I01, I02, K02 och franskans `-r2` är lämnade. Gör inte om dem.
+**Ny ordning 31 december kl. 21 (Joakim: maxa ChatGPT före den 5 januari). Den här tabellen gäller före allt annat i filen.** Alla äldre paket är lämnade: A, D, E, F, G, I, J, K, M, S1–S17, T01–T23, U, V, W01–W16 och X. Gör inte om dem.
 
-| Steg | Vad | Paket |
-|---:|---|---|
-| 1 | Öppna rader under Dubbelkoll | D |
-| 2 | Det sista i grunden för serbiska och spanska | I03, K01, K03 |
-| 3 | **KOMPIS och BADA ritas om** efter filmerna | T23 |
-| 4 | **Vanliga ord W01–W16 på de tre språken**, franska först, sedan spanska och serbiska. Utgå från de rättade orden i `content/source/everyday-words.json` på `main`, inte från W-utkasten | `<paket>-FR`, `-ES`, `-SR` |
-| 5 | **Fler övningar, så att varje språk får ungefär lika många som svenskan och engelskan** | S9–S14 |
-| 6 | Andra genomläsningen av spanskan och serbiskan: M, V, S och G | `<paket>-r2` |
-| 7 | **Jämför de tre språken med varandra** | X01–X19 |
-| 8 | Osäkra tecken ritas om, sist och bara om tiden räcker | T24, T25 |
-| 9 | **Nytt 31 december: andra genomläsningen av de vanliga orden** med reglerna ovan, franska först, sedan spanska och serbiska. Bara rättelser | W01–W16, `<paket>-FR-r2`, `-ES-r2`, `-SR-r2` |
-| 10 | **Nytt 31 december: det som fortfarande saknas i Språklekar** | S15 |
-| 11 | Fler ljudövningar som saknas mot svenskan. **Lämnat 31 december, gör inte om det** | S16, S17 |
-| 12 | **Nytt 31 december kl. 17: tredje genomläsningen med reglerna ovan**, se r3 här nedanför | `-r3` |
-| 13 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
+| Steg | Spår | Vad | Paket |
+|---:|---|---|---|
+| 1 | Bilder | **125 nya bilder till de vanliga orden.** Nummer 533–657 i `docs/BILDLISTA.md`, fem i varje paket | BILD |
+| 1 | Text | **Blindtest av ledtrådarna**, svenska och engelska först, sedan franska | BT, 27 paket |
+| 2 | Text | **Skriv om de utpekade raderna**, franska, spanska och serbiska | R4, 24 paket |
+| 3 | Text | **Lös ljudövningarna utan facit** | LJ, 9 paket |
+| 4 | Text | Förslag på 100 bilder som ger flest nya övningar på franska, spanska och serbiska | BL1 |
+| 5 | Bilder | De osäkra tecknen, bara efter filmbeskrivningen nedanför | T24, T25 |
+| 6 | Text | Reserv: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
 
-**r3, tredje genomläsningen (31 december kl. 17).** De första `-r2`-paketen skrevs före reglerna ovan, och därför rättar Claude fortfarande ungefär hälften av raderna. Läs paketet med `-r2` inräknat och lämna bara rättelser, i samma format som `-r2`. Kontrollera för varje ord: samma viktiga ord i båda ledtrådarna? genus? en del av svaret i ledtråden? säger barn i landet ordet? Lämna på `drafts/content/es-fr-sr/<paket>-<språk>-r3`.
+**Två spår samtidigt.** Varannan körning tar bilder och varannan tar text. I ett arbetspass: gör så många paket som du hinner, och fortsätt utan att fråga.
 
-1. Franska: bara V01 och V02. M01–M19 är färdiggranskade, gör inte om dem.
-2. Spanska: M01–M19, sedan V01 och V02.
-3. Serbiska: M01–M19, sedan V01 och V02.
+**Så räknas ett paket som gjort (nytt 31 december kl. 21).** `-r3` innehöll 44 paket med noll rättelser, medan Claudes skript hittade 845 misstänkta rader i samma texter. De räknas därför inte som gjorda. I alla textpaket från och med nu lämnas **ett svar för varje rad**, aldrig bara en mening om att allt är läst. Läs en rad, skriv svaret, ta nästa. Är något bra: skriv varför på den raden.
 
-Titta i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` under `rattade`. Där står före, efter och skäl för varje fel. Samma ord har ofta samma fel på spanska och serbiska.
+**BILD.** Följ "Krav" och "Så går det till" i `docs/BILDLISTA.md`. Öppna tre bilder ur bildbanken som stilmall varje gång. Titta på varje färdig bild i liten storlek och fråga: skulle ett barn på 7 år säga just det ordet? Annars rita om. Lämna på `drafts/images/shared/BILD-<första>-<sista>`.
 
-**S16 och S17, ett paket per språk och övning, franska först, sedan spanska och serbiska.** S15 är lämnat, gör inte om det. Samma format och regler som S11–S13. Upprepa inget. Talen är det som ChatGPT har lämnat hittills, före Claudes granskning. **Kvalitet före antal:** tar bra ord slut blir det färre, och det skrivs under `osakra`. Lyssna efter uttalet, inte stavningen, och kontrollera att bara ett svar är rätt.
+**BT, blindtest.** Du får ledtrådarna men inte svaret, precis som barnet. Underlag: `docs/blomkampen/paket/BT-SV01.json` till `BT-SV10`, `BT-EN01` till `BT-EN10` och `BT-FR01` till `BT-FR07`, 100 rader i varje. **Öppna inte `docs/blomkampen/facit/`, och slå inte upp svaret.** Skriv för varje rad: `nr`, `vagGissning` (upp till tre ord som passar på den vaga ledtråden och antalet bokstäver, det troligaste först), `lattGissning` (ett ord) och `svartOrd` (ord i ledtråden som ett barn på 7–9 år inte kan, annars tom lista). `bokstaver` "4 2 4" betyder tre ord. Gissar du fel gör det inget: det är då vi ser att ledtråden är dålig. Lämna `docs/content-review/drafts/blindtest/<paket>.json` på `drafts/blindtest/<paket>`. Claude jämför med facit.
 
-| Paket | Övning | Finns ES / FR / SR | Svenska | Nya, högst per språk |
-|---|---|---|---:|---:|
-| `S16-<språk>-forsta` | Första ljudet | 351 / 343 / 392 | 500 | 100 |
-| `S16-<språk>-sista` | Sista ljudet | 367 / 344 / 368 | 436 | 70 |
-| `S17-<språk>-annorlunda` | Börjar annorlunda | 372 / 372 / 372 | 482 | 100 |
-| `S17-<språk>-bokstav` | Hitta bokstaven | 298 / 296 / 295 | 431 | 100 |
+**R4, skriv om de utpekade raderna.** Underlag: `docs/blomkampen/paket/`: `R4-FR-W01`–`03`, `R4-ES-M01`–`08`, `R4-ES-W01`–`03`, `R4-SR-M01`–`07`, `R4-SR-W01`–`03`. Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
+
+**LJ, lös ljudövningarna utan facit.** Ett paket per språk och övning: `LJ-FR-rim`, `LJ-FR-forsta`, `LJ-FR-sista` och samma för `ES` och `SR`. Ta övningarna i S2, S3, S7, S8, S10–S12 och S16 för språket. Titta bara på frågan och valen. Skriv för varje övning: `paket`, `id`, uttalet av **alla** ord i IPA, vilka val som är rätt efter ljudet och till sist om det stämmer med `svar`. Är två val rätt eller inget: skriv det. **Byt också felsvar som upprepas.** Claude har räknat: `авион` är felsvar i 143 av 402 övningar, `abeille` i 95 av 391 och `лав` i 119 av 378. Då lär sig barnet att det ordet alltid är fel. Inget ord får vara felsvar fler än 8 gånger i samma övning. Skriv nya felsvar i `nyaVal`, med bild som finns. Lämna `docs/content-review/drafts/es-fr-sr/<paket>.json` på `drafts/content/es-fr-sr/<paket>`.
+
+**BL1.** Flest övningar saknas för att ordet inte har någon bild. Lista 100 vanliga, korta ord utan bild i bildbanken. För varje: motivet på svenska, ordet på de fem språken och vilka övningar det ger (rim, första ljud, sista ljud, stavelser, läs ordet). Mest nytta först. Lämna på `drafts/content/es-fr-sr/BL1`. Claude lägger de bästa i bildlistan.
 
 **S15, ett paket per språk (`S15-FR`, `S15-ES`, `S15-SR`).** Samma format och regler som S9 och S14. Upprepa inget. Klappa stavelser: upp till 500 totalt (nu ES 419, FR 430, SR 453). Läs ordet: upp till 245 totalt som på svenska (nu ES 174, FR 175, SR 175). Tar bra ord slut blir det färre, och det skrivs under `osakra`.
 
@@ -405,7 +410,7 @@ Sedan går vi vidare till franskan. Svenskan och engelskan är facit när allt d
 
 Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och dator, alla knappar har namn för skärmläsare, inga fel visades, och svaret står inte i någon lätt ledtråd.
 
-### Claudes plan för att använda abonnemanget fullt ut (Joakims ja 30 december kl. 19.25: Granska språken 00.46 och 12.46, Bygg Blomkampen 03.44)
+### Claudes plan för att använda abonnemanget fullt ut (Joakims ja 30 december kl. 19.25, utökat 31 december kl. 21: Granska språken 00.46, 05.46, 12.46 och 17.46, Bygg Blomkampen 03.44 och 14.44)
 
 Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
 
