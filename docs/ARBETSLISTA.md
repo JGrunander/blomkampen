@@ -410,7 +410,7 @@ Sedan går vi vidare till franskan. Svenskan och engelskan är facit när allt d
 
 Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och dator, alla knappar har namn för skärmläsare, inga fel visades, och svaret står inte i någon lätt ledtråd.
 
-### Claudes plan för att använda abonnemanget fullt ut (Joakims ja 30 december kl. 19.25, utökat 31 december kl. 21: Granska språken 00.46, 05.46, 12.46 och 17.46, Bygg Blomkampen 03.44 och 14.44)
+### Claudes plan för att använda abonnemanget fullt ut (Joakims ja 30 december kl. 19.25, Granska språken 00.46 och 12.46, Bygg Blomkampen 03.44. Förslag 31 december, väntar på Joakims ja: även 05.46, 17.46 och 14.44)
 
 Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
 
