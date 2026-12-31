@@ -30,18 +30,21 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 29/12–30/12 | Inspelningarna till uttrycken, förklaringarna och de nya engelska övningarna är inlagda (71 + 104 + 435 ljud) | #1007, #1008, #1014 | inne 30/12 kl. 03.00 | nej | 30/12 |
 | 30/12 | 20 omritade tecken från ChatGPT (T15–T22), KOMPIS bland dem. 16 tecken gick inte att rita tydligt. Lexikonets filmer är inte sedda | – | utkast, inte i spelet | nej | 30/12 |
 | 30/12 | ChatGPT:s kontroll E001–E113: 8 219 övningar, 63 fynd, bland annat att cykel inte rimmar på nyckel | – | inte rättat | nej | 30/12 |
-| 30/12 | DOGHOUSE (amerikanskt) ligger kvar i Ta bort en del, fast ordet underkändes i en annan övning i samma paket | #1013 | inte rättat | nej | 30/12 |
-| 30/12 | Rättningar efter kontroll av alla 8 219 övningar: fem svenska rim, en sammansättning, förväxlingsbara bilder, ovanliga engelska ord, fem engelska meningar och fem ledtrådar i Nybörjare. 13 ljud beställda (895 tecken) | #1015 | inne 30/12 kl. 11.34, 13 ljud inspelade | nej | |
-| 30/12 | Snabbare start på mobil: spelarna hämtar bara svenska och engelska ord. Ingen synlig ändring | #1016 | inne 30/12 kl. 12.05 | nej | |
-| 30/12 | Åtta nya bilder till Språklekar (525–532) | #1019 | inne 30/12 | nej | |
-| 30/12 | Elva nya ljud i Vad är det som låter?: hosta, gäspa, orm, sax, dragkedja, bowling, bordtennis, borrmaskin, speldosa, cykelpump, sugrör (Joakims ja kl. 12.00) | #1018, #1020 | inne 30/12 | nej | |
-| 30/12 | 284 vanliga ord med egna ledtrådar på båda språken och två nya kategorier: Tid och väder, Fordon och staden (Joakims ja kl. 12.00). 1 135 ljud beställda (87 507 tecken). Bild skickad till Joakim | #1021 | inne 30/12 kl. 16.21 | nej | |
-| 30/12 | Spelet blev en tom sida på iPad före iOS 16.4. Rättat, och lärarlänken öppnas nu även där. Prövat i en efterliknad äldre webbläsare, inte på en riktig iPad | #1022 | inne 30/12 kl. 15.07 | nej | |
-| 30/12 | Två korta upplysningar till lärare: skriv inte elevernas namn, och spelet är ett komplement till läsundervisningen (Gult, bild skickad) | #1024 | inne 30/12 kl. 16.21 | nej | |
-| 30/12 | Sex omritade tecken jämförda med beskrivningarna i Svenskt teckenspråkslexikon: KOMPIS, HUND, SKOLA, BRUN, LEDSEN, ELEFANT. Filmerna är inte sedda. De 14 andra ur T15–T22 visas inte | #1026 | se nästa rad | delvis | |
+| 30/12 | DOGHOUSE (amerikanskt) ligger kvar i Ta bort en del, fast ordet underkändes i en annan övning i samma paket | #1013 | inte rättat | nej | 30/12, 31/12 |
+| 30/12 | Rättningar efter kontroll av alla 8 219 övningar: fem svenska rim, en sammansättning, förväxlingsbara bilder, ovanliga engelska ord, fem engelska meningar och fem ledtrådar i Nybörjare. 13 ljud beställda (895 tecken) | #1015 | inne 30/12 kl. 11.34, 13 ljud inspelade | nej | 31/12 |
+| 30/12 | Snabbare start på mobil: spelarna hämtar bara svenska och engelska ord. Ingen synlig ändring | #1016 | inne 30/12 kl. 12.05 | nej | 31/12 |
+| 30/12 | Åtta nya bilder till Språklekar (525–532) | #1019 | inne 30/12 | nej | 31/12 |
+| 30/12 | Elva nya ljud i Vad är det som låter?: hosta, gäspa, orm, sax, dragkedja, bowling, bordtennis, borrmaskin, speldosa, cykelpump, sugrör (Joakims ja kl. 12.00) | #1018, #1020 | inne 30/12 | nej | 31/12 |
+| 30/12 | 284 vanliga ord med egna ledtrådar på båda språken och två nya kategorier: Tid och väder, Fordon och staden (Joakims ja kl. 12.00). 1 135 ljud beställda (87 507 tecken). Bild skickad till Joakim | #1021 | inne 30/12 kl. 16.21 | nej | 31/12 |
+| 30/12 | Spelet blev en tom sida på iPad före iOS 16.4. Rättat, och lärarlänken öppnas nu även där. Prövat i en efterliknad äldre webbläsare, inte på en riktig iPad | #1022 | inne 30/12 kl. 15.07 | nej | 31/12 |
+| 30/12 | Två korta upplysningar till lärare: skriv inte elevernas namn, och spelet är ett komplement till läsundervisningen (Gult, bild skickad) | #1024 | inne 30/12 kl. 16.21 | nej | 31/12 |
+| 30/12 | Sex omritade tecken jämförda med beskrivningarna i Svenskt teckenspråkslexikon: KOMPIS, HUND, SKOLA, BRUN, LEDSEN, ELEFANT. Filmerna är inte sedda. De 14 andra ur T15–T22 visas inte | #1026 | se nästa rad | delvis | 31/12 |
 | 30/12 | Vanliga tecken: de 21 som visas och fyra nya jämförda med lexikonets filmer. BADA var fel och göms, temat Hav visas då inte som eget val. HUND, SKOLA och LEDSEN går in med nya bilder. KOMPIS väntar på ny bild 2, BRUN och ELEFANT är gömda | #1026 | inne 30/12 kl. 17.40 | ja, såg korten och sa ja 30/12 | |
-| 30/12 | Rösten till de 284 nya orden: 566 ljud med Sonia och 569 med Sofie | #1025, #1027 | inne 30/12 kl. 18.11 | nej | |
-| 30/12 | Tre tester som ibland föll fast spelet fungerade väntar nu in spelet. Inget ändras för spelarna | #1028 | inne 30/12 kl. 20.02 | nej | |
-| 30/12 | Förslag: gul ruta när ett ljud i Språklekar inte kan spelas. Den röda texten togs bort 15/12 | – | väntar på Joakims ja, bild skickad | nej | |
-| 30/12 | Skärmläsare: ordspelet säger nu om bokstaven var rätt och hur långt ordet har kommit. Syns inte. Startrutan, Språklekar, menyn och lärarläget genomgångna utan andra viktiga fel. Prövat med verktyg, inte med en riktig skärmläsare | #1029 | inne 30/12 kl. 21.30 | nej | |
-| 31/12 | Lärarläge: QR-koden rymmer längre ordlistor. Med 30 av spelets egna ord blev det ingen kod alls, nu går det upp till ungefär 50 ord med samma sorts ledtråd. Prövat i webbläsare, inte med en riktig telefon | #1031 | väntar på Joakims ja | nej | |
+| 30/12 | Rösten till de 284 nya orden: 566 ljud med Sonia och 569 med Sofie | #1025, #1027 | inne 30/12 kl. 18.11 | nej | 31/12 |
+| 30/12 | Tre tester som ibland föll fast spelet fungerade väntar nu in spelet. Inget ändras för spelarna | #1028 | inne 30/12 kl. 20.02 | nej | 31/12 |
+| 30/12 | Förslag: gul ruta när ett ljud i Språklekar inte kan spelas. Den röda texten togs bort 15/12 | #1030 | klar men inte inlagd. PR:en anger Joakims ja 30/12, frågad igen 31/12 | nej | 31/12 |
+| 30/12 | Skärmläsare: ordspelet säger nu om bokstaven var rätt och hur långt ordet har kommit. Syns inte. Startrutan, Språklekar, menyn och lärarläget genomgångna utan andra viktiga fel. Prövat med verktyg, inte med en riktig skärmläsare | #1029 | inne 30/12 kl. 21.30 | nej | 31/12 |
+| 31/12 | Lärarläge: QR-koden rymmer längre ordlistor. Med 30 av spelets egna ord blev det ingen kod alls, nu går det upp till ungefär 50 ord med samma sorts ledtråd. Prövat i webbläsare, inte med en riktig telefon | #1031 | väntar på Joakims ja | nej | 31/12 |
+| 30/12 | Förslag: källkoden blir privat 12 januari och länken släpps 15 januari, med GitHub Pro och en gräns för kostnaden (`docs/PLAN-PRIVAT-REPO.md`). Saknades i loggen | – | väntar på Joakims ja | nej | 31/12 |
+| 30/12 | KOMPIS och BADA omritade av ChatGPT (T23), inte jämförda med filmerna. Saknades i loggen | – | utkast, inte i spelet | nej | 31/12 |
+| 30/12–31/12 | Utkast till ord, ledtrådar och övningar på franska, spanska och serbiska från ChatGPT. Claude har granskat franska M01–M04. Saknades i loggen | – | utkast, inte i spelet | nej | 31/12 |
