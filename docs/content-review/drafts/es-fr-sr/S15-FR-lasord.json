@@ -1,0 +1,583 @@
+{
+  "schemaVersion": 1,
+  "paket": "S15-FR-lasord",
+  "sprak": "fr-FR",
+  "underlag": [
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/ARBETSLISTA.md",
+      "blob": "1c4398f95652951b2bd878921d2b910d5f723940"
+    },
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/blomkampen/paket/S-FR-ovningar.json",
+      "blob": "6f3228218494e32170ca298bd7147062dac5590c"
+    },
+    {
+      "ref": "main",
+      "path": "src/content/soundPlay/fr.json",
+      "blob": "e8ef65f47319a688a36358720ab1f1144d6c12f9"
+    },
+    {
+      "ref": "main",
+      "path": "src/content/frenchListeningPath.ts",
+      "blob": "1af7dd9171fe8e132d5b39096c5f27d200fd15ee"
+    },
+    {
+      "ref": "main",
+      "path": "src/content/frenchOralChallenges.ts",
+      "blob": "db13ab70684bc7858495ee68710c6f1df3f8637e"
+    },
+    {
+      "ref": "main",
+      "path": "src/content/letterAndReading.ts",
+      "blob": "12b7bec16d50cc900c4a31ddf1af5e012efa1478"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S4-FR",
+      "path": "docs/content-review/drafts/es-fr-sr/S4-FR.json",
+      "blob": "dbac2f1d8a3be7dd59d3c78664997bdbaa7e6187"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S14-FR",
+      "path": "docs/content-review/drafts/es-fr-sr/S14-FR.json",
+      "blob": "7ce1fa9d7eea704d66533dcf43f83aee23f0e403"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S15-FR",
+      "path": "docs/content-review/drafts/es-fr-sr/S15-FR.json",
+      "blob": "655f26e6988bf683e064418e3103b3cd8162117f"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S4-FR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/S4-FR-r2.json",
+      "blob": "ff50607772a549c2ddeadcbbab3f8059d8961864"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S14-FR-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/S14-FR-r2.json",
+      "blob": "fe60097ca8244a574e6f2de995e6b41e5a9410d9"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S15-FR-stavelser",
+      "path": "docs/content-review/drafts/es-fr-sr/S15-FR-stavelser.json",
+      "blob": "da0fde6a9c79e06525623a71107dce0a1f00a3f9"
+    },
+    {
+      "ref": "drafts/dubbelkoll/S15",
+      "path": "docs/content-review/drafts/ovningskontroll/S15.json",
+      "blob": "9b90543db4d5737e031d6e3c3339c405a0fb0076"
+    }
+  ],
+  "antal": {
+    "readWord": 29
+  },
+  "readWord": [
+    {
+      "id": "S15-FR-lasord-readWord-001",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "carotte",
+      "svar": "carotte",
+      "val": [
+        "carotte",
+        "chat",
+        "train"
+      ],
+      "bilder": {
+        "carotte": "🥕",
+        "chat": "🐈",
+        "train": "🚆"
+      },
+      "forklaring": "Le mot est « carotte »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-002",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "cartable",
+      "svar": "cartable",
+      "val": [
+        "pomme",
+        "cartable",
+        "lion"
+      ],
+      "bilder": {
+        "pomme": "🍎",
+        "cartable": "🎒",
+        "lion": "🦁"
+      },
+      "forklaring": "Le mot est « cartable »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-003",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "cravate",
+      "svar": "cravate",
+      "val": [
+        "lapin",
+        "bateau",
+        "cravate"
+      ],
+      "bilder": {
+        "lapin": "🐇",
+        "bateau": "⛵",
+        "cravate": "👔"
+      },
+      "forklaring": "Le mot est « cravate »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-004",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "bus",
+      "svar": "bus",
+      "val": [
+        "bus",
+        "pomme",
+        "chat"
+      ],
+      "bilder": {
+        "bus": "🚌",
+        "pomme": "🍎",
+        "chat": "🐈"
+      },
+      "forklaring": "Le mot est « bus »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-005",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "hache",
+      "svar": "hache",
+      "val": [
+        "tortue",
+        "hache",
+        "pomme"
+      ],
+      "bilder": {
+        "tortue": "🐢",
+        "hache": "🪓",
+        "pomme": "🍎"
+      },
+      "forklaring": "Le mot est « hache »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-006",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "hutte",
+      "svar": "hutte",
+      "val": [
+        "lapin",
+        "poire",
+        "hutte"
+      ],
+      "bilder": {
+        "lapin": "🐇",
+        "poire": "🍐",
+        "hutte": "🛖"
+      },
+      "forklaring": "Le mot est « hutte »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-007",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "harpe",
+      "svar": "harpe",
+      "val": [
+        "harpe",
+        "chat",
+        "pomme"
+      ],
+      "bilder": {
+        "harpe": "🪉",
+        "chat": "🐈",
+        "pomme": "🍎"
+      },
+      "forklaring": "Le mot est « harpe »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-008",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "pilule",
+      "svar": "pilule",
+      "val": [
+        "train",
+        "pilule",
+        "lapin"
+      ],
+      "bilder": {
+        "train": "🚆",
+        "pilule": "💊",
+        "lapin": "🐇"
+      },
+      "forklaring": "Le mot est « pilule »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-009",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "panda",
+      "svar": "panda",
+      "val": [
+        "pomme",
+        "bateau",
+        "panda"
+      ],
+      "bilder": {
+        "pomme": "🍎",
+        "bateau": "⛵",
+        "panda": "🐼"
+      },
+      "forklaring": "Le mot est « panda »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-010",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "koala",
+      "svar": "koala",
+      "val": [
+        "koala",
+        "train",
+        "pomme"
+      ],
+      "bilder": {
+        "koala": "🐨",
+        "train": "🚆",
+        "pomme": "🍎"
+      },
+      "forklaring": "Le mot est « koala »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-011",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "nuage",
+      "svar": "nuage",
+      "val": [
+        "chat",
+        "nuage",
+        "livre"
+      ],
+      "bilder": {
+        "chat": "🐈",
+        "nuage": "☁",
+        "livre": "📖"
+      },
+      "forklaring": "Le mot est « nuage »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-012",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "ogre",
+      "svar": "ogre",
+      "val": [
+        "poire",
+        "train",
+        "ogre"
+      ],
+      "bilder": {
+        "poire": "🍐",
+        "train": "🚆",
+        "ogre": "👹"
+      },
+      "forklaring": "Le mot est « ogre »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-013",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "sucette",
+      "svar": "sucette",
+      "val": [
+        "sucette",
+        "chat",
+        "train"
+      ],
+      "bilder": {
+        "sucette": "🍭",
+        "chat": "🐈",
+        "train": "🚆"
+      },
+      "forklaring": "Le mot est « sucette »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-014",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "serpent",
+      "svar": "serpent",
+      "val": [
+        "pomme",
+        "serpent",
+        "bateau"
+      ],
+      "bilder": {
+        "pomme": "🍎",
+        "serpent": "🐍",
+        "bateau": "⛵"
+      },
+      "forklaring": "Le mot est « serpent »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-015",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "cheval",
+      "svar": "cheval",
+      "val": [
+        "pomme",
+        "livre",
+        "cheval"
+      ],
+      "bilder": {
+        "pomme": "🍎",
+        "livre": "📖",
+        "cheval": "🐎"
+      },
+      "forklaring": "Le mot est « cheval »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-016",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "chapeau",
+      "svar": "chapeau",
+      "val": [
+        "chapeau",
+        "tortue",
+        "poire"
+      ],
+      "bilder": {
+        "chapeau": "🎩",
+        "tortue": "🐢",
+        "poire": "🍐"
+      },
+      "forklaring": "Le mot est « chapeau »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-017",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "marteau",
+      "svar": "marteau",
+      "val": [
+        "lapin",
+        "marteau",
+        "pomme"
+      ],
+      "bilder": {
+        "lapin": "🐇",
+        "marteau": "🔨",
+        "pomme": "🍎"
+      },
+      "forklaring": "Le mot est « marteau »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-018",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "pinceau",
+      "svar": "pinceau",
+      "val": [
+        "chat",
+        "train",
+        "pinceau"
+      ],
+      "bilder": {
+        "chat": "🐈",
+        "train": "🚆",
+        "pinceau": "🖌"
+      },
+      "forklaring": "Le mot est « pinceau »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-019",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "glaçon",
+      "svar": "glaçon",
+      "val": [
+        "glaçon",
+        "lapin",
+        "livre"
+      ],
+      "bilder": {
+        "glaçon": "🧊",
+        "lapin": "🐇",
+        "livre": "📖"
+      },
+      "forklaring": "Le mot est « glaçon »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-020",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "poisson",
+      "svar": "poisson",
+      "val": [
+        "pomme",
+        "poisson",
+        "train"
+      ],
+      "bilder": {
+        "pomme": "🍎",
+        "poisson": "🐟",
+        "train": "🚆"
+      },
+      "forklaring": "Le mot est « poisson »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-021",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "poussin",
+      "svar": "poussin",
+      "val": [
+        "poire",
+        "bateau",
+        "poussin"
+      ],
+      "bilder": {
+        "poire": "🍐",
+        "bateau": "⛵",
+        "poussin": "🐤"
+      },
+      "forklaring": "Le mot est « poussin »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-022",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "dent",
+      "svar": "dent",
+      "val": [
+        "dent",
+        "pomme",
+        "train"
+      ],
+      "bilder": {
+        "dent": "🦷",
+        "pomme": "🍎",
+        "train": "🚆"
+      },
+      "forklaring": "Le mot est « dent »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-023",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "scie",
+      "svar": "scie",
+      "val": [
+        "lapin",
+        "scie",
+        "poire"
+      ],
+      "bilder": {
+        "lapin": "🐇",
+        "scie": "🪚",
+        "poire": "🍐"
+      },
+      "forklaring": "Le mot est « scie »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-024",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "tambour",
+      "svar": "tambour",
+      "val": [
+        "chat",
+        "pomme",
+        "tambour"
+      ],
+      "bilder": {
+        "chat": "🐈",
+        "pomme": "🍎",
+        "tambour": "🥁"
+      },
+      "forklaring": "Le mot est « tambour »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-025",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "manteau",
+      "svar": "manteau",
+      "val": [
+        "manteau",
+        "lapin",
+        "poire"
+      ],
+      "bilder": {
+        "manteau": "🧥",
+        "lapin": "🐇",
+        "poire": "🍐"
+      },
+      "forklaring": "Le mot est « manteau »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-026",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "ciseaux",
+      "svar": "ciseaux",
+      "val": [
+        "chat",
+        "ciseaux",
+        "pomme"
+      ],
+      "bilder": {
+        "chat": "🐈",
+        "ciseaux": "✂",
+        "pomme": "🍎"
+      },
+      "forklaring": "Le mot est « ciseaux »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-027",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "papillon",
+      "svar": "papillon",
+      "val": [
+        "train",
+        "pomme",
+        "papillon"
+      ],
+      "bilder": {
+        "train": "🚆",
+        "pomme": "🍎",
+        "papillon": "🦋"
+      },
+      "forklaring": "Le mot est « papillon »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-028",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "renard",
+      "svar": "renard",
+      "val": [
+        "renard",
+        "pomme",
+        "bateau"
+      ],
+      "bilder": {
+        "renard": "🦊",
+        "pomme": "🍎",
+        "bateau": "⛵"
+      },
+      "forklaring": "Le mot est « renard »."
+    },
+    {
+      "id": "S15-FR-lasord-readWord-029",
+      "fraga": "Lis le mot et choisis son image.",
+      "ord": "voiture",
+      "svar": "voiture",
+      "val": [
+        "lapin",
+        "voiture",
+        "pomme"
+      ],
+      "bilder": {
+        "lapin": "🐇",
+        "voiture": "🚗",
+        "pomme": "🍎"
+      },
+      "forklaring": "Le mot est « voiture »."
+    }
+  ],
+  "osakra": [
+    {
+      "ovning": "readWord",
+      "mal": 70,
+      "levererat_i_detta_paket": 29,
+      "kvar_mot_nav_baslinje_utan_tidigare_S15": 41,
+      "orsak": "Endast vardagliga ord med tydliga källbilder och relativt regelbundna franska grafem. Tidigare S15-FR har tio rader med minst två konstaterade fel och räknas inte som verifierat nya. Slutlig unik räkning krävs."
+    },
+    {
+      "problem": "Franska ch, ou, oi, eau, in/on/an, dubbelkonsonanter och stumma slutkonsonanter kräver undervisning i franska grafem; orden ska nivåanpassas. Källbildsvärden är emoji, inte bevis på slutlig gemensam bildvisning. Ingen elev-, TTS- eller modersmålsprovning utförd."
+    }
+  ],
+  "notering": "Fristående komplettering till S15-FR. Original och granskningsrapport orörda. Inga nya medier; Claude kontrollerar före införande."
+}
