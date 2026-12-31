@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "paket": "S15-kontroll",
+  "underlag": {
+    "nav": "1c4398f95652951b2bd878921d2b910d5f723940",
+    "S15_FR": "655f26e6988bf683e064418e3103b3cd8162117f",
+    "S15_ES": "6ae14d3a12096299959013c380305e2896c64bd9",
+    "S15_SR": "220da514b36db43556c9571e0bcd07ca9c434425",
+    "jamfort": [
+      "S4-FR",
+      "S4-ES",
+      "S4-SR",
+      "S14-FR",
+      "S14-ES",
+      "S14-SR",
+      "NAV:S-FR-ovningar.json",
+      "NAV:S-ES-ovningar.json",
+      "NAV:S-SR-ovningar.json"
+    ]
+  },
+  "granskade": 30,
+  "fel": [
+    {
+      "id": "S15-FR-readWord-006",
+      "vad": "ananas förekommer redan i S4-FR eller S14-FR.",
+      "forslag": "Uteslut dubbletten; räkna inte övningen som ny."
+    },
+    {
+      "id": "S15-FR-readWord-009",
+      "vad": "arbre saknas som exakt ord i NAV:s ord_med_bild.",
+      "forslag": "Stoppa tills korrekt befintlig bildnyckel och bildbetydelse verifierats."
+    },
+    {
+      "id": "S15-ES-readWord-001",
+      "vad": "Alla tre svarsord saknas som exakta nycklar i spansk ord_med_bild. Distraktorerna chat/pomme och förklaringen är på franska. Klockslag i flera ord uppfyller inte kravet på kort läsord.",
+      "forslag": "Uteslut raden. Ersätt endast efter NAV:s godkännande med ett kort spanskt ord med befintlig bild och två spanska bildord."
+    },
+    {
+      "id": "S15-ES-readWord-002",
+      "vad": "Alla tre svarsord saknas som exakta nycklar i spansk ord_med_bild. Distraktorerna chat/pomme och förklaringen är på franska. Klockslag i flera ord uppfyller inte kravet på kort läsord.",
+      "forslag": "Uteslut raden. Ersätt endast efter NAV:s godkännande med ett kort spanskt ord med befintlig bild och två spanska bildord."
+    },
+    {
+      "id": "S15-ES-readWord-003",
+      "vad": "Alla tre svarsord saknas som exakta nycklar i spansk ord_med_bild. Distraktorerna chat/pomme och förklaringen är på franska. Klockslag i flera ord uppfyller inte kravet på kort läsord.",
+      "forslag": "Uteslut raden. Ersätt endast efter NAV:s godkännande med ett kort spanskt ord med befintlig bild och två spanska bildord."
+    },
+    {
+      "id": "S15-ES-readWord-004",
+      "vad": "Alla tre svarsord saknas som exakta nycklar i spansk ord_med_bild. Distraktorerna chat/pomme och förklaringen är på franska. Klockslag i flera ord uppfyller inte kravet på kort läsord.",
+      "forslag": "Uteslut raden. Ersätt endast efter NAV:s godkännande med ett kort spanskt ord med befintlig bild och två spanska bildord."
+    },
+    {
+      "id": "S15-ES-readWord-005",
+      "vad": "Alla tre svarsord saknas som exakta nycklar i spansk ord_med_bild. Distraktorerna chat/pomme och förklaringen är på franska. Klockslag i flera ord uppfyller inte kravet på kort läsord.",
+      "forslag": "Uteslut raden. Ersätt endast efter NAV:s godkännande med ett kort spanskt ord med befintlig bild och två spanska bildord."
+    },
+    {
+      "id": "S15-ES-readWord-006",
+      "vad": "Alla tre svarsord saknas som exakta nycklar i spansk ord_med_bild. Distraktorerna chat/pomme och förklaringen är på franska. Klockslag i flera ord uppfyller inte kravet på kort läsord.",
+      "forslag": "Uteslut raden. Ersätt endast efter NAV:s godkännande med ett kort spanskt ord med befintlig bild och två spanska bildord."
+    },
+    {
+      "id": "S15-ES-readWord-007",
+      "vad": "Alla tre svarsord saknas som exakta nycklar i spansk ord_med_bild. Distraktorerna chat/pomme och förklaringen är på franska. Klockslag i flera ord uppfyller inte kravet på kort läsord.",
+      "forslag": "Uteslut raden. Ersätt endast efter NAV:s godkännande med ett kort spanskt ord med befintlig bild och två spanska bildord."
+    },
+    {
+      "id": "S15-ES-readWord-008",
+      "vad": "Alla tre svarsord saknas som exakta nycklar i spansk ord_med_bild. Distraktorerna chat/pomme och förklaringen är på franska. Klockslag i flera ord uppfyller inte kravet på kort läsord.",
+      "forslag": "Uteslut raden. Ersätt endast efter NAV:s godkännande med ett kort spanskt ord med befintlig bild och två spanska bildord."
+    },
+    {
+      "id": "S15-ES-readWord-009",
+      "vad": "Alla tre svarsord saknas som exakta nycklar i spansk ord_med_bild. Distraktorerna chat/pomme och förklaringen är på franska. Klockslag i flera ord uppfyller inte kravet på kort läsord.",
+      "forslag": "Uteslut raden. Ersätt endast efter NAV:s godkännande med ett kort spanskt ord med befintlig bild och två spanska bildord."
+    },
+    {
+      "id": "S15-ES-readWord-010",
+      "vad": "Alla tre svarsord saknas som exakta nycklar i spansk ord_med_bild. Distraktorerna chat/pomme och förklaringen är på franska. Klockslag i flera ord uppfyller inte kravet på kort läsord.",
+      "forslag": "Uteslut raden. Ersätt endast efter NAV:s godkännande med ett kort spanskt ord med befintlig bild och två spanska bildord."
+    },
+    {
+      "id": "S15-SR-readWord-001",
+      "vad": "Distraktorerna chat/pomme saknas i serbisk ord_med_bild; förklaringen är på franska. Svarsordet finns dessutom redan i S4-SR eller S14-SR.",
+      "forslag": "Uteslut dubbletten."
+    },
+    {
+      "id": "S15-SR-readWord-002",
+      "vad": "Distraktorerna chat/pomme saknas i serbisk ord_med_bild; förklaringen är på franska.",
+      "forslag": "Byt distraktorer till verifierade serbiska bildord, exempelvis мачка och зуб där betydelserna är tydligt skilda; skriv förklaringen på serbiska, exempelvis То је реч „…“. Kontrollera kort och ljudenligt ord före godkännande."
+    },
+    {
+      "id": "S15-SR-readWord-003",
+      "vad": "Distraktorerna chat/pomme saknas i serbisk ord_med_bild; förklaringen är på franska.",
+      "forslag": "Byt distraktorer till verifierade serbiska bildord, exempelvis мачка och зуб där betydelserna är tydligt skilda; skriv förklaringen på serbiska, exempelvis То је реч „…“. Kontrollera kort och ljudenligt ord före godkännande."
+    },
+    {
+      "id": "S15-SR-readWord-004",
+      "vad": "Distraktorerna chat/pomme saknas i serbisk ord_med_bild; förklaringen är på franska.",
+      "forslag": "Byt distraktorer till verifierade serbiska bildord, exempelvis мачка och зуб där betydelserna är tydligt skilda; skriv förklaringen på serbiska, exempelvis То је реч „…“. Kontrollera kort och ljudenligt ord före godkännande."
+    },
+    {
+      "id": "S15-SR-readWord-005",
+      "vad": "Distraktorerna chat/pomme saknas i serbisk ord_med_bild; förklaringen är på franska. Svarsordet finns dessutom redan i S4-SR eller S14-SR.",
+      "forslag": "Uteslut dubbletten."
+    },
+    {
+      "id": "S15-SR-readWord-006",
+      "vad": "Distraktorerna chat/pomme saknas i serbisk ord_med_bild; förklaringen är på franska. Svarsordet finns dessutom redan i S4-SR eller S14-SR.",
+      "forslag": "Uteslut dubbletten."
+    },
+    {
+      "id": "S15-SR-readWord-007",
+      "vad": "Distraktorerna chat/pomme saknas i serbisk ord_med_bild; förklaringen är på franska. Svarsordet finns dessutom redan i S4-SR eller S14-SR.",
+      "forslag": "Uteslut dubbletten."
+    },
+    {
+      "id": "S15-SR-readWord-008",
+      "vad": "Distraktorerna chat/pomme saknas i serbisk ord_med_bild; förklaringen är på franska. Svarsordet finns dessutom redan i S4-SR eller S14-SR.",
+      "forslag": "Uteslut dubbletten."
+    },
+    {
+      "id": "S15-SR-readWord-009",
+      "vad": "Distraktorerna chat/pomme saknas i serbisk ord_med_bild; förklaringen är på franska.",
+      "forslag": "Byt distraktorer till verifierade serbiska bildord, exempelvis мачка och зуб där betydelserna är tydligt skilda; skriv förklaringen på serbiska, exempelvis То је реч „…“. Kontrollera kort och ljudenligt ord före godkännande."
+    },
+    {
+      "id": "S15-SR-readWord-010",
+      "vad": "Distraktorerna chat/pomme saknas i serbisk ord_med_bild; förklaringen är på franska.",
+      "forslag": "Byt distraktorer till verifierade serbiska bildord, exempelvis мачка och зуб där betydelserna är tydligt skilda; skriv förklaringen på serbiska, exempelvis То је реч „…“. Kontrollera kort och ljudenligt ord före godkännande."
+    }
+  ],
+  "osakra": [
+    {
+      "vad": "Alla 30 övningar använder samma två distraktorer inom respektive paket. Återstående åtta franska rader är inte slutgodkända; kontrollera korta ljudenliga ord, bildbetydelse och dubbletter mot spelkoden. appareil photo och arc-en-ciel är flerledade/långa, accordéon är långt."
+    },
+    {
+      "vad": "S15 innehåller inga nya stavelseövningar. Enligt NAV:s utgångstal saknas FR 70, ES 81, SR 47 till 500; läsordens nominella målavvikelse efter tio inskickade per språk är FR 60, ES 61, SR 60. Faktiskt godkänt antal är ännu okänt."
+    },
+    {
+      "vad": "Kontrollen av dubbletter här omfattar S4 och S14, inte fullständig spelkod. Inga nya övningar eller godkännanden har skapats."
+    }
+  ],
+  "rekommendation": "Claude stoppar S15 från inläggning tills felen åtgärdats. Detta är en fristående kontrollrapport, inte ersättningspaket; originalen lämnas orörda."
+}
