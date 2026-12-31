@@ -1,0 +1,828 @@
+{
+ "schemaVersion": 1,
+ "paket": "V01",
+ "sprak": "fr-FR",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/V01",
+   "commit": "9a47310561754a80faad0dcdc87f668cef297ee0"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/V01-FR-r2",
+   "commit": "1cb101e6855a2e308f937bc8185d381ce71e319f"
+  }
+ ],
+ "antal": {
+  "rader": 77,
+  "godkanda": 76,
+  "rattadeRader": 8,
+  "underkanda": 1
+ },
+ "godkanda": {
+  "uttryck": [
+   {
+    "id": "hej",
+    "grupp": "polite",
+    "sv": "Hej!",
+    "en": "Hello!",
+    "fr": "Salut !"
+   },
+   {
+    "id": "hej-da",
+    "grupp": "polite",
+    "sv": "Hej då!",
+    "en": "Goodbye!",
+    "fr": "Au revoir !"
+   },
+   {
+    "id": "god-morgon",
+    "grupp": "polite",
+    "sv": "God morgon!",
+    "en": "Good morning!",
+    "fr": "Bonjour !"
+   },
+   {
+    "id": "god-natt",
+    "grupp": "polite",
+    "sv": "God natt!",
+    "en": "Good night!",
+    "fr": "Bonne nuit !"
+   },
+   {
+    "id": "tack",
+    "grupp": "polite",
+    "sv": "Tack!",
+    "en": "Thank you!",
+    "fr": "Merci !"
+   },
+   {
+    "id": "varsagod",
+    "grupp": "polite",
+    "sv": "Varsågod!",
+    "en": "Here you are!",
+    "fr": "Tiens !"
+   },
+   {
+    "id": "forlat",
+    "grupp": "polite",
+    "sv": "Förlåt!",
+    "en": "Sorry!",
+    "fr": "Pardon !"
+   },
+   {
+    "id": "hjalpa-mig",
+    "grupp": "help",
+    "sv": "Kan du hjälpa mig?",
+    "en": "Can you help me?",
+    "fr": "Tu peux m'aider ?"
+   },
+   {
+    "id": "forstar-inte",
+    "grupp": "help",
+    "sv": "Jag förstår inte.",
+    "en": "I don't understand.",
+    "fr": "Je ne comprends pas."
+   },
+   {
+    "id": "hungrig",
+    "grupp": "feel",
+    "sv": "Jag är hungrig.",
+    "en": "I'm hungry.",
+    "fr": "J'ai faim."
+   },
+   {
+    "id": "torstig",
+    "grupp": "feel",
+    "sv": "Jag är törstig.",
+    "en": "I'm thirsty.",
+    "fr": "J'ai soif."
+   },
+   {
+    "id": "trott",
+    "grupp": "feel",
+    "sv": "Jag är trött.",
+    "en": "I'm tired.",
+    "fr": "Je suis fatigué.",
+    "alternativFr": [
+     "Je suis fatiguée."
+    ]
+   },
+   {
+    "id": "ledsen",
+    "grupp": "feel",
+    "sv": "Jag är ledsen.",
+    "en": "I'm sad.",
+    "fr": "Je suis triste."
+   },
+   {
+    "id": "glad",
+    "grupp": "feel",
+    "sv": "Jag är glad.",
+    "en": "I'm happy.",
+    "fr": "Je suis content.",
+    "alternativFr": [
+     "Je suis contente."
+    ]
+   },
+   {
+    "id": "ont-i-magen",
+    "grupp": "help",
+    "sv": "Jag har ont i magen.",
+    "en": "I have a stomach ache.",
+    "fr": "J'ai mal au ventre."
+   },
+   {
+    "id": "fryser",
+    "grupp": "feel",
+    "sv": "Jag fryser.",
+    "en": "I'm cold.",
+    "fr": "J'ai froid."
+   },
+   {
+    "id": "varm",
+    "grupp": "feel",
+    "sv": "Jag är varm.",
+    "en": "I'm hot.",
+    "fr": "J'ai chaud."
+   },
+   {
+    "id": "toaletten",
+    "grupp": "help",
+    "sv": "Jag behöver gå på toaletten.",
+    "en": "I need the toilet.",
+    "fr": "J'ai besoin d'aller aux toilettes."
+   },
+   {
+    "id": "vara-med",
+    "grupp": "play",
+    "sv": "Får jag vara med?",
+    "en": "Can I play too?",
+    "fr": "Je peux jouer aussi ?"
+   },
+   {
+    "id": "vanta",
+    "grupp": "play",
+    "sv": "Vänta på mig!",
+    "en": "Wait for me!",
+    "fr": "Attends-moi !"
+   },
+   {
+    "id": "kom-hit",
+    "grupp": "play",
+    "sv": "Kom hit!",
+    "en": "Come here!",
+    "fr": "Viens ici !"
+   },
+   {
+    "id": "titta",
+    "grupp": "play",
+    "sv": "Titta!",
+    "en": "Look!",
+    "fr": "Regarde !"
+   },
+   {
+    "id": "var-tyst",
+    "grupp": "play",
+    "sv": "Var tyst!",
+    "en": "Be quiet!",
+    "fr": "Silence !"
+   },
+   {
+    "id": "sluta",
+    "grupp": "play",
+    "sv": "Sluta!",
+    "en": "Stop it!",
+    "fr": "Arrête !"
+   },
+   {
+    "id": "grattis",
+    "grupp": "polite",
+    "sv": "Grattis på födelsedagen!",
+    "en": "Happy birthday!",
+    "fr": "Joyeux anniversaire !"
+   },
+   {
+    "id": "smaklig-maltid",
+    "grupp": "polite",
+    "sv": "Smaklig måltid!",
+    "en": "Enjoy your meal!",
+    "fr": "Bon appétit !"
+   },
+   {
+    "id": "jag-vet",
+    "grupp": "play",
+    "sv": "Jag kan!",
+    "en": "I can do it!",
+    "fr": "Je peux le faire !"
+   },
+   {
+    "id": "vill-inte",
+    "grupp": "polite",
+    "sv": "Nej tack.",
+    "en": "No, thank you.",
+    "fr": "Non, merci."
+   },
+   {
+    "id": "ja-tack",
+    "grupp": "polite",
+    "sv": "Ja, tack.",
+    "en": "Yes, please.",
+    "fr": "Oui, s'il te plaît."
+   },
+   {
+    "id": "bra-jobbat",
+    "grupp": "play",
+    "sv": "Bra jobbat!",
+    "en": "Well done!",
+    "fr": "Bravo !"
+   },
+   {
+    "id": "vad-heter-du",
+    "grupp": "polite",
+    "sv": "Vad heter du?",
+    "en": "What's your name?",
+    "fr": "Comment tu t'appelles ?"
+   },
+   {
+    "id": "hur-mar-du",
+    "grupp": "feel",
+    "sv": "Hur mår du?",
+    "en": "How are you?",
+    "fr": "Comment ça va ?"
+   },
+   {
+    "id": "mar-bra",
+    "grupp": "feel",
+    "sv": "Jag mår bra.",
+    "en": "I'm fine.",
+    "fr": "Je vais bien."
+   },
+   {
+    "id": "valkommen",
+    "grupp": "polite",
+    "sv": "Välkommen!",
+    "en": "Welcome!",
+    "fr": "Bienvenue !"
+   },
+   {
+    "id": "ses-i-morgon",
+    "grupp": "polite",
+    "sv": "Vi ses i morgon!",
+    "en": "See you tomorrow!",
+    "fr": "À demain !"
+   },
+   {
+    "id": "fa-vatten",
+    "grupp": "help",
+    "sv": "Kan jag få vatten?",
+    "en": "Can I have some water?",
+    "fr": "Je peux avoir de l'eau ?"
+   },
+   {
+    "id": "saga-igen",
+    "grupp": "help",
+    "sv": "Kan du säga det igen?",
+    "en": "Can you say that again?",
+    "fr": "Tu peux le redire ?"
+   },
+   {
+    "id": "prata-langsammare",
+    "grupp": "help",
+    "sv": "Prata långsammare, tack.",
+    "en": "Please speak more slowly.",
+    "fr": "Parle plus lentement, s'il te plaît."
+   },
+   {
+    "id": "vet-inte",
+    "grupp": "feel",
+    "sv": "Jag vet inte.",
+    "en": "I don't know.",
+    "fr": "Je ne sais pas."
+   },
+   {
+    "id": "var-ar-min-vaska",
+    "grupp": "help",
+    "sv": "Var är min väska?",
+    "en": "Where's my bag?",
+    "fr": "Où est mon sac ?"
+   },
+   {
+    "id": "gor-ont",
+    "grupp": "feel",
+    "sv": "Det gör ont.",
+    "en": "It hurts.",
+    "fr": "Ça fait mal."
+   },
+   {
+    "id": "radd",
+    "grupp": "feel",
+    "sv": "Jag är rädd.",
+    "en": "I'm scared.",
+    "fr": "J'ai peur."
+   },
+   {
+    "id": "arg",
+    "grupp": "feel",
+    "sv": "Jag är arg.",
+    "en": "I'm angry.",
+    "fr": "Je suis en colère."
+   },
+   {
+    "id": "klar",
+    "grupp": "play",
+    "sv": "Jag är klar.",
+    "en": "I've finished.",
+    "fr": "J'ai fini."
+   },
+   {
+    "id": "tycker-om-det",
+    "grupp": "feel",
+    "sv": "Jag tycker om det.",
+    "en": "I like it.",
+    "fr": "Ça me plaît."
+   },
+   {
+    "id": "ska-vi-leka",
+    "grupp": "play",
+    "sv": "Ska vi leka?",
+    "en": "Shall we play?",
+    "fr": "On joue ?"
+   },
+   {
+    "id": "min-tur",
+    "grupp": "play",
+    "sv": "Det är min tur.",
+    "en": "It's my turn.",
+    "fr": "C'est mon tour."
+   },
+   {
+    "id": "din-tur",
+    "grupp": "play",
+    "sv": "Det är din tur.",
+    "en": "It's your turn.",
+    "fr": "C'est ton tour."
+   },
+   {
+    "id": "var-forsiktig",
+    "grupp": "play",
+    "sv": "Var försiktig!",
+    "en": "Be careful!",
+    "fr": "Fais attention !"
+   },
+   {
+    "id": "ingen-fara",
+    "grupp": "polite",
+    "sv": "Ingen fara!",
+    "en": "Don't worry!",
+    "fr": "Ne t'inquiète pas !"
+   }
+  ],
+  "forklaringsrutor": [
+   {
+    "ordklass": "substantiv",
+    "fr": {
+     "rubrik": "Les noms",
+     "text": "Un nom désigne une personne, un animal, une chose, un lieu ou un sentiment.",
+     "exempel": [
+      "ballon",
+      "chat",
+      "maîtresse",
+      "école",
+      "joie"
+     ],
+     "knep": "Essaie de mettre « un » ou « une » devant le mot. Cela marche souvent."
+    }
+   },
+   {
+    "ordklass": "adjektiv",
+    "fr": {
+     "rubrik": "Les adjectifs",
+     "text": "Un adjectif dit comment est une personne ou une chose.",
+     "exempel": [
+      "un ballon rouge",
+      "un grand chien",
+      "une enfant joyeuse"
+     ],
+     "knep": "Demande-toi : de quelle couleur est le ballon ? Comment est le chien ?"
+    }
+   },
+   {
+    "ordklass": "verb",
+    "fr": {
+     "rubrik": "Les verbes",
+     "text": "Un verbe dit ce que quelqu'un fait, ce qui se passe ou comment quelqu'un est.",
+     "exempel": [
+      "courir",
+      "dormir",
+      "pleuvoir"
+     ],
+     "knep": "Mets « je » devant et écoute la fin du mot : courir, je cours."
+    }
+   },
+   {
+    "ordklass": "adverb",
+    "fr": {
+     "rubrik": "Les adverbes",
+     "text": "Un adverbe indique souvent comment, quand ou où quelque chose se passe.",
+     "exempel": [
+      "Elle court vite.",
+      "Nous arrivons demain.",
+      "Le chat est ici."
+     ],
+     "knep": "Demande-toi : comment ? Quand ? Où ?"
+    }
+   },
+   {
+    "ordklass": "preposition",
+    "fr": {
+     "rubrik": "Les prépositions",
+     "text": "Une préposition est un mot qui indique souvent où se trouve quelque chose.",
+     "exempel": [
+      "sur la table",
+      "sous la chaise",
+      "dans le sac"
+     ],
+     "knep": "Imagine un chat et une boîte. Le chat peut être dans la boîte ou sur la boîte."
+    }
+   },
+   {
+    "ordklass": "pronoun",
+    "fr": {
+     "rubrik": "Les pronoms",
+     "text": "Un pronom désigne une personne ou une chose sans dire son nom.",
+     "exempel": [
+      "je",
+      "tu",
+      "nous",
+      "Léa lit. Elle sourit."
+     ],
+     "knep": "Remplace « Léa » par « elle »."
+    }
+   },
+   {
+    "ordklass": "conjunction",
+    "fr": {
+     "rubrik": "Les conjonctions",
+     "text": "Une conjonction relie des mots ou des parties de phrase.",
+     "exempel": [
+      "chat et chien",
+      "thé ou eau",
+      "petit mais fort"
+     ],
+     "knep": "Pense à de la colle qui relie les mots."
+    }
+   },
+   {
+    "ordklass": "subjunction",
+    "fr": {
+     "rubrik": "Les conjonctions de subordination",
+     "text": "Certains mots introduisent une partie de phrase qui dit pourquoi ou quand quelque chose arrive.",
+     "exempel": [
+      "Je reste dedans parce qu'il pleut.",
+      "Nous mangeons quand tu arrives."
+     ],
+     "knep": "Pourquoi est-ce que je reste dedans ? Parce qu'il pleut."
+    }
+   },
+   {
+    "ordklass": "numeral",
+    "fr": {
+     "rubrik": "Les mots qui disent les nombres",
+     "text": "Ces mots disent combien il y en a ou à quelle place on se trouve.",
+     "exempel": [
+      "deux",
+      "sept",
+      "premier",
+      "troisième"
+     ],
+     "knep": "Écris le nombre en lettres plutôt qu'en chiffres."
+    }
+   },
+   {
+    "ordklass": "interjection",
+    "fr": {
+     "rubrik": "Les interjections",
+     "text": "Une interjection est une petite exclamation ou un mot pour saluer.",
+     "exempel": [
+      "Oh !",
+      "Aïe !",
+      "Hourra !",
+      "Salut !"
+     ],
+     "knep": "Tu peux dire ce mot tout seul."
+    }
+   },
+   {
+    "ordklass": "determiner",
+    "fr": {
+     "rubrik": "Les déterminants",
+     "text": "Un déterminant accompagne un nom et aide à préciser de qui ou de quoi on parle.",
+     "exempel": [
+      "ce livre",
+      "mon ballon",
+      "des pommes"
+     ],
+     "knep": "Demande-toi : lequel ? À qui ? Combien ?"
+    }
+   },
+   {
+    "ordklass": "tempus",
+    "fr": {
+     "rubrik": "Les temps des verbes",
+     "text": "Le temps du verbe indique si quelque chose se passe maintenant, avant ou plus tard.",
+     "exempel": [
+      "Je joue aujourd'hui.",
+      "J'ai joué hier.",
+      "Je jouerai demain."
+     ],
+     "knep": "Compare « joue », « ai joué » et « jouerai »."
+    }
+   },
+   {
+    "ordklass": "särskrivning",
+    "fr": {
+     "rubrik": "Les mots composés",
+     "text": "Un mot composé se forme de plusieurs mots. Ils ne s'écrivent pas toujours de la même façon.",
+     "exempel": [
+      "portefeuille",
+      "chou-fleur",
+      "pomme de terre"
+     ],
+     "knep": "Observe les espaces et les petits traits de chaque exemple."
+    }
+   },
+   {
+    "ordklass": "open compound",
+    "fr": {
+     "rubrik": "Les mots composés avec espaces",
+     "text": "Certains mots composés contiennent plusieurs mots séparés par des espaces.",
+     "exempel": [
+      "pomme de terre",
+      "salle de bains",
+      "brosse à dents"
+     ],
+     "knep": "Lis tous les mots ensemble pour comprendre ce qu'ils désignent."
+    }
+   },
+   {
+    "ordklass": "hyphenated compound",
+    "fr": {
+     "rubrik": "Les mots avec un trait d'union",
+     "text": "Certains mots sont composés de parties reliées par un trait d'union.",
+     "exempel": [
+      "chou-fleur",
+      "grand-mère",
+      "arc-en-ciel"
+     ],
+     "knep": "Repère les petits traits qui relient les parties."
+    }
+   },
+   {
+    "ordklass": "closed compound",
+    "fr": {
+     "rubrik": "Les mots composés soudés",
+     "text": "Certains mots composés s'écrivent en un seul mot, sans espace.",
+     "exempel": [
+      "porte + feuille = portefeuille",
+      "porte + manteau = portemanteau"
+     ],
+     "knep": "Cherche les deux parties de chaque mot."
+    }
+   },
+   {
+    "ordklass": "rhyme",
+    "fr": {
+     "rubrik": "Trouve les rimes",
+     "text": "Deux mots riment quand on entend les mêmes sons à la fin.",
+     "exempel": [
+      "chat – rat",
+      "roue – joue",
+      "bateau – château"
+     ],
+     "knep": "Dis les mots à voix haute. Écoute les sons de la fin."
+    }
+   },
+   {
+    "ordklass": "syllables",
+    "fr": {
+     "rubrik": "Frappe les syllabes",
+     "text": "Tu peux entendre des syllabes quand tu dis un mot. Frappe une fois pour chaque syllabe.",
+     "exempel": [
+      "rat (1)",
+      "la-pin (2)",
+      "é-lé-phant (3)"
+     ],
+     "knep": "Dis « lapin » lentement. Frappe une fois sur « la » et une fois sur « pin ». Compte les syllabes que tu entends."
+    }
+   },
+   {
+    "ordklass": "compounds",
+    "fr": {
+     "rubrik": "Assemble les mots",
+     "text": "Tu peux parfois réunir deux mots pour en former un nouveau.",
+     "exempel": [
+      "chou + fleur = chou-fleur",
+      "porte + manteau = portemanteau"
+     ],
+     "knep": "Dis « porte », puis « manteau ». Maintenant, dis le mot entier."
+    }
+   },
+   {
+    "ordklass": "removePart",
+    "fr": {
+     "rubrik": "Enlève une partie",
+     "text": "Ces mots ont deux parties. Enlève la partie demandée et dis ce qui reste.",
+     "exempel": [
+      "chou-fleur sans chou = fleur",
+      "portemanteau sans porte = manteau"
+     ],
+     "knep": "Dis « chou-fleur ». Enlève « chou ». Quel mot reste-t-il ?"
+    }
+   },
+   {
+    "ordklass": "onset",
+    "fr": {
+     "rubrik": "Le premier son",
+     "text": "Le premier son est celui que tu entends au tout début du mot.",
+     "exempel": [
+      "chat – chou",
+      "quatre – carotte"
+     ],
+     "knep": "Écoute les sons, pas le nom des lettres. Quatre et carotte commencent par le même son."
+    }
+   },
+   {
+    "ordklass": "oddOnset",
+    "fr": {
+     "rubrik": "Quel mot commence autrement ?",
+     "text": "Deux mots commencent par le même son. Un mot commence par un autre son.",
+     "exempel": [
+      "moto, mouton, lapin : lapin commence autrement.",
+      "chat, chou, lapin : lapin commence autrement."
+     ],
+     "knep": "Dis chaque mot lentement. Écoute son premier son."
+    }
+   },
+   {
+    "ordklass": "ending",
+    "fr": {
+     "rubrik": "Le dernier son",
+     "text": "Le dernier son est celui que tu entends à la toute fin du mot.",
+     "exempel": [
+      "lac – sac",
+      "chat – rat"
+     ],
+     "knep": "Écoute la fin du mot, même si une lettre écrite ne se prononce pas."
+    }
+   },
+   {
+    "ordklass": "phonemes",
+    "fr": {
+     "rubrik": "Assemble les sons",
+     "text": "Les mots sont faits de sons. Mets les sons bout à bout pour entendre un mot.",
+     "exempel": [
+      "m – a – l = mal",
+      "f – i – l = fil"
+     ],
+     "knep": "Dis les sons, pas le nom des lettres. Rapproche les sons jusqu'à entendre le mot."
+    }
+   },
+   {
+    "ordklass": "commonExpressions",
+    "fr": {
+     "rubrik": "Les expressions courantes",
+     "text": "Ce sont des mots ou des phrases que nous utilisons souvent pour parler ensemble.",
+     "exempel": [
+      "Salut !",
+      "Bonne nuit !",
+      "Merci !"
+     ],
+     "knep": "Apprends l'expression entière. Pense au moment où tu pourrais la dire."
+    }
+   },
+   {
+    "ordklass": "ordinals",
+    "fr": {
+     "rubrik": "Les nombres ordinaux",
+     "text": "Un nombre ordinal indique la place dans une file ou dans une liste.",
+     "exempel": [
+      "premier",
+      "deuxième",
+      "troisième"
+     ],
+     "knep": "Imagine une file. Qui est premier ? Qui est deuxième ?"
+    }
+   }
+  ]
+ },
+ "rattade": [
+  {
+   "id": "hur-mar-du",
+   "falt": "fr",
+   "fore": "Comment vas-tu ?",
+   "efter": "Comment ça va ?",
+   "skal": "Så säger barn. Hör ihop med svaret « Je vais bien. »"
+  },
+  {
+   "id": "ruta:verb",
+   "falt": "knep",
+   "fore": "Essaie de changer le mot avec « je » : courir, je cours.",
+   "efter": "Mets « je » devant et écoute la fin du mot : courir, je cours.",
+   "skal": "« changer le mot avec je » är oklart för ett barn."
+  },
+  {
+   "id": "ruta:open compound",
+   "falt": "exempel",
+   "fore": [
+    "pomme de terre",
+    "salle de bains",
+    "arc de triomphe"
+   ],
+   "efter": [
+    "pomme de terre",
+    "salle de bains",
+    "brosse à dents"
+   ],
+   "skal": "arc de triomphe är för svårt för 7–9 år."
+  },
+  {
+   "id": "ruta:hyphenated compound",
+   "falt": "exempel",
+   "fore": [
+    "chou-fleur",
+    "porte-monnaie",
+    "arc-en-ciel"
+   ],
+   "efter": [
+    "chou-fleur",
+    "grand-mère",
+    "arc-en-ciel"
+   ],
+   "skal": "porte-monnaie får också skrivas ihop (portemonnaie) och passar därför inte som exempel på bindestreck."
+  },
+  {
+   "id": "ruta:syllables",
+   "falt": "knep",
+   "fore": "Dis la-pin lentement. Frappe une fois sur la et une fois sur pin. Compte les syllabes que tu entends.",
+   "efter": "Dis « lapin » lentement. Frappe une fois sur « la » et une fois sur « pin ». Compte les syllabes que tu entends.",
+   "skal": "Citattecken saknades, så att « sur la » och « sur pin » lästes fel."
+  },
+  {
+   "id": "ruta:compounds",
+   "falt": "knep",
+   "fore": "Dis porte puis manteau. Maintenant dis le mot entier.",
+   "efter": "Dis « porte », puis « manteau ». Maintenant, dis le mot entier.",
+   "skal": "Citattecken saknades."
+  },
+  {
+   "id": "ruta:removePart",
+   "falt": "text",
+   "fore": "Ces mots ont deux parties. Enlève celle que l'on te donne et dis ce qui reste.",
+   "efter": "Ces mots ont deux parties. Enlève la partie demandée et dis ce qui reste.",
+   "skal": "« celle que l’on te donne » är oklart."
+  },
+  {
+   "id": "ruta:removePart",
+   "falt": "knep",
+   "fore": "Dis chou-fleur. Enlève chou. Quel mot reste-t-il ?",
+   "efter": "Dis « chou-fleur ». Enlève « chou ». Quel mot reste-t-il ?",
+   "skal": "Citattecken saknades."
+  },
+  {
+   "id": "ruta:phonemes",
+   "falt": "exempel",
+   "fore": [
+    "s – a – k = sac",
+    "m – u – r = mur"
+   ],
+   "efter": [
+    "m – a – l = mal",
+    "f – i – l = fil"
+   ],
+   "skal": "Från -r2: bokstaven och ljudet är samma i alla tre ljuden."
+  }
+ ],
+ "underkanda": [
+  {
+   "id": "ruta:particle",
+   "fr": {
+    "rubrik": "Les petits mots qui accompagnent un verbe",
+    "text": "Certains petits mots changent le sens du verbe ou de la phrase.",
+    "exempel": [
+     "Je joue.",
+     "Je ne joue pas.",
+     "Je vais jouer."
+    ],
+    "knep": "Compare les deux premières phrases. Les mots « ne » et « pas » changent le sens."
+   },
+   "skal": "Franskan har inga partikelverb. Rutan blandar nekande ord (ne … pas) och framtid (je vais jouer), som inte är samma sak. Visa inte rutan på franska."
+  }
+ ],
+ "fraga": [
+  "« Tiens ! » för Varsågod! är rätt till en kompis. Till en vuxen säger man « Tenez ! ». Räcker « Tiens ! »?",
+  "« Je peux le faire ! » för Jag kan! Låter « Je sais le faire ! » mer naturligt för ett barn?"
+ ],
+ "anmarkning": "Alla apostrofer är raka ('), som i M-paketen. Före ! ? och : står vanligt mellanslag. I spelet ska det vara ett fast mellanslag, så att tecknet inte hamnar ensamt på nästa rad."
+}

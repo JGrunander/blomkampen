@@ -73,6 +73,12 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 6. **Högst 14 ord och bara ord som ett barn på 7 år kan.** Fel: `très riche en eau`, `assaisonner`.
 7. **Svaret ska vara ett ord som barn säger.** PETIT PAIN SUCRÉ är underkänt. **En förklaring är inte ett ord:** FILS DU FRÈRE och MÈRE DE LA GRAND-MÈRE MATERNELLE är underkända. Välj det vardagliga ordet: MARRON, inte BRUN. Finns inget sådant ord: skriv det under `osakra`.
 
+**Tre regler till, efter granskningen av de franska övningarna (1 januari). Gäller alla språk och alla nya övningar:**
+
+8. **Räkna felsvaren innan du lämnar.** Inget ord får vara felsvar fler än 8 gånger i samma övning, räknat över alla paket. Fel: `chat` stod som felsvar i nästan varje rad i S14, och `guitare` i S11. Det var orsaken till de flesta av de 1105 rättelserna.
+9. **Säg ordet högt. Titta inte på bokstaven.** Fel: `aubergine` och `autoroute` som ord på /a/ (de börjar på /o/), `aigle` i par med `abeille`, `girafe` i par med `gare`, `pieuvre` som ord på /v/. Felsvaret ska också låta tydligt annorlunda: inte b mot p, s mot ch eller é mot è.
+10. **Bilden ska visa just det ordet, och ordet får inte redan finnas i ett äldre paket.** Fel: 🌼 för BOURGEON, 🧶 för FIL, 🥬 för både CHOU och RADIS. Åtta av tio rader i S17 bokstav fanns redan.
+
 Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt när det är klart. Är ett paket redan påbörjat: gör klart det först.
 
 **Ny ordning 31 december kl. 21 (Joakim: maxa ChatGPT före den 5 januari). Den här tabellen gäller före allt annat i filen.** Alla äldre paket är lämnade: A, D, E, F, G, I, J, K, M, S1–S17, T01–T23, U, V, W01–W16 och X. Gör inte om dem.
@@ -106,7 +112,7 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 
 **R4, skriv om de utpekade raderna.** Underlag: `docs/blomkampen/paket/`: `R4-FR-W01`–`03`, `R4-ES-M01`–`08`, `R4-ES-W01`–`03`, `R4-SR-M01`–`07`, `R4-SR-W01`–`03`. Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
 
-**LJ, lös ljudövningarna utan facit.** Ett paket per språk och övning: `LJ-FR-rim`, `LJ-FR-forsta`, `LJ-FR-sista` och samma för `ES` och `SR`. Ta övningarna i S2, S3, S7, S8, S10–S12 och S16 för språket. Titta bara på frågan och valen. Skriv för varje övning: `paket`, `id`, uttalet av **alla** ord i IPA, vilka val som är rätt efter ljudet och till sist om det stämmer med `svar`. Är två val rätt eller inget: skriv det. **Byt också felsvar som upprepas.** Claude har räknat: `авион` är felsvar i 143 av 402 övningar, `abeille` i 95 av 391 och `лав` i 119 av 378. Då lär sig barnet att det ordet alltid är fel. Inget ord får vara felsvar fler än 8 gånger i samma övning. Skriv nya felsvar i `nyaVal`, med bild som finns. Lämna `docs/content-review/drafts/es-fr-sr/<paket>.json` på `drafts/content/es-fr-sr/<paket>`.
+**LJ, lös ljudövningarna utan facit.** Ett paket per språk och övning: `LJ-FR-rim`, `LJ-FR-forsta`, `LJ-FR-sista` och samma för `ES` och `SR`. **Nytt 1 januari:** franskans felsvar är redan utbytta. Ta de franska övningarna ur `docs/blomkampen/granskat/S2-FR.json` till `S16-sista-FR.json` (under `godkanda`), inte ur de gamla paketen, och skriv inga `nyaVal` på franska. Ta övningarna i S2, S3, S7, S8, S10–S12 och S16 för språket. Titta bara på frågan och valen. Skriv för varje övning: `paket`, `id`, uttalet av **alla** ord i IPA, vilka val som är rätt efter ljudet och till sist om det stämmer med `svar`. Är två val rätt eller inget: skriv det. **Byt också felsvar som upprepas.** Claude har räknat: `авион` är felsvar i 143 av 402 övningar, `abeille` i 95 av 391 och `лав` i 119 av 378. Då lär sig barnet att det ordet alltid är fel. Inget ord får vara felsvar fler än 8 gånger i samma övning. Skriv nya felsvar i `nyaVal`, med bild som finns. Lämna `docs/content-review/drafts/es-fr-sr/<paket>.json` på `drafts/content/es-fr-sr/<paket>`.
 
 **BL1.** Flest övningar saknas för att ordet inte har någon bild. Lista 100 vanliga, korta ord utan bild i bildbanken. För varje: motivet på svenska, ordet på de fem språken och vilka övningar det ger (rim, första ljud, sista ljud, stavelser, läs ordet). Mest nytta först. Lämna på `drafts/content/es-fr-sr/BL1`. Claude lägger de bästa i bildlistan.
 
@@ -628,6 +634,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | Språk | Granskade paket | Godkända rader | Varav rättade | Underkända |
 |---|---|---:|---:|---:|
 | Franska | M01–M19, alla ord och ledtrådar | 738 | 374 | 8 |
+| Franska | V01–V02 och S1–S17, uttryck, nybörjare och alla övningar | 2936 | 1105 | 68 |
 | Spanska | – | 0 | 0 | 0 |
 | Serbiska | – | 0 | 0 | 0 |
 
@@ -655,28 +662,28 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | V01 | 50 vanliga uttryck och förklaringsrutorna (O01 och O02) | 3 språk | ☑ | ☐ |
 | V02 | Blomkampen för nybörjare: spegla N01–N06 (svenska och engelska), ord, lätta ledtrådar och svarsval | 3 språk | ☑ | ☐ |
 | S1-ES | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☐ |
-| S1-FR | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☐ |
+| S1-FR | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☑ |
 | S1-SR | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☐ |
 | S2-ES | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☐ |
-| S2-FR | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☐ |
+| S2-FR | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☑ |
 | S2-SR | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☐ |
 | S3-ES | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☐ |
-| S3-FR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☐ |
+| S3-FR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☑ |
 | S3-SR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☐ |
 | S4-ES | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☐ |
-| S4-FR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☐ |
+| S4-FR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☑ |
 | S4-SR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☐ |
 | S5-ES | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
-| S5-FR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
+| S5-FR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☑ |
 | S5-SR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
 | S6-ES | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☐ |
-| S6-FR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☐ |
+| S6-FR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☑ |
 | S6-SR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☐ |
 | S7-ES | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☐ |
-| S7-FR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☐ |
+| S7-FR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☑ |
 | S7-SR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☐ |
 | S8-ES | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
-| S8-FR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
+| S8-FR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☑ |
 | S8-SR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
 | G-ES01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-ES02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
