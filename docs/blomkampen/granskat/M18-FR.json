@@ -1,0 +1,937 @@
+{
+  "schemaVersion": 1,
+  "paket": "M18",
+  "sprak": "fr-FR",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/M18",
+      "commit": "72f1e39fc488571cd8276abbdf2e060567966f85"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/M18-FR-r2",
+      "commit": "a1d97f5ab753e63a3505ece77fb3e393604e238b"
+    }
+  ],
+  "antal": {
+    "rader": 40,
+    "godkanda": 39,
+    "rattadeRader": 24,
+    "rattadeFalt": 29,
+    "underkanda": 1,
+    "r2Rattelser": 12
+  },
+  "godkanda": [
+    {
+      "conceptId": "legacy.sv.0148",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0148",
+        "ord": "nuage",
+        "artikel": "le",
+        "godkanda": [
+          "NUAGE"
+        ],
+        "hint": "Grosse forme blanche ou grise, faite de toutes petites gouttes d'eau.",
+        "vagueHint": "Il se déplace dans le ciel et peut cacher le soleil.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0149",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0149",
+        "ord": "herbe",
+        "artikel": "l’",
+        "godkanda": [
+          "HERBE"
+        ],
+        "hint": "Petites plantes vertes aux feuilles fines qui couvrent le sol.",
+        "vagueHint": "Après la tonte, de petits brins verts restent collés sous tes chaussures.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0150",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0150",
+        "ord": "sable",
+        "artikel": "le",
+        "godkanda": [
+          "SABLE"
+        ],
+        "hint": "Tout petits grains que l'on trouve à la plage.",
+        "vagueHint": "Quand il est mouillé, tu peux en faire un château.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0151",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0151",
+        "ord": "pierre",
+        "artikel": "la",
+        "godkanda": [
+          "PIERRE"
+        ],
+        "hint": "Morceau dur de roche que tu peux trouver par terre.",
+        "vagueHint": "Si elle est plate, tu peux la faire rebondir sur l'eau.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0152",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0152",
+        "ord": "feuille",
+        "artikel": "la",
+        "godkanda": [
+          "FEUILLE"
+        ],
+        "hint": "Partie souvent verte et plate qui pousse sur une branche.",
+        "vagueHint": "Elle peut changer de couleur en automne et craquer une fois sèche.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0153",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0153",
+        "ord": "glace",
+        "artikel": "la",
+        "godkanda": [
+          "GLACE"
+        ],
+        "hint": "Eau devenue solide sous l'effet du froid.",
+        "vagueHint": "Dans ton verre, le petit cube froid fond peu à peu.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0154",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0154",
+        "ord": "mer",
+        "artikel": "la",
+        "godkanda": [
+          "MER"
+        ],
+        "hint": "Une très grande étendue d'eau salée.",
+        "vagueHint": "Depuis la côte, tu vois un bateau disparaître au loin.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0155",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0155",
+        "ord": "montagne",
+        "artikel": "la",
+        "godkanda": [
+          "MONTAGNE"
+        ],
+        "hint": "Grande hauteur naturelle, souvent avec des pentes rocheuses.",
+        "vagueHint": "Les randonneurs marchent longtemps pour arriver à son sommet.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.forest",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.forest.fr",
+        "ord": "forêt",
+        "artikel": "la",
+        "godkanda": [
+          "FORÊT"
+        ],
+        "hint": "Grand endroit où poussent beaucoup d'arbres.",
+        "vagueHint": "En sortie, la classe suit un sentier sous un toit de branches.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.flower",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.flower.fr",
+        "ord": "fleur",
+        "artikel": "la",
+        "godkanda": [
+          "FLEUR"
+        ],
+        "hint": "Partie d'une plante qui porte souvent des pétales colorés.",
+        "vagueHint": "Tu peux en cueillir plusieurs et les mettre dans un vase.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0158",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0158",
+        "ord": "terre",
+        "artikel": "la",
+        "godkanda": [
+          "TERRE"
+        ],
+        "hint": "Matière du sol dans laquelle poussent les plantes.",
+        "vagueHint": "Quand tu jardines, il t'en reste sous les ongles.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0159",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0159",
+        "ord": "ciel",
+        "artikel": "le",
+        "godkanda": [
+          "CIEL"
+        ],
+        "hint": "Ce que tu vois au-dessus de toi, avec les nuages et les étoiles.",
+        "vagueHint": "Tu lèves les yeux pour suivre un cerf-volant très haut.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0160",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0160",
+        "ord": "plage",
+        "artikel": "la",
+        "godkanda": [
+          "PLAGE"
+        ],
+        "hint": "Bord de mer ou de lac couvert de sable ou de galets.",
+        "vagueHint": "Tu étales ta serviette près des vagues avant de te baigner.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.river",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.river.fr",
+        "ord": "rivière",
+        "artikel": "la",
+        "godkanda": [
+          "RIVIÈRE"
+        ],
+        "hint": "Eau douce qui coule à travers la campagne.",
+        "vagueHint": "Depuis un pont, tu vois l'eau passer sans arrêt sous tes pieds.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0162",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0162",
+        "ord": "lac",
+        "artikel": "le",
+        "godkanda": [
+          "LAC"
+        ],
+        "hint": "Grande étendue d'eau entourée de terres.",
+        "vagueHint": "Sur une carte, c'est une tache bleue que tu peux traverser en barque.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0163",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0163",
+        "ord": "fleuve",
+        "artikel": "le",
+        "godkanda": [
+          "FLEUVE"
+        ],
+        "hint": "Très grande rivière qui va jusqu'à la mer.",
+        "vagueHint": "La Seine, qui passe à Paris, en est un.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0164",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0164",
+        "ord": "prairie",
+        "artikel": "la",
+        "godkanda": [
+          "PRAIRIE"
+        ],
+        "hint": "Terrain couvert d'herbes et parfois de fleurs sauvages.",
+        "vagueHint": "Tu peux y observer des papillons parmi les hautes tiges.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0165",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0165",
+        "ord": "brouillard",
+        "artikel": "le",
+        "godkanda": [
+          "BROUILLARD"
+        ],
+        "hint": "De minuscules gouttes d'eau dans l'air qui t'empêchent de voir loin.",
+        "vagueHint": "Tu dois t'approcher pour voir la maison voisine.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0166",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0166",
+        "ord": "tonnerre",
+        "artikel": "le",
+        "godkanda": [
+          "TONNERRE"
+        ],
+        "hint": "Bruit puissant que l'on entend pendant un orage.",
+        "vagueHint": "Le ciel s'illumine et, quelques instants plus tard, tu entends un grondement.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0167",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0167",
+        "ord": "éclair",
+        "artikel": "l’",
+        "godkanda": [
+          "ÉCLAIR"
+        ],
+        "hint": "Lumière très vive et brève dans le ciel pendant un orage.",
+        "vagueHint": "Les nuages sombres deviennent clairs un instant, puis on entend gronder.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0168",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0168",
+        "ord": "arc-en-ciel",
+        "artikel": "l’",
+        "godkanda": [
+          "ARC-EN-CIEL"
+        ],
+        "hint": "Grande courbe de plusieurs couleurs qui apparaît parfois après la pluie.",
+        "vagueHint": "On dit qu'un trésor est caché à son pied.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.star",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "core.star.fr",
+        "ord": "étoile",
+        "artikel": "l’",
+        "godkanda": [
+          "ÉTOILE"
+        ],
+        "hint": "Une grosse boule très chaude dans l'espace qui brille toute seule.",
+        "vagueHint": "La nuit, tu peux faire un vœu quand tu en vois une filer.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0170",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0170",
+        "ord": "volcan",
+        "artikel": "le",
+        "godkanda": [
+          "VOLCAN"
+        ],
+        "hint": "Une montagne avec une ouverture par laquelle de la roche fondue peut sortir.",
+        "vagueHint": "Quand il se réveille, de la fumée et de la lave en sortent.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0171",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0171",
+        "ord": "désert",
+        "artikel": "le",
+        "godkanda": [
+          "DÉSERT"
+        ],
+        "hint": "Région très sèche où la pluie est rare.",
+        "vagueHint": "Si tu voyages là-bas, tu dois prévoir où trouver de l'eau.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0172",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0172",
+        "ord": "cascade",
+        "artikel": "la",
+        "godkanda": [
+          "CASCADE"
+        ],
+        "hint": "De l'eau qui tombe de haut au bord d'un rocher.",
+        "vagueHint": "Tu entends un grondement avant de voir un rideau blanc entre les rochers.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0173",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0173",
+        "ord": "glacier",
+        "artikel": "le",
+        "godkanda": [
+          "GLACIER"
+        ],
+        "hint": "Énorme masse d'eau gelée qui avance très lentement sur une montagne.",
+        "vagueHint": "Les alpinistes font attention à ses grandes fissures.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0174",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0174",
+        "ord": "récif de corail",
+        "artikel": "le",
+        "godkanda": [
+          "RÉCIF DE CORAIL",
+          "RÉCIF CORALLIEN"
+        ],
+        "hint": "Une structure dure sous la mer, construite par de très petits animaux.",
+        "vagueHint": "Des poissons colorés se cachent parmi ses branches.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0175",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0175",
+        "ord": "jungle",
+        "artikel": "la",
+        "godkanda": [
+          "JUNGLE"
+        ],
+        "hint": "Forêt où les plantes poussent très serrées, dans la chaleur et l'humidité.",
+        "vagueHint": "Des singes s'y balancent de liane en liane.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0176",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0176",
+        "ord": "falaise",
+        "artikel": "la",
+        "godkanda": [
+          "FALAISE"
+        ],
+        "hint": "Mur de pierre très haut et très raide, dans la nature.",
+        "vagueHint": "Il ne faut pas s'approcher du bord, car les vagues sont loin en bas.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0177",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0177",
+        "ord": "grotte",
+        "artikel": "la",
+        "godkanda": [
+          "GROTTE"
+        ],
+        "hint": "Trou naturel dans la roche, assez grand pour y entrer.",
+        "vagueHint": "Il y fait noir, et des chauves-souris y dorment.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0178",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0178",
+        "ord": "ruisseau",
+        "artikel": "le",
+        "godkanda": [
+          "RUISSEAU"
+        ],
+        "hint": "Tout petit cours d'eau dans la nature.",
+        "vagueHint": "Tu peux le traverser d'un grand saut.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0179",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0179",
+        "ord": "île",
+        "artikel": "l’",
+        "godkanda": [
+          "ÎLE"
+        ],
+        "hint": "Terre entourée d'eau de tous les côtés.",
+        "vagueHint": "Il faut un bateau ou un pont pour y aller.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0180",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0180",
+        "ord": "vallée",
+        "artikel": "la",
+        "godkanda": [
+          "VALLÉE"
+        ],
+        "hint": "Terrain bas entre des montagnes ou des collines.",
+        "vagueHint": "Une rivière y coule souvent tout au fond.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0181",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0181",
+        "ord": "source",
+        "artikel": "la",
+        "godkanda": [
+          "SOURCE"
+        ],
+        "hint": "Endroit où l'eau sort naturellement du sol.",
+        "vagueHint": "C'est là que commence une rivière.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.extra.sunflower",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.en.0596",
+        "ord": "tournesol",
+        "artikel": "le",
+        "godkanda": [
+          "TOURNESOL"
+        ],
+        "hint": "Grande plante à fleur jaune dont tu peux manger les graines.",
+        "vagueHint": "Sa grande tige peut être plus haute que toi.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.extra.earthquake",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.en.0597",
+        "ord": "tremblement de terre",
+        "artikel": "le",
+        "godkanda": [
+          "TREMBLEMENT DE TERRE"
+        ],
+        "hint": "Secousse du sol causée par des roches qui bougent sous nos pieds.",
+        "vagueHint": "Les meubles bougent et des objets tombent alors que personne ne les touche.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.extra.thunderstorm",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.en.0598",
+        "ord": "orage",
+        "artikel": "l’",
+        "godkanda": [
+          "ORAGE"
+        ],
+        "hint": "Des nuages sombres avec des éclairs, du tonnerre et souvent de la pluie.",
+        "vagueHint": "La famille range le pique-nique quand le ciel s'illumine soudain.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.expression.full-moon",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.en.0620",
+        "ord": "pleine lune",
+        "artikel": "la",
+        "godkanda": [
+          "PLEINE LUNE"
+        ],
+        "hint": "Quand le grand disque lumineux de la nuit paraît tout rond.",
+        "vagueHint": "Dans les histoires, c'est cette nuit-là que le loup-garou se transforme.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "vocabulary.easy.20261104.10.sv.01",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": null,
+        "ord": "trou",
+        "artikel": "le",
+        "godkanda": [
+          "TROU"
+        ],
+        "hint": "Une ouverture creusée dans le sol.",
+        "vagueHint": "Attention à ne pas tomber dedans en marchant.",
+        "status": "ny"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "conceptId": "legacy.sv.0148",
+      "ord": "nuage",
+      "falt": "hint",
+      "fore": "Forme blanche ou grise faite de petites gouttes ou de glace en altitude.",
+      "efter": "Grosse forme blanche ou grise, faite de toutes petites gouttes d'eau.",
+      "skal": "\"En altitude\" är svårt."
+    },
+    {
+      "conceptId": "legacy.sv.0150",
+      "ord": "sable",
+      "falt": "hint",
+      "fore": "Ensemble de très petits grains de roche.",
+      "efter": "Tout petits grains que l'on trouve à la plage.",
+      "skal": "\"Ensemble de\" är vuxet språk."
+    },
+    {
+      "conceptId": "legacy.sv.0150",
+      "ord": "sable",
+      "falt": "vagueHint",
+      "fore": "Quand tu le mouilles, tu peux construire un château.",
+      "efter": "Quand il est mouillé, tu peux en faire un château.",
+      "skal": "Meningen sa inte att slottet byggs av sand."
+    },
+    {
+      "conceptId": "legacy.sv.0151",
+      "ord": "pierre",
+      "falt": "vagueHint",
+      "fore": "Si tu prends un morceau plat, tu peux le faire rebondir sur l'eau.",
+      "efter": "Si elle est plate, tu peux la faire rebondir sur l'eau.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0154",
+      "ord": "mer",
+      "falt": "vagueHint",
+      "fore": "Depuis la côte, tu peux regarder un bateau disparaître au loin vers l'horizon.",
+      "efter": "Depuis la côte, tu vois un bateau disparaître au loin.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0155",
+      "ord": "montagne",
+      "falt": "vagueHint",
+      "fore": "Lors d'une randonnée, on peut chercher à atteindre son sommet.",
+      "efter": "Les randonneurs marchent longtemps pour arriver à son sommet.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0158",
+      "ord": "terre",
+      "falt": "vagueHint",
+      "fore": "Après avoir planté, tu as des traces brunes sous les ongles.",
+      "efter": "Quand tu jardines, il t'en reste sous les ongles.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0159",
+      "ord": "ciel",
+      "falt": "hint",
+      "fore": "Espace que l'on voit au-dessus de nous en plein air.",
+      "efter": "Ce que tu vois au-dessus de toi, avec les nuages et les étoiles.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "core.river",
+      "ord": "rivière",
+      "falt": "hint",
+      "fore": "Beaucoup d'eau qui coule à travers les terres.",
+      "efter": "Eau douce qui coule à travers la campagne.",
+      "skal": "\"Beaucoup d'eau à travers les terres\" är ordagrant översatt."
+    },
+    {
+      "conceptId": "legacy.sv.0163",
+      "ord": "fleuve",
+      "falt": "ord",
+      "fore": "grand cours d'eau",
+      "efter": "fleuve",
+      "skal": "Grand cours d'eau är en förklaring, inte ett ord. Fleuve är ordet för en stor flod som når havet."
+    },
+    {
+      "conceptId": "legacy.sv.0163",
+      "ord": "fleuve",
+      "falt": "hint",
+      "fore": "Large rivière qui peut traverser plusieurs régions ou pays.",
+      "efter": "Très grande rivière qui va jusqu'à la mer.",
+      "skal": "Ändrad efter det nya svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0163",
+      "ord": "fleuve",
+      "falt": "vagueHint",
+      "fore": "Autrefois, de gros troncs d'arbres pouvaient descendre avec le courant.",
+      "efter": "La Seine, qui passe à Paris, en est un.",
+      "skal": "Ändrad efter det nya svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0167",
+      "ord": "éclair",
+      "falt": "vagueHint",
+      "fore": "Les nuages sombres deviennent clairs un instant, puis le bruit peut arriver.",
+      "efter": "Les nuages sombres deviennent clairs un instant, puis on entend gronder.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0168",
+      "ord": "arc-en-ciel",
+      "falt": "vagueHint",
+      "fore": "Quand le soleil revient après une averse, des couleurs apparaissent devant les nuages.",
+      "efter": "On dit qu'un trésor est caché à son pied.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "core.star",
+      "ord": "étoile",
+      "falt": "vagueHint",
+      "fore": "Plusieurs semblent scintiller la nuit.",
+      "efter": "La nuit, tu peux faire un vœu quand tu en vois une filer.",
+      "skal": "Passade på allt som blänker."
+    },
+    {
+      "conceptId": "legacy.sv.0170",
+      "ord": "volcan",
+      "falt": "vagueHint",
+      "fore": "Il peut avoir un trou rond au sommet et des traces sombres sur les pentes.",
+      "efter": "Quand il se réveille, de la fumée et de la lave en sortent.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0173",
+      "ord": "glacier",
+      "falt": "vagueHint",
+      "fore": "En montagne, ses grandes fissures peuvent être profondes.",
+      "efter": "Les alpinistes font attention à ses grandes fissures.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0174",
+      "ord": "récif de corail",
+      "falt": "ord",
+      "fore": "récif corallien",
+      "efter": "récif de corail",
+      "skal": "Récif corallien är ett fackord. Det gamla ordet godtas också."
+    },
+    {
+      "conceptId": "legacy.sv.0175",
+      "ord": "jungle",
+      "falt": "vagueHint",
+      "fore": "Pendant la marche, l'enfant écarte une liane pendante pour pouvoir passer.",
+      "efter": "Des singes s'y balancent de liane en liane.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0176",
+      "ord": "falaise",
+      "falt": "hint",
+      "fore": "Paroi rocheuse très haute et presque verticale.",
+      "efter": "Mur de pierre très haut et très raide, dans la nature.",
+      "skal": "\"Paroi rocheuse\" är svårt, och samma stam stod i den vaga."
+    },
+    {
+      "conceptId": "legacy.sv.0176",
+      "ord": "falaise",
+      "falt": "vagueHint",
+      "fore": "Les vagues frappent les rochers loin en dessous de toi.",
+      "efter": "Il ne faut pas s'approcher du bord, car les vagues sont loin en bas.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0177",
+      "ord": "grotte",
+      "falt": "vagueHint",
+      "fore": "Tu as besoin d'une lampe pour voir où tu vas.",
+      "efter": "Il y fait noir, et des chauves-souris y dorment.",
+      "skal": "Passade på alla mörka platser."
+    },
+    {
+      "conceptId": "legacy.sv.0178",
+      "ord": "ruisseau",
+      "falt": "hint",
+      "fore": "Petit courant d'eau étroit dans la nature.",
+      "efter": "Tout petit cours d'eau dans la nature.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0178",
+      "ord": "ruisseau",
+      "falt": "vagueHint",
+      "fore": "Tu peux parfois le franchir en un seul pas sur une pierre.",
+      "efter": "Tu peux le traverser d'un grand saut.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0179",
+      "ord": "île",
+      "falt": "vagueHint",
+      "fore": "On peut faire tout le tour de cette terre en bateau.",
+      "efter": "Il faut un bateau ou un pont pour y aller.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0180",
+      "ord": "vallée",
+      "falt": "vagueHint",
+      "fore": "Une route ou une rivière peut passer entre les hautes montagnes.",
+      "efter": "Une rivière y coule souvent tout au fond.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0181",
+      "ord": "source",
+      "falt": "vagueHint",
+      "fore": "Une petite flaque peut se remplir d'eau par-dessous sans robinet ni tuyau.",
+      "efter": "C'est là que commence une rivière.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared.expression.full-moon",
+      "ord": "pleine lune",
+      "falt": "vagueHint",
+      "fore": "Vers le coucher du soleil, le disque lumineux peut se lever de l'autre côté du ciel.",
+      "efter": "Dans les histoires, c'est cette nuit-là que le loup-garou se transforme.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "vocabulary.easy.20261104.10.sv.01",
+      "ord": "trou",
+      "falt": "vagueHint",
+      "fore": "Tu peux en faire un avec une pelle.",
+      "efter": "Attention à ne pas tomber dedans en marchant.",
+      "skal": "Passade på allt man kan göra med en spade."
+    }
+  ],
+  "underkanda": [
+    {
+      "conceptId": "shared.extra.sunshine",
+      "ord": "ensoleillement",
+      "skal": "Väderord som barn inte säger, och det innehåller soleil. SOLEIL finns redan i M17."
+    }
+  ],
+  "fraga": [
+    {
+      "conceptId": "legacy.sv.0163",
+      "ord": "fleuve",
+      "fraga": "Älv: är fleuve rätt, med rivière för flod?"
+    }
+  ]
+}

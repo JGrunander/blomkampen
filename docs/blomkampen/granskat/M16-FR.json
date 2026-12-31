@@ -1,0 +1,959 @@
+{
+  "schemaVersion": 1,
+  "paket": "M16",
+  "sprak": "fr-FR",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/M16",
+      "commit": "33ad4eba85547c3688c066f973870afc7d23e4e7"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/M16-FR-r2",
+      "commit": "c54e0f51cb6b3bbdca5665d763ba3b14ad1e4b66"
+    }
+  ],
+  "antal": {
+    "rader": 40,
+    "godkanda": 40,
+    "rattadeRader": 20,
+    "rattadeFalt": 29,
+    "underkanda": 0,
+    "r2Rattelser": 11
+  },
+  "godkanda": [
+    {
+      "conceptId": "shared.extra.kayaking",
+      "kategori": "🏅 Sport",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sr.0490",
+        "ord": "kayak",
+        "artikel": "le",
+        "godkanda": [
+          "KAYAK"
+        ],
+        "hint": "Sport où tu avances dans un petit bateau avec une pagaie à deux bouts.",
+        "vagueHint": "Assis au ras de l'eau, tu rames à droite, puis à gauche.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.doctor",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.doctor.fr",
+        "ord": "médecin",
+        "artikel": "le",
+        "godkanda": [
+          "MÉDECIN",
+          "DOCTEUR"
+        ],
+        "hint": "Personne qui examine et soigne les gens malades.",
+        "vagueHint": "Cette personne écoute ton cœur battre pendant une visite.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.firefighter",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.firefighter.fr",
+        "ord": "pompier",
+        "artikel": "le",
+        "godkanda": [
+          "POMPIER"
+        ],
+        "hint": "Personne qui éteint les incendies et secourt les personnes en danger.",
+        "vagueHint": "Un casque et un long tuyau sont utiles quand un bâtiment se remplit de fumée.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.police-officer",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.police-officer.fr",
+        "ord": "policier",
+        "artikel": "le",
+        "godkanda": [
+          "POLICIER"
+        ],
+        "hint": "Personne qui protège les gens et arrête les voleurs.",
+        "vagueHint": "Cette personne demande aux voisins ce qu'ils ont vu cette nuit.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.baker",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.baker.fr",
+        "ord": "boulanger",
+        "artikel": "le",
+        "godkanda": [
+          "BOULANGER"
+        ],
+        "hint": "Personne qui fabrique du pain et des croissants.",
+        "vagueHint": "Cette personne se lève très tôt pour faire cuire les baguettes.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.farmer",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.farmer.fr",
+        "ord": "agriculteur",
+        "artikel": "l'",
+        "godkanda": [
+          "AGRICULTEUR"
+        ],
+        "hint": "Personne qui fait pousser des plantes pour nourrir les gens.",
+        "vagueHint": "Cette personne regarde la météo avant de semer les graines.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.pilot",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.pilot.fr",
+        "ord": "pilote",
+        "artikel": "le",
+        "godkanda": [
+          "PILOTE"
+        ],
+        "hint": "Personne qui commande un avion.",
+        "vagueHint": "À l'avant, cette personne utilise beaucoup de boutons pour décoller.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.chef",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.chef.fr",
+        "ord": "cuisinier",
+        "artikel": "le",
+        "godkanda": [
+          "CUISINIER"
+        ],
+        "hint": "Personne dont le métier est de préparer des repas.",
+        "vagueHint": "Cette personne goûte la sauce avant de servir le plat au restaurant.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.hairdresser",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.hairdresser.fr",
+        "ord": "coiffeur",
+        "artikel": "le",
+        "godkanda": [
+          "COIFFEUR"
+        ],
+        "hint": "Personne qui coupe et arrange les cheveux.",
+        "vagueHint": "Cette personne utilise souvent un peigne, des ciseaux et un miroir.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.dentist",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.dentist.fr",
+        "ord": "dentiste",
+        "artikel": "le",
+        "godkanda": [
+          "DENTISTE"
+        ],
+        "hint": "Personne qui soigne les caries.",
+        "vagueHint": "Allongé dans son grand fauteuil, tu dois ouvrir la bouche.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.nurse",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.nurse.fr",
+        "ord": "infirmier",
+        "artikel": "l'",
+        "godkanda": [
+          "INFIRMIER"
+        ],
+        "hint": "Personne qui soigne les malades et veille sur eux.",
+        "vagueHint": "Cette personne peut mettre un pansement et vérifier si tu as de la fièvre.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.bus-driver",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.bus-driver.fr",
+        "ord": "conducteur de bus",
+        "artikel": "le",
+        "godkanda": [
+          "CONDUCTEUR DE BUS",
+          "CHAUFFEUR DE BUS"
+        ],
+        "hint": "Personne qui emmène des voyageurs dans un grand véhicule.",
+        "vagueHint": "Cette personne ouvre les portes à chaque arrêt.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.house-painter",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.house-painter.fr",
+        "ord": "peintre en bâtiment",
+        "artikel": "le",
+        "godkanda": [
+          "PEINTRE EN BÂTIMENT"
+        ],
+        "hint": "Personne qui donne une nouvelle couleur aux murs et aux plafonds des maisons.",
+        "vagueHint": "Cette personne protège le sol, puis prend son rouleau.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.carpenter",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.carpenter.fr",
+        "ord": "menuisier",
+        "artikel": "le",
+        "godkanda": [
+          "MENUISIER"
+        ],
+        "hint": "Personne qui construit et répare des objets en bois.",
+        "vagueHint": "Cette personne mesure et scie les planches avant d'assembler les pièces.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.mail-carrier",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.mail-carrier.fr",
+        "ord": "facteur",
+        "artikel": "le",
+        "godkanda": [
+          "FACTEUR"
+        ],
+        "hint": "Personne qui apporte le courrier chez les gens.",
+        "vagueHint": "Cette personne laisse des enveloppes chez toi puis continue chez ton voisin.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.vet",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.vet.fr",
+        "ord": "vétérinaire",
+        "artikel": "le",
+        "godkanda": [
+          "VÉTÉRINAIRE"
+        ],
+        "hint": "Personne qui examine et soigne les animaux malades.",
+        "vagueHint": "Ses patients peuvent avoir des poils, des plumes ou des écailles.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.astronaut",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.astronaut.fr",
+        "ord": "astronaute",
+        "artikel": "l'",
+        "godkanda": [
+          "ASTRONAUTE"
+        ],
+        "hint": "Personne qui voyage dans l'espace pour travailler.",
+        "vagueHint": "Dans sa station, cette personne flotte au lieu de marcher.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.archaeologist",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.archaeologist.fr",
+        "ord": "archéologue",
+        "artikel": "l'",
+        "godkanda": [
+          "ARCHÉOLOGUE"
+        ],
+        "hint": "Personne qui cherche des objets anciens pour comprendre la vie d'autrefois.",
+        "vagueHint": "Elle peut creuser et retirer doucement la terre autour d'un vieux pot.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.journalist",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.journalist.fr",
+        "ord": "journaliste",
+        "artikel": "le",
+        "godkanda": [
+          "JOURNALISTE"
+        ],
+        "hint": "Personne qui apprend ce qui s'est passé et raconte les nouvelles.",
+        "vagueHint": "Si deux personnes ne disent pas la même chose, elle cherche la vérité.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.architect",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.architect.fr",
+        "ord": "architecte",
+        "artikel": "l'",
+        "godkanda": [
+          "ARCHITECTE"
+        ],
+        "hint": "Personne qui dessine les plans d'une maison avant sa construction.",
+        "vagueHint": "Cette personne choisit où seront les portes et les escaliers.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.pharmacist",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.pharmacist.fr",
+        "ord": "pharmacien",
+        "artikel": "le",
+        "godkanda": [
+          "PHARMACIEN"
+        ],
+        "hint": "Personne qui donne les médicaments et explique comment les prendre.",
+        "vagueHint": "Elle lit l'ordonnance du médecin derrière son comptoir.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.electrician",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.electrician.fr",
+        "ord": "électricien",
+        "artikel": "l'",
+        "godkanda": [
+          "ÉLECTRICIEN"
+        ],
+        "hint": "Personne qui installe et répare les prises et les lampes.",
+        "vagueHint": "S'il n'y a plus de courant chez toi, tu peux l'appeler.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.diplomat",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.diplomat.fr",
+        "ord": "diplomate",
+        "artikel": "le",
+        "godkanda": [
+          "DIPLOMATE"
+        ],
+        "hint": "Personne qui parle au nom de son pays avec d'autres pays.",
+        "vagueHint": "Elle aide à faire la paix quand deux pays se disputent.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.photographer",
+      "kategori": "💼 Yrken",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.photographer.fr",
+        "ord": "photographe",
+        "artikel": "le",
+        "godkanda": [
+          "PHOTOGRAPHE"
+        ],
+        "hint": "Personne dont le métier est de prendre des images avec un appareil.",
+        "vagueHint": "Cette personne dit « Souriez ! » avant d'appuyer sur le bouton.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.mechanic",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.mechanic.fr",
+        "ord": "mécanicien",
+        "artikel": "le",
+        "godkanda": [
+          "MÉCANICIEN"
+        ],
+        "hint": "Personne qui répare les voitures et d'autres machines.",
+        "vagueHint": "Cette personne cherche la panne du moteur et peut changer une pièce cassée.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.job.programmer",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.job.programmer.fr",
+        "ord": "programmeur",
+        "artikel": "le",
+        "godkanda": [
+          "PROGRAMMEUR"
+        ],
+        "hint": "Personne qui écrit du code pour les ordinateurs et les applis.",
+        "vagueHint": "Si un bouton du jeu ne marche pas, cette personne trouve l'erreur.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.expression.gardener",
+      "kategori": "💼 Yrken",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0609",
+        "ord": "jardinier",
+        "artikel": "le",
+        "godkanda": [
+          "JARDINIER"
+        ],
+        "hint": "Personne qui s'occupe des fleurs, des buissons et des autres plantes.",
+        "vagueHint": "Elle arrose, taille et arrache les mauvaises herbes.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.1",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.1.fr",
+        "ord": "UN",
+        "artikel": null,
+        "godkanda": [
+          "UN"
+        ],
+        "hint": "Écris le nombre 1 en lettres.",
+        "vagueHint": "Combien de nez as-tu ?",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.2",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.2.fr",
+        "ord": "DEUX",
+        "artikel": null,
+        "godkanda": [
+          "DEUX"
+        ],
+        "hint": "Écris le nombre 2 en lettres.",
+        "vagueHint": "Le nombre de chaussures dans une paire.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.3",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.3.fr",
+        "ord": "TROIS",
+        "artikel": null,
+        "godkanda": [
+          "TROIS"
+        ],
+        "hint": "Écris le nombre 3 en lettres.",
+        "vagueHint": "Le nombre situé juste entre deux et quatre.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.4",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.4.fr",
+        "ord": "QUATRE",
+        "artikel": null,
+        "godkanda": [
+          "QUATRE"
+        ],
+        "hint": "Écris le nombre 4 en lettres.",
+        "vagueHint": "Le nombre de pieds d'une chaise ordinaire.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.5",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.5.fr",
+        "ord": "CINQ",
+        "artikel": null,
+        "godkanda": [
+          "CINQ"
+        ],
+        "hint": "Écris le nombre 5 en lettres.",
+        "vagueHint": "La moitié de dix.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.6",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.6.fr",
+        "ord": "SIX",
+        "artikel": null,
+        "godkanda": [
+          "SIX"
+        ],
+        "hint": "Écris le nombre 6 en lettres.",
+        "vagueHint": "Deux groupes de trois.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.7",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.7.fr",
+        "ord": "SEPT",
+        "artikel": null,
+        "godkanda": [
+          "SEPT"
+        ],
+        "hint": "Écris le nombre 7 en lettres.",
+        "vagueHint": "Un de plus que six.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.8",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.8.fr",
+        "ord": "HUIT",
+        "artikel": null,
+        "godkanda": [
+          "HUIT"
+        ],
+        "hint": "Écris le nombre 8 en lettres.",
+        "vagueHint": "Deux groupes de quatre.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.9",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.9.fr",
+        "ord": "NEUF",
+        "artikel": null,
+        "godkanda": [
+          "NEUF"
+        ],
+        "hint": "Écris le nombre 9 en lettres.",
+        "vagueHint": "Un de moins que dix.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.10",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.10.fr",
+        "ord": "DIX",
+        "artikel": null,
+        "godkanda": [
+          "DIX"
+        ],
+        "hint": "Écris le nombre 10 en lettres.",
+        "vagueHint": "Deux groupes de cinq.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.11",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.11.fr",
+        "ord": "ONZE",
+        "artikel": null,
+        "godkanda": [
+          "ONZE"
+        ],
+        "hint": "Écris le nombre 11 en lettres.",
+        "vagueHint": "Un de plus que le nombre de doigts de tes deux mains.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.12",
+      "kategori": "Räkna – talord",
+      "niva": "easy",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.12.fr",
+        "ord": "DOUZE",
+        "artikel": null,
+        "godkanda": [
+          "DOUZE"
+        ],
+        "hint": "Écris le nombre 12 en lettres.",
+        "vagueHint": "Le nombre de mois dans une année.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "math.cardinal.13",
+      "kategori": "Räkna – talord",
+      "niva": "hard",
+      "ordklass": "numeral",
+      "fr": {
+        "entryId": "math.cardinal.13.fr",
+        "ord": "TREIZE",
+        "artikel": null,
+        "godkanda": [
+          "TREIZE"
+        ],
+        "hint": "Écris le nombre 13 en lettres.",
+        "vagueHint": "Un jour de moins que deux semaines complètes.",
+        "status": "behall"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "conceptId": "shared.extra.kayaking",
+      "ord": "kayak",
+      "falt": "vagueHint",
+      "fore": "Tu es assis près de l'eau et alternes les coups à droite et à gauche.",
+      "efter": "Assis au ras de l'eau, tu rames à droite, puis à gauche.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.job.doctor",
+      "ord": "médecin",
+      "falt": "hint",
+      "fore": "Personne qui examine les malades et traite les maladies.",
+      "efter": "Personne qui examine et soigne les gens malades.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.job.doctor",
+      "ord": "médecin",
+      "falt": "godkanda",
+      "fore": [
+        "MÉDECIN"
+      ],
+      "efter": [
+        "MÉDECIN",
+        "DOCTEUR"
+      ],
+      "skal": "Barn säger docteur."
+    },
+    {
+      "conceptId": "subject.job.police-officer",
+      "ord": "policier",
+      "falt": "hint",
+      "fore": "Personne qui protège les gens et cherche les personnes qui ont commis un vol.",
+      "efter": "Personne qui protège les gens et arrête les voleurs.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.job.police-officer",
+      "ord": "policier",
+      "falt": "vagueHint",
+      "fore": "Après un vol, cette personne peut demander aux voisins ce qu'ils ont vu.",
+      "efter": "Cette personne demande aux voisins ce qu'ils ont vu cette nuit.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.job.baker",
+      "ord": "boulanger",
+      "falt": "hint",
+      "fore": "Personne qui fabrique du pain et d'autres produits à base de pâte.",
+      "efter": "Personne qui fabrique du pain et des croissants.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.job.baker",
+      "ord": "boulanger",
+      "falt": "vagueHint",
+      "fore": "La pâte gonfle avant de passer au four.",
+      "efter": "Cette personne se lève très tôt pour faire cuire les baguettes.",
+      "skal": "Pekade på degen, inte på personen."
+    },
+    {
+      "conceptId": "subject.job.pilot",
+      "ord": "pilote",
+      "falt": "vagueHint",
+      "fore": "À l'avant de l'avion, cette personne utilise beaucoup de boutons et de commandes.",
+      "efter": "À l'avant, cette personne utilise beaucoup de boutons pour décoller.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.job.dentist",
+      "ord": "dentiste",
+      "falt": "hint",
+      "fore": "Personne qui soigne ta bouche et répare les petits trous dans tes molaires.",
+      "efter": "Personne qui soigne les caries.",
+      "skal": "\"Molaires\" är svårt."
+    },
+    {
+      "conceptId": "subject.job.dentist",
+      "ord": "dentiste",
+      "falt": "vagueHint",
+      "fore": "Cette personne peut regarder dans ta bouche avec un petit miroir.",
+      "efter": "Allongé dans son grand fauteuil, tu dois ouvrir la bouche.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.job.bus-driver",
+      "ord": "conducteur de bus",
+      "falt": "hint",
+      "fore": "Personne qui emmène des voyageurs dans un grand véhicule et respecte les arrêts.",
+      "efter": "Personne qui emmène des voyageurs dans un grand véhicule.",
+      "skal": "För lång."
+    },
+    {
+      "conceptId": "subject.job.bus-driver",
+      "ord": "conducteur de bus",
+      "falt": "vagueHint",
+      "fore": "Cette personne ouvre les portes pour laisser monter les voyageurs.",
+      "efter": "Cette personne ouvre les portes à chaque arrêt.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.job.bus-driver",
+      "ord": "conducteur de bus",
+      "falt": "godkanda",
+      "fore": [
+        "CONDUCTEUR DE BUS"
+      ],
+      "efter": [
+        "CONDUCTEUR DE BUS",
+        "CHAUFFEUR DE BUS"
+      ],
+      "skal": "Båda är vanliga."
+    },
+    {
+      "conceptId": "subject.job.house-painter",
+      "ord": "peintre en bâtiment",
+      "falt": "vagueHint",
+      "fore": "Cette personne protège le sol avant de donner une nouvelle couleur au mur avec un rouleau.",
+      "efter": "Cette personne protège le sol, puis prend son rouleau.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.job.vet",
+      "ord": "vétérinaire",
+      "falt": "vagueHint",
+      "fore": "Les animaux qu'elle reçoit peuvent avoir des poils, des plumes ou des écailles.",
+      "efter": "Ses patients peuvent avoir des poils, des plumes ou des écailles.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.job.astronaut",
+      "ord": "astronaute",
+      "falt": "vagueHint",
+      "fore": "Dans une station spatiale, cette personne peut flotter au lieu de marcher.",
+      "efter": "Dans sa station, cette personne flotte au lieu de marcher.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.job.journalist",
+      "ord": "journaliste",
+      "falt": "vagueHint",
+      "fore": "Si deux personnes racontent des choses différentes, elle cherche ce qui est vrai.",
+      "efter": "Si deux personnes ne disent pas la même chose, elle cherche la vérité.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.job.architect",
+      "ord": "architecte",
+      "falt": "hint",
+      "fore": "Personne qui dessine et prépare des plans avant la construction d'une maison.",
+      "efter": "Personne qui dessine les plans d'une maison avant sa construction.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.job.architect",
+      "ord": "architecte",
+      "falt": "vagueHint",
+      "fore": "Dans ses dessins, les pièces, les portes et les escaliers doivent bien s'accorder.",
+      "efter": "Cette personne choisit où seront les portes et les escaliers.",
+      "skal": "\"S'accorder\" är svårt."
+    },
+    {
+      "conceptId": "subject.job.pharmacist",
+      "ord": "pharmacien",
+      "falt": "vagueHint",
+      "fore": "Quand tu viens chercher un médicament, elle peut lire l'ordonnance du médecin.",
+      "efter": "Elle lit l'ordonnance du médecin derrière son comptoir.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.job.electrician",
+      "ord": "électricien",
+      "falt": "hint",
+      "fore": "Personne qui installe ou répare les fils, les prises et les circuits.",
+      "efter": "Personne qui installe et répare les prises et les lampes.",
+      "skal": "\"Circuits\" är svårt."
+    },
+    {
+      "conceptId": "subject.job.electrician",
+      "ord": "électricien",
+      "falt": "vagueHint",
+      "fore": "Si une lampe ne marche pas, cette personne peut vérifier les fils dans le mur.",
+      "efter": "S'il n'y a plus de courant chez toi, tu peux l'appeler.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.job.diplomat",
+      "ord": "diplomate",
+      "falt": "vagueHint",
+      "fore": "Elle peut aider deux pays à se mettre d'accord quand ils ne pensent pas pareil.",
+      "efter": "Elle aide à faire la paix quand deux pays se disputent.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.job.photographer",
+      "ord": "photographe",
+      "falt": "vagueHint",
+      "fore": "Avant la prise de vue, cette personne demande à chacun de bien se placer.",
+      "efter": "Cette personne dit « Souriez ! » avant d'appuyer sur le bouton.",
+      "skal": "\"Prise de vue\" i r2 är ett fackord."
+    },
+    {
+      "conceptId": "subject.job.mechanic",
+      "ord": "mécanicien",
+      "falt": "hint",
+      "fore": "Personne qui entretient et répare des machines.",
+      "efter": "Personne qui répare les voitures et d'autres machines.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.job.programmer",
+      "ord": "programmeur",
+      "falt": "hint",
+      "fore": "Personne qui écrit du code pour faire fonctionner des logiciels.",
+      "efter": "Personne qui écrit du code pour les ordinateurs et les applis.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.job.programmer",
+      "ord": "programmeur",
+      "falt": "vagueHint",
+      "fore": "Si un bouton d'une application ne marche pas, cette personne cherche l'erreur dans le code.",
+      "efter": "Si un bouton du jeu ne marche pas, cette personne trouve l'erreur.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared.expression.gardener",
+      "ord": "jardinier",
+      "falt": "vagueHint",
+      "fore": "Elle plante de petites pousses et coupe les buissons devenus trop grands.",
+      "efter": "Elle arrose, taille et arrache les mauvaises herbes.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "math.cardinal.1",
+      "ord": "UN",
+      "falt": "vagueHint",
+      "fore": "Combien de nez a normalement une personne ?",
+      "efter": "Combien de nez as-tu ?",
+      "skal": "\"Une\" stod i ledtråden och är en form av svaret un."
+    }
+  ],
+  "underkanda": [],
+  "fraga": [
+    {
+      "conceptId": "subject.job.farmer",
+      "ord": "agriculteur",
+      "fraga": "Agriculteur, fermier eller paysan för bonde?"
+    }
+  ]
+}
