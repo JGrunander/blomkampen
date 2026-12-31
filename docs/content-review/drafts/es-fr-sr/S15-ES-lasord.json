@@ -1,0 +1,940 @@
+{
+  "schemaVersion": 1,
+  "paket": "S15-ES-lasord",
+  "sprak": "es-ES",
+  "underlag": [
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/ARBETSLISTA.md",
+      "blob": "1c4398f95652951b2bd878921d2b910d5f723940"
+    },
+    {
+      "ref": "nav/arbetslista",
+      "path": "docs/blomkampen/paket/S-ES-ovningar.json",
+      "blob": "0aba036c51fe296b9fab3b006562415930f4f35c"
+    },
+    {
+      "ref": "main",
+      "path": "src/content/soundPlay/es.json",
+      "blob": "f812702fab512cd95cbe0179ddc284cb2a654a65"
+    },
+    {
+      "ref": "main",
+      "path": "src/content/spanishListeningPath.ts",
+      "blob": "e2c2389dd8edfcba9c235bde12b907f6d6cdb9b2"
+    },
+    {
+      "ref": "main",
+      "path": "src/content/spanishOralChallenges.ts",
+      "blob": "151377b02a704dbca6606641a48c8d3e55c783a7"
+    },
+    {
+      "ref": "main",
+      "path": "src/content/letterAndReading.ts",
+      "blob": "12b7bec16d50cc900c4a31ddf1af5e012efa1478"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S4-ES",
+      "path": "docs/content-review/drafts/es-fr-sr/S4-ES.json",
+      "blob": "e56b55bcc7a6677418873fd8ad548ec8befd4c47"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S14-ES",
+      "path": "docs/content-review/drafts/es-fr-sr/S14-ES.json",
+      "blob": "8bc6a861b2c62c549b5e773d9897a054d43b98ed"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S15-ES",
+      "path": "docs/content-review/drafts/es-fr-sr/S15-ES.json",
+      "blob": "6ae14d3a12096299959013c380305e2896c64bd9"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S4-ES-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/S4-ES-r2.json",
+      "blob": "86481f99df4361fcc2e714a64111577eb342cd5d"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S14-ES-r2",
+      "path": "docs/content-review/drafts/es-fr-sr/S14-ES-r2.json",
+      "blob": "bd8235698d44b497d212de7af4fd25230122e8d6"
+    },
+    {
+      "ref": "drafts/content/es-fr-sr/S15-ES-stavelser",
+      "path": "docs/content-review/drafts/es-fr-sr/S15-ES-stavelser.json",
+      "blob": "f19adf21cbbb85d1efde378a16f5f9e7ac8d27e7"
+    },
+    {
+      "ref": "drafts/dubbelkoll/S15",
+      "path": "docs/content-review/drafts/ovningskontroll/S15.json",
+      "blob": "9b90543db4d5737e031d6e3c3339c405a0fb0076"
+    }
+  ],
+  "antal": {
+    "readWord": 50
+  },
+  "readWord": [
+    {
+      "id": "S15-ES-lasord-readWord-001",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "aceituna",
+      "svar": "aceituna",
+      "val": [
+        "aceituna",
+        "gato",
+        "tren"
+      ],
+      "bilder": {
+        "aceituna": "🫒",
+        "gato": "🐈",
+        "tren": "🚆"
+      },
+      "forklaring": "La palabra es «aceituna»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-002",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "aguacate",
+      "svar": "aguacate",
+      "val": [
+        "pez",
+        "aguacate",
+        "libro"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "aguacate": "🥑",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «aguacate»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-003",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "ardilla",
+      "svar": "ardilla",
+      "val": [
+        "pez",
+        "libro",
+        "ardilla"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "libro": "📖",
+        "ardilla": "🐿"
+      },
+      "forklaring": "La palabra es «ardilla»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-004",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "autobús",
+      "svar": "autobús",
+      "val": [
+        "autobús",
+        "pez",
+        "libro"
+      ],
+      "bilder": {
+        "autobús": "🚌",
+        "pez": "🐟",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «autobús»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-005",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "ballena",
+      "svar": "ballena",
+      "val": [
+        "casa",
+        "ballena",
+        "flor"
+      ],
+      "bilder": {
+        "casa": "🏠",
+        "ballena": "🐋",
+        "flor": "🌸"
+      },
+      "forklaring": "La palabra es «ballena»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-006",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "biberón",
+      "svar": "biberón",
+      "val": [
+        "gato",
+        "avión",
+        "biberón"
+      ],
+      "bilder": {
+        "gato": "🐈",
+        "avión": "✈",
+        "biberón": "🍼"
+      },
+      "forklaring": "La palabra es «biberón»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-007",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "bombero",
+      "svar": "bombero",
+      "val": [
+        "bombero",
+        "gato",
+        "tren"
+      ],
+      "bilder": {
+        "bombero": "🧑‍🚒",
+        "gato": "🐈",
+        "tren": "🚆"
+      },
+      "forklaring": "La palabra es «bombero»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-008",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "bombilla",
+      "svar": "bombilla",
+      "val": [
+        "pez",
+        "bombilla",
+        "libro"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "bombilla": "💡",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «bombilla»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-009",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "bufanda",
+      "svar": "bufanda",
+      "val": [
+        "pez",
+        "libro",
+        "bufanda"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "libro": "📖",
+        "bufanda": "🧣"
+      },
+      "forklaring": "La palabra es «bufanda»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-010",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "caballo",
+      "svar": "caballo",
+      "val": [
+        "caballo",
+        "pez",
+        "libro"
+      ],
+      "bilder": {
+        "caballo": "🐎",
+        "pez": "🐟",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «caballo»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-011",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "camello",
+      "svar": "camello",
+      "val": [
+        "casa",
+        "camello",
+        "flor"
+      ],
+      "bilder": {
+        "casa": "🏠",
+        "camello": "🐫",
+        "flor": "🌸"
+      },
+      "forklaring": "La palabra es «camello»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-012",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "campana",
+      "svar": "campana",
+      "val": [
+        "gato",
+        "avión",
+        "campana"
+      ],
+      "bilder": {
+        "gato": "🐈",
+        "avión": "✈",
+        "campana": "🔔"
+      },
+      "forklaring": "La palabra es «campana»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-013",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "cangrejo",
+      "svar": "cangrejo",
+      "val": [
+        "cangrejo",
+        "gato",
+        "tren"
+      ],
+      "bilder": {
+        "cangrejo": "🦀",
+        "gato": "🐈",
+        "tren": "🚆"
+      },
+      "forklaring": "La palabra es «cangrejo»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-014",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "canguro",
+      "svar": "canguro",
+      "val": [
+        "pez",
+        "canguro",
+        "libro"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "canguro": "🦘",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «canguro»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-015",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "caracol",
+      "svar": "caracol",
+      "val": [
+        "pez",
+        "libro",
+        "caracol"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "libro": "📖",
+        "caracol": "🐌"
+      },
+      "forklaring": "La palabra es «caracol»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-016",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "caramelo",
+      "svar": "caramelo",
+      "val": [
+        "caramelo",
+        "pez",
+        "libro"
+      ],
+      "bilder": {
+        "caramelo": "🍬",
+        "pez": "🐟",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «caramelo»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-017",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "cebolla",
+      "svar": "cebolla",
+      "val": [
+        "casa",
+        "cebolla",
+        "flor"
+      ],
+      "bilder": {
+        "casa": "🏠",
+        "cebolla": "🧅",
+        "flor": "🌸"
+      },
+      "forklaring": "La palabra es «cebolla»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-018",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "cerezas",
+      "svar": "cerezas",
+      "val": [
+        "gato",
+        "avión",
+        "cerezas"
+      ],
+      "bilder": {
+        "gato": "🐈",
+        "avión": "✈",
+        "cerezas": "🍒"
+      },
+      "forklaring": "La palabra es «cerezas»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-019",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "chancla",
+      "svar": "chancla",
+      "val": [
+        "chancla",
+        "gato",
+        "tren"
+      ],
+      "bilder": {
+        "chancla": "🩴",
+        "gato": "🐈",
+        "tren": "🚆"
+      },
+      "forklaring": "La palabra es «chancla»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-020",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "corbata",
+      "svar": "corbata",
+      "val": [
+        "pez",
+        "corbata",
+        "libro"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "corbata": "👔",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «corbata»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-021",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "cuaderno",
+      "svar": "cuaderno",
+      "val": [
+        "pez",
+        "libro",
+        "cuaderno"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "libro": "📖",
+        "cuaderno": "📓"
+      },
+      "forklaring": "La palabra es «cuaderno»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-022",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "elefante",
+      "svar": "elefante",
+      "val": [
+        "elefante",
+        "pez",
+        "libro"
+      ],
+      "bilder": {
+        "elefante": "🐘",
+        "pez": "🐟",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «elefante»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-023",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "ensalada",
+      "svar": "ensalada",
+      "val": [
+        "casa",
+        "ensalada",
+        "flor"
+      ],
+      "bilder": {
+        "casa": "🏠",
+        "ensalada": "🥗",
+        "flor": "🌸"
+      },
+      "forklaring": "La palabra es «ensalada»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-024",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "escalera",
+      "svar": "escalera",
+      "val": [
+        "gato",
+        "avión",
+        "escalera"
+      ],
+      "bilder": {
+        "gato": "🐈",
+        "avión": "✈",
+        "escalera": "🪜"
+      },
+      "forklaring": "La palabra es «escalera»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-025",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "esponja",
+      "svar": "esponja",
+      "val": [
+        "esponja",
+        "gato",
+        "tren"
+      ],
+      "bilder": {
+        "esponja": "🧽",
+        "gato": "🐈",
+        "tren": "🚆"
+      },
+      "forklaring": "La palabra es «esponja»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-026",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "estrella",
+      "svar": "estrella",
+      "val": [
+        "pez",
+        "estrella",
+        "libro"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "estrella": "⭐",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «estrella»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-027",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "fantasma",
+      "svar": "fantasma",
+      "val": [
+        "pez",
+        "libro",
+        "fantasma"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "libro": "📖",
+        "fantasma": "👻"
+      },
+      "forklaring": "La palabra es «fantasma»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-028",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "galleta",
+      "svar": "galleta",
+      "val": [
+        "galleta",
+        "pez",
+        "libro"
+      ],
+      "bilder": {
+        "galleta": "🍪",
+        "pez": "🐟",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «galleta»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-029",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "gallina",
+      "svar": "gallina",
+      "val": [
+        "casa",
+        "gallina",
+        "flor"
+      ],
+      "bilder": {
+        "casa": "🏠",
+        "gallina": "🐔",
+        "flor": "🌸"
+      },
+      "forklaring": "La palabra es «gallina»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-030",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "girasol",
+      "svar": "girasol",
+      "val": [
+        "gato",
+        "avión",
+        "girasol"
+      ],
+      "bilder": {
+        "gato": "🐈",
+        "avión": "✈",
+        "girasol": "🌻"
+      },
+      "forklaring": "La palabra es «girasol»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-031",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "guantes",
+      "svar": "guantes",
+      "val": [
+        "guantes",
+        "gato",
+        "tren"
+      ],
+      "bilder": {
+        "guantes": "🧤",
+        "gato": "🐈",
+        "tren": "🚆"
+      },
+      "forklaring": "La palabra es «guantes»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-032",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "guitarra",
+      "svar": "guitarra",
+      "val": [
+        "pez",
+        "guitarra",
+        "libro"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "guitarra": "🎸",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «guitarra»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-033",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "helado",
+      "svar": "helado",
+      "val": [
+        "pez",
+        "libro",
+        "helado"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "libro": "📖",
+        "helado": "🍨"
+      },
+      "forklaring": "La palabra es «helado»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-034",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "hilo",
+      "svar": "hilo",
+      "val": [
+        "hilo",
+        "pez",
+        "libro"
+      ],
+      "bilder": {
+        "hilo": "🧵",
+        "pez": "🐟",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «hilo»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-035",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "hormiga",
+      "svar": "hormiga",
+      "val": [
+        "casa",
+        "hormiga",
+        "flor"
+      ],
+      "bilder": {
+        "casa": "🏠",
+        "hormiga": "🐜",
+        "flor": "🌸"
+      },
+      "forklaring": "La palabra es «hormiga»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-036",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "hueso",
+      "svar": "hueso",
+      "val": [
+        "gato",
+        "avión",
+        "hueso"
+      ],
+      "bilder": {
+        "gato": "🐈",
+        "avión": "✈",
+        "hueso": "🦴"
+      },
+      "forklaring": "La palabra es «hueso»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-037",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "huevo",
+      "svar": "huevo",
+      "val": [
+        "huevo",
+        "gato",
+        "tren"
+      ],
+      "bilder": {
+        "huevo": "🥚",
+        "gato": "🐈",
+        "tren": "🚆"
+      },
+      "forklaring": "La palabra es «huevo»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-038",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "koala",
+      "svar": "koala",
+      "val": [
+        "pez",
+        "koala",
+        "libro"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "koala": "🐨",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «koala»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-039",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "lagarto",
+      "svar": "lagarto",
+      "val": [
+        "pez",
+        "libro",
+        "lagarto"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "libro": "📖",
+        "lagarto": "🦎"
+      },
+      "forklaring": "La palabra es «lagarto»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-040",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "linterna",
+      "svar": "linterna",
+      "val": [
+        "linterna",
+        "pez",
+        "libro"
+      ],
+      "bilder": {
+        "linterna": "🔦",
+        "pez": "🐟",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «linterna»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-041",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "manzana",
+      "svar": "manzana",
+      "val": [
+        "casa",
+        "manzana",
+        "flor"
+      ],
+      "bilder": {
+        "casa": "🏠",
+        "manzana": "🍎",
+        "flor": "🌸"
+      },
+      "forklaring": "La palabra es «manzana»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-042",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "mariposa",
+      "svar": "mariposa",
+      "val": [
+        "gato",
+        "avión",
+        "mariposa"
+      ],
+      "bilder": {
+        "gato": "🐈",
+        "avión": "✈",
+        "mariposa": "🦋"
+      },
+      "forklaring": "La palabra es «mariposa»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-043",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "martillo",
+      "svar": "martillo",
+      "val": [
+        "martillo",
+        "gato",
+        "tren"
+      ],
+      "bilder": {
+        "martillo": "🔨",
+        "gato": "🐈",
+        "tren": "🚆"
+      },
+      "forklaring": "La palabra es «martillo»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-044",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "montaña",
+      "svar": "montaña",
+      "val": [
+        "pez",
+        "montaña",
+        "libro"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "montaña": "⛰",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «montaña»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-045",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "mosquito",
+      "svar": "mosquito",
+      "val": [
+        "pez",
+        "libro",
+        "mosquito"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "libro": "📖",
+        "mosquito": "🦟"
+      },
+      "forklaring": "La palabra es «mosquito»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-046",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "palmera",
+      "svar": "palmera",
+      "val": [
+        "palmera",
+        "pez",
+        "libro"
+      ],
+      "bilder": {
+        "palmera": "🌴",
+        "pez": "🐟",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «palmera»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-047",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "paquete",
+      "svar": "paquete",
+      "val": [
+        "casa",
+        "paquete",
+        "flor"
+      ],
+      "bilder": {
+        "casa": "🏠",
+        "paquete": "📦",
+        "flor": "🌸"
+      },
+      "forklaring": "La palabra es «paquete»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-048",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "paraguas",
+      "svar": "paraguas",
+      "val": [
+        "gato",
+        "avión",
+        "paraguas"
+      ],
+      "bilder": {
+        "gato": "🐈",
+        "avión": "✈",
+        "paraguas": "☂"
+      },
+      "forklaring": "La palabra es «paraguas»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-049",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "perro",
+      "svar": "perro",
+      "val": [
+        "perro",
+        "pez",
+        "libro"
+      ],
+      "bilder": {
+        "perro": "🐕",
+        "pez": "🐟",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «perro»."
+    },
+    {
+      "id": "S15-ES-lasord-readWord-050",
+      "fraga": "Lee la palabra y elige su imagen.",
+      "ord": "piruleta",
+      "svar": "piruleta",
+      "val": [
+        "pez",
+        "piruleta",
+        "libro"
+      ],
+      "bilder": {
+        "pez": "🐟",
+        "piruleta": "🍭",
+        "libro": "📖"
+      },
+      "forklaring": "La palabra es «piruleta»."
+    }
+  ],
+  "osakra": [
+    {
+      "ovning": "readWord",
+      "mal": 71,
+      "levererat_i_detta_paket": 50,
+      "kvar_mot_nav_baslinje_utan_tidigare_S15": 21,
+      "orsak": "Tidigare S15 innehåller felaktiga rader och räknas inte som verifierat nya. Begränsat till högst 50 nya vardagliga ord med befintliga bildvärden. Slutlig unik räkning krävs."
+    },
+    {
+      "problem": "Bildvärden är emoji från källan; faktisk gemensam bildvisning, läsnivå och modersmålsgranskning återstår. Inga ljud eller speltester utförda."
+    }
+  ],
+  "notering": "Fristående läsordskomplettering till S15. Originalpaket och granskningsrapport orörda. Claude kontrollerar före införande."
+}
