@@ -44,3 +44,4 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 30/12 | Tre tester som ibland föll fast spelet fungerade väntar nu in spelet. Inget ändras för spelarna | #1028 | inne 30/12 kl. 20.02 | nej | |
 | 30/12 | Förslag: gul ruta när ett ljud i Språklekar inte kan spelas. Den röda texten togs bort 15/12 | – | väntar på Joakims ja, bild skickad | nej | |
 | 30/12 | Skärmläsare: ordspelet säger nu om bokstaven var rätt och hur långt ordet har kommit. Syns inte. Startrutan, Språklekar, menyn och lärarläget genomgångna utan andra viktiga fel. Prövat med verktyg, inte med en riktig skärmläsare | #1029 | inne 30/12 kl. 21.30 | nej | |
+| 31/12 | Lärarläge: QR-koden rymmer längre ordlistor. Med 30 av spelets egna ord blev det ingen kod alls, nu går det upp till ungefär 50 ord med samma sorts ledtråd. Prövat i webbläsare, inte med en riktig telefon | #1031 | väntar på Joakims ja | nej | |
