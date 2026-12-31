@@ -635,6 +635,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 |---|---|---:|---:|---:|
 | Franska | M01–M19, alla ord och ledtrådar | 738 | 374 | 8 |
 | Franska | V01–V02 och S1–S17, uttryck, nybörjare och alla övningar | 2936 | 1105 | 68 |
+| Franska | G-FR01, grammatik | 60 | 23 | 0 |
 | Spanska | – | 0 | 0 | 0 |
 | Serbiska | – | 0 | 0 | 0 |
 
@@ -695,7 +696,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | G-ES08 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-ES09 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-ES10 | Ordklasser och grammatik i meningar | 4 ord | ☑ | ☐ |
-| G-FR01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
+| G-FR01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
 | G-FR02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-FR03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-FR04 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |

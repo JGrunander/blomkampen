@@ -1,0 +1,941 @@
+{
+ "schemaVersion": 1,
+ "paket": "G-FR01",
+ "sprak": "fr-FR",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/G-FR01",
+   "commit": "c78443e6947bd1bb0212f0cdac847664ed1144b1"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/G-FR01-r2",
+   "commit": "45d17e35c00f1723755095bc47d82be491ece670"
+  }
+ ],
+ "antal": {
+  "rader": 60,
+  "godkanda": 60,
+  "rattadeRader": 23,
+  "underkanda": 0
+ },
+ "godkanda": [
+  {
+   "entryId": "practice.fr.article-masculine",
+   "ord": "le",
+   "godkanda": [
+    "LE"
+   ],
+   "hint": "Tu parles d'un chat que tu connais. Quel petit mot manque ?\n___ chat dort.",
+   "hintStatus": "andrad",
+   "vagueHint": "On sait de quel chien on parle. Complète.\nNous connaissons ce chien. ___ chien revient vers nous.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.article-feminine",
+   "ord": "la",
+   "godkanda": [
+    "LA"
+   ],
+   "hint": "Tu parles d'une fleur que tu connais. Quel petit mot manque ?\n___ fleur pousse.",
+   "hintStatus": "andrad",
+   "vagueHint": "On sait de quelle maison on parle. Complète.\nNous connaissons cette maison. ___ maison a une porte bleue.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.plural",
+   "ord": "chats",
+   "godkanda": [
+    "CHATS"
+   ],
+   "hint": "Écris comment on dit ce mot quand il y en a deux.\nUn chat, deux ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot entre parenthèses : il y en a trois.\nTrois bols attendent les animaux : trois ___. (chat)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.agreement-feminine",
+   "ord": "petite",
+   "godkanda": [
+    "PETITE"
+   ],
+   "hint": "Change « petit » pour que ce mot aille avec « maison ».\nUn petit chien, une ___ maison.",
+   "hintStatus": "andrad",
+   "vagueHint": "Écris la bonne forme du mot pour cette maison.\nLa maison n'est pas grande : elle est ___. (petit)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.agreement-plural",
+   "ord": "noires",
+   "godkanda": [
+    "NOIRES"
+   ],
+   "hint": "Change « noir » pour décrire deux chattes.\nUn chat noir, deux chattes ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Pense à deux chattes. Quelle forme du mot faut-il écrire ?\nLes chattes ont la couleur du charbon : elles sont ___. (noir)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present",
+   "ord": "mange",
+   "godkanda": [
+    "MANGE"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nElle ___ une pomme. (manger)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nChaque matin, elle ___ une pomme. (manger)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present-etre",
+   "ord": "sommes",
+   "godkanda": [
+    "SOMMES"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nNous ___ à la maison. (être)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nEn ce moment, nous ___ dans le jardin. (être)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-participle",
+   "ord": "mangé",
+   "godkanda": [
+    "MANGÉ"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ une pomme. (manger)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nLe repas est terminé : j'ai déjà ___. (manger)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.future",
+   "ord": "irons",
+   "godkanda": [
+    "IRONS"
+   ],
+   "hint": "Change le mot donné pour raconter ce qui arrivera demain.\nDemain, nous ___ au parc. (aller)",
+   "hintStatus": "andrad",
+   "vagueHint": "Écris un seul mot pour raconter la sortie de demain.\nLa sortie est prévue pour demain : nous ___ au musée. (aller; futur simple)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.elision",
+   "ord": "l'",
+   "godkanda": [
+    "L'"
+   ],
+   "hint": "Raccourcis le petit mot donné et mets une apostrophe.\n___arbre est grand. (le)",
+   "hintStatus": "andrad",
+   "vagueHint": "Le petit mot devant « arbre » perd sa dernière lettre.\nNous parlons de cet arbre. ___arbre perd ses feuilles. (article défini)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.partitive",
+   "ord": "du",
+   "godkanda": [
+    "DU"
+   ],
+   "hint": "Quel petit mot indique une quantité de lait ?\nJe bois ___ lait.",
+   "hintStatus": "andrad",
+   "vagueHint": "On ne dit pas combien de lait il y a.\nDans mon verre, il y a ___ lait. (quantité indéterminée)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.contraction",
+   "ord": "au",
+   "godkanda": [
+    "AU"
+   ],
+   "hint": "Réunis les deux petits mots donnés en un seul.\nJe vais ___ cinéma. (à + le)",
+   "hintStatus": "andrad",
+   "vagueHint": "Les deux mots donnés doivent devenir un seul mot.\nLa séance commence : je vais ___ cinéma. (à + le)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.plural-irregular",
+   "ord": "chevaux",
+   "godkanda": [
+    "CHEVAUX"
+   ],
+   "hint": "Change ce mot pour parler de deux animaux.\nUn cheval, deux ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné : il y en a trois.\nDans le pré, je vois trois ___. (cheval)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.plural-eau",
+   "ord": "bateaux",
+   "godkanda": [
+    "BATEAUX"
+   ],
+   "hint": "Change ce mot pour parler de deux objets.\nUn bateau, deux ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Change ce mot : il y en a trois.\nAu port, trois ___ quittent le quai. (bateau)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.article-plural",
+   "ord": "les",
+   "godkanda": [
+    "LES"
+   ],
+   "hint": "Tu parles d'enfants que tu connais. Quel petit mot manque ?\n___ enfants jouent.",
+   "hintStatus": "andrad",
+   "vagueHint": "On sait de quels enfants on parle. Complète.\nNous connaissons ces enfants. ___ enfants arrivent.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.indefinite-masculine",
+   "ord": "un",
+   "godkanda": [
+    "UN"
+   ],
+   "hint": "Tu découvres ce livre. Quel petit mot convient ?\nVoici ___ livre.",
+   "hintStatus": "andrad",
+   "vagueHint": "C'est la première fois que tu vois ce jardin. Quel petit mot manque ?\nJe découvre ___ jardin que je ne connaissais pas. (article indéfini)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.indefinite-feminine",
+   "ord": "une",
+   "godkanda": [
+    "UNE"
+   ],
+   "hint": "Tu découvres cette maison. Quel petit mot convient ?\nVoici ___ maison.",
+   "hintStatus": "andrad",
+   "vagueHint": "C'est la première fois que tu vois cette maison. Quel petit mot manque ?\nJe découvre ___ maison que je ne connaissais pas. (article indéfini)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.contraction-plural",
+   "ord": "aux",
+   "godkanda": [
+    "AUX"
+   ],
+   "hint": "Réunis les deux petits mots donnés en un seul.\nJe parle ___ enfants. (à + les)",
+   "hintStatus": "andrad",
+   "vagueHint": "Les deux mots donnés doivent devenir un seul mot.\nJe donne des livres ___ enfants. (à + les)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.contraction-de",
+   "ord": "du",
+   "godkanda": [
+    "DU"
+   ],
+   "hint": "Réunis les deux petits mots donnés en un seul.\nJe reviens ___ parc. (de + le)",
+   "hintStatus": "andrad",
+   "vagueHint": "Les deux mots donnés doivent devenir un seul mot.\nNous rentrons ___ jardin. (de + le)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.agreement-heureux",
+   "ord": "heureuse",
+   "godkanda": [
+    "HEUREUSE"
+   ],
+   "hint": "Change « heureux » pour parler d'une fille.\nUn enfant heureux, une enfant ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Quelle forme du mot convient pour parler d'une fille ?\nLa fille vient de gagner et elle est très ___. (heureux)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.agreement-rose",
+   "ord": "roses",
+   "godkanda": [
+    "ROSES"
+   ],
+   "hint": "Change la fin du mot de couleur pour parler de deux robes.\nUn ruban rose, deux robes ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour parler de plusieurs robes.\nLes robes ont la couleur des fleurs du même nom : elles sont ___. (rose)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.agreement-orange",
+   "ord": "orange",
+   "godkanda": [
+    "ORANGE"
+   ],
+   "hint": "Ce mot de couleur ne change pas, même pour deux robes.\nUn ruban orange, deux robes ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Pense à la couleur d'une carotte. Complète.\nLes robes ont la couleur d'une carotte : elles sont ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.agreement-compound",
+   "ord": "bleu clair",
+   "godkanda": [
+    "BLEU CLAIR"
+   ],
+   "hint": "Ces deux mots de couleur ne changent pas, même pour deux robes.\nUn ruban bleu clair, deux robes ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Écris les deux mots de couleur donnés pour ces robes.\nLes robes rappellent le ciel pâle : elles sont ___. (bleu + clair)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present-avoir",
+   "ord": "avons",
+   "godkanda": [
+    "AVONS"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nNous ___ faim. (avoir)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nLe repas n'est pas encore servi : nous ___ faim. (avoir)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present-aller",
+   "ord": "vais",
+   "godkanda": [
+    "VAIS"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nJe ___ à l’école. (aller)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nChaque matin, je ___ à pied à l'école. (aller)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present-dormir",
+   "ord": "dort",
+   "godkanda": [
+    "DORT"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nElle ___ bien. (dormir)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nQuand la maison est calme, elle ___ paisiblement. (dormir)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present-boire",
+   "ord": "boit",
+   "godkanda": [
+    "BOIT"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nIl ___ de l’eau. (boire)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nQuand il a soif, il ___ de l'eau. (boire)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present-nager",
+   "ord": "nage",
+   "godkanda": [
+    "NAGE"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nElle ___ dans la piscine. (nager)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nÀ la piscine, elle ___ d'un bord à l'autre. (nager)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present-courir",
+   "ord": "court",
+   "godkanda": [
+    "COURT"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nIl ___ vite. (courir)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nPour attraper le bus, il ___ jusqu'à l'arrêt. (courir)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present-jouer",
+   "ord": "jouent",
+   "godkanda": [
+    "JOUENT"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nLes enfants ___ dehors. (jouer)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nAprès l'école, les enfants ___ dans le jardin. (jouer)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present-grimper",
+   "ord": "grimpe",
+   "godkanda": [
+    "GRIMPE"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nElle ___ sur le rocher. (grimper)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nPour atteindre le sommet, elle ___ sur le rocher. (grimper)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.present-voler",
+   "ord": "vole",
+   "godkanda": [
+    "VOLE"
+   ],
+   "hint": "Change le mot donné pour dire ce qui se passe maintenant.\nL’oiseau ___ au-dessus du jardin. (voler)",
+   "hintStatus": "andrad",
+   "vagueHint": "Regarde de qui on parle, puis écris la bonne forme du mot.\nLes ailes ouvertes, l'oiseau ___ au-dessus du lac. (voler)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-courir",
+   "ord": "couru",
+   "godkanda": [
+    "COURU"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ longtemps. (courir)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nJe suis arrivé essoufflé : j'ai ___ jusqu'au bus. (courir)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-sauter",
+   "ord": "sauté",
+   "godkanda": [
+    "SAUTÉ"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ très haut. (sauter)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nLa flaque est derrière moi : j'ai ___ par-dessus. (sauter)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-chanter",
+   "ord": "chanté",
+   "godkanda": [
+    "CHANTÉ"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ une chanson. (chanter)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nLe concert est terminé : j'ai ___ avec la chorale. (chanter)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-lire",
+   "ord": "lu",
+   "godkanda": [
+    "LU"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ un livre. (lire)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nJe connais la fin de l'histoire : j'ai ___ le livre. (lire)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-dessiner",
+   "ord": "dessiné",
+   "godkanda": [
+    "DESSINÉ"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ un chat. (dessiner)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nLe chat est maintenant sur le papier : j'ai ___ un chat. (dessiner)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-ecrire",
+   "ord": "écrit",
+   "godkanda": [
+    "ÉCRIT"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ une lettre. (écrire)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nLa lettre est prête à partir : j'ai ___ à mon ami. (écrire)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-jeter",
+   "ord": "jeté",
+   "godkanda": [
+    "JETÉ"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ une balle. (jeter)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nLa balle est partie loin : j'ai ___ la balle. (jeter)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-construire",
+   "ord": "construit",
+   "godkanda": [
+    "CONSTRUIT"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ une cabane. (construire)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nLa cabane est enfin prête : j'ai ___ une cabane. (construire)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-penser",
+   "ord": "pensé",
+   "godkanda": [
+    "PENSÉ"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ à toi. (penser)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nTon souvenir m'est revenu : j'ai ___ à toi. (penser)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-danser",
+   "ord": "dansé",
+   "godkanda": [
+    "DANSÉ"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ avec mes amis. (danser)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nLa musique s'est arrêtée : j'ai ___ toute la soirée. (danser)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-rever",
+   "ord": "rêvé",
+   "godkanda": [
+    "RÊVÉ"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nCette nuit, j’ai ___ d’un voyage. (rêver)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nAu réveil, je me souviens : cette nuit, j'ai ___ d'un voyage. (rêver)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.past-peindre",
+   "ord": "peint",
+   "godkanda": [
+    "PEINT"
+   ],
+   "hint": "Écris la bonne forme du mot donné après « j’ai ».\nHier, j’ai ___ un tableau. (peindre)",
+   "hintStatus": "andrad",
+   "vagueHint": "Change le mot donné pour raconter ce qui s'est déjà passé.\nLe tableau sèche maintenant : j'ai ___ un paysage. (peindre)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.negation",
+   "ord": "pas",
+   "godkanda": [
+    "PAS"
+   ],
+   "hint": "Complète pour dire le contraire de « Je chante ».\nJe ne chante ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "On n'entend rien. Quel petit mot manque après « chante » ?\nLa chanson reste silencieuse : je ne chante ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.imperfect",
+   "ord": "jouais",
+   "godkanda": [
+    "JOUAIS"
+   ],
+   "hint": "Quand tu étais petit, tu faisais cela souvent. Change le mot donné.\nQuand j’étais petit, je ___ souvent dehors. (jouer)",
+   "hintStatus": "andrad",
+   "vagueHint": "Cela arrivait tous les soirs, il y a longtemps. Change le mot donné.\nPendant mon enfance, je ___ dehors tous les soirs. (jouer)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.fr.compound-plural",
+   "ord": "arcs-en-ciel",
+   "godkanda": [
+    "ARCS-EN-CIEL"
+   ],
+   "hint": "Change ce mot pour dire qu'il y en a deux.\nUn arc-en-ciel, deux ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Écris le mot donné pour parler de deux choses.\nAprès l'averse, je distingue deux ___. (arc-en-ciel)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.000.0",
+   "ord": "VITE",
+   "godkanda": [
+    "VITE"
+   ],
+   "hint": "Comme une voiture de course.\nLe lapin court ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Le lapin dépasse tous les autres animaux.\nLe lapin court ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.001.0",
+   "ord": "LENTEMENT",
+   "godkanda": [
+    "LENTEMENT"
+   ],
+   "hint": "L'escargot avance sans se presser.\nL’escargot avance ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Il faut beaucoup de temps à l'escargot pour avancer.\nL’escargot avance ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.002.0",
+   "ord": "ICI",
+   "godkanda": [
+    "ICI"
+   ],
+   "hint": "Viens tout près de moi.\nViens ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "assieds-toi à côté de moi\nViens ___.",
+   "vagueHintStatus": "behall"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.003.0",
+   "ord": "LÀ-BAS",
+   "godkanda": [
+    "LÀ-BAS"
+   ],
+   "hint": "Le ballon est loin de nous.\nLe ballon est ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Le ballon se trouve près du banc, de l'autre côté.\nLe ballon est ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.004.0",
+   "ord": "MAINTENANT",
+   "godkanda": [
+    "MAINTENANT"
+   ],
+   "hint": "en ce moment\nNous commençons ___.",
+   "hintStatus": "behall",
+   "vagueHint": "la cloche sonne et nous commençons\nNous commençons ___.",
+   "vagueHintStatus": "behall"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.005.0",
+   "ord": "BIENTÔT",
+   "godkanda": [
+    "BIENTÔT"
+   ],
+   "hint": "dans peu de temps\nNous arrivons ___.",
+   "hintStatus": "behall",
+   "vagueHint": "le bus apparaît au coin\nNous arrivons ___.",
+   "vagueHintStatus": "behall"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.006.0",
+   "ord": "ENSUITE",
+   "godkanda": [
+    "ENSUITE"
+   ],
+   "hint": "Quel petit mot indique ce qui se passe après ?\nD’abord nous mangeons, ___ nous jouons.",
+   "hintStatus": "andrad",
+   "vagueHint": "finis de manger puis joue\nD’abord nous mangeons, ___ nous jouons.",
+   "vagueHintStatus": "behall"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.007.0",
+   "ord": "TOUJOURS",
+   "godkanda": [
+    "TOUJOURS"
+   ],
+   "hint": "à chaque fois\nElle arrive ___ à l’heure.",
+   "hintStatus": "behall",
+   "vagueHint": "Elle n'est jamais en retard.\nElle arrive ___ à l’heure.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.008.0",
+   "ord": "JAMAIS",
+   "godkanda": [
+    "JAMAIS"
+   ],
+   "hint": "Le contraire de toujours.\nJe ne suis ___ allé sur la Lune.",
+   "hintStatus": "andrad",
+   "vagueHint": "cela ne s'est pas produit une seule fois\nJe ne suis ___ allé sur la Lune.",
+   "vagueHintStatus": "behall"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.009.0",
+   "ord": "SOUVENT",
+   "godkanda": [
+    "SOUVENT"
+   ],
+   "hint": "de nombreuses fois\nNous allons ___ à la bibliothèque.",
+   "hintStatus": "behall",
+   "vagueHint": "plusieurs visites à la bibliothèque par semaine\nNous allons ___ à la bibliothèque.",
+   "vagueHintStatus": "behall"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.010.0",
+   "ord": "PARFOIS",
+   "godkanda": [
+    "PARFOIS"
+   ],
+   "hint": "De temps en temps, mais pas toujours.\nNous faisons ___ du pain.",
+   "hintStatus": "andrad",
+   "vagueHint": "On fait du pain certains week-ends, mais pas tous.\nNous faisons ___ du pain.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.011.0",
+   "ord": "ENSEMBLE",
+   "godkanda": [
+    "ENSEMBLE"
+   ],
+   "hint": "les uns avec les autres\nNous construisons la cabane ___.",
+   "hintStatus": "behall",
+   "vagueHint": "tu tiens pendant que je construis\nNous construisons la cabane ___.",
+   "vagueHintStatus": "behall"
+  },
+  {
+   "entryId": "wordclass.20261101.fr.adverb.012.0",
+   "ord": "DEHORS",
+   "godkanda": [
+    "DEHORS"
+   ],
+   "hint": "Pas dans la maison, mais en plein air.\nLes enfants jouent ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "mets ton manteau avant de quitter la maison\nLes enfants jouent ___.",
+   "vagueHintStatus": "behall"
+  }
+ ],
+ "rattade": [
+  {
+   "id": "practice.fr.present",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nChaque matin, elle ___ une pomme. (manger)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nChaque matin, elle ___ une pomme. (manger)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nChaque matin, elle ___ une pomme. (manger)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.present-etre",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nEn ce moment, nous ___ dans le jardin. (être)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nEn ce moment, nous ___ dans le jardin. (être)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nEn ce moment, nous ___ dans le jardin. (être)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.elision",
+   "falt": "hint",
+   "fore": [
+    "Raccourcis le petit mot donné et garde l'apostrophe.\n___arbre est grand. (le)",
+    "Devant « arbre », coupe le petit mot. Ajoute l'apostrophe.\n___arbre est grand. (le)"
+   ],
+   "efter": "Raccourcis le petit mot donné et mets une apostrophe.\n___arbre est grand. (le)",
+   "skal": "« garde » passar inte: apostrofen finns inte från början."
+  },
+  {
+   "id": "practice.fr.elision",
+   "falt": "vagueHint",
+   "fore": [
+    "Raccourcis le petit mot avant « arbre ». N'oublie pas l'apostrophe.\nNous parlons de cet arbre. ___arbre perd ses feuilles. (article défini)",
+    "Le petit mot se raccourcit devant un mot qui commence ainsi.\nNous parlons de cet arbre. ___arbre perd ses feuilles. (article défini)"
+   ],
+   "efter": "Le petit mot devant « arbre » perd sa dernière lettre.\nNous parlons de cet arbre. ___arbre perd ses feuilles. (article défini)",
+   "skal": "Säger något annat än den lätta."
+  },
+  {
+   "id": "practice.fr.partitive",
+   "falt": "vagueHint",
+   "fore": [
+    "Il y a une quantité de lait, sans dire combien.\nDans mon verre, il y a ___ lait. (quantité indéterminée)",
+    "Complète pour indiquer une quantité de lait.\nDans mon verre, il y a ___ lait. (quantité indéterminée)"
+   ],
+   "efter": "On ne dit pas combien de lait il y a.\nDans mon verre, il y a ___ lait. (quantité indéterminée)",
+   "skal": "Kortare, och upprepar inte « quantité »."
+  },
+  {
+   "id": "practice.fr.indefinite-masculine",
+   "falt": "vagueHint",
+   "fore": [
+    "Tu découvres ce jardin. Choisis le petit mot qui convient.\nJe découvre ___ jardin que je ne connaissais pas. (article indéfini)",
+    "Quel petit mot montre que tu découvres ce jardin ?\nJe découvre ___ jardin que je ne connaissais pas. (article indéfini)"
+   ],
+   "efter": "C'est la première fois que tu vois ce jardin. Quel petit mot manque ?\nJe découvre ___ jardin que je ne connaissais pas. (article indéfini)",
+   "skal": "« découvres » stod i båda."
+  },
+  {
+   "id": "practice.fr.indefinite-feminine",
+   "falt": "vagueHint",
+   "fore": [
+    "Tu découvres cette maison. Choisis le petit mot qui convient.\nJe découvre ___ maison que je ne connaissais pas. (article indéfini)",
+    "Quel petit mot montre que tu découvres cette maison ?\nJe découvre ___ maison que je ne connaissais pas. (article indéfini)"
+   ],
+   "efter": "C'est la première fois que tu vois cette maison. Quel petit mot manque ?\nJe découvre ___ maison que je ne connaissais pas. (article indéfini)",
+   "skal": "« découvres » stod i båda."
+  },
+  {
+   "id": "practice.fr.agreement-orange",
+   "falt": "hint",
+   "fore": [
+    "Écris le mot de couleur du ruban pour les deux robes.\nUn ruban orange, deux robes ___.",
+    "Les deux robes ont la même couleur que le ruban. Complète.\nUn ruban orange, deux robes ___."
+   ],
+   "efter": "Ce mot de couleur ne change pas, même pour deux robes.\nUn ruban orange, deux robes ___.",
+   "skal": "Visar varför det inte ska stå s."
+  },
+  {
+   "id": "practice.fr.agreement-compound",
+   "falt": "hint",
+   "fore": [
+    "Écris les deux mots de couleur du ruban pour les robes.\nUn ruban bleu clair, deux robes ___.",
+    "Les robes ont la même couleur que le ruban. Écris-la.\nUn ruban bleu clair, deux robes ___."
+   ],
+   "efter": "Ces deux mots de couleur ne changent pas, même pour deux robes.\nUn ruban bleu clair, deux robes ___.",
+   "skal": "Visar varför det inte ska stå s."
+  },
+  {
+   "id": "practice.fr.present-avoir",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nLe repas n'est pas encore servi : nous ___ faim. (avoir)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nLe repas n'est pas encore servi : nous ___ faim. (avoir)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nLe repas n'est pas encore servi : nous ___ faim. (avoir)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.present-aller",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nChaque matin, je ___ à pied à l'école. (aller)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nChaque matin, je ___ à pied à l'école. (aller)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nChaque matin, je ___ à pied à l'école. (aller)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.present-dormir",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nQuand la maison est calme, elle ___ paisiblement. (dormir)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nQuand la maison est calme, elle ___ paisiblement. (dormir)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nQuand la maison est calme, elle ___ paisiblement. (dormir)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.present-boire",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nQuand il a soif, il ___ de l'eau. (boire)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nQuand il a soif, il ___ de l'eau. (boire)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nQuand il a soif, il ___ de l'eau. (boire)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.present-nager",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nÀ la piscine, elle ___ d'un bord à l'autre. (nager)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nÀ la piscine, elle ___ d'un bord à l'autre. (nager)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nÀ la piscine, elle ___ d'un bord à l'autre. (nager)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.present-courir",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nPour attraper le bus, il ___ jusqu'à l'arrêt. (courir)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nPour attraper le bus, il ___ jusqu'à l'arrêt. (courir)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nPour attraper le bus, il ___ jusqu'à l'arrêt. (courir)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.present-jouer",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nAprès l'école, les enfants ___ dans le jardin. (jouer)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nAprès l'école, les enfants ___ dans le jardin. (jouer)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nAprès l'école, les enfants ___ dans le jardin. (jouer)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.present-grimper",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nPour atteindre le sommet, elle ___ sur le rocher. (grimper)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nPour atteindre le sommet, elle ___ sur le rocher. (grimper)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nPour atteindre le sommet, elle ___ sur le rocher. (grimper)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.present-voler",
+   "falt": "vagueHint",
+   "fore": [
+    "Choisis la forme du mot donné qui va avec la personne indiquée.\nLes ailes ouvertes, l'oiseau ___ au-dessus du lac. (voler)",
+    "Change le mot donné pour raconter ce qui se passe ici.\nLes ailes ouvertes, l'oiseau ___ au-dessus du lac. (voler)"
+   ],
+   "efter": "Regarde de qui on parle, puis écris la bonne forme du mot.\nLes ailes ouvertes, l'oiseau ___ au-dessus du lac. (voler)",
+   "skal": "« personne indiquée » är svårt, och raden liknade den lätta."
+  },
+  {
+   "id": "practice.fr.negation",
+   "falt": "vagueHint",
+   "fore": [
+    "Écris le mot qui complète le contraire de « Je chante ».\nLa chanson reste silencieuse : je ne chante ___.",
+    "Complète pour dire simplement le contraire de « Je chante ».\nLa chanson reste silencieuse : je ne chante ___."
+   ],
+   "efter": "On n'entend rien. Quel petit mot manque après « chante » ?\nLa chanson reste silencieuse : je ne chante ___.",
+   "skal": "« contraire » stod i båda."
+  },
+  {
+   "id": "practice.fr.imperfect",
+   "falt": "hint",
+   "fore": [
+    "Change le mot donné pour raconter ce que tu faisais souvent autrefois.\nQuand j’étais petit, je ___ souvent dehors. (jouer)",
+    "Écris le mot donné pour parler d'une habitude quand tu étais petit.\nQuand j’étais petit, je ___ souvent dehors. (jouer)"
+   ],
+   "efter": "Quand tu étais petit, tu faisais cela souvent. Change le mot donné.\nQuand j’étais petit, je ___ souvent dehors. (jouer)",
+   "skal": "Tydligare än « autrefois »."
+  },
+  {
+   "id": "practice.fr.imperfect",
+   "falt": "vagueHint",
+   "fore": [
+    "Change le mot donné pour parler d'une habitude ancienne.\nPendant mon enfance, je ___ dehors tous les soirs. (jouer)",
+    "Écris le mot pour raconter ce que tu faisais tous les soirs.\nPendant mon enfance, je ___ dehors tous les soirs. (jouer)"
+   ],
+   "efter": "Cela arrivait tous les soirs, il y a longtemps. Change le mot donné.\nPendant mon enfance, je ___ dehors tous les soirs. (jouer)",
+   "skal": "« une habitude ancienne » är svårt."
+  },
+  {
+   "id": "wordclass.20261101.fr.adverb.000.0",
+   "falt": "hint",
+   "fore": "à grande vitesse\nLe lapin court ___.",
+   "efter": "Comme une voiture de course.\nLe lapin court ___.",
+   "skal": "« vitesse » har samma stam som svaret."
+  },
+  {
+   "id": "wordclass.20261101.fr.adverb.007.0",
+   "falt": "vagueHint",
+   "fore": [
+    "Elle arrive à l'heure à chaque fois.\nElle arrive ___ à l’heure.",
+    "Elle n'arrive en retard à aucun moment.\nElle arrive ___ à l’heure."
+   ],
+   "efter": "Elle n'est jamais en retard.\nElle arrive ___ à l’heure.",
+   "skal": "Enklare."
+  },
+  {
+   "id": "wordclass.20261101.fr.adverb.008.0",
+   "falt": "hint",
+   "fore": [
+    "Cela ne m'est pas arrivé une seule fois.\nJe ne suis ___ allé sur la Lune.",
+    "Je n'ai pas fait ce voyage, même une seule fois.\nJe ne suis ___ allé sur la Lune."
+   ],
+   "efter": "Le contraire de toujours.\nJe ne suis ___ allé sur la Lune.",
+   "skal": "« une seule fois » stod i båda."
+  },
+  {
+   "id": "wordclass.20261101.fr.adverb.010.0",
+   "falt": "hint",
+   "fore": [
+    "Ce n'est pas chaque fois, mais cela arrive de temps en temps.\nNous faisons ___ du pain.",
+    "Cela arrive certains jours, mais pas tous.\nNous faisons ___ du pain."
+   ],
+   "efter": "De temps en temps, mais pas toujours.\nNous faisons ___ du pain.",
+   "skal": "« certains jours » stod i båda."
+  }
+ ],
+ "underkanda": [],
+ "fraga": [
+  "LE, LA och LES: « Ce chat dort » och « Ces enfants jouent » är också rätt franska och har lika många bokstäver. Ska CE och CES godkännas, eller ska raderna bort?",
+  "LENTEMENT: DOUCEMENT har lika många bokstäver och passar i samma mening. Ska det godkännas?",
+  "ORANGE och BLEU CLAIR: svaret står i spelets egen mening (« un ruban orange »), eftersom ordet inte böjs. Det är meningen med övningen. Är det för lätt?"
+ ],
+ "anmarkning": "För varje ledtråd är en av ChatGPT:s två varianter vald, eller en egen rad skriven. Meningen med luckan är alltid oförändrad. Status behall betyder att spelets text är kvar."
+}
