@@ -1,0 +1,835 @@
+{
+  "schemaVersion": 1,
+  "paket": "M10",
+  "sprak": "fr-FR",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/M10",
+      "commit": "ca2b122e9e9b244a40bce5ad5066d1334368f4ba"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/M10-FR-r2",
+      "commit": "736d9aa8c8b718215927a40c28204dc4898b8523"
+    }
+  ],
+  "antal": {
+    "rader": 40,
+    "godkanda": 40,
+    "rattadeRader": 15,
+    "rattadeFalt": 15,
+    "underkanda": 0,
+    "r2Rattelser": 8
+  },
+  "godkanda": [
+    {
+      "conceptId": "subject.clothing.rain-jacket",
+      "kategori": "👗 Kläder",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.clothing.rain-jacket.fr",
+        "ord": "veste imperméable",
+        "artikel": "la",
+        "godkanda": [
+          "VESTE IMPERMÉABLE"
+        ],
+        "hint": "Vêtement que tu enfiles sur ton pull pour rester au sec sous la pluie.",
+        "vagueHint": "Avec elle, tu peux laisser ton parapluie à la maison.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.clothing.bathrobe",
+      "kategori": "👗 Kläder",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.clothing.bathrobe.fr",
+        "ord": "peignoir",
+        "artikel": "le",
+        "godkanda": [
+          "PEIGNOIR"
+        ],
+        "hint": "Vêtement long et doux que tu mets après la douche.",
+        "vagueHint": "Tu peux le nouer à la taille avant le petit déjeuner.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.clothing.suspenders",
+      "kategori": "👗 Kläder",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.clothing.suspenders.fr",
+        "ord": "bretelles",
+        "artikel": "les",
+        "godkanda": [
+          "BRETELLES"
+        ],
+        "hint": "Deux bandes sur les épaules qui tiennent le pantalon.",
+        "vagueHint": "Même sans ceinture, elles empêchent ton pantalon de tomber.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.expression.tshirt",
+      "kategori": "👗 Kläder",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.en.0627",
+        "ord": "tee-shirt",
+        "artikel": "le",
+        "godkanda": [
+          "TEE-SHIRT"
+        ],
+        "hint": "Haut léger à manches courtes, sans boutons ni col.",
+        "vagueHint": "En été, tu peux en porter un avec un dessin devant.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.01",
+      "kategori": "👗 Kläder",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": null,
+        "ord": "chapeau",
+        "artikel": "le",
+        "godkanda": [
+          "CHAPEAU"
+        ],
+        "hint": "Tu le portes sur la tête, avec un bord tout autour.",
+        "vagueHint": "Un magicien peut en faire sortir un lapin.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "subject.body.hand",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.hand.fr",
+        "ord": "main",
+        "artikel": "la",
+        "godkanda": [
+          "MAIN"
+        ],
+        "hint": "Partie du corps au bout du bras, avec cinq doigts.",
+        "vagueHint": "Tu la lèves quand tu veux parler en classe.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.foot",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.foot.fr",
+        "ord": "pied",
+        "artikel": "le",
+        "godkanda": [
+          "PIED"
+        ],
+        "hint": "Partie au bout de la jambe que tu mets dans une chaussure.",
+        "vagueHint": "Dans le sable mouillé, il laisse une empreinte avec cinq petites marques.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.mouth",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.mouth.fr",
+        "ord": "bouche",
+        "artikel": "la",
+        "godkanda": [
+          "BOUCHE"
+        ],
+        "hint": "Ouverture du visage par laquelle on mange et on parle.",
+        "vagueHint": "Tu l'ouvres en grand chez le dentiste.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.eye",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.eye.fr",
+        "ord": "œil",
+        "artikel": "l'",
+        "godkanda": [
+          "ŒIL"
+        ],
+        "hint": "Une des deux parties de ton visage qui te permet de voir.",
+        "vagueHint": "Tu peux le fermer et garder l'autre ouvert.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.ear",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.ear.fr",
+        "ord": "oreille",
+        "artikel": "l'",
+        "godkanda": [
+          "OREILLE"
+        ],
+        "hint": "Partie sur le côté de ta tête qui te permet d'entendre.",
+        "vagueHint": "Tu mets la main dessus quand il y a trop de bruit.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.nose",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.nose.fr",
+        "ord": "nez",
+        "artikel": "le",
+        "godkanda": [
+          "NEZ"
+        ],
+        "hint": "Partie du visage qui permet de sentir les odeurs.",
+        "vagueHint": "Il coule quand tu es enrhumé.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.hair",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.hair.fr",
+        "ord": "cheveux",
+        "artikel": "les",
+        "godkanda": [
+          "CHEVEUX"
+        ],
+        "hint": "Ils poussent sur ta tête et tu peux les couper.",
+        "vagueHint": "Il peut en rester dans ta brosse.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.arm",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.arm.fr",
+        "ord": "bras",
+        "artikel": "le",
+        "godkanda": [
+          "BRAS"
+        ],
+        "hint": "Partie de ton corps entre l'épaule et la main.",
+        "vagueHint": "C'est souvent là que le médecin fait les vaccins.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.leg",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.leg.fr",
+        "ord": "jambe",
+        "artikel": "la",
+        "godkanda": [
+          "JAMBE"
+        ],
+        "hint": "Partie de ton corps qui te permet de marcher et de courir.",
+        "vagueHint": "Elle monte et descend quand tu pédales.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.tummy",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.tummy.fr",
+        "ord": "ventre",
+        "artikel": "le",
+        "godkanda": [
+          "VENTRE"
+        ],
+        "hint": "Partie avant du corps située sous la poitrine.",
+        "vagueHint": "Le nombril se trouve juste au milieu.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.heart",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.heart.fr",
+        "ord": "cœur",
+        "artikel": "le",
+        "godkanda": [
+          "CŒUR"
+        ],
+        "hint": "Il bat dans ta poitrine et fait circuler le sang dans ton corps.",
+        "vagueHint": "Il va plus vite quand tu as couru.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.tooth",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.tooth.fr",
+        "ord": "dent",
+        "artikel": "la",
+        "godkanda": [
+          "DENT"
+        ],
+        "hint": "Partie dure et blanche de ta bouche qui sert à mordre.",
+        "vagueHint": "Quand elle tombe, la petite souris vient la nuit.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.tongue",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.tongue.fr",
+        "ord": "langue",
+        "artikel": "la",
+        "godkanda": [
+          "LANGUE"
+        ],
+        "hint": "Partie de ta bouche qui bouge et te sert à goûter.",
+        "vagueHint": "Elle refroidit quand tu lèches une glace.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.finger",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.finger.fr",
+        "ord": "doigt",
+        "artikel": "le",
+        "godkanda": [
+          "DOIGT"
+        ],
+        "hint": "Une des cinq parties longues que tu peux plier au bout de ta main.",
+        "vagueHint": "On peut y porter une bague.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.toe",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.toe.fr",
+        "ord": "orteil",
+        "artikel": "l'",
+        "godkanda": [
+          "ORTEIL"
+        ],
+        "hint": "Une des cinq petites parties que tu peux bouger au bout du pied.",
+        "vagueHint": "Il peut dépasser par un trou au bout d'une chaussette.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.head",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.head.fr",
+        "ord": "tête",
+        "artikel": "la",
+        "godkanda": [
+          "TÊTE"
+        ],
+        "hint": "Partie du corps qui contient le cerveau et porte le visage.",
+        "vagueHint": "Tu mets un casque dessus pour faire du vélo.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.knee",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.knee.fr",
+        "ord": "genou",
+        "artikel": "le",
+        "godkanda": [
+          "GENOU"
+        ],
+        "hint": "Partie de la jambe qui se plie quand tu t'assois.",
+        "vagueHint": "Il touche parfois le sol quand tu avances à quatre pattes.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.elbow",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.elbow.fr",
+        "ord": "coude",
+        "artikel": "le",
+        "godkanda": [
+          "COUDE"
+        ],
+        "hint": "Partie du bras qui forme une pointe quand tu le plies.",
+        "vagueHint": "Tu peux le poser sur la table en te penchant.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.neck",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.neck.fr",
+        "ord": "cou",
+        "artikel": "le",
+        "godkanda": [
+          "COU"
+        ],
+        "hint": "Partie du corps entre la tête et les épaules.",
+        "vagueHint": "Une écharpe peut l'entourer.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.shoulder",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.shoulder.fr",
+        "ord": "épaule",
+        "artikel": "l'",
+        "godkanda": [
+          "ÉPAULE"
+        ],
+        "hint": "Partie près du cou où commence le bras.",
+        "vagueHint": "On peut y porter la bretelle d'un sac.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.thumb",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.thumb.fr",
+        "ord": "pouce",
+        "artikel": "le",
+        "godkanda": [
+          "POUCE"
+        ],
+        "hint": "Le doigt court et épais à côté des quatre autres.",
+        "vagueHint": "Tu le lèves pour dire que tout va bien.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.forehead",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.forehead.fr",
+        "ord": "front",
+        "artikel": "le",
+        "godkanda": [
+          "FRONT"
+        ],
+        "hint": "Partie du visage située au-dessus des sourcils.",
+        "vagueHint": "Tu le vois mieux quand tu écartes ta frange.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.eyebrow",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.eyebrow.fr",
+        "ord": "sourcil",
+        "artikel": "le",
+        "godkanda": [
+          "SOURCIL"
+        ],
+        "hint": "Ligne de poils au-dessus d'un œil.",
+        "vagueHint": "Tu peux le lever quand quelque chose te surprend.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.eyelash",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.eyelash.fr",
+        "ord": "cil",
+        "artikel": "le",
+        "godkanda": [
+          "CIL"
+        ],
+        "hint": "Petit poil au bord de la paupière, près de ton œil.",
+        "vagueHint": "Tu peux en trouver un sur ta joue après avoir frotté ton visage.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.wrist",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.wrist.fr",
+        "ord": "poignet",
+        "artikel": "le",
+        "godkanda": [
+          "POIGNET"
+        ],
+        "hint": "Partie juste avant la main qui se plie quand tu fais coucou.",
+        "vagueHint": "On y porte souvent une montre.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.heel",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.heel.fr",
+        "ord": "talon",
+        "artikel": "le",
+        "godkanda": [
+          "TALON"
+        ],
+        "hint": "Partie arrière du pied qui touche le sol.",
+        "vagueHint": "Une chaussure trop petite peut frotter à cet endroit.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.ankle",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.ankle.fr",
+        "ord": "cheville",
+        "artikel": "la",
+        "godkanda": [
+          "CHEVILLE"
+        ],
+        "hint": "Partie qui relie le pied à la jambe.",
+        "vagueHint": "Ta chaussette peut la couvrir juste au-dessus du pied.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.rib",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.rib.fr",
+        "ord": "côte",
+        "artikel": "la",
+        "godkanda": [
+          "CÔTE"
+        ],
+        "hint": "Os courbé qui protège le cœur et les poumons.",
+        "vagueHint": "Sur un squelette, on en voit plusieurs autour de la poitrine.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.spine",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.spine.fr",
+        "ord": "colonne vertébrale",
+        "artikel": "la",
+        "godkanda": [
+          "COLONNE VERTÉBRALE"
+        ],
+        "hint": "Suite de petits os au milieu de ton dos.",
+        "vagueHint": "Elle t'aide à te tenir droit et à te pencher en avant.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.brain",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.brain.fr",
+        "ord": "cerveau",
+        "artikel": "le",
+        "godkanda": [
+          "CERVEAU"
+        ],
+        "hint": "Partie à l'intérieur de ta tête qui te permet de penser.",
+        "vagueHint": "Il te permet de te souvenir et de rêver.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.lung",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.lung.fr",
+        "ord": "poumon",
+        "artikel": "le",
+        "godkanda": [
+          "POUMON"
+        ],
+        "hint": "Il se remplit d'air dans ta poitrine quand tu respires.",
+        "vagueHint": "L'air en sort quand tu gonfles un ballon.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.liver",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.liver.fr",
+        "ord": "foie",
+        "artikel": "le",
+        "godkanda": [
+          "FOIE"
+        ],
+        "hint": "Partie du corps sous les côtes qui aide à nettoyer le sang.",
+        "vagueHint": "Il aide ton corps à utiliser les graisses des aliments.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.kidney",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.kidney.fr",
+        "ord": "rein",
+        "artikel": "le",
+        "godkanda": [
+          "REIN"
+        ],
+        "hint": "Partie du corps en forme de haricot qui fabrique le pipi.",
+        "vagueHint": "Tu en as normalement deux, un de chaque côté du dos.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.muscle",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.muscle.fr",
+        "ord": "muscle",
+        "artikel": "le",
+        "godkanda": [
+          "MUSCLE"
+        ],
+        "hint": "Partie du corps qui se tend pour te permettre de bouger.",
+        "vagueHint": "Il peut être fatigué si tu soulèves souvent quelque chose de lourd.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.body.skeleton",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "subject.body.skeleton.fr",
+        "ord": "squelette",
+        "artikel": "le",
+        "godkanda": [
+          "SQUELETTE"
+        ],
+        "hint": "Ensemble des os qui soutiennent le corps.",
+        "vagueHint": "En classe, tu peux en voir un modèle avec un crâne tout en haut.",
+        "status": "andrad"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "conceptId": "subject.clothing.suspenders",
+      "ord": "bretelles",
+      "falt": "vagueHint",
+      "fore": "Même sans ceinture, ton pantalon reste bien en place.",
+      "efter": "Même sans ceinture, elles empêchent ton pantalon de tomber.",
+      "skal": "Beskrev byxorna, inte hängslena."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.01",
+      "ord": "chapeau",
+      "falt": "vagueHint",
+      "fore": "Son bord protège ton visage du soleil.",
+      "efter": "Un magicien peut en faire sortir un lapin.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.body.hand",
+      "ord": "main",
+      "falt": "vagueHint",
+      "fore": "Quand tu applaudis, elle rencontre celle de l'autre côté.",
+      "efter": "Tu la lèves quand tu veux parler en classe.",
+      "skal": "\"Celle de l'autre côté\" är svårt att förstå."
+    },
+    {
+      "conceptId": "subject.body.mouth",
+      "ord": "bouche",
+      "falt": "vagueHint",
+      "fore": "Tu l'ouvres grand chez le dentiste.",
+      "efter": "Tu l'ouvres en grand chez le dentiste.",
+      "skal": "Rätt uttryck är \"ouvrir en grand\"."
+    },
+    {
+      "conceptId": "subject.body.eye",
+      "ord": "œil",
+      "falt": "vagueHint",
+      "fore": "Tu le fermes brièvement tandis que l'autre reste ouvert.",
+      "efter": "Tu peux le fermer et garder l'autre ouvert.",
+      "skal": "\"Brièvement\" och \"tandis que\" är vuxet språk."
+    },
+    {
+      "conceptId": "subject.body.ear",
+      "ord": "oreille",
+      "falt": "vagueHint",
+      "fore": "Tu la caches avec ta paume quand il y a trop de bruit.",
+      "efter": "Tu mets la main dessus quand il y a trop de bruit.",
+      "skal": "\"Paume\" är ett svårt ord."
+    },
+    {
+      "conceptId": "subject.body.nose",
+      "ord": "nez",
+      "falt": "vagueHint",
+      "fore": "Tu sens le pain frais avant même de le voir.",
+      "efter": "Il coule quand tu es enrhumé.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.body.arm",
+      "ord": "bras",
+      "falt": "vagueHint",
+      "fore": "Tu le lèves pour répondre à une question en classe.",
+      "efter": "C'est souvent là que le médecin fait les vaccins.",
+      "skal": "I Frankrike räcker man upp main eller doigt i klassen, inte bras. Då blev fler svar rätt."
+    },
+    {
+      "conceptId": "subject.body.tummy",
+      "ord": "ventre",
+      "falt": "vagueHint",
+      "fore": "Le nombril se trouve au milieu de cette partie du corps.",
+      "efter": "Le nombril se trouve juste au milieu.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.body.heart",
+      "ord": "cœur",
+      "falt": "vagueHint",
+      "fore": "Il bat plus vite quand tu as couru.",
+      "efter": "Il va plus vite quand tu as couru.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "subject.body.tooth",
+      "ord": "dent",
+      "falt": "vagueHint",
+      "fore": "Quand elle tombe, il peut rester un trou dans ton sourire.",
+      "efter": "Quand elle tombe, la petite souris vient la nuit.",
+      "skal": "Lilla musen är Frankrikes tandfe. Alla barn känner till den."
+    },
+    {
+      "conceptId": "subject.body.finger",
+      "ord": "doigt",
+      "falt": "vagueHint",
+      "fore": "Tu peux montrer une lettre avec lui.",
+      "efter": "On peut y porter une bague.",
+      "skal": "\"Avec lui\" om en kroppsdel låter onaturligt."
+    },
+    {
+      "conceptId": "subject.body.lung",
+      "ord": "poumon",
+      "falt": "hint",
+      "fore": "Une des deux parties de ta poitrine qui se remplit d'air quand tu respires.",
+      "efter": "Il se remplit d'air dans ta poitrine quand tu respires.",
+      "skal": "Rättelsen i r2 blandade singular och plural."
+    },
+    {
+      "conceptId": "subject.body.kidney",
+      "ord": "rein",
+      "falt": "hint",
+      "fore": "Partie du corps en forme de haricot qui nettoie le sang.",
+      "efter": "Partie du corps en forme de haricot qui fabrique le pipi.",
+      "skal": "Rättelsen i r2 tog bort kisset, som är det viktigaste i förlagan."
+    },
+    {
+      "conceptId": "subject.body.skeleton",
+      "ord": "squelette",
+      "falt": "vagueHint",
+      "fore": "En classe, tu peux voir un modèle avec tous les os du corps.",
+      "efter": "En classe, tu peux en voir un modèle avec un crâne tout en haut.",
+      "skal": "Rättelsen i r2 gav \"os\" i båda ledtrådarna. Den gamla var bättre."
+    }
+  ],
+  "underkanda": [],
+  "fraga": [
+    {
+      "conceptId": "subject.clothing.rain-jacket",
+      "ord": "veste imperméable",
+      "fraga": "Veste imperméable, imperméable eller K-way?"
+    }
+  ]
+}

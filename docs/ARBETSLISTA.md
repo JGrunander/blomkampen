@@ -49,7 +49,7 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 **Joakims beställning:** ChatGPT ska ha saker att göra hela tiden till den 5 januari. **Allt på svenska och engelska görs klart först**, sedan de nya språken. **Rösterna till de nya språken görs senare**, så beställ inget ljud. Den här kön gäller före alla äldre ordningar i filen.
 
-**Regler efter Claudes granskning av franskan M01–M08 (31 december). Gäller alla språk och alla nya paket:**
+**Regler efter Claudes granskning av franskan M01–M12 (31 december). Gäller alla språk och alla nya paket:**
 
 1. **Lätt och vag ledtråd ska säga olika saker. Det här är det vanligaste felet: 34 rättelser i M05–M08.** Samma viktiga ord får inte stå i båda. Fel: `voix` i båda för CHANTER, `planches` i båda för TERRASSE EN BOIS. Rättar du den ena: läs den andra en gång till.
 2. **Ordet "den" ska ha samma genus som svaret.** Fel: `banane` … `avant de le manger`. Rätt: `la manger`.
@@ -75,8 +75,17 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | 8 | Osäkra tecken ritas om, sist och bara om tiden räcker | T24, T25 |
 | 9 | **Nytt 31 december: andra genomläsningen av de vanliga orden** med reglerna ovan, franska först, sedan spanska och serbiska. Bara rättelser | W01–W16, `<paket>-FR-r2`, `-ES-r2`, `-SR-r2` |
 | 10 | **Nytt 31 december: det som fortfarande saknas i Språklekar** | S15 |
-| 11 | **Nytt 31 december kl. 13: fler ljudövningar som saknas mot svenskan** | S16, S17 |
-| 12 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
+| 11 | Fler ljudövningar som saknas mot svenskan. **Lämnat 31 december, gör inte om det** | S16, S17 |
+| 12 | **Nytt 31 december kl. 17: tredje genomläsningen med reglerna ovan**, se r3 här nedanför | `-r3` |
+| 13 | Reserv om allt annat är klart: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
+
+**r3, tredje genomläsningen (31 december kl. 17).** De första `-r2`-paketen skrevs före reglerna ovan, och därför rättar Claude fortfarande ungefär hälften av raderna. Läs paketet med `-r2` inräknat och lämna bara rättelser, i samma format som `-r2`. Kontrollera för varje ord: samma viktiga ord i båda ledtrådarna? genus? en del av svaret i ledtråden? säger barn i landet ordet? Lämna på `drafts/content/es-fr-sr/<paket>-<språk>-r3`.
+
+1. Franska: M13–M19, sedan V01 och V02.
+2. Spanska: M01–M19, sedan V01 och V02.
+3. Serbiska: M01–M19, sedan V01 och V02.
+
+Titta i `docs/blomkampen/granskat/M05-FR.json` till `M12-FR.json` under `rattade`. Där står före, efter och skäl för varje fel. Samma ord har ofta samma fel på spanska och serbiska.
 
 **S16 och S17, ett paket per språk och övning, franska först, sedan spanska och serbiska.** S15 är lämnat, gör inte om det. Samma format och regler som S11–S13. Upprepa inget. Talen är det som ChatGPT har lämnat hittills, före Claudes granskning. **Kvalitet före antal:** tar bra ord slut blir det färre, och det skrivs under `osakra`. Lyssna efter uttalet, inte stavningen, och kontrollera att bara ett svar är rätt.
 
@@ -603,7 +612,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 
 | Språk | Granskade paket | Godkända rader | Varav rättade | Underkända |
 |---|---|---:|---:|---:|
-| Franska | M01, M02, M03, M04, M05, M06, M07, M08 | 313 | 144 | 7 |
+| Franska | M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12 | 473 | 230 | 7 |
 | Spanska | – | 0 | 0 | 0 |
 | Serbiska | – | 0 | 0 | 0 |
 

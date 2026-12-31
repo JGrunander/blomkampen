@@ -1,0 +1,919 @@
+{
+  "schemaVersion": 1,
+  "paket": "M11",
+  "sprak": "fr-FR",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/M11",
+      "commit": "70e9ca1e2337e64509c6ad26eed2ccbcaff683d4"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/M11-FR-r2",
+      "commit": "92b429f3cc9cead2a3c2e9cabbd9e19daa7d4294"
+    }
+  ],
+  "antal": {
+    "rader": 40,
+    "godkanda": 40,
+    "rattadeRader": 19,
+    "rattadeFalt": 23,
+    "underkanda": 0,
+    "r2Rattelser": 9
+  },
+  "godkanda": [
+    {
+      "conceptId": "shared.expression.x-ray",
+      "kategori": "👋 Kroppen",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.en.0629",
+        "ord": "radiographie",
+        "artikel": "la",
+        "godkanda": [
+          "RADIOGRAPHIE"
+        ],
+        "hint": "Image qui permet de voir les os à l'intérieur de ton corps.",
+        "vagueHint": "Après une chute, le médecin la regarde pour savoir si ton bras est cassé.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "vocabulary.easy.20261104.10.sv.12",
+      "kategori": "👋 Kroppen",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": null,
+        "ord": "cuisse",
+        "artikel": "la",
+        "godkanda": [
+          "CUISSE"
+        ],
+        "hint": "Partie de la jambe entre la hanche et le genou.",
+        "vagueHint": "Elle repose sur la chaise quand tu es assis.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.happy",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.happy.fr",
+        "ord": "heureux",
+        "artikel": null,
+        "godkanda": [
+          "HEUREUX"
+        ],
+        "hint": "Tu te sens bien quand il t'arrive quelque chose de joyeux.",
+        "vagueHint": "Une bonne nouvelle te fait sourire.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.sad",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.sad.fr",
+        "ord": "triste",
+        "artikel": null,
+        "godkanda": [
+          "TRISTE"
+        ],
+        "hint": "Tu as envie de pleurer parce que tu as de la peine.",
+        "vagueHint": "Ton meilleur ami déménage loin et il va te manquer.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.angry",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.angry.fr",
+        "ord": "fâché",
+        "artikel": null,
+        "godkanda": [
+          "FÂCHÉ"
+        ],
+        "hint": "Tu ressens de la colère quand quelqu'un est injuste avec toi.",
+        "vagueHint": "Quelqu'un triche au jeu et tu fronces les sourcils.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.scared",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.scared.fr",
+        "ord": "effrayé",
+        "artikel": null,
+        "godkanda": [
+          "EFFRAYÉ"
+        ],
+        "hint": "Tu ressens de la peur et tu as envie de te cacher.",
+        "vagueHint": "Un bruit fort et soudain peut faire battre ton cœur plus vite.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.tired",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.tired.fr",
+        "ord": "fatigué",
+        "artikel": null,
+        "godkanda": [
+          "FATIGUÉ"
+        ],
+        "hint": "Tu manques de force et tu as besoin de te reposer.",
+        "vagueHint": "Après une longue journée, tes yeux ont du mal à rester ouverts.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.hungry",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.hungry.fr",
+        "ord": "avoir faim",
+        "artikel": null,
+        "godkanda": [
+          "AVOIR FAIM"
+        ],
+        "hint": "Tu te sens comme ça quand ton corps a besoin de manger.",
+        "vagueHint": "Ton ventre gargouille si tu n'as pas mangé depuis longtemps.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.thirsty",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.thirsty.fr",
+        "ord": "avoir soif",
+        "artikel": null,
+        "godkanda": [
+          "AVOIR SOIF"
+        ],
+        "hint": "Tu te sens comme ça quand ton corps a besoin de boire.",
+        "vagueHint": "Tu as couru en pleine chaleur et ta bouche est sèche.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.brave",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.brave.fr",
+        "ord": "courageux",
+        "artikel": null,
+        "godkanda": [
+          "COURAGEUX"
+        ],
+        "hint": "Tu oses faire quelque chose même si tu as peur.",
+        "vagueHint": "Ton cœur bat vite, mais tu parles quand même devant ta classe.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.calm",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.calm.fr",
+        "ord": "calme",
+        "artikel": null,
+        "godkanda": [
+          "CALME"
+        ],
+        "hint": "Tu te détends, sans inquiétude et sans te presser.",
+        "vagueHint": "Après un moment de repos, tu respires lentement.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.excited",
+      "kategori": "😊 Känslor",
+      "niva": "hard",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.excited.fr",
+        "ord": "enthousiaste",
+        "artikel": null,
+        "godkanda": [
+          "ENTHOUSIASTE"
+        ],
+        "hint": "Tu as hâte de faire quelque chose qui te plaît.",
+        "vagueHint": "La veille d'une sortie que tu attends, tu as du mal à dormir.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.jealous",
+      "kategori": "😊 Känslor",
+      "niva": "hard",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.jealous.fr",
+        "ord": "jaloux",
+        "artikel": null,
+        "godkanda": [
+          "JALOUX"
+        ],
+        "hint": "Tu te sens mal parce qu'une autre personne a ce que tu voudrais.",
+        "vagueHint": "Ta sœur reçoit un cadeau que tu voudrais avoir.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.proud",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.proud.fr",
+        "ord": "fier",
+        "artikel": null,
+        "godkanda": [
+          "FIER"
+        ],
+        "hint": "Tu es content de toi parce que tu as réussi quelque chose.",
+        "vagueHint": "Tu montres ton dessin aux autres après avoir beaucoup travaillé dessus.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.nervous",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.nervous.fr",
+        "ord": "nerveux",
+        "artikel": null,
+        "godkanda": [
+          "NERVEUX"
+        ],
+        "hint": "Tu t'inquiètes de quelque chose qui va bientôt arriver.",
+        "vagueHint": "Avant de parler devant la classe, tes mains peuvent trembler un peu.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.embarrassed",
+      "kategori": "😊 Känslor",
+      "niva": "hard",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.embarrassed.fr",
+        "ord": "gêné",
+        "artikel": null,
+        "godkanda": [
+          "GÊNÉ"
+        ],
+        "hint": "Tu voudrais te cacher parce que tu te sens mal devant les autres.",
+        "vagueHint": "Tu dis le mauvais prénom en classe et tes joues deviennent rouges.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.surprised",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.surprised.fr",
+        "ord": "surpris",
+        "artikel": null,
+        "godkanda": [
+          "SURPRIS"
+        ],
+        "hint": "Tu ne t'attendais pas à ce qui vient de se passer.",
+        "vagueHint": "Ton cousin arrive alors que tu le croyais loin.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.lonely",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.lonely.fr",
+        "ord": "seul",
+        "artikel": null,
+        "godkanda": [
+          "SEUL"
+        ],
+        "hint": "Tu aimerais avoir quelqu'un avec qui parler ou jouer.",
+        "vagueHint": "À la récréation, personne ne vient te voir.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.grateful",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.grateful.fr",
+        "ord": "reconnaissant",
+        "artikel": null,
+        "godkanda": [
+          "RECONNAISSANT"
+        ],
+        "hint": "Tu es content parce que quelqu'un t'a aidé ou t'a fait un cadeau.",
+        "vagueHint": "Un ami retrouve ton bonnet et tu veux lui rendre service.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.frustrated",
+      "kategori": "😊 Känslor",
+      "niva": "hard",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.frustrated.fr",
+        "ord": "frustré",
+        "artikel": null,
+        "godkanda": [
+          "FRUSTRÉ"
+        ],
+        "hint": "Tu te sens mal parce que tu essaies plusieurs fois sans réussir.",
+        "vagueHint": "Une pièce du puzzle ne rentre pas et tu as envie d'abandonner.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.nostalgic",
+      "kategori": "😊 Känslor",
+      "niva": "hard",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.nostalgic.fr",
+        "ord": "nostalgique",
+        "artikel": null,
+        "godkanda": [
+          "NOSTALGIQUE"
+        ],
+        "hint": "Tu repenses à un bon moment passé, qui te manque un peu.",
+        "vagueHint": "Une vieille chanson te rappelle quand tu étais petit.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.feeling.inspired",
+      "kategori": "😊 Känslor",
+      "niva": "hard",
+      "ordklass": "adjective",
+      "fr": {
+        "entryId": "shared.feeling.inspired.fr",
+        "ord": "inspiré",
+        "artikel": null,
+        "godkanda": [
+          "INSPIRÉ"
+        ],
+        "hint": "Quelque chose de beau te donne des idées et l'envie de créer.",
+        "vagueHint": "Après une visite au musée, tu te mets tout de suite à peindre.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.extra.nightmare",
+      "kategori": "😊 Känslor",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.en.0615",
+        "ord": "cauchemar",
+        "artikel": "le",
+        "godkanda": [
+          "CAUCHEMAR"
+        ],
+        "hint": "Un rêve qui te fait très peur.",
+        "vagueHint": "Tu te réveilles en sursaut, mais rien n'est vraiment arrivé.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.expression.self-esteem",
+      "kategori": "😊 Känslor",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.en.0633",
+        "ord": "estime de soi",
+        "artikel": "l'",
+        "godkanda": [
+          "ESTIME DE SOI"
+        ],
+        "hint": "La valeur que tu te donnes, sans avoir besoin de réussir à tout.",
+        "vagueHint": "Tu as perdu un match, mais tu sais que tu vaux autant qu'avant.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.expression.heartbreak",
+      "kategori": "😊 Känslor",
+      "niva": "hard",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.en.0643",
+        "ord": "chagrin d'amour",
+        "artikel": "le",
+        "godkanda": [
+          "CHAGRIN D'AMOUR"
+        ],
+        "hint": "Grande peine quand ton petit copain ou ta petite copine te quitte.",
+        "vagueHint": "Tu as le cœur brisé parce que l'autre ne ressent pas la même chose.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.59",
+      "kategori": "😊 Känslor",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": null,
+        "ord": "câlin",
+        "artikel": "le",
+        "godkanda": [
+          "CÂLIN"
+        ],
+        "hint": "Quand tu entoures quelqu'un de tes bras pour lui montrer que tu l'aimes.",
+        "vagueHint": "Deux amis qui se retrouvent peuvent s'en faire un gros.",
+        "status": "ny"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0182",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0182",
+        "ord": "ballon",
+        "artikel": "le",
+        "godkanda": [
+          "BALLON"
+        ],
+        "hint": "Objet rond que l'on lance, que l'on attrape ou que l'on frappe du pied.",
+        "vagueHint": "Il peut rebondir quand il touche le sol.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0183",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0183",
+        "ord": "livre",
+        "artikel": "le",
+        "godkanda": [
+          "LIVRE"
+        ],
+        "hint": "Ensemble de pages reliées contenant du texte ou des images.",
+        "vagueHint": "Le soir, tu peux choisir une histoire sur l'étagère avant de dormir.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0184",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0184",
+        "ord": "chaise",
+        "artikel": "la",
+        "godkanda": [
+          "CHAISE"
+        ],
+        "hint": "Siège avec un dossier pour une personne.",
+        "vagueHint": "Un invité arrive au dîner et tu dois en apporter une de plus.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0185",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0185",
+        "ord": "lit",
+        "artikel": "le",
+        "godkanda": [
+          "LIT"
+        ],
+        "hint": "Meuble sur lequel on dort.",
+        "vagueHint": "Il a souvent un matelas, un oreiller et une couverture.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0186",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0186",
+        "ord": "table",
+        "artikel": "la",
+        "godkanda": [
+          "TABLE"
+        ],
+        "hint": "Meuble avec un dessus plat pour manger ou travailler.",
+        "vagueHint": "On y pose des assiettes, des jeux ou des feuilles.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0187",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0187",
+        "ord": "porte",
+        "artikel": "la",
+        "godkanda": [
+          "PORTE"
+        ],
+        "hint": "Ce que tu ouvres et fermes pour entrer dans une pièce.",
+        "vagueHint": "Tu y frappes trois petits coups : toc, toc, toc !",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0188",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0188",
+        "ord": "lampe",
+        "artikel": "la",
+        "godkanda": [
+          "LAMPE"
+        ],
+        "hint": "Objet qui produit de la lumière.",
+        "vagueHint": "Quand le jour baisse, elle éclaire le coin lecture.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0189",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0189",
+        "ord": "horloge",
+        "artikel": "l'",
+        "godkanda": [
+          "HORLOGE"
+        ],
+        "hint": "Objet avec des aiguilles ou des chiffres qui donne l'heure.",
+        "vagueHint": "En la regardant sur le mur, tu sais quand il faut partir à l'école.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0190",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0190",
+        "ord": "miroir",
+        "artikel": "le",
+        "godkanda": [
+          "MIROIR"
+        ],
+        "hint": "Surface brillante où tu peux voir ton visage.",
+        "vagueHint": "Si tu lèves la main devant, l'image suit ton geste.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0191",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0191",
+        "ord": "poupée",
+        "artikel": "la",
+        "godkanda": [
+          "POUPÉE"
+        ],
+        "hint": "Jouet qui ressemble à un bébé ou à une petite fille.",
+        "vagueHint": "On peut l'habiller, la coiffer et lui inventer une histoire.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0192",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0192",
+        "ord": "voiture",
+        "artikel": "la",
+        "godkanda": [
+          "VOITURE"
+        ],
+        "hint": "Véhicule avec un moteur et généralement quatre roues.",
+        "vagueHint": "Une personne tient le volant, les autres s'assoient à côté ou derrière.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared-game.bicycle",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "shared-game.bicycle.fr",
+        "ord": "vélo",
+        "artikel": "le",
+        "godkanda": [
+          "VÉLO"
+        ],
+        "hint": "Tu le fais avancer en appuyant sur des pédales.",
+        "vagueHint": "Au début, on y met deux petites roues pour ne pas tomber.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0194",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0194",
+        "ord": "bateau",
+        "artikel": "le",
+        "godkanda": [
+          "BATEAU"
+        ],
+        "hint": "Véhicule qui se déplace sur l'eau.",
+        "vagueHint": "Tu peux l'attacher au ponton quand tu descends à terre.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0195",
+      "kategori": "🎯 Saker",
+      "niva": "easy",
+      "ordklass": "noun",
+      "fr": {
+        "entryId": "extension.fr.sv.0195",
+        "ord": "train",
+        "artikel": "le",
+        "godkanda": [
+          "TRAIN"
+        ],
+        "hint": "Véhicule composé de wagons qui circule sur des rails.",
+        "vagueHint": "Les voyageurs l'attendent sur le quai de la gare.",
+        "status": "andrad"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "conceptId": "shared.expression.x-ray",
+      "ord": "radiographie",
+      "falt": "vagueHint",
+      "fore": "Après une chute, le médecin peut s'en servir pour voir un os cassé.",
+      "efter": "Après une chute, le médecin la regarde pour savoir si ton bras est cassé.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared.feeling.sad",
+      "ord": "triste",
+      "falt": "hint",
+      "fore": "Tu as envie de pleurer quand quelque chose de malheureux arrive.",
+      "efter": "Tu as envie de pleurer parce que tu as de la peine.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "shared.feeling.sad",
+      "ord": "triste",
+      "falt": "vagueHint",
+      "fore": "Un ami te manque depuis son départ.",
+      "efter": "Ton meilleur ami déménage loin et il va te manquer.",
+      "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "shared.feeling.angry",
+      "ord": "fâché",
+      "falt": "vagueHint",
+      "fore": "Tu as envie de protester quand quelqu'un triche.",
+      "efter": "Quelqu'un triche au jeu et tu fronces les sourcils.",
+      "skal": "\"Protester\" är svårt."
+    },
+    {
+      "conceptId": "shared.feeling.thirsty",
+      "ord": "avoir soif",
+      "falt": "vagueHint",
+      "fore": "Après avoir couru par une journée chaude, tu peux avoir la bouche sèche.",
+      "efter": "Tu as couru en pleine chaleur et ta bouche est sèche.",
+      "skal": "\"Avoir\" ingår i svaret och stod två gånger."
+    },
+    {
+      "conceptId": "shared.feeling.calm",
+      "ord": "calme",
+      "falt": "vagueHint",
+      "fore": "Après avoir soufflé un peu, tu respires lentement.",
+      "efter": "Après un moment de repos, tu respires lentement.",
+      "skal": "\"Avoir soufflé\" kan läsas på två sätt."
+    },
+    {
+      "conceptId": "shared.feeling.proud",
+      "ord": "fier",
+      "falt": "hint",
+      "fore": "Tu es content d'avoir réussi quelque chose, ou de la réussite d'un proche.",
+      "efter": "Tu es content de toi parce que tu as réussi quelque chose.",
+      "skal": "Rättelsen i r2 var tung och svår."
+    },
+    {
+      "conceptId": "shared.feeling.lonely",
+      "ord": "seul",
+      "falt": "vagueHint",
+      "fore": "Même entouré de gens, on peut souhaiter avoir quelqu'un à qui parler.",
+      "efter": "À la récréation, personne ne vient te voir.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared.feeling.grateful",
+      "ord": "reconnaissant",
+      "falt": "hint",
+      "fore": "Tu es content de ce que quelqu'un t'a donné ou d'une aide reçue.",
+      "efter": "Tu es content parce que quelqu'un t'a aidé ou t'a fait un cadeau.",
+      "skal": "\"Une aide reçue\" är vuxet språk."
+    },
+    {
+      "conceptId": "shared.feeling.inspired",
+      "ord": "inspiré",
+      "falt": "vagueHint",
+      "fore": "Tu vois un beau tableau et tu as envie de peindre aussi.",
+      "efter": "Après une visite au musée, tu te mets tout de suite à peindre.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared.extra.nightmare",
+      "ord": "cauchemar",
+      "falt": "vagueHint",
+      "fore": "Tu te réveilles avec la peur, puis tu vois que rien n'est vraiment arrivé.",
+      "efter": "Tu te réveilles en sursaut, mais rien n'est vraiment arrivé.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared.expression.self-esteem",
+      "ord": "estime de soi",
+      "falt": "vagueHint",
+      "fore": "Tu as perdu un match, mais tu sais que tu comptes toujours.",
+      "efter": "Tu as perdu un match, mais tu sais que tu vaux autant qu'avant.",
+      "skal": "\"Tu comptes\" kan också betyda att räkna."
+    },
+    {
+      "conceptId": "shared.expression.heartbreak",
+      "ord": "chagrin d'amour",
+      "falt": "hint",
+      "fore": "Grande tristesse quand la personne que tu aimes ne t'aime pas en retour.",
+      "efter": "Grande peine quand ton petit copain ou ta petite copine te quitte.",
+      "skal": "\"Aimer\" har samma stam som amour."
+    },
+    {
+      "conceptId": "shared.expression.heartbreak",
+      "ord": "chagrin d'amour",
+      "falt": "vagueHint",
+      "fore": "Tu aimes quelqu'un qui ne ressent pas la même chose et tu as de la peine.",
+      "efter": "Tu as le cœur brisé parce que l'autre ne ressent pas la même chose.",
+      "skal": "\"Aimer\" har samma stam som amour."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.59",
+      "ord": "câlin",
+      "falt": "vagueHint",
+      "fore": "Deux amis qui se retrouvent peuvent s'en faire un très fort.",
+      "efter": "Deux amis qui se retrouvent peuvent s'en faire un gros.",
+      "skal": "Man säger \"un gros câlin\"."
+    },
+    {
+      "conceptId": "legacy.sv.0182",
+      "ord": "ballon",
+      "falt": "hint",
+      "fore": "Objet rond que l'on lance, frappe ou fait rebondir pour jouer.",
+      "efter": "Objet rond que l'on lance, que l'on attrape ou que l'on frappe du pied.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0187",
+      "ord": "porte",
+      "falt": "vagueHint",
+      "fore": "Tu tournes sa poignée pour entrer dans une autre pièce.",
+      "efter": "Tu y frappes trois petits coups : toc, toc, toc !",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0189",
+      "ord": "horloge",
+      "falt": "hint",
+      "fore": "Objet avec des aiguilles ou des chiffres qui indique le temps.",
+      "efter": "Objet avec des aiguilles ou des chiffres qui donne l'heure.",
+      "skal": "\"Indique le temps\" kan betyda väder. Man säger \"donner l'heure\"."
+    },
+    {
+      "conceptId": "legacy.sv.0191",
+      "ord": "poupée",
+      "falt": "hint",
+      "fore": "Jouet représentant une personne.",
+      "efter": "Jouet qui ressemble à un bébé ou à une petite fille.",
+      "skal": "\"Représentant\" är vuxet språk."
+    },
+    {
+      "conceptId": "legacy.sv.0191",
+      "ord": "poupée",
+      "falt": "vagueHint",
+      "fore": "On peut habiller ce jouet et lui donner un rôle dans une histoire.",
+      "efter": "On peut l'habiller, la coiffer et lui inventer une histoire.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared-game.bicycle",
+      "ord": "vélo",
+      "falt": "hint",
+      "fore": "Véhicule à deux roues que l'on fait avancer avec des pédales.",
+      "efter": "Tu le fais avancer en appuyant sur des pédales.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared-game.bicycle",
+      "ord": "vélo",
+      "falt": "vagueHint",
+      "fore": "Pédales, chaîne et guidon permettent d'avancer sur deux roues.",
+      "efter": "Au début, on y met deux petites roues pour ne pas tomber.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0195",
+      "ord": "train",
+      "falt": "vagueHint",
+      "fore": "Les wagons suivent la voie et les voyageurs attendent sur le quai.",
+      "efter": "Les voyageurs l'attendent sur le quai de la gare.",
+      "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    }
+  ],
+  "underkanda": [],
+  "fraga": [
+    {
+      "conceptId": "shared.expression.x-ray",
+      "ord": "radiographie",
+      "fraga": "Barn säger radio. Ska RADIO godtas, fast det också är en radioapparat?"
+    },
+    {
+      "conceptId": "shared.feeling.excited",
+      "ord": "enthousiaste",
+      "fraga": "Enthousiaste eller excité för ett barn som längtar?"
+    },
+    {
+      "conceptId": "shared.feeling.embarrassed",
+      "ord": "gêné",
+      "fraga": "Räcker gêné, eller säger barn hellre avoir honte?"
+    },
+    {
+      "conceptId": "shared.expression.self-esteem",
+      "ord": "estime de soi",
+      "fraga": "Är estime de soi för svårt? Säger man hellre confiance en soi?"
+    },
+    {
+      "conceptId": "legacy.sv.0182",
+      "ord": "ballon",
+      "fraga": "BALLON är både boll och ballong (M08). Går det bra att ha båda?"
+    }
+  ]
+}
