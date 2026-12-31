@@ -79,13 +79,18 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 
 | Steg | Spår | Vad | Paket |
 |---:|---|---|---|
-| 1 | Bilder | **125 nya bilder till de vanliga orden.** Nummer 533–657 i `docs/BILDLISTA.md`, fem i varje paket | BILD |
-| 1 | Text | **Blindtest av ledtrådarna**, svenska och engelska först, sedan franska | BT, 27 paket |
-| 2 | Text | **Skriv om de utpekade raderna**, franska, spanska och serbiska | R4, 24 paket |
-| 3 | Text | **Lös ljudövningarna utan facit** | LJ, 9 paket |
-| 4 | Text | Förslag på 100 bilder som ger flest nya övningar på franska, spanska och serbiska | BL1 |
-| 5 | Bilder | De osäkra tecknen, bara efter filmbeskrivningen nedanför | T24, T25 |
-| 6 | Text | Reserv: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
+| 1 | Text | **Svenska och engelska: rätta de utpekade ledtrådarna i spelet.** 443 svenska och 490 engelska | `B171`–`B182` sv, `B171`–`B183` en |
+| 1 | Bilder | **Svenska och engelska: 125 nya bilder till de vanliga orden.** Nummer 533–657 i `docs/BILDLISTA.md`, fem i varje paket | BILD |
+| 2 | Text | **Svenska och engelska: blindtest av ledtrådarna** | `BT-SV01`–`10`, `BT-EN01`–`10` |
+| 3 | Text | **Svenska och engelska: nya övningar med orden som får bild** | `NY-SV`, `NY-EN` |
+| 3 | Bilder | De osäkra tecknen, bara efter filmbeskrivningen nedanför | T24, T25 |
+| 4 | Text | **Franska:** blindtest, omskrivning och ljudövningar utan facit | `BT-FR01`–`07`, `R4-FR-W01`–`03`, `LJ-FR` (3) |
+| 5 | Text | **Spanska:** omskrivning och ljudövningar utan facit | `R4-ES` (11), `LJ-ES` (3) |
+| 6 | Text | **Serbiska:** omskrivning och ljudövningar utan facit | `R4-SR` (10), `LJ-SR` (3) |
+| 7 | Text | Förslag på 100 bilder som ger flest nya övningar | BL1 |
+| 8 | Text | Reserv: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
+
+**Ordningen (Joakim 31 december kl. 21.50): svenska och engelska blir klara först, sedan franska, spanska och serbiska.** Börja inte på ett steg i textspåret förrän steget före är lämnat.
 
 **Två spår samtidigt.** Varannan körning tar bilder och varannan tar text. I ett arbetspass: gör så många paket som du hinner, och fortsätt utan att fråga.
 
@@ -93,7 +98,11 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 
 **BILD.** Följ "Krav" och "Så går det till" i `docs/BILDLISTA.md`. Öppna tre bilder ur bildbanken som stilmall varje gång. Titta på varje färdig bild i liten storlek och fråga: skulle ett barn på 7 år säga just det ordet? Annars rita om. Lämna på `drafts/images/shared/BILD-<första>-<sista>`.
 
-**BT, blindtest.** Du får ledtrådarna men inte svaret, precis som barnet. Underlag: `docs/blomkampen/paket/BT-SV01.json` till `BT-SV10`, `BT-EN01` till `BT-EN10` och `BT-FR01` till `BT-FR07`, 100 rader i varje. **Öppna inte `docs/blomkampen/facit/`, och slå inte upp svaret.** Skriv för varje rad: `nr`, `vagGissning` (upp till tre ord som passar på den vaga ledtråden och antalet bokstäver, det troligaste först), `lattGissning` (ett ord) och `svartOrd` (ord i ledtråden som ett barn på 7–9 år inte kan, annars tom lista). `bokstaver` "4 2 4" betyder tre ord. Gissar du fel gör det inget: det är då vi ser att ledtråden är dålig. Lämna `docs/content-review/drafts/blindtest/<paket>.json` på `drafts/blindtest/<paket>`. Claude jämför med facit.
+**B171 och framåt, ledtrådar som redan är i spelet.** Underlag: `docs/blomkampen/paket/B171-sv-rad.json` till `B182-sv-rad.json` och `B171-en-rad.json` till `B183-en-rad.json`, högst 40 ord i varje. Texterna är hämtade ur spelet den 31 december. `fel` är vad Claudes skript hittade: oftast samma ord i båda ledtrådarna, ibland en del av svaret, för många ord eller ingen punkt. Skriptet har inte alltid rätt. Byt bara den ledtråd som blir bättre, och låt resten stå. Samma betydelse på svenska och engelska. Lämna i samma format som B001–B086, på `drafts/clues/sv/B171` och `drafts/clues/en/B171`: `previous` kopierad exakt ur underlaget, `next` och `reason`. Skriv i `reviewSummary` ett svar för varje rad som inte ändras: `entryId` och varför den är bra. De går in i spelet av sig själva när Claude har läst dem.
+
+**NY-SV och NY-EN.** Använd bara ord från BILD-paketen som är lämnade, och ord som redan har bild. Högst 100 nya i var och en av Läs ordet, Hitta bokstaven och Första ljudet, i samma format och med samma regler som F-paketen. Lyssna efter ljudet, inte stavningen. Bara ett svar får vara rätt, och inget felsvar får användas fler än 8 gånger. Lämna på `drafts/content/en-ovningar/NY-SV` och `NY-EN`.
+
+**BT, blindtest.** Du får ledtrådarna men inte svaret, precis som barnet. Svenska och engelska görs i steg 2, franska i steg 4. Underlag: `docs/blomkampen/paket/BT-SV01.json` till `BT-SV10`, `BT-EN01` till `BT-EN10` och `BT-FR01` till `BT-FR07`, 100 rader i varje. **Öppna inte `docs/blomkampen/facit/`, och slå inte upp svaret.** Skriv för varje rad: `nr`, `vagGissning` (upp till tre ord som passar på den vaga ledtråden och antalet bokstäver, det troligaste först), `lattGissning` (ett ord) och `svartOrd` (ord i ledtråden som ett barn på 7–9 år inte kan, annars tom lista). `bokstaver` "4 2 4" betyder tre ord. Gissar du fel gör det inget: det är då vi ser att ledtråden är dålig. Lämna `docs/content-review/drafts/blindtest/<paket>.json` på `drafts/blindtest/<paket>`. Claude jämför med facit.
 
 **R4, skriv om de utpekade raderna.** Underlag: `docs/blomkampen/paket/`: `R4-FR-W01`–`03`, `R4-ES-M01`–`08`, `R4-ES-W01`–`03`, `R4-SR-M01`–`07`, `R4-SR-W01`–`03`. Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
 
@@ -410,10 +419,11 @@ Sedan går vi vidare till franskan. Svenskan och engelskan är facit när allt d
 
 Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och dator, alla knappar har namn för skärmläsare, inga fel visades, och svaret står inte i någon lätt ledtråd.
 
-### Claudes plan för att använda abonnemanget fullt ut (Joakims ja 30 december kl. 19.25, Granska språken 00.46 och 12.46, Bygg Blomkampen 03.44. Förslag 31 december, väntar på Joakims ja: även 05.46, 17.46 och 14.44)
+### Claudes plan för att använda abonnemanget fullt ut (Joakims ja 30 december kl. 19.25, Granska språken 00.46 och 12.46, Bygg Blomkampen 03.44. Joakims ja 31 december kl. 21.50: även 05.46, 17.46 och 14.44)
 
 Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
 
+0. **Svenska och engelska först (Joakim 31 december kl. 21.50).** Läs B171 och framåt samt blindtesten på svenska och engelska före alla språkpaket. Granska J01–J03. Först när det inte finns något oläst på svenska och engelska tas franska, sedan spanska och serbiska.
 1. **Klart på svenska och engelska:** det som är kvar med vikt 1 i A08 (delade länkar och QR-kod, synligt besked när ljudet inte kommer). Skärmläsare är klart (#1029). Ljuda ihop tas sist.
 2. **Granska franskan:** M01–M19, V, S och G med `-r2`. Sedan spanskan och serbiskan.
 3. **Bygg franskan** i det svensk-engelska läget, dold för spelarna. Joakim ser den innan den visas. Sedan spanska och serbiska på samma sätt.
