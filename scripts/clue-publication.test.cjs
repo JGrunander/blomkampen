@@ -212,6 +212,17 @@ test('the browser probe gets no credentials and covers every route', () => {
   for (const [, , options] of calls) assert.ok(!Object.keys(options.env).some(key => /TOKEN|SECRET/.test(key)));
 });
 
+test('the probe expects the clues of the built game, not the older text of the review file', () => {
+  const asked = [];
+  const entry = (entryId, language) => ({ entryId, language, hint: 'Visas i spelet', vagueHint: 'Vag i spelet', acceptedAnswers: ['KATT', 'KATTEN'] });
+  const texts = live.readTexts('sv', hex('c'), commit => { asked.push(commit); return [entry('legacy.sv.1', 'sv'), entry('legacy.en.1', 'en')]; });
+  assert.deepEqual(asked, [hex('c')]);
+  assert.deepEqual([...texts], [['legacy.sv.1', { hint: 'Visas i spelet', vagueHint: 'Vag i spelet', answer: 'KATT' }]]);
+  // Only the changed field differs between the sides; the other keeps what the game shows.
+  const [item] = p.impactEntries({ language: 'sv', changes: [{ entryId: 'legacy.sv.1', field: 'hint', previous: 'Visas i spelet', next: 'Ny' }] }, texts);
+  assert.deepEqual([item.before, item.after], [{ hint: 'Visas i spelet', vagueHint: 'Vag i spelet' }, { hint: 'Ny', vagueHint: 'Vag i spelet' }]);
+});
+
 test('every new workflow step is behind the owner switch and adds no permission', () => {
   const text = fs.readFileSync(path.join(__dirname, '../.github/workflows/central-publication-live.yml'), 'utf8');
   const job = text.slice(text.indexOf('  publish:'), text.indexOf('  # Pictures from the owner'));
