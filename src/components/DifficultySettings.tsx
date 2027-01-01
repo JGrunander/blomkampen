@@ -40,6 +40,8 @@ interface DifficultySettingsProps {
   onPanelOpenChange?: (open: boolean) => void;
   wordLevelDisabled?: boolean;
   hintLevelDisabled?: boolean;
+  /** A teacher's list where the words do not all have two clues has nothing to switch between. */
+  hintLevelHidden?: boolean;
   difficulty: WordLevelSelection;
   currentWordLevel?: (typeof WORD_LEVELS)[number];
   hasEasyWords?: boolean;
@@ -90,6 +92,7 @@ const DifficultySettings = ({
   onPanelOpenChange,
   wordLevelDisabled = false,
   hintLevelDisabled = false,
+  hintLevelHidden = false,
   difficulty,
   currentWordLevel,
   hasEasyWords = true,
@@ -316,7 +319,7 @@ const DifficultySettings = ({
               <Switch checked={showHint} onCheckedChange={onShowHintChange} className="data-[state=checked]:bg-emerald-500" />
             </div>
             
-            {showHint && <div className="space-y-2">
+            {showHint && !hintLevelHidden && <div className="space-y-2">
                 <p className="text-xs md:text-[15px] font-semibold text-muted-foreground">{t.hintDifficulty}</p>
                 <div className="flex gap-2">
                   <Button size="sm" disabled={hintLevelDisabled} aria-pressed={!hintLevelDisabled && hintDifficulty === "easy"} variant={!hintLevelDisabled && hintDifficulty === "easy" ? "default" : "outline"} onClick={() => onHintDifficultyChange("easy")} className={`flex-1 rounded-xl text-xs h-8 md:h-10 md:text-[15px] ${!hintLevelDisabled && hintDifficulty === "easy" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>

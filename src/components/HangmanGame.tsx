@@ -236,6 +236,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   const [leavingShared, setLeavingShared] = useState(false);
   const allowDifficultyChange = hasCustomWords ? initialAllowDifficultyChange === true
     : !isSharedCategory || readSharedSignSettings(window.location.search).allowDifficultyChange === true;
+  // A teacher's list has the choice between clear and vague clues only when every word came with both.
+  const canSwitchCustomClues = hasCustomWords && allowDifficultyChange && !mixedClues &&
+    customWords.every(word => !word.randomClue && !!word.vagueHint && word.vagueHint !== word.hint);
 
   const [pilotMode, setPilotMode] = useState<IcelandicPilotMode | null>(null);
   const icelandicWord = pilotUsesIcelandicWords(pilotMode);
@@ -987,10 +990,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
   }, [showHint, activeHintDifficulty, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty, gameOver, canOfferCurrentHelp, hasCustomWords]);
 
   const handleHintDifficultyChange = useCallback((newDifficulty: HintDifficulty) => {
-    if (hasCustomWords) return;
+    if (hasCustomWords && !canSwitchCustomClues) return;
     setHintDifficulty(newDifficulty);
     setActiveHintDifficulty(newDifficulty);
-  }, [hasCustomWords]);
+  }, [hasCustomWords, canSwitchCustomClues]);
 
   // Update maxWrongGuesses without resetting the current word
   const handleMaxWrongChange = useCallback((newMax: number) => {
@@ -1809,6 +1812,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialWithoutFailur
             showHint={showHint} 
             onShowHintChange={setShowHint} 
             hintLevelDisabled={isSignAlphabet}
+            hintLevelHidden={hasCustomWords && !canSwitchCustomClues}
             hintDifficulty={hintDifficulty} 
             onHintDifficultyChange={level => { if (isSharedCategory) setShowHint(true); handleHintDifficultyChange(level); }}
             language={uiLanguage}

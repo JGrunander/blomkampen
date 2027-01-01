@@ -2,7 +2,7 @@
 import { Blob as NodeBlob } from "node:buffer";
 import QRCode from "qrcode";
 import { beforeEach, expect, it, vi } from "vitest";
-import { chosenClue, decodeSharedWordlist, entryIssue, sharedStudentUrl, toWordData, type ClueChoice, type Wordlist } from "@/utils/teacherWordlists";
+import { chosenClue, decodeSharedWordlist, entryIssue, pupilCanSwitchClues, sharedStudentUrl, toWordData, type ClueChoice, type Wordlist } from "@/utils/teacherWordlists";
 import { completeTeacherWord, teacherCatalogEntries } from "@/utils/teacherCatalog";
 
 beforeEach(() => {
@@ -62,3 +62,25 @@ it("packs a list of fifty words tighter for the QR code, also for an older iPad"
   }
   expect(await decodeSharedWordlist("j.H4sIAAAA")).toBeNull();
 });
+
+it("sends both clues only when the pupil may change and every word has two", async () => {
+  const ready = readyMade("sv", 25), few = ready.words.slice(0, 3);
+  for (const clue of ["easy", "hard"] as const) {
+    const list = { ...ready, hintDifficulty: clue, allowDifficultyChange: true };
+    const url = await sharedStudentUrl(list, true), shared = (await open(url))!;
+    expect(fits(url)).toBe(true);
+    expect(shared).toMatchObject({ hintDifficulty: clue, allowDifficultyChange: true });
+    expect(toWordData(shared).map(w => [w.hint, w.vagueHint])).toEqual(toWordData(list).map(w => [w.hint, w.vagueHint]));
+  }
+  // Every word ticked as vague is the same choice as a vague list.
+  const ticked = { ...ready, words: few, allowDifficultyChange: true };
+  ticked.words = ticked.words.map(w => ({ ...w, clue: "hard" as const }));
+  const all = (await open(await sharedStudentUrl(ticked)))!;
+  expect(all.hintDifficulty).toBe("hard");
+  expect(pupilCanSwitchClues(all)).toBe(true);
+  // One word of the teacher's own, with a single clue: nothing to switch to.
+  const own = { ...ticked, words: [...few, { word: "SOL", hint: "Lyser på dagen." }] };
+  expect(pupilCanSwitchClues((await open(await sharedStudentUrl(own)))!)).toBe(false);
+  // Locked lists keep the short link.
+  expect(pupilCanSwitchClues((await open(await sharedStudentUrl({ ...ready, words: few })))!)).toBe(false);
+}, 20000);
