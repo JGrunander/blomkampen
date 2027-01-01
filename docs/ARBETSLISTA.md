@@ -425,6 +425,16 @@ Skriv **bara** rader som är fel eller klart kan bli bättre, inte smaksaker. L�
 | Gul: gör, Joakim får en bild samma dag och kan backa | 5 nya bilder i godkänd stil. 6 små justeringar av storlek och avstånd. 7 gömma svagt innehåll, sparas alltid. 8 hjälptexter och Om spelet |
 | Röd: Joakim säger ja först | 9 ny design, knappar, menyer, kategorier. 10 spelregler, poäng, nivåer. 11 tecken. 12 nya språk går live. 13 kostnader över budget. 14 dela, stänga eller radera för gott |
 
+**Vem slår ihop (Joakim 1 januari 2027).** Joakim vill inte godkänna sådant med låg risk som Claude och ChatGPT bedömer når nivån han redan har godkänt.
+
+| Risk | Vad | Vem slår ihop |
+|---|---|---|
+| Låg | Grön 1–3: rättade ord, ledtrådar och övningar, nya av en sort som finns, röst inom budgeten. Gul 5: nya bilder i godkänd stil | Claude, utan att fråga |
+| Medel | Grön 4 och gul 6–8: tekniska fel, små justeringar, gömt innehåll, hjälptexter | Claude, men Joakim får en bild eller en kort rad samma dag och kan backa |
+| Hög | Allt under Röd, och ändrade regler, tester, flöden, behörigheter eller nycklar | Bara efter Joakims ja |
+
+**Krav varje gång:** en har skrivit och en annan har läst varje rad. Alla tester är gröna på exakt den versionen, och det finns ingen konflikt. PR:en innehåller bara en sort. En rad skrivs i `ANDRINGSLOGG.md`. Vid tvekan gäller den högre nivån.
+
 **Backa:** varje ändring är ett eget paket med nummer i `ANDRINGSLOGG.md`. Säger Joakim "backa" tas just det paketet tillbaka. ChatGPT föreslår och kontrollerar men lägger aldrig in något själv.
 
 **Sparat i 30 dagar (Joakim 30 december kl. 11.58):** osäkert material som tas bort ur spelet sparas som backup i 30 dagar och raderas sedan. Är det tydligt att något ska bort för gott får Claude radera det direkt. Allt som tas bort skrivs i `docs/SPARAT.md` med datum och orsak. Gäller inte material som Joakim har sagt ska sparas för framtiden, och inte sådant som väntar på en ny version.
@@ -459,7 +469,7 @@ Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och 
 Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
 
 0. **Svenska och engelska först (Joakim 31 december kl. 21.50).** Läs B171 och framåt samt blindtesten på svenska och engelska före alla språkpaket. J01–J03 är granskade (`granskat/J01.json` och `J02.json`, J03 är använd i L03). **Bygg in:** raderna under `attRatta` i `docs/blomkampen/blindtest/`, till exempel att AFFÄR även godtar BUTIK. **Det som inte kostar görs först (Joakim 31 december kl. 22.40):** beställ ingen ny röst till de nya språken. Först när det inte finns något oläst på svenska och engelska tas franska, sedan spanska och serbiska.
-   **B171–B183 är lästa 1 januari.** Mottagaren jämför med en äldre fil än den spelet visar och stoppar därför de flesta raderna. Listorna är rätta, så ChatGPT gör inte om dem. 27 gick in med #1034. 668 ligger i #1038, inlagda i `clue-review-round3-20261229.json` och `everyday-words.json`. Kvar att läsa: raderna som `scripts/clue-review.cjs --plan` visar.
+   **B171–B183 är lästa 1 januari.** Mottagaren jämför med en äldre fil än den spelet visar och stoppar därför de flesta raderna. Listorna är rätta, så ChatGPT gör inte om dem. 27 gick in med #1034. 668 gick in med #1038, inlagda i `clue-review-round3-20261229.json` och `everyday-words.json`. Kvar att läsa: raderna som `scripts/clue-review.cjs --plan` visar.
 1. **Klart på svenska och engelska:** det som är kvar med vikt 1 i A08 (delade länkar och QR-kod, synligt besked när ljudet inte kommer). Skärmläsare är klart (#1029). Ljuda ihop tas sist.
 2. **Granska franskan:** M01–M19, V, S och G med `-r2`. Sedan spanskan och serbiskan.
 3. **Bygg franskan** i det svensk-engelska läget, dold för spelarna. Joakim ser den innan den visas. Sedan spanska och serbiska på samma sätt.
