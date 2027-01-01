@@ -1,0 +1,845 @@
+{
+ "schemaVersion": 1,
+ "paket": "M01",
+ "sprak": "es-ES",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/M01",
+   "commit": "bd10f18d90dcb58a449fdb7071d497387187c73a"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/M01-ES-r2",
+   "commit": "9f17cf4651e87da1b0304d698e2acd93b312ad73"
+  }
+ ],
+ "antal": {
+  "rader": 40,
+  "godkanda": 40,
+  "rattadeRader": 14,
+  "rattadeFalt": 17,
+  "underkanda": 0,
+  "r2Rattelser": 7
+ },
+ "godkanda": [
+  {
+   "conceptId": "core.cat",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "core.cat.es",
+    "ord": "gato",
+    "artikel": "el",
+    "godkanda": [
+     "GATO"
+    ],
+    "hint": "Un animal de compañía que maúlla.",
+    "vagueHint": "Le gusta perseguir un ovillo de lana por el suelo.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "core.dog",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "core.dog.es",
+    "ord": "perro",
+    "artikel": "el",
+    "godkanda": [
+     "PERRO"
+    ],
+    "hint": "Un animal de compañía que ladra.",
+    "vagueHint": "Cuando ve la correa, mueve la cola junto a la puerta.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "core.horse",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "core.horse.es",
+    "ord": "caballo",
+    "artikel": "el",
+    "godkanda": [
+     "CABALLO"
+    ],
+    "hint": "Animal que relincha y que las personas pueden montar.",
+    "vagueHint": "Come heno en el establo y a veces lleva herraduras.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "core.fish",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "core.fish.es",
+    "ord": "pez",
+    "artikel": "el",
+    "godkanda": [
+     "PEZ"
+    ],
+    "hint": "Animal que nada con aletas y respira bajo el agua.",
+    "vagueHint": "Puedes verlo nadar detrás del cristal de un acuario.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.duck",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.duck.es",
+    "ord": "pato",
+    "artikel": "el",
+    "godkanda": [
+     "PATO"
+    ],
+    "hint": "Ave que nada, hace cuac y tiene el pico ancho y plano.",
+    "vagueHint": "En el estanque, las crías nadan en fila detrás de su madre.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "core.cow",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "core.cow.es",
+    "ord": "vaca",
+    "artikel": "la",
+    "godkanda": [
+     "VACA"
+    ],
+    "hint": "Animal que hace mu y da leche.",
+    "vagueHint": "En la granja, un ternero sigue a su madre hasta el pasto.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "core.pig",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "core.pig.es",
+    "ord": "cerdo",
+    "artikel": "el",
+    "godkanda": [
+     "CERDO"
+    ],
+    "hint": "Animal de granja con el hocico chato que hace «oinc».",
+    "vagueHint": "Busca comida en el barro y se revuelca en él.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "core.sheep",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "core.sheep.es",
+    "ord": "oveja",
+    "artikel": "la",
+    "godkanda": [
+     "OVEJA"
+    ],
+    "hint": "Animal de granja con mucha lana que hace «beee».",
+    "vagueHint": "Cuando le cortan el pelo, sirve para hacer jerséis calentitos.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.hen",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.hen.es",
+    "ord": "gallina",
+    "artikel": "la",
+    "godkanda": [
+     "GALLINA"
+    ],
+    "hint": "Ave de granja que cacarea y pone huevos.",
+    "vagueHint": "Picotea semillas en el suelo y duerme sobre un palo.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.rooster",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.rooster.es",
+    "ord": "gallo",
+    "artikel": "el",
+    "godkanda": [
+     "GALLO"
+    ],
+    "hint": "Ave de granja que canta «quiquiriquí» por la mañana.",
+    "vagueHint": "Suele tener una cresta roja y largas plumas curvadas en la cola.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "core.goat",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "core.goat.es",
+    "ord": "cabra",
+    "artikel": "la",
+    "godkanda": [
+     "CABRA"
+    ],
+    "hint": "Animal de granja con cuernos que a menudo tiene barba.",
+    "vagueHint": "Le gusta trepar por las rocas empinadas.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.mouse",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.mouse.es",
+    "ord": "ratón",
+    "artikel": "el",
+    "godkanda": [
+     "RATÓN"
+    ],
+    "hint": "Animal pequeño con cola larga y hocico puntiagudo que roe.",
+    "vagueHint": "Puede esconderse detrás de un armario y comer migas.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.bee",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.bee.es",
+    "ord": "abeja",
+    "artikel": "la",
+    "godkanda": [
+     "ABEJA"
+    ],
+    "hint": "Insecto pequeño que zumba y suele hacer miel.",
+    "vagueHint": "Vuela de flor en flor y se le pega polvo amarillo en las patas.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "completed.animal.earthworm",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "completed.animal.earthworm.es",
+    "ord": "lombriz de tierra",
+    "artikel": "la",
+    "godkanda": [
+     "LOMBRIZ DE TIERRA"
+    ],
+    "hint": "Animal largo y blando, sin patas, que vive bajo nuestros pies.",
+    "vagueHint": "Después de llover, sale de su túnel y se arrastra por el camino.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.ant",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.ant.es",
+    "ord": "hormiga",
+    "artikel": "la",
+    "godkanda": [
+     "HORMIGA"
+    ],
+    "hint": "Insecto pequeño que suele caminar en fila y vive en un grupo grande.",
+    "vagueHint": "Varias de ellas llevan juntas una miga de pan.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "core.lion",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "core.lion.es",
+    "ord": "león",
+    "artikel": "el",
+    "godkanda": [
+     "LEÓN"
+    ],
+    "hint": "Animal parecido a un gato enorme; el macho suele tener melena.",
+    "vagueHint": "Puede rugir muy fuerte mientras los demás descansan.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "core.elephant",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared-game.elephant.es",
+    "ord": "elefante",
+    "artikel": "el",
+    "godkanda": [
+     "ELEFANTE"
+    ],
+    "hint": "Animal muy grande con una trompa larga y orejas grandes.",
+    "vagueHint": "Al bañarse, puede echarse agua por encima del lomo.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.giraffe",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.giraffe.es",
+    "ord": "jirafa",
+    "artikel": "la",
+    "godkanda": [
+     "JIRAFA"
+    ],
+    "hint": "Animal africano con el cuello muy largo.",
+    "vagueHint": "Alcanza las hojas más altas de los árboles sin trepar.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.zebra",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.zebra.es",
+    "ord": "cebra",
+    "artikel": "la",
+    "godkanda": [
+     "CEBRA"
+    ],
+    "hint": "Animal africano con rayas blancas y negras.",
+    "vagueHint": "Se parece a un caballo y vive en grandes grupos donde hay mucha hierba.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.monkey",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.monkey.es",
+    "ord": "mono",
+    "artikel": "el",
+    "godkanda": [
+     "MONO"
+    ],
+    "hint": "Animal que usa las manos para trepar por los árboles.",
+    "vagueHint": "Puede pelar un plátano sentado en una rama.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.chick",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.chick.es",
+    "ord": "pollito",
+    "artikel": "el",
+    "godkanda": [
+     "POLLITO"
+    ],
+    "hint": "Cría de gallina que hace pío pío y suele tener plumas amarillas.",
+    "vagueHint": "Rompe la cáscara con el pico y sale todo mojado.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.pigeon",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.pigeon.es",
+    "ord": "paloma",
+    "artikel": "la",
+    "godkanda": [
+     "PALOMA"
+    ],
+    "hint": "Ave a menudo gris que busca migas en las plazas de las ciudades.",
+    "vagueHint": "Antes podía llevar un mensaje atado a la pata hasta su casa.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.goose",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.goose.es",
+    "ord": "ganso",
+    "artikel": "el",
+    "godkanda": [
+     "GANSO"
+    ],
+    "hint": "Ave acuática grande de cuello largo, que también vive en granjas.",
+    "vagueHint": "Puede sisear si te acercas demasiado en el corral.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.donkey",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.donkey.es",
+    "ord": "burro",
+    "artikel": "el",
+    "godkanda": [
+     "BURRO"
+    ],
+    "hint": "Animal parecido a un caballo, de orejas largas, que rebuzna.",
+    "vagueHint": "Puede llevar cargas pesadas por un sendero.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.pony",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.pony.es",
+    "ord": "poni",
+    "artikel": "el",
+    "godkanda": [
+     "PONI"
+    ],
+    "hint": "Caballo que sigue siendo pequeño incluso cuando es adulto.",
+    "vagueHint": "Muchos niños aprenden a montar en él.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.parrot",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.parrot.es",
+    "ord": "loro",
+    "artikel": "el",
+    "godkanda": [
+     "LORO"
+    ],
+    "hint": "Ave de colores vivos que puede repetir las palabras que oye.",
+    "vagueHint": "De pronto se oye un «hola», y el que habla tiene plumas.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.turkey",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.turkey.es",
+    "ord": "pavo",
+    "artikel": "el",
+    "godkanda": [
+     "PAVO"
+    ],
+    "hint": "Ave grande de granja; el macho abre la cola como un abanico.",
+    "vagueHint": "Suele tener la cabeza y parte del cuello sin plumas, con piel roja.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.canary",
+   "kategori": "🐾 Djur",
+   "niva": "hard",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.canary.es",
+    "ord": "canario",
+    "artikel": "el",
+    "godkanda": [
+     "CANARIO"
+    ],
+    "hint": "Pájaro pequeño que canta y a menudo tiene las plumas amarillas.",
+    "vagueHint": "Desde su jaula alegra la casa por las mañanas.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.hamster",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.hamster.es",
+    "ord": "hámster",
+    "artikel": "el",
+    "godkanda": [
+     "HÁMSTER"
+    ],
+    "hint": "Animal pequeño de compañía que guarda comida en las mejillas.",
+    "vagueHint": "Por la noche, puede empezar a girar una ruedecita dentro de la jaula.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.stork",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.stork.es",
+    "ord": "cigüeña",
+    "artikel": "la",
+    "godkanda": [
+     "CIGÜEÑA"
+    ],
+    "hint": "Ave grande con patas largas y un pico largo, a menudo rojo.",
+    "vagueHint": "Puede hacer un nido grande en el tejado de una casa.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.bear",
+   "kategori": "🐾 Djur",
+   "niva": "hard",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.bear.es",
+    "ord": "oso",
+    "artikel": "el",
+    "godkanda": [
+     "OSO"
+    ],
+    "hint": "Animal salvaje grande con mucho pelo y patas fuertes.",
+    "vagueHint": "Puede dormir en su cueva gran parte del invierno.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.rabbit",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.rabbit.es",
+    "ord": "conejo",
+    "artikel": "el",
+    "godkanda": [
+     "CONEJO"
+    ],
+    "hint": "Animal de orejas largas que salta con sus patas traseras.",
+    "vagueHint": "Puede mordisquear zanahorias y hierba.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.owl",
+   "kategori": "🐾 Djur",
+   "niva": "hard",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.owl.es",
+    "ord": "búho",
+    "artikel": "el",
+    "godkanda": [
+     "BÚHO"
+    ],
+    "hint": "Ave con grandes ojos hacia delante que suele cazar por la noche.",
+    "vagueHint": "Puede volar casi sin hacer ruido cuando busca ratones.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.tiger",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.tiger.es",
+    "ord": "tigre",
+    "artikel": "el",
+    "godkanda": [
+     "TIGRE"
+    ],
+    "hint": "Animal parecido a un gato enorme, de pelo naranja con rayas negras.",
+    "vagueHint": "Suele cazar solo entre la hierba alta y los árboles.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.moose",
+   "kategori": "🐾 Djur",
+   "niva": "hard",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.moose.es",
+    "ord": "alce",
+    "artikel": "el",
+    "godkanda": [
+     "ALCE"
+    ],
+    "hint": "Animal del bosque parecido a un ciervo, pero mucho más grande.",
+    "vagueHint": "Sus cuernos parecen dos palas enormes.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.fox",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.fox.es",
+    "ord": "zorro",
+    "artikel": "el",
+    "godkanda": [
+     "ZORRO"
+    ],
+    "hint": "Animal salvaje con el hocico puntiagudo, cola espesa y pelo a menudo rojizo.",
+    "vagueHint": "Puede acercarse al gallinero sin hacer ruido para buscar comida.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.wolf",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.wolf.es",
+    "ord": "lobo",
+    "artikel": "el",
+    "godkanda": [
+     "LOBO"
+    ],
+    "hint": "Animal salvaje parecido a un perro grande, que suele vivir en manada.",
+    "vagueHint": "Puedes oírlo aullar muy lejos en el bosque.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.snake",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.snake.es",
+    "ord": "serpiente",
+    "artikel": "la",
+    "godkanda": [
+     "SERPIENTE"
+    ],
+    "hint": "Animal largo sin patas que se desplaza haciendo curvas con el cuerpo.",
+    "vagueHint": "Cuando crece, puede dejar su piel vieja y vacía en el suelo.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.frog",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.frog.es",
+    "ord": "rana",
+    "artikel": "la",
+    "godkanda": [
+     "RANA"
+    ],
+    "hint": "Animal que salta, hace croac y suele vivir cerca del agua.",
+    "vagueHint": "En un cuento, se convierte en príncipe después de un beso.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.animal.swan",
+   "kategori": "🐾 Djur",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.animal.swan.es",
+    "ord": "cisne",
+    "artikel": "el",
+    "godkanda": [
+     "CISNE"
+    ],
+    "hint": "Ave acuática grande y blanca, de cuello largo y curvado.",
+    "vagueHint": "En el cuento, el patito feo descubre que es uno de ellos.",
+    "status": "andrad"
+   }
+  }
+ ],
+ "rattade": [
+  {
+   "conceptId": "core.cow",
+   "ord": "vaca",
+   "falt": "hint",
+   "fore": "Animal de granja que hace mu y da leche.",
+   "efter": "Animal que hace mu y da leche.",
+   "skal": "Samma ord i båda ledtrådarna: granja."
+  },
+  {
+   "conceptId": "core.pig",
+   "ord": "cerdo",
+   "falt": "hint",
+   "fore": "Animal de granja con el hocico chato que gruñe.",
+   "efter": "Animal de granja con el hocico chato que hace «oinc».",
+   "skal": "Samma ord i båda ledtrådarna: hocico."
+  },
+  {
+   "conceptId": "core.pig",
+   "ord": "cerdo",
+   "falt": "vagueHint",
+   "fore": "Busca comida con el hocico en la tierra y el barro.",
+   "efter": "Busca comida en el barro y se revuelca en él.",
+   "skal": "Samma ord i båda ledtrådarna: hocico."
+  },
+  {
+   "conceptId": "core.sheep",
+   "ord": "oveja",
+   "falt": "vagueHint",
+   "fore": "Con la lana que le cortan se hacen jerséis calentitos.",
+   "efter": "Cuando le cortan el pelo, sirve para hacer jerséis calentitos.",
+   "skal": "Samma ord i båda ledtrådarna: lana."
+  },
+  {
+   "conceptId": "subject.animal.bee",
+   "ord": "abeja",
+   "falt": "hint",
+   "fore": "Insecto pequeño que zumba; algunas especies hacen miel.",
+   "efter": "Insecto pequeño que zumba y suele hacer miel.",
+   "skal": "\"Algunas especies\" är faktaspråk. Enklare för ett barn."
+  },
+  {
+   "conceptId": "completed.animal.earthworm",
+   "ord": "lombriz de tierra",
+   "falt": "vagueHint",
+   "fore": "Después de llover, puedes verlo arrastrarse por el camino.",
+   "efter": "Después de llover, sale de su túnel y se arrastra por el camino.",
+   "skal": "\"Verlo\" har fel genus (LOMBRIZ är feminint), och den gamla passar lika bra på CARACOL."
+  },
+  {
+   "conceptId": "subject.animal.zebra",
+   "ord": "cebra",
+   "falt": "vagueHint",
+   "fore": "Se parece a un caballo y vive en grupos en las llanuras de África.",
+   "efter": "Se parece a un caballo y vive en grandes grupos donde hay mucha hierba.",
+   "skal": "Samma ord i båda ledtrådarna: áfrica."
+  },
+  {
+   "conceptId": "subject.animal.monkey",
+   "ord": "mono",
+   "falt": "vagueHint",
+   "fore": "Puede pelar un plátano en lo alto de un árbol.",
+   "efter": "Puede pelar un plátano sentado en una rama.",
+   "skal": "Samma ord i båda ledtrådarna: árbol."
+  },
+  {
+   "conceptId": "subject.animal.chick",
+   "ord": "pollito",
+   "falt": "vagueHint",
+   "fore": "Pronto sale del huevo y empieza a piar.",
+   "efter": "Rompe la cáscara con el pico y sale todo mojado.",
+   "skal": "\"Pío\" och \"piar\" är samma ljud i båda ledtrådarna."
+  },
+  {
+   "conceptId": "subject.animal.donkey",
+   "ord": "burro",
+   "falt": "vagueHint",
+   "fore": "Puede llevar bolsas pesadas por un sendero.",
+   "efter": "Puede llevar cargas pesadas por un sendero.",
+   "skal": "\"Bolsas\" är inte vad man säger om last på ett djur."
+  },
+  {
+   "conceptId": "subject.animal.parrot",
+   "ord": "loro",
+   "falt": "vagueHint",
+   "fore": "De pronto puedes oír una palabra que viene de un ave posada en un palo.",
+   "efter": "De pronto se oye un «hola», y el que habla tiene plumas.",
+   "skal": "Samma ord i båda ledtrådarna: palabras."
+  },
+  {
+   "conceptId": "subject.animal.turkey",
+   "ord": "pavo",
+   "falt": "hint",
+   "fore": "Ave grande cuyo macho abre la cola en abanico.",
+   "efter": "Ave grande de granja; el macho abre la cola como un abanico.",
+   "skal": "Den gamla passar lika bra på PAVO REAL."
+  },
+  {
+   "conceptId": "subject.animal.canary",
+   "ord": "canario",
+   "falt": "vagueHint",
+   "fore": "Una jaula pequeña puede llenar la habitación de canto.",
+   "efter": "Desde su jaula alegra la casa por las mañanas.",
+   "skal": "\"Canta\" och \"canto\" i båda."
+  },
+  {
+   "conceptId": "subject.animal.moose",
+   "ord": "alce",
+   "falt": "hint",
+   "fore": "Animal del bosque muy grande, de patas largas. El macho suele tener cuernos anchos.",
+   "efter": "Animal del bosque parecido a un ciervo, pero mucho más grande.",
+   "skal": "Samma ord i båda ledtrådarna: macho, cuernos, anchos."
+  },
+  {
+   "conceptId": "subject.animal.moose",
+   "ord": "alce",
+   "falt": "vagueHint",
+   "fore": "El macho puede tener cuernos muy grandes y anchos, como palas.",
+   "efter": "Sus cuernos parecen dos palas enormes.",
+   "skal": "Samma ord i båda ledtrådarna: macho, cuernos, anchos."
+  },
+  {
+   "conceptId": "subject.animal.swan",
+   "ord": "cisne",
+   "falt": "hint",
+   "fore": "Ave acuática grande de cuello largo y curvado; muchas son blancas de adultas.",
+   "efter": "Ave acuática grande y blanca, de cuello largo y curvado.",
+   "skal": "Kortare. \"Muchas son blancas de adultas\" är tungt."
+  },
+  {
+   "conceptId": "subject.animal.swan",
+   "ord": "cisne",
+   "falt": "vagueHint",
+   "fore": "En el cuento, el patito feo resulta ser una de estas aves.",
+   "efter": "En el cuento, el patito feo descubre que es uno de ellos.",
+   "skal": "Samma ord i båda ledtrådarna: ave."
+  }
+ ],
+ "underkanda": [],
+ "fraga": []
+}

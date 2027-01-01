@@ -1,0 +1,977 @@
+{
+ "schemaVersion": 1,
+ "paket": "M13",
+ "sprak": "es-ES",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/M13",
+   "commit": "64fae44a0711cccf08c0204ea4e0ce0648a7867f"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/M13-ES-r2",
+   "commit": "ba64641c2935ea3b5aab678cf865851a3866eb6d"
+  }
+ ],
+ "antal": {
+  "rader": 40,
+  "godkanda": 40,
+  "rattadeRader": 17,
+  "rattadeFalt": 32,
+  "underkanda": 0,
+  "r2Rattelser": 0
+ },
+ "godkanda": [
+  {
+   "conceptId": "shared.extra.hospital",
+   "kategori": "🎯 Saker",
+   "niva": "hard",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.next.hospital.es",
+    "ord": "hospital",
+    "artikel": "el",
+    "godkanda": [
+     "HOSPITAL"
+    ],
+    "hint": "Edificio donde médicos y enfermeras cuidan a los enfermos.",
+    "vagueHint": "La ambulancia lleva allí a quien se ha herido de gravedad.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "shared.expression.coffee-cup",
+   "kategori": "🎯 Saker",
+   "niva": "hard",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.next.coffee-cup.es",
+    "ord": "taza de café",
+    "artikel": "la",
+    "godkanda": [
+     "TAZA DE CAFÉ"
+    ],
+    "hint": "Recipiente pequeño con asa para una bebida caliente y oscura.",
+    "vagueHint": "Después de desayunar, puede quedar un cerco marrón en el fondo.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "shared.expression.water-pistol",
+   "kategori": "🎯 Saker",
+   "niva": "hard",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.next.water-pistol.es",
+    "ord": "pistola de agua",
+    "artikel": "la",
+    "godkanda": [
+     "PISTOLA DE AGUA"
+    ],
+    "hint": "Juguete que lanza un chorro de líquido al pulsar una pieza.",
+    "vagueHint": "Puedes mojar a un amigo jugando al aire libre.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "shared.expression.bus-stop",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.next.bus-stop.es",
+    "ord": "parada de autobús",
+    "artikel": "la",
+    "godkanda": [
+     "PARADA DE AUTOBÚS"
+    ],
+    "hint": "Lugar donde subes al vehículo grande que te lleva al cole.",
+    "vagueHint": "Un cartel te dice a qué hora pasa el próximo.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "shared.expression.post-office",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.next.post-office.es",
+    "ord": "oficina de correos",
+    "artikel": "la",
+    "godkanda": [
+     "OFICINA DE CORREOS"
+    ],
+    "hint": "Lugar donde se mandan cartas y paquetes.",
+    "vagueHint": "Allí pesan tu caja, le ponen un sello y la envían.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "shared.expression.toothpaste",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.next.toothpaste.es",
+    "ord": "pasta de dientes",
+    "artikel": "la",
+    "godkanda": [
+     "PASTA DE DIENTES"
+    ],
+    "hint": "Producto blando que pones en el cepillo para limpiar tu boca.",
+    "vagueHint": "Sacas un poco del tubo por la mañana y por la noche.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "vocabulary.easy.20261104.10.sv.08",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "jaula",
+    "artikel": "la",
+    "godkanda": [
+     "JAULA"
+    ],
+    "hint": "Casita con barrotes donde puede estar un animal.",
+    "vagueHint": "Un pájaro pequeño puede sentarse en un palo dentro de ella.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.02",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "cuerda",
+    "artikel": "la",
+    "godkanda": [
+     "CUERDA"
+    ],
+    "hint": "Cordón muy grueso que sirve para atar cosas.",
+    "vagueHint": "Puede sujetar una barca al muelle.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.09",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "aguja",
+    "artikel": "la",
+    "godkanda": [
+     "AGUJA"
+    ],
+    "hint": "Herramienta fina que pincha y se usa para coser.",
+    "vagueHint": "Pasas un hilo por un ojo muy pequeño que tiene arriba.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.10",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "hilo",
+    "artikel": "el",
+    "godkanda": [
+     "HILO"
+    ],
+    "hint": "Cordón muy fino que se usa para coser.",
+    "vagueHint": "Puede mantener unidos dos trozos de tela.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.11",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "tijeras",
+    "artikel": "las",
+    "godkanda": [
+     "TIJERAS"
+    ],
+    "hint": "Herramienta con dos hojas que cortan papel o tela.",
+    "vagueHint": "Metes los dedos en las asas para abrirlas y cerrarlas.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.16",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "cesta",
+    "artikel": "la",
+    "godkanda": [
+     "CESTA"
+    ],
+    "hint": "Recipiente trenzado, normalmente con asa.",
+    "vagueHint": "Caperucita la lleva llena de comida para su abuela.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.18",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "bloque",
+    "artikel": "el",
+    "godkanda": [
+     "BLOQUE"
+    ],
+    "hint": "Pieza pequeña que los niños apilan para construir y jugar.",
+    "vagueHint": "Con varias iguales puedes hacer una torre en el suelo.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.19",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "columpio",
+    "artikel": "el",
+    "godkanda": [
+     "COLUMPIO"
+    ],
+    "hint": "Asiento que cuelga de cuerdas o cadenas y se mueve hacia delante y atrás.",
+    "vagueHint": "Coges impulso con las piernas en el parque infantil.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.20",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "cabaña",
+    "artikel": "la",
+    "godkanda": [
+     "CABAÑA"
+    ],
+    "hint": "Casita que construyen los niños para jugar dentro.",
+    "vagueHint": "Las ramas o las mantas pueden formar sus paredes y su techo.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.21",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "sierra",
+    "artikel": "la",
+    "godkanda": [
+     "SIERRA"
+    ],
+    "hint": "Herramienta con dientes afilados que sirve para cortar madera.",
+    "vagueHint": "Al moverla hacia delante y atrás, puedes partir una tabla.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.22",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "hacha",
+    "artikel": "el",
+    "godkanda": [
+     "HACHA"
+    ],
+    "hint": "Herramienta con mango y hoja pesada y afilada para cortar madera.",
+    "vagueHint": "El leñador la levanta y parte el tronco de un golpe.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.23",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "clavo",
+    "artikel": "el",
+    "godkanda": [
+     "CLAVO"
+    ],
+    "hint": "Pieza fina de metal que se mete en madera con un martillo.",
+    "vagueHint": "Al golpear su extremo plano, puedes unir dos tablas.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.24",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "volante",
+    "artikel": "el",
+    "godkanda": [
+     "VOLANTE"
+    ],
+    "hint": "Rueda que sirve para dirigir el coche.",
+    "vagueHint": "Mamá lo sujeta con las dos manos mientras conduce.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.44",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "robot",
+    "artikel": "el",
+    "godkanda": [
+     "ROBOT"
+    ],
+    "hint": "Máquina que puede hacer tareas por sí sola siguiendo instrucciones.",
+    "vagueHint": "En una fábrica, puede montar piezas sin cansarse.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.45",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "cohete",
+    "artikel": "el",
+    "godkanda": [
+     "COHETE"
+    ],
+    "hint": "Vehículo de motor muy potente que puede llegar al espacio.",
+    "vagueHint": "Cuando despega, sale fuego y humo por debajo.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.55",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "cuenta",
+    "artikel": "la",
+    "godkanda": [
+     "CUENTA"
+    ],
+    "hint": "Bolita con un agujero que puedes pasar por un hilo.",
+    "vagueHint": "Muchas de distintos colores pueden formar un collar.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.56",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "cinta",
+    "artikel": "la",
+    "godkanda": [
+     "CINTA"
+    ],
+    "hint": "Tira larga y estrecha de tela que sirve para decorar.",
+    "vagueHint": "Puedes hacer un lazo con ella alrededor de un regalo.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.58",
+   "kategori": "🎯 Saker",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": null,
+    "ord": "paquete",
+    "artikel": "el",
+    "godkanda": [
+     "PAQUETE"
+    ],
+    "hint": "Algo que se ha envuelto para enviarlo o regalarlo.",
+    "vagueHint": "Tienes que quitar el papel para ver lo que hay dentro.",
+    "status": "ny"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0262",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0262.es",
+    "ord": "escuela",
+    "artikel": "la",
+    "godkanda": [
+     "ESCUELA"
+    ],
+    "hint": "Lugar donde los niños aprenden.",
+    "vagueHint": "Aquí tienes clases y recreos durante el día.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0263",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0263.es",
+    "ord": "profesor",
+    "artikel": "el",
+    "godkanda": [
+     "PROFESOR"
+    ],
+    "hint": "Persona que da clases y ayuda a aprender.",
+    "vagueHint": "Cuando hay muchas manos levantadas, elige quién contesta.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.school.school-desk",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.school.school-desk.es",
+    "ord": "PUPITRE",
+    "artikel": "el",
+    "godkanda": [
+     "PUPITRE"
+    ],
+    "hint": "Mesa del aula en la que un alumno se sienta y trabaja.",
+    "vagueHint": "Puedes tener los lápices y cuadernos delante de ti.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.school.classroom-board",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.school.classroom-board.es",
+    "ord": "PIZARRA",
+    "artikel": "la",
+    "godkanda": [
+     "PIZARRA"
+    ],
+    "hint": "Grande y lisa; en ella se escribe con tiza.",
+    "vagueHint": "Desde el fondo de la clase ves lo que pone el profe.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0266",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0266.es",
+    "ord": "tiza",
+    "artikel": "la",
+    "godkanda": [
+     "TIZA"
+    ],
+    "hint": "Barrita blanda para escribir sobre una pizarra.",
+    "vagueHint": "Después de usarla, te quedan los dedos llenos de polvo.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0267",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0267.es",
+    "ord": "cuaderno",
+    "artikel": "el",
+    "godkanda": [
+     "CUADERNO"
+    ],
+    "hint": "Hojas unidas para escribir y hacer los deberes.",
+    "vagueHint": "Al mirar las primeras páginas, ves lo que hiciste hace semanas.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0268",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0268.es",
+    "ord": "estuche",
+    "artikel": "el",
+    "godkanda": [
+     "ESTUCHE"
+    ],
+    "hint": "Bolsa o caja pequeña para lápices y goma de borrar.",
+    "vagueHint": "Si lo agitas, suena todo lo que hay dentro.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0269",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0269.es",
+    "ord": "regla",
+    "artikel": "la",
+    "godkanda": [
+     "REGLA"
+    ],
+    "hint": "Objeto recto con números para medir y dibujar líneas rectas.",
+    "vagueHint": "Si quieres saber el ancho de una hoja, la pones encima.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0270",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0270.es",
+    "ord": "lápices de colores",
+    "artikel": "los",
+    "godkanda": [
+     "LÁPICES DE COLORES"
+    ],
+    "hint": "Palitos de madera que pintan en rojo, azul o verde.",
+    "vagueHint": "Cuando les sacas punta, quedan virutas de muchos tonos.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0271",
+   "kategori": "🏫 Skola",
+   "niva": "hard",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0271.es",
+    "ord": "problema",
+    "artikel": "el",
+    "godkanda": [
+     "PROBLEMA",
+     "PROBLEMA DE CÁLCULO"
+    ],
+    "hint": "Pregunta que se resuelve usando números.",
+    "vagueHint": "Ana tiene tres manzanas y le dan dos. ¿Cuántas tiene ahora?",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0272",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0272.es",
+    "ord": "nota",
+    "artikel": "la",
+    "godkanda": [
+     "NOTA",
+     "CALIFICACIÓN"
+    ],
+    "hint": "Número o letra que dice cómo te va en una asignatura.",
+    "vagueHint": "Al final del trimestre te la dan en un papel para tus padres.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0273",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0273.es",
+    "ord": "recreo",
+    "artikel": "el",
+    "godkanda": [
+     "RECREO"
+    ],
+    "hint": "Tiempo entre clases para descansar o jugar.",
+    "vagueHint": "Sale la pelota cuando se guardan los libros un rato.",
+    "status": "behall"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0274",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0274.es",
+    "ord": "merienda",
+    "artikel": "la",
+    "godkanda": [
+     "MERIENDA"
+    ],
+    "hint": "Comida pequeña que tomas por la tarde antes de cenar.",
+    "vagueHint": "Después de clase sacas una manzana mientras esperas la cena.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0275",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0275.es",
+    "ord": "amigo",
+    "artikel": "el",
+    "godkanda": [
+     "AMIGO"
+    ],
+    "hint": "Persona a la que aprecias y con quien te gusta pasar tiempo.",
+    "vagueHint": "Cuando llegas a un grupo nuevo, te invita a jugar.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "subject.school.lesson",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "subject.school.lesson.es",
+    "ord": "CLASE",
+    "artikel": "la",
+    "godkanda": [
+     "CLASE"
+    ],
+    "hint": "Rato en el colegio en que aprendes una asignatura con el profesor.",
+    "vagueHint": "Miras el horario para saber cuándo te toca matemáticas.",
+    "status": "andrad"
+   }
+  },
+  {
+   "conceptId": "legacy.sv.0277",
+   "kategori": "🏫 Skola",
+   "niva": "easy",
+   "ordklass": "noun",
+   "es": {
+    "entryId": "shared.school.legacy.sv.0277.es",
+    "ord": "dígito",
+    "artikel": "el",
+    "godkanda": [
+     "DÍGITO"
+    ],
+    "hint": "Un solo símbolo, como 0 o 7, para escribir números.",
+    "vagueHint": "Para poner el diez necesitas dos.",
+    "status": "andrad"
+   }
+  }
+ ],
+ "rattade": [
+  {
+   "conceptId": "shared.extra.hospital",
+   "ord": "hospital",
+   "falt": "hint",
+   "fore": "Edificio donde médicos y enfermeras cuidan a personas enfermas o heridas.",
+   "efter": "Edificio donde médicos y enfermeras cuidan a los enfermos.",
+   "skal": "Samma ord i båda ledtrådarna: herir."
+  },
+  {
+   "conceptId": "shared.expression.bus-stop",
+   "ord": "parada de autobús",
+   "falt": "hint",
+   "fore": "Lugar donde esperas al vehículo grande que te lleva al colegio.",
+   "efter": "Lugar donde subes al vehículo grande que te lleva al cole.",
+   "skal": "Samma ord i båda ledtrådarna: esperar."
+  },
+  {
+   "conceptId": "shared.expression.bus-stop",
+   "ord": "parada de autobús",
+   "falt": "vagueHint",
+   "fore": "Una señal te indica dónde esperar y a qué hora pasa.",
+   "efter": "Un cartel te dice a qué hora pasa el próximo.",
+   "skal": "Samma ord i båda ledtrådarna: esperar."
+  },
+  {
+   "conceptId": "shared.expression.post-office",
+   "ord": "oficina de correos",
+   "falt": "hint",
+   "fore": "Lugar donde se envían cartas y paquetes.",
+   "efter": "Lugar donde se mandan cartas y paquetes.",
+   "skal": "Samma ord i båda ledtrådarna: enviar, paquete."
+  },
+  {
+   "conceptId": "shared.expression.post-office",
+   "ord": "oficina de correos",
+   "falt": "vagueHint",
+   "fore": "Puedes pesar allí un paquete antes de enviarlo.",
+   "efter": "Allí pesan tu caja, le ponen un sello y la envían.",
+   "skal": "Samma ord i båda ledtrådarna: enviar, paquete."
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.09",
+   "ord": "aguja",
+   "falt": "hint",
+   "fore": "Herramienta fina y puntiaguda que usas para coser.",
+   "efter": "Herramienta fina que pincha y se usa para coser.",
+   "skal": "\"Puntiaguda\" är svårt."
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.09",
+   "ord": "aguja",
+   "falt": "vagueHint",
+   "fore": "Pasas un hilo por un agujerito que tiene en un extremo.",
+   "efter": "Pasas un hilo por un ojo muy pequeño que tiene arriba.",
+   "skal": "\"Agujerito\" är för likt svaret AGUJA."
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.16",
+   "ord": "cesta",
+   "falt": "hint",
+   "fore": "Recipiente trenzado donde llevas cosas, normalmente con asa.",
+   "efter": "Recipiente trenzado, normalmente con asa.",
+   "skal": "Samma ord i båda ledtrådarna: llevar."
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.16",
+   "ord": "cesta",
+   "falt": "vagueHint",
+   "fore": "Puedes llevar setas a casa dentro de ella.",
+   "efter": "Caperucita la lleva llena de comida para su abuela.",
+   "skal": "Samma ord i båda ledtrådarna: llevar."
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.22",
+   "ord": "hacha",
+   "falt": "vagueHint",
+   "fore": "Un tronco se puede partir cuando su hoja lo golpea.",
+   "efter": "El leñador la levanta y parte el tronco de un golpe.",
+   "skal": "Samma ord i båda ledtrådarna: hoja."
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.24",
+   "ord": "volante",
+   "falt": "hint",
+   "fore": "Rueda que gira el conductor para dirigir el coche.",
+   "efter": "Rueda que sirve para dirigir el coche.",
+   "skal": "Samma ord i båda ledtrådarna: conductor."
+  },
+  {
+   "conceptId": "beginner.sv.20261104.noun.24",
+   "ord": "volante",
+   "falt": "vagueHint",
+   "fore": "El conductor lo sujeta con las dos manos mientras conduce.",
+   "efter": "Mamá lo sujeta con las dos manos mientras conduce.",
+   "skal": "Samma ord i båda ledtrådarna: conductor."
+  },
+  {
+   "conceptId": "legacy.sv.0262",
+   "ord": "escuela",
+   "falt": "hint",
+   "fore": "Lugar donde los niños reciben clases.",
+   "efter": "Lugar donde los niños aprenden.",
+   "skal": "Samma ord i båda ledtrådarna: clases."
+  },
+  {
+   "conceptId": "subject.school.classroom-board",
+   "ord": "PIZARRA",
+   "falt": "hint",
+   "fore": "Superficie grande del aula en la que escribe el profesor.",
+   "efter": "Grande y lisa; en ella se escribe con tiza.",
+   "skal": "Samma ord i båda ledtrådarna: profesor, escribir."
+  },
+  {
+   "conceptId": "subject.school.classroom-board",
+   "ord": "PIZARRA",
+   "falt": "vagueHint",
+   "fore": "Se ve lo que escribe el profesor incluso desde el fondo de la clase.",
+   "efter": "Desde el fondo de la clase ves lo que pone el profe.",
+   "skal": "Samma ord i båda ledtrådarna: profesor, escribir."
+  },
+  {
+   "conceptId": "legacy.sv.0266",
+   "ord": "tiza",
+   "falt": "vagueHint",
+   "fore": "Después de escribir, suele dejar polvo en los dedos.",
+   "efter": "Después de usarla, te quedan los dedos llenos de polvo.",
+   "skal": "Samma ord i båda ledtrådarna: escribir."
+  },
+  {
+   "conceptId": "legacy.sv.0267",
+   "ord": "cuaderno",
+   "falt": "hint",
+   "fore": "Conjunto de hojas unidas para escribir tareas y apuntes.",
+   "efter": "Hojas unidas para escribir y hacer los deberes.",
+   "skal": "Samma ord i båda ledtrådarna: escribir."
+  },
+  {
+   "conceptId": "legacy.sv.0267",
+   "ord": "cuaderno",
+   "falt": "vagueHint",
+   "fore": "Al volver a las primeras páginas, ves lo que escribiste hace semanas.",
+   "efter": "Al mirar las primeras páginas, ves lo que hiciste hace semanas.",
+   "skal": "Samma ord i båda ledtrådarna: escribir."
+  },
+  {
+   "conceptId": "legacy.sv.0268",
+   "ord": "estuche",
+   "falt": "vagueHint",
+   "fore": "Si lo agitas, los lápices y las gomas suenan dentro.",
+   "efter": "Si lo agitas, suena todo lo que hay dentro.",
+   "skal": "Samma ord i båda ledtrådarna: lápices, goma."
+  },
+  {
+   "conceptId": "legacy.sv.0269",
+   "ord": "regla",
+   "falt": "vagueHint",
+   "fore": "Puedes medir el ancho de una hoja de papel.",
+   "efter": "Si quieres saber el ancho de una hoja, la pones encima.",
+   "skal": "Samma ord i båda ledtrådarna: medir."
+  },
+  {
+   "conceptId": "legacy.sv.0270",
+   "ord": "lápices de colores",
+   "falt": "hint",
+   "fore": "Palitos de madera que dejan trazos de colores al dibujar.",
+   "efter": "Palitos de madera que pintan en rojo, azul o verde.",
+   "skal": "\"Colores\" är en del av svaret."
+  },
+  {
+   "conceptId": "legacy.sv.0270",
+   "ord": "lápices de colores",
+   "falt": "vagueHint",
+   "fore": "Cuando les sacas punta, quedan pequeñas virutas rojas o verdes.",
+   "efter": "Cuando les sacas punta, quedan virutas de muchos tonos.",
+   "skal": "Samma ord i båda ledtrådarna: rojo, verde."
+  },
+  {
+   "conceptId": "legacy.sv.0271",
+   "ord": "problema",
+   "falt": "ord",
+   "fore": "problema de cálculo",
+   "efter": "problema",
+   "skal": "Så säger barn i skolan."
+  },
+  {
+   "conceptId": "legacy.sv.0271",
+   "ord": "problema",
+   "falt": "godkanda",
+   "fore": [
+    "PROBLEMA DE CÁLCULO"
+   ],
+   "efter": [
+    "PROBLEMA",
+    "PROBLEMA DE CÁLCULO"
+   ],
+   "skal": "Så säger barn i skolan."
+  },
+  {
+   "conceptId": "legacy.sv.0271",
+   "ord": "problema",
+   "falt": "hint",
+   "fore": "Pregunta que tienes que resolver usando números.",
+   "efter": "Pregunta que se resuelve usando números.",
+   "skal": "\"Tienes que\" i båda."
+  },
+  {
+   "conceptId": "legacy.sv.0271",
+   "ord": "problema",
+   "falt": "vagueHint",
+   "fore": "Hay tres manzanas y dos más. Tienes que averiguar cuántas hay en total.",
+   "efter": "Ana tiene tres manzanas y le dan dos. ¿Cuántas tiene ahora?",
+   "skal": "Den gamla var för lång."
+  },
+  {
+   "conceptId": "legacy.sv.0272",
+   "ord": "nota",
+   "falt": "ord",
+   "fore": "calificación",
+   "efter": "nota",
+   "skal": "CALIFICACIÓN är ett vuxenord. Barn säger NOTA."
+  },
+  {
+   "conceptId": "legacy.sv.0272",
+   "ord": "nota",
+   "falt": "godkanda",
+   "fore": [
+    "CALIFICACIÓN"
+   ],
+   "efter": [
+    "NOTA",
+    "CALIFICACIÓN"
+   ],
+   "skal": "CALIFICACIÓN är ett vuxenord. Barn säger NOTA."
+  },
+  {
+   "conceptId": "legacy.sv.0272",
+   "ord": "nota",
+   "falt": "hint",
+   "fore": "Número o letra que muestra cómo te va en una asignatura.",
+   "efter": "Número o letra que dice cómo te va en una asignatura.",
+   "skal": "Kortare."
+  },
+  {
+   "conceptId": "legacy.sv.0272",
+   "ord": "nota",
+   "falt": "vagueHint",
+   "fore": "Al final del trimestre, puedes ver cómo te ha ido.",
+   "efter": "Al final del trimestre te la dan en un papel para tus padres.",
+   "skal": "Samma ord i båda ledtrådarna: cómo te va."
+  },
+  {
+   "conceptId": "legacy.sv.0277",
+   "ord": "dígito",
+   "falt": "hint",
+   "fore": "Un solo símbolo, como 0, 1 o 2, usado para escribir números.",
+   "efter": "Un solo símbolo, como 0 o 7, para escribir números.",
+   "skal": "Kortare."
+  },
+  {
+   "conceptId": "legacy.sv.0277",
+   "ord": "dígito",
+   "falt": "vagueHint",
+   "fore": "Necesitas dos de estos signos para escribir el diez.",
+   "efter": "Para poner el diez necesitas dos.",
+   "skal": "Samma ord i båda ledtrådarna: escribir."
+  }
+ ],
+ "underkanda": [],
+ "fraga": []
+}
