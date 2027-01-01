@@ -1,0 +1,772 @@
+{
+ "schemaVersion": 1,
+ "paket": "W06",
+ "sprak": "es-ES",
+ "granskad": "2027-01-02",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/W06-ES",
+   "commit": "9f47eee98f65053503512a08f496667019ae2182"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/W06-ES-r2",
+   "commit": "f52575770f4c56a0022e49377a7795b0f1b4e407"
+  }
+ ],
+ "antal": {
+  "rader": 20,
+  "godkanda": 20,
+  "rattadeRader": 20,
+  "underkanda": 0
+ },
+ "godkanda": [
+  {
+   "id": "shop",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "affär",
+   "en": "shop",
+   "es": {
+    "ord": "tienda",
+    "artikel": "la",
+    "godkanda": [
+     "TIENDA"
+    ],
+    "latt": "Un lugar donde compras cosas.",
+    "vag": "Tiene un escaparate y a veces cierra los domingos.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "market",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "marknad",
+   "en": "market",
+   "es": {
+    "ord": "mercado",
+    "artikel": "el",
+    "godkanda": [
+     "MERCADO"
+    ],
+    "latt": "Un lugar con muchos puestos de fruta, carne y pescado.",
+    "vag": "Los vendedores gritan para que te acerques.",
+    "niva": "medium",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "library",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "bibliotek",
+   "en": "library",
+   "es": {
+    "ord": "biblioteca",
+    "artikel": "la",
+    "godkanda": [
+     "BIBLIOTECA"
+    ],
+    "latt": "Un lugar donde te prestan libros para leer.",
+    "vag": "Hay que hablar bajito y tener carné.",
+    "niva": "medium",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "chemist",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "apotek",
+   "en": "chemist",
+   "es": {
+    "ord": "farmacia",
+    "artikel": "la",
+    "godkanda": [
+     "FARMACIA"
+    ],
+    "latt": "Una tienda donde se compran medicinas.",
+    "vag": "Tiene una cruz verde en la puerta.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "church",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "kyrka",
+   "en": "church",
+   "es": {
+    "ord": "iglesia",
+    "artikel": "la",
+    "godkanda": [
+     "IGLESIA"
+    ],
+    "latt": "Un edificio donde rezan los cristianos.",
+    "vag": "Tiene campanas en la torre.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "museum",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "museum",
+   "en": "museum",
+   "es": {
+    "ord": "museo",
+    "artikel": "el",
+    "godkanda": [
+     "MUSEO"
+    ],
+    "latt": "Un lugar donde se enseñan cuadros y objetos antiguos.",
+    "vag": "Vas de excursión con la clase y no se toca nada.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "cinema",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "bio",
+   "en": "cinema",
+   "es": {
+    "ord": "cine",
+    "artikel": "el",
+    "godkanda": [
+     "CINE"
+    ],
+    "latt": "Un lugar donde ves películas en una pantalla enorme.",
+    "vag": "Se apagan las luces y huele a palomitas.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "theatre",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "teater",
+   "en": "theatre",
+   "es": {
+    "ord": "teatro",
+    "artikel": "el",
+    "godkanda": [
+     "TEATRO"
+    ],
+    "latt": "Un lugar donde los actores salen delante del público.",
+    "vag": "Se abre el telón y todos se callan.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "swimming-pool",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "simhall",
+   "en": "swimming pool",
+   "es": {
+    "ord": "piscina cubierta",
+    "artikel": "la",
+    "godkanda": [
+     "PISCINA CUBIERTA"
+    ],
+    "latt": "Un edificio donde puedes nadar todo el año.",
+    "vag": "Fuera nieva, pero tú vas en bañador.",
+    "niva": "medium",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "restaurant",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "restaurang",
+   "en": "restaurant",
+   "es": {
+    "ord": "restaurante",
+    "artikel": "el",
+    "godkanda": [
+     "RESTAURANTE"
+    ],
+    "latt": "Un lugar donde pides comida y la comes en una mesa.",
+    "vag": "Lees la carta y llamas al camarero.",
+    "niva": "medium",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "cafe",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "kafé",
+   "en": "cafe",
+   "es": {
+    "ord": "cafetería",
+    "artikel": "la",
+    "godkanda": [
+     "CAFETERÍA"
+    ],
+    "latt": "Un lugar donde tomas un bollo y un chocolate caliente.",
+    "vag": "Los abuelos se sientan allí a leer el periódico.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "bakery",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "bageri",
+   "en": "bakery",
+   "es": {
+    "ord": "panadería",
+    "artikel": "la",
+    "godkanda": [
+     "PANADERÍA"
+    ],
+    "latt": "Una tienda donde se hacen barras y bollos.",
+    "vag": "Huele muy bien desde la calle por la mañana temprano.",
+    "niva": "medium",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "square",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "torg",
+   "en": "square",
+   "es": {
+    "ord": "plaza",
+    "artikel": "la",
+    "godkanda": [
+     "PLAZA"
+    ],
+    "latt": "Un espacio abierto entre los edificios de un pueblo.",
+    "vag": "Los niños juegan alrededor de la fuente.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "park",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "park",
+   "en": "park",
+   "es": {
+    "ord": "parque",
+    "artikel": "el",
+    "godkanda": [
+     "PARQUE"
+    ],
+    "latt": "Una zona verde de la ciudad para pasear y jugar.",
+    "vag": "Hay columpios, bancos y patos en el estanque.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "farm",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "bondgård",
+   "en": "farm",
+   "es": {
+    "ord": "granja",
+    "artikel": "la",
+    "godkanda": [
+     "GRANJA"
+    ],
+    "latt": "Un lugar donde se crían vacas, cerdos y gallinas.",
+    "vag": "El gallo despierta a todos muy temprano.",
+    "niva": "medium",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "castle",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "slott",
+   "en": "castle",
+   "es": {
+    "ord": "castillo",
+    "artikel": "el",
+    "godkanda": [
+     "CASTILLO"
+    ],
+    "latt": "Un edificio enorme con torres donde vivían los reyes.",
+    "vag": "Hay que cruzar un foso para entrar.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "village",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "by",
+   "en": "village",
+   "es": {
+    "ord": "pueblo",
+    "artikel": "el",
+    "godkanda": [
+     "PUEBLO"
+    ],
+    "latt": "Un lugar pequeño con pocas casas y poca gente.",
+    "vag": "Allí todos se conocen.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "town",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "stad",
+   "en": "town",
+   "es": {
+    "ord": "ciudad",
+    "artikel": "la",
+    "godkanda": [
+     "CIUDAD"
+    ],
+    "latt": "Un lugar grande con muchas calles y muchos edificios.",
+    "vag": "Hay atascos, autobuses y mucho ruido.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "country",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "land",
+   "en": "country",
+   "es": {
+    "ord": "país",
+    "artikel": "el",
+    "godkanda": [
+     "PAÍS"
+    ],
+    "latt": "Un lugar con su propia bandera, como España.",
+    "vag": "Para entrar en otro, a veces enseñas el pasaporte.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "map",
+   "kategori": "Fordon och staden",
+   "sprak": "es-ES",
+   "sv": "karta",
+   "en": "map",
+   "es": {
+    "ord": "mapa",
+    "artikel": "el",
+    "godkanda": [
+     "MAPA"
+    ],
+    "latt": "Un dibujo que muestra dónde están los lugares.",
+    "vag": "El pirata busca en él la cruz del tesoro.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  }
+ ],
+ "rattade": [
+  {
+   "id": "shop",
+   "sv": "affär",
+   "ord": "tienda",
+   "falt": "es.latt",
+   "fore": "Un lugar donde puedes comprar objetos o comida.",
+   "efter": "Un lugar donde compras cosas.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "shop",
+   "sv": "affär",
+   "ord": "tienda",
+   "falt": "es.vag",
+   "fore": "Eliges un producto y pagas en la caja.",
+   "efter": "Tiene un escaparate y a veces cierra los domingos.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "market",
+   "sv": "marknad",
+   "ord": "mercado",
+   "falt": "es.latt",
+   "fore": "Un lugar con muchos vendedores que ofrecen productos en puestos.",
+   "efter": "Un lugar con muchos puestos de fruta, carne y pescado.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "market",
+   "sv": "marknad",
+   "ord": "mercado",
+   "falt": "es.vag",
+   "fore": "Puedes ir de puesto en puesto para comprar fruta.",
+   "efter": "Los vendedores gritan para que te acerques.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "library",
+   "sv": "bibliotek",
+   "ord": "biblioteca",
+   "falt": "es.vag",
+   "fore": "Enseñas tu carné y devuelves los libros más tarde.",
+   "efter": "Hay que hablar bajito y tener carné.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "chemist",
+   "sv": "apotek",
+   "ord": "farmacia",
+   "falt": "es.latt",
+   "fore": "Una tienda donde compras medicamentos y a veces tiritas.",
+   "efter": "Una tienda donde se compran medicinas.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "chemist",
+   "sv": "apotek",
+   "ord": "farmacia",
+   "falt": "es.vag",
+   "fore": "Allí recoges medicamentos recetados por el médico.",
+   "efter": "Tiene una cruz verde en la puerta.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "church",
+   "sv": "kyrka",
+   "ord": "iglesia",
+   "falt": "es.latt",
+   "fore": "Un edificio donde se reúnen los cristianos para rezar.",
+   "efter": "Un edificio donde rezan los cristianos.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "church",
+   "sv": "kyrka",
+   "ord": "iglesia",
+   "falt": "es.vag",
+   "fore": "Suele tener campanas en la torre y bancos dentro.",
+   "efter": "Tiene campanas en la torre.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "museum",
+   "sv": "museum",
+   "ord": "museo",
+   "falt": "es.latt",
+   "fore": "Un lugar donde se muestran objetos antiguos, arte u otras colecciones.",
+   "efter": "Un lugar donde se enseñan cuadros y objetos antiguos.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "museum",
+   "sv": "museum",
+   "ord": "museo",
+   "falt": "es.vag",
+   "fore": "Puedes ver objetos históricos detrás de un cristal.",
+   "efter": "Vas de excursión con la clase y no se toca nada.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "cinema",
+   "sv": "bio",
+   "ord": "cine",
+   "falt": "es.latt",
+   "fore": "Un lugar donde se proyectan películas en una pantalla grande.",
+   "efter": "Un lugar donde ves películas en una pantalla enorme.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "cinema",
+   "sv": "bio",
+   "ord": "cine",
+   "falt": "es.vag",
+   "fore": "Te sientas con el público en la oscuridad para ver una película.",
+   "efter": "Se apagan las luces y huele a palomitas.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "theatre",
+   "sv": "teater",
+   "ord": "teatro",
+   "falt": "es.latt",
+   "fore": "Un lugar donde los actores representan obras sobre un escenario.",
+   "efter": "Un lugar donde los actores salen delante del público.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "theatre",
+   "sv": "teater",
+   "ord": "teatro",
+   "falt": "es.vag",
+   "fore": "Se abre el telón y los actores interpretan sus papeles.",
+   "efter": "Se abre el telón y todos se callan.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "swimming-pool",
+   "sv": "simhall",
+   "ord": "piscina cubierta",
+   "falt": "es.latt",
+   "fore": "Un edificio con una zona llena de agua para bañarse.",
+   "efter": "Un edificio donde puedes nadar todo el año.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "swimming-pool",
+   "sv": "simhall",
+   "ord": "piscina cubierta",
+   "falt": "es.vag",
+   "fore": "Te duchas antes de entrar en el agua bajo techo.",
+   "efter": "Fuera nieva, pero tú vas en bañador.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "restaurant",
+   "sv": "restaurang",
+   "ord": "restaurante",
+   "falt": "es.vag",
+   "fore": "Lees la carta y alguien te trae los platos.",
+   "efter": "Lees la carta y llamas al camarero.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "cafe",
+   "sv": "kafé",
+   "ord": "cafetería",
+   "falt": "es.latt",
+   "fore": "Un lugar donde puedes comprar una merienda y bebidas.",
+   "efter": "Un lugar donde tomas un bollo y un chocolate caliente.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "cafe",
+   "sv": "kafé",
+   "ord": "cafetería",
+   "falt": "es.vag",
+   "fore": "Puedes sentarte allí con un bollo y chocolate caliente.",
+   "efter": "Los abuelos se sientan allí a leer el periódico.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "bakery",
+   "sv": "bageri",
+   "ord": "panadería",
+   "falt": "es.latt",
+   "fore": "Un lugar donde se hacen y se venden panes y bollos.",
+   "efter": "Una tienda donde se hacen barras y bollos.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "bakery",
+   "sv": "bageri",
+   "ord": "panadería",
+   "falt": "es.vag",
+   "fore": "Huele a pan recién hecho al entrar.",
+   "efter": "Huele muy bien desde la calle por la mañana temprano.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "square",
+   "sv": "torg",
+   "ord": "plaza",
+   "falt": "es.latt",
+   "fore": "Un espacio abierto grande entre los edificios de una ciudad.",
+   "efter": "Un espacio abierto entre los edificios de un pueblo.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "square",
+   "sv": "torg",
+   "ord": "plaza",
+   "falt": "es.vag",
+   "fore": "La gente se reúne allí y a veces hay una fuente.",
+   "efter": "Los niños juegan alrededor de la fuente.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "park",
+   "sv": "park",
+   "ord": "parque",
+   "falt": "es.latt",
+   "fore": "Una zona verde donde puedes pasear y jugar.",
+   "efter": "Una zona verde de la ciudad para pasear y jugar.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "park",
+   "sv": "park",
+   "ord": "parque",
+   "falt": "es.vag",
+   "fore": "En la ciudad puedes sentarte entre hierba, caminos y árboles.",
+   "efter": "Hay columpios, bancos y patos en el estanque.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "farm",
+   "sv": "bondgård",
+   "ord": "granja",
+   "falt": "es.latt",
+   "fore": "Un lugar en el campo donde se cultiva y se crían animales.",
+   "efter": "Un lugar donde se crían vacas, cerdos y gallinas.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "farm",
+   "sv": "bondgård",
+   "ord": "granja",
+   "falt": "es.vag",
+   "fore": "Puede tener campos, establos y vacas.",
+   "efter": "El gallo despierta a todos muy temprano.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "castle",
+   "sv": "slott",
+   "ord": "castillo",
+   "falt": "es.latt",
+   "fore": "Un gran edificio donde pudieron vivir reyes y reinas.",
+   "efter": "Un edificio enorme con torres donde vivían los reyes.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "castle",
+   "sv": "slott",
+   "ord": "castillo",
+   "falt": "es.vag",
+   "fore": "Puede tener torres, muros gruesos y un salón real.",
+   "efter": "Hay que cruzar un foso para entrar.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "village",
+   "sv": "by",
+   "ord": "pueblo",
+   "falt": "es.latt",
+   "fore": "Un pequeño conjunto de casas donde vive gente.",
+   "efter": "Un lugar pequeño con pocas casas y poca gente.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "village",
+   "sv": "by",
+   "ord": "pueblo",
+   "falt": "es.vag",
+   "fore": "Normalmente vive allí menos gente que en una ciudad.",
+   "efter": "Allí todos se conocen.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "town",
+   "sv": "stad",
+   "ord": "ciudad",
+   "falt": "es.latt",
+   "fore": "Un lugar donde vive mucha gente entre calles y edificios.",
+   "efter": "Un lugar grande con muchas calles y muchos edificios.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "town",
+   "sv": "stad",
+   "ord": "ciudad",
+   "falt": "es.vag",
+   "fore": "Hay tiendas, espacios abiertos y muchas viviendas.",
+   "efter": "Hay atascos, autobuses y mucho ruido.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "country",
+   "sv": "land",
+   "ord": "país",
+   "falt": "es.latt",
+   "fore": "Un territorio con sus propias fronteras y normalmente su propio Gobierno.",
+   "efter": "Un lugar con su propia bandera, como España.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "country",
+   "sv": "land",
+   "ord": "país",
+   "falt": "es.vag",
+   "fore": "Suecia es uno de ellos en el mapamundi.",
+   "efter": "Para entrar en otro, a veces enseñas el pasaporte.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "map",
+   "sv": "karta",
+   "ord": "mapa",
+   "falt": "es.latt",
+   "fore": "Un dibujo que muestra dónde están distintos lugares.",
+   "efter": "Un dibujo que muestra dónde están los lugares.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "map",
+   "sv": "karta",
+   "ord": "mapa",
+   "falt": "es.vag",
+   "fore": "Sigues sus líneas y nombres para encontrar el camino.",
+   "efter": "El pirata busca en él la cruz del tesoro.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  }
+ ],
+ "underkanda": [],
+ "fraga": [],
+ "anmarkning": "Fältet fore är texten efter ChatGPT:s r2. R4-ES-W behövs inte längre: alla rader är lästa här."
+}

@@ -110,6 +110,12 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 19. **Blanda inte språken och använd inte samma felsvar av vana.** `S15-ES` hade franska felsvar (`chat`, `pomme`) och fransk förklaring. I `S13-ES` stod `a` som felbokstav i nästan varje rad, och i `S11-ES` stod `tigre` och `abeja`.
 20. **Ledtrådar till småord ska vara en scen, inte grammatik.** Skriv inte `Indica…` eller `Marca…` i både den lätta och den vaga. Rätt: `Si te agachas, ves al gato` för BAJO.
 
+**Tre regler till, efter granskningen av G-ES06–10, W01–W16 på spanska och blindtesten BT-EN08–10 (2 januari). Gäller alla språk och alla nya paket:**
+
+21. **Lätt och vag får aldrig vara samma meningar i omvänd ordning.** I `G-ES06` var det så på nästan 30 rader: variant 1 i den lätta var variant 2 i den vaga. Skriv fyra olika meningar. Den vaga är en scen: `El semáforo se ha puesto verde` för ADELANTE, `Este mes ya voy por el tercer libro` för ÚLTIMAMENTE.
+22. **Läs meningen med svaret på plats.** Fel: `Hace MUY frío` (det heter `hace mucho frío`). Är själva meningen fel: skriv det under `osakra`. Visa inte heller svaret genom motsatsen: `Lo contrario de maduro` för INMADURO.
+23. **Blindtest: tre vaga gissningar i varje rad, precis som i `BT-EN08`–`10`.** De är bra. Gissningarna ska vara samma ordklass och passa meningen, inte `folder, binder, annual` för en tröja.
+
 Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt när det är klart. Är ett paket redan påbörjat: gör klart det först.
 
 **Ny ordning 31 december kl. 21 (Joakim: maxa ChatGPT före den 5 januari). Den här tabellen gäller före allt annat i filen.** Alla äldre paket är lämnade: A, D, E, F, G, I, J, K, M, S1–S17, T01–T23, U, V, W01–W16 och X. Gör inte om dem.
@@ -123,7 +129,7 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | 3 | Text | **Svenska och engelska: rimfamiljer och ljudlistor.** Nytt 1 januari, se nedanför | `RIM-SV`, `RIM-EN`, `LJUD-SV`, `LJUD-EN` |
 | 3 | Bilder | De osäkra tecknen, bara efter filmbeskrivningen nedanför | T24, T25 |
 | 4 | Text | **Franska:** blindtest och ljudövningar utan facit. `R4-FR-W` behövs inte längre: Claude har läst alla rader | `BT-FR01`–`07`, `LJ-FR` (3) |
-| 5 | Text | **Spanska:** omskrivning och ljudövningar utan facit. `R4-ES-M01`–`08` behövs inte längre: Claude har läst alla rader | `R4-ES-W` (3), `LJ-ES` (3) |
+| 5 | Text | **Spanska:** ljudövningar utan facit. `R4-ES-M` och `R4-ES-W` behövs inte längre: Claude har läst alla rader | `LJ-ES` (3) |
 | 6 | Text | **Serbiska:** omskrivning och ljudövningar utan facit | `R4-SR` (10), `LJ-SR` (3) |
 | 7 | Text | **Franska, spanska, serbiska: egna regler, rim, ljud, stavelser och sammansatta ord.** Nytt 1 januari, se nedanför. Ett språk i taget: FR, ES, SR | `REGEL-`, `RIM-`, `LJUD-`, `STAV-`, `SAM-` (15) |
 | 7 | Text | Förslag på 100 bilder som ger flest nya övningar | BL1 |
@@ -147,7 +153,7 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 
 **BT, blindtest.** Du får ledtrådarna men inte svaret, precis som barnet. Svenska och engelska görs i steg 2, franska i steg 4. Underlag: `docs/blomkampen/paket/BT-SV01.json` till `BT-SV10`, `BT-EN01` till `BT-EN10` och `BT-FR01` till `BT-FR07`, 100 rader i varje. **Öppna inte `docs/blomkampen/facit/`, och slå inte upp svaret.** **Nytt 31 december kl. 23:** de lätta ledtrådarna ligger nu i en egen fil, `<paket>-latt.json`. Gissa först på alla 100 vaga och skriv ned dem. Öppna sedan den lätta filen och ändra inte de vaga gissningarna. `BT-SV01`–`03` är klara och görs inte om. Skriv för varje rad: `nr`, `vagGissning` (**alltid tre olika ord** som passar på den vaga ledtråden och antalet bokstäver, det troligaste först), `lattGissning` (ett ord) och `svartOrd` (ord i ledtråden som ett barn på 7–9 år inte kan, annars tom lista). `bokstaver` "4 2 4" betyder tre ord. Gissar du fel gör det inget: det är då vi ser att ledtråden är dålig. Lämna `docs/content-review/drafts/blindtest/<paket>.json` på `drafts/blindtest/<paket>`. Claude jämför med facit.
 
-**R4, skriv om de utpekade raderna.** Franska görs inte (klart 1 januari). Spanska `R4-ES-M01`–`08` görs inte heller (klart 1 januari). Underlag: `docs/blomkampen/paket/`: `R4-ES-W01`–`03`, `R4-SR-M01`–`07`, `R4-SR-W01`–`03`. Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
+**R4, skriv om de utpekade raderna.** Franska görs inte (klart 1 januari). Spanska görs inte heller (klart 2 januari). Underlag: `docs/blomkampen/paket/`: `R4-SR-M01`–`07`, `R4-SR-W01`–`03`. Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
 
 **LJ, lös ljudövningarna utan facit.** Ett paket per språk och övning: `LJ-FR-rim`, `LJ-FR-forsta`, `LJ-FR-sista` och samma för `ES` och `SR`. **Nytt 1 januari:** franskans felsvar är redan utbytta. Ta de franska övningarna ur `docs/blomkampen/granskat/S2-FR.json` till `S16-sista-FR.json` (under `godkanda`), inte ur de gamla paketen, och skriv inga `nyaVal` på franska. **Samma sak för spanska (1 januari kl. 18):** felsvaren är utbytta, så ta övningarna ur `docs/blomkampen/granskat/S2-ES.json` till `S16-sista-ES.json` och skriv inga `nyaVal`. Ta övningarna i S2, S3, S7, S8, S10–S12 och S16 för språket. Titta bara på frågan och valen. Skriv för varje övning: `paket`, `id`, uttalet av **alla** ord i IPA, vilka val som är rätt efter ljudet och till sist om det stämmer med `svar`. Är två val rätt eller inget: skriv det. **Byt också felsvar som upprepas.** Claude har räknat: `авион` är felsvar i 143 av 402 övningar, `abeille` i 95 av 391 och `лав` i 119 av 378. Då lär sig barnet att det ordet alltid är fel. Inget ord får vara felsvar fler än 8 gånger i samma övning. Skriv nya felsvar i `nyaVal`, med bild som finns. Lämna `docs/content-review/drafts/es-fr-sr/<paket>.json` på `drafts/content/es-fr-sr/<paket>`.
 
@@ -487,7 +493,7 @@ Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och 
 
 Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
 
-0. **Svenska och engelska först (Joakim 31 december kl. 21.50).** Läs B171 och framåt samt blindtesten på svenska och engelska före alla språkpaket. J01–J03 är granskade (`granskat/J01.json` och `J02.json`, J03 är använd i L03). **Bygg in:** raderna under `attRatta` i `docs/blomkampen/blindtest/`, till exempel att AFFÄR även godtar BUTIK. **Det som inte kostar görs först (Joakim 31 december kl. 22.40):** beställ ingen ny röst till de nya språken. Först när det inte finns något oläst på svenska och engelska tas franska, sedan spanska och serbiska.
+0. **Svenska och engelska först (Joakim 31 december kl. 21.50).** Läs B171 och framåt samt blindtesten på svenska och engelska före alla språkpaket. J01–J03 är granskade (`granskat/J01.json` och `J02.json`, J03 är använd i L03). NY-SV och NY-EN är granskade 2 januari: bara Första ljudet behöver läggas in (116 övningar), eftersom spelet bygger Läs ordet och Hitta bokstaven av bilderna. Blindtesten på svenska och engelska är alla lästa. **Bygg in:** raderna under `attRatta` i `docs/blomkampen/blindtest/`, till exempel att AFFÄR även godtar BUTIK. **Det som inte kostar görs först (Joakim 31 december kl. 22.40):** beställ ingen ny röst till de nya språken. Först när det inte finns något oläst på svenska och engelska tas franska, sedan spanska och serbiska.
    **B171–B183 är lästa 1 januari.** Mottagaren jämför med en äldre fil än den spelet visar och stoppar därför de flesta raderna. Listorna är rätta, så ChatGPT gör inte om dem. 27 gick in med #1034. 668 gick in med #1038, inlagda i `clue-review-round3-20261229.json` och `everyday-words.json`. Kvar att läsa: raderna som `scripts/clue-review.cjs --plan` visar.
 1. **Klart på svenska och engelska:** det som är kvar med vikt 1 i A08 (delade länkar och QR-kod, synligt besked när ljudet inte kommer). Skärmläsare är klart (#1029). Ljuda ihop tas sist.
 2. **Granska franskan:** M01–M19, V, S och G med `-r2`. Sedan spanskan och serbiskan.
@@ -698,7 +704,8 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | Franska | W01–W16, vanliga ord. **Alla lämnade franska paket är nu lästa** | 285 | 282 | 21 |
 | Spanska | M01–M19, alla ord och ledtrådar | 729 | 460 | 17 |
 | Spanska | V01–V02 och S1–S17, uttryck, nybörjare och alla övningar | 2781 | 767 | 51 |
-| Spanska | G-ES01–G-ES05, grammatik och ordklasser. Kvar: G-ES06–10 och W01–W16 | 292 | 172 | 8 |
+| Spanska | G-ES01–G-ES10, grammatik och ordklasser | 536 | 378 | 8 |
+| Spanska | W01–W16, vanliga ord. **Alla lämnade spanska paket är nu lästa** | 276 | 269 | 2 |
 | Serbiska | – | 0 | 0 | 0 |
 
 | Paket | Innehåll | Mängd | ChatGPT klar | Claude kontrollerat |
@@ -753,11 +760,11 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | G-ES03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
 | G-ES04 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
 | G-ES05 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
-| G-ES06 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-ES07 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-ES08 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-ES09 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-ES10 | Ordklasser och grammatik i meningar | 4 ord | ☑ | ☐ |
+| G-ES06 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-ES07 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-ES08 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-ES09 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-ES10 | Ordklasser och grammatik i meningar | 4 ord | ☑ | ☑ |
 | G-FR01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
 | G-FR02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
 | G-FR03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |

@@ -1,0 +1,624 @@
+{
+ "schemaVersion": 1,
+ "paket": "W03",
+ "sprak": "es-ES",
+ "granskad": "2027-01-02",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/W03-ES",
+   "commit": "774bce153b061724d60e4250166d01b953e0a1ac"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/W03-ES-r2",
+   "commit": "a1d9cf6b55b1b38e7dfe28033aa221fd69a29e1f"
+  }
+ ],
+ "antal": {
+  "rader": 18,
+  "godkanda": 18,
+  "rattadeRader": 17,
+  "underkanda": 0
+ },
+ "godkanda": [
+  {
+   "id": "day",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "dag",
+   "en": "day",
+   "es": {
+    "ord": "día",
+    "artikel": "el",
+    "godkanda": [
+     "DÍA"
+    ],
+    "latt": "El tiempo en que hay luz, desde que sale el sol.",
+    "vag": "Es cuando duermen los búhos.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "night",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "natt",
+   "en": "night",
+   "es": {
+    "ord": "noche",
+    "artikel": "la",
+    "godkanda": [
+     "NOCHE"
+    ],
+    "latt": "El tiempo en que está oscuro y la gente duerme.",
+    "vag": "Es cuando puedes ver las estrellas.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "morning",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "morgon",
+   "en": "morning",
+   "es": {
+    "ord": "mañana",
+    "artikel": "la",
+    "godkanda": [
+     "MAÑANA"
+    ],
+    "latt": "El comienzo del día, cuando te levantas y desayunas.",
+    "vag": "Suena el despertador y te preparas para ir al colegio.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "evening",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "kväll",
+   "en": "evening",
+   "es": {
+    "ord": "tarde",
+    "artikel": "la",
+    "godkanda": [
+     "TARDE"
+    ],
+    "latt": "La parte del día entre la comida y la cena.",
+    "vag": "Al salir de clase vas al parque a jugar.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "today",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "idag",
+   "en": "today",
+   "es": {
+    "ord": "hoy",
+    "artikel": null,
+    "godkanda": [
+     "HOY"
+    ],
+    "latt": "El día que está pasando ahora mismo.",
+    "vag": "No es ayer ni mañana.",
+    "niva": "easy",
+    "ordklass": "adverb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "tomorrow",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "imorgon",
+   "en": "tomorrow",
+   "es": {
+    "ord": "mañana",
+    "artikel": null,
+    "godkanda": [
+     "MAÑANA"
+    ],
+    "latt": "El día que viene justo después de hoy.",
+    "vag": "Solo falta dormir una vez.",
+    "niva": "easy",
+    "ordklass": "adverb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "yesterday",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "igår",
+   "en": "yesterday",
+   "es": {
+    "ord": "ayer",
+    "artikel": null,
+    "godkanda": [
+     "AYER"
+    ],
+    "latt": "El día antes de hoy.",
+    "vag": "Ya no puedes cambiar lo que hiciste entonces.",
+    "niva": "easy",
+    "ordklass": "adverb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "week",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "vecka",
+   "en": "week",
+   "es": {
+    "ord": "semana",
+    "artikel": "la",
+    "godkanda": [
+     "SEMANA"
+    ],
+    "latt": "Un periodo que tiene siete días.",
+    "vag": "Empieza el lunes y acaba el domingo.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "month",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "månad",
+   "en": "month",
+   "es": {
+    "ord": "mes",
+    "artikel": "el",
+    "godkanda": [
+     "MES"
+    ],
+    "latt": "Una de las doce partes del año, como enero.",
+    "vag": "Febrero es el más corto.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "year",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "år",
+   "en": "year",
+   "es": {
+    "ord": "año",
+    "artikel": "el",
+    "godkanda": [
+     "AÑO"
+    ],
+    "latt": "Un periodo que dura doce meses.",
+    "vag": "Lo despedimos con uvas y campanadas.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "hour",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "timme",
+   "en": "hour",
+   "es": {
+    "ord": "hora",
+    "artikel": "la",
+    "godkanda": [
+     "HORA"
+    ],
+    "latt": "Un periodo que dura sesenta minutos.",
+    "vag": "Es más o menos el tiempo de una clase.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "minute",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "minut",
+   "en": "minute",
+   "es": {
+    "ord": "minuto",
+    "artikel": "el",
+    "godkanda": [
+     "MINUTO"
+    ],
+    "latt": "Un periodo que dura sesenta segundos.",
+    "vag": "Es poco tiempo, pero se hace largo bajo el agua.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "spring",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "vår",
+   "en": "spring",
+   "es": {
+    "ord": "primavera",
+    "artikel": "la",
+    "godkanda": [
+     "PRIMAVERA"
+    ],
+    "latt": "La estación en que empiezan a salir las flores.",
+    "vag": "Los pájaros hacen sus nidos y ya no hace tanto frío.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "summer",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "sommar",
+   "en": "summer",
+   "es": {
+    "ord": "verano",
+    "artikel": "el",
+    "godkanda": [
+     "VERANO"
+    ],
+    "latt": "La estación más calurosa del año.",
+    "vag": "No hay colegio y vas mucho a la piscina.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "autumn",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "höst",
+   "en": "autumn",
+   "es": {
+    "ord": "otoño",
+    "artikel": "el",
+    "godkanda": [
+     "OTOÑO"
+    ],
+    "latt": "La estación en que caen las hojas de los árboles.",
+    "vag": "Vuelves al colegio y recoges castañas.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "winter",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "vinter",
+   "en": "winter",
+   "es": {
+    "ord": "invierno",
+    "artikel": "el",
+    "godkanda": [
+     "INVIERNO"
+    ],
+    "latt": "La estación más fría del año.",
+    "vag": "Sacas los guantes y haces un muñeco con la nieve.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "monday",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "måndag",
+   "en": "monday",
+   "es": {
+    "ord": "lunes",
+    "artikel": "el",
+    "godkanda": [
+     "LUNES"
+    ],
+    "latt": "El día de la semana que viene después del domingo.",
+    "vag": "Se acabó el descanso: hay que volver al colegio.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "tuesday",
+   "kategori": "Tid och väder",
+   "sprak": "es-ES",
+   "sv": "tisdag",
+   "en": "tuesday",
+   "es": {
+    "ord": "martes",
+    "artikel": "el",
+    "godkanda": [
+     "MARTES"
+    ],
+    "latt": "El día entre el lunes y el miércoles.",
+    "vag": "Es el segundo día de colegio de la semana.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  }
+ ],
+ "rattade": [
+  {
+   "id": "day",
+   "sv": "dag",
+   "ord": "día",
+   "falt": "es.latt",
+   "fore": "El tiempo en que hay luz entre el amanecer y el anochecer.",
+   "efter": "El tiempo en que hay luz, desde que sale el sol.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "day",
+   "sv": "dag",
+   "ord": "día",
+   "falt": "es.vag",
+   "fore": "El sol suele estar sobre el horizonte.",
+   "efter": "Es cuando duermen los búhos.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "night",
+   "sv": "natt",
+   "ord": "noche",
+   "falt": "es.latt",
+   "fore": "El tiempo en que suele estar oscuro y las personas duermen.",
+   "efter": "El tiempo en que está oscuro y la gente duerme.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "night",
+   "sv": "natt",
+   "ord": "noche",
+   "falt": "es.vag",
+   "fore": "A menudo ves las estrellas mientras estás en la cama.",
+   "efter": "Es cuando puedes ver las estrellas.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "evening",
+   "sv": "kväll",
+   "ord": "tarde",
+   "falt": "es.latt",
+   "fore": "La parte del día cuando se acerca la hora de dormir.",
+   "efter": "La parte del día entre la comida y la cena.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "evening",
+   "sv": "kväll",
+   "ord": "tarde",
+   "falt": "es.vag",
+   "fore": "Al salir de clase puedes jugar antes de cenar.",
+   "efter": "Al salir de clase vas al parque a jugar.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "today",
+   "sv": "idag",
+   "ord": "hoy",
+   "falt": "es.vag",
+   "fore": "Es este día, no el siguiente ni el anterior.",
+   "efter": "No es ayer ni mañana.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "tomorrow",
+   "sv": "imorgon",
+   "ord": "mañana",
+   "falt": "es.latt",
+   "fore": "El día que viene justo después de este.",
+   "efter": "El día que viene justo después de hoy.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "tomorrow",
+   "sv": "imorgon",
+   "ord": "mañana",
+   "falt": "es.vag",
+   "fore": "Cuando duermas una noche, llegará ese día.",
+   "efter": "Solo falta dormir una vez.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "yesterday",
+   "sv": "igår",
+   "ord": "ayer",
+   "falt": "es.latt",
+   "fore": "El día justo anterior al que está pasando ahora.",
+   "efter": "El día antes de hoy.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "yesterday",
+   "sv": "igår",
+   "ord": "ayer",
+   "falt": "es.vag",
+   "fore": "Fue el día antes de despertarte esta mañana.",
+   "efter": "Ya no puedes cambiar lo que hiciste entonces.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "week",
+   "sv": "vecka",
+   "ord": "semana",
+   "falt": "es.vag",
+   "fore": "Desde el lunes hasta el domingo dura exactamente eso.",
+   "efter": "Empieza el lunes y acaba el domingo.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "month",
+   "sv": "månad",
+   "ord": "mes",
+   "falt": "es.vag",
+   "fore": "Febrero es un ejemplo de esta parte del año.",
+   "efter": "Febrero es el más corto.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "year",
+   "sv": "år",
+   "ord": "año",
+   "falt": "es.vag",
+   "fore": "Ese tiempo pasa entre dos cumpleaños tuyos.",
+   "efter": "Lo despedimos con uvas y campanadas.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "hour",
+   "sv": "timme",
+   "ord": "hora",
+   "falt": "es.vag",
+   "fore": "La aguja larga del reloj puede dar una vuelta durante este tiempo.",
+   "efter": "Es más o menos el tiempo de una clase.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "minute",
+   "sv": "minut",
+   "ord": "minuto",
+   "falt": "es.vag",
+   "fore": "Eso tarda el segundero en dar una vuelta completa.",
+   "efter": "Es poco tiempo, pero se hace largo bajo el agua.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "spring",
+   "sv": "vår",
+   "ord": "primavera",
+   "falt": "es.latt",
+   "fore": "La estación después del invierno, cuando empiezan a crecer las flores.",
+   "efter": "La estación en que empiezan a salir las flores.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "spring",
+   "sv": "vår",
+   "ord": "primavera",
+   "falt": "es.vag",
+   "fore": "Se derrite la nieve y salen brotes antes del verano.",
+   "efter": "Los pájaros hacen sus nidos y ya no hace tanto frío.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "summer",
+   "sv": "sommar",
+   "ord": "verano",
+   "falt": "es.latt",
+   "fore": "La estación después de la primavera, cuando hay largas vacaciones escolares.",
+   "efter": "La estación más calurosa del año.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "summer",
+   "sv": "sommar",
+   "ord": "verano",
+   "falt": "es.vag",
+   "fore": "Los días son largos y puedes bañarte al aire libre.",
+   "efter": "No hay colegio y vas mucho a la piscina.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "autumn",
+   "sv": "höst",
+   "ord": "otoño",
+   "falt": "es.latt",
+   "fore": "La estación después del verano, cuando muchas hojas cambian de color.",
+   "efter": "La estación en que caen las hojas de los árboles.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "autumn",
+   "sv": "höst",
+   "ord": "otoño",
+   "falt": "es.vag",
+   "fore": "Caen hojas rojas y amarillas antes del invierno.",
+   "efter": "Vuelves al colegio y recoges castañas.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "winter",
+   "sv": "vinter",
+   "ord": "invierno",
+   "falt": "es.latt",
+   "fore": "La estación después del otoño, cuando suele hacer frío y nevar.",
+   "efter": "La estación más fría del año.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "winter",
+   "sv": "vinter",
+   "ord": "invierno",
+   "falt": "es.vag",
+   "fore": "Llegan los días más cortos del año y a veces nieva.",
+   "efter": "Sacas los guantes y haces un muñeco con la nieve.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "monday",
+   "sv": "måndag",
+   "ord": "lunes",
+   "falt": "es.vag",
+   "fore": "Muchas personas vuelven al trabajo o al colegio después del domingo.",
+   "efter": "Se acabó el descanso: hay que volver al colegio.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "tuesday",
+   "sv": "tisdag",
+   "ord": "martes",
+   "falt": "es.vag",
+   "fore": "Es el segundo día de la semana escolar.",
+   "efter": "Es el segundo día de colegio de la semana.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  }
+ ],
+ "underkanda": [],
+ "fraga": [],
+ "anmarkning": "Fältet fore är texten efter ChatGPT:s r2. R4-ES-W behövs inte längre: alla rader är lästa här."
+}

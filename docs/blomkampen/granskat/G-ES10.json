@@ -1,0 +1,134 @@
+{
+ "schemaVersion": 1,
+ "paket": "G-ES10",
+ "sprak": "es-ES",
+ "granskad": "2027-01-02",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/G-ES10",
+   "commit": "8c503ea8a992fe1b45870b64fbf7c675b0f1d79e"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/G-ES10-r2",
+   "commit": "cf4abe9474dd0eda8cbfc98f78e30999067c053d"
+  }
+ ],
+ "antal": {
+  "rader": 4,
+  "godkanda": 4,
+  "rattadeRader": 4,
+  "underkanda": 0
+ },
+ "godkanda": [
+  {
+   "entryId": "wordclass.foundation.es.connector.addition",
+   "ord": "y",
+   "godkanda": [
+    "Y"
+   ],
+   "hint": "Une dos cosas o sucesos.\nUn gato ___ un perro.",
+   "hintStatus": "behall",
+   "vagueHint": "Los dos animales están en la foto.\nUn gato ___ un perro.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.foundation.es.connector.choice",
+   "ord": "o",
+   "godkanda": [
+    "O"
+   ],
+   "hint": "Escoge una de las dos bebidas.\n¿Quieres té ___ agua?",
+   "hintStatus": "andrad",
+   "vagueHint": "El camarero espera tu respuesta.\n¿Quieres té ___ agua?",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.foundation.es.connector.contrast",
+   "ord": "pero",
+   "godkanda": [
+    "PERO"
+   ],
+   "hint": "Une dos ideas distintas.\nLa casa es pequeña ___ bonita.",
+   "hintStatus": "andrad",
+   "vagueHint": "Me gusta mucho, aunque tiene pocas habitaciones.\nLa casa es pequeña ___ bonita.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.foundation.es.connector.reason",
+   "ord": "porque",
+   "godkanda": [
+    "PORQUE"
+   ],
+   "hint": "Introduce una razón.\nNos quedamos dentro ___ llueve.",
+   "hintStatus": "behall",
+   "vagueHint": "Es mejor esperar a que salga el sol.\nNos quedamos dentro ___ llueve.",
+   "vagueHintStatus": "andrad"
+  }
+ ],
+ "rattade": [
+  {
+   "id": "wordclass.foundation.es.connector.addition",
+   "ord": "y",
+   "falt": "vagueHint",
+   "fore": [
+    "Los dos animales aparecen juntos, ninguno queda fuera.\nUn gato ___ un perro.",
+    "Imagina que hay dos animales en el mismo sitio.\nUn gato ___ un perro."
+   ],
+   "efter": "Los dos animales están en la foto.\nUn gato ___ un perro.",
+   "skal": "Enklare och mer konkret för 7–9 år. Lätt och vag säger olika saker."
+  },
+  {
+   "id": "wordclass.foundation.es.connector.choice",
+   "ord": "o",
+   "falt": "hint",
+   "fore": [
+    "Completa con una palabra que permite escoger una posibilidad.\n¿Quieres té ___ agua?",
+    "Une dos opciones cuando solo necesitas escoger una.\n¿Quieres té ___ agua?"
+   ],
+   "efter": "Escoge una de las dos bebidas.\n¿Quieres té ___ agua?",
+   "skal": "Kortare och enklare, utan grammatikord."
+  },
+  {
+   "id": "wordclass.foundation.es.connector.choice",
+   "ord": "o",
+   "falt": "vagueHint",
+   "fore": "Solo necesitas elegir una posibilidad.\n¿Quieres té ___ agua?",
+   "efter": "El camarero espera tu respuesta.\n¿Quieres té ___ agua?",
+   "skal": "Enklare och mer konkret för 7–9 år. Lätt och vag säger olika saker."
+  },
+  {
+   "id": "wordclass.foundation.es.connector.contrast",
+   "ord": "pero",
+   "falt": "hint",
+   "fore": [
+    "Completa con una palabra que une una idea positiva y otra que contrasta con ella.\nLa casa es pequeña ___ bonita.",
+    "Elige una palabra para indicar algo distinto de lo esperado.\nLa casa es pequeña ___ bonita."
+   ],
+   "efter": "Une dos ideas distintas.\nLa casa es pequeña ___ bonita.",
+   "skal": "Kortare och enklare, utan grammatikord."
+  },
+  {
+   "id": "wordclass.foundation.es.connector.contrast",
+   "ord": "pero",
+   "falt": "vagueHint",
+   "fore": "Lo que sigue es distinto de lo esperado.\nLa casa es pequeña ___ bonita.",
+   "efter": "Me gusta mucho, aunque tiene pocas habitaciones.\nLa casa es pequeña ___ bonita.",
+   "skal": "Enklare och mer konkret för 7–9 år. Lätt och vag säger olika saker."
+  },
+  {
+   "id": "wordclass.foundation.es.connector.reason",
+   "ord": "porque",
+   "falt": "vagueHint",
+   "fore": [
+    "La lluvia explica por qué no salimos de casa.\nNos quedamos dentro ___ llueve.",
+    "El tiempo que hace nos da el motivo.\nNos quedamos dentro ___ llueve."
+   ],
+   "efter": "Es mejor esperar a que salga el sol.\nNos quedamos dentro ___ llueve.",
+   "skal": "Por qué är nästan samma ord som svaret."
+  }
+ ],
+ "underkanda": [],
+ "fraga": [],
+ "anmarkning": "För varje ledtråd är en av ChatGPT:s två varianter vald, spelets text behållen eller en egen rad skriven. Meningen med luckan är oförändrad, utom för MUY. Status behall betyder att spelets text är kvar."
+}

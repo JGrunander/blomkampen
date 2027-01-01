@@ -1,0 +1,703 @@
+{
+ "schemaVersion": 1,
+ "paket": "W01",
+ "sprak": "es-ES",
+ "granskad": "2027-01-02",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/W01-ES",
+   "commit": "4fa90b47d90cfe11245b073383392fa32b6280a3"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/W01-ES-r2",
+   "commit": "fdf40ff5aa4d0a15cfd4a18ddee5232d98c65c40"
+  }
+ ],
+ "antal": {
+  "rader": 21,
+  "godkanda": 20,
+  "rattadeRader": 20,
+  "underkanda": 1
+ },
+ "godkanda": [
+  {
+   "id": "spoon",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "sked",
+   "en": "spoon",
+   "es": {
+    "ord": "cuchara",
+    "artikel": "la",
+    "godkanda": [
+     "CUCHARA"
+    ],
+    "latt": "Un cubierto redondo y hondo para tomar sopa.",
+    "vag": "Con ella remueves el chocolate caliente.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "fork",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "gaffel",
+   "en": "fork",
+   "es": {
+    "ord": "tenedor",
+    "artikel": "el",
+    "godkanda": [
+     "TENEDOR"
+    ],
+    "latt": "Un cubierto con puntas para coger la comida.",
+    "vag": "Lo usas para enrollar los espaguetis.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "knife",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "kniv",
+   "en": "knife",
+   "es": {
+    "ord": "cuchillo",
+    "artikel": "el",
+    "godkanda": [
+     "CUCHILLO"
+    ],
+    "latt": "Un cubierto que corta la comida en trozos.",
+    "vag": "Ten cuidado con él cuando pelas una manzana.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "pot",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "gryta",
+   "en": "pot",
+   "es": {
+    "ord": "olla",
+    "artikel": "la",
+    "godkanda": [
+     "OLLA"
+    ],
+    "latt": "Un recipiente hondo con dos asas para cocinar sopa.",
+    "vag": "Está en el fuego con la tapa puesta.",
+    "niva": "medium",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "frying-pan",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "stekpanna",
+   "en": "frying pan",
+   "es": {
+    "ord": "sartén",
+    "artikel": "la",
+    "godkanda": [
+     "SARTÉN"
+    ],
+    "latt": "Un recipiente bajo para freír huevos.",
+    "vag": "Lanzas la tortita al aire y cae otra vez en ella.",
+    "niva": "medium",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "saucepan",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "kastrull",
+   "en": "saucepan",
+   "es": {
+    "ord": "cazo",
+    "artikel": "el",
+    "godkanda": [
+     "CAZO"
+    ],
+    "latt": "Un recipiente hondo con mango para hervir agua.",
+    "vag": "Lo usas para calentar la leche del desayuno.",
+    "niva": "medium",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "oven",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "ugn",
+   "en": "oven",
+   "es": {
+    "ord": "horno",
+    "artikel": "el",
+    "godkanda": [
+     "HORNO"
+    ],
+    "latt": "Un lugar muy caliente de la cocina donde se hacen los bizcochos.",
+    "vag": "Metes la pizza dentro y miras por el cristal.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "freezer",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "frys",
+   "en": "freezer",
+   "es": {
+    "ord": "congelador",
+    "artikel": "el",
+    "godkanda": [
+     "CONGELADOR"
+    ],
+    "latt": "Un armario muy frío donde se guardan los helados.",
+    "vag": "Allí se hacen los cubitos de hielo.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "jar",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "burk",
+   "en": "jar",
+   "es": {
+    "ord": "tarro",
+    "artikel": "el",
+    "godkanda": [
+     "TARRO"
+    ],
+    "latt": "Un recipiente de cristal con tapa para la mermelada.",
+    "vag": "Puedes meter dentro un bicho para mirarlo de cerca.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "bottle",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "flaska",
+   "en": "bottle",
+   "es": {
+    "ord": "botella",
+    "artikel": "la",
+    "godkanda": [
+     "BOTELLA"
+    ],
+    "latt": "Un recipiente con cuello estrecho para guardar bebidas.",
+    "vag": "La llenas de agua antes del entrenamiento.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "cereal",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "flingor",
+   "en": "cereal",
+   "es": {
+    "ord": "cereales",
+    "artikel": "los",
+    "godkanda": [
+     "CEREALES"
+    ],
+    "latt": "Copos secos que tomas con leche para desayunar.",
+    "vag": "Crujen cuando los echas en el cuenco.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "salad",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "sallad",
+   "en": "salad",
+   "es": {
+    "ord": "ensalada",
+    "artikel": "la",
+    "godkanda": [
+     "ENSALADA"
+    ],
+    "latt": "Un plato frío de verduras crudas mezcladas.",
+    "vag": "Lleva lechuga, tomate y un poco de aceite.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "chicken",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "kyckling",
+   "en": "chicken",
+   "es": {
+    "ord": "pollo",
+    "artikel": "el",
+    "godkanda": [
+     "POLLO"
+    ],
+    "latt": "Carne de ave que puedes asar en el horno.",
+    "vag": "Unos niños piden el muslo y otros, el ala.",
+    "niva": "medium",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "salt",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "salt",
+   "en": "salt",
+   "es": {
+    "ord": "sal",
+    "artikel": "la",
+    "godkanda": [
+     "SAL"
+    ],
+    "latt": "Granos blancos que dan más sabor a la comida.",
+    "vag": "Echas una pizca sobre las patatas fritas.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "pepper",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "peppar",
+   "en": "pepper",
+   "es": {
+    "ord": "pimienta",
+    "artikel": "la",
+    "godkanda": [
+     "PIMIENTA"
+    ],
+    "latt": "Una especia de granos oscuros que da mucho sabor a la comida.",
+    "vag": "Te puede hacer estornudar y está al lado de la sal.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "flour",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "mjöl",
+   "en": "flour",
+   "es": {
+    "ord": "harina",
+    "artikel": "la",
+    "godkanda": [
+     "HARINA"
+    ],
+    "latt": "Un polvo muy fino de trigo que sirve para hacer pan.",
+    "vag": "Deja las manos blancas cuando haces galletas.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "coffee",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "kaffe",
+   "en": "coffee",
+   "es": {
+    "ord": "café",
+    "artikel": "el",
+    "godkanda": [
+     "CAFÉ"
+    ],
+    "latt": "Una bebida oscura que se prepara con granos tostados.",
+    "vag": "Huele por toda la casa cuando los mayores se despiertan.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "breakfast",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "frukost",
+   "en": "breakfast",
+   "es": {
+    "ord": "desayuno",
+    "artikel": "el",
+    "godkanda": [
+     "DESAYUNO"
+    ],
+    "latt": "La comida de la mañana, al levantarte.",
+    "vag": "Puedes tomar tostadas antes de ir al colegio.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "dinner",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "middag",
+   "en": "dinner",
+   "es": {
+    "ord": "cena",
+    "artikel": "la",
+    "godkanda": [
+     "CENA"
+    ],
+    "latt": "La última comida del día, por la noche.",
+    "vag": "Después de ella te cepillas los dientes y te acuestas.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "popcorn",
+   "kategori": "Kök och mat",
+   "sprak": "es-ES",
+   "sv": "popcorn",
+   "en": "popcorn",
+   "es": {
+    "ord": "palomitas",
+    "artikel": "las",
+    "godkanda": [
+     "PALOMITAS"
+    ],
+    "latt": "Granos de maíz que saltan al calentarlos y se ponen blancos.",
+    "vag": "En el cine las comes de una caja muy grande.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  }
+ ],
+ "rattade": [
+  {
+   "id": "spoon",
+   "sv": "sked",
+   "ord": "cuchara",
+   "falt": "es.latt",
+   "fore": "Un objeto con un cuenco redondo para tomar sopa.",
+   "efter": "Un cubierto redondo y hondo para tomar sopa.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "spoon",
+   "sv": "sked",
+   "ord": "cuchara",
+   "falt": "es.vag",
+   "fore": "Con ella puedes recoger un poco de líquido del plato.",
+   "efter": "Con ella remueves el chocolate caliente.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "fork",
+   "sv": "gaffel",
+   "ord": "tenedor",
+   "falt": "es.vag",
+   "fore": "Puedes pinchar un trozo de patata con sus puntas.",
+   "efter": "Lo usas para enrollar los espaguetis.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "knife",
+   "sv": "kniv",
+   "ord": "cuchillo",
+   "falt": "es.latt",
+   "fore": "Un cubierto con una hoja que corta la comida en trozos.",
+   "efter": "Un cubierto que corta la comida en trozos.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "knife",
+   "sv": "kniv",
+   "ord": "cuchillo",
+   "falt": "es.vag",
+   "fore": "Lo coges por el mango para cortar un bocadillo.",
+   "efter": "Ten cuidado con él cuando pelas una manzana.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "pot",
+   "sv": "gryta",
+   "ord": "olla",
+   "falt": "es.vag",
+   "fore": "Está en los fogones con la tapa puesta.",
+   "efter": "Está en el fuego con la tapa puesta.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "frying-pan",
+   "sv": "stekpanna",
+   "ord": "sartén",
+   "falt": "es.latt",
+   "fore": "Un recipiente bajo para cocinar huevos o tortitas.",
+   "efter": "Un recipiente bajo para freír huevos.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "frying-pan",
+   "sv": "stekpanna",
+   "ord": "sartén",
+   "falt": "es.vag",
+   "fore": "Con su mango largo puedes mover la comida sin tocarla.",
+   "efter": "Lanzas la tortita al aire y cae otra vez en ella.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "saucepan",
+   "sv": "kastrull",
+   "ord": "cazo",
+   "falt": "es.latt",
+   "fore": "Un recipiente hondo con mango largo para hervir agua.",
+   "efter": "Un recipiente hondo con mango para hervir agua.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "saucepan",
+   "sv": "kastrull",
+   "ord": "cazo",
+   "falt": "es.vag",
+   "fore": "Su mango largo permite verter la sopa sin quemarte.",
+   "efter": "Lo usas para calentar la leche del desayuno.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "oven",
+   "sv": "ugn",
+   "ord": "horno",
+   "falt": "es.latt",
+   "fore": "Un lugar muy caliente de la cocina donde se hacen pan y bizcochos.",
+   "efter": "Un lugar muy caliente de la cocina donde se hacen los bizcochos.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "oven",
+   "sv": "ugn",
+   "ord": "horno",
+   "falt": "es.vag",
+   "fore": "Metes la bandeja dentro y cierras la puerta.",
+   "efter": "Metes la pizza dentro y miras por el cristal.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "freezer",
+   "sv": "frys",
+   "ord": "congelador",
+   "falt": "es.vag",
+   "fore": "La comida puede quedar allí durante meses.",
+   "efter": "Allí se hacen los cubitos de hielo.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "jar",
+   "sv": "burk",
+   "ord": "tarro",
+   "falt": "es.latt",
+   "fore": "Un recipiente con tapa donde puedes guardar mermelada.",
+   "efter": "Un recipiente de cristal con tapa para la mermelada.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "jar",
+   "sv": "burk",
+   "ord": "tarro",
+   "falt": "es.vag",
+   "fore": "Giras la tapa para sacar un poco de mermelada.",
+   "efter": "Puedes meter dentro un bicho para mirarlo de cerca.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "bottle",
+   "sv": "flaska",
+   "ord": "botella",
+   "falt": "es.vag",
+   "fore": "Bebes agua por su pequeña abertura.",
+   "efter": "La llenas de agua antes del entrenamiento.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "cereal",
+   "sv": "flingor",
+   "ord": "cereales",
+   "falt": "es.latt",
+   "fore": "Trocitos secos de grano que sueles tomar con leche para desayunar.",
+   "efter": "Copos secos que tomas con leche para desayunar.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "salad",
+   "sv": "sallad",
+   "ord": "ensalada",
+   "falt": "es.latt",
+   "fore": "Un plato de verduras crudas mezcladas que suele comerse frío.",
+   "efter": "Un plato frío de verduras crudas mezcladas.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "salad",
+   "sv": "sallad",
+   "ord": "ensalada",
+   "falt": "es.vag",
+   "fore": "Mezclas pepino y tomate en un cuenco sin cocerlos.",
+   "efter": "Lleva lechuga, tomate y un poco de aceite.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "chicken",
+   "sv": "kyckling",
+   "ord": "pollo",
+   "falt": "es.vag",
+   "fore": "Suele quedar dorada al asarla.",
+   "efter": "Unos niños piden el muslo y otros, el ala.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "salt",
+   "sv": "salt",
+   "ord": "sal",
+   "falt": "es.vag",
+   "fore": "Echas una pizca sobre las patatas cocidas.",
+   "efter": "Echas una pizca sobre las patatas fritas.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "pepper",
+   "sv": "peppar",
+   "ord": "pimienta",
+   "falt": "es.vag",
+   "fore": "Se suelen moler sus granos sobre el plato.",
+   "efter": "Te puede hacer estornudar y está al lado de la sal.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "flour",
+   "sv": "mjöl",
+   "ord": "harina",
+   "falt": "es.vag",
+   "fore": "Hace polvo blanco al echarlo sobre la mesa.",
+   "efter": "Deja las manos blancas cuando haces galletas.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "coffee",
+   "sv": "kaffe",
+   "ord": "café",
+   "falt": "es.vag",
+   "fore": "Huele mucho cuando un adulto la prepara por la mañana.",
+   "efter": "Huele por toda la casa cuando los mayores se despiertan.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "breakfast",
+   "sv": "frukost",
+   "ord": "desayuno",
+   "falt": "es.latt",
+   "fore": "La comida que tomas por la mañana al levantarte.",
+   "efter": "La comida de la mañana, al levantarte.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "dinner",
+   "sv": "middag",
+   "ord": "cena",
+   "falt": "es.latt",
+   "fore": "La comida que muchas personas toman por la noche.",
+   "efter": "La última comida del día, por la noche.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "dinner",
+   "sv": "middag",
+   "ord": "cena",
+   "falt": "es.vag",
+   "fore": "La familia puede reunirse en la mesa al terminar el día.",
+   "efter": "Después de ella te cepillas los dientes y te acuestas.",
+   "skal": "För allmän eller för lik den lätta. Nu en scen som barnet känner igen."
+  },
+  {
+   "id": "popcorn",
+   "sv": "popcorn",
+   "ord": "palomitas",
+   "falt": "es.latt",
+   "fore": "Granos de maíz que se vuelven blancos y esponjosos al calentarlos.",
+   "efter": "Granos de maíz que saltan al calentarlos y se ponen blancos.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "popcorn",
+   "sv": "popcorn",
+   "ord": "palomitas",
+   "falt": "es.vag",
+   "fore": "En el cine mucha gente come estos granos crujientes.",
+   "efter": "En el cine las comes de una caja muy grande.",
+   "skal": "Samma ord stod i den lätta och den vaga. Nu en scen som barnet känner igen."
+  }
+ ],
+ "underkanda": [
+  {
+   "id": "squash",
+   "sv": "saft",
+   "en": "squash",
+   "ord": "concentrado de frutas",
+   "skal": "CONCENTRADO DE FRUTAS är ingen dryck som barn i Spanien känner till, och inget ord de säger."
+  }
+ ],
+ "fraga": [
+  "CAZO: säger barnet hellre CACEROLA eller OLLA?",
+  "TARRO: är BOTE vanligare hos barn?",
+  "Finns en dryck i Spanien som motsvarar saft och som barn har ett ord för?"
+ ],
+ "anmarkning": "Fältet fore är texten efter ChatGPT:s r2. R4-ES-W behövs inte längre: alla rader är lästa här."
+}
