@@ -128,21 +128,23 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     });
   });
 
-  it("never automatically replays an existing clue when the mute setting changes", () => {
+  it("reads the clue only when the child presses Hör", () => {
     vi.mocked(speakText).mockClear();
     const { rerender } = render(<BeginnerSoundPlay language="sv" muted={false} />);
+    expect(speakText).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Hör ledtråden" }));
     expect(speakText).toHaveBeenCalledTimes(1);
     vi.mocked(cancelSpeech).mockClear();
     rerender(<BeginnerSoundPlay language="sv" muted />);
     // Muting cancels speech currently in progress.
     expect(cancelSpeech).toHaveBeenCalled();
     rerender(<BeginnerSoundPlay language="sv" muted={false} />);
-    // Unmuting must not trigger the same clue a second time.
+    // Neither unmuting nor a new word may start the voice.
     expect(speakText).toHaveBeenCalledTimes(1);
-    fireEvent.click(screen.getByRole("button", { name: "Hör ledtråden" }));
-    expect(speakText).toHaveBeenCalledTimes(2);
+    vi.mocked(cancelSpeech).mockClear();
     fireEvent.click(screen.getByRole("button", { name: "Nytt ord" }));
-    expect(speakText).toHaveBeenCalledTimes(3);
+    expect(cancelSpeech).toHaveBeenCalled();
+    expect(speakText).toHaveBeenCalledTimes(1);
   });
 
   it("switches levels and restores the current round on undo", () => {
