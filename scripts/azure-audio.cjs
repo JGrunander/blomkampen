@@ -166,8 +166,10 @@ async function main([mode, orderId], env = process.env) {
   demand(env.GITHUB_REPOSITORY === 'JGrunander/blomkampen' && env.GITHUB_REF === 'refs/heads/main', 'Audio is made only by the workflow on main');
   demand(env.AUDIO_TOKEN, 'Missing private storage access');
   const speak = azure(env.AZURE_KEY, (env.AZURE_REGION ?? '').trim());
-  const store = gitStore(fs.mkdtempSync(path.join(env.RUNNER_TEMP, 'audio-')), env.AUDIO_TOKEN);
-  console.log(JSON.stringify(await run({ orderId, clips, store, speak })));
+  // Every order fetches the whole archive, and a merge checks every order: without this the disk was full before the last one.
+  const directory = fs.mkdtempSync(path.join(env.RUNNER_TEMP, 'audio-'));
+  try { console.log(JSON.stringify(await run({ orderId, clips, store: gitStore(directory, env.AUDIO_TOKEN), speak }))); }
+  finally { fs.rmSync(directory, { recursive: true, force: true }); }
 }
 if (require.main === module) main(process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });
 module.exports = { MONTHLY_CHARACTERS, limitFor, TRIAL, VOICES, azure, checkAudio, cost, gitStore, readLedger, readOrder, reserve, run, ssml };
