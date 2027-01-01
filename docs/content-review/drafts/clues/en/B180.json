@@ -1,0 +1,1079 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B180-en",
+  "planPackage": "B180",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":46",
+  "producer": "ChatGPT",
+  "status": "draft-awaiting-Claude",
+  "activationApproved": false,
+  "base": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B180-en-rad.json",
+    "blob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "6b83353ccf2f993e8312903df2dc90d02ae9a0e0"
+  },
+  "source": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B180-en-rad.json",
+    "blob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+  },
+  "reviewSummary": {
+    "entries": 40,
+    "changedFields": 45,
+    "unchangedRows": [
+      {
+        "entryId": "everyday.minute.en",
+        "reason": "Behåll: klockans sekundvisare ger en annan konkret väg än definitionen; upprepningen är nödvändig och naturlig."
+      }
+    ],
+    "reviewedConcepts": [
+      {
+        "entryId": "school.technology.webcam.en",
+        "ord": "WEBCAM",
+        "decision": "andrad",
+        "reason": "En konkret videosamtalsscen utan face eller talk.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "school.technology.router.en",
+        "ord": "ROUTER",
+        "decision": "andrad",
+        "reason": "Visar vad som händer om routern slutar fungera.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "school.technology.program.en",
+        "ord": "PROGRAM",
+        "decision": "andrad",
+        "reason": "En konkret scen utan computer.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "school.technology.web-page.en",
+        "ord": "WEB PAGE",
+        "decision": "andrad",
+        "reason": "Beskriver hur en sida öppnas via en länk.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "ordinary.common.home-entrance-doorbell.en",
+        "ord": "DOORBELL",
+        "decision": "andrad",
+        "reason": "Undviker sound och outside; konkret följd.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "ordinary.common.home-round-turning-doorknob.en",
+        "ord": "DOORKNOB",
+        "decision": "andrad",
+        "reason": "Beskriver formen och rörelsen utan upprepat turn.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "ordinary.common.home-doorstop-floor-wedge.en",
+        "ord": "DOOR WEDGE",
+        "decision": "andrad",
+        "reason": "Kortare och konkret användning utan de fyra upprepade orden.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "ordinary.common.home-storage-shoe-rack.en",
+        "ord": "SHOE RACK",
+        "decision": "andrad",
+        "reason": "Vardagsbild med brittiska wellies, utan boots och trainers.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "ordinary.common.home-storage-open-coat-rack.en",
+        "ord": "CLOTHES RACK",
+        "decision": "andrad",
+        "reason": "Skiljer öppet klädställ från ett skåp och undviker jackets.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.fork.en",
+        "ord": "FORK",
+        "decision": "andrad",
+        "reason": "Enklare än cutlery och prongs. Visar användningen utan svårt ord.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.saucepan.en",
+        "ord": "SAUCEPAN",
+        "decision": "andrad",
+        "reason": "Konkret användning utan handle.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.cereal.en",
+        "ord": "CEREAL",
+        "decision": "andrad",
+        "reason": "Ger exempel utan breakfast.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.salad.en",
+        "ord": "SALAD",
+        "decision": "andrad",
+        "reason": "Konkret exempel utan mixed.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.pepper.en",
+        "ord": "PEPPER",
+        "decision": "andrad",
+        "reason": "Enklare ord och rätt betydelse för svartpeppar. Konkret scen utan grains.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.squash.en",
+        "ord": "SQUASH",
+        "decision": "andrad",
+        "reason": "Enklare än concentrate; typisk brittisk saft.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.popcorn.en",
+        "ord": "POPCORN",
+        "decision": "andrad",
+        "reason": "Enklare än maize kernels. Konkret biografscen utan kernels.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.house.en",
+        "ord": "HOUSE",
+        "decision": "andrad",
+        "reason": "Skiljer hus från lägenhet och undviker live.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.flat.en",
+        "ord": "FLAT",
+        "decision": "andrad",
+        "reason": "Visar flerbostadshus utan building.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.key.en",
+        "ord": "KEY",
+        "decision": "andrad",
+        "reason": "Konkret användning utan lock.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.sink.en",
+        "ord": "SINK",
+        "decision": "andrad",
+        "reason": "Enklare än basin. Visar funktionen utan hands.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.shampoo.en",
+        "ord": "SHAMPOO",
+        "decision": "andrad",
+        "reason": "Konkret användning utan hair.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.brush.en",
+        "ord": "BRUSH",
+        "decision": "andrad",
+        "reason": "Enklare än bristles. Konkret scen utan bristles.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.bucket.en",
+        "ord": "BUCKET",
+        "decision": "andrad",
+        "reason": "Ny användning utan handle och water.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.broom.en",
+        "ord": "BROOM",
+        "decision": "andrad",
+        "reason": "Enklare än bristles och annan aspekt än vagueHint.",
+        "changedFields": [
+          "hint"
+        ]
+      },
+      {
+        "entryId": "everyday.vacuum-cleaner.en",
+        "ord": "VACUUM CLEANER",
+        "decision": "andrad",
+        "reason": "Undviker nozzle och crumbs.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.washing-machine.en",
+        "ord": "WASHING MACHINE",
+        "decision": "andrad",
+        "reason": "Konkret bild utan clothes.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.bin.en",
+        "ord": "BIN",
+        "decision": "andrad",
+        "reason": "Konkret scen utan rubbish.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.day.en",
+        "ord": "DAY",
+        "decision": "andrad",
+        "reason": "Tar bort upprepat usually.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.month.en",
+        "ord": "MONTH",
+        "decision": "andrad",
+        "reason": "Konkret kalenderbild utan twelve och year.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.minute.en",
+        "ord": "MINUTE",
+        "decision": "behall",
+        "reason": "Behåll: klockans sekundvisare ger en annan konkret väg än definitionen; upprepningen är nödvändig och naturlig.",
+        "changedFields": []
+      },
+      {
+        "entryId": "everyday.autumn.en",
+        "ord": "AUTUMN",
+        "decision": "andrad",
+        "reason": "Annan höstscen utan leaves.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.friday.en",
+        "ord": "FRIDAY",
+        "decision": "andrad",
+        "reason": "Tydlig veckodag utan comes.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.january.en",
+        "ord": "JANUARY",
+        "decision": "andrad",
+        "reason": "Nyårsscen utan first eller year.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.june.en",
+        "ord": "JUNE",
+        "decision": "andrad",
+        "reason": "Tydlig uppgift för juni utan year.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.september.en",
+        "ord": "SEPTEMBER",
+        "decision": "andrad",
+        "reason": "Brittisk skolstart utan year.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.december.en",
+        "ord": "DECEMBER",
+        "decision": "andrad",
+        "reason": "Annan aspekt utan month.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.storm.en",
+        "ord": "STORM",
+        "decision": "andrad",
+        "reason": "Konkret scen utan trees och wind.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.underground.en",
+        "ord": "UNDERGROUND",
+        "decision": "andrad",
+        "reason": "Konkret brittisk referens utan city och streets.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.moped.en",
+        "ord": "MOPED",
+        "decision": "andrad",
+        "reason": "Enklare än limited speed. Skiljer klassisk moped från motorcykel; varierar mellan modeller.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.motorbike.en",
+        "ord": "MOTORBIKE",
+        "decision": "andrad",
+        "reason": "Konkret körscen utan road.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "contentId": "school.technology.webcam.en:vagueHint",
+      "entryId": "school.technology.webcam.en",
+      "conceptId": "school.technology.webcam.en",
+      "displayWord": "WEBCAM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Your friend can see your face while you talk over the internet.",
+      "next": "Grandma waves at the little lens above your screen.",
+      "reason": "En konkret videosamtalsscen utan face eller talk.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "school.technology.router.en:vagueHint",
+      "entryId": "school.technology.router.en",
+      "conceptId": "school.technology.router.en",
+      "displayWord": "ROUTER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A small box with lights helps home devices reach the internet.",
+      "next": "Without it, the whole family's Wi-Fi may stop working.",
+      "reason": "Visar vad som händer om routern slutar fungera.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "school.technology.program.en:vagueHint",
+      "entryId": "school.technology.program.en",
+      "conceptId": "school.technology.program.en",
+      "displayWord": "PROGRAM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You open it to draw, write, or play on the computer.",
+      "next": "Click its icon to start a game or make a picture.",
+      "reason": "En konkret scen utan computer.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "school.technology.web-page.en:vagueHint",
+      "entryId": "school.technology.web-page.en",
+      "conceptId": "school.technology.web-page.en",
+      "displayWord": "WEB PAGE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You enter an address and read what appears in the browser.",
+      "next": "Click a link and a new screen of information appears.",
+      "reason": "Beskriver hur en sida öppnas via en länk.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "ordinary.common.home-entrance-doorbell.en:vagueHint",
+      "entryId": "ordinary.common.home-entrance-doorbell.en",
+      "conceptId": "ordinary.common.home-entrance-doorbell.en",
+      "displayWord": "DOORBELL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You hear a sound inside when someone outside wants to come in.",
+      "next": "When someone presses it, you know a guest has arrived.",
+      "reason": "Undviker sound och outside; konkret följd.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "ordinary.common.home-round-turning-doorknob.en:vagueHint",
+      "entryId": "ordinary.common.home-round-turning-doorknob.en",
+      "conceptId": "ordinary.common.home-round-turning-doorknob.en",
+      "displayWord": "DOORKNOB",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Grip the round part and turn it before pulling.",
+      "next": "Twist the ball-shaped part before you pull.",
+      "reason": "Beskriver formen och rörelsen utan upprepat turn.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "ordinary.common.home-doorstop-floor-wedge.en:vagueHint",
+      "entryId": "ordinary.common.home-doorstop-floor-wedge.en",
+      "conceptId": "ordinary.common.home-doorstop-floor-wedge.en",
+      "displayWord": "DOOR WEDGE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A little piece on the floor keeps the way open while you carry a box.",
+      "next": "Slide it underneath so the entrance stays clear as you carry boxes.",
+      "reason": "Kortare och konkret användning utan de fyra upprepade orden.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "ordinary.common.home-storage-shoe-rack.en:vagueHint",
+      "entryId": "ordinary.common.home-storage-shoe-rack.en",
+      "conceptId": "ordinary.common.home-storage-shoe-rack.en",
+      "displayWord": "SHOE RACK",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Wet boots and trainers stand in neat rows by the entrance.",
+      "next": "Pairs of muddy wellies sit in neat rows by the entrance.",
+      "reason": "Vardagsbild med brittiska wellies, utan boots och trainers.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "ordinary.common.home-storage-open-coat-rack.en:vagueHint",
+      "entryId": "ordinary.common.home-storage-open-coat-rack.en",
+      "conceptId": "ordinary.common.home-storage-open-coat-rack.en",
+      "displayWord": "CLOTHES RACK",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "After the rain, wet jackets hang here in a row to dry.",
+      "next": "Shirts on hangers line up without a cupboard around them.",
+      "reason": "Skiljer öppet klädställ från ett skåp och undviker jackets.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.fork.en:hint",
+      "entryId": "everyday.fork.en",
+      "conceptId": "everyday.fork.en",
+      "displayWord": "FORK",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A piece of cutlery with prongs for picking up food.",
+      "next": "You eat with it; it has several little points.",
+      "reason": "Enklare än cutlery och prongs.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.fork.en:vagueHint",
+      "entryId": "everyday.fork.en",
+      "conceptId": "everyday.fork.en",
+      "displayWord": "FORK",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Its prongs hold a potato while you eat.",
+      "next": "It holds a potato still while you cut it.",
+      "reason": "Visar användningen utan svårt ord.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.saucepan.en:vagueHint",
+      "entryId": "everyday.saucepan.en",
+      "conceptId": "everyday.saucepan.en",
+      "displayWord": "SAUCEPAN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You hold its long handle when pouring away pasta water.",
+      "next": "You can boil an egg in it on the hob.",
+      "reason": "Konkret användning utan handle.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.cereal.en:vagueHint",
+      "entryId": "everyday.cereal.en",
+      "conceptId": "everyday.cereal.en",
+      "displayWord": "CEREAL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "They crunch when poured into a breakfast bowl.",
+      "next": "Cornflakes and crisp little rings are two kinds.",
+      "reason": "Ger exempel utan breakfast.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.salad.en:vagueHint",
+      "entryId": "everyday.salad.en",
+      "conceptId": "everyday.salad.en",
+      "displayWord": "SALAD",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Cucumber and tomato are mixed together without cooking.",
+      "next": "Lettuce, cucumber and tomato often sit together on one plate.",
+      "reason": "Konkret exempel utan mixed.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.pepper.en:hint",
+      "entryId": "everyday.pepper.en",
+      "conceptId": "everyday.pepper.en",
+      "displayWord": "PEPPER",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A spice made from small dark grains that adds heat to food.",
+      "next": "A black spice that makes a meal taste a little hot.",
+      "reason": "Enklare ord och rätt betydelse för svartpeppar.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.pepper.en:vagueHint",
+      "entryId": "everyday.pepper.en",
+      "conceptId": "everyday.pepper.en",
+      "displayWord": "PEPPER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Its grains are often ground over food using a mill.",
+      "next": "You twist a small mill above your chips to add some.",
+      "reason": "Konkret scen utan grains.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.squash.en:vagueHint",
+      "entryId": "everyday.squash.en",
+      "conceptId": "everyday.squash.en",
+      "displayWord": "SQUASH",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A little concentrate makes a whole glass of drink.",
+      "next": "A splash from the bottle gives a whole glass an orange flavour.",
+      "reason": "Enklare än concentrate; typisk brittisk saft.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.popcorn.en:hint",
+      "entryId": "everyday.popcorn.en",
+      "conceptId": "everyday.popcorn.en",
+      "displayWord": "POPCORN",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Maize kernels that turn white and fluffy when heated.",
+      "next": "Little bits of corn puff up when they get hot.",
+      "reason": "Enklare än maize kernels.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.popcorn.en:vagueHint",
+      "entryId": "everyday.popcorn.en",
+      "conceptId": "everyday.popcorn.en",
+      "displayWord": "POPCORN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Many people eat these light, crunchy kernels at the cinema.",
+      "next": "At the cinema, you often eat it from a big striped tub.",
+      "reason": "Konkret biografscen utan kernels.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.house.en:vagueHint",
+      "entryId": "everyday.house.en",
+      "conceptId": "everyday.house.en",
+      "displayWord": "HOUSE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Behind the front door are rooms where a family can live.",
+      "next": "A family might have its own roof, front door and garden.",
+      "reason": "Skiljer hus från lägenhet och undviker live.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.flat.en:vagueHint",
+      "entryId": "everyday.flat.en",
+      "conceptId": "everyday.flat.en",
+      "displayWord": "FLAT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Several families live behind separate doors in the same building.",
+      "next": "You may have neighbours both above and below your own front door.",
+      "reason": "Visar flerbostadshus utan building.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.key.en:vagueHint",
+      "entryId": "everyday.key.en",
+      "conceptId": "everyday.key.en",
+      "displayWord": "KEY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "It fits into the lock on the front door.",
+      "next": "You turn it to get through your front door.",
+      "reason": "Konkret användning utan lock.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.sink.en:hint",
+      "entryId": "everyday.sink.en",
+      "conceptId": "everyday.sink.en",
+      "displayWord": "SINK",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A basin with a tap in the bathroom for washing hands.",
+      "next": "A bowl fixed below a tap for washing your hands.",
+      "reason": "Enklare än basin.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.sink.en:vagueHint",
+      "entryId": "everyday.sink.en",
+      "conceptId": "everyday.sink.en",
+      "displayWord": "SINK",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Water drains away when you rinse your hands there.",
+      "next": "Pull out the plug and the water runs down the drain.",
+      "reason": "Visar funktionen utan hands.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.shampoo.en:vagueHint",
+      "entryId": "everyday.shampoo.en",
+      "conceptId": "everyday.shampoo.en",
+      "displayWord": "SHAMPOO",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "It makes bubbles when you rub it into wet hair.",
+      "next": "Rub it on your head in the shower until it foams.",
+      "reason": "Konkret användning utan hair.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.brush.en:hint",
+      "entryId": "everyday.brush.en",
+      "conceptId": "everyday.brush.en",
+      "displayWord": "BRUSH",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A tool with many bristles used for cleaning.",
+      "next": "A tool with lots of short, stiff hairs for cleaning.",
+      "reason": "Enklare än bristles.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.brush.en:vagueHint",
+      "entryId": "everyday.brush.en",
+      "conceptId": "everyday.brush.en",
+      "displayWord": "BRUSH",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Its bristles sweep dust away from a surface.",
+      "next": "Scrub muddy shoes with it before going indoors.",
+      "reason": "Konkret scen utan bristles.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.bucket.en:vagueHint",
+      "entryId": "everyday.bucket.en",
+      "conceptId": "everyday.bucket.en",
+      "displayWord": "BUCKET",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Fill it with water and lift it by its swinging handle.",
+      "next": "At the beach, you can fill it with sand to build castles.",
+      "reason": "Ny användning utan handle och water.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.broom.en:hint",
+      "entryId": "everyday.broom.en",
+      "conceptId": "everyday.broom.en",
+      "displayWord": "BROOM",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A tool with a long handle and bristles for sweeping floors.",
+      "next": "A tool with a long stick and stiff hairs at one end.",
+      "reason": "Enklare än bristles och annan aspekt än vagueHint.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.vacuum-cleaner.en:vagueHint",
+      "entryId": "everyday.vacuum-cleaner.en",
+      "conceptId": "everyday.vacuum-cleaner.en",
+      "displayWord": "VACUUM CLEANER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Move its nozzle over the carpet and crumbs disappear.",
+      "next": "Push it over the carpet and listen to its loud hum.",
+      "reason": "Undviker nozzle och crumbs.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.washing-machine.en:vagueHint",
+      "entryId": "everyday.washing-machine.en",
+      "conceptId": "everyday.washing-machine.en",
+      "displayWord": "WASHING MACHINE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Clothes spin inside behind its round door.",
+      "next": "Socks spin behind its round glass door.",
+      "reason": "Konkret bild utan clothes.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.bin.en:vagueHint",
+      "entryId": "everyday.bin.en",
+      "conceptId": "everyday.bin.en",
+      "displayWord": "BIN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Lift its lid to put rubbish inside.",
+      "next": "Lift its lid to drop in a banana skin.",
+      "reason": "Konkret scen utan rubbish.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.day.en:vagueHint",
+      "entryId": "everyday.day.en",
+      "conceptId": "everyday.day.en",
+      "displayWord": "DAY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The sun is usually up during this time.",
+      "next": "The sun is up during most of this time.",
+      "reason": "Tar bort upprepat usually.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.month.en:vagueHint",
+      "entryId": "everyday.month.en",
+      "conceptId": "everyday.month.en",
+      "displayWord": "MONTH",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A calendar has twelve of them for each year.",
+      "next": "You turn a page on some calendars when a new one begins.",
+      "reason": "Konkret kalenderbild utan twelve och year.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.autumn.en:vagueHint",
+      "entryId": "everyday.autumn.en",
+      "conceptId": "everyday.autumn.en",
+      "displayWord": "AUTUMN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Red and yellow leaves fall before winter begins.",
+      "next": "Conkers drop from trees as the weather gets colder.",
+      "reason": "Annan höstscen utan leaves.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.friday.en:vagueHint",
+      "entryId": "everyday.friday.en",
+      "conceptId": "everyday.friday.en",
+      "displayWord": "FRIDAY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "After it comes the weekend.",
+      "next": "You can stay up a little later because tomorrow is Saturday.",
+      "reason": "Tydlig veckodag utan comes.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.january.en:vagueHint",
+      "entryId": "everyday.january.en",
+      "conceptId": "everyday.january.en",
+      "displayWord": "JANUARY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "New Year's Day is the first day of it.",
+      "next": "Fireworks welcome it as the clock strikes midnight.",
+      "reason": "Nyårsscen utan first eller year.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.june.en:vagueHint",
+      "entryId": "everyday.june.en",
+      "conceptId": "everyday.june.en",
+      "displayWord": "JUNE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The days are the longest of the year.",
+      "next": "In Britain, the longest day falls in it.",
+      "reason": "Tydlig uppgift för juni utan year.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.september.en:vagueHint",
+      "entryId": "everyday.september.en",
+      "conceptId": "everyday.september.en",
+      "displayWord": "SEPTEMBER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A new school year begins.",
+      "next": "In Britain, children usually return to school after the summer holiday.",
+      "reason": "Brittisk skolstart utan year.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.december.en:vagueHint",
+      "entryId": "everyday.december.en",
+      "conceptId": "everyday.december.en",
+      "displayWord": "DECEMBER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "It is the month with Christmas.",
+      "next": "Christmas Day falls near its end.",
+      "reason": "Annan aspekt utan month.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.storm.en:vagueHint",
+      "entryId": "everyday.storm.en",
+      "conceptId": "everyday.storm.en",
+      "displayWord": "STORM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The wind shakes trees so hard it can be dangerous outside.",
+      "next": "You may hear thunder and see branches flying past the window.",
+      "reason": "Konkret scen utan trees och wind.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.underground.en:vagueHint",
+      "entryId": "everyday.underground.en",
+      "conceptId": "everyday.underground.en",
+      "displayWord": "UNDERGROUND",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You descend to a platform to travel below city streets.",
+      "next": "In London, you follow the round red and blue signs to catch it.",
+      "reason": "Konkret brittisk referens utan city och streets.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.moped.en:hint",
+      "entryId": "everyday.moped.en",
+      "conceptId": "everyday.moped.en",
+      "displayWord": "MOPED",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A small two-wheeled motor vehicle with a limited speed.",
+      "next": "A small motor vehicle with two wheels that cannot go very fast.",
+      "reason": "Enklare än limited speed.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.moped.en:vagueHint",
+      "entryId": "everyday.moped.en",
+      "conceptId": "everyday.moped.en",
+      "displayWord": "MOPED",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Its rider sits on a saddle and travels at low speed.",
+      "next": "Some riders use pedals to help its little engine get started.",
+      "reason": "Skiljer klassisk moped från motorcykel; varierar mellan modeller.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    },
+    {
+      "contentId": "everyday.motorbike.en:vagueHint",
+      "entryId": "everyday.motorbike.en",
+      "conceptId": "everyday.motorbike.en",
+      "displayWord": "MOTORBIKE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Its helmeted rider controls handlebars on the road.",
+      "next": "A rider wears a helmet and twists the grip to go faster.",
+      "reason": "Konkret körscen utan road.",
+      "sourcePath": "docs/blomkampen/paket/B180-en-rad.json",
+      "sourceBlob": "bc1f5e5bd9a2118b8219c9a543230462b24d93bc"
+    }
+  ]
+}
