@@ -61,3 +61,4 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 1/1 | 27 svenska ledtrådar rättade efter blindtesten, till exempel HAKA och FEBRUARI | #1039 | inne i main 1/1 kl. 14.33 | nej | |
 | 1/1 | 66 svenska ledtrådar godkända (B171–B176), 5 underkända | #1040 | godkännandet är inne 1/1, mottagaren lägger in texterna | nej | |
 | 1/1 | Ett franskt test väntade på fel ledtråd och föll varje gång. Rättat, så att en fjärdedel av webbläsartesterna inte längre körs två gånger på grund av det (cirka 11 minuter). Inget ändras för spelarna | #1042 | väntar | nej | |
+| 1/1 | Språklekar: bygga i stället för brygga i stavelserna, och rimmet brygga – mygga är borttaget (bygga – mygga finns redan). Sofie läser båda. Meningar med brygga är orörda | #1062 | inne i main 1/1 kl. 23.56 | ja, hans förslag kl. 22.48 | – |
