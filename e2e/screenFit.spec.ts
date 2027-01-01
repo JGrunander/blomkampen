@@ -172,6 +172,8 @@ for (const mode of ['listen', 'syllables'] as const) {
       await page.setViewportSize(viewport);
       await page.addInitScript(() => {
         localStorage.setItem('blomkampen.audioIntroSeen', '1');
+        // The menus follow the visitor's country, and the published game is tested from abroad.
+        localStorage.setItem('blomkampen.menuLanguage', 'sv');
         localStorage.setItem('blomkampen.hideSizeText', '1');
         localStorage.setItem('blomkampen.audioMuted', '0');
       });
@@ -239,6 +241,8 @@ for (const mode of ['listen', 'syllables'] as const) {
       await page.setViewportSize(viewport);
       await page.addInitScript(() => {
         localStorage.setItem('blomkampen.audioIntroSeen', '1');
+        // The menus follow the visitor's country, and the published game is tested from abroad.
+        localStorage.setItem('blomkampen.menuLanguage', 'sv');
         localStorage.setItem('blomkampen.hideSizeText', '1');
         localStorage.setItem('blomkampen.audioMuted', '0');
       });
