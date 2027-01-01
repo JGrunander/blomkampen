@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B182-sv",
+  "planPackage": "B182",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":46",
+  "producer": "ChatGPT",
+  "status": "draft-awaiting-Claude",
+  "activationApproved": false,
+  "base": "487ba46458d7afc78b3e211acb1a33de93d4a067",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B182-sv-rad.json",
+    "blob": "4afdb00136038ac43ef85918edd9b65e895c0799",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "c8a469918c968d87b779c06acced2add15d59057"
+  },
+  "source": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B182-sv-rad.json",
+    "blob": "4afdb00136038ac43ef85918edd9b65e895c0799"
+  },
+  "reviewSummary": {
+    "entries": 3,
+    "fields": 6,
+    "changedFields": 5,
+    "unchangedFields": 1,
+    "unchangedRows": [],
+    "reviewedFieldsAndMeaning": "Samtliga rader individuellt bedömda. Previous exakt ur NAV. Redaktionell main-text ej jämförd.",
+    "qualityNotes": [
+      "Cellofan och trojka är specialord; förorättad är ett avancerat känsloord. Claude bör kontrollera svårighetsgrad och möjliga alternativa svar (plastfilm, trio, kränkt). Barnblindtest och engelska motsvarigheter återstår."
+    ]
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "hp.sv.2012vt.15",
+      "displayWord": "cellofan",
+      "conceptId": "hp.sv.2012vt.15",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "reason": "Undviker cellulosa och konfekt; särskilj från vanlig plastfilm."
+    },
+    {
+      "entryId": "hp.sv.2014vt.05",
+      "displayWord": "trojka",
+      "conceptId": "hp.sv.2014vt.05",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Undviker upprepat personer, men tre är nödvändig sakuppgift."
+    },
+    {
+      "entryId": "hp.sv.2014vt.19",
+      "displayWord": "förorättad",
+      "conceptId": "hp.sv.2014vt.19",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "reason": "Undviker svarsstammen orätt och skriptets markering; behåller känslans betydelse."
+    }
+  ],
+  "holds": [],
+  "changes": [
+    {
+      "contentId": "hp.sv.2012vt.15:easy",
+      "entryId": "hp.sv.2012vt.15",
+      "conceptId": "hp.sv.2012vt.15",
+      "displayWord": "cellofan",
+      "language": "sv",
+      "clueType": "easy",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Tunn genomskinlig film av regenererad cellulosa.",
+      "next": "Ett mycket tunt, genomskinligt material som används för att slå in saker.",
+      "reason": "Undviker cellulosa och konfekt; särskilj från vanlig plastfilm."
+    },
+    {
+      "contentId": "hp.sv.2012vt.15:vague",
+      "entryId": "hp.sv.2012vt.15",
+      "conceptId": "hp.sv.2012vt.15",
+      "displayWord": "cellofan",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Blommor eller konfekt kan vara inslagna i detta prasslande material.",
+      "next": "Runt en bukett kan det prassla när man öppnar paketet.",
+      "reason": "Undviker cellulosa och konfekt; särskilj från vanlig plastfilm."
+    },
+    {
+      "contentId": "hp.sv.2014vt.05:vague",
+      "entryId": "hp.sv.2014vt.05",
+      "conceptId": "hp.sv.2014vt.05",
+      "displayWord": "trojka",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Ledarskapet delas mellan tre personer i stället för att ligga hos en enda.",
+      "next": "Ledarskapet delas lika mellan alla tre i stället för en ensam chef.",
+      "reason": "Undviker upprepat personer, men tre är nödvändig sakuppgift."
+    },
+    {
+      "contentId": "hp.sv.2014vt.19:easy",
+      "entryId": "hp.sv.2014vt.19",
+      "conceptId": "hp.sv.2014vt.19",
+      "displayWord": "förorättad",
+      "language": "sv",
+      "clueType": "easy",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Sårad av att ha blivit orättvist eller kränkande behandlad.",
+      "next": "Sårad för att någon har behandlat en illa eller utan respekt.",
+      "reason": "Undviker svarsstammen orätt och skriptets markering; behåller känslans betydelse."
+    },
+    {
+      "contentId": "hp.sv.2014vt.19:vague",
+      "entryId": "hp.sv.2014vt.19",
+      "conceptId": "hp.sv.2014vt.19",
+      "displayWord": "förorättad",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Så kan någon känna sig efter en förolämpning inför kollegorna.",
+      "next": "Så kan man känna sig när andra skrattar åt en elak kommentar.",
+      "reason": "Undviker svarsstammen orätt och skriptets markering; behåller känslans betydelse."
+    }
+  ]
+}
