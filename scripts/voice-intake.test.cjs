@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { plan, readable, readableClue } = require('./voice-intake.cjs');
+const { plan, pronunciation, readable, readableClue } = require('./voice-intake.cjs');
 const { cost } = require('./azure-audio.cjs');
 const base = { facts: { sv: ['sol', 'Solen skiner.', 'sol.', 'måne'], en: ['sun'] }, recorded: new Set(['sv:måne']), ordered: new Set(), budget: 100000 };
 
@@ -42,4 +42,15 @@ test('a text that is also a clue may have numbers and quotation marks', () => {
   const result = plan({ facts, recorded: new Set(), ordered: new Set(), budget: 1000 });
   assert.deepEqual(result.orders[0].clips.map(clip => clip.text), [text]);
   assert.deepEqual(result.skipped, ['sv: Räkna 4 katter.']);
+});
+
+test('kör gets the sound that the owner chose, but a choir keeps its own', () => {
+  const say = text => pronunciation('sv', text).say;
+  assert.deepEqual(say('Den har fyra hjul och kör på vägen.'), { 'kör': 'ˈɕøːr' });
+  assert.deepEqual(say('Kör ett stort fordon.'), { 'Kör': 'ˈɕøːr' });
+  assert.deepEqual(say('Bilen kör … stationen.'), { 'kör': 'ˈɕøːr' });
+  for (const text of ['En kör.', 'I kören övar vi.', 'Körsbär', 'Solen skiner.']) assert.equal(say(text), undefined);
+  assert.deepEqual(pronunciation('en', 'kör'), {});
+  const [order] = plan({ ...base, facts: { sv: ['Bilen kör fort.', 'sol'], en: [] } }).orders;
+  assert.deepEqual(order.clips.map(clip => clip.say), [{ 'kör': 'ˈɕøːr' }, undefined]);
 });

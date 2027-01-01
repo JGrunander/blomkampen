@@ -16,6 +16,15 @@ const root = path.resolve(__dirname, '..');
 const ORDERS = 'content/audio-orders', LIST = 'content/audio/private-audio.json', AUTO = /^azure-(sv|en)-auto-(\d{3})$/;
 const VOICE = { sv: 'sofie', en: 'sonia' };
 const MAX_CLIPS = 1000;
+// Words that the voice sometimes reads wrongly, with the sound the owner chose by listening (1 January 2027).
+// "Den kör" was read like "en kör" in 10 of 36 recordings, so the choir keeps its own sound.
+const SAY = { sv: [{ word: 'kör', ipa: 'ˈɕøːr', not: /(?<!\p{L})(?:en|vår|min|din|er|hans|hennes|deras|skolans|stor|liten) kör(?!\p{L})/iu }], en: [] };
+function pronunciation(language, text) {
+  const words = new Set(text.match(/[\p{L}\p{M}'’-]+/gu) ?? []);
+  const say = SAY[language].filter(rule => !rule.not?.test(text))
+    .flatMap(rule => [...words].filter(word => word.toLocaleLowerCase('sv') === rule.word).map(word => [word, rule.ipa]));
+  return say.length ? { say: Object.fromEntries(say) } : {};
+}
 const demand = (ok, message) => { if (!ok) throw Error(message); };
 const keyOf = (language, text) => language + ':' + speechKey(text);
 // Only plain words and sentences. Digits, signs and markup need a person who decides how they are read.
@@ -45,7 +54,7 @@ function plan({ facts, recorded, ordered, budget, numbers = {}, room = Infinity 
       if (!allowed(text) && !(clueKeys.has(key) && readableClue(text))) { skipped.push(language + ': ' + text); continue; }
       // As many orders as needed, each with at most MAX_CLIPS.
       const name = String(first + Math.floor(clips.length / MAX_CLIPS)).padStart(3, '0');
-      const clip = { id: `${language}-auto-${name}-${String(clips.length % MAX_CLIPS + 1).padStart(4, '0')}`, text, voice: VOICE[language] };
+      const clip = { id: `${language}-auto-${name}-${String(clips.length % MAX_CLIPS + 1).padStart(4, '0')}`, text, voice: VOICE[language], ...pronunciation(language, text) };
       if (room < 1 || cost(clip) > left) continue;
       left -= cost(clip); room -= 1;
       clips.push(clip);
@@ -104,4 +113,4 @@ function main([mode, value, reviewer]) {
   } else throw Error('Usage: --order <characters> | --list <checkout of audio/azure>');
 }
 if (require.main === module) { try { main(process.argv.slice(2)); } catch (error) { console.error(error.message); process.exitCode = 1; } }
-module.exports = { plan, readable, readableClue };
+module.exports = { plan, pronunciation, readable, readableClue };
