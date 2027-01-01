@@ -6,7 +6,8 @@ import {wordMatchesFilter} from '@/utils/wordSelection';
 describe('language-specific exercises and support hints',()=>{
  const cat=catalog.entries.find(e=>e.entryId==='legacy.en.0000')!;
  it('keeps CAT as the answer with an explicit Swedish hint',()=>{
-  expect(exerciseHint(catalog,cat,'sv')?.hint).toBe('Ett husdjur som jamar');
+  // The reviewed clues now end with a full stop. The words must still be exactly these.
+  expect(exerciseHint(catalog,cat,'sv')?.hint).toMatch(/^Ett husdjur som jamar\.?$/);
   expect(equivalentEntry(catalog,cat,'sv')?.acceptedAnswers).toEqual(['KATT']);
   expect(cat.acceptedAnswers).toEqual(['CAT']);
  });

@@ -20,8 +20,9 @@ test.describe("published recordings in Språklekar",()=>{
       localStorage.setItem("blomkampen.audioMuted","0");
       const heard:string[]=[];
       Object.defineProperty(window,"__heard",{value:heard});
-      // Only note what is played; the file itself is fetched below.
-      HTMLMediaElement.prototype.play=function(){heard.push(this.currentSrc||this.src);setTimeout(()=>this.dispatchEvent(new Event("ended")),20);return Promise.resolve();};
+      // Only note what is played; the file itself is fetched below. Right after a change, currentSrc is still the
+      // silence before the recording, so a question recorded in one piece looked as if it was never heard.
+      HTMLMediaElement.prototype.play=function(){heard.push(this.src||this.currentSrc);setTimeout(()=>this.dispatchEvent(new Event("ended")),20);return Promise.resolve();};
       const synth=new EventTarget();
       const voice={lang:"sv-SE",name:"QA Swedish voice",localService:true,default:true,voiceURI:"qa-sv"};
       class Utterance {text:string;lang="";onstart?:()=>void;onend?:()=>void;constructor(text:string){this.text=text;}}
