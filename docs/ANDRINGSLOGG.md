@@ -48,3 +48,9 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 30/12 | Förslag: källkoden blir privat 12 januari och länken släpps 15 januari, med GitHub Pro och en gräns för kostnaden (`docs/PLAN-PRIVAT-REPO.md`). Saknades i loggen | – | väntar på Joakims ja | nej | 31/12 |
 | 30/12 | KOMPIS och BADA omritade av ChatGPT (T23), inte jämförda med filmerna. Saknades i loggen | – | utkast, inte i spelet | nej | 31/12 |
 | 30/12–31/12 | Utkast till ord, ledtrådar och övningar på franska, spanska och serbiska från ChatGPT. Claude har granskat franska M01–M04. Saknades i loggen | – | utkast, inte i spelet | nej | 31/12 |
+| 31/12–1/1 | Lärarläge: knappen Vaga gör inget när eleven får ändra. Förslag: låt den fungera när alla ord har två ledtrådar, göm den annars. Felet är provat även på main 1/1. Saknades i loggen | – | väntar på Joakims ja | nej | 1/1 |
+| 31/12–1/1 | 868 omskrivna ledtrådar från ChatGPT: 494 svenska (B171–B182) och 374 engelska (B171–B179). Saknades i loggen | – | utkast, inte i spelet, Claude har inte läst dem | nej | 1/1 |
+| 31/12 | Blindtest av 300 svenska ord: KNUFFA, GENERAD, AFFÄR, MANCHETTER och GARAGEDÖRR ska rättas. Saknades i loggen | – | inte rättat | nej | 1/1 |
+| 31/12 | Ljuda ihop: 36 svenska och 49 engelska övningar granskade, alla med nya felsvar (J01, J02). Saknades i loggen | – | utkast, inte i spelet | nej | 1/1 |
+| 31/12–1/1 | All lämnad franska är granskad: 4 543 rader godkända, 2 271 av dem rättade, 101 underkända. Rösten är pausad (#1032). Saknades i loggen | – | utkast, inte i spelet | nej | 1/1 |
+| 31/12 | Plan till släppet 15 januari med en ordning för vad som stryks om tiden inte räcker. Saknades i loggen | – | plan | delvis (beställde planen, inget ja till strykordningen är antecknat) | 1/1 |
