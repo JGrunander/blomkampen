@@ -74,7 +74,6 @@ export default function ExpressionPlay({ language, uiLanguage = language, answer
         <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={state.solved} sad={Boolean(state.wrong)} scale={0.82} />
       </div>
     </div>
-    <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{t.question}</h2>
     <div className="sound-play-compact-actions mx-auto grid items-center [--hear-height:3rem] sm:[--hear-height:3.5rem]">
       <div className="relative min-w-0 w-full">
         <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
@@ -96,6 +95,7 @@ export default function ExpressionPlay({ language, uiLanguage = language, answer
       </div>
     </div>
     {issue && <p role="status" className="sr-only">{issue}</p>}
+    <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{t.question}</h2>
     <div className="sound-play-answer-area sound-play-picture-grid grid gap-x-2 gap-y-1 sm:gap-x-3 sm:gap-y-1.5 w-full">
       {choices.map((phrase, place) => {
         const right = state.solved && phrase.id === answer.id, tried = !state.solved && phrase.id === state.wrong;

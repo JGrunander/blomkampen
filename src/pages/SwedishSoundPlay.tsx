@@ -696,8 +696,6 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
         </div>}
       </div>
       <>
-        <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}{reading && " "}
-          {reading && <span lang={language} className="sound-play-read-word">{round[0]}</span>}</h2>
       <div className="sound-play-compact-actions mx-auto grid items-center [--hear-height:3rem] sm:[--hear-height:3.5rem]">
         <div className="relative min-w-0 w-full">
           {/* The answer cards and the flower show the result; the words are kept for screen readers. */}
@@ -739,6 +737,9 @@ export default function SwedishSoundPlay({ language = 'sv', uiLanguage = languag
             ({audioIssue.includes(replayLabel) ? audioIssue.replace(replayLabel, label => `"${label}"`) : audioIssue})
           </p>
         )}
+        {/* Listen first, then read the question right above the answers (owner's decision 1 January 2027). */}
+        <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}{reading && " "}
+          {reading && <span lang={language} className="sound-play-read-word">{round[0]}</span>}</h2>
         {activity?.taps ? <div className="sound-play-answer-area w-full space-y-3">
           <div className="sound-play-count-row mx-auto grid w-[94%] grid-cols-[minmax(0,1fr)_minmax(0,0.25fr)_minmax(0,1fr)] gap-2 sm:gap-3">
           <Button type="button" disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="sound-play-count-tap flex min-h-[74.8px] min-w-0 flex-col items-center justify-center gap-1 rounded-[20.4px] border-2 border-white bg-gradient-to-b from-yellow-200 to-amber-400 px-2 py-[10.2px] text-[0.85rem] font-black leading-tight text-purple-950 shadow-md hover:from-yellow-100 hover:to-amber-300 sm:min-h-[81.6px] sm:text-[0.95625rem]">

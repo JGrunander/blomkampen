@@ -199,13 +199,15 @@ for (const mode of ['listen', 'syllables'] as const) {
         const countRow = element.querySelector('.sound-play-count-row')?.getBoundingClientRect();
         const check = element.querySelector('.sound-play-count-check')?.getBoundingClientRect();
         return {
-          questionNearActions: actions.top - question.bottom <= 24,
-          questionGroupCentered: Math.abs((question.top - focus.bottom) - (answers.top - aboveAnswers.bottom)) <= 3,
+          // The question is below the buttons, right above the answers.
+          questionNearActions: question.top - actions.bottom <= 24,
+          questionOnItsSide: question.top >= actions.bottom,
+          questionGroupCentered: Math.abs((actions.top - focus.bottom) - (answers.top - aboveAnswers.bottom)) <= 3,
           answersAtBottom: answers.bottom >= innerHeight - 36,
           answersFit: answers.bottom <= innerHeight + 2 && answers.left >= 0 && answers.right <= innerWidth + 2,
           countAligned: !countRow || !check || Math.abs(countRow.width - check.width) <= 2,
         };
-      })).toEqual({ questionNearActions: true, questionGroupCentered: true, answersAtBottom: true, answersFit: true, countAligned: true });
+      })).toEqual({ questionNearActions: true, questionOnItsSide: true, questionGroupCentered: true, answersAtBottom: true, answersFit: true, countAligned: true });
       } finally {
         console.log("fullscreen geometry", JSON.stringify(await round.evaluate(element => {
           const canvas = element.closest<HTMLElement>(".game-content")!;
@@ -266,13 +268,15 @@ for (const mode of ['listen', 'syllables'] as const) {
         const countRow = element.querySelector('.sound-play-count-row')?.getBoundingClientRect();
         const check = element.querySelector('.sound-play-count-check')?.getBoundingClientRect();
         return {
-          questionNearActions: actions.top - question.bottom <= 24,
-          questionGroupCentered: Math.abs((question.top - focus.bottom) - (answers.top - aboveAnswers.bottom)) <= 3,
+          // The question is below the buttons, right above the answers.
+          questionNearActions: question.top - actions.bottom <= 24,
+          questionOnItsSide: question.top >= actions.bottom,
+          questionGroupCentered: Math.abs((actions.top - focus.bottom) - (answers.top - aboveAnswers.bottom)) <= 3,
           answersAtBottom: answers.bottom >= innerHeight - 36,
           answersFit: answers.bottom <= innerHeight + 2 && answers.left >= 0 && answers.right <= innerWidth + 2,
           countAligned: !countRow || !check || Math.abs(countRow.width - check.width) <= 2,
         };
-      })).toEqual({ questionNearActions: true, questionGroupCentered: true, answersAtBottom: true, answersFit: true, countAligned: true });
+      })).toEqual({ questionNearActions: true, questionOnItsSide: true, questionGroupCentered: true, answersAtBottom: true, answersFit: true, countAligned: true });
       } finally {
         console.log("fullscreen geometry", JSON.stringify(await round.evaluate(element => {
           const canvas = element.closest<HTMLElement>(".game-content")!;
