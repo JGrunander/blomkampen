@@ -128,7 +128,8 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     });
   });
 
-  it("reads the clue only when the child presses Hör", () => {
+  // Since 1 January 2027 a new word does not start the voice either: only Hör does.
+  it("never automatically replays an existing clue when the mute setting changes", () => {
     vi.mocked(speakText).mockClear();
     const { rerender } = render(<BeginnerSoundPlay language="sv" muted={false} />);
     expect(speakText).not.toHaveBeenCalled();
