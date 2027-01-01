@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B183-en",
+  "planPackage": "B183",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":46",
+  "producer": "ChatGPT",
+  "status": "draft-awaiting-Claude",
+  "activationApproved": false,
+  "base": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B183-en-rad.json",
+    "blob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "6b83353ccf2f993e8312903df2dc90d02ae9a0e0"
+  },
+  "source": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B183-en-rad.json",
+    "blob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+  },
+  "reviewSummary": {
+    "entries": 10,
+    "changedFields": 19,
+    "unchangedRows": [],
+    "reviewedConcepts": [
+      {
+        "entryId": "exam.en.059",
+        "ord": "distribution",
+        "decision": "andrad",
+        "reason": "Konkret exempel utan district; målordet är abstrakt.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "exam.en.067",
+        "ord": "nitrogen",
+        "decision": "andrad",
+        "reason": "Enklare än chemical element och atmosphere. Konkret användning; flera ämnen passar, kräver bokstavsstöd.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "exam.en.069",
+        "ord": "topsoil",
+        "decision": "andrad",
+        "reason": "Tar bort soil och förenklar uppermost. Konkret scen; målordet är mer specifikt än earth.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "exam.en.071",
+        "ord": "cropland",
+        "decision": "andrad",
+        "reason": "Tar bort delarna crop och land. Konkret scen utan land eller crop; kan även passa field.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "exam.en.072",
+        "ord": "phenomenon",
+        "decision": "andrad",
+        "reason": "Enklare än observable. Konkret exempel; avancerat målord.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "exam.en.076",
+        "ord": "observation",
+        "decision": "andrad",
+        "reason": "Enklare än examination. Konkret exempel utan record.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "exam.en.080",
+        "ord": "magma",
+        "decision": "andrad",
+        "reason": "Enklare än molten; skiljer från lava. Särskiljer magma från lava utan rock.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "exam.en.091",
+        "ord": "extinct",
+        "decision": "andrad",
+        "reason": "Enklare än species. Konkret exempel utan species.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "exam.en.095",
+        "ord": "cloning",
+        "decision": "andrad",
+        "reason": "Enklare än biological material. Konkret exempel utan genetically; kräver kunskap om Dolly.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "exam.en.097",
+        "ord": "candidate",
+        "decision": "andrad",
+        "reason": "Enklare än considered och selection. Konkret exempel utan considered.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      }
+    ],
+    "qualityNotes": [
+      "Alla tio målord hör till ett mer avancerat ordförråd; barnblindtest krävs, särskilt nitrogen, cropland, phenomenon och cloning. Inga målord ändras."
+    ]
+  },
+  "changes": [
+    {
+      "contentId": "exam.en.059:vagueHint",
+      "entryId": "exam.en.059",
+      "conceptId": "exam.en.059",
+      "displayWord": "distribution",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Jobs cluster in one district while housing lies elsewhere.",
+      "next": "A map may show where people live close together or far apart.",
+      "reason": "Konkret exempel utan district; målordet är abstrakt.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.067:hint",
+      "entryId": "exam.en.067",
+      "conceptId": "exam.en.067",
+      "displayWord": "nitrogen",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "The chemical element that makes up most of Earth's atmosphere.",
+      "next": "The gas that makes up most of the air around Earth.",
+      "reason": "Enklare än chemical element och atmosphere.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.067:vagueHint",
+      "entryId": "exam.en.067",
+      "conceptId": "exam.en.067",
+      "displayWord": "nitrogen",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Plants need compounds of this element to build proteins.",
+      "next": "Plants need it to grow well, and farmers add some to fields.",
+      "reason": "Konkret användning; flera ämnen passar, kräver bokstavsstöd.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.069:hint",
+      "entryId": "exam.en.069",
+      "conceptId": "exam.en.069",
+      "displayWord": "topsoil",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "The uppermost layer of soil.",
+      "next": "The dark earth at the ground's surface where many plants grow.",
+      "reason": "Tar bort soil och förenklar uppermost.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.069:vagueHint",
+      "entryId": "exam.en.069",
+      "conceptId": "exam.en.069",
+      "displayWord": "topsoil",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A farmer examines the dark surface layer where many roots grow.",
+      "next": "A gardener digs into it before putting seeds in the ground.",
+      "reason": "Konkret scen; målordet är mer specifikt än earth.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.071:hint",
+      "entryId": "exam.en.071",
+      "conceptId": "exam.en.071",
+      "displayWord": "cropland",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Land used to grow agricultural crops.",
+      "next": "Fields where farmers grow plants such as wheat or potatoes.",
+      "reason": "Tar bort delarna crop och land.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.071:vagueHint",
+      "entryId": "exam.en.071",
+      "conceptId": "exam.en.071",
+      "displayWord": "cropland",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A field of wheat belongs to this land-use type.",
+      "next": "You might see rows of maize stretching all the way to the horizon.",
+      "reason": "Konkret scen utan land eller crop; kan även passa field.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.072:hint",
+      "entryId": "exam.en.072",
+      "conceptId": "exam.en.072",
+      "displayWord": "phenomenon",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "An observable event or fact.",
+      "next": "An event or a fact that we can see or notice.",
+      "reason": "Enklare än observable.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.072:vagueHint",
+      "entryId": "exam.en.072",
+      "conceptId": "exam.en.072",
+      "displayWord": "phenomenon",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Scientists investigate an unusual pattern they repeatedly observe.",
+      "next": "A rainbow is a natural example of one.",
+      "reason": "Konkret exempel; avancerat målord.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.076:hint",
+      "entryId": "exam.en.076",
+      "conceptId": "exam.en.076",
+      "displayWord": "observation",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Something noticed or recorded through examination.",
+      "next": "Something you notice when you look at or study a thing.",
+      "reason": "Enklare än examination.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.076:vagueHint",
+      "entryId": "exam.en.076",
+      "conceptId": "exam.en.076",
+      "displayWord": "observation",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A field notebook records what happened during an experiment.",
+      "next": "You write down that a seed has grown taller since yesterday.",
+      "reason": "Konkret exempel utan record.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.080:hint",
+      "entryId": "exam.en.080",
+      "conceptId": "exam.en.080",
+      "displayWord": "magma",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Molten rock beneath a planet's surface.",
+      "next": "Rock that is so hot it has melted beneath the ground.",
+      "reason": "Enklare än molten; skiljer från lava.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.080:vagueHint",
+      "entryId": "exam.en.080",
+      "conceptId": "exam.en.080",
+      "displayWord": "magma",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Hot liquid rock moves deep below a volcano.",
+      "next": "Once it comes out of a volcano, we call it lava.",
+      "reason": "Särskiljer magma från lava utan rock.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.091:hint",
+      "entryId": "exam.en.091",
+      "conceptId": "exam.en.091",
+      "displayWord": "extinct",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Having no living members of a species left.",
+      "next": "When every animal or plant of a particular kind has died out.",
+      "reason": "Enklare än species.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.091:vagueHint",
+      "entryId": "exam.en.091",
+      "conceptId": "exam.en.091",
+      "displayWord": "extinct",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The last individual dies and the species can no longer reproduce.",
+      "next": "The dodo is an example of a bird that is now this.",
+      "reason": "Konkret exempel utan species.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.095:hint",
+      "entryId": "exam.en.095",
+      "conceptId": "exam.en.095",
+      "displayWord": "cloning",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Producing genetically identical copies of biological material.",
+      "next": "Making a new living thing with the same genes as another.",
+      "reason": "Enklare än biological material.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.095:vagueHint",
+      "entryId": "exam.en.095",
+      "conceptId": "exam.en.095",
+      "displayWord": "cloning",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A laboratory creates an organism with the same genetic makeup as another.",
+      "next": "Scientists once used this method to make a sheep called Dolly.",
+      "reason": "Konkret exempel utan genetically; kräver kunskap om Dolly.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.097:hint",
+      "entryId": "exam.en.097",
+      "conceptId": "exam.en.097",
+      "displayWord": "candidate",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A person or thing considered for a role or selection.",
+      "next": "A person or thing that might be chosen for a job or purpose.",
+      "reason": "Enklare än considered och selection.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    },
+    {
+      "contentId": "exam.en.097:vagueHint",
+      "entryId": "exam.en.097",
+      "conceptId": "exam.en.097",
+      "displayWord": "candidate",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Several species are being considered for a restoration project.",
+      "next": "Before an election, you may hear one explain their plans.",
+      "reason": "Konkret exempel utan considered.",
+      "sourcePath": "docs/blomkampen/paket/B183-en-rad.json",
+      "sourceBlob": "8ee855d87ca7b3b678143ad42ba4ac02e4a69342"
+    }
+  ]
+}
