@@ -149,11 +149,12 @@ export default function Larare() {
       .then((url) => {
         if (!active) return;
         setLink(url);
-        const draw = (errorCorrectionLevel: "M" | "L") =>
-          QRCode.toDataURL(url, { width: 1024, margin: 2, errorCorrectionLevel });
+        const draw = (errorCorrectionLevel: "M" | "L", target = url) =>
+          QRCode.toDataURL(target, { width: 1024, margin: 2, errorCorrectionLevel });
         // A long list still fits when the code carries less spare information.
         return draw("M")
           .catch(() => draw("L"))
+          .catch(async () => draw("L", await sharedStudentUrl(qrList, true)))
           .then((v) => {
             if (active) setQr(v);
           })
