@@ -636,7 +636,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 |---|---|---:|---:|---:|
 | Franska | M01–M19, alla ord och ledtrådar | 738 | 374 | 8 |
 | Franska | V01–V02 och S1–S17, uttryck, nybörjare och alla övningar | 2936 | 1105 | 68 |
-| Franska | G-FR01, grammatik | 60 | 23 | 0 |
+| Franska | G-FR01–G-FR10, grammatik och ordklasser | 584 | 510 | 4 |
 | Spanska | – | 0 | 0 | 0 |
 | Serbiska | – | 0 | 0 | 0 |
 
@@ -698,15 +698,15 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | G-ES09 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-ES10 | Ordklasser och grammatik i meningar | 4 ord | ☑ | ☐ |
 | G-FR01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
-| G-FR02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-FR03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-FR04 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-FR05 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-FR06 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-FR07 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-FR08 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-FR09 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-FR10 | Ordklasser och grammatik i meningar | 48 ord | ☑ | ☐ |
+| G-FR02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-FR03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-FR04 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-FR05 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-FR06 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-FR07 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-FR08 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-FR09 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-FR10 | Ordklasser och grammatik i meningar | 48 ord | ☑ | ☑ |
 | G-SR01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-SR02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
 | G-SR03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
