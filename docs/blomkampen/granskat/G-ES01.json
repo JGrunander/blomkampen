@@ -1,0 +1,1169 @@
+{
+ "schemaVersion": 1,
+ "paket": "G-ES01",
+ "sprak": "es-ES",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/G-ES01",
+   "commit": "725a2cb062eb77c262c5353d20082fafc12d74ca"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/G-ES01-r2",
+   "commit": "d74203a41d55dd8b835662cbe637bef6f3f2e4b6"
+  }
+ ],
+ "antal": {
+  "rader": 60,
+  "godkanda": 59,
+  "rattadeRader": 25,
+  "underkanda": 1
+ },
+ "godkanda": [
+  {
+   "entryId": "practice.es.article-masculine",
+   "ord": "el",
+   "godkanda": [
+    "EL"
+   ],
+   "hint": "Hablamos de un libro que ya conoces. ¿Qué palabra corta falta?\n___ libro está en la mesa.",
+   "hintStatus": "andrad",
+   "vagueHint": "No es cualquier libro: sabemos cuál es.\nYa conocemos este libro. ___ libro está abierto.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.es.article-feminine",
+   "ord": "la",
+   "godkanda": [
+    "LA"
+   ],
+   "hint": "Hablamos de una casa que ya conoces. ¿Qué palabra corta falta?\n___ casa es grande.",
+   "hintStatus": "andrad",
+   "vagueHint": "No es cualquier casa: sabemos cuál es.\nYa conocemos esta casa. ___ casa tiene un jardín.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.es.plural",
+   "ord": "gatos",
+   "godkanda": [
+    "GATOS"
+   ],
+   "hint": "Cambia la palabra para hablar de más de uno.\nUn gato, dos ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Aquí hay varios, no solamente uno.\nEn el jardín duermen tres ___. (gato)",
+   "vagueHintStatus": "behall"
+  },
+  {
+   "entryId": "practice.es.agreement",
+   "ord": "roja",
+   "godkanda": [
+    "ROJA"
+   ],
+   "hint": "Usa el mismo color, pero haz que encaje con «casa».\nUn coche rojo, una casa ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Piensa en una fresa madura.\nLa casa tiene el color de una fresa madura: es ___. (rojo)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "practice.es.present",
+   "ord": "come",
+   "godkanda": [
+    "COME"
+   ],
+   "hint": "Cambia el verbo de entre paréntesis para que encaje con «ella».\nElla ___ una manzana cada día. (comer)",
+   "hintStatus": "andrad",
+   "vagueHint": "Piensa en lo que hace ella cada mañana.\nTodas las mañanas, ella ___ una manzana. (comer)",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.000.0",
+   "ord": "RÁPIDAMENTE",
+   "godkanda": [
+    "RÁPIDAMENTE"
+   ],
+   "hint": "a gran velocidad\nEl conejo corre ___.",
+   "hintStatus": "behall",
+   "vagueHint": "El conejo casi vuela de lo deprisa que va.\nEl conejo corre ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.001.0",
+   "ord": "DESPACIO",
+   "godkanda": [
+    "DESPACIO"
+   ],
+   "hint": "a poca velocidad\nEl caracol avanza ___.",
+   "hintStatus": "behall",
+   "vagueHint": "El caracol no tiene ninguna prisa.\nEl caracol avanza ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.002.0",
+   "ord": "AQUÍ",
+   "godkanda": [
+    "AQUÍ"
+   ],
+   "hint": "En el lugar donde estoy yo.\nEstoy ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "siéntate junto a mí\nEstoy ___.",
+   "vagueHintStatus": "behall"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.003.0",
+   "ord": "ALLÍ",
+   "godkanda": [
+    "ALLÍ"
+   ],
+   "hint": "En un lugar alejado de donde estoy.\nLa pelota está ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Imagina que señalo un banco al otro lado.\nLa pelota está ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.004.0",
+   "ord": "AHORA",
+   "godkanda": [
+    "AHORA"
+   ],
+   "hint": "en este momento\nEmpezamos ___.",
+   "hintStatus": "behall",
+   "vagueHint": "Ya ha sonado el timbre. ¡No esperamos más!\nEmpezamos ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.005.0",
+   "ord": "PRONTO",
+   "godkanda": [
+    "PRONTO"
+   ],
+   "hint": "dentro de poco\nLlegaremos ___.",
+   "hintStatus": "behall",
+   "vagueHint": "Ya vemos el colegio al final de la calle.\nLlegaremos ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.006.0",
+   "ord": "DESPUÉS",
+   "godkanda": [
+    "DESPUÉS"
+   ],
+   "hint": "No ahora, sino más tarde.\nPrimero comemos y ___ jugamos.",
+   "hintStatus": "andrad",
+   "vagueHint": "Acabamos la comida antes de empezar a jugar.\nPrimero comemos y ___ jugamos.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.007.0",
+   "ord": "SIEMPRE",
+   "godkanda": [
+    "SIEMPRE"
+   ],
+   "hint": "cada vez\nElla ___ se acuerda.",
+   "hintStatus": "behall",
+   "vagueHint": "No hay ni un solo día en que se olvide.\nElla ___ se acuerda.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.008.0",
+   "ord": "NUNCA",
+   "godkanda": [
+    "NUNCA"
+   ],
+   "hint": "en ninguna ocasión\n___ he estado en la Luna.",
+   "hintStatus": "behall",
+   "vagueHint": "No he estado ni una sola vez en ese lugar.\n___ he estado en la Luna.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.009.0",
+   "ord": "HOY",
+   "godkanda": [
+    "HOY"
+   ],
+   "hint": "este día\n___ es martes.",
+   "hintStatus": "behall",
+   "vagueHint": "Mira la fecha que marca el calendario.\n___ es martes.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.010.0",
+   "ord": "AYER",
+   "godkanda": [
+    "AYER"
+   ],
+   "hint": "el día anterior\n___ fue lunes.",
+   "hintStatus": "behall",
+   "vagueHint": "Si estamos a martes, piensa en el lunes que acaba de pasar.\n___ fue lunes.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.011.0",
+   "ord": "MAÑANA",
+   "godkanda": [
+    "MAÑANA"
+   ],
+   "hint": "el día siguiente\n___ será miércoles.",
+   "hintStatus": "behall",
+   "vagueHint": "Si estamos a martes, piensa en el miércoles que viene.\n___ será miércoles.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.012.0",
+   "ord": "FUERA",
+   "godkanda": [
+    "FUERA"
+   ],
+   "hint": "En un lugar al aire libre, no en casa.\nLos niños juegan ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Los niños salen al jardín para jugar.\nLos niños juegan ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.013.0",
+   "ord": "DENTRO",
+   "godkanda": [
+    "DENTRO"
+   ],
+   "hint": "rodeado por las paredes\nEstamos ___ de casa.",
+   "hintStatus": "behall",
+   "vagueHint": "No estamos en el jardín, sino en una habitación.\nEstamos ___ de casa.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.014.0",
+   "ord": "ARRIBA",
+   "godkanda": [
+    "ARRIBA"
+   ],
+   "hint": "en un lugar más alto\nMira ___.",
+   "hintStatus": "behall",
+   "vagueHint": "Levanta la vista hacia la copa del árbol.\nMira ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.015.0",
+   "ord": "ABAJO",
+   "godkanda": [
+    "ABAJO"
+   ],
+   "hint": "en un lugar más bajo\nMira ___.",
+   "hintStatus": "behall",
+   "vagueHint": "Mira al río desde lo alto de un puente.\nMira ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.016.0",
+   "ord": "CERCA",
+   "godkanda": [
+    "CERCA"
+   ],
+   "hint": "a poca distancia\nLa escuela está ___.",
+   "hintStatus": "behall",
+   "vagueHint": "Solo tardas un minuto andando hasta la escuela.\nLa escuela está ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.017.0",
+   "ord": "LEJOS",
+   "godkanda": [
+    "LEJOS"
+   ],
+   "hint": "a gran distancia\nLa montaña está ___.",
+   "hintStatus": "behall",
+   "vagueHint": "No llegas a la montaña con unos pocos pasos.\nLa montaña está ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.018.0",
+   "ord": "CASI",
+   "godkanda": [
+    "CASI"
+   ],
+   "hint": "falta muy poco\nEl vaso está ___ lleno.",
+   "hintStatus": "behall",
+   "vagueHint": "Hay muy poco espacio libre en el vaso.\nEl vaso está ___ lleno.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.adverb.019.0",
+   "ord": "CUIDADOSAMENTE",
+   "godkanda": [
+    "CUIDADOSAMENTE"
+   ],
+   "hint": "Hazlo sin prisas y sin que nada se derrame.\nLleva el vaso ___.",
+   "hintStatus": "andrad",
+   "vagueHint": "Sujeta bien el vaso para que no se caiga.\nLleva el vaso ___.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.000.0",
+   "ord": "A",
+   "godkanda": [
+    "A"
+   ],
+   "hint": "Di adónde nos dirigimos.\nVamos ___ la escuela.",
+   "hintStatus": "andrad",
+   "vagueHint": "La escuela es nuestro destino.\nVamos ___ la escuela.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.001.0",
+   "ord": "ANTE",
+   "godkanda": [
+    "ANTE"
+   ],
+   "hint": "La persona habla frente al público.\nHabló ___ el público.",
+   "hintStatus": "andrad",
+   "vagueHint": "Todos miran al escenario y escuchan.\nHabló ___ el público.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.002.0",
+   "ord": "BAJO",
+   "godkanda": [
+    "BAJO"
+   ],
+   "hint": "El mueble está más alto que el gato.\nEl gato está ___ la mesa.",
+   "hintStatus": "andrad",
+   "vagueHint": "Si te agachas, ves al gato.\nEl gato está ___ la mesa.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.003.0",
+   "ord": "CON",
+   "godkanda": [
+    "CON"
+   ],
+   "hint": "Mi amiga me acompaña.\nVoy ___ mi amiga.",
+   "hintStatus": "andrad",
+   "vagueHint": "No hago el viaje sin mi amiga.\nVoy ___ mi amiga.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.004.0",
+   "ord": "CONTRA",
+   "godkanda": [
+    "CONTRA"
+   ],
+   "hint": "La pelota golpea la pared.\nLa pelota chocó ___ la pared.",
+   "hintStatus": "andrad",
+   "vagueHint": "La pelota rebota al tocar la pared.\nLa pelota chocó ___ la pared.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.005.0",
+   "ord": "DE",
+   "godkanda": [
+    "DE"
+   ],
+   "hint": "Di qué material tiene esa mesa.\nLa mesa es ___ madera.",
+   "hintStatus": "andrad",
+   "vagueHint": "El carpintero ha usado madera.\nLa mesa es ___ madera.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.006.0",
+   "ord": "DESDE",
+   "godkanda": [
+    "DESDE"
+   ],
+   "hint": "Indica dónde empieza nuestro camino.\nCaminamos ___ la escuela hasta casa.",
+   "hintStatus": "andrad",
+   "vagueHint": "Primero estamos en la escuela y luego vamos a casa.\nCaminamos ___ la escuela hasta casa.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.007.0",
+   "ord": "DURANTE",
+   "godkanda": [
+    "DURANTE"
+   ],
+   "hint": "Leemos mientras hacemos el viaje.\nLeemos ___ el viaje.",
+   "hintStatus": "andrad",
+   "vagueHint": "Todavía viajamos cuando empezamos a leer.\nLeemos ___ el viaje.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.008.0",
+   "ord": "EN",
+   "godkanda": [
+    "EN"
+   ],
+   "hint": "Dentro de algo.\nLa manzana está ___ la bolsa.",
+   "hintStatus": "behall",
+   "vagueHint": "La bolsa rodea la manzana por todas partes.\nLa manzana está ___ la bolsa.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.009.0",
+   "ord": "ENTRE",
+   "godkanda": [
+    "ENTRE"
+   ],
+   "hint": "con algo a cada lado\nLa pelota está ___ los zapatos.",
+   "hintStatus": "behall",
+   "vagueHint": "La pelota queda en medio de dos zapatos.\nLa pelota está ___ los zapatos.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.010.0",
+   "ord": "HACIA",
+   "godkanda": [
+    "HACIA"
+   ],
+   "hint": "Marca la dirección en que vamos.\nCaminamos ___ el parque.",
+   "hintStatus": "andrad",
+   "vagueHint": "El parque queda por delante en nuestro camino.\nCaminamos ___ el parque.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.011.0",
+   "ord": "HASTA",
+   "godkanda": [
+    "HASTA"
+   ],
+   "hint": "Marca dónde termina nuestro camino.\nCaminamos ___ la escuela.",
+   "hintStatus": "andrad",
+   "vagueHint": "Allí paramos de caminar: llegamos al colegio.\nCaminamos ___ la escuela.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.012.0",
+   "ord": "PARA",
+   "godkanda": [
+    "PARA"
+   ],
+   "hint": "destinado a alguien\nEste regalo es ___ ti.",
+   "hintStatus": "behall",
+   "vagueHint": "Tú eres quien va a recibir este regalo.\nEste regalo es ___ ti.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.013.0",
+   "ord": "POR",
+   "godkanda": [
+    "POR"
+   ],
+   "hint": "Indica el motivo de no salir.\nNo salimos ___ la lluvia.",
+   "hintStatus": "andrad",
+   "vagueHint": "La lluvia hace que nos quedemos en casa.\nNo salimos ___ la lluvia.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.014.0",
+   "ord": "SEGÚN",
+   "godkanda": [
+    "SEGÚN"
+   ],
+   "hint": "Indica quién ha dado la información.\n___ Ana, mañana lloverá.",
+   "hintStatus": "andrad",
+   "vagueHint": "Ana es quien nos cuenta lo del tiempo.\n___ Ana, mañana lloverá.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.015.0",
+   "ord": "SIN",
+   "godkanda": [
+    "SIN"
+   ],
+   "hint": "algo falta\nTomo té ___ azúcar.",
+   "hintStatus": "behall",
+   "vagueHint": "el té no tiene azúcar\nTomo té ___ azúcar.",
+   "vagueHintStatus": "behall"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.016.0",
+   "ord": "SOBRE",
+   "godkanda": [
+    "SOBRE"
+   ],
+   "hint": "El libro toca la parte superior del mueble.\nEl libro está ___ la mesa.",
+   "hintStatus": "andrad",
+   "vagueHint": "El tablero sostiene el libro.\nEl libro está ___ la mesa.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.017.0",
+   "ord": "TRAS",
+   "godkanda": [
+    "TRAS"
+   ],
+   "hint": "Indica que salimos al terminar la comida.\n___ la comida, salimos.",
+   "hintStatus": "andrad",
+   "vagueHint": "Primero comemos; al acabar, salimos.\n___ la comida, salimos.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.preposition.019.0",
+   "ord": "EXCEPTO",
+   "godkanda": [
+    "EXCEPTO"
+   ],
+   "hint": "Una sola persona no está en el grupo.\nVinieron todos ___ Luis.",
+   "hintStatus": "andrad",
+   "vagueHint": "Todos han venido menos Luis.\nVinieron todos ___ Luis.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.000.0",
+   "ord": "EL",
+   "godkanda": [
+    "EL"
+   ],
+   "hint": "Hablamos de un gato que ya conoces. ¿Qué palabra corta falta?\n___ gato duerme.",
+   "hintStatus": "andrad",
+   "vagueHint": "No es cualquier gato: sabemos cuál es.\n___ gato duerme.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.001.0",
+   "ord": "LA",
+   "godkanda": [
+    "LA"
+   ],
+   "hint": "Hablamos de una gata que ya conoces. ¿Qué palabra corta falta?\n___ gata duerme.",
+   "hintStatus": "andrad",
+   "vagueHint": "No es cualquier gata: sabemos cuál es.\n___ gata duerme.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.002.0",
+   "ord": "LOS",
+   "godkanda": [
+    "LOS"
+   ],
+   "hint": "Hablamos de varios gatos que ya conoces. ¿Qué palabra corta falta?\n___ gatos duermen.",
+   "hintStatus": "andrad",
+   "vagueHint": "Ya hemos visto antes esos gatos.\n___ gatos duermen.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.003.0",
+   "ord": "LAS",
+   "godkanda": [
+    "LAS"
+   ],
+   "hint": "Hablamos de varias gatas que ya conoces. ¿Qué palabra corta falta?\n___ gatas duermen.",
+   "hintStatus": "andrad",
+   "vagueHint": "Ya hemos visto antes esas gatas.\n___ gatas duermen.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.004.0",
+   "ord": "UN",
+   "godkanda": [
+    "UN"
+   ],
+   "hint": "No digo qué gato es. ¿Qué palabra corta falta?\nVeo ___ gato.",
+   "hintStatus": "andrad",
+   "vagueHint": "Puede ser cualquier gato.\nVeo ___ gato.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.005.0",
+   "ord": "UNA",
+   "godkanda": [
+    "UNA"
+   ],
+   "hint": "No digo qué gata es. ¿Qué palabra corta falta?\nVeo ___ gata.",
+   "hintStatus": "andrad",
+   "vagueHint": "Puede ser cualquier gata.\nVeo ___ gata.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.006.0",
+   "ord": "UNOS",
+   "godkanda": [
+    "UNOS"
+   ],
+   "hint": "Son varios, pero no digo cuáles.\nVeo ___ gatos.",
+   "hintStatus": "andrad",
+   "vagueHint": "Da igual qué gatos sean.\nVeo ___ gatos.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.007.0",
+   "ord": "UNAS",
+   "godkanda": [
+    "UNAS"
+   ],
+   "hint": "Son varias, pero no digo cuáles.\nVeo ___ gatas.",
+   "hintStatus": "andrad",
+   "vagueHint": "Da igual qué gatas sean.\nVeo ___ gatas.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.008.0",
+   "ord": "ESTE",
+   "godkanda": [
+    "ESTE"
+   ],
+   "hint": "Señala el libro que tienes muy cerca.\n___ libro de aquí es mío.",
+   "hintStatus": "andrad",
+   "vagueHint": "Puedes tocarlo sin moverte.\n___ libro de aquí es mío.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.009.0",
+   "ord": "ESTA",
+   "godkanda": [
+    "ESTA"
+   ],
+   "hint": "Señala la mesa que tienes muy cerca.\n___ mesa de aquí es nueva.",
+   "hintStatus": "andrad",
+   "vagueHint": "Puedes tocarla sin moverte.\n___ mesa de aquí es nueva.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.010.0",
+   "ord": "ESTOS",
+   "godkanda": [
+    "ESTOS"
+   ],
+   "hint": "Señala los libros que tienes muy cerca.\n___ libros de aquí son míos.",
+   "hintStatus": "andrad",
+   "vagueHint": "Puedes tocarlos sin moverte.\n___ libros de aquí son míos.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.011.0",
+   "ord": "ESTAS",
+   "godkanda": [
+    "ESTAS"
+   ],
+   "hint": "Señala las mesas que tienes muy cerca.\n___ mesas de aquí son nuevas.",
+   "hintStatus": "andrad",
+   "vagueHint": "Puedes tocarlas sin moverte.\n___ mesas de aquí son nuevas.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.012.0",
+   "ord": "ESE",
+   "godkanda": [
+    "ESE"
+   ],
+   "hint": "Señala el libro que tiene tu amigo al lado.\n___ libro que tienes es nuevo.",
+   "hintStatus": "andrad",
+   "vagueHint": "Tu amigo puede tocarlo, pero tú no.\n___ libro que tienes es nuevo.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.013.0",
+   "ord": "ESA",
+   "godkanda": [
+    "ESA"
+   ],
+   "hint": "Señala la bolsa que tiene tu amigo al lado.\n___ bolsa que tienes es nueva.",
+   "hintStatus": "andrad",
+   "vagueHint": "Tu amigo puede tocarla, pero tú no.\n___ bolsa que tienes es nueva.",
+   "vagueHintStatus": "andrad"
+  },
+  {
+   "entryId": "wordclass.20261101.es.determiner.014.0",
+   "ord": "AQUEL",
+   "godkanda": [
+    "AQUEL"
+   ],
+   "hint": "Señala el árbol que se ve a lo lejos.\n___ árbol de allá es alto.",
+   "hintStatus": "andrad",
+   "vagueHint": "Ni tú ni tu amigo podéis tocarlo.\n___ árbol de allá es alto.",
+   "vagueHintStatus": "andrad"
+  }
+ ],
+ "rattade": [
+  {
+   "id": "practice.es.article-masculine",
+   "ord": "el",
+   "falt": "hint",
+   "fore": [
+    "Pon delante de «libro» una palabra corta para ese libro conocido.\n___ libro está en la mesa.",
+    "Busca la palabra que acompaña a un libro que ya conocemos.\n___ libro está en la mesa."
+   ],
+   "efter": "Hablamos de un libro que ya conoces. ¿Qué palabra corta falta?\n___ libro está en la mesa.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "practice.es.article-masculine",
+   "ord": "el",
+   "falt": "vagueHint",
+   "fore": [
+    "No hablamos de cualquier libro, sino de uno conocido.\nYa conocemos este libro. ___ libro está abierto.",
+    "Sabemos qué libro queremos nombrar.\nYa conocemos este libro. ___ libro está abierto."
+   ],
+   "efter": "No es cualquier libro: sabemos cuál es.\nYa conocemos este libro. ___ libro está abierto.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "practice.es.article-feminine",
+   "ord": "la",
+   "falt": "hint",
+   "fore": [
+    "Pon delante de «casa» una palabra corta para esa casa conocida.\n___ casa es grande.",
+    "Busca qué palabra acompaña a una casa que ya conocemos.\n___ casa es grande."
+   ],
+   "efter": "Hablamos de una casa que ya conoces. ¿Qué palabra corta falta?\n___ casa es grande.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "practice.es.article-feminine",
+   "ord": "la",
+   "falt": "vagueHint",
+   "fore": [
+    "No hablamos de cualquier casa, sino de una conocida.\nYa conocemos esta casa. ___ casa tiene un jardín.",
+    "Sabemos qué casa queremos nombrar.\nYa conocemos esta casa. ___ casa tiene un jardín."
+   ],
+   "efter": "No es cualquier casa: sabemos cuál es.\nYa conocemos esta casa. ___ casa tiene un jardín.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "practice.es.agreement",
+   "ord": "roja",
+   "falt": "vagueHint",
+   "fore": [
+    "Piensa en una fresa madura y describe la casa con su color.\nLa casa tiene el color de una fresa madura: es ___. (rojo)",
+    "Elige la forma del color que queda bien con «casa».\nLa casa tiene el color de una fresa madura: es ___. (rojo)"
+   ],
+   "efter": "Piensa en una fresa madura.\nLa casa tiene el color de una fresa madura: es ___. (rojo)",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.adverb.002.0",
+   "ord": "AQUÍ",
+   "falt": "hint",
+   "fore": "en mi lugar\nEstoy ___.",
+   "efter": "En el lugar donde estoy yo.\nEstoy ___.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.adverb.002.0",
+   "ord": "AQUÍ",
+   "falt": "vagueHint",
+   "fore": [
+    "Ven al lugar donde estoy yo.\nEstoy ___.",
+    "Imagina que señalo el sitio en que estoy.\nEstoy ___."
+   ],
+   "efter": "siéntate junto a mí\nEstoy ___.",
+   "skal": "Spelets text är bättre och får stå kvar."
+  },
+  {
+   "id": "wordclass.20261101.es.adverb.004.0",
+   "ord": "AHORA",
+   "falt": "vagueHint",
+   "fore": [
+    "Ya ha sonado el timbre: es el momento de empezar.\nEmpezamos ___.",
+    "No esperamos más, empezamos en este instante.\nEmpezamos ___."
+   ],
+   "efter": "Ya ha sonado el timbre. ¡No esperamos más!\nEmpezamos ___.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.adverb.005.0",
+   "ord": "PRONTO",
+   "falt": "vagueHint",
+   "fore": [
+    "Ya vemos el autobús: falta poco para llegar.\nLlegaremos ___.",
+    "Queda muy poco tiempo de viaje.\nLlegaremos ___."
+   ],
+   "efter": "Ya vemos el colegio al final de la calle.\nLlegaremos ___.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.adverb.006.0",
+   "ord": "DESPUÉS",
+   "falt": "hint",
+   "fore": [
+    "En el momento que sigue a lo primero.\nPrimero comemos y ___ jugamos.",
+    "Una cosa sucede primero y la otra viene luego.\nPrimero comemos y ___ jugamos."
+   ],
+   "efter": "No ahora, sino más tarde.\nPrimero comemos y ___ jugamos.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.adverb.009.0",
+   "ord": "HOY",
+   "falt": "vagueHint",
+   "fore": [
+    "Mira la fecha que marca el calendario en este momento.\n___ es martes.",
+    "Es el día que estamos viviendo.\n___ es martes."
+   ],
+   "efter": "Mira la fecha que marca el calendario.\n___ es martes.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.preposition.001.0",
+   "ord": "ANTE",
+   "falt": "vagueHint",
+   "fore": [
+    "La gente está frente a quien habla.\nHabló ___ el público.",
+    "Imagina que quienes escuchan están delante.\nHabló ___ el público."
+   ],
+   "efter": "Todos miran al escenario y escuchan.\nHabló ___ el público.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.preposition.002.0",
+   "ord": "BAJO",
+   "falt": "hint",
+   "fore": [
+    "Más cerca del suelo que del tablero.\nEl gato está ___ la mesa.",
+    "El gato está entre el suelo y el tablero.\nEl gato está ___ la mesa."
+   ],
+   "efter": "El mueble está más alto que el gato.\nEl gato está ___ la mesa.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.preposition.002.0",
+   "ord": "BAJO",
+   "falt": "vagueHint",
+   "fore": [
+    "El tablero queda por encima del gato.\nEl gato está ___ la mesa.",
+    "El gato queda escondido en el espacio inferior a la mesa.\nEl gato está ___ la mesa."
+   ],
+   "efter": "Si te agachas, ves al gato.\nEl gato está ___ la mesa.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.000.0",
+   "ord": "EL",
+   "falt": "hint",
+   "fore": [
+    "Acompaña a «gato» cuando hablamos de uno conocido.\n___ gato duerme.",
+    "Sabemos qué gato queremos nombrar.\n___ gato duerme."
+   ],
+   "efter": "Hablamos de un gato que ya conoces. ¿Qué palabra corta falta?\n___ gato duerme.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.000.0",
+   "ord": "EL",
+   "falt": "vagueHint",
+   "fore": [
+    "No es cualquier gato: sabemos cuál es.\n___ gato duerme.",
+    "Pensamos en un gato que ya conocemos.\n___ gato duerme."
+   ],
+   "efter": "No es cualquier gato: sabemos cuál es.\n___ gato duerme.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.001.0",
+   "ord": "LA",
+   "falt": "hint",
+   "fore": [
+    "Acompaña a «gata» cuando hablamos de una conocida.\n___ gata duerme.",
+    "Sabemos qué gata queremos nombrar.\n___ gata duerme."
+   ],
+   "efter": "Hablamos de una gata que ya conoces. ¿Qué palabra corta falta?\n___ gata duerme.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.001.0",
+   "ord": "LA",
+   "falt": "vagueHint",
+   "fore": [
+    "No es cualquier gata: sabemos cuál es.\n___ gata duerme.",
+    "Pensamos en una gata que ya conocemos.\n___ gata duerme."
+   ],
+   "efter": "No es cualquier gata: sabemos cuál es.\n___ gata duerme.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.002.0",
+   "ord": "LOS",
+   "falt": "hint",
+   "fore": [
+    "Acompaña a «gatos» cuando sabemos cuáles son.\n___ gatos duermen.",
+    "Pon una palabra corta delante de esos gatos conocidos.\n___ gatos duermen."
+   ],
+   "efter": "Hablamos de varios gatos que ya conoces. ¿Qué palabra corta falta?\n___ gatos duermen.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.002.0",
+   "ord": "LOS",
+   "falt": "vagueHint",
+   "fore": [
+    "No son animales cualesquiera: reconocemos a todos.\n___ gatos duermen.",
+    "Sabemos qué grupo de gatos está durmiendo.\n___ gatos duermen."
+   ],
+   "efter": "Ya hemos visto antes esos gatos.\n___ gatos duermen.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.003.0",
+   "ord": "LAS",
+   "falt": "hint",
+   "fore": [
+    "Acompaña a «gatas» cuando sabemos cuáles son.\n___ gatas duermen.",
+    "Pon una palabra corta delante de esas gatas conocidas.\n___ gatas duermen."
+   ],
+   "efter": "Hablamos de varias gatas que ya conoces. ¿Qué palabra corta falta?\n___ gatas duermen.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.003.0",
+   "ord": "LAS",
+   "falt": "vagueHint",
+   "fore": [
+    "No son animales cualesquiera: reconocemos a todas.\n___ gatas duermen.",
+    "Sabemos qué grupo de gatas está durmiendo.\n___ gatas duermen."
+   ],
+   "efter": "Ya hemos visto antes esas gatas.\n___ gatas duermen.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.004.0",
+   "ord": "UN",
+   "falt": "hint",
+   "fore": [
+    "Veo solamente ese animal, pero no digo cuál.\nVeo ___ gato.",
+    "Acompaña a «gato» si no sabemos exactamente qué gato es.\nVeo ___ gato."
+   ],
+   "efter": "No digo qué gato es. ¿Qué palabra corta falta?\nVeo ___ gato.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.004.0",
+   "ord": "UN",
+   "falt": "vagueHint",
+   "fore": [
+    "No sé qué gato veo en ese momento.\nVeo ___ gato.",
+    "No importa cuál sea ese gato.\nVeo ___ gato."
+   ],
+   "efter": "Puede ser cualquier gato.\nVeo ___ gato.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.005.0",
+   "ord": "UNA",
+   "falt": "hint",
+   "fore": [
+    "Veo solamente ese animal, pero no digo cuál.\nVeo ___ gata.",
+    "Acompaña a «gata» si no sabemos exactamente qué gata es.\nVeo ___ gata."
+   ],
+   "efter": "No digo qué gata es. ¿Qué palabra corta falta?\nVeo ___ gata.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.005.0",
+   "ord": "UNA",
+   "falt": "vagueHint",
+   "fore": [
+    "No sé qué gata veo en ese momento.\nVeo ___ gata.",
+    "No importa cuál sea esa gata.\nVeo ___ gata."
+   ],
+   "efter": "Puede ser cualquier gata.\nVeo ___ gata.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.006.0",
+   "ord": "UNOS",
+   "falt": "hint",
+   "fore": [
+    "Veo varios, pero no digo cuáles.\nVeo ___ gatos.",
+    "Acompaña a «gatos» cuando no sabemos qué gatos son.\nVeo ___ gatos."
+   ],
+   "efter": "Son varios, pero no digo cuáles.\nVeo ___ gatos.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.006.0",
+   "ord": "UNOS",
+   "falt": "vagueHint",
+   "fore": [
+    "Veo varios y no importa cuáles sean.\nVeo ___ gatos.",
+    "No sabemos exactamente qué grupo de gatos veo.\nVeo ___ gatos."
+   ],
+   "efter": "Da igual qué gatos sean.\nVeo ___ gatos.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.007.0",
+   "ord": "UNAS",
+   "falt": "hint",
+   "fore": [
+    "Veo varias, pero no digo cuáles.\nVeo ___ gatas.",
+    "Acompaña a «gatas» cuando no sabemos qué gatas son.\nVeo ___ gatas."
+   ],
+   "efter": "Son varias, pero no digo cuáles.\nVeo ___ gatas.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.007.0",
+   "ord": "UNAS",
+   "falt": "vagueHint",
+   "fore": [
+    "Veo varias y no importa cuáles sean.\nVeo ___ gatas.",
+    "No sabemos exactamente qué grupo de gatas veo.\nVeo ___ gatas."
+   ],
+   "efter": "Da igual qué gatas sean.\nVeo ___ gatas.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.008.0",
+   "ord": "ESTE",
+   "falt": "hint",
+   "fore": [
+    "Señala un libro que está junto a ti.\n___ libro de aquí es mío.",
+    "Di cuál es el libro que tienes cerca.\n___ libro de aquí es mío."
+   ],
+   "efter": "Señala el libro que tienes muy cerca.\n___ libro de aquí es mío.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.008.0",
+   "ord": "ESTE",
+   "falt": "vagueHint",
+   "fore": [
+    "Imagina que tienes el libro en tu mano.\n___ libro de aquí es mío.",
+    "Puedes tocar el libro sin moverte.\n___ libro de aquí es mío."
+   ],
+   "efter": "Puedes tocarlo sin moverte.\n___ libro de aquí es mío.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.009.0",
+   "ord": "ESTA",
+   "falt": "hint",
+   "fore": [
+    "Señala una mesa que está junto a ti.\n___ mesa de aquí es nueva.",
+    "Di cuál es la mesa que tienes cerca.\n___ mesa de aquí es nueva."
+   ],
+   "efter": "Señala la mesa que tienes muy cerca.\n___ mesa de aquí es nueva.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.009.0",
+   "ord": "ESTA",
+   "falt": "vagueHint",
+   "fore": [
+    "Puedes tocar la mesa sin levantarte.\n___ mesa de aquí es nueva.",
+    "La mesa queda justo a tu lado.\n___ mesa de aquí es nueva."
+   ],
+   "efter": "Puedes tocarla sin moverte.\n___ mesa de aquí es nueva.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.010.0",
+   "ord": "ESTOS",
+   "falt": "hint",
+   "fore": [
+    "Señala varios libros que están junto a ti.\n___ libros de aquí son míos.",
+    "Di cuáles son los libros que tienes cerca.\n___ libros de aquí son míos."
+   ],
+   "efter": "Señala los libros que tienes muy cerca.\n___ libros de aquí son míos.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.010.0",
+   "ord": "ESTOS",
+   "falt": "vagueHint",
+   "fore": [
+    "Imagina que tienes los libros delante de ti.\n___ libros de aquí son míos.",
+    "Puedes tocar los libros sin moverte.\n___ libros de aquí son míos."
+   ],
+   "efter": "Puedes tocarlos sin moverte.\n___ libros de aquí son míos.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.011.0",
+   "ord": "ESTAS",
+   "falt": "hint",
+   "fore": [
+    "Señala varias mesas que están junto a ti.\n___ mesas de aquí son nuevas.",
+    "Di cuáles son las mesas que tienes cerca.\n___ mesas de aquí son nuevas."
+   ],
+   "efter": "Señala las mesas que tienes muy cerca.\n___ mesas de aquí son nuevas.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.011.0",
+   "ord": "ESTAS",
+   "falt": "vagueHint",
+   "fore": [
+    "Imagina que tienes varias mesas a tu lado.\n___ mesas de aquí son nuevas.",
+    "Puedes tocar las mesas sin caminar.\n___ mesas de aquí son nuevas."
+   ],
+   "efter": "Puedes tocarlas sin moverte.\n___ mesas de aquí son nuevas.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.012.0",
+   "ord": "ESE",
+   "falt": "hint",
+   "fore": [
+    "Señala un libro que está cerca de quien escucha.\n___ libro que tienes es nuevo.",
+    "Di cuál es el libro que tiene la otra persona.\n___ libro que tienes es nuevo."
+   ],
+   "efter": "Señala el libro que tiene tu amigo al lado.\n___ libro que tienes es nuevo.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.012.0",
+   "ord": "ESE",
+   "falt": "vagueHint",
+   "fore": [
+    "La otra persona tiene el libro, tú no.\n___ libro que tienes es nuevo.",
+    "Hablas del libro que alguien tiene en sus manos.\n___ libro que tienes es nuevo."
+   ],
+   "efter": "Tu amigo puede tocarlo, pero tú no.\n___ libro que tienes es nuevo.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.013.0",
+   "ord": "ESA",
+   "falt": "hint",
+   "fore": [
+    "Señala una bolsa que está cerca de quien escucha.\n___ bolsa que tienes es nueva.",
+    "Di cuál es la bolsa que tiene la otra persona.\n___ bolsa que tienes es nueva."
+   ],
+   "efter": "Señala la bolsa que tiene tu amigo al lado.\n___ bolsa que tienes es nueva.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.013.0",
+   "ord": "ESA",
+   "falt": "vagueHint",
+   "fore": [
+    "La otra persona tiene la bolsa, tú no.\n___ bolsa que tienes es nueva.",
+    "Hablas de la bolsa que alguien lleva en sus manos.\n___ bolsa que tienes es nueva."
+   ],
+   "efter": "Tu amigo puede tocarla, pero tú no.\n___ bolsa que tienes es nueva.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.014.0",
+   "ord": "AQUEL",
+   "falt": "hint",
+   "fore": [
+    "Señala un árbol que está lejos de todos.\n___ árbol de allá es alto.",
+    "Di cuál es el árbol que vemos a lo lejos.\n___ árbol de allá es alto."
+   ],
+   "efter": "Señala el árbol que se ve a lo lejos.\n___ árbol de allá es alto.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  },
+  {
+   "id": "wordclass.20261101.es.determiner.014.0",
+   "ord": "AQUEL",
+   "falt": "vagueHint",
+   "fore": [
+    "No podemos tocarlo: está a mucha distancia.\n___ árbol de allá es alto.",
+    "Para llegar al árbol habría que caminar bastante.\n___ árbol de allá es alto."
+   ],
+   "efter": "Ni tú ni tu amigo podéis tocarlo.\n___ árbol de allá es alto.",
+   "skal": "Enklare ord utan grammatikspråk. Säger något annat än den andra ledtråden."
+  }
+ ],
+ "underkanda": [
+  {
+   "id": "wordclass.20261101.es.preposition.018.0",
+   "ord": "MEDIANTE",
+   "skal": "MEDIANTE är ett vuxenord. Barn säger con una llave."
+  }
+ ],
+ "fraga": [
+  "RÁPIDAMENTE, DESPACIO, CUIDADOSAMENTE: deprisa, lentamente och con cuidado passar också. Räcker antalet bokstäver för att skilja dem åt?",
+  "TRAS och ANTE: säger barn på 7–9 år de orden, eller ska raderna bort?"
+ ],
+ "anmarkning": "För varje ledtråd är en av ChatGPT:s två varianter vald, eller en egen rad skriven. Meningen med luckan är alltid oförändrad. Status behall betyder att spelets text är kvar."
+}
