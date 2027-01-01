@@ -2182,8 +2182,9 @@ button[data-undo-glow="true"] > svg {
  .word-game-shell[data-size-mode="auto"] .sound-play-picture-replay { min-height:44px; }
 }
 
-/* Counting rounds share spare height before the focus and on both sides
-   of the question. Use the same base gap above the focus as inside the round. */
+/* Counting rounds share spare height equally: above the focus, above the
+   buttons and on both sides of the question, which is below the buttons
+   (owner's decision 1 January 2027). Same base gap above the focus as inside. */
 .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .game-content.game-content:has(> [data-sound-play][data-answer-kind="count"]) {
   row-gap: 0;
 }
@@ -2196,8 +2197,8 @@ button[data-undo-glow="true"] > svg {
 .word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="count"] > .sound-play-task {
   margin-block: auto;
 }
-[data-sound-play][data-answer-kind="count"] > .sound-play-compact-actions {
-  margin-bottom: var(--sound-play-gap);
+.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] [data-sound-play][data-answer-kind="count"] > .sound-play-compact-actions {
+  margin-block: auto 0;
 }
 [data-sound-play][data-answer-kind="count"] .sound-play-count-row + .sound-play-count-check {
   margin-block-start: 1.5rem;

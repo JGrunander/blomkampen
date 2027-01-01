@@ -124,7 +124,7 @@ export function getLangTag(language: GameLanguage): string {
 export async function speakText(
   text: string,
   language: GameLanguage,
-  options?: { /** The voice of the phone or computer, also when there is a recording. */ deviceVoice?: boolean; rate?: number; pitch?: number; volume?: number; /** The texts of the recordings, when they are not the text itself. */ recorded?: { text: string; language: string }[] }
+  options?: { /** The first recording names the category of the clue that follows. */ category?: boolean; /** The voice of the phone or computer, also when there is a recording. */ deviceVoice?: boolean; rate?: number; pitch?: number; volume?: number; /** The texts of the recordings, when they are not the text itself. */ recorded?: { text: string; language: string }[] }
 ): Promise<SpeechResult> {
   if (typeof window === "undefined") return "unavailable";
   text = text.normalize("NFC").trim();
@@ -138,7 +138,7 @@ export async function speakText(
   if (isAudioMuted()) return "cancelled";
 
   if (recording) {
-    const player = playRecordedSpeech(recording, options?.volume);
+    const player = playRecordedSpeech(recording, options?.volume, options?.category);
     const result = await new Promise<SpeechResult | "failed">(resolve => {
       const finish = (value: SpeechResult | "failed") => {
         if (finishActiveSpeech === stop) finishActiveSpeech = undefined;
