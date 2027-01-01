@@ -1,0 +1,1033 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B177-en",
+  "planPackage": "B177",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":46",
+  "producer": "ChatGPT",
+  "status": "draft-awaiting-Claude",
+  "activationApproved": false,
+  "base": "487ba46458d7afc78b3e211acb1a33de93d4a067",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B177-en-rad.json",
+    "blob": "d30e93c4c924631718fd5cf91109532c33c94662",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "c8a469918c968d87b779c06acced2add15d59057"
+  },
+  "source": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B177-en-rad.json",
+    "blob": "d30e93c4c924631718fd5cf91109532c33c94662"
+  },
+  "reviewSummary": {
+    "entries": 40,
+    "fields": 80,
+    "changedFields": 42,
+    "unchangedFields": 38,
+    "unchangedRows": [],
+    "reviewedConcepts": [
+      {
+        "entryId": "legacy.en.0644",
+        "ord": "FURTHERMORE",
+        "decision": "andrad",
+        "reason": "Skiljer synonym från användning.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared-game.butterfly.en",
+        "ord": "BUTTERFLY",
+        "decision": "andrad",
+        "reason": "Livscykel utan wings.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "subject.home.garage-door.en",
+        "ord": "GARAGE DOOR",
+        "decision": "andrad",
+        "reason": "Användning utan lift.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "subject.home.deck.en",
+        "ord": "DECKING",
+        "decision": "andrad",
+        "reason": "Miljö utan boards.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "subject.home.yard.en",
+        "ord": "YARD",
+        "decision": "andrad",
+        "reason": "Exempel utan house.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "subject.clothing.cuffs.en",
+        "ord": "CUFFS",
+        "decision": "andrad",
+        "reason": "Användning utan shirt.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.school.colored-pencils.en",
+        "ord": "COLOURING PENCILS",
+        "decision": "andrad",
+        "reason": "Användning utan färgexemplen.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.school.arithmetic-problem.en",
+        "ord": "MATHS PROBLEM",
+        "decision": "andrad",
+        "reason": "Konkret räkneexempel utan work.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.school.vocabulary.en",
+        "ord": "VOCABULARY WORDS",
+        "decision": "andrad",
+        "reason": "Konkret exempel utan language.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.school.drawing-compass.en",
+        "ord": "DRAWING COMPASS",
+        "decision": "andrad",
+        "reason": "Beskriver rörelsen utan circles.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.next.0474.en",
+        "ord": "FLOORBALL",
+        "decision": "andrad",
+        "reason": "Rätt utrustning och skild jämförelse.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.next.0490.en",
+        "ord": "HOCKEY",
+        "decision": "andrad",
+        "reason": "Skild sportdetalj utan curved eller grass.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.next.0304.en",
+        "ord": "MATERNAL UNCLE",
+        "decision": "andrad",
+        "reason": "Skild släktrelation; mum är brittiskt.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.next.0305.en",
+        "ord": "MATERNAL AUNT",
+        "decision": "andrad",
+        "reason": "Skild släktrelation; mum är brittiskt.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.next.0332.en",
+        "ord": "SWEDISH CHRISTMAS BUFFET",
+        "decision": "andrad",
+        "reason": "Mat och plats utan choose eller guests.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.extra.volleyball.en",
+        "ord": "VOLLEYBALL",
+        "decision": "andrad",
+        "reason": "Spelets mål utan hands eller arms.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.extra.slava-table.en",
+        "ord": "SLAVA FEAST TABLE",
+        "decision": "andrad",
+        "reason": "Skild tradition; kontrollera exakt motiv.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.extra.roast-meat.en",
+        "ord": "ROAST MEAT",
+        "decision": "andrad",
+        "reason": "Servering utan oven eller piece.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.extra.ivan-day.en",
+        "ord": "IVANJDAN",
+        "decision": "andrad",
+        "reason": "Tid och tradition utan flowers eller Serbian.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.next.0453.en",
+        "ord": "TROLL MOTHER",
+        "decision": "andrad",
+        "reason": "Skild sångdetalj; kontrollera översättningen.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.next.0457.en",
+        "ord": "PASTRY CHEF",
+        "decision": "andrad",
+        "reason": "Yrkesmiljö utan cakes.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.schoolbag.en",
+        "ord": "SCHOOL BAG",
+        "decision": "andrad",
+        "reason": "Användning utan books.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.potato-gratin.en",
+        "ord": "POTATO GRATIN",
+        "decision": "andrad",
+        "reason": "Utseende och servering utan cream.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.tomato-soup.en",
+        "ord": "TOMATO SOUP",
+        "decision": "andrad",
+        "reason": "Skild servering utan bowl.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.sun-protection.en",
+        "ord": "SUN PROTECTION",
+        "decision": "andrad",
+        "reason": "Konkret skydd utan hats.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.water-pistol.en",
+        "ord": "WATER PISTOL",
+        "decision": "andrad",
+        "reason": "Användning utan friends.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.advent-calendar.en",
+        "ord": "ADVENT CALENDAR",
+        "decision": "andrad",
+        "reason": "Skilt exempel utan each.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.bus-stop.en",
+        "ord": "BUS STOP",
+        "decision": "andrad",
+        "reason": "Skylt utan ride.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.post-office.en",
+        "ord": "POST OFFICE",
+        "decision": "andrad",
+        "reason": "Skild användning utan parcels.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.real-estate.en",
+        "ord": "REAL ESTATE",
+        "decision": "andrad",
+        "reason": "Exempel utan land.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.prime-minister.en",
+        "ord": "PRIME MINISTER",
+        "decision": "andrad",
+        "reason": "Konkret roll utan team.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.peanut-butter.en",
+        "ord": "PEANUT BUTTER",
+        "decision": "andrad",
+        "reason": "Användning utan spread.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.six-pack.en",
+        "ord": "SIX-PACK",
+        "decision": "andrad",
+        "reason": "Separata egenskaper utan svarsdelen six eller pack.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.ice-cold.en",
+        "ord": "ICE-COLD",
+        "decision": "andrad",
+        "reason": "Skild situation utan freezing eller freezer.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.famous.en",
+        "ord": "WELL-KNOWN",
+        "decision": "andrad",
+        "reason": "Exempel utan heard.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.self-esteem.en",
+        "ord": "SELF-ESTEEM",
+        "decision": "andrad",
+        "reason": "Konkret exempel utan matter eller much.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.runner-up.en",
+        "ord": "RUNNER-UP",
+        "decision": "andrad",
+        "reason": "Placering utan winner.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.long-term.en",
+        "ord": "LONG-TERM",
+        "decision": "andrad",
+        "reason": "Tidsexempel utan years.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.heartbreak.en",
+        "ord": "HEARTBREAK",
+        "decision": "andrad",
+        "reason": "Situation utan love eller break.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "shared.expression.furthermore.en",
+        "ord": "FURTHERMORE",
+        "decision": "andrad",
+        "reason": "Funktion utan reason; dubblett av målord i underlaget markerad.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      }
+    ],
+    "reviewedFieldsAndMeaning": "Samtliga rader individuellt bedömda. Previous exakt ur NAV. Redaktionell main-text och svenska motsvarigheter ej jämförda.",
+    "qualityNotes": [
+      "FURTHERMORE finns två gånger med olika entryId i underlaget; båda är granskade, men Claude behöver kontrollera dubbletten. MATERNAL UNCLE och MATERNAL AUNT har inga vardagliga specifika motsvarigheter utöver uncle/aunt. SLAVA FEAST TABLE, IVANJDAN, TROLL MOTHER och SWEDISH CHRISTMAS BUFFET behöver kultur- och översättningsgranskning. Skilj HOCKEY från FLOORBALL och kontrollera vaga ledtrådar för YARD, VOLLEYBALL, RUNNER-UP. Blindtest återstår."
+    ]
+  },
+  "changes": [
+    {
+      "contentId": "legacy.en.0644:vagueHint",
+      "entryId": "legacy.en.0644",
+      "conceptId": "legacy.en.0644",
+      "displayWord": "FURTHERMORE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You have said one reason, now you want to add another.",
+      "next": "It means the same as 'in addition' and often starts a sentence.",
+      "reason": "Skiljer synonym från användning.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared-game.butterfly.en:vagueHint",
+      "entryId": "shared-game.butterfly.en",
+      "conceptId": "shared-game.butterfly.en",
+      "displayWord": "BUTTERFLY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Before it grew wings, it crawled around eating leaves.",
+      "next": "It starts life as a caterpillar that eats leaves.",
+      "reason": "Livscykel utan wings.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "subject.home.garage-door.en:vagueHint",
+      "entryId": "subject.home.garage-door.en",
+      "conceptId": "subject.home.garage-door.en",
+      "displayWord": "GARAGE DOOR",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You may press a button to lift it before driving away.",
+      "next": "You may press a button to open it before driving away.",
+      "reason": "Användning utan lift.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "subject.home.deck.en:vagueHint",
+      "entryId": "subject.home.deck.en",
+      "conceptId": "subject.home.deck.en",
+      "displayWord": "DECKING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Your garden chair stands on boards with small gaps between them.",
+      "next": "Rain can drip through the narrow gaps beneath your garden chair.",
+      "reason": "Miljö utan boards.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "subject.home.yard.en:vagueHint",
+      "entryId": "subject.home.yard.en",
+      "conceptId": "subject.home.yard.en",
+      "displayWord": "YARD",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A ball might roll between the house and the fence.",
+      "next": "A ball might roll across this space towards the fence.",
+      "reason": "Exempel utan house.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "subject.clothing.cuffs.en:vagueHint",
+      "entryId": "subject.clothing.cuffs.en",
+      "conceptId": "subject.clothing.cuffs.en",
+      "displayWord": "CUFFS",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "On a smart shirt, small special buttons can hold these together.",
+      "next": "Small special buttons can hold these together at your wrists.",
+      "reason": "Användning utan shirt.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.school.colored-pencils.en:vagueHint",
+      "entryId": "shared.school.colored-pencils.en",
+      "conceptId": "shared.school.colored-pencils.en",
+      "displayWord": "COLOURING PENCILS",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "When you sharpen them, red, blue or green bits may fall off.",
+      "next": "When you sharpen them, tiny bits of coloured wood may fall off.",
+      "reason": "Användning utan färgexemplen.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.school.arithmetic-problem.en:vagueHint",
+      "entryId": "shared.school.arithmetic-problem.en",
+      "conceptId": "shared.school.arithmetic-problem.en",
+      "displayWord": "MATHS PROBLEM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You may have to work out how many apples are left after eating two.",
+      "next": "It might ask how many apples remain after you eat two of them.",
+      "reason": "Konkret räkneexempel utan work.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.school.vocabulary.en:vagueHint",
+      "entryId": "shared.school.vocabulary.en",
+      "conceptId": "shared.school.vocabulary.en",
+      "displayWord": "VOCABULARY WORDS",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "On little cards, one language is on the front and another on the back.",
+      "next": "A little card might show 'chien' on one side and 'dog' on the other.",
+      "reason": "Konkret exempel utan language.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.school.drawing-compass.en:vagueHint",
+      "entryId": "shared.school.drawing-compass.en",
+      "conceptId": "shared.school.drawing-compass.en",
+      "displayWord": "DRAWING COMPASS",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "One point stays still, and the other moves around it to make a circle.",
+      "next": "One point stays still while the pencil at the other end moves around it.",
+      "reason": "Beskriver rörelsen utan circles.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.next.0474.en:hint",
+      "entryId": "shared.next.0474.en",
+      "conceptId": "shared.next.0474.en",
+      "displayWord": "FLOORBALL",
+      "language": "en",
+      "clueType": "easy",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "An indoor team sport using sticks and a hollow plastic object with holes.",
+      "next": "An indoor team sport played with sticks and a hollow ball with holes.",
+      "reason": "Rätt utrustning och skild jämförelse.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.next.0474.en:vagueHint",
+      "entryId": "shared.next.0474.en",
+      "conceptId": "shared.next.0474.en",
+      "displayWord": "FLOORBALL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Unlike ice hockey, you wear indoor shoes and carry a light stick.",
+      "next": "Unlike ice hockey, you play on a dry court without skates.",
+      "reason": "Rätt utrustning och skild jämförelse.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.next.0490.en:vagueHint",
+      "entryId": "shared.next.0490.en",
+      "conceptId": "shared.next.0490.en",
+      "displayWord": "HOCKEY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You wear pads on your legs and use a curved stick on grass.",
+      "next": "Players often wear shin pads and try to score between goalposts.",
+      "reason": "Skild sportdetalj utan curved eller grass.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.next.0304.en:vagueHint",
+      "entryId": "shared.next.0304.en",
+      "conceptId": "shared.next.0304.en",
+      "displayWord": "MATERNAL UNCLE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "His mother is also your mother's mother.",
+      "next": "Your grandmother on your mum's side is his mum too.",
+      "reason": "Skild släktrelation; mum är brittiskt.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.next.0305.en:vagueHint",
+      "entryId": "shared.next.0305.en",
+      "conceptId": "shared.next.0305.en",
+      "displayWord": "MATERNAL AUNT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Her mother is also your mother's mother.",
+      "next": "Your grandmother on your mum's side is her mum too.",
+      "reason": "Skild släktrelation; mum är brittiskt.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.next.0332.en:vagueHint",
+      "entryId": "shared.next.0332.en",
+      "conceptId": "shared.next.0332.en",
+      "displayWord": "SWEDISH CHRISTMAS BUFFET",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Guests can choose from herring, meatballs and potatoes.",
+      "next": "In Sweden, herring and meatballs are often served at this festive meal.",
+      "reason": "Mat och plats utan choose eller guests.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.extra.volleyball.en:vagueHint",
+      "entryId": "shared.extra.volleyball.en",
+      "conceptId": "shared.extra.volleyball.en",
+      "displayWord": "VOLLEYBALL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A team may use three touches with hands or arms before returning it.",
+      "next": "Players try to stop the ball touching the ground on their side.",
+      "reason": "Spelets mål utan hands eller arms.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.extra.slava-table.en:vagueHint",
+      "entryId": "shared.extra.slava-table.en",
+      "conceptId": "shared.extra.slava-table.en",
+      "displayWord": "SLAVA FEAST TABLE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The family gathers around bread and a lit candle once a year.",
+      "next": "A loaf of bread and a lit candle are important parts of this celebration.",
+      "reason": "Skild tradition; kontrollera exakt motiv.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.extra.roast-meat.en:vagueHint",
+      "entryId": "shared.extra.roast-meat.en",
+      "conceptId": "shared.extra.roast-meat.en",
+      "displayWord": "ROAST MEAT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A large piece is cut into slices after cooking in the oven.",
+      "next": "It is often served in slices with gravy and vegetables.",
+      "reason": "Servering utan oven eller piece.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.extra.ivan-day.en:vagueHint",
+      "entryId": "shared.extra.ivan-day.en",
+      "conceptId": "shared.extra.ivan-day.en",
+      "displayWord": "IVANJDAN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "In July, families in Serbia may hang flowers on their front door.",
+      "next": "In July, wreaths may be hung on front doors to mark this celebration.",
+      "reason": "Tid och tradition utan flowers eller Serbian.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.next.0453.en:vagueHint",
+      "entryId": "shared.next.0453.en",
+      "conceptId": "shared.next.0453.en",
+      "displayWord": "TROLL MOTHER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "She has eleven little ones to tuck in at night.",
+      "next": "She ties their tails together in a Swedish lullaby.",
+      "reason": "Skild sångdetalj; kontrollera översättningen.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.next.0457.en:vagueHint",
+      "entryId": "shared.next.0457.en",
+      "conceptId": "shared.next.0457.en",
+      "displayWord": "PASTRY CHEF",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The shop window may be full of beautiful cakes and buns.",
+      "next": "This person may fill a shop window with beautiful tarts and buns.",
+      "reason": "Yrkesmiljö utan cakes.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.schoolbag.en:vagueHint",
+      "entryId": "shared.expression.schoolbag.en",
+      "conceptId": "shared.expression.schoolbag.en",
+      "displayWord": "SCHOOL BAG",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "It feels heavier on the way home with several exercise books inside.",
+      "next": "You may wear it on your back on the way to lessons.",
+      "reason": "Användning utan books.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.potato-gratin.en:vagueHint",
+      "entryId": "shared.expression.potato-gratin.en",
+      "conceptId": "shared.expression.potato-gratin.en",
+      "displayWord": "POTATO GRATIN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The top turns golden as the cream bubbles in the oven.",
+      "next": "Its golden top hides soft layers, often served beside meat.",
+      "reason": "Utseende och servering utan cream.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.tomato-soup.en:vagueHint",
+      "entryId": "shared.expression.tomato-soup.en",
+      "conceptId": "shared.expression.tomato-soup.en",
+      "displayWord": "TOMATO SOUP",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A warm bowl of it goes well with a toasted cheese sandwich.",
+      "next": "It goes well with a toasted cheese sandwich on a chilly day.",
+      "reason": "Skild servering utan bowl.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.sun-protection.en:vagueHint",
+      "entryId": "shared.expression.sun-protection.en",
+      "conceptId": "shared.expression.sun-protection.en",
+      "displayWord": "SUN PROTECTION",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "At the beach you may wear hats and sit under a big umbrella.",
+      "next": "At the beach, you may sit under a big umbrella for this.",
+      "reason": "Konkret skydd utan hats.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.water-pistol.en:vagueHint",
+      "entryId": "shared.expression.water-pistol.en",
+      "conceptId": "shared.expression.water-pistol.en",
+      "displayWord": "WATER PISTOL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You can make your friend very wet with it on a hot day.",
+      "next": "On a hot day, you can make someone very wet with it.",
+      "reason": "Användning utan friends.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.advent-calendar.en:vagueHint",
+      "entryId": "shared.expression.advent-calendar.en",
+      "conceptId": "shared.expression.advent-calendar.en",
+      "displayWord": "ADVENT CALENDAR",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A little door may hide a picture or surprise each December day.",
+      "next": "In December, a small chocolate or picture might be hidden behind a flap.",
+      "reason": "Skilt exempel utan each.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.bus-stop.en:vagueHint",
+      "entryId": "shared.expression.bus-stop.en",
+      "conceptId": "shared.expression.bus-stop.en",
+      "displayWord": "BUS STOP",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A sign tells you when your ride will come.",
+      "next": "A sign beside it may show the times of the next departures.",
+      "reason": "Skylt utan ride.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.post-office.en:vagueHint",
+      "entryId": "shared.expression.post-office.en",
+      "conceptId": "shared.expression.post-office.en",
+      "displayWord": "POST OFFICE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Someone can weigh your parcel here before it is sent away.",
+      "next": "You can buy stamps here to stick on envelopes.",
+      "reason": "Skild användning utan parcels.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.real-estate.en:vagueHint",
+      "entryId": "shared.expression.real-estate.en",
+      "conceptId": "shared.expression.real-estate.en",
+      "displayWord": "REAL ESTATE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "When you buy it, you may get a house and the land around it.",
+      "next": "A flat, a shop or an empty field can all be examples.",
+      "reason": "Exempel utan land.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.prime-minister.en:vagueHint",
+      "entryId": "shared.expression.prime-minister.en",
+      "conceptId": "shared.expression.prime-minister.en",
+      "displayWord": "PRIME MINISTER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "After people vote, this person may pick the team to run the country.",
+      "next": "After an election, this person may choose who joins the government.",
+      "reason": "Konkret roll utan team.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.peanut-butter.en:vagueHint",
+      "entryId": "shared.expression.peanut-butter.en",
+      "conceptId": "shared.expression.peanut-butter.en",
+      "displayWord": "PEANUT BUTTER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Spread it on toast; it can be smooth or have crunchy bits.",
+      "next": "Put it on toast; it can be smooth or have crunchy bits.",
+      "reason": "Användning utan spread.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.six-pack.en:hint",
+      "entryId": "shared.expression.six-pack.en",
+      "conceptId": "shared.expression.six-pack.en",
+      "displayWord": "SIX-PACK",
+      "language": "en",
+      "clueType": "easy",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Three pairs of cans or bottles sold together as one group.",
+      "next": "A group of half a dozen cans or bottles sold together.",
+      "reason": "Separata egenskaper utan svarsdelen six eller pack.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.six-pack.en:vagueHint",
+      "entryId": "shared.expression.six-pack.en",
+      "conceptId": "shared.expression.six-pack.en",
+      "displayWord": "SIX-PACK",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Three pairs of small bottles are sold together.",
+      "next": "A cardboard holder might carry them in two neat rows.",
+      "reason": "Separata egenskaper utan svarsdelen six eller pack.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.ice-cold.en:vagueHint",
+      "entryId": "shared.expression.ice-cold.en",
+      "conceptId": "shared.expression.ice-cold.en",
+      "displayWord": "ICE-COLD",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The glass came out of the freezer and you want to let go.",
+      "next": "You might shiver if you put your fingers in a mountain stream.",
+      "reason": "Skild situation utan freezing eller freezer.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.famous.en:vagueHint",
+      "entryId": "shared.expression.famous.en",
+      "conceptId": "shared.expression.famous.en",
+      "displayWord": "WELL-KNOWN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "When the name is called out, lots of people have heard it before.",
+      "next": "A famous singer or a popular story can be described this way.",
+      "reason": "Exempel utan heard.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.self-esteem.en:vagueHint",
+      "entryId": "shared.expression.self-esteem.en",
+      "conceptId": "shared.expression.self-esteem.en",
+      "displayWord": "SELF-ESTEEM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You lose a match but remember you matter just as much.",
+      "next": "After losing a match, you can still feel proud of who you are.",
+      "reason": "Konkret exempel utan matter eller much.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.runner-up.en:vagueHint",
+      "entryId": "shared.expression.runner-up.en",
+      "conceptId": "shared.expression.runner-up.en",
+      "displayWord": "RUNNER-UP",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Only the winner stands higher when prizes are given out.",
+      "next": "This person usually stands on the second step of the podium.",
+      "reason": "Placering utan winner.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.long-term.en:vagueHint",
+      "entryId": "shared.expression.long-term.en",
+      "conceptId": "shared.expression.long-term.en",
+      "displayWord": "LONG-TERM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You make a plan today for what will happen in many years.",
+      "next": "A project that lasts from childhood into adulthood could be described this way.",
+      "reason": "Tidsexempel utan years.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.heartbreak.en:vagueHint",
+      "entryId": "shared.expression.heartbreak.en",
+      "conceptId": "shared.expression.heartbreak.en",
+      "displayWord": "HEARTBREAK",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "When someone you love does not feel the same, it can hurt inside.",
+      "next": "You might feel this after a relationship ends and you miss someone.",
+      "reason": "Situation utan love eller break.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    },
+    {
+      "contentId": "shared.expression.furthermore.en:vagueHint",
+      "entryId": "shared.expression.furthermore.en",
+      "conceptId": "shared.expression.furthermore.en",
+      "displayWord": "FURTHERMORE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Here is one reason. ___, there is another.",
+      "next": "The word can link two sentences and means 'in addition'.",
+      "reason": "Funktion utan reason; dubblett av målord i underlaget markerad.",
+      "sourcePath": "docs/blomkampen/paket/B177-en-rad.json",
+      "sourceBlob": "d30e93c4c924631718fd5cf91109532c33c94662"
+    }
+  ]
+}
