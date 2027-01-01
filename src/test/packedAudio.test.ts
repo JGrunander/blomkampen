@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { playRecordedSpeech } from "@/utils/privateAudio";
+import { PART_PAUSE, playRecordedSpeech, withoutTail } from "@/utils/privateAudio";
 
 type Player = { src: string; loop: boolean; onended: (() => void) | null; onerror: (() => void) | null; pause: ReturnType<typeof vi.fn> };
 let players: Player[] = [], plays: string[] = [], blobs: Blob[] = [], play: () => Promise<void> = async () => {};
@@ -48,4 +48,21 @@ it("is not disturbed when the recording interrupts the silence", async () => {
 it("stays silent when it is stopped before the file has come", async () => {
   vi.stubGlobal("fetch", file("ljudfil")); const { stop } = playRecordedSpeech([name() + "#0-4"]); stop(); await settle();
   expect(plays).toHaveLength(1); expect(players[0].pause).toHaveBeenCalledOnce(); expect(blobs).toHaveLength(0);
+});
+it("halves the pause between a category and its clue, and only that one", async () => {
+  const url = name(), fetcher = file("k".repeat(20000) + "l".repeat(20000) + "m".repeat(20000)); vi.stubGlobal("fetch", fetcher);
+  const urls = [url + "#0-20000", url + "#20000-40000", url + "#40000-60000"], spy = vi.spyOn(globalThis, "setTimeout");
+  const waits = () => spy.mock.calls.map(call => call[1]);
+  const { stop } = playRecordedSpeech(urls, 1, true); await settle();
+  // 18 frames of silence at the end of the category are left out.
+  expect(blobs[0].size).toBe(20000 - 18 * 288);
+  spy.mockClear(); players[0].onended?.(); expect(waits()).toEqual([0]); await settle();
+  expect(blobs[1].size).toBe(20000);
+  spy.mockClear(); players[0].onended?.(); expect(waits()).toEqual([PART_PAUSE]); stop();
+  // A question and its word in Språklekar keep their pause and every byte.
+  playRecordedSpeech(urls); await settle(); expect(blobs.at(-1)!.size).toBe(20000);
+  spy.mockClear(); players[1].onended?.(); expect(waits()).toEqual([PART_PAUSE]); spy.mockRestore();
+});
+it("never cuts into a very short recording", () => {
+  expect(withoutTail(5000, false)).toBe(5000); expect(withoutTail(20000, true)).toBe(20000 - 6 * 288);
 });

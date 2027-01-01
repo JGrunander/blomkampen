@@ -114,6 +114,7 @@ const HintCard = ({
     const textToRead = categoryLabel ? `${categoryLabel}. ${hint}` : hint;
     // The recordings are one for the category and one for each part of the clue; the device voice reads the text itself.
     if (speechLanguage === "sv" || speechLanguage === "en") speakText(textToRead, speechLanguage, {
+      category: Boolean(categoryLabel),
       recorded: [...(categoryLabel ? [{ text: categoryLabel, language: speechLanguage }] : []), ...spokenClueParts(hint, speechLanguage, language)],
     });
     else speakText(textToRead, speechLanguage);
