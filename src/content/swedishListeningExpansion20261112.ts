@@ -1670,7 +1670,7 @@ export const additionalSwedishSyllables: readonly (readonly [string, number, str
   // Reviewed source soundplay.sv.syllables.candidate.070
   ["simma",2,"sim|ma"],
   // Reviewed source soundplay.sv.syllables.candidate.071
-  ["brygga",2,"bryg|ga"],
+  ["bygga",2,"byg|ga"],
   // Reviewed source soundplay.sv.syllables.candidate.072
   ["lördagar",3,"lör|da|gar"],
   // Reviewed source soundplay.sv.syllables.candidate.073
