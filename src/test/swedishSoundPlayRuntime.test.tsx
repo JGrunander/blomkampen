@@ -7,6 +7,7 @@ import { replayLabelForSoundRound } from "../content/soundPlayQuestionCopy";
 import { playableSoundRounds } from "../content/playableSoundRounds";
 import type { ContentLanguage } from "../content/validation";
 import type { PracticeMode } from "../content/swedishListeningPath";
+import { exactAudioStatus, visibleAudioFailure } from "./soundChallengeUiTestSupport";
 
 function hear(language:ContentLanguage="sv", mode:PracticeMode="listen") {
   const first = playableSoundRounds(language, mode)[0];
@@ -122,7 +123,9 @@ it.each(challengeLanguages)("shows the local oral voice failure for %s", async l
   vi.mocked(speakText).mockResolvedValue("unavailable");
   render(<SwedishSoundPlay language={language} trainingMode="removePart" />);
   const label = hear(language,"removePart");
-  await waitFor(() => expectVoiceIssue(soundChallengeVoiceCopy[language].failed, label));
+  const visible = visibleAudioFailure[language];
+  if (!visible) { await waitFor(() => expectVoiceIssue(soundChallengeVoiceCopy[language].failed, label)); return; }
+  await waitFor(() => expect(exactAudioStatus(screen.getAllByRole("status"), visible)?.className).toBe("sound-play-audio-failure"));
 });
 
   

@@ -1,4 +1,4 @@
-import { challengeReplayName, challengeAudioStatus } from "./soundChallengeUiTestSupport";
+import { challengeReplayName, challengeAudioStatus, challengeFailureStatus, exactAudioStatus } from "./soundChallengeUiTestSupport";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
@@ -32,7 +32,7 @@ describe("Bornholmslek: a late question-voice result must not outlive mute", () 
   for (const language of locales) for (const trainingMode of challenges) {
     it(`${language}/${trainingMode}: ignores a late unavailable voice after global mute without an event`, async () => {
       let finish!: (result: SpeechResult) => void;
-      const { getByRole, queryByText } = render(
+      const { getByRole, queryAllByRole } = render(
         <SwedishSoundPlay language={language} trainingMode={trainingMode} />
       );
       await act(async () => { await Promise.resolve(); });
@@ -46,12 +46,12 @@ describe("Bornholmslek: a late question-voice result must not outlive mute", () 
       // The shared mute flag can change before the custom event reaches this component.
       vi.mocked(isAudioMuted).mockReturnValue(true);
       await act(async () => { finish("unavailable"); await Promise.resolve(); });
-      expect(queryByText(challengeAudioStatus(language, trainingMode, soundChallengeVoiceCopy[language].failed))).toBeNull();
+      expect(exactAudioStatus(queryAllByRole("status"), challengeFailureStatus(language, trainingMode))).toBeNull();
     });
 
     it(`${language}/${trainingMode}: ignores a late rejected voice after global mute without an event`, async () => {
       let fail!: (reason?: unknown) => void;
-      const { getByRole, queryByText } = render(
+      const { getByRole, queryAllByRole } = render(
         <SwedishSoundPlay language={language} trainingMode={trainingMode} />
       );
       await act(async () => { await Promise.resolve(); });
@@ -63,22 +63,22 @@ describe("Bornholmslek: a late question-voice result must not outlive mute", () 
       expect(speakText).toHaveBeenCalledTimes(1);
       vi.mocked(isAudioMuted).mockReturnValue(true);
       await act(async () => { fail(new Error("Voice became unavailable")); await Promise.resolve(); });
-      expect(queryByText(challengeAudioStatus(language, trainingMode, soundChallengeVoiceCopy[language].failed))).toBeNull();
+      expect(exactAudioStatus(queryAllByRole("status"), challengeFailureStatus(language, trainingMode))).toBeNull();
     });
   }
 
   it("clears an obsolete voice-error message when the shared mute event arrives", async () => {
-    const { getByRole, queryByText } = render(
+    const { getByRole, queryAllByRole } = render(
       <SwedishSoundPlay language="sv" trainingMode="oddOnset" />
     );
     await act(async () => { await Promise.resolve(); });
     vi.mocked(speakText).mockClear();
     vi.mocked(speakText).mockResolvedValueOnce("unavailable");
     fireEvent.click(getByRole("button", { name: challengeReplayName("sv", "oddOnset") }));
-    await waitFor(() => expect(queryByText(challengeAudioStatus("sv", "oddOnset", soundChallengeVoiceCopy.sv.failed))).not.toBeNull());
+    await waitFor(() => expect(exactAudioStatus(queryAllByRole("status"), challengeFailureStatus("sv", "oddOnset"))).not.toBeNull());
     vi.mocked(isAudioMuted).mockReturnValue(true);
     act(() => { window.dispatchEvent(new Event("blomkampen:audio-muted")); });
-    expect(queryByText(challengeAudioStatus("sv", "oddOnset", soundChallengeVoiceCopy.sv.failed))).toBeNull();
+    expect(exactAudioStatus(queryAllByRole("status"), challengeFailureStatus("sv", "oddOnset"))).toBeNull();
   });
 
   it("keeps the helpful muted instruction on an explicit replay request", () => {
