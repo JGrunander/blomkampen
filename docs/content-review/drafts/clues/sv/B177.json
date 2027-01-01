@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B177-sv",
+  "planPackage": "B177",
+  "category": "clues",
+  "language": "sv",
+  "mode": "alla-ord",
+  "owner": ":46",
+  "producer": "ChatGPT",
+  "status": "draft-awaiting-Claude",
+  "activationApproved": false,
+  "base": "487ba46458d7afc78b3e211acb1a33de93d4a067",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B177-sv-rad.json",
+    "blob": "e47067d7d6c9d9264c5183126a3ccd290d0694de",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "162f90a315e66e7a6c4d19e5e880c6a6f467f3a1"
+  },
+  "source": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B177-sv-rad.json",
+    "blob": "e47067d7d6c9d9264c5183126a3ccd290d0694de"
+  },
+  "reviewSummary": {
+    "entries": 40,
+    "fields": 80,
+    "changedFields": 40,
+    "unchangedFields": 40,
+    "unchangedRows": [
+      {
+        "entryId": "pop.char.mufasa.sv",
+        "reason": "Skriptet markerar lejonkungen trots att ordet bara står i lätt. Familjeband och egenskaper är olika ledtrådar."
+      }
+    ],
+    "reviewedFieldsAndMeaning": "Samtliga rader individuellt bedömda. Previous exakt ur NAV. Redaktionell main-text ej jämförd.",
+    "qualityNotes": [
+      "Geografiska namn är svårare för målgruppen. Kontrollera särskilt BISSAU, BANJUL, RABAT, PRETORIA och de två SAN MARINO-raderna; land och stad har olika entryId. Geografiska fakta utgår från underlaget och har inte kontrollerats oberoende. MUFASA behålls eftersom skriptet markerat en falsk träff. Blindtest och engelska motsvarigheter återstår."
+    ]
+  },
+  "reviewedConcepts": [
+    {
+      "entryId": "shared.expression.prime-minister.sv",
+      "displayWord": "STATSMINISTER",
+      "conceptId": "shared.expression.prime-minister.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger en konkret uppgift efter valet utan att upprepa Sverige."
+    },
+    {
+      "entryId": "shared.expression.peanut-butter.sv",
+      "displayWord": "JORDNÖTSSMÖR",
+      "conceptId": "shared.expression.peanut-butter.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger två varianter utan att upprepa rostat."
+    },
+    {
+      "entryId": "shared.expression.ice-cold.sv",
+      "displayWord": "ISKALL",
+      "conceptId": "shared.expression.ice-cold.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger känslan utan att upprepa frysen."
+    },
+    {
+      "entryId": "shared.expression.runner-up.sv",
+      "displayWord": "ANDRAPLACERAD",
+      "conceptId": "shared.expression.runner-up.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger medaljen utan att upprepa vinnaren."
+    },
+    {
+      "entryId": "shared.expression.long-term.sv",
+      "displayWord": "LÅNGSIKTIG",
+      "conceptId": "shared.expression.long-term.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger ett konkret exempel utan upprepad planering."
+    },
+    {
+      "entryId": "shared.expression.toothpaste.sv",
+      "displayWord": "TANDKRÄM",
+      "conceptId": "shared.expression.toothpaste.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger förpackning och smak utan upprepat klämmer."
+    },
+    {
+      "entryId": "shared.expression.notebook.sv",
+      "displayWord": "ANTECKNINGSBOK",
+      "conceptId": "shared.expression.notebook.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger syftet utan att upprepa egna eller skriva."
+    },
+    {
+      "entryId": "shared.expression.headquarters.sv",
+      "displayWord": "HUVUDKONTOR",
+      "conceptId": "shared.expression.headquarters.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger exempel på central styrning utan arbetar."
+    },
+    {
+      "entryId": "shared.expression.heartbreak.sv",
+      "displayWord": "HJÄRTESORG",
+      "conceptId": "shared.expression.heartbreak.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger ett annat uttryck för samma känsla utan ledsen eller kär."
+    },
+    {
+      "entryId": "shared.expression.gardener.sv",
+      "displayWord": "TRÄDGÅRDSMÄSTARE",
+      "conceptId": "shared.expression.gardener.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger arbetsuppgifter utan buskar."
+    },
+    {
+      "entryId": "shared.expression.troll.sv",
+      "displayWord": "TROLL",
+      "conceptId": "shared.expression.troll.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger utseende och egenskap utan upprepat sagor och berg."
+    },
+    {
+      "entryId": "geo.capital.CH.sv",
+      "displayWord": "BERN",
+      "conceptId": "geo.capital.CH.sv",
+      "changedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "unchangedFields": [],
+      "reason": "Tar bort upprepat stad och förenklar regering, parlament och krök."
+    },
+    {
+      "entryId": "geo.capital.NL.sv",
+      "displayWord": "AMSTERDAM",
+      "conceptId": "geo.capital.NL.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger stadens miljö utan Nederländerna eller historiskt centrum."
+    },
+    {
+      "entryId": "geo.country.LV.sv",
+      "displayWord": "LETTLAND",
+      "conceptId": "geo.country.LV.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger läget utan upprepat Östersjön; namn på grannländer behövs."
+    },
+    {
+      "entryId": "geo.capital.LU.sv",
+      "displayWord": "LUXEMBURG",
+      "conceptId": "geo.capital.LU.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Tar bort upprepat lilla."
+    },
+    {
+      "entryId": "geo.country.AD.sv",
+      "displayWord": "ANDORRA",
+      "conceptId": "geo.country.AD.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger språket och bergsmiljön utan grannländerna."
+    },
+    {
+      "entryId": "geo.country.SM.sv",
+      "displayWord": "SAN MARINO",
+      "conceptId": "geo.country.SM.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger landets landmärke utan republiken."
+    },
+    {
+      "entryId": "geo.capital.SM.sv",
+      "displayWord": "SAN MARINO",
+      "conceptId": "geo.capital.SM.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger namnlikhet och torn utan upprepat berg, republik eller Titano."
+    },
+    {
+      "entryId": "geo.country.RU.sv",
+      "displayWord": "RYSSLAND",
+      "conceptId": "geo.country.RU.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger storlek och läge utan stat."
+    },
+    {
+      "entryId": "geo.capital.EG.sv",
+      "displayWord": "KAIRO",
+      "conceptId": "geo.capital.EG.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger kända platser utan Egypten."
+    },
+    {
+      "entryId": "geo.capital.MA.sv",
+      "displayWord": "RABAT",
+      "conceptId": "geo.capital.MA.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger läge utan Marocko och undviker ordet mynning."
+    },
+    {
+      "entryId": "geo.capital.ZA.sv",
+      "displayWord": "PRETORIA",
+      "conceptId": "geo.capital.ZA.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger läge utan upprepad regering."
+    },
+    {
+      "entryId": "geo.word.country.GB.sv",
+      "displayWord": "FÖRENADE KUNGARIKET",
+      "conceptId": "geo.word.country.GB.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger huvudstad och största ön utan upprepat namn på någon landsdel."
+    },
+    {
+      "entryId": "geo.capital.NG.sv",
+      "displayWord": "ABUJA",
+      "conceptId": "geo.capital.NG.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger läge och tidigare huvudstad utan Nigeria."
+    },
+    {
+      "entryId": "geo.capital.GM.sv",
+      "displayWord": "BANJUL",
+      "conceptId": "geo.capital.GM.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger läget utan upprepning av Gambia."
+    },
+    {
+      "entryId": "geo.capital.GW.sv",
+      "displayWord": "BISSAU",
+      "conceptId": "geo.capital.GW.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger läge utan att upprepa grannländerna; lätt ledtråd kan kräva portugisiska."
+    },
+    {
+      "entryId": "pop.char.mufasa.sv",
+      "displayWord": "MUFASA",
+      "conceptId": "pop.char.mufasa.sv",
+      "changedFields": [],
+      "unchangedFields": [
+        "hint",
+        "vagueHint"
+      ],
+      "reason": "Skriptet markerar lejonkungen trots att ordet bara står i lätt. Familjeband och egenskaper är olika ledtrådar."
+    },
+    {
+      "entryId": "pop.char.woody.sv",
+      "displayWord": "WOODY",
+      "conceptId": "pop.char.woody.sv",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger utseende och funktion utan cowboy eller leksak."
+    },
+    {
+      "entryId": "vocabulary.easy.20261104.10.sv.03",
+      "displayWord": "LERA",
+      "conceptId": "vocabulary.easy.20261104.10.sv.03",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger konkret användning utan forma."
+    },
+    {
+      "entryId": "beginner.sv.20261104.adjective.long",
+      "displayWord": "LÅNG",
+      "conceptId": "beginner.sv.20261104.adjective.long",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger en annan konkret längdjämförelse utan jämför."
+    },
+    {
+      "entryId": "beginner.sv.20261104.adjective.quiet",
+      "displayWord": "TYST",
+      "conceptId": "beginner.sv.20261104.adjective.quiet",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger en vardagssituation utan ljud."
+    },
+    {
+      "entryId": "beginner.sv.20261104.adjective.weak",
+      "displayWord": "SVAG",
+      "conceptId": "beginner.sv.20261104.adjective.weak",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger exempel utan lyfta."
+    },
+    {
+      "entryId": "beginner.sv.20261104.adjective.rich",
+      "displayWord": "RIK",
+      "conceptId": "beginner.sv.20261104.adjective.rich",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger exempel utan köpa."
+    },
+    {
+      "entryId": "beginner.sv.20261104.adjective.expensive",
+      "displayWord": "DYR",
+      "conceptId": "beginner.sv.20261104.adjective.expensive",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger en jämförelse utan pengar."
+    },
+    {
+      "entryId": "beginner.sv.20261104.adjective.sour",
+      "displayWord": "SUR",
+      "conceptId": "beginner.sv.20261104.adjective.sour",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger ett annat smakexempel utan citron."
+    },
+    {
+      "entryId": "beginner.sv.20261104.verb.smile",
+      "displayWord": "LE",
+      "conceptId": "beginner.sv.20261104.verb.smile",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger situation utan munnen eller upprepning av glädje."
+    },
+    {
+      "entryId": "beginner.sv.20261104.verb.pull",
+      "displayWord": "DRA",
+      "conceptId": "beginner.sv.20261104.verb.pull",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger ett konkret exempel utan närmare."
+    },
+    {
+      "entryId": "beginner.sv.20261104.verb.lock",
+      "displayWord": "LÅSA",
+      "conceptId": "beginner.sv.20261104.verb.lock",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger syftet utan nyckel eller dörr."
+    },
+    {
+      "entryId": "beginner.sv.20261104.verb.sew",
+      "displayWord": "SY",
+      "conceptId": "beginner.sv.20261104.verb.sew",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger exempel utan nål eller tråd."
+    },
+    {
+      "entryId": "beginner.sv.20261104.noun.05",
+      "displayWord": "DUK",
+      "conceptId": "beginner.sv.20261104.noun.05",
+      "changedFields": [
+        "vagueHint"
+      ],
+      "unchangedFields": [
+        "hint"
+      ],
+      "reason": "Ger skyddsfunktionen utan tyg eller bord."
+    }
+  ],
+  "holds": [],
+  "changes": [
+    {
+      "contentId": "shared.expression.prime-minister.sv:vague",
+      "entryId": "shared.expression.prime-minister.sv",
+      "conceptId": "shared.expression.prime-minister.sv",
+      "displayWord": "STATSMINISTER",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Efter valet kan den personen få välja vilka som ska styra Sverige tillsammans.",
+      "next": "Efter ett val kan den personen få bilda en ny regering.",
+      "reason": "Ger en konkret uppgift efter valet utan att upprepa Sverige."
+    },
+    {
+      "contentId": "shared.expression.peanut-butter.sv:vague",
+      "entryId": "shared.expression.peanut-butter.sv",
+      "conceptId": "shared.expression.peanut-butter.sv",
+      "displayWord": "JORDNÖTSSMÖR",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Finns både slätt och med små bitar kvar och kan bredas på rostat bröd.",
+      "next": "Det finns både slätt och med små knapriga bitar i.",
+      "reason": "Ger två varianter utan att upprepa rostat."
+    },
+    {
+      "contentId": "shared.expression.ice-cold.sv:vague",
+      "entryId": "shared.expression.ice-cold.sv",
+      "conceptId": "shared.expression.ice-cold.sv",
+      "displayWord": "ISKALL",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Glaset kommer från frysen och du vill släppa det direkt.",
+      "next": "Du vill snabbt släppa glaset eftersom fingrarna nästan domnar.",
+      "reason": "Ger känslan utan att upprepa frysen."
+    },
+    {
+      "contentId": "shared.expression.runner-up.sv:vague",
+      "entryId": "shared.expression.runner-up.sv",
+      "conceptId": "shared.expression.runner-up.sv",
+      "displayWord": "ANDRAPLACERAD",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Bara vinnaren står högre upp vid prisutdelningen.",
+      "next": "Du får silvermedalj när du kommer i mål på det här sättet.",
+      "reason": "Ger medaljen utan att upprepa vinnaren."
+    },
+    {
+      "contentId": "shared.expression.long-term.sv:vague",
+      "entryId": "shared.expression.long-term.sv",
+      "conceptId": "shared.expression.long-term.sv",
+      "displayWord": "LÅNGSIKTIG",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Du planterar ett litet träd och planerar tills det har vuxit sig stort.",
+      "next": "Du planterar ett träd för att få skugga långt senare.",
+      "reason": "Ger ett konkret exempel utan upprepad planering."
+    },
+    {
+      "contentId": "shared.expression.toothpaste.sv:vague",
+      "entryId": "shared.expression.toothpaste.sv",
+      "conceptId": "shared.expression.toothpaste.sv",
+      "displayWord": "TANDKRÄM",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Du klämmer ut lite ur tuben morgon och kväll.",
+      "next": "Det kommer ur en tub och smakar ofta mint.",
+      "reason": "Ger förpackning och smak utan upprepat klämmer."
+    },
+    {
+      "contentId": "shared.expression.notebook.sv:vague",
+      "entryId": "shared.expression.notebook.sv",
+      "conceptId": "shared.expression.notebook.sv",
+      "displayWord": "ANTECKNINGSBOK",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Här skriver du ner egna tankar innan du glömmer dem.",
+      "next": "Du kan spara en idé här innan du glömmer den.",
+      "reason": "Ger syftet utan att upprepa egna eller skriva."
+    },
+    {
+      "contentId": "shared.expression.headquarters.sv:vague",
+      "entryId": "shared.expression.headquarters.sv",
+      "conceptId": "shared.expression.headquarters.sv",
+      "displayWord": "HUVUDKONTOR",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Här arbetar cheferna som säger vad alla butiker ska göra.",
+      "next": "Härifrån kan cheferna skicka samma besked till alla butiker.",
+      "reason": "Ger exempel på central styrning utan arbetar."
+    },
+    {
+      "contentId": "shared.expression.heartbreak.sv:vague",
+      "entryId": "shared.expression.heartbreak.sv",
+      "conceptId": "shared.expression.heartbreak.sv",
+      "displayWord": "HJÄRTESORG",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Du är kär i någon som inte känner likadant och du blir ledsen.",
+      "next": "Du kanske gråter när den du tycker mest om väljer någon annan.",
+      "reason": "Ger ett annat uttryck för samma känsla utan ledsen eller kär."
+    },
+    {
+      "contentId": "shared.expression.gardener.sv:vague",
+      "entryId": "shared.expression.gardener.sv",
+      "conceptId": "shared.expression.gardener.sv",
+      "displayWord": "TRÄDGÅRDSMÄSTARE",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Sätter små plantor i jorden och klipper buskar som blivit för stora.",
+      "next": "Den personen sätter små plantor i jorden och vattnar dem.",
+      "reason": "Ger arbetsuppgifter utan buskar."
+    },
+    {
+      "contentId": "shared.expression.troll.sv:vague",
+      "entryId": "shared.expression.troll.sv",
+      "conceptId": "shared.expression.troll.sv",
+      "displayWord": "TROLL",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "I gamla sagor kan den gömma sig i berget när dagen kommer.",
+      "next": "I berättelser har den ofta stor näsa och är rädd för dagsljus.",
+      "reason": "Ger utseende och egenskap utan upprepat sagor och berg."
+    },
+    {
+      "contentId": "geo.capital.CH.sv:easy",
+      "entryId": "geo.capital.CH.sv",
+      "conceptId": "geo.capital.CH.sv",
+      "displayWord": "BERN",
+      "language": "sv",
+      "clueType": "easy",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Staden där Schweiz regering och parlament arbetar.",
+      "next": "Här arbetar de som styr Schweiz.",
+      "reason": "Tar bort upprepat stad och förenklar regering, parlament och krök."
+    },
+    {
+      "contentId": "geo.capital.CH.sv:vague",
+      "entryId": "geo.capital.CH.sv",
+      "conceptId": "geo.capital.CH.sv",
+      "displayWord": "BERN",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Den gamla delen av staden ligger i en krök av floden Aare.",
+      "next": "Den gamla delen ligger i en sväng av floden Aare.",
+      "reason": "Tar bort upprepat stad och förenklar regering, parlament och krök."
+    },
+    {
+      "contentId": "geo.capital.NL.sv:vague",
+      "entryId": "geo.capital.NL.sv",
+      "conceptId": "geo.capital.NL.sv",
+      "displayWord": "AMSTERDAM",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Nederländsk stad vars historiska centrum omges av ringar av kanaler.",
+      "next": "Här går många broar över kanalerna mellan de gamla husen.",
+      "reason": "Ger stadens miljö utan Nederländerna eller historiskt centrum."
+    },
+    {
+      "contentId": "geo.country.LV.sv:vague",
+      "entryId": "geo.country.LV.sv",
+      "conceptId": "geo.country.LV.sv",
+      "displayWord": "LETTLAND",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Det mittersta av de tre baltiska staterna vid Östersjön.",
+      "next": "Det ligger söder om Estland och norr om Litauen.",
+      "reason": "Ger läget utan upprepat Östersjön; namn på grannländer behövs."
+    },
+    {
+      "contentId": "geo.capital.LU.sv:vague",
+      "entryId": "geo.capital.LU.sv",
+      "conceptId": "geo.capital.LU.sv",
+      "displayWord": "LUXEMBURG",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Staden har samma namn som det lilla landet den ligger i.",
+      "next": "Staden har samma namn som landet den ligger i.",
+      "reason": "Tar bort upprepat lilla."
+    },
+    {
+      "contentId": "geo.country.AD.sv:vague",
+      "entryId": "geo.country.AD.sv",
+      "conceptId": "geo.country.AD.sv",
+      "displayWord": "ANDORRA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Bergslandet mellan Frankrike och Spanien där katalanska är officiellt språk.",
+      "next": "Här uppe bland bergen talar många katalanska.",
+      "reason": "Ger språket och bergsmiljön utan grannländerna."
+    },
+    {
+      "contentId": "geo.country.SM.sv:vague",
+      "entryId": "geo.country.SM.sv",
+      "conceptId": "geo.country.SM.sv",
+      "displayWord": "SAN MARINO",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Republiken vars kända silhuett är tre torn på berget Titano.",
+      "next": "Tre kända torn står högt uppe på berget Titano.",
+      "reason": "Ger landets landmärke utan republiken."
+    },
+    {
+      "contentId": "geo.capital.SM.sv:vague",
+      "entryId": "geo.capital.SM.sv",
+      "conceptId": "geo.capital.SM.sv",
+      "displayWord": "SAN MARINO",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Staden som delar namn med republiken med tre torn på berget Titano.",
+      "next": "Staden heter likadant som landet och har tre kända torn.",
+      "reason": "Ger namnlikhet och torn utan upprepat berg, republik eller Titano."
+    },
+    {
+      "contentId": "geo.country.RU.sv:vague",
+      "entryId": "geo.country.RU.sv",
+      "conceptId": "geo.country.RU.sv",
+      "displayWord": "RYSSLAND",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Världens största stat till ytan, med Sibirien och områden i Europa och Asien.",
+      "next": "Världens största land sträcker sig från Europa långt in i Asien.",
+      "reason": "Ger storlek och läge utan stat."
+    },
+    {
+      "contentId": "geo.capital.EG.sv:vague",
+      "entryId": "geo.capital.EG.sv",
+      "conceptId": "geo.capital.EG.sv",
+      "displayWord": "KAIRO",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Den stora egyptiska staden vid Nilen, nära pyramiderna i Giza.",
+      "next": "Den ligger vid Nilen nära de stora pyramiderna.",
+      "reason": "Ger kända platser utan Egypten."
+    },
+    {
+      "contentId": "geo.capital.MA.sv:vague",
+      "entryId": "geo.capital.MA.sv",
+      "conceptId": "geo.capital.MA.sv",
+      "displayWord": "RABAT",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Marockansk huvudstad vid Atlanten och floden Bou Regregs mynning.",
+      "next": "Staden ligger vid Atlanten där floden Bou Regreg når havet.",
+      "reason": "Ger läge utan Marocko och undviker ordet mynning."
+    },
+    {
+      "contentId": "geo.capital.ZA.sv:vague",
+      "entryId": "geo.capital.ZA.sv",
+      "conceptId": "geo.capital.ZA.sv",
+      "displayWord": "PRETORIA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Regeringsstaden norr om Johannesburg, med Union Buildings.",
+      "next": "Staden ligger norr om Johannesburg och har stora hus för landets ledare.",
+      "reason": "Ger läge utan upprepad regering."
+    },
+    {
+      "contentId": "geo.word.country.GB.sv:vague",
+      "entryId": "geo.word.country.GB.sv",
+      "conceptId": "geo.word.country.GB.sv",
+      "displayWord": "FÖRENADE KUNGARIKET",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Landet med London som huvudstad och Nordirland som en av sina fyra delar.",
+      "next": "London är huvudstad och den största ön heter Storbritannien.",
+      "reason": "Ger huvudstad och största ön utan upprepat namn på någon landsdel."
+    },
+    {
+      "contentId": "geo.capital.NG.sv:vague",
+      "entryId": "geo.capital.NG.sv",
+      "conceptId": "geo.capital.NG.sv",
+      "displayWord": "ABUJA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Nigeriansk huvudstad inne i landet, som tog över huvudstadsrollen från Lagos.",
+      "next": "Den ligger inne i landet och tog över efter Lagos.",
+      "reason": "Ger läge och tidigare huvudstad utan Nigeria."
+    },
+    {
+      "contentId": "geo.capital.GM.sv:vague",
+      "entryId": "geo.capital.GM.sv",
+      "conceptId": "geo.capital.GM.sv",
+      "displayWord": "BANJUL",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Huvudstaden vid floden Gambias mynning i Atlanten.",
+      "next": "Staden ligger där landets stora flod rinner ut i Atlanten.",
+      "reason": "Ger läget utan upprepning av Gambia."
+    },
+    {
+      "contentId": "geo.capital.GW.sv:vague",
+      "entryId": "geo.capital.GW.sv",
+      "conceptId": "geo.capital.GW.sv",
+      "displayWord": "BISSAU",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Huvudstaden i ett västafrikanskt kustland som gränsar till Senegal och Guinea.",
+      "next": "Här styrs ett litet land som ligger vid havet i västra Afrika.",
+      "reason": "Ger läge utan att upprepa grannländerna; lätt ledtråd kan kräva portugisiska."
+    },
+    {
+      "contentId": "pop.char.woody.sv:vague",
+      "entryId": "pop.char.woody.sv",
+      "conceptId": "pop.char.woody.sv",
+      "displayWord": "WOODY",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Andys leksak med cowboyhatt och ett snöre i ryggen.",
+      "next": "Andys vän har en hatt och ett snöre i ryggen.",
+      "reason": "Ger utseende och funktion utan cowboy eller leksak."
+    },
+    {
+      "contentId": "vocabulary.easy.20261104.10.sv.03:vague",
+      "entryId": "vocabulary.easy.20261104.10.sv.03",
+      "conceptId": "vocabulary.easy.20261104.10.sv.03",
+      "displayWord": "LERA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Du kan forma en skål av den och låta den torka.",
+      "next": "Du kan göra en skål av den och låta den torka.",
+      "reason": "Ger konkret användning utan forma."
+    },
+    {
+      "contentId": "beginner.sv.20261104.adjective.long:vague",
+      "entryId": "beginner.sv.20261104.adjective.long",
+      "conceptId": "beginner.sv.20261104.adjective.long",
+      "displayWord": "LÅNG",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "En orm kan vara så här jämfört med en myra.",
+      "next": "En orm kan vara så här från nos till svans.",
+      "reason": "Ger en annan konkret längdjämförelse utan jämför."
+    },
+    {
+      "contentId": "beginner.sv.20261104.adjective.quiet:vague",
+      "entryId": "beginner.sv.20261104.adjective.quiet",
+      "conceptId": "beginner.sv.20261104.adjective.quiet",
+      "displayWord": "TYST",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "I leken gäller det att inte säga ett ljud.",
+      "next": "På biblioteket försöker du vara så här när andra läser.",
+      "reason": "Ger en vardagssituation utan ljud."
+    },
+    {
+      "contentId": "beginner.sv.20261104.adjective.weak:vague",
+      "entryId": "beginner.sv.20261104.adjective.weak",
+      "conceptId": "beginner.sv.20261104.adjective.weak",
+      "displayWord": "SVAG",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "En liten väska kan kännas för tung att lyfta.",
+      "next": "Till och med en liten väska kan kännas för tung.",
+      "reason": "Ger exempel utan lyfta."
+    },
+    {
+      "contentId": "beginner.sv.20261104.adjective.rich:vague",
+      "entryId": "beginner.sv.20261104.adjective.rich",
+      "conceptId": "beginner.sv.20261104.adjective.rich",
+      "displayWord": "RIK",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Personen har råd att köpa en båt och ett stort hus.",
+      "next": "Personen har råd med både en båt och ett stort hus.",
+      "reason": "Ger exempel utan köpa."
+    },
+    {
+      "contentId": "beginner.sv.20261104.adjective.expensive:vague",
+      "entryId": "beginner.sv.20261104.adjective.expensive",
+      "conceptId": "beginner.sv.20261104.adjective.expensive",
+      "displayWord": "DYR",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Priset kan vara för högt för pengarna i din spargris.",
+      "next": "Priset kan vara högre än allt du har i spargrisen.",
+      "reason": "Ger en jämförelse utan pengar."
+    },
+    {
+      "contentId": "beginner.sv.20261104.adjective.sour:vague",
+      "entryId": "beginner.sv.20261104.adjective.sour",
+      "conceptId": "beginner.sv.20261104.adjective.sour",
+      "displayWord": "SUR",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Du kan rynka på näsan när du smakar en citron.",
+      "next": "Ett omoget äpple kan få dig att rynka på näsan så här.",
+      "reason": "Ger ett annat smakexempel utan citron."
+    },
+    {
+      "contentId": "beginner.sv.20261104.verb.smile:vague",
+      "entryId": "beginner.sv.20261104.verb.smile",
+      "conceptId": "beginner.sv.20261104.verb.smile",
+      "displayWord": "LE",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Munnen böjer sig uppåt när du möter en vän.",
+      "next": "Det gör du ofta när du träffar en vän som du tycker om.",
+      "reason": "Ger situation utan munnen eller upprepning av glädje."
+    },
+    {
+      "contentId": "beginner.sv.20261104.verb.pull:vague",
+      "entryId": "beginner.sv.20261104.verb.pull",
+      "conceptId": "beginner.sv.20261104.verb.pull",
+      "displayWord": "DRA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Repet kommer närmare när du använder armarna.",
+      "next": "Du kan få upp en hink ur brunnen med ett rep.",
+      "reason": "Ger ett konkret exempel utan närmare."
+    },
+    {
+      "contentId": "beginner.sv.20261104.verb.lock:vague",
+      "entryId": "beginner.sv.20261104.verb.lock",
+      "conceptId": "beginner.sv.20261104.verb.lock",
+      "displayWord": "LÅSA",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "När du kommer tillbaka måste du använda nyckeln för att öppna dörren.",
+      "next": "Du kan göra det innan du går hemifrån så ingen kommer in.",
+      "reason": "Ger syftet utan nyckel eller dörr."
+    },
+    {
+      "contentId": "beginner.sv.20261104.verb.sew:vague",
+      "entryId": "beginner.sv.20261104.verb.sew",
+      "conceptId": "beginner.sv.20261104.verb.sew",
+      "displayWord": "SY",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Du drar nål och tråd fram och tillbaka så att hålet stängs.",
+      "next": "Du kan laga ett hål i byxan på det här sättet.",
+      "reason": "Ger exempel utan nål eller tråd."
+    },
+    {
+      "contentId": "beginner.sv.20261104.noun.05:vague",
+      "entryId": "beginner.sv.20261104.noun.05",
+      "conceptId": "beginner.sv.20261104.noun.05",
+      "displayWord": "DUK",
+      "language": "sv",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Vid festen skyddar tyget bordet om någon spiller.",
+      "next": "Om någon spiller under festen kan den skydda möbeln under tallrikarna.",
+      "reason": "Ger skyddsfunktionen utan tyg eller bord."
+    }
+  ]
+}
