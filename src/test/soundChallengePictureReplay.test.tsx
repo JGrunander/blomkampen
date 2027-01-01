@@ -1,4 +1,4 @@
-import { challengeReplayName, challengeAudioStatus } from "./soundChallengeUiTestSupport";
+import { challengeReplayName, challengeAudioStatus, challengeFailureStatus, exactAudioStatus } from "./soundChallengeUiTestSupport";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
@@ -31,7 +31,7 @@ afterEach(() => cleanup());
 describe("Bornholmslek: on-demand challenge picture replay", () => {
   for (const language of languages) for (const mode of modes) {
     it(`${language}/${mode}: reports an unavailable picture voice in the local language`, async () => {
-      const { getByRole, queryByText } = render(
+      const { getByRole, queryAllByRole } = render(
         <SwedishSoundPlay language={language} trainingMode={mode} />
       );
       await act(async () => { await Promise.resolve(); });
@@ -41,7 +41,7 @@ describe("Bornholmslek: on-demand challenge picture replay", () => {
         name: soundChallengePictureLabel(language, 0, "playPicture"),
       }));
       await waitFor(() =>
-        expect(queryByText(challengeAudioStatus(language, mode, soundChallengeVoiceCopy[language].failed))).not.toBeNull()
+        expect(exactAudioStatus(queryAllByRole("status"), challengeFailureStatus(language, mode))).not.toBeNull()
       );
       expect(speakText).toHaveBeenCalledTimes(1);
       expect(speakText).toHaveBeenCalledWith(expect.any(String), language);
@@ -60,7 +60,7 @@ describe("Bornholmslek: on-demand challenge picture replay", () => {
 
   it("ignores an old picture-voice failure after the learner presses Next", async () => {
     let resolveSpeech!: (value: SpeechResult) => void;
-    const { getByRole, queryByText, container } = render(
+    const { getByRole, queryAllByRole, container } = render(
       <SwedishSoundPlay language="sv" trainingMode="oddOnset" />
     );
     await act(async () => { await Promise.resolve(); });
@@ -80,7 +80,7 @@ describe("Bornholmslek: on-demand challenge picture replay", () => {
       resolveSpeech("error");
       await Promise.resolve();
     });
-    expect(queryByText(challengeAudioStatus("sv", "oddOnset", soundChallengeVoiceCopy.sv.failed))).toBeNull();
+    expect(exactAudioStatus(queryAllByRole("status"), challengeFailureStatus("sv", "oddOnset"))).toBeNull();
   });
 
   it("respects the shared global mute state for picture replay", () => {

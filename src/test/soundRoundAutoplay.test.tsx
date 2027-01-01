@@ -52,7 +52,7 @@ it('respects mute, starts when unmuted, and feedback/count changes do not restar
 });
 it('shows retry feedback on unavailable autoplay and retries the introduction',async()=>{
  vi.mocked(speakText).mockResolvedValueOnce('unavailable');render(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);await act(async()=>{});
- expect(screen.getByText(/Frågan kunde inte läsas upp/)).toBeTruthy();const first=vi.mocked(speakText).mock.calls[0][0];
+ expect(screen.getByText(/Ljudet kunde inte spelas/)).toBeTruthy();const first=vi.mocked(speakText).mock.calls[0][0];
  fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound('sv',playableSoundRounds('sv','rhyme')[0],'rhyme')}));await act(async()=>{});expect(vi.mocked(speakText).mock.calls[1][0]).toBe(first);
 });
 it('renders one lamb drawing with no plant or extra symbol',()=>{
@@ -116,7 +116,7 @@ it('ignores a late failure of an introduction after the child has advanced',asyn
  const rounds=playableSoundRounds('sv','rhyme');
  render(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);
  next();await act(async()=>finish('error'));
- expect(screen.queryByText(/Frågan kunde inte läsas upp/)).toBeNull();
+ expect(screen.queryByText(/Ljudet kunde inte spelas/)).toBeNull();
  expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([shortSoundPrompt(rounds[1],'sv'),'sv']);
 });
 
@@ -151,4 +151,19 @@ it('introduces A, uses a short cue within A, introduces B, and reintroduces A in
   const full=questionForSoundRound('sv',deck[i],'all')+' … '+cue;
   expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([i===1?cue:full,'sv']);
  }
+});
+
+it('a picture word that cannot be read gives the yellow box, and the next try removes it',async()=>{
+ const {container}=render(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);await act(async()=>{});
+ const box=()=>container.querySelector('.sound-play-audio-failure'),picture=container.querySelector('.sound-play-picture-replay')!;
+ expect(box()).toBeNull();
+ vi.mocked(speakText).mockResolvedValueOnce('error');fireEvent.click(picture);await act(async()=>{});
+ expect(box()?.textContent).toBe('Ljudet kunde inte spelas. Tryck på Hör igen.');
+ fireEvent.click(picture);await act(async()=>{});expect(box()).toBeNull();
+});
+it('sound that the player has turned off never gives the yellow box',async()=>{
+ const {container}=render(<SwedishSoundPlay language="sv" trainingMode="oddOnset" muted/>);
+ fireEvent.click(container.querySelector('.sound-play-picture-replay')!);
+ fireEvent.click(screen.getByRole('button',{name:replayLabelForSoundRound('sv',playableSoundRounds('sv','oddOnset')[0],'oddOnset')}));await act(async()=>{});
+ expect(container.querySelector('.sound-play-audio-failure')).toBeNull();expect(speakText).not.toHaveBeenCalled();
 });

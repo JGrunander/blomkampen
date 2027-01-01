@@ -1932,6 +1932,30 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   height: clamp(13px, 2vw, 20px);
 }
 
+/* A sound that could not be played: calm yellow, the same colours as "try again". */
+.game-content [data-sound-play] > .sound-play-audio-failure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 6px 14px;
+  border: 2px solid #f59e0b;
+  border-radius: 14px;
+  background: linear-gradient(155deg, #fffbeb, #fef3c7);
+  color: #78350f;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sound-play-audio-failure > svg { width: 1.5em; height: 1.5em; flex-shrink: 0; }
+.sound-play-audio-failure > span > span { display: inline-block; }
+@media (min-width: 640px) {
+  .game-content [data-sound-play] > .sound-play-audio-failure { font-size: 1.25rem; }
+}
+
 /* Undo lights the button face while the current round can be restored. */
 button[data-undo-glow="true"] {
   position: relative;
