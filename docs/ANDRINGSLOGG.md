@@ -48,7 +48,7 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 30/12 | Förslag: källkoden blir privat 12 januari och länken släpps 15 januari, med GitHub Pro och en gräns för kostnaden (`docs/PLAN-PRIVAT-REPO.md`). Saknades i loggen | – | väntar på Joakims ja | nej | 31/12 |
 | 30/12 | KOMPIS och BADA omritade av ChatGPT (T23), inte jämförda med filmerna. Saknades i loggen | – | utkast, inte i spelet | nej | 31/12 |
 | 30/12–31/12 | Utkast till ord, ledtrådar och övningar på franska, spanska och serbiska från ChatGPT. Claude har granskat franska M01–M04. Saknades i loggen | – | utkast, inte i spelet | nej | 31/12 |
-| 31/12–1/1 | Lärarläge: knappen Vaga gör inget när eleven får ändra. Förslag: låt den fungera när alla ord har två ledtrådar, göm den annars. Felet är provat även på main 1/1. Saknades i loggen | – | väntar på Joakims ja | nej | 1/1 |
+| 31/12–1/1 | Lärarläge: knappen Vaga gör inget när eleven får ändra. Förslag: låt den fungera när alla ord har två ledtrådar, göm den annars. Felet är provat även på main 1/1. Saknades i loggen | – | inne i main 2/1, se #1057 | ja | 1/1 |
 | 31/12–1/1 | 868 omskrivna ledtrådar från ChatGPT: 494 svenska (B171–B182) och 374 engelska (B171–B179). Saknades i loggen | – | utkast, inte i spelet, Claude har inte läst dem | nej | 1/1 |
 | 31/12 | Blindtest av 300 svenska ord: KNUFFA, GENERAD, AFFÄR, MANCHETTER och GARAGEDÖRR ska rättas. Saknades i loggen | – | inte rättat | nej | 1/1 |
 | 31/12 | Ljuda ihop: 36 svenska och 49 engelska övningar granskade, alla med nya felsvar (J01, J02). Saknades i loggen | – | utkast, inte i spelet | nej | 1/1 |
@@ -62,3 +62,4 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 1/1 | 66 svenska ledtrådar godkända (B171–B176), 5 underkända | #1040 | godkännandet är inne 1/1, mottagaren lägger in texterna | nej | |
 | 1/1 | Ett franskt test väntade på fel ledtråd och föll varje gång. Rättat, så att en fjärdedel av webbläsartesterna inte längre körs två gånger på grund av det (cirka 11 minuter). Inget ändras för spelarna | #1042 | väntar | nej | |
 | 1/1 | Språklekar: bygga i stället för brygga i stavelserna, och rimmet brygga – mygga är borttaget (bygga – mygga finns redan). Sofie läser båda. Meningar med brygga är orörda | #1062 | inne i main 1/1 kl. 23.56 | ja, hans förslag kl. 22.48 | – |
+| 2/1 | Lärarläge: Tydliga och Vaga fungerar när eleven får ändra och alla ord har två ledtrådar, annars göms knapparna. Är QR-koden för stor får läraren veta varför. Med båda ledtrådarna ryms cirka 31 svenska eller 33 engelska ord i koden | #1057 | inne i main 2/1 | ja, 2/1 kl. 00.02 (bild skickad 1/1) | – |
