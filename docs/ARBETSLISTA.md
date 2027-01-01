@@ -422,6 +422,7 @@ Sedan går vi vidare till franskan. Svenskan och engelskan är facit när allt d
 | 2 | Ledtrådar | 73 svenska och 126 engelska lätta ledtrådar är längre än 14 ord, mest i Ordklasser i meningar | Kontrolleras i A05 |
 | 3 | Mobil | Ljud av och Helskärm är 28 × 28 punkter, och Hastighet har text på 10–11 punkter | Förslag visas för Joakim |
 | 3 | Dator | Allt är ganska litet på en stor skärm | Förslag visas för Joakim |
+| 2 | Lärarläge | Väljer läraren "Eleven får ändra" syns knapparna Tydliga och Vaga, men inget händer när eleven trycker på Vaga. Provat i webbläsare 1 januari på grenen för #1031, som inte har ändrat den koden | **Förslag, väntar på Joakims ja:** låt knappen fungera när alla ord har två ledtrådar, göm den annars. Då måste #1031 skicka med båda ledtrådarna när eleven får ändra, och QR-koden rymmer färre ord |
 
 Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och dator, alla knappar har namn för skärmläsare, inga fel visades, och svaret står inte i någon lätt ledtråd.
 
