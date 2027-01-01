@@ -46,6 +46,11 @@ export const hasTwoClues = (word: WordlistEntry) =>
   !!word.hint?.trim() && !!word.vagueHint?.trim() && word.hint.trim() !== word.vagueHint.trim();
 export const chosenClue = (word: WordlistEntry, list: Pick<Wordlist, "hintDifficulty">) =>
   word.clue ?? list.hintDifficulty ?? "easy";
+/** The pupil can switch between clear and vague clues only when every word has both and the whole list
+ *  starts with the same kind (owner's decision 1 January 2027). */
+export const pupilCanSwitchClues = (list: Pick<Wordlist, "allowDifficultyChange" | "hintDifficulty" | "words">) =>
+  list.allowDifficultyChange === true && list.words.length > 0 && list.words.every(hasTwoClues) &&
+  new Set(list.words.map((w) => chosenClue(w, list))).size === 1 && chosenClue(list.words[0], list) !== "random";
 const STORAGE_KEY = "blomkampen.teacher.wordlists";
 export const MAX_WORDS = 100;
 export type ListIssue = "empty" | "tooMany" | "word" | "hint" | "reading";
@@ -330,8 +335,12 @@ const bytesPayload = (bytes: Uint8Array) => {
   bytes.forEach((b) => (bin += String.fromCharCode(b)));
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 };
-/** With the same choice for every word the pupil never sees the other clue, so it stays out of the link. */
+/** With the same choice for every word the pupil never sees the other clue, so it stays out of the link,
+ *  unless the pupil may switch between them. */
 const onlyChosenClue = (list: Wordlist): Wordlist => {
+  if (pupilCanSwitchClues(list)) return list.words.some((w) => w.clue)
+    ? { ...list, hintDifficulty: chosenClue(list.words[0], list), words: list.words.map((w) => ({ ...w, clue: undefined })) }
+    : list;
   const [choice, ...others] = new Set(list.words.filter(hasTwoClues).map((w) => chosenClue(w, list)));
   if (!choice || choice === "random" || others.length) return list;
   // A clue has room for 300 characters; a longer vague clue travels beside the easy one, as before.
