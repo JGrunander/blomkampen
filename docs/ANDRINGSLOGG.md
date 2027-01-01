@@ -60,3 +60,4 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 1/1 | Gul ruta när ett ljud inte kan spelas, och QR-kod för längre ordlistor | #1030, #1031 | inne i main 1/1 kl. 13.34 | ja | – |
 | 1/1 | 27 svenska ledtrådar rättade efter blindtesten, till exempel HAKA och FEBRUARI | #1039 | inne i main 1/1 kl. 14.33 | nej | |
 | 1/1 | 66 svenska ledtrådar godkända (B171–B176), 5 underkända | #1040 | godkännandet är inne 1/1, mottagaren lägger in texterna | nej | |
+| 1/1 | Ett franskt test väntade på fel ledtråd och föll varje gång. Rättat, så att tre webbläsartester inte längre körs om i onödan (cirka 11 minuter). Inget ändras för spelarna | #1042 | väntar | nej | |
