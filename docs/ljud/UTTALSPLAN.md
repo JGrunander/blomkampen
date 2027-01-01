@@ -2,6 +2,13 @@
 
 Joakim hörde att vår röst läste "kör" fel i ledtråden "Den har fyra hjul och kör på vägen." Här är fler ord att kontrollera, i samma ordning som vi gjorde med "brygga": prova, lyssna, byt.
 
+**Joakims beslut 1 januari kl. 20.27: samma röst så långt det går.** Därför i den här ordningen för varje ord som låter fel:
+1. Sofie (svenska) eller Sonia (engelska) med rätt uttal inskrivet.
+2. Skriv om ledtråden så att ordet inte behövs, till exempel "rullar" i stället för "kör".
+3. En annan röst bara när ordet självt måste läsas och inget annat hjälper.
+
+**Hört av Joakim:** kör och planet är fel med Sofie. Mattias "brygga" är inte heller perfekt och provas om med Sofie. Provet ligger i PR #1052.
+
 **Så är listan gjord:** alla 25 120 inspelade texter är genomsökta efter ord som stavas lika men uttalas olika. Jag har läst texterna, inte lyssnat. Bara "kör" är hört av Joakim. Resten är misstänkta tills någon har lyssnat.
 
 ## Svenska (Sofie)
@@ -40,4 +47,4 @@ ChatGPT:s uttalslista med 289 ord finns på grenen `drafts/audio/shared/uttal-20
 3. **Byt:** alla ljud med de ord som fick ja görs om, högst cirka 130 stycken och ungefär 3 kr. En gammal inspelning byts först när den nya är klar, så inget ord blir tyst.
 4. **Så att det inte kommer tillbaka:** orden läggs i en gemensam uttalslista som alla nya beställningar använder. Det är en kodändring och kräver Joakims ja.
 
-Hjälper inte det inskrivna uttalet byts ordet ut i ledtråden ("åker" i stället för "kör") eller läses av Mattias, som "brygga".
+Hjälper inte det inskrivna uttalet gäller ordningen i Joakims beslut överst.
