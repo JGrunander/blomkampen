@@ -12,7 +12,9 @@ it("keeps the instruction visible during feedback and restores the flower on nex
  render(<SwedishSoundPlay trainingMode="sentence"/>);
  const heading=screen.getByRole("heading",{level:2});
  expect(heading.textContent).toBe("Hur många ord hör du?");
- expect(screen.getByTestId("sound-play-focus").nextElementSibling).toBe(heading);
+ // Listen first, then the question right above the answers (owner's decision 1 January 2027).
+ expect(screen.getByTestId("sound-play-focus").nextElementSibling).toBe(document.querySelector(".sound-play-compact-actions"));
+ expect(heading.nextElementSibling).toBe(document.querySelector(".sound-play-answer-area"));
  expect(screen.getByTestId("flower").getAttribute("data-sad")).toBe("false");
  const tap=()=>fireEvent.click(screen.getByRole("button",{name:/Tryck här/}));
  const check=()=>fireEvent.click(screen.getByRole("button",{name:"Kolla svaret"}));

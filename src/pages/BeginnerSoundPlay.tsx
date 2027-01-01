@@ -184,15 +184,9 @@ function BeginnerSoundPlaySession({
     if (won) playText(answer, english ? "The word could not be read aloud. Try again." : "Ordet kunde inte läsas upp. Försök igen.");
   };
 
-  // A new word should speak automatically. Changing mute preferences must
-  // NEVER replay the existing clue unexpectedly; Hör is the explicit replay.
-  const latestHear = useRef(hear);
-  latestHear.current = hear;
-  useEffect(() => {
-    if (!current) return;
-    latestHear.current();
-    return () => { playbackToken.current++; cancelSpeech(); stopBornholmslekSuccessTone(); };
-  }, [current]);
+  // The child reads the clue first. It is only heard when the child presses Hör
+  // (owner's decision 1 January 2027); a new word still stops the previous sound.
+  useEffect(() => () => { playbackToken.current++; cancelSpeech(); stopBornholmslekSuccessTone(); }, [current]);
 
   // Muting during speech must stop the current clue immediately. Unmuting
   // must not restart it: the child can explicitly press Hör when ready.
