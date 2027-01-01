@@ -51,7 +51,7 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 | När | ChatGPT | Claude | Joakim |
 |---|---|---|---|
-| 31 dec – 4 jan | Skriver och ritar allt det Claude inte kan göra lika bra: nya bilder, blindtest och omskrivningar. Se kön nedanför | Granskar resten av franskan. Rättar det som blindtestet visar på svenska och engelska. Kortare tester (`PLAN-PRIVAT-REPO.md`, steg 1–3) | **Svarat 1 januari:** ja till #1030 och #1031. Privat repo avvaktar |
+| 31 dec – 4 jan | Skriver och ritar allt det Claude inte kan göra lika bra: nya bilder, blindtest och omskrivningar. Se kön nedanför | Granskar resten av franskan. Rättar det som blindtestet visar på svenska och engelska. Kortare tester (`PLAN-PRIVAT-REPO.md`, steg 1–3) | **Svarat 1 januari:** ja till #1030 och #1031, båda är sammanslagna. Privat repo avvaktar |
 | 5–8 jan | Lämnar det som är halvfärdigt före den 5. Sedan bara råd | Bygger franskan, dold för spelarna. Granskar spanskan | Får svar om franskan från språkkunnig |
 | 9–11 jan | – | Granskar serbiskan. Söker igenom historiken efter nycklar. Hela spelet provas på mobil, platta och dator | Tittar på franskan. GitHub Pro och budget, om han har sagt ja |
 | 12–14 jan | – | Repot privat, om Joakim har sagt ja. Marginal för fel | Gör repot privat |
@@ -111,6 +111,10 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | 8 | Text | Reserv: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
 
 **Ordningen (Joakim 31 december kl. 21.50): svenska och engelska blir klara först, sedan franska, spanska och serbiska.** Börja inte på ett steg i textspåret förrän steget före är lämnat.
+
+**Högre tempo (Joakim 1 januari kl. 13.30).** 99 % av ChatGPT:s vecka är kvar, och det dyrare kontot gäller till den 5 januari. Gör minst fyra textpaket eller två bildpaket i varje körning, och fler om det går. Kvaliteten går före antalet: ett svar för varje rad. Är allt i tabellen lämnat: fortsätt med tyska (`DE`) enligt `docs/SPRAKREGLER.md`, utan att fråga.
+
+**Azure-röst är flaskhalsen, inte texterna (Joakim 1 januari).** När rösten till nya språk startar görs franskan helt klar först, sedan spanska och serbiska. Den startas bara efter Joakims ja, inom kostnadstaket. Allt som inte kräver röst fortsätter under tiden hos både ChatGPT och Claude.
 
 **Två spår samtidigt.** Varannan körning tar bilder och varannan tar text. I ett arbetspass: gör så många paket som du hinner, och fortsätt utan att fråga.
 
@@ -455,7 +459,7 @@ Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och 
 Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
 
 0. **Svenska och engelska först (Joakim 31 december kl. 21.50).** Läs B171 och framåt samt blindtesten på svenska och engelska före alla språkpaket. J01–J03 är granskade (`granskat/J01.json` och `J02.json`, J03 är använd i L03). **Bygg in:** raderna under `attRatta` i `docs/blomkampen/blindtest/`, till exempel att AFFÄR även godtar BUTIK. **Det som inte kostar görs först (Joakim 31 december kl. 22.40):** beställ ingen ny röst till de nya språken. Först när det inte finns något oläst på svenska och engelska tas franska, sedan spanska och serbiska.
-   **B171–B183 är lästa 1 januari.** Mottagaren jämför med en äldre fil än den spelet visar och stoppar därför de flesta raderna. Listorna är rätta, så ChatGPT gör inte om dem. 27 gick in med #1034. 669 ligger i #1038, inlagda i `clue-review-round3-20261229.json` och `everyday-words.json`. Kvar att läsa: raderna som `scripts/clue-review.cjs --plan` visar.
+   **B171–B183 är lästa 1 januari.** Mottagaren jämför med en äldre fil än den spelet visar och stoppar därför de flesta raderna. Listorna är rätta, så ChatGPT gör inte om dem. 27 gick in med #1034. 668 ligger i #1038, inlagda i `clue-review-round3-20261229.json` och `everyday-words.json`. Kvar att läsa: raderna som `scripts/clue-review.cjs --plan` visar.
 1. **Klart på svenska och engelska:** det som är kvar med vikt 1 i A08 (delade länkar och QR-kod, synligt besked när ljudet inte kommer). Skärmläsare är klart (#1029). Ljuda ihop tas sist.
 2. **Granska franskan:** M01–M19, V, S och G med `-r2`. Sedan spanskan och serbiskan.
 3. **Bygg franskan** i det svensk-engelska läget, dold för spelarna. Joakim ser den innan den visas. Sedan spanska och serbiska på samma sätt.

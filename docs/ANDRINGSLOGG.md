@@ -54,6 +54,7 @@ Joakim 29 december 2026: varje morgon kl. 8 får han en summering, i text och bi
 | 31/12 | Ljuda ihop: 36 svenska och 49 engelska övningar granskade, alla med nya felsvar (J01, J02). Saknades i loggen | – | utkast, inte i spelet | nej | 1/1 |
 | 31/12–1/1 | All lämnad franska är granskad: 4 543 rader godkända, 2 271 av dem rättade, 101 underkända. Rösten är pausad (#1032). Saknades i loggen | – | utkast, inte i spelet | nej | 1/1 |
 | 31/12 | Plan till släppet 15 januari med en ordning för vad som stryks om tiden inte räcker. Saknades i loggen | – | plan | delvis (beställde planen, inget ja till strykordningen är antecknat) | 1/1 |
-| 1/1 | 669 tydligare ledtrådar på svenska och engelska (B171–B183), 205 förslag underkända. Nya texter behöver spelas in på nytt | #1038 | testas, väntar på sammanslagning | nej | |
+| 1/1 | 668 tydligare ledtrådar på svenska och engelska (B171–B183), 206 förslag underkända. Nya texter behöver spelas in på nytt | #1038 | testas, väntar på sammanslagning | nej | |
 | 1/1 | 27 engelska ledtrådar godkända, mest små rättningar | #1034, #1035 | godkännandet är inne, texterna väntar i #1035 | nej | |
 | 1/1 | En sida med språkregler (`docs/SPRAKREGLER.md`) och 19 nya textpaket till ChatGPT om rim, ljud, stavelser och språkregler | – | arbetslistan | delvis (beställde det, har inte läst sidan) | |
+| 1/1 | Gul ruta när ett ljud inte kan spelas, och QR-kod för längre ordlistor | #1030, #1031 | inne i main 1/1 kl. 13.34 | ja | – |
