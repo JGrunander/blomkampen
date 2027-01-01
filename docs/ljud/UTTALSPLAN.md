@@ -13,7 +13,7 @@ Joakim hörde att vår röst läste "kör" fel i ledtråden "Den har fyra hjul o
 
 **Bekräftat fel av Joakim:** kör och brygga. Planet hördes också som fel, men den ledtråden är utbytt och används inte längre. **Engelskan:** inget fel hittat än. En maskinell mätning av engelskan gick inte att lita på.
 
-Alla 38 ljud med kör, körs och köra är mätta: ett riktigt tj-ljud brusar i 75 ms eller mer, ett k-ljud i högst 35 ms. Ord som köpa, kök och kött användes som facit för tj. 10 av 38 har k-ljud. **Åtta av dem används i spelet:**
+Alla 36 ljud med kör, körs och köra är mätta: ett riktigt tj-ljud brusar i 75 ms eller mer, ett k-ljud i högst 35 ms. Ord som köpa, kök och kött användes som facit för tj. 10 av 36 har k-ljud. **Åtta av dem används i spelet:**
 
 | Ljud | Mening | Var i spelet |
 |---|---|---|
@@ -28,7 +28,7 @@ Alla 38 ljud med kör, körs och köra är mätta: ett riktigt tj-ljud brusar i 
 
 Används inte längre: sv-auto-002-0582 (gammal DATOR) och sv-auto-012-0081 (gammal RATT). **Kön:** 23 av 24 är rätt. sv-auto-006-0175 "Vill att kön genast ska röra sig." har tj-ljud men används inte längre.
 
-Mönster: efter "och" och "som" väljer rösten oftare fel. Nya ledtrådar bör därför undvika "och kör" och "som kör" tills uttalslistan finns.
+Mönster: "och kör" blev fel i 3 av 3 ljud, "som kör" i 2 av 11. Nya ledtrådar bör undvika "och kör" tills uttalslistan finns.
 
 **Så är listan gjord:** alla 25 120 inspelade texter är genomsökta efter ord som stavas lika men uttalas olika. Jag har läst texterna, inte lyssnat. Bara "kör" är hört av Joakim. Resten är misstänkta tills någon har lyssnat.
 
