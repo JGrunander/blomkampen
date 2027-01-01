@@ -1,4 +1,5 @@
 'use strict';
+const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const receiver = require('./clue-draft-receiver.cjs');
@@ -30,10 +31,20 @@ function probe({ side, entries, routes }, { origin = ORIGIN, run = execFileSync 
   }
 }
 
-function readTexts(language, main) {
-  const review = JSON.parse(git(['show', main + ':' + receiver.reviewPath(language)]));
-  const answers = new Map(live.readCatalog(root).map(entry => [entry.entryId, entry.acceptedAnswers[0]]));
-  return new Map(review.map(row => [row.entryId, { hint: row.hint, vagueHint: row.vagueHint, answer: answers.get(row.entryId) }]));
+// What the player sees, which is not what the review file says: later review rounds
+// replace its text when the bank is built. So build the bank of that exact commit.
+function buildBank(commit) {
+  return live.withWorktree(commit, directory => {
+    // Do not let a child process see tokens, even though it runs trusted main code.
+    execFileSync(process.execPath, ['scripts/build-content.cjs'], { cwd: directory, stdio: ['ignore', 'ignore', 'inherit'], timeout: 5 * 60 * 1000,
+      env: { PATH: process.env.PATH, HOME: process.env.HOME, CI: 'true' } });
+    return JSON.parse(fs.readFileSync(path.join(directory, 'src/content/published.json'), 'utf8')).entries;
+  });
+}
+
+function readTexts(language, commit, build = buildBank) {
+  return new Map(build(commit).filter(entry => entry.language === language)
+    .map(entry => [entry.entryId, { hint: entry.hint, vagueHint: entry.vagueHint, answer: entry.acceptedAnswers[0] }]));
 }
 
 async function recompute(manifest, request) {
@@ -82,4 +93,4 @@ async function main(env = process.env) {
 }
 
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { CONFIGS, enabled, main, probe, readTexts, recompute };
+module.exports = { CONFIGS, buildBank, enabled, main, probe, readTexts, recompute };
