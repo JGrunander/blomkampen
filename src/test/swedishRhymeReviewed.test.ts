@@ -17,12 +17,12 @@ describe("Reviewed Swedish rhyme source integration",()=>{
     const bank=playableSoundRounds("sv","rhyme");
     const legacy=bank.filter(r=>!r[3]?.oralTaskId);
     const oldSeeds=soundPlayRounds.filter(r=>r[0].startsWith("Vad rimmar på "));
-    expect(added).toHaveLength(48);
+    expect(added).toHaveLength(47);
     expect(newerIds.every(id=>selected.has(id))).toBe(true);
     expect(legacy).toHaveLength(oldSeeds.length+1000);
     expect(new Set(legacy.map(soundRoundIdentity)).size).toBe(38);
-    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(86);
-    expect(new Set(bank.map(r=>JSON.stringify([r[0],r[1]]))).size).toBe(86);
+    expect(new Set(bank.map(soundRoundIdentity)).size).toBe(85);
+    expect(new Set(bank.map(r=>JSON.stringify([r[0],r[1]]))).size).toBe(85);
     expect(bank.slice(legacy.length)).toEqual(added);
     expect(new Set(added.map(r=>r[3]?.oralTaskId))).toEqual(selected);
     expect(source.tasks.filter(r=>!selected.has(r.id))).toHaveLength(10);
@@ -43,7 +43,7 @@ describe("Reviewed Swedish rhyme source integration",()=>{
     for(const mode of ["rhyme","all","course"] as const){
       const deck=createSoundPlayDeck(playableSoundRounds("sv",mode),mode,()=>0.5);
       const active=deck.filter(r=>selected.has(r[3]?.oralTaskId??""));
-      expect(active).toHaveLength(48);
+      expect(active).toHaveLength(47);
       expect(new Set(active.map(r=>r[3]?.oralTaskId))).toEqual(selected);
       expect(active.every(r=>soundRoundStage(r)==="rhyme")).toBe(true);
     }
@@ -55,7 +55,10 @@ it("activates exactly four source replacements from #386 and never their held or
   const expected=[["sv-rhyme-20261127-replacement-017","sv-rhyme-20261123-017","natt","katt"],["sv-rhyme-20261127-replacement-022","sv-rhyme-20261123-022","smal","val"],["sv-rhyme-20261127-replacement-037","sv-rhyme-20261123-037","hök","lök"],["sv-rhyme-20261127-replacement-039","sv-rhyme-20261123-039","brygga","mygga"]];
   expect(replacements.tasks.slice(0,4).map(r=>[r.id,r.oldId,r.cue,r.answer])).toEqual(expected);
   const rounds=reviewedSwedishRhymeRounds();
-  for(const [id,oldId,cue,answer] of expected){
+  // "brygga" left the game on 1 January 2027 (owner's decision): "bygga" has the same answer and is read by Sofie.
+  const removed="sv-rhyme-20261127-replacement-039";
+  expect(reviewedSwedishRhymeIds).not.toContain(removed);
+  for(const [id,oldId,cue,answer] of expected.filter(row=>row[0]!==removed)){
     expect(reviewedSwedishRhymeIds).not.toContain(oldId);
     expect(rounds.filter(r=>r[3]?.oralTaskId===id).map(r=>[r[0],r[1]])).toEqual([["Vad rimmar på "+cue+"?",answer]]);
   }
