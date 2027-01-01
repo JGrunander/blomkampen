@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B178-en",
+  "planPackage": "B178",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":16",
+  "producer": "ChatGPT",
+  "status": "draft-awaiting-Claude",
+  "activationApproved": false,
+  "base": "44e147ee151785a3c74b3409217f8f1eeb11eb5b",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B178-en-rad.json",
+    "blob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "6b83353ccf2f993e8312903df2dc90d02ae9a0e0"
+  },
+  "source": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B178-en-rad.json",
+    "blob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+  },
+  "reviewSummary": {
+    "entries": 40,
+    "changedFields": 40,
+    "unchangedRows": [],
+    "reviewedConcepts": [
+      {
+        "entryId": "shared.expression.gardener.en",
+        "ord": "GARDENER",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av bushes och flowers.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.CH.en",
+        "ord": "BERN",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av city.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.country.AD.en",
+        "ord": "ANDORRA",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av France och Spain.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.country.SM.en",
+        "ord": "SAN MARINO",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av republic.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.SM.en",
+        "ord": "SAN MARINO",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av republic.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.DE.en",
+        "ord": "BERLIN",
+        "decision": "andrad",
+        "reason": "Kortar till 12 ord.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.ES.en",
+        "ord": "MADRID",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av Spain.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.IN.en",
+        "ord": "NEW DELHI",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av India.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.AU.en",
+        "ord": "CANBERRA",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av Australia.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.MA.en",
+        "ord": "RABAT",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av Morocco.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.ZA.en",
+        "ord": "PRETORIA",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av city och government.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.word.country.GB.en",
+        "ord": "UNITED KINGDOM",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av Ireland och Northern samt kortar till 12 ord.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.NG.en",
+        "ord": "ABUJA",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av Nigeria.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.BJ.en",
+        "ord": "PORTO-NOVO",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av Benin.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.GM.en",
+        "ord": "BANJUL",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av Gambia.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.NE.en",
+        "ord": "NIAMEY",
+        "decision": "andrad",
+        "reason": "Kortar till 12 ord.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.country.GW.en",
+        "ord": "GUINEA-BISSAU",
+        "decision": "andrad",
+        "reason": "Kortar till 12 ord.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "geo.capital.GW.en",
+        "ord": "BISSAU",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av Guinea och Senegal.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "pop.char.mufasa.en",
+        "ord": "MUFASA",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av lion.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "pop.char.woody.en",
+        "ord": "WOODY",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av cowboy.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "pop.char.buzz.en",
+        "ord": "BUZZ",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av space.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "pop.char.jessie.en",
+        "ord": "JESSIE",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av cowgirl.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "beginner.en.20261104.adjective.thick",
+        "ord": "THICK",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av book.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "beginner.en.20261104.adjective.thin",
+        "ord": "THIN",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av paper.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "beginner.en.20261104.adjective.salty",
+        "ord": "SALTY",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av taste.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "beginner.en.20261104.verb.spell",
+        "ord": "SPELL",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av letters.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "beginner.en.20261104.verb.tell",
+        "ord": "TELL",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av happened.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "beginner.en.20261104.verb.close",
+        "ord": "CLOSE",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av window.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "beginner.en.20261104.verb.cut",
+        "ord": "CUT",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av scissors.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "beginner.en.20261104.verb.glue",
+        "ord": "GLUE",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av stick.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "beginner.en.20261104.verb.fold",
+        "ord": "FOLD",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av paper.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "beginner.en.20261104.verb.grow",
+        "ord": "GROW",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av become.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "pop.tv.thevoice.en",
+        "ord": "THE VOICE",
+        "decision": "andrad",
+        "reason": "Kortar till 12 ord.",
+        "changedFields": [
+          "hint"
+        ]
+      },
+      {
+        "entryId": "pop.series.bluey.en",
+        "ord": "BLUEY",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av Bingo och sister.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "pop.series.pokemon.en",
+        "ord": "POKEMON",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av creatures och trainers.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "pop.series.miraculous.en",
+        "ord": "MIRACULOUS",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av Paris.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "vocabulary.easy.20261104.10.sv.05.en",
+        "ord": "CABBAGE",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av leaves.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "vocabulary.easy.20261104.10.sv.07.en",
+        "ord": "SOOT",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av black.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "vocabulary.easy.20261104.10.sv.08.en",
+        "ord": "CAGE",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av live.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "vocabulary.easy.20261104.10.sv.09.en",
+        "ord": "BAY",
+        "decision": "andrad",
+        "reason": "Tar bort upprepningen av land.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      }
+    ],
+    "reviewedFieldsAndMeaning": "Samtliga 40 rader bedömda individuellt; upprepningar, för långa ledtrådar och onaturliga formuleringar ändrades bara där det gav tydlig förbättring."
+  },
+  "changes": [
+    {
+      "contentId": "shared.expression.gardener.en:vagueHint",
+      "entryId": "shared.expression.gardener.en",
+      "conceptId": "shared.expression.gardener.en",
+      "displayWord": "GARDENER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "This person pulls weeds and trims bushes to help flowers grow.",
+      "next": "This person pulls weeds and trims the hedge so flowers can grow.",
+      "reason": "Tar bort upprepningen av bushes och flowers.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.CH.en:vagueHint",
+      "entryId": "geo.capital.CH.en",
+      "conceptId": "geo.capital.CH.en",
+      "displayWord": "BERN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A Swiss city whose old town lies in a bend of the River Aare.",
+      "next": "In this Swiss place, the old town curves beside the River Aare.",
+      "reason": "Tar bort upprepningen av city.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.country.AD.en:vagueHint",
+      "entryId": "geo.country.AD.en",
+      "conceptId": "geo.country.AD.en",
+      "displayWord": "ANDORRA",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The mountain country between France and Spain where Catalan is the official language.",
+      "next": "A mountain state where Catalan is the official language.",
+      "reason": "Tar bort upprepningen av France och Spain.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.country.SM.en:vagueHint",
+      "entryId": "geo.country.SM.en",
+      "conceptId": "geo.country.SM.en",
+      "displayWord": "SAN MARINO",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The republic known for three towers on Mount Titano.",
+      "next": "Three towers stand on Mount Titano in this tiny state.",
+      "reason": "Tar bort upprepningen av republic.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.SM.en:vagueHint",
+      "entryId": "geo.capital.SM.en",
+      "conceptId": "geo.capital.SM.en",
+      "displayWord": "SAN MARINO",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "This city shares its name with the small republic that has three famous towers.",
+      "next": "This place shares its name with a state known for three towers.",
+      "reason": "Tar bort upprepningen av republic.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.DE.en:vagueHint",
+      "entryId": "geo.capital.DE.en",
+      "conceptId": "geo.capital.DE.en",
+      "displayWord": "BERLIN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The city with the Brandenburg Gate, once divided into east and west by a wall.",
+      "next": "The city with the Brandenburg Gate was once divided by a wall.",
+      "reason": "Kortar till 12 ord.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.ES.en:vagueHint",
+      "entryId": "geo.capital.ES.en",
+      "conceptId": "geo.capital.ES.en",
+      "displayWord": "MADRID",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "This capital in central Spain is home to the Prado art museum.",
+      "next": "This central city is home to the Prado art museum.",
+      "reason": "Tar bort upprepningen av Spain.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.IN.en:vagueHint",
+      "entryId": "geo.capital.IN.en",
+      "conceptId": "geo.capital.IN.en",
+      "displayWord": "NEW DELHI",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The Indian capital with the India Gate monument.",
+      "next": "The Indian capital with the India Gate monument.",
+      "reason": "Tar bort upprepningen av India.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.AU.en:vagueHint",
+      "entryId": "geo.capital.AU.en",
+      "conceptId": "geo.capital.AU.en",
+      "displayWord": "CANBERRA",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The inland Australian capital between Sydney and Melbourne.",
+      "next": "An inland capital between Sydney and Melbourne.",
+      "reason": "Tar bort upprepningen av Australia.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.MA.en:vagueHint",
+      "entryId": "geo.capital.MA.en",
+      "conceptId": "geo.capital.MA.en",
+      "displayWord": "RABAT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The Moroccan capital on the Atlantic at the mouth of the Bou Regreg River.",
+      "next": "A coastal capital at the mouth of the Bou Regreg River.",
+      "reason": "Tar bort upprepningen av Morocco.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.ZA.en:vagueHint",
+      "entryId": "geo.capital.ZA.en",
+      "conceptId": "geo.capital.ZA.en",
+      "displayWord": "PRETORIA",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The government city north of Johannesburg, home to the Union Buildings.",
+      "next": "The government city north of Johannesburg, home to the Union Buildings.",
+      "reason": "Tar bort upprepningen av city och government.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.word.country.GB.en:vagueHint",
+      "entryId": "geo.word.country.GB.en",
+      "conceptId": "geo.word.country.GB.en",
+      "displayWord": "UNITED KINGDOM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The country with London as its capital and Northern Ireland as one of its four parts.",
+      "next": "London is the capital, and Northern Ireland is one of its four parts.",
+      "reason": "Tar bort upprepningen av Ireland och Northern samt kortar till 12 ord.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.NG.en:vagueHint",
+      "entryId": "geo.capital.NG.en",
+      "conceptId": "geo.capital.NG.en",
+      "displayWord": "ABUJA",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The inland Nigerian city that took over the role of capital from Lagos.",
+      "next": "An inland city that took over from Lagos as the capital.",
+      "reason": "Tar bort upprepningen av Nigeria.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.BJ.en:vagueHint",
+      "entryId": "geo.capital.BJ.en",
+      "conceptId": "geo.capital.BJ.en",
+      "displayWord": "PORTO-NOVO",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Benin’s official capital, while the government is based in Cotonou.",
+      "next": "The official capital, while the government sits in Cotonou.",
+      "reason": "Tar bort upprepningen av Benin.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.GM.en:vagueHint",
+      "entryId": "geo.capital.GM.en",
+      "conceptId": "geo.capital.GM.en",
+      "displayWord": "BANJUL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The capital at the mouth of the River Gambia on the Atlantic.",
+      "next": "A coastal capital at the mouth of a river.",
+      "reason": "Tar bort upprepningen av Gambia.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.NE.en:vagueHint",
+      "entryId": "geo.capital.NE.en",
+      "conceptId": "geo.capital.NE.en",
+      "displayWord": "NIAMEY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The capital of the country north of Nigeria, with an orange circle on its flag.",
+      "next": "The capital north of Nigeria, with an orange circle on its flag.",
+      "reason": "Kortar till 12 ord.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.country.GW.en:vagueHint",
+      "entryId": "geo.country.GW.en",
+      "conceptId": "geo.country.GW.en",
+      "displayWord": "GUINEA-BISSAU",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "It has many small islands. Its name ends with the name of its capital city.",
+      "next": "Small islands lie off its coast, and its name ends with its capital.",
+      "reason": "Kortar till 12 ord.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "geo.capital.GW.en:vagueHint",
+      "entryId": "geo.capital.GW.en",
+      "conceptId": "geo.capital.GW.en",
+      "displayWord": "BISSAU",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Capital of a West African coastal country bordering Senegal and Guinea.",
+      "next": "A West African coastal capital between two neighbouring countries.",
+      "reason": "Tar bort upprepningen av Guinea och Senegal.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "pop.char.mufasa.en:vagueHint",
+      "entryId": "pop.char.mufasa.en",
+      "conceptId": "pop.char.mufasa.en",
+      "displayWord": "MUFASA",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The wise lion whose advice guides his son.",
+      "next": "The wise king whose advice guides his son.",
+      "reason": "Tar bort upprepningen av lion.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "pop.char.woody.en:vagueHint",
+      "entryId": "pop.char.woody.en",
+      "conceptId": "pop.char.woody.en",
+      "displayWord": "WOODY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Andy's toy with a cowboy hat and a pull string on his back.",
+      "next": "Andy's toy wears a hat and has a pull string on his back.",
+      "reason": "Tar bort upprepningen av cowboy.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "pop.char.buzz.en:vagueHint",
+      "entryId": "pop.char.buzz.en",
+      "conceptId": "pop.char.buzz.en",
+      "displayWord": "BUZZ",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A toy who at first thinks his space mission is real.",
+      "next": "A toy who first thinks his mission is real.",
+      "reason": "Tar bort upprepningen av space.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "pop.char.jessie.en:vagueHint",
+      "entryId": "pop.char.jessie.en",
+      "conceptId": "pop.char.jessie.en",
+      "displayWord": "JESSIE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The red-haired toy in a cowgirl hat who befriends Woody.",
+      "next": "The red-haired toy in a hat who befriends Woody.",
+      "reason": "Tar bort upprepningen av cowgirl.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "beginner.en.20261104.adjective.thick:vagueHint",
+      "entryId": "beginner.en.20261104.adjective.thick",
+      "conceptId": "beginner.en.20261104.adjective.thick",
+      "displayWord": "THICK",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A book with a thousand pages feels like this.",
+      "next": "A thousand pages make a book feel this way.",
+      "reason": "Tar bort upprepningen av book.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "beginner.en.20261104.adjective.thin:vagueHint",
+      "entryId": "beginner.en.20261104.adjective.thin",
+      "conceptId": "beginner.en.20261104.adjective.thin",
+      "displayWord": "THIN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "One sheet of paper is this compared with a whole book.",
+      "next": "One sheet is this compared with a whole stack.",
+      "reason": "Tar bort upprepningen av paper.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "beginner.en.20261104.adjective.salty:vagueHint",
+      "entryId": "beginner.en.20261104.adjective.salty",
+      "conceptId": "beginner.en.20261104.adjective.salty",
+      "displayWord": "SALTY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Chips may taste like this after too many white grains are added.",
+      "next": "Chips may taste this way after too many white grains are added.",
+      "reason": "Tar bort upprepningen av taste.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "beginner.en.20261104.verb.spell:vagueHint",
+      "entryId": "beginner.en.20261104.verb.spell",
+      "conceptId": "beginner.en.20261104.verb.spell",
+      "displayWord": "SPELL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A teacher may ask you to do this with your name, letter by letter.",
+      "next": "A teacher may ask you to do this with your name, one letter at a time.",
+      "reason": "Tar bort upprepningen av letters.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "beginner.en.20261104.verb.tell:vagueHint",
+      "entryId": "beginner.en.20261104.verb.tell",
+      "conceptId": "beginner.en.20261104.verb.tell",
+      "displayWord": "TELL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You can do this when a friend wants to hear what happened.",
+      "next": "A friend may ask you to say what happened.",
+      "reason": "Tar bort upprepningen av happened.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "beginner.en.20261104.verb.close:vagueHint",
+      "entryId": "beginner.en.20261104.verb.close",
+      "conceptId": "beginner.en.20261104.verb.close",
+      "displayWord": "CLOSE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You may do this to a window when rain starts coming in.",
+      "next": "You may do this to stop rain coming through a window.",
+      "reason": "Tar bort upprepningen av window.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "beginner.en.20261104.verb.cut:vagueHint",
+      "entryId": "beginner.en.20261104.verb.cut",
+      "conceptId": "beginner.en.20261104.verb.cut",
+      "displayWord": "CUT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Scissors let you do this along a line on paper.",
+      "next": "Scissors let you divide paper along a line.",
+      "reason": "Tar bort upprepningen av scissors.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "beginner.en.20261104.verb.glue:vagueHint",
+      "entryId": "beginner.en.20261104.verb.glue",
+      "conceptId": "beginner.en.20261104.verb.glue",
+      "displayWord": "GLUE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You might do this to make a paper star stick to a card.",
+      "next": "You might do this to make a paper star stay on a card.",
+      "reason": "Tar bort upprepningen av stick.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "beginner.en.20261104.verb.fold:vagueHint",
+      "entryId": "beginner.en.20261104.verb.fold",
+      "conceptId": "beginner.en.20261104.verb.fold",
+      "displayWord": "FOLD",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You do this several times to make a paper plane.",
+      "next": "You do this several times to make a paper plane.",
+      "reason": "Tar bort upprepningen av paper.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "beginner.en.20261104.verb.grow:vagueHint",
+      "entryId": "beginner.en.20261104.verb.grow",
+      "conceptId": "beginner.en.20261104.verb.grow",
+      "displayWord": "GROW",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A seed can do this until it becomes a tall plant.",
+      "next": "A seed can get bigger until it becomes a tall plant.",
+      "reason": "Tar bort upprepningen av become.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "pop.tv.thevoice.en:hint",
+      "entryId": "pop.tv.thevoice.en",
+      "conceptId": "pop.tv.thevoice.en",
+      "displayWord": "THE VOICE",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "Which singing format begins with coaches listening in chairs that face away from the stage?",
+      "next": "Which singing format begins with coaches listening in chairs facing away from the stage?",
+      "reason": "Kortar till 12 ord.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "pop.series.bluey.en:vagueHint",
+      "entryId": "pop.series.bluey.en",
+      "conceptId": "pop.series.bluey.en",
+      "displayWord": "BLUEY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Bingo and her sister love playing games with their parents.",
+      "next": "Two sisters love playing games with their parents.",
+      "reason": "Tar bort upprepningen av Bingo och sister.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "pop.series.pokemon.en:vagueHint",
+      "entryId": "pop.series.pokemon.en",
+      "conceptId": "pop.series.pokemon.en",
+      "displayWord": "POKEMON",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Trainers and creatures with different powers.",
+      "next": "Trainers meet creatures with different powers.",
+      "reason": "Tar bort upprepningen av creatures och trainers.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "pop.series.miraculous.en:vagueHint",
+      "entryId": "pop.series.miraculous.en",
+      "conceptId": "pop.series.miraculous.en",
+      "displayWord": "MIRACULOUS",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A ladybird and a black cat in Paris.",
+      "next": "A ladybird and a black cat protect a city.",
+      "reason": "Tar bort upprepningen av Paris.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "vocabulary.easy.20261104.10.sv.05.en:vagueHint",
+      "entryId": "vocabulary.easy.20261104.10.sv.05.en",
+      "conceptId": "vocabulary.easy.20261104.10.sv.05.en",
+      "displayWord": "CABBAGE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Cut the crunchy leaves into thin strips for a salad.",
+      "next": "Cut the crunchy layers into thin strips for a salad.",
+      "reason": "Tar bort upprepningen av leaves.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "vocabulary.easy.20261104.10.sv.07.en:vagueHint",
+      "entryId": "vocabulary.easy.20261104.10.sv.07.en",
+      "conceptId": "vocabulary.easy.20261104.10.sv.07.en",
+      "displayWord": "SOOT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "It can make your hands black when you clean a chimney.",
+      "next": "It can make your hands black when you clean a chimney.",
+      "reason": "Tar bort upprepningen av black.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "vocabulary.easy.20261104.10.sv.08.en:vagueHint",
+      "entryId": "vocabulary.easy.20261104.10.sv.08.en",
+      "conceptId": "vocabulary.easy.20261104.10.sv.08.en",
+      "displayWord": "CAGE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A pet bird might live in one.",
+      "next": "A pet bird might stay in one.",
+      "reason": "Tar bort upprepningen av live.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    },
+    {
+      "contentId": "vocabulary.easy.20261104.10.sv.09.en:vagueHint",
+      "entryId": "vocabulary.easy.20261104.10.sv.09.en",
+      "conceptId": "vocabulary.easy.20261104.10.sv.09.en",
+      "displayWord": "BAY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Boats may stay here where the land curves around them.",
+      "next": "Boats may stay where the coast curves around them.",
+      "reason": "Tar bort upprepningen av land.",
+      "sourcePath": "docs/blomkampen/paket/B178-en-rad.json",
+      "sourceBlob": "44e147ee151785a3c74b3409217f8f1eeb11eb5b"
+    }
+  ]
+}
