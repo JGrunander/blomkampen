@@ -9,6 +9,27 @@ Joakim hörde att vår röst läste "kör" fel i ledtråden "Den har fyra hjul o
 
 **Hört av Joakim:** kör och planet är fel med Sofie. Mattias "brygga" är inte heller perfekt och provas om med Sofie. Provet ligger i PR #1052.
 
+## Mätning av ljuden 1 januari kl. 20.50
+
+**Bekräftat fel av Joakim:** kör och brygga. Planet hördes också som fel, men den ledtråden är utbytt och används inte längre. **Engelskan:** inget fel hittat än. En maskinell mätning av engelskan gick inte att lita på.
+
+Alla 38 ljud med kör, körs och köra är mätta: ett riktigt tj-ljud brusar i 75 ms eller mer, ett k-ljud i högst 35 ms. Ord som köpa, kök och kött användes som facit för tj. 10 av 38 har k-ljud. **Åtta av dem används i spelet:**
+
+| Ljud | Mening | Var i spelet |
+|---|---|---|
+| sv-auto-010-0002 | Den har fyra hjul och kör på vägen. | Blomkampen nybörjare, lätt: BIL |
+| sv-auto-019-0185 | En bil som kör sjuka eller skadade människor till sjukhus. | AMBULANS, lätt |
+| sv-auto-019-0180 | Föraren sitter på en sadel och kör med hjälm. | MOPED, vag |
+| sv-auto-020-0341 | Där ska den som kör låta dig gå först. | ÖVERGÅNGSSTÄLLE, vag |
+| sv-auto-003-0027 | När vännerna kör fast kan bibliotekets böcker ge henne en idé. | HERMIONE, vag |
+| sv-auto-004-0083 | Bussen kör … stationen. | TILL, lätt och vag |
+| sv-auto-004-0142 | … Det kör … berget. | GENOM, lätt och vag |
+| sv-del-0825 | Skolbussen kör iväg. | Språklekar, Räkna ord |
+
+Används inte längre: sv-auto-002-0582 (gammal DATOR) och sv-auto-012-0081 (gammal RATT). **Kön:** 23 av 24 är rätt. sv-auto-006-0175 "Vill att kön genast ska röra sig." har tj-ljud men används inte längre.
+
+Mönster: efter "och" och "som" väljer rösten oftare fel. Nya ledtrådar bör därför undvika "och kör" och "som kör" tills uttalslistan finns.
+
 **Så är listan gjord:** alla 25 120 inspelade texter är genomsökta efter ord som stavas lika men uttalas olika. Jag har läst texterna, inte lyssnat. Bara "kör" är hört av Joakim. Resten är misstänkta tills någon har lyssnat.
 
 ## Svenska (Sofie)
