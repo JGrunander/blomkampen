@@ -11,7 +11,9 @@ for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:118
  for(const c of ['É','L','P','H','A','N','T'])await page.getByRole('button',{name:c,exact:true}).click();
  await expectWon(page,'ÉLÉPHANT');
  await page.goto('/?lang=fr&entry=extension.fr.sv.0311&support=sv');
- await expect(page.getByText(shownClue(bank.entries.find((e:any)=>e.entryId==='legacy.sv.0311').hint),{exact:true})).toBeVisible();
+ // The French word carries its own Swedish clue, which wins over the clue of the Swedish word (see meaningHint).
+ const ownClue=bank.entries.find((e:any)=>e.entryId==='extension.fr.sv.0311').hintTranslations.sv.hint;
+ await expect(page.getByText(shownClue(ownClue),{exact:true})).toBeVisible();
  expect(await page.locator('body').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
  await page.waitForTimeout(4000);
  await page.screenshot({path:'test-results/french-'+viewport.width+'.png',fullPage:true});
