@@ -330,8 +330,23 @@ const bytesPayload = (bytes: Uint8Array) => {
   bytes.forEach((b) => (bin += String.fromCharCode(b)));
   return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 };
-export async function sharedStudentUrl(list: Wordlist): Promise<string> {
-  const plain = encodeWordlist(list);
+/** With the same choice for every word the pupil never sees the other clue, so it stays out of the link. */
+const onlyChosenClue = (list: Wordlist): Wordlist => {
+  const [choice, ...others] = new Set(list.words.filter(hasTwoClues).map((w) => chosenClue(w, list)));
+  if (!choice || choice === "random" || others.length) return list;
+  // A clue has room for 300 characters; a longer vague clue travels beside the easy one, as before.
+  if (choice === "hard" && list.words.some((w) => (w.vagueHint?.length ?? 0) > 300)) return list;
+  return {
+    ...list,
+    hintDifficulty: choice,
+    words: list.words.map((w) => hasTwoClues(w)
+      ? { ...w, hint: choice === "hard" ? w.vagueHint : w.hint, vagueHint: undefined }
+      : w),
+  };
+};
+/** `tight` is for a QR code that is otherwise too large. A game saved on the device before 31 December 2026 cannot open it. */
+export async function sharedStudentUrl(list: Wordlist, tight = false): Promise<string> {
+  const plain = encodeWordlist(onlyChosenClue(list));
   let payload = plain;
   if (
     typeof CompressionStream !== "undefined" &&
@@ -339,9 +354,9 @@ export async function sharedStudentUrl(list: Wordlist): Promise<string> {
   ) {
     try {
       const compressed = await new Response(
-        new Blob([plain]).stream().pipeThrough(new CompressionStream("gzip")),
+        new Blob([tight ? fromBase64Url(plain) : plain]).stream().pipeThrough(new CompressionStream("gzip")),
       ).arrayBuffer();
-      const packed = "z." + bytesPayload(new Uint8Array(compressed));
+      const packed = (tight ? "j." : "z.") + bytesPayload(new Uint8Array(compressed));
       if (packed.length < plain.length) payload = packed;
     } catch {
       /* Plain snapshots also work when compression is unavailable. */
@@ -352,7 +367,9 @@ export async function sharedStudentUrl(list: Wordlist): Promise<string> {
 export async function decodeSharedWordlist(
   payload: string,
 ): Promise<Wordlist | null> {
-  if (!payload.startsWith("z.")) return decodeWordlist(payload);
+  const tight = payload.startsWith("j.");
+  if (!tight && !payload.startsWith("z.")) return decodeWordlist(payload);
+  const read = (text: string) => decodeWordlist(tight ? toBase64Url(text) : text);
   try {
     if (payload.length > 160000) return null;
     const b64 = payload.slice(2).replace(/-/g, "+").replace(/_/g, "/");
@@ -360,7 +377,7 @@ export async function decodeSharedWordlist(
     const packed = Uint8Array.from(bin, (c) => c.charCodeAt(0));
     if (typeof DecompressionStream === "undefined") {
       const { gunzip } = await import("./gunzip");
-      return decodeWordlist(new TextDecoder().decode(gunzip(packed, 160000)));
+      return read(new TextDecoder().decode(gunzip(packed, 160000)));
     }
     const stream = new Blob([packed])
       .stream()
@@ -380,7 +397,7 @@ export async function decodeSharedWordlist(
       text += decoder.decode(value, { stream: true });
     }
     text += decoder.decode();
-    return decodeWordlist(text);
+    return read(text);
   } catch {
     return null;
   }
