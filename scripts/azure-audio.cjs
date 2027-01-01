@@ -20,6 +20,8 @@ const FORMAT = 'audio-24khz-96kbitrate-mono-mp3';
 const VOICES = {
   sofie: { locale: 'sv-SE', name: 'sv-SE-SofieNeural', rate: '-10%' },
   mattias: { locale: 'sv-SE', name: 'sv-SE-MattiasNeural', rate: '-10%' },
+  // Azure's third Swedish voice, for comparing words that Sofie reads wrongly (owner's request 1 January 2027).
+  hillevi: { locale: 'sv-SE', name: 'sv-SE-HilleviNeural', rate: '-10%' },
   sonia: { locale: 'en-GB', name: 'en-GB-SoniaNeural', rate: '-35%' },
   // Trial voices for the next languages (owner's request 29 December 2026), each at two tempos.
   elvira: { locale: 'es-ES', name: 'es-ES-ElviraNeural', rate: '-10%' },
