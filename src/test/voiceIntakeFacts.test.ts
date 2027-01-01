@@ -36,6 +36,8 @@ export function spokenTexts(language: "sv" | "en"): string[] {
       ?? (language === "sv" ? swedishChallengeSpokenPrompt : englishChallengeSpokenPrompt)(round) ?? question);
     options.forEach(add);
   }
+  // Vad är det som låter? plays an effect, but its question and the words on its pictures are read aloud.
+  for (const round of playableSoundRounds(language, "listen")) { add(questionForSoundRound(language, round, "listen")); round[2].forEach(add); }
   // On the letter cards the sounds have their own order, because a voice reads a single letter as its name.
   for (const mode of ["letter", "readWord"] as const) for (const round of playableSoundRounds(language, mode)) {
     add(questionForSoundRound(language, round, mode));
@@ -47,6 +49,9 @@ export function spokenTexts(language: "sv" | "en"): string[] {
   for (const topic of playTopics) for (const part of spokenWordClassCard(explanationTitle(topic, language), wordClassCard(topic, language)!, language)) add(part.text);
   // The answers to Vanliga tecken are read aloud when they are solved.
   if (language === "sv") for (const word of publishedWords("sv")) if (word.category === "Teckenspråk Vanliga") add(word.word.toLocaleLowerCase("sv"));
+  // The answer in Blomkampen is read aloud when the round is over. Small letters, so that a short word is not spelled out.
+  // Single letters and the hand alphabet keep the voice of the device (owner's decisions 29 December 2026 and 1 January 2027).
+  for (const word of publishedWords(language)) if (!word.category.includes("Teckenspråk") && [...word.word].length > 1) add(word.word.toLocaleLowerCase(language));
   // Vanliga uttryck is recorded before its pictures are finished.
   commonExpressions.forEach(phrase => add(phrase[language]));
   // Blomkampen för nybörjare: the clue and the word. Small letters, so that a short word is not spelled out.
@@ -81,6 +86,9 @@ it("gives the voice intake every spoken text", () => {
       .flatMap(source => source.files).filter(file => file.text).map(file => file.language + ":" + speechKey(file.text!))) : new Set();
   // Most of the game already has its voice. A big drop means that the texts are read wrongly here.
   expect(facts.en.filter(text => recorded.has("en:" + speechKey(text))).length / facts.en.length).toBeGreaterThan(0.6);
+  // Everything that is heard has to be here, otherwise it is never ordered (MONDAY and the question of the sounds were missed until 1 January 2027).
+  for (const text of ["What is making that sound?", "Clapping", "Monday"]) expect(facts.en.map(speechKey)).toContain(speechKey(text));
+  for (const text of ["Vad är det som låter?", "Handklappning", "Måndag"]) expect(facts.sv.map(speechKey)).toContain(speechKey(text));
   const clues = clueTexts();
   expect(clues.sv.length).toBeGreaterThan(3500);
   expect(clues.en.length).toBeGreaterThan(3500);
