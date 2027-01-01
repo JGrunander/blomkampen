@@ -1,0 +1,718 @@
+{
+ "schemaVersion": 1,
+ "paket": "W06",
+ "sprak": "fr-FR",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/W06-FR",
+   "commit": "c061985a68b0fef5f4867856daf8fc09de90c71f"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/W06-FR-r2",
+   "commit": "a77040537e9fccbb45249e2d1c9dc67409c9f18e"
+  }
+ ],
+ "antal": {
+  "rader": 20,
+  "godkanda": 20,
+  "rattadeRader": 20,
+  "underkanda": 0
+ },
+ "godkanda": [
+  {
+   "id": "shop",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "affär",
+   "en": "shop",
+   "fr": {
+    "ord": "magasin",
+    "latt": "Un endroit où l'on achète des choses.",
+    "vag": "Tu remplis un panier, puis tu passes à la caisse.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "MAGASIN"
+    ]
+   }
+  },
+  {
+   "id": "market",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "marknad",
+   "en": "market",
+   "fr": {
+    "ord": "marché",
+    "latt": "Des vendeurs y installent leurs tables dehors.",
+    "vag": "« Ils sont beaux, mes melons ! » crie un monsieur.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "MARCHÉ"
+    ]
+   }
+  },
+  {
+   "id": "library",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "bibliotek",
+   "en": "library",
+   "fr": {
+    "ord": "bibliothèque",
+    "latt": "Un endroit où l'on peut emprunter des livres.",
+    "vag": "On y parle tout bas, et tu as une carte à ton nom.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "BIBLIOTHÈQUE"
+    ]
+   }
+  },
+  {
+   "id": "chemist",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "apotek",
+   "en": "chemist",
+   "fr": {
+    "ord": "pharmacie",
+    "latt": "Un endroit où l'on achète des médicaments.",
+    "vag": "Une croix verte brille au-dessus de la porte.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "PHARMACIE"
+    ]
+   }
+  },
+  {
+   "id": "church",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "kyrka",
+   "en": "church",
+   "fr": {
+    "ord": "église",
+    "latt": "Un bâtiment où des personnes se réunissent pour prier.",
+    "vag": "Ses cloches sonnent pour un mariage.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "ÉGLISE"
+    ]
+   }
+  },
+  {
+   "id": "museum",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "museum",
+   "en": "museum",
+   "fr": {
+    "ord": "musée",
+    "latt": "Un lieu où l'on expose des tableaux, des statues ou des objets anciens.",
+    "vag": "On regarde, mais on ne touche pas !",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "MUSÉE"
+    ]
+   }
+  },
+  {
+   "id": "cinema",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "bio",
+   "en": "cinema",
+   "fr": {
+    "ord": "cinéma",
+    "latt": "Un endroit où l'on regarde un film.",
+    "vag": "La lumière s'éteint et ça sent le pop-corn.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "CINÉMA"
+    ]
+   }
+  },
+  {
+   "id": "theatre",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "teater",
+   "en": "theatre",
+   "fr": {
+    "ord": "théâtre",
+    "latt": "Un endroit où des acteurs jouent sur une scène.",
+    "vag": "On frappe trois coups avant de lever le rideau.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "THÉÂTRE"
+    ]
+   }
+  },
+  {
+   "id": "swimming-pool",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "simhall",
+   "en": "swimming pool",
+   "fr": {
+    "ord": "piscine",
+    "latt": "Un grand bassin où l'on va nager.",
+    "vag": "Il faut un maillot, et parfois un bonnet.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "PISCINE"
+    ]
+   }
+  },
+  {
+   "id": "restaurant",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "restaurang",
+   "en": "restaurant",
+   "fr": {
+    "ord": "restaurant",
+    "latt": "Un endroit où l'on paie pour manger.",
+    "vag": "Un serveur t'apporte le menu.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "RESTAURANT"
+    ]
+   }
+  },
+  {
+   "id": "cafe",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "kafé",
+   "en": "café",
+   "fr": {
+    "ord": "café",
+    "latt": "Un endroit où l'on s'assoit pour boire quelque chose.",
+    "vag": "Des gens lisent le journal en terrasse.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "CAFÉ"
+    ]
+   }
+  },
+  {
+   "id": "bakery",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "bageri",
+   "en": "bakery",
+   "fr": {
+    "ord": "boulangerie",
+    "latt": "Un magasin où l'on achète du pain.",
+    "vag": "Les croissants du dimanche viennent de là.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "BOULANGERIE"
+    ]
+   }
+  },
+  {
+   "id": "square",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "torg",
+   "en": "square",
+   "fr": {
+    "ord": "place",
+    "latt": "Un grand espace ouvert au milieu de la ville.",
+    "vag": "Il y a une fontaine et des bancs, et parfois un marché.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "PLACE"
+    ]
+   }
+  },
+  {
+   "id": "park",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "park",
+   "en": "park",
+   "fr": {
+    "ord": "parc",
+    "latt": "Un grand jardin public.",
+    "vag": "Il y a des allées, un étang et des balançoires.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "PARC"
+    ]
+   }
+  },
+  {
+   "id": "farm",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "bondgård",
+   "en": "farm",
+   "fr": {
+    "ord": "ferme",
+    "latt": "Un endroit où l'on élève des animaux.",
+    "vag": "On y entend les vaches, les poules et le tracteur.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "FERME"
+    ]
+   }
+  },
+  {
+   "id": "castle",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "slott",
+   "en": "castle",
+   "fr": {
+    "ord": "château",
+    "latt": "Un grand bâtiment où vivait un roi.",
+    "vag": "Il a des tours et un pont-levis.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "CHÂTEAU"
+    ]
+   }
+  },
+  {
+   "id": "village",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "by",
+   "en": "village",
+   "fr": {
+    "ord": "village",
+    "latt": "Quelques rues et quelques maisons à la campagne.",
+    "vag": "Tout le monde s'y connaît.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "VILLAGE"
+    ]
+   }
+  },
+  {
+   "id": "town",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "stad",
+   "en": "town",
+   "fr": {
+    "ord": "ville",
+    "latt": "Un endroit avec beaucoup de rues et d'immeubles.",
+    "vag": "Paris en est une, et Lyon aussi.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "VILLE"
+    ]
+   }
+  },
+  {
+   "id": "country",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "land",
+   "en": "country",
+   "fr": {
+    "ord": "pays",
+    "latt": "Un territoire avec son drapeau et ses lois.",
+    "vag": "La France en est un, et la Suède aussi.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "PAYS"
+    ]
+   }
+  },
+  {
+   "id": "map",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "karta",
+   "en": "map",
+   "fr": {
+    "ord": "carte",
+    "latt": "Un dessin qui montre où se trouvent les lieux.",
+    "vag": "Le pirate en a une pour trouver le trésor.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "CARTE"
+    ]
+   }
+  }
+ ],
+ "rattade": [
+  {
+   "id": "shop",
+   "sv": "affär",
+   "ord": "magasin",
+   "falt": "fr.vag",
+   "fore": "Tu choisis quelque chose sur un rayon et tu paies à la caisse.",
+   "efter": "Tu remplis un panier, puis tu passes à la caisse.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "market",
+   "sv": "marknad",
+   "ord": "marché",
+   "falt": "fr.latt",
+   "fore": "Un endroit où plusieurs vendeurs installent leurs tables pour vendre des choses.",
+   "efter": "Des vendeurs y installent leurs tables dehors.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "market",
+   "sv": "marknad",
+   "ord": "marché",
+   "falt": "fr.vag",
+   "fore": "On se promène dehors entre des stands de fruits, de légumes et de fleurs.",
+   "efter": "« Ils sont beaux, mes melons ! » crie un monsieur.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "library",
+   "sv": "bibliotek",
+   "ord": "bibliothèque",
+   "falt": "fr.vag",
+   "fore": "Tu dois rapporter les livres à la date prévue.",
+   "efter": "On y parle tout bas, et tu as une carte à ton nom.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "chemist",
+   "sv": "apotek",
+   "ord": "pharmacie",
+   "falt": "fr.vag",
+   "fore": "En France, une croix verte indique souvent cet endroit.",
+   "efter": "Une croix verte brille au-dessus de la porte.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "church",
+   "sv": "kyrka",
+   "ord": "église",
+   "falt": "fr.vag",
+   "fore": "Ses cloches peuvent sonner pour inviter les gens à la messe.",
+   "efter": "Ses cloches sonnent pour un mariage.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "museum",
+   "sv": "museum",
+   "ord": "musée",
+   "falt": "fr.vag",
+   "fore": "On y apprend des choses sur l'art ou l'histoire.",
+   "efter": "On regarde, mais on ne touche pas !",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "cinema",
+   "sv": "bio",
+   "ord": "cinéma",
+   "falt": "fr.latt",
+   "fore": "Un endroit où l'on regarde un film sur grand écran.",
+   "efter": "Un endroit où l'on regarde un film.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "cinema",
+   "sv": "bio",
+   "ord": "cinéma",
+   "falt": "fr.vag",
+   "fore": "Tu peux y manger du pop-corn pendant la séance.",
+   "efter": "La lumière s'éteint et ça sent le pop-corn.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "theatre",
+   "sv": "teater",
+   "ord": "théâtre",
+   "falt": "fr.latt",
+   "fore": "Un endroit où des acteurs jouent devant un public.",
+   "efter": "Un endroit où des acteurs jouent sur une scène.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "theatre",
+   "sv": "teater",
+   "ord": "théâtre",
+   "falt": "fr.vag",
+   "fore": "À la fin, on applaudit les personnes qui ont joué sur scène.",
+   "efter": "On frappe trois coups avant de lever le rideau.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "swimming-pool",
+   "sv": "simhall",
+   "ord": "piscine",
+   "falt": "fr.latt",
+   "fore": "Un bâtiment avec un grand bassin où les gens viennent nager.",
+   "efter": "Un grand bassin où l'on va nager.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "swimming-pool",
+   "sv": "simhall",
+   "ord": "piscine",
+   "falt": "fr.vag",
+   "fore": "Tu y mets ton maillot avant de suivre un cours de natation.",
+   "efter": "Il faut un maillot, et parfois un bonnet.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "restaurant",
+   "sv": "restaurang",
+   "ord": "restaurant",
+   "falt": "fr.latt",
+   "fore": "Un endroit où l'on commande un repas.",
+   "efter": "Un endroit où l'on paie pour manger.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "restaurant",
+   "sv": "restaurang",
+   "ord": "restaurant",
+   "falt": "fr.vag",
+   "fore": "Un serveur apporte souvent la nourriture.",
+   "efter": "Un serveur t'apporte le menu.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "cafe",
+   "sv": "kafé",
+   "ord": "café",
+   "falt": "fr.latt",
+   "fore": "Un lieu où l'on s'assoit pour boire une boisson chaude ou fraîche.",
+   "efter": "Un endroit où l'on s'assoit pour boire quelque chose.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "cafe",
+   "sv": "kafé",
+   "ord": "café",
+   "falt": "fr.vag",
+   "fore": "Tu peux y prendre un chocolat chaud avec un petit gâteau.",
+   "efter": "Des gens lisent le journal en terrasse.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "bakery",
+   "sv": "bageri",
+   "ord": "boulangerie",
+   "falt": "fr.latt",
+   "fore": "Un magasin où l'on achète du pain et des pâtisseries.",
+   "efter": "Un magasin où l'on achète du pain.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "bakery",
+   "sv": "bageri",
+   "ord": "boulangerie",
+   "falt": "fr.vag",
+   "fore": "Dès le matin, les gens y font la queue pour acheter leur baguette.",
+   "efter": "Les croissants du dimanche viennent de là.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "square",
+   "sv": "torg",
+   "ord": "place",
+   "falt": "fr.latt",
+   "fore": "Un grand espace ouvert de la ville, souvent entouré de bâtiments.",
+   "efter": "Un grand espace ouvert au milieu de la ville.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "square",
+   "sv": "torg",
+   "ord": "place",
+   "falt": "fr.vag",
+   "fore": "On y installe parfois une fontaine ou des stands pour les fêtes.",
+   "efter": "Il y a une fontaine et des bancs, et parfois un marché.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "park",
+   "sv": "park",
+   "ord": "parc",
+   "falt": "fr.latt",
+   "fore": "Un espace vert où l'on peut se promener.",
+   "efter": "Un grand jardin public.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "park",
+   "sv": "park",
+   "ord": "parc",
+   "falt": "fr.vag",
+   "fore": "En ville, tu peux y courir dans l'herbe loin des voitures.",
+   "efter": "Il y a des allées, un étang et des balançoires.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "farm",
+   "sv": "bondgård",
+   "ord": "ferme",
+   "falt": "fr.latt",
+   "fore": "Un endroit où l'on cultive des plantes ou élève des animaux.",
+   "efter": "Un endroit où l'on élève des animaux.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "farm",
+   "sv": "bondgård",
+   "ord": "ferme",
+   "falt": "fr.vag",
+   "fore": "On peut y voir des champs et une grange.",
+   "efter": "On y entend les vaches, les poules et le tracteur.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "castle",
+   "sv": "slott",
+   "ord": "château",
+   "falt": "fr.latt",
+   "fore": "Un grand bâtiment ancien où des rois pouvaient habiter.",
+   "efter": "Un grand bâtiment où vivait un roi.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "castle",
+   "sv": "slott",
+   "ord": "château",
+   "falt": "fr.vag",
+   "fore": "Il peut avoir des tours et de hauts murs.",
+   "efter": "Il a des tours et un pont-levis.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "village",
+   "sv": "by",
+   "ord": "village",
+   "falt": "fr.latt",
+   "fore": "Un groupe de maisons qui forme un lieu plus petit qu'une ville.",
+   "efter": "Quelques rues et quelques maisons à la campagne.",
+   "skal": "Ett ord ur samma familj som svaret stod i ledtråden."
+  },
+  {
+   "id": "village",
+   "sv": "by",
+   "ord": "village",
+   "falt": "fr.vag",
+   "fore": "On y trouve des maisons et parfois une petite place.",
+   "efter": "Tout le monde s'y connaît.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "town",
+   "sv": "stad",
+   "ord": "ville",
+   "falt": "fr.latt",
+   "fore": "Un lieu habité avec beaucoup de rues et de bâtiments, plus grand qu'un village.",
+   "efter": "Un endroit avec beaucoup de rues et d'immeubles.",
+   "skal": "Ett ord ur samma familj som svaret stod i ledtråden."
+  },
+  {
+   "id": "town",
+   "sv": "stad",
+   "ord": "ville",
+   "falt": "fr.vag",
+   "fore": "On peut y prendre le bus pour aller d'un quartier à un autre.",
+   "efter": "Paris en est une, et Lyon aussi.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "country",
+   "sv": "land",
+   "ord": "pays",
+   "falt": "fr.latt",
+   "fore": "Un territoire qui a ses propres lois et souvent son propre drapeau.",
+   "efter": "Un territoire avec son drapeau et ses lois.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "country",
+   "sv": "land",
+   "ord": "pays",
+   "falt": "fr.vag",
+   "fore": "La France et la Suède sont des exemples.",
+   "efter": "La France en est un, et la Suède aussi.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "map",
+   "sv": "karta",
+   "ord": "carte",
+   "falt": "fr.vag",
+   "fore": "Tu peux y suivre du doigt la route entre deux villes.",
+   "efter": "Le pirate en a une pour trouver le trésor.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  }
+ ],
+ "underkanda": [],
+ "fraga": [
+  "BIBLIOTHÈQUE betyder både bibliotek och bokhylla (M-paketet). Är det okej att ordet finns två gånger?"
+ ],
+ "anmarkning": "Fältet fore är texten efter ChatGPT:s r2. R4-FR-W behövs inte längre: alla rader är lästa här."
+}

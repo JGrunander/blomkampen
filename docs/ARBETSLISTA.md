@@ -79,6 +79,12 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 9. **Säg ordet högt. Titta inte på bokstaven.** Fel: `aubergine` och `autoroute` som ord på /a/ (de börjar på /o/), `aigle` i par med `abeille`, `girafe` i par med `gare`, `pieuvre` som ord på /v/. Felsvaret ska också låta tydligt annorlunda: inte b mot p, s mot ch eller é mot è.
 10. **Bilden ska visa just det ordet, och ordet får inte redan finnas i ett äldre paket.** Fel: 🌼 för BOURGEON, 🧶 för FIL, 🥬 för både CHOU och RADIS. Åtta av tio rader i S17 bokstav fanns redan.
 
+**Tre regler till, efter granskningen av franskan G och W (1 januari). Gäller alla språk och alla nya paket:**
+
+11. **Den vaga ska visa en scen som barnet känner igen, inte en allmän mening.** Skriv inte "den kan vara…" eller "man kan…". Fel: `Elle peut être petite ou grande` för FILLE, `On peut en manger plusieurs à la fois` för RAISIN. Rätt: `Le loup souffle dessus et elle s'envole` för MAISON, `Il a une carotte à la place du nez` för BONHOMME DE NEIGE.
+12. **Ledtråden ska lägga till något, inte säga meningen med luckan en gång till.** Fel: `Je suis placé en face de la porte` och `La porte est juste face à moi` till samma lucka. Skriv ett villkor eller en följd: `Il me suffit de tendre le bras pour la toucher`.
+13. **Svaret ska vara ett ord, i rätt form.** Inte "X eller Y" (`ami ou amie`). Jämför inte ett feminint ord när svaret är maskulint (`une souris` … PETIT). Byt då ordet i exemplet, och skriv inte "svara i maskulinum". Kontrollera också att ordet inte redan finns i ett M-paket: 18 ord i W fanns redan.
+
 Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt när det är klart. Är ett paket redan påbörjat: gör klart det först.
 
 **Ny ordning 31 december kl. 21 (Joakim: maxa ChatGPT före den 5 januari). Den här tabellen gäller före allt annat i filen.** Alla äldre paket är lämnade: A, D, E, F, G, I, J, K, M, S1–S17, T01–T23, U, V, W01–W16 och X. Gör inte om dem.
@@ -90,7 +96,7 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | 2 | Text | **Svenska och engelska: blindtest av ledtrådarna** | `BT-SV01`–`10`, `BT-EN01`–`10` |
 | 3 | Text | **Svenska och engelska: nya övningar med orden som får bild** | `NY-SV`, `NY-EN` |
 | 3 | Bilder | De osäkra tecknen, bara efter filmbeskrivningen nedanför | T24, T25 |
-| 4 | Text | **Franska:** blindtest, omskrivning och ljudövningar utan facit | `BT-FR01`–`07`, `R4-FR-W01`–`03`, `LJ-FR` (3) |
+| 4 | Text | **Franska:** blindtest och ljudövningar utan facit. `R4-FR-W` behövs inte längre: Claude har läst alla rader | `BT-FR01`–`07`, `LJ-FR` (3) |
 | 5 | Text | **Spanska:** omskrivning och ljudövningar utan facit | `R4-ES` (11), `LJ-ES` (3) |
 | 6 | Text | **Serbiska:** omskrivning och ljudövningar utan facit | `R4-SR` (10), `LJ-SR` (3) |
 | 7 | Text | Förslag på 100 bilder som ger flest nya övningar | BL1 |
@@ -110,7 +116,7 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 
 **BT, blindtest.** Du får ledtrådarna men inte svaret, precis som barnet. Svenska och engelska görs i steg 2, franska i steg 4. Underlag: `docs/blomkampen/paket/BT-SV01.json` till `BT-SV10`, `BT-EN01` till `BT-EN10` och `BT-FR01` till `BT-FR07`, 100 rader i varje. **Öppna inte `docs/blomkampen/facit/`, och slå inte upp svaret.** **Nytt 31 december kl. 23:** de lätta ledtrådarna ligger nu i en egen fil, `<paket>-latt.json`. Gissa först på alla 100 vaga och skriv ned dem. Öppna sedan den lätta filen och ändra inte de vaga gissningarna. `BT-SV01`–`03` är klara och görs inte om. Skriv för varje rad: `nr`, `vagGissning` (**alltid tre olika ord** som passar på den vaga ledtråden och antalet bokstäver, det troligaste först), `lattGissning` (ett ord) och `svartOrd` (ord i ledtråden som ett barn på 7–9 år inte kan, annars tom lista). `bokstaver` "4 2 4" betyder tre ord. Gissar du fel gör det inget: det är då vi ser att ledtråden är dålig. Lämna `docs/content-review/drafts/blindtest/<paket>.json` på `drafts/blindtest/<paket>`. Claude jämför med facit.
 
-**R4, skriv om de utpekade raderna.** Underlag: `docs/blomkampen/paket/`: `R4-FR-W01`–`03`, `R4-ES-M01`–`08`, `R4-ES-W01`–`03`, `R4-SR-M01`–`07`, `R4-SR-W01`–`03`. Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
+**R4, skriv om de utpekade raderna.** Franska görs inte (klart 1 januari). Underlag: `docs/blomkampen/paket/`: `R4-ES-M01`–`08`, `R4-ES-W01`–`03`, `R4-SR-M01`–`07`, `R4-SR-W01`–`03`. Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
 
 **LJ, lös ljudövningarna utan facit.** Ett paket per språk och övning: `LJ-FR-rim`, `LJ-FR-forsta`, `LJ-FR-sista` och samma för `ES` och `SR`. **Nytt 1 januari:** franskans felsvar är redan utbytta. Ta de franska övningarna ur `docs/blomkampen/granskat/S2-FR.json` till `S16-sista-FR.json` (under `godkanda`), inte ur de gamla paketen, och skriv inga `nyaVal` på franska. Ta övningarna i S2, S3, S7, S8, S10–S12 och S16 för språket. Titta bara på frågan och valen. Skriv för varje övning: `paket`, `id`, uttalet av **alla** ord i IPA, vilka val som är rätt efter ljudet och till sist om det stämmer med `svar`. Är två val rätt eller inget: skriv det. **Byt också felsvar som upprepas.** Claude har räknat: `авион` är felsvar i 143 av 402 övningar, `abeille` i 95 av 391 och `лав` i 119 av 378. Då lär sig barnet att det ordet alltid är fel. Inget ord får vara felsvar fler än 8 gånger i samma övning. Skriv nya felsvar i `nyaVal`, med bild som finns. Lämna `docs/content-review/drafts/es-fr-sr/<paket>.json` på `drafts/content/es-fr-sr/<paket>`.
 
@@ -637,6 +643,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | Franska | M01–M19, alla ord och ledtrådar | 738 | 374 | 8 |
 | Franska | V01–V02 och S1–S17, uttryck, nybörjare och alla övningar | 2936 | 1105 | 68 |
 | Franska | G-FR01–G-FR10, grammatik och ordklasser | 584 | 510 | 4 |
+| Franska | W01–W16, vanliga ord. **Alla lämnade franska paket är nu lästa** | 285 | 282 | 21 |
 | Spanska | – | 0 | 0 | 0 |
 | Serbiska | – | 0 | 0 | 0 |
 

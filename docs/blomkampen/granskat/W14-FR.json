@@ -1,0 +1,613 @@
+{
+ "schemaVersion": 1,
+ "paket": "W14",
+ "sprak": "fr-FR",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/W14-FR",
+   "commit": "b74e0d186741070386032251f1bc43309d76c784"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/W14-FR-r2",
+   "commit": "8eb1a28ca71aa80f2f80129cac56466bf669fd8a"
+  }
+ ],
+ "antal": {
+  "rader": 16,
+  "godkanda": 16,
+  "rattadeRader": 16,
+  "underkanda": 0
+ },
+ "godkanda": [
+  {
+   "id": "pay",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "betala",
+   "en": "pay",
+   "fr": {
+    "ord": "payer",
+    "artikel": null,
+    "godkanda": [
+     "PAYER"
+    ],
+    "latt": "Donner de l'argent à la caisse.",
+    "vag": "Tu sors ton porte-monnaie à la boulangerie.",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "drop",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "tappa",
+   "en": "drop",
+   "fr": {
+    "ord": "laisser tomber",
+    "artikel": null,
+    "godkanda": [
+     "LAISSER TOMBER"
+    ],
+    "latt": "Lâcher un objet sans le vouloir.",
+    "vag": "Oups, ton verre est en mille morceaux !",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "hit",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "slå",
+   "en": "hit",
+   "fr": {
+    "ord": "frapper",
+    "artikel": null,
+    "godkanda": [
+     "FRAPPER"
+    ],
+    "latt": "Donner un coup.",
+    "vag": "Toc toc ! Tu le fais à la porte.",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "push",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "knuffa",
+   "en": "push",
+   "fr": {
+    "ord": "pousser",
+    "artikel": null,
+    "godkanda": [
+     "POUSSER"
+    ],
+    "latt": "Faire avancer quelque chose devant soi.",
+    "vag": "La voiture est en panne, tout le monde s'y met.",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "start",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "börja",
+   "en": "start",
+   "fr": {
+    "ord": "commencer",
+    "artikel": null,
+    "godkanda": [
+     "COMMENCER"
+    ],
+    "latt": "Faire le tout début de quelque chose.",
+    "vag": "« À vos marques, prêts, partez ! »",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "stop",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "sluta",
+   "en": "stop",
+   "fr": {
+    "ord": "arrêter",
+    "artikel": null,
+    "godkanda": [
+     "ARRÊTER"
+    ],
+    "latt": "Ne plus continuer.",
+    "vag": "« Stop ! Ça suffit maintenant ! »",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "win",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "vinna",
+   "en": "win",
+   "fr": {
+    "ord": "gagner",
+    "artikel": null,
+    "godkanda": [
+     "GAGNER"
+    ],
+    "latt": "Être le meilleur à la fin du jeu.",
+    "vag": "Tu lèves la coupe et tout le monde t'applaudit.",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "lose",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "förlora",
+   "en": "lose",
+   "fr": {
+    "ord": "perdre",
+    "artikel": null,
+    "godkanda": [
+     "PERDRE"
+    ],
+    "latt": "Ne pas gagner.",
+    "vag": "Où est ma deuxième chaussette ?",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "hide",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "gömma",
+   "en": "hide",
+   "fr": {
+    "ord": "cacher",
+    "artikel": null,
+    "godkanda": [
+     "CACHER"
+    ],
+    "latt": "Mettre quelque chose où les autres ne le voient pas.",
+    "vag": "Le pirate enterre son trésor sur l'île.",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "love",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "älska",
+   "en": "love",
+   "fr": {
+    "ord": "adorer",
+    "artikel": null,
+    "godkanda": [
+     "ADORER"
+    ],
+    "latt": "Aimer très, très fort.",
+    "vag": "Les frites ? Tu en mangerais tous les jours !",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "like",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "gilla",
+   "en": "like",
+   "fr": {
+    "ord": "aimer",
+    "artikel": null,
+    "godkanda": [
+     "AIMER"
+    ],
+    "latt": "Trouver que quelque chose est très bien.",
+    "vag": "Tu offres un cœur à ta maman pour le lui dire.",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "travel",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "resa",
+   "en": "travel",
+   "fr": {
+    "ord": "voyager",
+    "artikel": null,
+    "godkanda": [
+     "VOYAGER"
+    ],
+    "latt": "Partir loin, dans un autre pays.",
+    "vag": "Tu fais ta valise et tu prends l'avion.",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "call",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "ringa",
+   "en": "call",
+   "fr": {
+    "ord": "appeler",
+    "artikel": null,
+    "godkanda": [
+     "APPELER"
+    ],
+    "latt": "Utiliser le téléphone pour parler à quelqu'un.",
+    "vag": "Crie son nom, il n'est pas loin.",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "wave-2",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "vinka",
+   "en": "wave",
+   "fr": {
+    "ord": "faire coucou",
+    "artikel": null,
+    "godkanda": [
+     "FAIRE COUCOU"
+    ],
+    "latt": "Bouger la main pour dire bonjour ou au revoir.",
+    "vag": "Mamie s'éloigne dans le train, et tu agites le bras.",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "clap",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "klappa",
+   "en": "clap",
+   "fr": {
+    "ord": "applaudir",
+    "artikel": null,
+    "godkanda": [
+     "APPLAUDIR"
+    ],
+    "latt": "Taper des mains pour faire du bruit.",
+    "vag": "Le spectacle est fini, bravo !",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  },
+  {
+   "id": "blow",
+   "kategori": "Göra",
+   "sprak": "fr-FR",
+   "sv": "blåsa",
+   "en": "blow",
+   "fr": {
+    "ord": "souffler",
+    "artikel": null,
+    "godkanda": [
+     "SOUFFLER"
+    ],
+    "latt": "Faire sortir de l'air par la bouche.",
+    "vag": "Il y a huit bougies sur ton gâteau.",
+    "niva": "easy",
+    "ordklass": "verb",
+    "bild": "NAV kontrollerar bildmatchning",
+    "status": "ny"
+   }
+  }
+ ],
+ "rattade": [
+  {
+   "id": "pay",
+   "sv": "betala",
+   "ord": "payer",
+   "falt": "fr.latt",
+   "fore": "Donner de l'argent pour ce que tu as acheté.",
+   "efter": "Donner de l'argent à la caisse.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "pay",
+   "sv": "betala",
+   "ord": "payer",
+   "falt": "fr.vag",
+   "fore": "Tu remets de l'argent à la caisse pour tes courses.",
+   "efter": "Tu sors ton porte-monnaie à la boulangerie.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "drop",
+   "sv": "tappa",
+   "ord": "laisser tomber",
+   "falt": "fr.latt",
+   "fore": "Lâcher un objet sans le vouloir et le voir chuter.",
+   "efter": "Lâcher un objet sans le vouloir.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "drop",
+   "sv": "tappa",
+   "ord": "laisser tomber",
+   "falt": "fr.vag",
+   "fore": "Il glisse de ta main et arrive par terre.",
+   "efter": "Oups, ton verre est en mille morceaux !",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "hit",
+   "sv": "slå",
+   "ord": "frapper",
+   "falt": "fr.latt",
+   "fore": "Donner un coup avec la main ou un outil.",
+   "efter": "Donner un coup.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "hit",
+   "sv": "slå",
+   "ord": "frapper",
+   "falt": "fr.vag",
+   "fore": "Le marteau tape sur le clou pour l'enfoncer dans le bois.",
+   "efter": "Toc toc ! Tu le fais à la porte.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "push",
+   "sv": "knuffa",
+   "ord": "pousser",
+   "falt": "fr.latt",
+   "fore": "Faire avancer quelque chose loin de toi avec tes mains.",
+   "efter": "Faire avancer quelque chose devant soi.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "push",
+   "sv": "knuffa",
+   "ord": "pousser",
+   "falt": "fr.vag",
+   "fore": "Tu appuies sur une caisse pour la déplacer vers l'avant.",
+   "efter": "La voiture est en panne, tout le monde s'y met.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "start",
+   "sv": "börja",
+   "ord": "commencer",
+   "falt": "fr.latt",
+   "fore": "Faire la toute première partie d'une activité.",
+   "efter": "Faire le tout début de quelque chose.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "start",
+   "sv": "börja",
+   "ord": "commencer",
+   "falt": "fr.vag",
+   "fore": "Au signal, tu fais la première action.",
+   "efter": "« À vos marques, prêts, partez ! »",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "stop",
+   "sv": "sluta",
+   "ord": "arrêter",
+   "falt": "fr.latt",
+   "fore": "Ne plus continuer ce que tu étais en train de faire.",
+   "efter": "Ne plus continuer.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "stop",
+   "sv": "sluta",
+   "ord": "arrêter",
+   "falt": "fr.vag",
+   "fore": "Quand le jeu est fini, tu ne fais plus la même chose.",
+   "efter": "« Stop ! Ça suffit maintenant ! »",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "win",
+   "sv": "vinna",
+   "ord": "gagner",
+   "falt": "fr.latt",
+   "fore": "Avoir le meilleur résultat dans une compétition ou un jeu.",
+   "efter": "Être le meilleur à la fin du jeu.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "win",
+   "sv": "vinna",
+   "ord": "gagner",
+   "falt": "fr.vag",
+   "fore": "Tu arrives en tête ou tu obtiens le plus de points.",
+   "efter": "Tu lèves la coupe et tout le monde t'applaudit.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "lose",
+   "sv": "förlora",
+   "ord": "perdre",
+   "falt": "fr.latt",
+   "fore": "Ne pas remporter une partie ou une compétition.",
+   "efter": "Ne pas gagner.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "lose",
+   "sv": "förlora",
+   "ord": "perdre",
+   "falt": "fr.vag",
+   "fore": "Ton adversaire marque plus de points que toi.",
+   "efter": "Où est ma deuxième chaussette ?",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "hide",
+   "sv": "gömma",
+   "ord": "cacher",
+   "falt": "fr.vag",
+   "fore": "Tu glisses le jouet derrière un coussin pour qu'on ne le trouve pas.",
+   "efter": "Le pirate enterre son trésor sur l'île.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "love",
+   "sv": "älska",
+   "ord": "adorer",
+   "falt": "fr.latt",
+   "fore": "Aimer énormément une personne ou quelque chose.",
+   "efter": "Aimer très, très fort.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "love",
+   "sv": "älska",
+   "ord": "adorer",
+   "falt": "fr.vag",
+   "fore": "Tu peux ressentir cela pour quelqu'un qui compte énormément.",
+   "efter": "Les frites ? Tu en mangerais tous les jours !",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "like",
+   "sv": "gilla",
+   "ord": "aimer",
+   "falt": "fr.latt",
+   "fore": "Trouver quelque chose agréable et le choisir volontiers.",
+   "efter": "Trouver que quelque chose est très bien.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "like",
+   "sv": "gilla",
+   "ord": "aimer",
+   "falt": "fr.vag",
+   "fore": "Tu es content quand on propose ton jeu préféré.",
+   "efter": "Tu offres un cœur à ta maman pour le lui dire.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "travel",
+   "sv": "resa",
+   "ord": "voyager",
+   "falt": "fr.latt",
+   "fore": "Se déplacer d'un endroit à un autre, souvent très loin.",
+   "efter": "Partir loin, dans un autre pays.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "travel",
+   "sv": "resa",
+   "ord": "voyager",
+   "falt": "fr.vag",
+   "fore": "Tu prépares ta valise pour partir dans une autre ville.",
+   "efter": "Tu fais ta valise et tu prends l'avion.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "call",
+   "sv": "ringa",
+   "ord": "appeler",
+   "falt": "fr.vag",
+   "fore": "Tu composes le numéro et attends que la personne décroche.",
+   "efter": "Crie son nom, il n'est pas loin.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "wave-2",
+   "sv": "vinka",
+   "ord": "faire coucou",
+   "falt": "fr.ord",
+   "fore": "faire signe de la main",
+   "efter": "faire coucou",
+   "skal": "Det vardagliga ordet som barn säger."
+  },
+  {
+   "id": "wave-2",
+   "sv": "vinka",
+   "ord": "faire coucou",
+   "falt": "fr.latt",
+   "fore": "Bouger la main pour saluer quelqu'un de loin.",
+   "efter": "Bouger la main pour dire bonjour ou au revoir.",
+   "skal": "Ett ord ur samma familj som svaret stod i ledtråden."
+  },
+  {
+   "id": "wave-2",
+   "sv": "vinka",
+   "ord": "faire coucou",
+   "falt": "fr.vag",
+   "fore": "Au départ du bus, tu lèves la main vers ton ami.",
+   "efter": "Mamie s'éloigne dans le train, et tu agites le bras.",
+   "skal": "Ett ord ur samma familj som svaret stod i ledtråden."
+  },
+  {
+   "id": "clap",
+   "sv": "klappa",
+   "ord": "applaudir",
+   "falt": "fr.vag",
+   "fore": "Le public le fait à la fin d'un spectacle.",
+   "efter": "Le spectacle est fini, bravo !",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "blow",
+   "sv": "blåsa",
+   "ord": "souffler",
+   "falt": "fr.vag",
+   "fore": "Tu le fais pour éteindre les bougies du gâteau.",
+   "efter": "Il y a huit bougies sur ton gâteau.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  }
+ ],
+ "underkanda": [],
+ "fraga": [
+  "FAIRE COUCOU för vinka: är det det naturliga ordet?"
+ ],
+ "anmarkning": "Fältet fore är texten efter ChatGPT:s r2. R4-FR-W behövs inte längre: alla rader är lästa här."
+}

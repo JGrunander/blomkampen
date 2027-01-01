@@ -1,0 +1,996 @@
+{
+ "schemaVersion": 1,
+ "paket": "W02",
+ "sprak": "fr-FR",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/W02-FR",
+   "commit": "7acf526e9cacdd7c6d70c16f1b3b7c1cdc60a946"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/W02-FR-r2",
+   "commit": "a63146a659cc21038c3506da66fd77ccd990dc38"
+  }
+ ],
+ "antal": {
+  "rader": 30,
+  "godkanda": 29,
+  "rattadeRader": 29,
+  "underkanda": 1
+ },
+ "godkanda": [
+  {
+   "id": "house",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "hus",
+   "en": "house",
+   "fr": {
+    "ord": "maison",
+    "latt": "Un bâtiment où vit une famille.",
+    "vag": "Dans l'histoire, le loup souffle dessus et elle s'envole.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "MAISON"
+    ]
+   }
+  },
+  {
+   "id": "flat",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "lägenhet",
+   "en": "flat",
+   "fr": {
+    "ord": "appartement",
+    "latt": "Un logement dans un immeuble.",
+    "vag": "Les voisins habitent juste au-dessus du plafond.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "APPARTEMENT"
+    ]
+   }
+  },
+  {
+   "id": "room",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "rum",
+   "en": "room",
+   "fr": {
+    "ord": "pièce",
+    "latt": "Une partie de la maison entre quatre murs.",
+    "vag": "La cuisine en est une, et le salon aussi.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "PIÈCE"
+    ]
+   }
+  },
+  {
+   "id": "cellar",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "källare",
+   "en": "cellar",
+   "fr": {
+    "ord": "cave",
+    "latt": "Une pièce sous la maison.",
+    "vag": "Il y fait frais et sombre, et on y garde le vin.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "CAVE"
+    ]
+   }
+  },
+  {
+   "id": "garden",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "trädgård",
+   "en": "garden",
+   "fr": {
+    "ord": "jardin",
+    "latt": "Un endroit près de la maison où poussent des fleurs.",
+    "vag": "On y plante des tomates et on y tond l'herbe.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "JARDIN"
+    ]
+   }
+  },
+  {
+   "id": "wall",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "vägg",
+   "en": "wall",
+   "fr": {
+    "ord": "mur",
+    "latt": "Il sépare deux pièces et monte jusqu'au plafond.",
+    "vag": "Tu y accroches un poster.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "MUR"
+    ]
+   }
+  },
+  {
+   "id": "lift",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "hiss",
+   "en": "lift",
+   "fr": {
+    "ord": "ascenseur",
+    "latt": "Une cabine qui monte et descend dans un bâtiment.",
+    "vag": "Il évite de prendre l'escalier.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "ASCENSEUR"
+    ]
+   }
+  },
+  {
+   "id": "key",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "nyckel",
+   "en": "key",
+   "fr": {
+    "ord": "clé",
+    "latt": "Un petit objet qui ouvre une serrure.",
+    "vag": "Si tu la perds, tu restes dehors.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "CLÉ"
+    ]
+   }
+  },
+  {
+   "id": "duvet",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "täcke",
+   "en": "duvet",
+   "fr": {
+    "ord": "couette",
+    "latt": "Une grosse couverture pour le lit.",
+    "vag": "En hiver, tu te caches dessous jusqu'au nez.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "COUETTE"
+    ]
+   }
+  },
+  {
+   "id": "shelf",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "hylla",
+   "en": "shelf",
+   "fr": {
+    "ord": "étagère",
+    "latt": "Une planche fixée au mur ou dans un meuble.",
+    "vag": "Les livres y sont debout les uns à côté des autres.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "ÉTAGÈRE"
+    ]
+   }
+  },
+  {
+   "id": "drawer",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "byrå",
+   "en": "drawer",
+   "fr": {
+    "ord": "commode",
+    "latt": "Un meuble avec plusieurs tiroirs.",
+    "vag": "Les chaussettes sont en haut, les pulls en bas.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "COMMODE"
+    ]
+   }
+  },
+  {
+   "id": "curtain",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "gardin",
+   "en": "curtain",
+   "fr": {
+    "ord": "rideau",
+    "latt": "Un tissu qui peut couvrir une fenêtre.",
+    "vag": "Au théâtre, il s'ouvre au début du spectacle.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "RIDEAU"
+    ]
+   }
+  },
+  {
+   "id": "picture",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "tavla",
+   "en": "picture",
+   "fr": {
+    "ord": "tableau",
+    "latt": "Une image accrochée au mur.",
+    "vag": "Le peintre l'a signé dans un coin.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "TABLEAU"
+    ]
+   }
+  },
+  {
+   "id": "television",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "tv",
+   "en": "television",
+   "fr": {
+    "ord": "télévision",
+    "latt": "Un appareil où tu regardes des films et des dessins animés.",
+    "vag": "On se dispute la télécommande sur le canapé.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "TÉLÉVISION"
+    ]
+   }
+  },
+  {
+   "id": "toilet",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "toalett",
+   "en": "toilet",
+   "fr": {
+    "ord": "toilettes",
+    "latt": "On s'assoit dessus pour faire pipi.",
+    "vag": "On tire la chasse d'eau avant de sortir.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "TOILETTES"
+    ]
+   }
+  },
+  {
+   "id": "shower",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "dusch",
+   "en": "shower",
+   "fr": {
+    "ord": "douche",
+    "latt": "Un endroit où tu te laves debout sous un jet d'eau.",
+    "vag": "Les gouttes tombent d'en haut et la vitre se couvre de buée.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "DOUCHE"
+    ]
+   }
+  },
+  {
+   "id": "sink",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "handfat",
+   "en": "sink",
+   "fr": {
+    "ord": "lavabo",
+    "latt": "Un petit bac avec un robinet, dans la salle de bains.",
+    "vag": "Tu te penches au-dessus pour cracher le dentifrice.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "LAVABO"
+    ]
+   }
+  },
+  {
+   "id": "shampoo",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "schampo",
+   "en": "shampoo",
+   "fr": {
+    "ord": "shampoing",
+    "latt": "Un produit pour laver les cheveux.",
+    "vag": "Ferme bien les yeux, sa mousse pique !",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "SHAMPOING"
+    ]
+   }
+  },
+  {
+   "id": "towel",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "handduk",
+   "en": "towel",
+   "fr": {
+    "ord": "serviette",
+    "latt": "Un tissu qui sert à sécher le corps.",
+    "vag": "Tu la poses sur le sable à la plage.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "SERVIETTE"
+    ]
+   }
+  },
+  {
+   "id": "brush",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "borste",
+   "en": "brush",
+   "fr": {
+    "ord": "brosse",
+    "latt": "Un objet avec beaucoup de poils pour frotter.",
+    "vag": "Il en faut une pour les dents et une autre pour les cheveux.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "BROSSE"
+    ]
+   }
+  },
+  {
+   "id": "hammer",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "hammare",
+   "en": "hammer",
+   "fr": {
+    "ord": "marteau",
+    "latt": "Un outil pour taper sur un clou.",
+    "vag": "Aïe, il est tombé sur mon pouce !",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "MARTEAU"
+    ]
+   }
+  },
+  {
+   "id": "screwdriver",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "skruvmejsel",
+   "en": "screwdriver",
+   "fr": {
+    "ord": "tournevis",
+    "latt": "Un outil pour serrer de petites pièces en métal.",
+    "vag": "Son bout plat ou en croix entre dans une fente.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "TOURNEVIS"
+    ]
+   }
+  },
+  {
+   "id": "bucket",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "hink",
+   "en": "bucket",
+   "fr": {
+    "ord": "seau",
+    "latt": "Un pot ouvert avec une anse pour porter de l'eau.",
+    "vag": "Tu le remplis de sable pour faire un château.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "SEAU"
+    ]
+   }
+  },
+  {
+   "id": "broom",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "kvast",
+   "en": "broom",
+   "fr": {
+    "ord": "balai",
+    "latt": "Un outil pour ramasser la poussière du sol.",
+    "vag": "La sorcière vole assise dessus.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "BALAI"
+    ]
+   }
+  },
+  {
+   "id": "vacuum-cleaner",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "dammsugare",
+   "en": "vacuum cleaner",
+   "fr": {
+    "ord": "aspirateur",
+    "latt": "Un appareil avec un tuyau qui enlève la poussière du sol.",
+    "vag": "Il fait beaucoup de bruit et avale toutes les miettes.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "ASPIRATEUR"
+    ]
+   }
+  },
+  {
+   "id": "washing-machine",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "tvättmaskin",
+   "en": "washing machine",
+   "fr": {
+    "ord": "machine à laver",
+    "latt": "Un appareil qui nettoie les vêtements.",
+    "vag": "Derrière sa vitre ronde, les chaussettes tournent.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "MACHINE À LAVER"
+    ]
+   }
+  },
+  {
+   "id": "iron",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "strykjärn",
+   "en": "iron",
+   "fr": {
+    "ord": "fer à repasser",
+    "latt": "Un appareil chaud qui enlève les plis des vêtements.",
+    "vag": "Attention, il brûle ! On le fait glisser sur une chemise.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "FER À REPASSER"
+    ]
+   }
+  },
+  {
+   "id": "flowerpot",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "blomkruka",
+   "en": "flowerpot",
+   "fr": {
+    "ord": "pot de fleurs",
+    "latt": "Un objet rempli de terre où pousse une plante.",
+    "vag": "Il est posé sur le balcon, près de la fenêtre.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "POT DE FLEURS"
+    ]
+   }
+  },
+  {
+   "id": "bin",
+   "kategori": "Hemma",
+   "sprak": "fr-FR",
+   "sv": "soptunna",
+   "en": "bin",
+   "fr": {
+    "ord": "poubelle",
+    "latt": "Un bac où l'on jette les déchets.",
+    "vag": "Un camion vient la vider tôt le matin.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "POUBELLE"
+    ]
+   }
+  }
+ ],
+ "rattade": [
+  {
+   "id": "house",
+   "sv": "hus",
+   "ord": "maison",
+   "falt": "fr.latt",
+   "fore": "Un bâtiment où une famille peut vivre.",
+   "efter": "Un bâtiment où vit une famille.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "house",
+   "sv": "hus",
+   "ord": "maison",
+   "falt": "fr.vag",
+   "fore": "Elle a souvent son propre toit et sa propre porte vers la rue.",
+   "efter": "Dans l'histoire, le loup souffle dessus et elle s'envole.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "flat",
+   "sv": "lägenhet",
+   "ord": "appartement",
+   "falt": "fr.latt",
+   "fore": "Des pièces où vit une famille dans un bâtiment partagé avec d'autres.",
+   "efter": "Un logement dans un immeuble.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "flat",
+   "sv": "lägenhet",
+   "ord": "appartement",
+   "falt": "fr.vag",
+   "fore": "Plusieurs familles ont chacune leur porte dans le même immeuble.",
+   "efter": "Les voisins habitent juste au-dessus du plafond.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "room",
+   "sv": "rum",
+   "ord": "pièce",
+   "falt": "fr.latt",
+   "fore": "Une partie de la maison séparée par des murs.",
+   "efter": "Une partie de la maison entre quatre murs.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "room",
+   "sv": "rum",
+   "ord": "pièce",
+   "falt": "fr.vag",
+   "fore": "Tu passes une porte pour aller dans la suivante.",
+   "efter": "La cuisine en est une, et le salon aussi.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "cellar",
+   "sv": "källare",
+   "ord": "cave",
+   "falt": "fr.latt",
+   "fore": "Une pièce située sous la maison.",
+   "efter": "Une pièce sous la maison.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "cellar",
+   "sv": "källare",
+   "ord": "cave",
+   "falt": "fr.vag",
+   "fore": "Elle est souvent plus sombre que les autres pièces.",
+   "efter": "Il y fait frais et sombre, et on y garde le vin.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "garden",
+   "sv": "trädgård",
+   "ord": "jardin",
+   "falt": "fr.latt",
+   "fore": "Un endroit près de la maison où tu fais pousser des plantes.",
+   "efter": "Un endroit près de la maison où poussent des fleurs.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "garden",
+   "sv": "trädgård",
+   "ord": "jardin",
+   "falt": "fr.vag",
+   "fore": "On peut y jouer ou y arroser des fleurs.",
+   "efter": "On y plante des tomates et on y tond l'herbe.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "wall",
+   "sv": "vägg",
+   "ord": "mur",
+   "falt": "fr.latt",
+   "fore": "La partie qui sépare deux pièces et monte jusqu'au plafond.",
+   "efter": "Il sépare deux pièces et monte jusqu'au plafond.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "wall",
+   "sv": "vägg",
+   "ord": "mur",
+   "falt": "fr.vag",
+   "fore": "Un tableau peut y être accroché.",
+   "efter": "Tu y accroches un poster.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "lift",
+   "sv": "hiss",
+   "ord": "ascenseur",
+   "falt": "fr.vag",
+   "fore": "Tu appuies sur un bouton pour choisir ton étage.",
+   "efter": "Il évite de prendre l'escalier.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "key",
+   "sv": "nyckel",
+   "ord": "clé",
+   "falt": "fr.vag",
+   "fore": "On la tourne dans la porte.",
+   "efter": "Si tu la perds, tu restes dehors.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "duvet",
+   "sv": "täcke",
+   "ord": "couette",
+   "falt": "fr.latt",
+   "fore": "Une couverture épaisse pour le lit.",
+   "efter": "Une grosse couverture pour le lit.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "duvet",
+   "sv": "täcke",
+   "ord": "couette",
+   "falt": "fr.vag",
+   "fore": "Tu peux la glisser dans une housse avant de faire ton lit.",
+   "efter": "En hiver, tu te caches dessous jusqu'au nez.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "shelf",
+   "sv": "hylla",
+   "ord": "étagère",
+   "falt": "fr.vag",
+   "fore": "On y pose des livres.",
+   "efter": "Les livres y sont debout les uns à côté des autres.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "drawer",
+   "sv": "byrå",
+   "ord": "commode",
+   "falt": "fr.vag",
+   "fore": "On y range des vêtements.",
+   "efter": "Les chaussettes sont en haut, les pulls en bas.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "curtain",
+   "sv": "gardin",
+   "ord": "rideau",
+   "falt": "fr.vag",
+   "fore": "Tu le fermes pour que personne ne voie dans la maison.",
+   "efter": "Au théâtre, il s'ouvre au début du spectacle.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "picture",
+   "sv": "tavla",
+   "ord": "tableau",
+   "falt": "fr.vag",
+   "fore": "Il peut avoir un cadre en bois autour de lui.",
+   "efter": "Le peintre l'a signé dans un coin.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "television",
+   "sv": "tv",
+   "ord": "télévision",
+   "falt": "fr.vag",
+   "fore": "Tu changes de chaîne avec la télécommande.",
+   "efter": "On se dispute la télécommande sur le canapé.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "toilet",
+   "sv": "toalett",
+   "ord": "toilettes",
+   "falt": "fr.latt",
+   "fore": "Tu t'assois dessus pour faire pipi ou caca.",
+   "efter": "On s'assoit dessus pour faire pipi.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "toilet",
+   "sv": "toalett",
+   "ord": "toilettes",
+   "falt": "fr.vag",
+   "fore": "Tu tires la chasse après les avoir utilisées.",
+   "efter": "On tire la chasse d'eau avant de sortir.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "shower",
+   "sv": "dusch",
+   "ord": "douche",
+   "falt": "fr.vag",
+   "fore": "L'eau tombe d'en haut.",
+   "efter": "Les gouttes tombent d'en haut et la vitre se couvre de buée.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "sink",
+   "sv": "handfat",
+   "ord": "lavabo",
+   "falt": "fr.latt",
+   "fore": "Un petit bac avec un robinet où tu te laves les mains.",
+   "efter": "Un petit bac avec un robinet, dans la salle de bains.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "sink",
+   "sv": "handfat",
+   "ord": "lavabo",
+   "falt": "fr.vag",
+   "fore": "Tu te tiens devant lui pour te brosser les dents.",
+   "efter": "Tu te penches au-dessus pour cracher le dentifrice.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "shampoo",
+   "sv": "schampo",
+   "ord": "shampoing",
+   "falt": "fr.vag",
+   "fore": "Il fait de la mousse quand tu frottes tes cheveux mouillés.",
+   "efter": "Ferme bien les yeux, sa mousse pique !",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "towel",
+   "sv": "handduk",
+   "ord": "serviette",
+   "falt": "fr.vag",
+   "fore": "On l'utilise après la douche.",
+   "efter": "Tu la poses sur le sable à la plage.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "brush",
+   "sv": "borste",
+   "ord": "brosse",
+   "falt": "fr.latt",
+   "fore": "Un objet avec beaucoup de poils pour enlever la saleté.",
+   "efter": "Un objet avec beaucoup de poils pour frotter.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "brush",
+   "sv": "borste",
+   "ord": "brosse",
+   "falt": "fr.vag",
+   "fore": "Tu frottes une surface avec elle pour enlever la poussière.",
+   "efter": "Il en faut une pour les dents et une autre pour les cheveux.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "hammer",
+   "sv": "hammare",
+   "ord": "marteau",
+   "falt": "fr.latt",
+   "fore": "Un outil avec lequel tu tapes sur un clou.",
+   "efter": "Un outil pour taper sur un clou.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "hammer",
+   "sv": "hammare",
+   "ord": "marteau",
+   "falt": "fr.vag",
+   "fore": "Il a un manche et une tête souvent en métal.",
+   "efter": "Aïe, il est tombé sur mon pouce !",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "screwdriver",
+   "sv": "skruvmejsel",
+   "ord": "tournevis",
+   "falt": "fr.latt",
+   "fore": "Un outil qui sert à serrer de petites pièces en métal à tête fendue.",
+   "efter": "Un outil pour serrer de petites pièces en métal.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "screwdriver",
+   "sv": "skruvmejsel",
+   "ord": "tournevis",
+   "falt": "fr.vag",
+   "fore": "Son bout plat ou en croix entre dans une petite fente.",
+   "efter": "Son bout plat ou en croix entre dans une fente.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "bucket",
+   "sv": "hink",
+   "ord": "seau",
+   "falt": "fr.latt",
+   "fore": "Un grand pot ouvert avec une poignée pour le porter.",
+   "efter": "Un pot ouvert avec une anse pour porter de l'eau.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "bucket",
+   "sv": "hink",
+   "ord": "seau",
+   "falt": "fr.vag",
+   "fore": "On peut y transporter de l'eau.",
+   "efter": "Tu le remplis de sable pour faire un château.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "broom",
+   "sv": "kvast",
+   "ord": "balai",
+   "falt": "fr.vag",
+   "fore": "Il a un long manche et beaucoup de poils en bas.",
+   "efter": "La sorcière vole assise dessus.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "vacuum-cleaner",
+   "sv": "dammsugare",
+   "ord": "aspirateur",
+   "falt": "fr.vag",
+   "fore": "Il fait disparaître les miettes quand tu le passes sur le tapis.",
+   "efter": "Il fait beaucoup de bruit et avale toutes les miettes.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "washing-machine",
+   "sv": "tvättmaskin",
+   "ord": "machine à laver",
+   "falt": "fr.latt",
+   "fore": "Un appareil qui nettoie les vêtements avec de l'eau.",
+   "efter": "Un appareil qui nettoie les vêtements.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "washing-machine",
+   "sv": "tvättmaskin",
+   "ord": "machine à laver",
+   "falt": "fr.vag",
+   "fore": "Les vêtements tournent souvent derrière sa porte ronde.",
+   "efter": "Derrière sa vitre ronde, les chaussettes tournent.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "iron",
+   "sv": "strykjärn",
+   "ord": "fer à repasser",
+   "falt": "fr.vag",
+   "fore": "On le fait glisser sur une chemise.",
+   "efter": "Attention, il brûle ! On le fait glisser sur une chemise.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "flowerpot",
+   "sv": "blomkruka",
+   "ord": "pot de fleurs",
+   "falt": "fr.latt",
+   "fore": "Un objet rempli de terre où une plante peut pousser.",
+   "efter": "Un objet rempli de terre où pousse une plante.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "flowerpot",
+   "sv": "blomkruka",
+   "ord": "pot de fleurs",
+   "falt": "fr.vag",
+   "fore": "Les racines y restent même si tu le poses près d'une fenêtre.",
+   "efter": "Il est posé sur le balcon, près de la fenêtre.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "bin",
+   "sv": "soptunna",
+   "ord": "poubelle",
+   "falt": "fr.latt",
+   "fore": "Un grand bac où tu jettes ce qui ne sert plus.",
+   "efter": "Un bac où l'on jette les déchets.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "bin",
+   "sv": "soptunna",
+   "ord": "poubelle",
+   "falt": "fr.vag",
+   "fore": "Tu soulèves souvent son couvercle avant de jeter quelque chose.",
+   "efter": "Un camion vient la vider tôt le matin.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  }
+ ],
+ "underkanda": [
+  {
+   "id": "hall",
+   "sv": "hall",
+   "en": "hall",
+   "ord": "entrée",
+   "skal": "Dubblett. Ordet finns redan granskat i M08 (subject.home.entrance). Använd den raden."
+  }
+ ],
+ "fraga": [
+  "TOILETTES: i plural på franska. Är det tydligt för barnet?"
+ ],
+ "anmarkning": "Fältet fore är texten efter ChatGPT:s r2. R4-FR-W behövs inte längre: alla rader är lästa här."
+}

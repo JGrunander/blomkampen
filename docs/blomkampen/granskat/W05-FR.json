@@ -1,0 +1,703 @@
+{
+ "schemaVersion": 1,
+ "paket": "W05",
+ "sprak": "fr-FR",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/W05-FR",
+   "commit": "88d5f18349cbcc1218dc8b7a730be4858d1e2549"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/W05-FR-r2",
+   "commit": "2b126d564736df786573886d75e4474dc0377ca4"
+  }
+ ],
+ "antal": {
+  "rader": 20,
+  "godkanda": 20,
+  "rattadeRader": 20,
+  "underkanda": 0
+ },
+ "godkanda": [
+  {
+   "id": "tram",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "spårvagn",
+   "en": "tram",
+   "fr": {
+    "ord": "tramway",
+    "latt": "Un véhicule qui roule sur des rails dans la ville.",
+    "vag": "Il s'arrête au milieu de la rue et sa cloche sonne.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "TRAMWAY",
+     "TRAM"
+    ]
+   }
+  },
+  {
+   "id": "underground",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "tunnelbana",
+   "en": "underground",
+   "fr": {
+    "ord": "métro",
+    "latt": "Un train qui roule sous la ville.",
+    "vag": "On descend des escaliers pour l'attendre sur le quai.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "MÉTRO"
+    ]
+   }
+  },
+  {
+   "id": "ship",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "fartyg",
+   "en": "ship",
+   "fr": {
+    "ord": "navire",
+    "latt": "Un très grand bateau qui peut traverser les mers.",
+    "vag": "Le capitaine le conduit d'un pays à l'autre.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "NAVIRE"
+    ]
+   }
+  },
+  {
+   "id": "moped",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "moped",
+   "en": "moped",
+   "fr": {
+    "ord": "mobylette",
+    "latt": "Un petit véhicule à deux roues avec un moteur.",
+    "vag": "On met un casque, mais elle ne va pas très vite.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "MOBYLETTE"
+    ]
+   }
+  },
+  {
+   "id": "motorbike",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "motorcykel",
+   "en": "motorbike",
+   "fr": {
+    "ord": "moto",
+    "latt": "Un véhicule à deux roues, très rapide.",
+    "vag": "On met un casque et on se penche dans les virages.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "MOTO"
+    ]
+   }
+  },
+  {
+   "id": "tractor",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "traktor",
+   "en": "tractor",
+   "fr": {
+    "ord": "tracteur",
+    "latt": "Un véhicule puissant qui travaille dans les champs.",
+    "vag": "Ses énormes roues avancent même dans la boue.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "TRACTEUR"
+    ]
+   }
+  },
+  {
+   "id": "ambulance",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "ambulans",
+   "en": "ambulance",
+   "fr": {
+    "ord": "ambulance",
+    "latt": "Un véhicule qui emmène les blessés à l'hôpital.",
+    "vag": "Sa sirène hurle, et une personne est couchée à l'intérieur.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "AMBULANCE"
+    ]
+   }
+  },
+  {
+   "id": "fire-engine",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "brandbil",
+   "en": "fire engine",
+   "fr": {
+    "ord": "camion de pompiers",
+    "latt": "Un gros véhicule rouge pour aller éteindre un feu.",
+    "vag": "Il transporte une grande échelle et de longs tuyaux.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "CAMION DE POMPIERS"
+    ]
+   }
+  },
+  {
+   "id": "police-car",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "polisbil",
+   "en": "police car",
+   "fr": {
+    "ord": "voiture de police",
+    "latt": "Un véhicule avec une lumière bleue, pour poursuivre les voleurs.",
+    "vag": "Les agents montent dedans quand on les appelle.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "VOITURE DE POLICE"
+    ]
+   }
+  },
+  {
+   "id": "taxi",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "taxi",
+   "en": "taxi",
+   "fr": {
+    "ord": "taxi",
+    "latt": "Une voiture que l'on paie pour aller quelque part.",
+    "vag": "Tu lèves la main et le chauffeur s'arrête.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "TAXI"
+    ]
+   }
+  },
+  {
+   "id": "digger",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "grävmaskin",
+   "en": "digger",
+   "fr": {
+    "ord": "pelleteuse",
+    "latt": "Une grosse machine qui creuse la terre.",
+    "vag": "Sur le chantier, son grand bras remplit les camions.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "PELLETEUSE"
+    ]
+   }
+  },
+  {
+   "id": "road",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "väg",
+   "en": "road",
+   "fr": {
+    "ord": "route",
+    "latt": "Un chemin où roulent les véhicules.",
+    "vag": "Des lignes blanches sont peintes dessus, entre deux villages.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "ROUTE"
+    ]
+   }
+  },
+  {
+   "id": "street",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "gata",
+   "en": "street",
+   "fr": {
+    "ord": "rue",
+    "latt": "Un chemin bordé de maisons, en ville.",
+    "vag": "Elle a un nom, écrit sur une plaque bleue.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "RUE"
+    ]
+   }
+  },
+  {
+   "id": "bridge",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "bro",
+   "en": "bridge",
+   "fr": {
+    "ord": "pont",
+    "latt": "Une construction pour passer au-dessus d'une rivière.",
+    "vag": "À Avignon, on y danse tous en rond.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "PONT"
+    ]
+   }
+  },
+  {
+   "id": "tunnel",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "tunnel",
+   "en": "tunnel",
+   "fr": {
+    "ord": "tunnel",
+    "latt": "Un passage creusé dans une montagne ou sous une route.",
+    "vag": "Il fait noir, puis on revoit le jour au bout.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "TUNNEL"
+    ]
+   }
+  },
+  {
+   "id": "traffic-light",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "trafikljus",
+   "en": "traffic light",
+   "fr": {
+    "ord": "feu de circulation",
+    "latt": "Un signal rouge, orange et vert pour les voitures.",
+    "vag": "Arrête-toi et attends que la couleur change.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "FEU DE CIRCULATION",
+     "FEU TRICOLORE"
+    ]
+   }
+  },
+  {
+   "id": "zebra-crossing",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "övergångsställe",
+   "en": "zebra crossing",
+   "fr": {
+    "ord": "passage piéton",
+    "latt": "Des bandes blanches pour traverser la rue.",
+    "vag": "Les voitures s'arrêtent pour te laisser marcher.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "PASSAGE PIÉTON"
+    ]
+   }
+  },
+  {
+   "id": "station",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "station",
+   "en": "station",
+   "fr": {
+    "ord": "gare",
+    "latt": "L'endroit où l'on prend le train.",
+    "vag": "Tu attends sur le quai avec ta valise.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "GARE"
+    ]
+   }
+  },
+  {
+   "id": "airport",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "flygplats",
+   "en": "airport",
+   "fr": {
+    "ord": "aéroport",
+    "latt": "Un endroit où les avions arrivent et partent.",
+    "vag": "On montre son passeport avant de s'envoler.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "AÉROPORT"
+    ]
+   }
+  },
+  {
+   "id": "harbour",
+   "kategori": "Fordon och staden",
+   "sprak": "fr-FR",
+   "sv": "hamn",
+   "en": "harbour",
+   "fr": {
+    "ord": "port",
+    "latt": "L'endroit où les bateaux s'arrêtent.",
+    "vag": "Les pêcheurs y rapportent leurs poissons, et les mouettes crient.",
+    "niva": "easy",
+    "ordklass": "noun",
+    "bild": "befintlig eller navets bildmatchning",
+    "status": "ny",
+    "godkanda": [
+     "PORT"
+    ]
+   }
+  }
+ ],
+ "rattade": [
+  {
+   "id": "tram",
+   "sv": "spårvagn",
+   "ord": "tramway",
+   "falt": "fr.vag",
+   "fore": "On peut le voir passer au milieu de la rue, entre les voitures.",
+   "efter": "Il s'arrête au milieu de la rue et sa cloche sonne.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "underground",
+   "sv": "tunnelbana",
+   "ord": "métro",
+   "falt": "fr.latt",
+   "fore": "Un train qui passe souvent sous la ville.",
+   "efter": "Un train qui roule sous la ville.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "underground",
+   "sv": "tunnelbana",
+   "ord": "métro",
+   "falt": "fr.vag",
+   "fore": "On attend sur un quai sous les rues.",
+   "efter": "On descend des escaliers pour l'attendre sur le quai.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "ship",
+   "sv": "fartyg",
+   "ord": "navire",
+   "falt": "fr.vag",
+   "fore": "Il peut porter des centaines de gros conteneurs sur son pont.",
+   "efter": "Le capitaine le conduit d'un pays à l'autre.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "moped",
+   "sv": "moped",
+   "ord": "mobylette",
+   "falt": "fr.vag",
+   "fore": "Elle est plus petite qu'une moto.",
+   "efter": "On met un casque, mais elle ne va pas très vite.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "motorbike",
+   "sv": "motorcykel",
+   "ord": "moto",
+   "falt": "fr.latt",
+   "fore": "Un véhicule à deux roues qui peut rouler beaucoup plus vite qu'une mobylette.",
+   "efter": "Un véhicule à deux roues, très rapide.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "motorbike",
+   "sv": "motorcykel",
+   "ord": "moto",
+   "falt": "fr.vag",
+   "fore": "Le conducteur porte souvent un casque.",
+   "efter": "On met un casque et on se penche dans les virages.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "tractor",
+   "sv": "traktor",
+   "ord": "tracteur",
+   "falt": "fr.latt",
+   "fore": "Un véhicule puissant utilisé dans les champs.",
+   "efter": "Un véhicule puissant qui travaille dans les champs.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "tractor",
+   "sv": "traktor",
+   "ord": "tracteur",
+   "falt": "fr.vag",
+   "fore": "Ses énormes roues avancent même dans la boue des champs.",
+   "efter": "Ses énormes roues avancent même dans la boue.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "ambulance",
+   "sv": "ambulans",
+   "ord": "ambulance",
+   "falt": "fr.latt",
+   "fore": "Un véhicule qui transporte des personnes malades ou blessées.",
+   "efter": "Un véhicule qui emmène les blessés à l'hôpital.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "ambulance",
+   "sv": "ambulans",
+   "ord": "ambulance",
+   "falt": "fr.vag",
+   "fore": "On peut y allonger un blessé sur un lit roulant.",
+   "efter": "Sa sirène hurle, et une personne est couchée à l'intérieur.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "fire-engine",
+   "sv": "brandbil",
+   "ord": "camion de pompiers",
+   "falt": "fr.latt",
+   "fore": "Un véhicule utilisé pour éteindre les incendies.",
+   "efter": "Un gros véhicule rouge pour aller éteindre un feu.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "fire-engine",
+   "sv": "brandbil",
+   "ord": "camion de pompiers",
+   "falt": "fr.vag",
+   "fore": "Il porte souvent une grande échelle et de longs tuyaux.",
+   "efter": "Il transporte une grande échelle et de longs tuyaux.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "police-car",
+   "sv": "polisbil",
+   "ord": "voiture de police",
+   "falt": "fr.latt",
+   "fore": "Un véhicule des agents qui protègent les habitants et arrêtent les voleurs.",
+   "efter": "Un véhicule avec une lumière bleue, pour poursuivre les voleurs.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "police-car",
+   "sv": "polisbil",
+   "ord": "voiture de police",
+   "falt": "fr.vag",
+   "fore": "Ses agents peuvent partir à la recherche d'un voleur.",
+   "efter": "Les agents montent dedans quand on les appelle.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "taxi",
+   "sv": "taxi",
+   "ord": "taxi",
+   "falt": "fr.vag",
+   "fore": "Un compteur indique combien tu dois payer à la fin du trajet.",
+   "efter": "Tu lèves la main et le chauffeur s'arrête.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "digger",
+   "sv": "grävmaskin",
+   "ord": "pelleteuse",
+   "falt": "fr.vag",
+   "fore": "Son grand bras soulève de la terre et la verse dans un camion.",
+   "efter": "Sur le chantier, son grand bras remplit les camions.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "road",
+   "sv": "väg",
+   "ord": "route",
+   "falt": "fr.vag",
+   "fore": "Entre deux villages, les voitures la suivent à travers la campagne.",
+   "efter": "Des lignes blanches sont peintes dessus, entre deux villages.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "street",
+   "sv": "gata",
+   "ord": "rue",
+   "falt": "fr.latt",
+   "fore": "Un chemin entre des maisons en ville.",
+   "efter": "Un chemin bordé de maisons, en ville.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "street",
+   "sv": "gata",
+   "ord": "rue",
+   "falt": "fr.vag",
+   "fore": "On peut y marcher sur un trottoir.",
+   "efter": "Elle a un nom, écrit sur une plaque bleue.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "bridge",
+   "sv": "bro",
+   "ord": "pont",
+   "falt": "fr.latt",
+   "fore": "Une construction qui permet de franchir une rivière ou une autre route.",
+   "efter": "Une construction pour passer au-dessus d'une rivière.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "bridge",
+   "sv": "bro",
+   "ord": "pont",
+   "falt": "fr.vag",
+   "fore": "Tu peux passer d'une rive à l'autre sans te mouiller.",
+   "efter": "À Avignon, on y danse tous en rond.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "tunnel",
+   "sv": "tunnel",
+   "ord": "tunnel",
+   "falt": "fr.vag",
+   "fore": "Même en plein jour, il fait souvent sombre au milieu de ce passage.",
+   "efter": "Il fait noir, puis on revoit le jour au bout.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "traffic-light",
+   "sv": "trafikljus",
+   "ord": "feu de circulation",
+   "falt": "fr.latt",
+   "fore": "Un signal rouge, orange et vert qui indique quand les voitures peuvent avancer.",
+   "efter": "Un signal rouge, orange et vert pour les voitures.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "traffic-light",
+   "sv": "trafikljus",
+   "ord": "feu de circulation",
+   "falt": "fr.vag",
+   "fore": "Quand il passe au vert, les voitures peuvent repartir.",
+   "efter": "Arrête-toi et attends que la couleur change.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "zebra-crossing",
+   "sv": "övergångsställe",
+   "ord": "passage piéton",
+   "falt": "fr.latt",
+   "fore": "Des bandes blanches sur la rue pour traverser à pied.",
+   "efter": "Des bandes blanches pour traverser la rue.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "zebra-crossing",
+   "sv": "övergångsställe",
+   "ord": "passage piéton",
+   "falt": "fr.vag",
+   "fore": "Les conducteurs doivent te laisser traverser quand tu t'y engages.",
+   "efter": "Les voitures s'arrêtent pour te laisser marcher.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  },
+  {
+   "id": "station",
+   "sv": "station",
+   "ord": "gare",
+   "falt": "fr.latt",
+   "fore": "Un endroit où les trains s'arrêtent pour laisser monter et descendre les voyageurs.",
+   "efter": "L'endroit où l'on prend le train.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "station",
+   "sv": "station",
+   "ord": "gare",
+   "falt": "fr.vag",
+   "fore": "Tu regardes le panneau pour savoir de quel quai part ton train.",
+   "efter": "Tu attends sur le quai avec ta valise.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "airport",
+   "sv": "flygplats",
+   "ord": "aéroport",
+   "falt": "fr.vag",
+   "fore": "Tu peux y déposer ta valise avant de partir très loin.",
+   "efter": "On montre son passeport avant de s'envoler.",
+   "skal": "För allmän eller för lik den lätta. Nu en tydlig sak som barnet känner igen."
+  },
+  {
+   "id": "harbour",
+   "sv": "hamn",
+   "ord": "port",
+   "falt": "fr.latt",
+   "fore": "Un endroit au bord de l'eau où les bateaux viennent s'amarrer.",
+   "efter": "L'endroit où les bateaux s'arrêtent.",
+   "skal": "Kortare och enklare för 7–9 år."
+  },
+  {
+   "id": "harbour",
+   "sv": "hamn",
+   "ord": "port",
+   "falt": "fr.vag",
+   "fore": "Les pêcheurs y ramènent leurs bateaux après une journée en mer.",
+   "efter": "Les pêcheurs y rapportent leurs poissons, et les mouettes crient.",
+   "skal": "Samma ord stod i den lätta och den vaga."
+  }
+ ],
+ "underkanda": [],
+ "fraga": [
+  "MOBYLETTE: säger dagens barn hellre SCOOTER?",
+  "FEU DE CIRCULATION: ska FEU TRICOLORE vara huvudsvaret?"
+ ],
+ "anmarkning": "Fältet fore är texten efter ChatGPT:s r2. R4-FR-W behövs inte längre: alla rader är lästa här."
+}
