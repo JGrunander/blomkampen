@@ -1,0 +1,345 @@
+{
+ "schemaVersion": 1,
+ "paket": "S16-sista",
+ "sprak": "es-ES",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/S16-ES-sista",
+   "commit": "ba1a3d34ffa812165919be3886c42fc8705ab702"
+  }
+ ],
+ "antal": {
+  "rader": 10,
+  "godkanda": 7,
+  "rattadeRader": 6,
+  "underkanda": 3
+ },
+ "godkanda": {
+  "ending": [
+   {
+    "id": "S16-ES-sista-002",
+    "fraga": "¿Qué palabra termina con el mismo sonido que «sol»?",
+    "ord": "sol",
+    "svar": "árbol",
+    "val": [
+     "árbol",
+     "café",
+     "cesta"
+    ],
+    "bilder": {
+     "árbol": "🌳",
+     "café": "☕",
+     "cesta": "🧺"
+    },
+    "slutljud": {
+     "sol": "/l/",
+     "árbol": "/l/",
+     "café": "/e/",
+     "cesta": "/a/"
+    },
+    "forklaring": "«sol» y «árbol» terminan con el mismo sonido."
+   },
+   {
+    "id": "S16-ES-sista-003",
+    "fraga": "¿Qué palabra termina con el mismo sonido que «café»?",
+    "ord": "café",
+    "svar": "bebé",
+    "val": [
+     "bebé",
+     "chincheta",
+     "pez"
+    ],
+    "bilder": {
+     "bebé": "👶",
+     "chincheta": "📌",
+     "pez": "🐟"
+    },
+    "slutljud": {
+     "café": "/e/",
+     "bebé": "/e/",
+     "chincheta": "/a/",
+     "pez": "/θ/"
+    },
+    "forklaring": "«café» y «bebé» terminan con el mismo sonido."
+   },
+   {
+    "id": "S16-ES-sista-004",
+    "fraga": "¿Qué palabra termina con el mismo sonido que «canción»?",
+    "ord": "canción",
+    "svar": "avión",
+    "val": [
+     "avión",
+     "flor",
+     "casa"
+    ],
+    "bilder": {
+     "avión": "✈",
+     "flor": "🌸",
+     "casa": "🏠"
+    },
+    "slutljud": {
+     "canción": "/n/",
+     "avión": "/n/",
+     "flor": "/r/",
+     "casa": "/a/"
+    },
+    "forklaring": "«canción» y «avión» terminan con el mismo sonido."
+   },
+   {
+    "id": "S16-ES-sista-005",
+    "fraga": "¿Qué palabra termina con el mismo sonido que «mesa»?",
+    "ord": "mesa",
+    "svar": "casa",
+    "val": [
+     "casa",
+     "sol",
+     "erizo"
+    ],
+    "bilder": {
+     "casa": "🏠",
+     "sol": "☀️",
+     "erizo": "🦔"
+    },
+    "slutljud": {
+     "mesa": "/a/",
+     "casa": "/a/",
+     "sol": "/l/",
+     "erizo": "/o/"
+    },
+    "forklaring": "«mesa» y «casa» terminan con el mismo sonido."
+   },
+   {
+    "id": "S16-ES-sista-007",
+    "fraga": "¿Qué palabra termina con el mismo sonido que «papel»?",
+    "ord": "papel",
+    "svar": "caracol",
+    "val": [
+     "caracol",
+     "café",
+     "ancla"
+    ],
+    "bilder": {
+     "caracol": "🐌",
+     "café": "☕",
+     "ancla": "⚓"
+    },
+    "slutljud": {
+     "papel": "/l/",
+     "caracol": "/l/",
+     "café": "/e/",
+     "ancla": "/a/"
+    },
+    "forklaring": "«papel» y «caracol» terminan con el mismo sonido."
+   },
+   {
+    "id": "S16-ES-sista-008",
+    "fraga": "¿Qué palabra termina con el mismo sonido que «mar»?",
+    "ord": "mar",
+    "svar": "tambor",
+    "val": [
+     "tambor",
+     "casa",
+     "pez"
+    ],
+    "bilder": {
+     "tambor": "🥁",
+     "casa": "🏠",
+     "pez": "🐟"
+    },
+    "slutljud": {
+     "mar": "/r/",
+     "tambor": "/r/",
+     "casa": "/a/",
+     "pez": "/θ/"
+    },
+    "forklaring": "«mar» y «tambor» terminan con el mismo sonido."
+   },
+   {
+    "id": "S16-ES-sista-010",
+    "fraga": "¿Qué palabra termina con el mismo sonido que «motor»?",
+    "ord": "motor",
+    "svar": "flor",
+    "val": [
+     "flor",
+     "leopardo",
+     "abeja"
+    ],
+    "bilder": {
+     "flor": "🌸",
+     "leopardo": "🐆",
+     "abeja": "🐝"
+    },
+    "slutljud": {
+     "motor": "/r/",
+     "flor": "/r/",
+     "leopardo": "/o/",
+     "abeja": "/a/"
+    },
+    "forklaring": "«motor» y «flor» terminan con el mismo sonido."
+   }
+  ]
+ },
+ "rattade": [
+  {
+   "id": "S16-ES-sista-002",
+   "falt": "övningen",
+   "fore": {
+    "ord": "sol",
+    "svar": "animal",
+    "val": [
+     "animal",
+     "café",
+     "mar"
+    ]
+   },
+   "efter": {
+    "ord": "sol",
+    "svar": "árbol",
+    "val": [
+     "árbol",
+     "café",
+     "cesta"
+    ]
+   },
+   "skal": "Svaret animal → árbol: bilden visar inte tydligt just det ordet; mar → cesta: ljuden ligger för nära varandra."
+  },
+  {
+   "id": "S16-ES-sista-003",
+   "falt": "övningen",
+   "fore": {
+    "ord": "café",
+    "svar": "bebé",
+    "val": [
+     "bebé",
+     "ratón",
+     "pez"
+    ]
+   },
+   "efter": {
+    "ord": "café",
+    "svar": "bebé",
+    "val": [
+     "bebé",
+     "chincheta",
+     "pez"
+    ]
+   },
+   "skal": "ratón → chincheta: samma felsvar användes för många gånger i övningen."
+  },
+  {
+   "id": "S16-ES-sista-005",
+   "falt": "övningen",
+   "fore": {
+    "ord": "mesa",
+    "svar": "casa",
+    "val": [
+     "casa",
+     "sol",
+     "reloj"
+    ]
+   },
+   "efter": {
+    "ord": "mesa",
+    "svar": "casa",
+    "val": [
+     "casa",
+     "sol",
+     "erizo"
+    ]
+   },
+   "skal": "reloj → erizo: samma felsvar användes för många gånger i övningen."
+  },
+  {
+   "id": "S16-ES-sista-007",
+   "falt": "övningen",
+   "fore": {
+    "ord": "papel",
+    "svar": "azul",
+    "val": [
+     "azul",
+     "café",
+     "motor"
+    ]
+   },
+   "efter": {
+    "ord": "papel",
+    "svar": "caracol",
+    "val": [
+     "caracol",
+     "café",
+     "ancla"
+    ]
+   },
+   "skal": "Svaret azul → caracol: samma slutljud, men bilden till azul är bara en färg; motor → ancla: bilden visar inte tydligt just det ordet."
+  },
+  {
+   "id": "S16-ES-sista-008",
+   "falt": "övningen",
+   "fore": {
+    "ord": "mar",
+    "svar": "color",
+    "val": [
+     "color",
+     "casa",
+     "pez"
+    ]
+   },
+   "efter": {
+    "ord": "mar",
+    "svar": "tambor",
+    "val": [
+     "tambor",
+     "casa",
+     "pez"
+    ]
+   },
+   "skal": "Svaret color → tambor: bilden visar inte tydligt just det ordet."
+  },
+  {
+   "id": "S16-ES-sista-010",
+   "falt": "övningen",
+   "fore": {
+    "ord": "motor",
+    "svar": "flor",
+    "val": [
+     "flor",
+     "luna",
+     "casa"
+    ]
+   },
+   "efter": {
+    "ord": "motor",
+    "svar": "flor",
+    "val": [
+     "flor",
+     "leopardo",
+     "abeja"
+    ]
+   },
+   "skal": "luna → leopardo: samma felsvar användes för många gånger i övningen; casa → abeja: samma felsvar användes för många gånger i övningen."
+  }
+ ],
+ "underkanda": [
+  {
+   "id": "S16-ES-sista-001",
+   "ord": "ratón",
+   "skal": "Samma par, ratón och limón, finns redan i S2."
+  },
+  {
+   "id": "S16-ES-sista-006",
+   "ord": "reloj",
+   "skal": "ajo slutar på /o/, inte på /x/ som reloj. Det finns inget annat bildord som slutar på /x/."
+  },
+  {
+   "id": "S16-ES-sista-009",
+   "ord": "pez",
+   "skal": "pez slutar på /θ/ men tres på /s/. Paret pez och lápiz finns redan i S7."
+  }
+ ],
+ "fraga": [
+  "Bilderna är bara tecken i underlaget. Kontrollera de riktiga bilderna för pastel (paj?), corbata (skjorta?), banco (bank), lima, maga, madera, tarro och hierba innan övningarna visas."
+ ],
+ "anmarkning": "Varje fråga, svar och val är läst och jämfört med spanskt uttal (Spanien: c/z som /θ/, ll och y lika). Inget felsvar används fler än 8 gånger i samma övning, räknat över alla spanska paket. Förklaringarna säger att orden har samma ljud, i stället för lydskrift som barn inte kan läsa."
+}

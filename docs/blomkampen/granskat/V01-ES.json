@@ -1,0 +1,807 @@
+{
+ "schemaVersion": 1,
+ "paket": "V01",
+ "sprak": "es-ES",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/V01",
+   "commit": "9a47310561754a80faad0dcdc87f668cef297ee0"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/V01-ES-r2",
+   "commit": "5e49ee6a4cb2838f9ef5a215dce42def0f3af956"
+  }
+ ],
+ "antal": {
+  "rader": 77,
+  "godkanda": 75,
+  "rattadeRader": 7,
+  "underkanda": 2
+ },
+ "godkanda": {
+  "uttryck": [
+   {
+    "id": "hej",
+    "grupp": "polite",
+    "sv": "Hej!",
+    "en": "Hello!",
+    "es": "¡Hola!"
+   },
+   {
+    "id": "hej-da",
+    "grupp": "polite",
+    "sv": "Hej då!",
+    "en": "Goodbye!",
+    "es": "¡Adiós!"
+   },
+   {
+    "id": "god-morgon",
+    "grupp": "polite",
+    "sv": "God morgon!",
+    "en": "Good morning!",
+    "es": "¡Buenos días!"
+   },
+   {
+    "id": "god-natt",
+    "grupp": "polite",
+    "sv": "God natt!",
+    "en": "Good night!",
+    "es": "¡Buenas noches!"
+   },
+   {
+    "id": "tack",
+    "grupp": "polite",
+    "sv": "Tack!",
+    "en": "Thank you!",
+    "es": "¡Gracias!"
+   },
+   {
+    "id": "varsagod",
+    "grupp": "polite",
+    "sv": "Varsågod!",
+    "en": "Here you are!",
+    "es": "¡Aquí tienes!"
+   },
+   {
+    "id": "forlat",
+    "grupp": "polite",
+    "sv": "Förlåt!",
+    "en": "Sorry!",
+    "es": "¡Perdón!"
+   },
+   {
+    "id": "hjalpa-mig",
+    "grupp": "help",
+    "sv": "Kan du hjälpa mig?",
+    "en": "Can you help me?",
+    "es": "¿Me puedes ayudar?"
+   },
+   {
+    "id": "forstar-inte",
+    "grupp": "help",
+    "sv": "Jag förstår inte.",
+    "en": "I don't understand.",
+    "es": "No entiendo."
+   },
+   {
+    "id": "hungrig",
+    "grupp": "feel",
+    "sv": "Jag är hungrig.",
+    "en": "I'm hungry.",
+    "es": "Tengo hambre."
+   },
+   {
+    "id": "torstig",
+    "grupp": "feel",
+    "sv": "Jag är törstig.",
+    "en": "I'm thirsty.",
+    "es": "Tengo sed."
+   },
+   {
+    "id": "trott",
+    "grupp": "feel",
+    "sv": "Jag är trött.",
+    "en": "I'm tired.",
+    "es": "Estoy cansado."
+   },
+   {
+    "id": "ledsen",
+    "grupp": "feel",
+    "sv": "Jag är ledsen.",
+    "en": "I'm sad.",
+    "es": "Estoy triste."
+   },
+   {
+    "id": "glad",
+    "grupp": "feel",
+    "sv": "Jag är glad.",
+    "en": "I'm happy.",
+    "es": "Estoy contento."
+   },
+   {
+    "id": "ont-i-magen",
+    "grupp": "help",
+    "sv": "Jag har ont i magen.",
+    "en": "I have a stomach ache.",
+    "es": "Me duele la barriga."
+   },
+   {
+    "id": "fryser",
+    "grupp": "feel",
+    "sv": "Jag fryser.",
+    "en": "I'm cold.",
+    "es": "Tengo frío."
+   },
+   {
+    "id": "varm",
+    "grupp": "feel",
+    "sv": "Jag är varm.",
+    "en": "I'm hot.",
+    "es": "Tengo calor."
+   },
+   {
+    "id": "toaletten",
+    "grupp": "help",
+    "sv": "Jag behöver gå på toaletten.",
+    "en": "I need the toilet.",
+    "es": "Necesito ir al baño."
+   },
+   {
+    "id": "vara-med",
+    "grupp": "play",
+    "sv": "Får jag vara med?",
+    "en": "Can I play too?",
+    "es": "¿Puedo jugar yo también?"
+   },
+   {
+    "id": "vanta",
+    "grupp": "play",
+    "sv": "Vänta på mig!",
+    "en": "Wait for me!",
+    "es": "¡Espérame!"
+   },
+   {
+    "id": "kom-hit",
+    "grupp": "play",
+    "sv": "Kom hit!",
+    "en": "Come here!",
+    "es": "¡Ven aquí!"
+   },
+   {
+    "id": "titta",
+    "grupp": "play",
+    "sv": "Titta!",
+    "en": "Look!",
+    "es": "¡Mira!"
+   },
+   {
+    "id": "var-tyst",
+    "grupp": "play",
+    "sv": "Var tyst!",
+    "en": "Be quiet!",
+    "es": "¡Silencio!"
+   },
+   {
+    "id": "sluta",
+    "grupp": "play",
+    "sv": "Sluta!",
+    "en": "Stop it!",
+    "es": "¡Para!"
+   },
+   {
+    "id": "grattis",
+    "grupp": "polite",
+    "sv": "Grattis på födelsedagen!",
+    "en": "Happy birthday!",
+    "es": "¡Feliz cumpleaños!"
+   },
+   {
+    "id": "smaklig-maltid",
+    "grupp": "polite",
+    "sv": "Smaklig måltid!",
+    "en": "Enjoy your meal!",
+    "es": "¡Que aproveche!"
+   },
+   {
+    "id": "jag-vet",
+    "grupp": "play",
+    "sv": "Jag kan!",
+    "en": "I can do it!",
+    "es": "¡Puedo hacerlo!"
+   },
+   {
+    "id": "vill-inte",
+    "grupp": "polite",
+    "sv": "Nej tack.",
+    "en": "No, thank you.",
+    "es": "No, gracias."
+   },
+   {
+    "id": "ja-tack",
+    "grupp": "polite",
+    "sv": "Ja, tack.",
+    "en": "Yes, please.",
+    "es": "Sí, por favor."
+   },
+   {
+    "id": "bra-jobbat",
+    "grupp": "play",
+    "sv": "Bra jobbat!",
+    "en": "Well done!",
+    "es": "¡Bien hecho!"
+   },
+   {
+    "id": "vad-heter-du",
+    "grupp": "polite",
+    "sv": "Vad heter du?",
+    "en": "What's your name?",
+    "es": "¿Cómo te llamas?"
+   },
+   {
+    "id": "hur-mar-du",
+    "grupp": "feel",
+    "sv": "Hur mår du?",
+    "en": "How are you?",
+    "es": "¿Qué tal estás?"
+   },
+   {
+    "id": "mar-bra",
+    "grupp": "feel",
+    "sv": "Jag mår bra.",
+    "en": "I'm fine.",
+    "es": "Estoy bien."
+   },
+   {
+    "id": "valkommen",
+    "grupp": "polite",
+    "sv": "Välkommen!",
+    "en": "Welcome!",
+    "es": "¡Bienvenido!"
+   },
+   {
+    "id": "ses-i-morgon",
+    "grupp": "polite",
+    "sv": "Vi ses i morgon!",
+    "en": "See you tomorrow!",
+    "es": "¡Hasta mañana!"
+   },
+   {
+    "id": "fa-vatten",
+    "grupp": "help",
+    "sv": "Kan jag få vatten?",
+    "en": "Can I have some water?",
+    "es": "¿Me puedes dar agua?"
+   },
+   {
+    "id": "saga-igen",
+    "grupp": "help",
+    "sv": "Kan du säga det igen?",
+    "en": "Can you say that again?",
+    "es": "¿Lo puedes repetir?"
+   },
+   {
+    "id": "prata-langsammare",
+    "grupp": "help",
+    "sv": "Prata långsammare, tack.",
+    "en": "Please speak more slowly.",
+    "es": "Habla más despacio, por favor."
+   },
+   {
+    "id": "vet-inte",
+    "grupp": "feel",
+    "sv": "Jag vet inte.",
+    "en": "I don't know.",
+    "es": "No lo sé."
+   },
+   {
+    "id": "var-ar-min-vaska",
+    "grupp": "help",
+    "sv": "Var är min väska?",
+    "en": "Where's my bag?",
+    "es": "¿Dónde está mi mochila?"
+   },
+   {
+    "id": "gor-ont",
+    "grupp": "feel",
+    "sv": "Det gör ont.",
+    "en": "It hurts.",
+    "es": "Me duele."
+   },
+   {
+    "id": "radd",
+    "grupp": "feel",
+    "sv": "Jag är rädd.",
+    "en": "I'm scared.",
+    "es": "Tengo miedo."
+   },
+   {
+    "id": "arg",
+    "grupp": "feel",
+    "sv": "Jag är arg.",
+    "en": "I'm angry.",
+    "es": "Estoy enfadado."
+   },
+   {
+    "id": "klar",
+    "grupp": "play",
+    "sv": "Jag är klar.",
+    "en": "I've finished.",
+    "es": "He terminado."
+   },
+   {
+    "id": "tycker-om-det",
+    "grupp": "feel",
+    "sv": "Jag tycker om det.",
+    "en": "I like it.",
+    "es": "Me gusta."
+   },
+   {
+    "id": "ska-vi-leka",
+    "grupp": "play",
+    "sv": "Ska vi leka?",
+    "en": "Shall we play?",
+    "es": "¿Jugamos?"
+   },
+   {
+    "id": "min-tur",
+    "grupp": "play",
+    "sv": "Det är min tur.",
+    "en": "It's my turn.",
+    "es": "Es mi turno."
+   },
+   {
+    "id": "din-tur",
+    "grupp": "play",
+    "sv": "Det är din tur.",
+    "en": "It's your turn.",
+    "es": "Es tu turno."
+   },
+   {
+    "id": "var-forsiktig",
+    "grupp": "play",
+    "sv": "Var försiktig!",
+    "en": "Be careful!",
+    "es": "¡Ten cuidado!"
+   },
+   {
+    "id": "ingen-fara",
+    "grupp": "polite",
+    "sv": "Ingen fara!",
+    "en": "Don't worry!",
+    "es": "¡No te preocupes!"
+   }
+  ],
+  "forklaringsrutor": [
+   {
+    "ordklass": "substantiv",
+    "es": {
+     "rubrik": "Sustantivos",
+     "text": "Un sustantivo nombra una persona, un animal, una cosa, un lugar o un sentimiento.",
+     "exempel": [
+      "pelota",
+      "gato",
+      "maestra",
+      "escuela",
+      "alegría"
+     ],
+     "knep": "Prueba a poner «el» o «la» delante. Muchas veces funciona."
+    }
+   },
+   {
+    "ordklass": "adjektiv",
+    "es": {
+     "rubrik": "Adjetivos",
+     "text": "Un adjetivo dice cómo es alguien o algo.",
+     "exempel": [
+      "una pelota roja",
+      "un perro grande",
+      "una niña alegre"
+     ],
+     "knep": "Pregúntate: ¿cómo es la pelota? ¿Cómo es el perro?"
+    }
+   },
+   {
+    "ordklass": "verb",
+    "es": {
+     "rubrik": "Verbos",
+     "text": "Un verbo dice qué hace alguien, qué ocurre o cómo está.",
+     "exempel": [
+      "correr",
+      "dormir",
+      "llover"
+     ],
+     "knep": "Prueba a decir «yo» y cambia la palabra: correr, yo corro."
+    }
+   },
+   {
+    "ordklass": "adverb",
+    "es": {
+     "rubrik": "Adverbios",
+     "text": "Un adverbio nos cuenta muchas veces cómo, cuándo o dónde pasa algo.",
+     "exempel": [
+      "Corre deprisa.",
+      "Vendrá mañana.",
+      "El gato está aquí."
+     ],
+     "knep": "Pregúntate: ¿cómo?, ¿cuándo?, ¿dónde?"
+    }
+   },
+   {
+    "ordklass": "preposition",
+    "es": {
+     "rubrik": "Preposiciones",
+     "text": "Una preposición es una palabra corta que a veces indica dónde está algo.",
+     "exempel": [
+      "sobre la mesa",
+      "debajo de la silla",
+      "en la mochila"
+     ],
+     "knep": "Coloca un juguete sobre la caja o dentro de ella. Compara las expresiones."
+    }
+   },
+   {
+    "ordklass": "pronoun",
+    "es": {
+     "rubrik": "Pronombres",
+     "text": "Un pronombre señala a alguien o algo sin decir su nombre.",
+     "exempel": [
+      "yo",
+      "tú",
+      "ella",
+      "Lucía lee. Ella sonríe."
+     ],
+     "knep": "Di «ella» en vez de «Lucía»."
+    }
+   },
+   {
+    "ordklass": "conjunction",
+    "es": {
+     "rubrik": "Conjunciones",
+     "text": "Una conjunción une palabras o partes de una frase.",
+     "exempel": [
+      "perros y gatos",
+      "té o agua",
+      "pequeño pero fuerte"
+     ],
+     "knep": "Imagina que es pegamento: une lo que hay a cada lado."
+    }
+   },
+   {
+    "ordklass": "subjunction",
+    "es": {
+     "rubrik": "Conjunciones subordinantes",
+     "text": "Algunas conjunciones introducen una parte que explica por qué o cuándo pasa algo.",
+     "exempel": [
+      "Me quedo en casa porque llueve.",
+      "Jugamos cuando llega mi amiga."
+     ],
+     "knep": "¿Por qué me quedo en casa? Porque llueve."
+    }
+   },
+   {
+    "ordklass": "numeral",
+    "es": {
+     "rubrik": "Numerales",
+     "text": "Los numerales dicen cuántas cosas hay o en qué lugar están.",
+     "exempel": [
+      "dos",
+      "siete",
+      "primero",
+      "tercero"
+     ],
+     "knep": "Escribe los números con letras en vez de cifras."
+    }
+   },
+   {
+    "ordklass": "interjection",
+    "es": {
+     "rubrik": "Interjecciones",
+     "text": "Una interjección es una palabra que expresa una emoción o sirve para saludar.",
+     "exempel": [
+      "¡Ay!",
+      "¡Oh!",
+      "¡Hurra!",
+      "¡Hola!"
+     ],
+     "knep": "Prueba a decirla sola: ya expresa algo."
+    }
+   },
+   {
+    "ordklass": "determiner",
+    "es": {
+     "rubrik": "Determinantes",
+     "text": "Un determinante acompaña al sustantivo y ayuda a saber a qué nos referimos.",
+     "exempel": [
+      "este libro",
+      "mi pelota",
+      "algunas manzanas"
+     ],
+     "knep": "Pregúntate: ¿cuál?, ¿de quién?, ¿cuántas?"
+    }
+   },
+   {
+    "ordklass": "tempus",
+    "es": {
+     "rubrik": "Tiempos verbales",
+     "text": "El tiempo del verbo indica si algo sucede ahora, antes o después.",
+     "exempel": [
+      "Hoy juego.",
+      "Ayer jugué.",
+      "Mañana jugaré."
+     ],
+     "knep": "Compara «juego», «jugué» y «jugaré»."
+    }
+   },
+   {
+    "ordklass": "särskrivning",
+    "es": {
+     "rubrik": "Palabras compuestas",
+     "text": "Algunas palabras están formadas por dos palabras que se unen.",
+     "exempel": [
+      "gira + sol = girasol",
+      "saca + puntas = sacapuntas"
+     ],
+     "knep": "Mira cómo se escribe cada palabra completa."
+    }
+   },
+   {
+    "ordklass": "open compound",
+    "es": {
+     "rubrik": "Expresiones con varias palabras",
+     "text": "Algunas expresiones tienen varias palabras separadas y nombran una sola cosa.",
+     "exempel": [
+      "pez espada",
+      "oso polar",
+      "estrella de mar"
+     ],
+     "knep": "Lee toda la expresión para entender qué nombra."
+    }
+   },
+   {
+    "ordklass": "closed compound",
+    "es": {
+     "rubrik": "Palabras compuestas sin espacios",
+     "text": "Algunas palabras compuestas se escriben juntas, sin dejar espacios.",
+     "exempel": [
+      "girasol",
+      "sacapuntas",
+      "lavaplatos"
+     ],
+     "knep": "¿Reconoces las dos partes de cada palabra?"
+    }
+   },
+   {
+    "ordklass": "rhyme",
+    "es": {
+     "rubrik": "Busca rimas",
+     "text": "Dos palabras riman cuando suenan igual desde la vocal más fuerte hasta el final.",
+     "exempel": [
+      "gato – pato",
+      "luna – cuna",
+      "casa – masa"
+     ],
+     "knep": "Di las palabras en voz alta. Escucha cómo suenan al final."
+    }
+   },
+   {
+    "ordklass": "syllables",
+    "es": {
+     "rubrik": "Da una palmada por sílaba",
+     "text": "Una sílaba es una parte del sonido de una palabra. Da una palmada por cada sílaba.",
+     "exempel": [
+      "sol (1)",
+      "ca-sa (2)",
+      "ma-ri-po-sa (4)"
+     ],
+     "knep": "Di «casa» despacio. Da una palmada en «ca» y otra en «sa»."
+    }
+   },
+   {
+    "ordklass": "compounds",
+    "es": {
+     "rubrik": "Une palabras",
+     "text": "Algunas palabras nuevas se forman juntando dos palabras.",
+     "exempel": [
+      "gira + sol = girasol",
+      "saca + puntas = sacapuntas"
+     ],
+     "knep": "Di primero «gira» y después «sol». Ahora dilo todo seguido."
+    }
+   },
+   {
+    "ordklass": "removePart",
+    "es": {
+     "rubrik": "Quita una parte",
+     "text": "Estas palabras tienen dos partes. Quita una y di la palabra que queda.",
+     "exempel": [
+      "girasol sin gira = sol",
+      "sacapuntas sin saca = puntas"
+     ],
+     "knep": "Di «girasol». Quita «gira». ¿Qué palabra queda?"
+    }
+   },
+   {
+    "ordklass": "onset",
+    "es": {
+     "rubrik": "Primer sonido",
+     "text": "El primer sonido es el que oyes justo al empezar una palabra.",
+     "exempel": [
+      "mano – mesa",
+      "casa – queso"
+     ],
+     "knep": "Escucha los sonidos, no las letras. «Casa» y «queso» empiezan con el mismo sonido."
+    }
+   },
+   {
+    "ordklass": "oddOnset",
+    "es": {
+     "rubrik": "¿Cuál empieza de forma distinta?",
+     "text": "Dos palabras empiezan con el mismo sonido. Una empieza con otro sonido.",
+     "exempel": [
+      "pato, perro, gato: gato empieza de forma distinta.",
+      "foca, foto, luna: luna empieza de forma distinta."
+     ],
+     "knep": "Di el inicio de cada palabra despacio y compara."
+    }
+   },
+   {
+    "ordklass": "ending",
+    "es": {
+     "rubrik": "Último sonido",
+     "text": "El último sonido es el que oyes al terminar una palabra.",
+     "exempel": [
+      "sol – papel",
+      "pan – tren"
+     ],
+     "knep": "Di cada palabra despacio y escucha justo el final."
+    }
+   },
+   {
+    "ordklass": "phonemes",
+    "es": {
+     "rubrik": "Junta los sonidos",
+     "text": "Las palabras están hechas de sonidos. Al juntarlos puedes oír una palabra.",
+     "exempel": [
+      "s – o – l = sol",
+      "p – a – n = pan"
+     ],
+     "knep": "Di los sonidos, no el nombre de las letras. Dilos cada vez más juntos."
+    }
+   },
+   {
+    "ordklass": "commonExpressions",
+    "es": {
+     "rubrik": "Expresiones habituales",
+     "text": "Son palabras o frases que usamos a menudo al hablar con otras personas.",
+     "exempel": [
+      "¡Hola!",
+      "¡Buenas noches!",
+      "¡Gracias!"
+     ],
+     "knep": "Aprende la expresión entera y piensa cuándo puedes usarla."
+    }
+   },
+   {
+    "ordklass": "ordinals",
+    "es": {
+     "rubrik": "Números ordinales",
+     "text": "Un número ordinal indica el lugar de alguien o algo en una fila o una lista.",
+     "exempel": [
+      "primero",
+      "segundo",
+      "tercero"
+     ],
+     "knep": "Imagina una fila. ¿Quién va primero? ¿Quién va segundo?"
+    }
+   }
+  ]
+ },
+ "rattade": [
+  {
+   "id": "ruta:subjunction",
+   "falt": "exempel",
+   "fore": [
+    "Me quedo en casa porque llueve.",
+    "Jugamos cuando llegas."
+   ],
+   "efter": [
+    "Me quedo en casa porque llueve.",
+    "Jugamos cuando llega mi amiga."
+   ],
+   "skal": "« cuando llegas » låter oklart: betyder det varje gång eller nu?"
+  },
+  {
+   "id": "ruta:open compound",
+   "falt": "exempel",
+   "fore": [
+    "pez espada",
+    "hombre rana",
+    "estrella de mar"
+   ],
+   "efter": [
+    "pez espada",
+    "oso polar",
+    "estrella de mar"
+   ],
+   "skal": "« hombre rana » är ovanligt och svårt för 7–9 år."
+  },
+  {
+   "id": "ruta:rhyme",
+   "falt": "text",
+   "fore": "Dos palabras riman cuando suenan igual desde la última vocal que suena más fuerte.",
+   "efter": "Dos palabras riman cuando suenan igual desde la vocal más fuerte hasta el final.",
+   "skal": "« desde la última vocal que suena más fuerte » är krångligt och kan förstås som ordets sista vokal."
+  },
+  {
+   "id": "ruta:syllables",
+   "falt": "rubrik",
+   "fore": "Da palmadas por sílabas",
+   "efter": "Da una palmada por sílaba",
+   "skal": "« Da palmadas por sílabas » säger man inte."
+  },
+  {
+   "id": "ruta:syllables",
+   "falt": "knep",
+   "fore": "Di ca-sa despacio. Da una palmada en ca y otra en sa.",
+   "efter": "Di «casa» despacio. Da una palmada en «ca» y otra en «sa».",
+   "skal": "Citattecken saknades."
+  },
+  {
+   "id": "ruta:compounds",
+   "falt": "knep",
+   "fore": "Di primero gira y después sol. Ahora dilo todo seguido.",
+   "efter": "Di primero «gira» y después «sol». Ahora dilo todo seguido.",
+   "skal": "Citattecken saknades."
+  },
+  {
+   "id": "ruta:removePart",
+   "falt": "knep",
+   "fore": "Di girasol. Quita gira. ¿Qué palabra queda?",
+   "efter": "Di «girasol». Quita «gira». ¿Qué palabra queda?",
+   "skal": "Citattecken saknades."
+  },
+  {
+   "id": "ruta:onset",
+   "falt": "knep",
+   "fore": "Escucha los sonidos, no las letras. Casa y queso empiezan con el mismo sonido.",
+   "efter": "Escucha los sonidos, no las letras. «Casa» y «queso» empiezan con el mismo sonido.",
+   "skal": "Citattecken saknades."
+  }
+ ],
+ "underkanda": [
+  {
+   "id": "ruta:particle",
+   "es": {
+    "rubrik": "Palabras que acompañan al verbo",
+    "text": "En español hay expresiones de varias palabras que juntas indican una acción.",
+    "exempel": [
+     "ir a jugar",
+     "volver a leer",
+     "dejar de correr"
+    ],
+    "knep": "Lee «leer» y «volver a leer». La segunda expresión indica que lo haces otra vez."
+   },
+   "skal": "Spanskan har inga partikelverb. Rutan handlar om verbfraser (ir a, volver a, dejar de), som är något annat. Visa inte rutan på spanska."
+  },
+  {
+   "id": "ruta:hyphenated compound",
+   "es": {
+    "rubrik": "Palabras unidas con guion",
+    "text": "A veces un guion une dos palabras que juntas expresan una idea.",
+    "exempel": [
+     "teórico-práctico",
+     "físico-químico"
+    ],
+    "knep": "Busca la rayita que une las palabras."
+   },
+   "skal": "Spanskan har nästan inga ord med bindestreck som barn använder. « teórico-práctico » och « físico-químico » är vuxenord. Visa inte rutan på spanska."
+  }
+ ],
+ "fraga": [
+  "« cansado », « contento », « enfadado » och « Bienvenido » är i maskulinum. Ska flickor få « cansada » och så vidare, eller räcker en form?",
+  "« ¡Para! » för Sluta! kan också läsas som ordet « para » (för). Är « ¡Basta! » tydligare för ett barn?"
+ ],
+ "anmarkning": "Bilden till « ¿Dónde está mi mochila? » är kontrollerad: den visar en ryggsäck, så mochila är rätt."
+}

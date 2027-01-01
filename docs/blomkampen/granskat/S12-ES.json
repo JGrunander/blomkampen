@@ -1,0 +1,3260 @@
+{
+ "schemaVersion": 1,
+ "paket": "S12",
+ "sprak": "es-ES",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/S12-ES",
+   "commit": "ca72c8715b2258995fe57b9e03edfd06f261e193"
+  },
+  {
+   "gren": "drafts/content/es-fr-sr/S12-ES-r2",
+   "commit": "de9754687f1d38a053281f27504ccc68870a01aa"
+  }
+ ],
+ "antal": {
+  "rader": 129,
+  "godkanda": 126,
+  "rattadeRader": 26,
+  "underkanda": 3
+ },
+ "godkanda": {
+  "onset": [
+   {
+    "id": "S12-ES-onset-004",
+    "fraga": "¿Qué palabra empieza por el mismo sonido que «pájaro»?",
+    "ord": "pájaro",
+    "svar": "plátano",
+    "val": [
+     "plátano",
+     "rata",
+     "zombi"
+    ],
+    "bilder": {
+     "plátano": "🍌",
+     "rata": "🐀",
+     "zombi": "🧟"
+    },
+    "forstaljud": {
+     "pájaro": "/p/",
+     "plátano": "/p/",
+     "rata": "/r/",
+     "zombi": "/θ/"
+    },
+    "forklaring": "«pájaro» y «plátano» empiezan por el mismo sonido."
+   },
+   {
+    "id": "S12-ES-onset-005",
+    "fraga": "¿Qué palabra empieza por el mismo sonido que «alienígena»?",
+    "ord": "alienígena",
+    "svar": "abeja",
+    "val": [
+     "oso",
+     "abeja",
+     "paloma"
+    ],
+    "bilder": {
+     "oso": "🐻",
+     "abeja": "🐝",
+     "paloma": "🕊"
+    },
+    "forstaljud": {
+     "alienígena": "/a/",
+     "oso": "/o/",
+     "abeja": "/a/",
+     "paloma": "/p/"
+    },
+    "forklaring": "«alienígena» y «abeja» empiezan por el mismo sonido."
+   },
+   {
+    "id": "S12-ES-onset-010",
+    "fraga": "¿Qué palabra empieza por el mismo sonido que «mezquita»?",
+    "ord": "mezquita",
+    "svar": "martillo",
+    "val": [
+     "martillo",
+     "gamba",
+     "pala"
+    ],
+    "bilder": {
+     "martillo": "🔨",
+     "gamba": "🦐",
+     "pala": "🪏"
+    },
+    "forstaljud": {
+     "mezquita": "/m/",
+     "martillo": "/m/",
+     "gamba": "/g/",
+     "pala": "/p/"
+    },
+    "forklaring": "«mezquita» y «martillo» empiezan por el mismo sonido."
+   },
+   {
+    "id": "S12-ES-onset-013",
+    "fraga": "¿Qué palabra empieza por el mismo sonido que «sinagoga»?",
+    "ord": "sinagoga",
+    "svar": "sandía",
+    "val": [
+     "sandía",
+     "cubo",
+     "mariposa"
+    ],
+    "bilder": {
+     "sandía": "🍉",
+     "cubo": "🪣",
+     "mariposa": "🦋"
+    },
+    "forstaljud": {
+     "sinagoga": "/s/",
+     "sandía": "/s/",
+     "cubo": "/k/",
+     "mariposa": "/m/"
+    },
+    "forklaring": "«sinagoga» y «sandía» empiezan por el mismo sonido."
+   }
+  ],
+  "oddOnset": [
+   {
+    "id": "S12-ES-oddOnset-001",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "abeja",
+    "val": [
+     "abeja",
+     "elefante",
+     "ensalada"
+    ],
+    "bilder": {
+     "abeja": "🐝",
+     "elefante": "🐘",
+     "ensalada": "🥗"
+    },
+    "forstaljud": {
+     "abeja": "/a/",
+     "elefante": "/e/",
+     "ensalada": "/e/"
+    },
+    "forklaring": "«elefante» y «ensalada» empiezan por el mismo sonido. «abeja» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-002",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "cerdo",
+    "val": [
+     "abeja",
+     "cerdo",
+     "hacha"
+    ],
+    "bilder": {
+     "abeja": "🐝",
+     "cerdo": "🐖",
+     "hacha": "🪓"
+    },
+    "forstaljud": {
+     "abeja": "/a/",
+     "cerdo": "/θ/",
+     "hacha": "/a/"
+    },
+    "forklaring": "«abeja» y «hacha» empiezan por el mismo sonido. «cerdo» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-003",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "barco",
+    "val": [
+     "aceituna",
+     "hacha",
+     "barco"
+    ],
+    "bilder": {
+     "aceituna": "🫒",
+     "hacha": "🪓",
+     "barco": "🚢"
+    },
+    "forstaljud": {
+     "aceituna": "/a/",
+     "hacha": "/a/",
+     "barco": "/b/"
+    },
+    "forklaring": "«aceituna» y «hacha» empiezan por el mismo sonido. «barco» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-004",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "abrigo",
+    "val": [
+     "abrigo",
+     "erizo",
+     "ensalada"
+    ],
+    "bilder": {
+     "abrigo": "🧥",
+     "erizo": "🦔",
+     "ensalada": "🥗"
+    },
+    "forstaljud": {
+     "abrigo": "/a/",
+     "erizo": "/e/",
+     "ensalada": "/e/"
+    },
+    "forklaring": "«erizo» y «ensalada» empiezan por el mismo sonido. «abrigo» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-005",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "zombi",
+    "val": [
+     "tiburón",
+     "zombi",
+     "trineo"
+    ],
+    "bilder": {
+     "tiburón": "🦈",
+     "zombi": "🧟",
+     "trineo": "🛷"
+    },
+    "forstaljud": {
+     "tiburón": "/t/",
+     "zombi": "/θ/",
+     "trineo": "/t/"
+    },
+    "forklaring": "«tiburón» y «trineo» empiezan por el mismo sonido. «zombi» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-006",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "pala",
+    "val": [
+     "impresora",
+     "imán",
+     "pala"
+    ],
+    "bilder": {
+     "impresora": "🖨",
+     "imán": "🧲",
+     "pala": "🪏"
+    },
+    "forstaljud": {
+     "impresora": "/i/",
+     "imán": "/i/",
+     "pala": "/p/"
+    },
+    "forklaring": "«impresora» y «imán» empiezan por el mismo sonido. «pala» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-007",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "tulipán",
+    "val": [
+     "tulipán",
+     "serpiente",
+     "sal"
+    ],
+    "bilder": {
+     "tulipán": "🌷",
+     "serpiente": "🐍",
+     "sal": "🧂"
+    },
+    "forstaljud": {
+     "tulipán": "/t/",
+     "serpiente": "/s/",
+     "sal": "/s/"
+    },
+    "forklaring": "«serpiente» y «sal» empiezan por el mismo sonido. «tulipán» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-008",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "calcetines",
+    "val": [
+     "iglesia",
+     "calcetines",
+     "imán"
+    ],
+    "bilder": {
+     "iglesia": "⛪",
+     "calcetines": "🧦",
+     "imán": "🧲"
+    },
+    "forstaljud": {
+     "iglesia": "/i/",
+     "calcetines": "/k/",
+     "imán": "/i/"
+    },
+    "forklaring": "«iglesia» y «imán» empiezan por el mismo sonido. «calcetines» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-009",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "tijeras",
+    "val": [
+     "rana",
+     "radio",
+     "tijeras"
+    ],
+    "bilder": {
+     "rana": "🐸",
+     "radio": "📻",
+     "tijeras": "✂"
+    },
+    "forstaljud": {
+     "rana": "/r/",
+     "radio": "/r/",
+     "tijeras": "/t/"
+    },
+    "forklaring": "«rana» y «radio» empiezan por el mismo sonido. «tijeras» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-010",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "miel",
+    "val": [
+     "miel",
+     "ojo",
+     "oreja"
+    ],
+    "bilder": {
+     "miel": "🍯",
+     "ojo": "👁",
+     "oreja": "👂"
+    },
+    "forstaljud": {
+     "miel": "/m/",
+     "ojo": "/o/",
+     "oreja": "/o/"
+    },
+    "forklaring": "«ojo» y «oreja» empiezan por el mismo sonido. «miel» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-011",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "camello",
+    "val": [
+     "oso",
+     "camello",
+     "oreja"
+    ],
+    "bilder": {
+     "oso": "🐻",
+     "camello": "🐫",
+     "oreja": "👂"
+    },
+    "forstaljud": {
+     "oso": "/o/",
+     "camello": "/k/",
+     "oreja": "/o/"
+    },
+    "forklaring": "«oso» y «oreja» empiezan por el mismo sonido. «camello» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-012",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "sirena",
+    "val": [
+     "pingüino",
+     "patines",
+     "sirena"
+    ],
+    "bilder": {
+     "pingüino": "🐧",
+     "patines": "🛼",
+     "sirena": "🧜‍♀️"
+    },
+    "forstaljud": {
+     "pingüino": "/p/",
+     "patines": "/p/",
+     "sirena": "/s/"
+    },
+    "forklaring": "«pingüino» y «patines» empiezan por el mismo sonido. «sirena» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-013",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "entradas",
+    "val": [
+     "entradas",
+     "banco",
+     "violín"
+    ],
+    "bilder": {
+     "entradas": "🎟",
+     "banco": "🏦",
+     "violín": "🎻"
+    },
+    "forstaljud": {
+     "entradas": "/e/",
+     "banco": "/b/",
+     "violín": "/b/"
+    },
+    "forklaring": "«banco» y «violín» empiezan por el mismo sonido. «entradas» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-014",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "anciana",
+    "val": [
+     "patines",
+     "anciana",
+     "palmera"
+    ],
+    "bilder": {
+     "patines": "🛼",
+     "anciana": "👵",
+     "palmera": "🌴"
+    },
+    "forstaljud": {
+     "patines": "/p/",
+     "anciana": "/a/",
+     "palmera": "/p/"
+    },
+    "forklaring": "«patines» y «palmera» empiezan por el mismo sonido. «anciana» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-015",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "canoa",
+    "val": [
+     "balanza",
+     "violín",
+     "canoa"
+    ],
+    "bilder": {
+     "balanza": "⚖",
+     "violín": "🎻",
+     "canoa": "🛶"
+    },
+    "forstaljud": {
+     "balanza": "/b/",
+     "violín": "/b/",
+     "canoa": "/k/"
+    },
+    "forklaring": "«balanza» y «violín» empiezan por el mismo sonido. «canoa» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-016",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "bombera",
+    "val": [
+     "bombera",
+     "niño",
+     "niña"
+    ],
+    "bilder": {
+     "bombera": "👩‍🚒",
+     "niño": "👦",
+     "niña": "👧"
+    },
+    "forstaljud": {
+     "bombera": "/b/",
+     "niño": "/n/",
+     "niña": "/n/"
+    },
+    "forklaring": "«niño» y «niña» empiezan por el mismo sonido. «bombera» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-018",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "serpiente",
+    "val": [
+     "cabra",
+     "casa",
+     "serpiente"
+    ],
+    "bilder": {
+     "cabra": "🐐",
+     "casa": "🏠",
+     "serpiente": "🐍"
+    },
+    "forstaljud": {
+     "cabra": "/k/",
+     "casa": "/k/",
+     "serpiente": "/s/"
+    },
+    "forklaring": "«cabra» y «casa» empiezan por el mismo sonido. «serpiente» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-019",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "manzana",
+    "val": [
+     "manzana",
+     "cebolla",
+     "cebra"
+    ],
+    "bilder": {
+     "manzana": "🍎",
+     "cebolla": "🧅",
+     "cebra": "🦓"
+    },
+    "forstaljud": {
+     "manzana": "/m/",
+     "cebolla": "/θ/",
+     "cebra": "/θ/"
+    },
+    "forklaring": "«cebolla» y «cebra» empiezan por el mismo sonido. «manzana» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-020",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "pingüino",
+    "val": [
+     "cerdo",
+     "pingüino",
+     "cebra"
+    ],
+    "bilder": {
+     "cerdo": "🐖",
+     "pingüino": "🐧",
+     "cebra": "🦓"
+    },
+    "forstaljud": {
+     "cerdo": "/θ/",
+     "pingüino": "/p/",
+     "cebra": "/θ/"
+    },
+    "forklaring": "«cerdo» y «cebra» empiezan por el mismo sonido. «pingüino» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-021",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "tambor",
+    "val": [
+     "melocotón",
+     "magdalena",
+     "tambor"
+    ],
+    "bilder": {
+     "melocotón": "🍑",
+     "magdalena": "🧁",
+     "tambor": "🥁"
+    },
+    "forstaljud": {
+     "melocotón": "/m/",
+     "magdalena": "/m/",
+     "tambor": "/t/"
+    },
+    "forklaring": "«melocotón» y «magdalena» empiezan por el mismo sonido. «tambor» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-022",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "gallina",
+    "val": [
+     "gallina",
+     "chincheta",
+     "chispas"
+    ],
+    "bilder": {
+     "gallina": "🐔",
+     "chincheta": "📌",
+     "chispas": "✨"
+    },
+    "forstaljud": {
+     "gallina": "/g/",
+     "chincheta": "/tʃ/",
+     "chispas": "/tʃ/"
+    },
+    "forklaring": "«chincheta» y «chispas» empiezan por el mismo sonido. «gallina» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-023",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "detective",
+    "val": [
+     "ladrillo",
+     "detective",
+     "lobo"
+    ],
+    "bilder": {
+     "ladrillo": "🧱",
+     "detective": "🕵",
+     "lobo": "🐺"
+    },
+    "forstaljud": {
+     "ladrillo": "/l/",
+     "detective": "/d/",
+     "lobo": "/l/"
+    },
+    "forklaring": "«ladrillo» y «lobo» empiezan por el mismo sonido. «detective» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-024",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "león",
+    "val": [
+     "dado",
+     "delfín",
+     "león"
+    ],
+    "bilder": {
+     "dado": "🎲",
+     "delfín": "🐬",
+     "león": "🦁"
+    },
+    "forstaljud": {
+     "dado": "/d/",
+     "delfín": "/d/",
+     "león": "/l/"
+    },
+    "forklaring": "«dado» y «delfín» empiezan por el mismo sonido. «león» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-025",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "escoba",
+    "val": [
+     "escoba",
+     "destornillador",
+     "detective"
+    ],
+    "bilder": {
+     "escoba": "🧹",
+     "destornillador": "🪛",
+     "detective": "🕵"
+    },
+    "forstaljud": {
+     "escoba": "/e/",
+     "destornillador": "/d/",
+     "detective": "/d/"
+    },
+    "forklaring": "«destornillador» y «detective» empiezan por el mismo sonido. «escoba» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-026",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "cactus",
+    "val": [
+     "familia",
+     "cactus",
+     "fresa"
+    ],
+    "bilder": {
+     "familia": "👪",
+     "cactus": "🌵",
+     "fresa": "🍓"
+    },
+    "forstaljud": {
+     "familia": "/f/",
+     "cactus": "/k/",
+     "fresa": "/f/"
+    },
+    "forklaring": "«familia» y «fresa» empiezan por el mismo sonido. «cactus» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-027",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "hipopótamo",
+    "val": [
+     "flamenco",
+     "fresa",
+     "hipopótamo"
+    ],
+    "bilder": {
+     "flamenco": "🦩",
+     "fresa": "🍓",
+     "hipopótamo": "🦛"
+    },
+    "forstaljud": {
+     "flamenco": "/f/",
+     "fresa": "/f/",
+     "hipopótamo": "/i/"
+    },
+    "forklaring": "«flamenco» y «fresa» empiezan por el mismo sonido. «hipopótamo» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-028",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "pera",
+    "val": [
+     "pera",
+     "gallina",
+     "gusano"
+    ],
+    "bilder": {
+     "pera": "🍐",
+     "gallina": "🐔",
+     "gusano": "🪱"
+    },
+    "forstaljud": {
+     "pera": "/p/",
+     "gallina": "/g/",
+     "gusano": "/g/"
+    },
+    "forklaring": "«gallina» y «gusano» empiezan por el mismo sonido. «pera» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-029",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "rueda",
+    "val": [
+     "diente",
+     "rueda",
+     "detective"
+    ],
+    "bilder": {
+     "diente": "🦷",
+     "rueda": "🛞",
+     "detective": "🕵"
+    },
+    "forstaljud": {
+     "diente": "/d/",
+     "rueda": "/r/",
+     "detective": "/d/"
+    },
+    "forklaring": "«diente» y «detective» empiezan por el mismo sonido. «rueda» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-030",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "mujer",
+    "val": [
+     "gafas",
+     "gusano",
+     "mujer"
+    ],
+    "bilder": {
+     "gafas": "👓",
+     "gusano": "🪱",
+     "mujer": "👩"
+    },
+    "forstaljud": {
+     "gafas": "/g/",
+     "gusano": "/g/",
+     "mujer": "/m/"
+    },
+    "forklaring": "«gafas» y «gusano» empiezan por el mismo sonido. «mujer» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-031",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "maracas",
+    "val": [
+     "maracas",
+     "girasol",
+     "jabalí"
+    ],
+    "bilder": {
+     "maracas": "🪇",
+     "girasol": "🌻",
+     "jabalí": "🐗"
+    },
+    "forstaljud": {
+     "maracas": "/m/",
+     "girasol": "/x/",
+     "jabalí": "/x/"
+    },
+    "forklaring": "«girasol» y «jabalí» empiezan por el mismo sonido. «maracas» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-032",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "metro",
+    "val": [
+     "lazo",
+     "metro",
+     "lobo"
+    ],
+    "bilder": {
+     "lazo": "🎀",
+     "metro": "🚇",
+     "lobo": "🐺"
+    },
+    "forstaljud": {
+     "lazo": "/l/",
+     "metro": "/m/",
+     "lobo": "/l/"
+    },
+    "forklaring": "«lazo» y «lobo» empiezan por el mismo sonido. «metro» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-033",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "perezoso",
+    "val": [
+     "casa",
+     "cacahuetes",
+     "perezoso"
+    ],
+    "bilder": {
+     "casa": "🏠",
+     "cacahuetes": "🥜",
+     "perezoso": "🦥"
+    },
+    "forstaljud": {
+     "casa": "/k/",
+     "cacahuetes": "/k/",
+     "perezoso": "/p/"
+    },
+    "forklaring": "«casa» y «cacahuetes» empiezan por el mismo sonido. «perezoso» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-034",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "escalera",
+    "val": [
+     "escalera",
+     "violín",
+     "barco"
+    ],
+    "bilder": {
+     "escalera": "🪜",
+     "violín": "🎻",
+     "barco": "🚢"
+    },
+    "forstaljud": {
+     "escalera": "/e/",
+     "violín": "/b/",
+     "barco": "/b/"
+    },
+    "forklaring": "«violín» y «barco» empiezan por el mismo sonido. «escalera» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-035",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "galleta",
+    "val": [
+     "barco",
+     "galleta",
+     "banco"
+    ],
+    "bilder": {
+     "barco": "🚢",
+     "galleta": "🍪",
+     "banco": "🏦"
+    },
+    "forstaljud": {
+     "barco": "/b/",
+     "galleta": "/g/",
+     "banco": "/b/"
+    },
+    "forklaring": "«barco» y «banco» empiezan por el mismo sonido. «galleta» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-036",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "iglesia",
+    "val": [
+     "magdalena",
+     "moto",
+     "iglesia"
+    ],
+    "bilder": {
+     "magdalena": "🧁",
+     "moto": "🏍",
+     "iglesia": "⛪"
+    },
+    "forstaljud": {
+     "magdalena": "/m/",
+     "moto": "/m/",
+     "iglesia": "/i/"
+    },
+    "forklaring": "«magdalena» y «moto» empiezan por el mismo sonido. «iglesia» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-037",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "destornillador",
+    "val": [
+     "destornillador",
+     "mandarina",
+     "melocotón"
+    ],
+    "bilder": {
+     "destornillador": "🪛",
+     "mandarina": "🍊",
+     "melocotón": "🍑"
+    },
+    "forstaljud": {
+     "destornillador": "/d/",
+     "mandarina": "/m/",
+     "melocotón": "/m/"
+    },
+    "forklaring": "«mandarina» y «melocotón» empiezan por el mismo sonido. «destornillador» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-038",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "rata",
+    "val": [
+     "nariz",
+     "rata",
+     "niebla"
+    ],
+    "bilder": {
+     "nariz": "👃",
+     "rata": "🐀",
+     "niebla": "🌫"
+    },
+    "forstaljud": {
+     "nariz": "/n/",
+     "rata": "/r/",
+     "niebla": "/n/"
+    },
+    "forklaring": "«nariz» y «niebla» empiezan por el mismo sonido. «rata» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-039",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "lobo",
+    "val": [
+     "niña",
+     "niebla",
+     "lobo"
+    ],
+    "bilder": {
+     "niña": "👧",
+     "niebla": "🌫",
+     "lobo": "🐺"
+    },
+    "forstaljud": {
+     "niña": "/n/",
+     "niebla": "/n/",
+     "lobo": "/l/"
+    },
+    "forklaring": "«niña» y «niebla» empiezan por el mismo sonido. «lobo» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-040",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "caracol",
+    "val": [
+     "caracol",
+     "palmera",
+     "pingüino"
+    ],
+    "bilder": {
+     "caracol": "🐌",
+     "palmera": "🌴",
+     "pingüino": "🐧"
+    },
+    "forstaljud": {
+     "caracol": "/k/",
+     "palmera": "/p/",
+     "pingüino": "/p/"
+    },
+    "forklaring": "«palmera» y «pingüino» empiezan por el mismo sonido. «caracol» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-041",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "cebra",
+    "val": [
+     "hacha",
+     "cebra",
+     "abrigo"
+    ],
+    "bilder": {
+     "hacha": "🪓",
+     "cebra": "🦓",
+     "abrigo": "🧥"
+    },
+    "forstaljud": {
+     "hacha": "/a/",
+     "cebra": "/θ/",
+     "abrigo": "/a/"
+    },
+    "forklaring": "«hacha» y «abrigo» empiezan por el mismo sonido. «cebra» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-042",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "cuaderno",
+    "val": [
+     "paella",
+     "pingüino",
+     "cuaderno"
+    ],
+    "bilder": {
+     "paella": "🥘",
+     "pingüino": "🐧",
+     "cuaderno": "📓"
+    },
+    "forstaljud": {
+     "paella": "/p/",
+     "pingüino": "/p/",
+     "cuaderno": "/k/"
+    },
+    "forklaring": "«paella» y «pingüino» empiezan por el mismo sonido. «cuaderno» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-043",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "flor",
+    "val": [
+     "flor",
+     "trineo",
+     "televisión"
+    ],
+    "bilder": {
+     "flor": "🌸",
+     "trineo": "🛷",
+     "televisión": "📺"
+    },
+    "forstaljud": {
+     "flor": "/f/",
+     "trineo": "/t/",
+     "televisión": "/t/"
+    },
+    "forklaring": "«trineo» y «televisión» empiezan por el mismo sonido. «flor» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-044",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "calcetines",
+    "val": [
+     "radio",
+     "calcetines",
+     "rosa"
+    ],
+    "bilder": {
+     "radio": "📻",
+     "calcetines": "🧦",
+     "rosa": "🌹"
+    },
+    "forstaljud": {
+     "radio": "/r/",
+     "calcetines": "/k/",
+     "rosa": "/r/"
+    },
+    "forklaring": "«radio» y «rosa» empiezan por el mismo sonido. «calcetines» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-045",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "bicicleta",
+    "val": [
+     "rata",
+     "rana",
+     "bicicleta"
+    ],
+    "bilder": {
+     "rata": "🐀",
+     "rana": "🐸",
+     "bicicleta": "🚲"
+    },
+    "forstaljud": {
+     "rata": "/r/",
+     "rana": "/r/",
+     "bicicleta": "/b/"
+    },
+    "forklaring": "«rata» y «rana» empiezan por el mismo sonido. «bicicleta» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-046",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "papelera",
+    "val": [
+     "papelera",
+     "sal",
+     "sopa"
+    ],
+    "bilder": {
+     "papelera": "🗑",
+     "sal": "🧂",
+     "sopa": "🍲"
+    },
+    "forstaljud": {
+     "papelera": "/p/",
+     "sal": "/s/",
+     "sopa": "/s/"
+    },
+    "forklaring": "«sal» y «sopa» empiezan por el mismo sonido. «papelera» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-047",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "pájaro",
+    "val": [
+     "semáforo",
+     "pájaro",
+     "serpiente"
+    ],
+    "bilder": {
+     "semáforo": "🚦",
+     "pájaro": "🐦",
+     "serpiente": "🐍"
+    },
+    "forstaljud": {
+     "semáforo": "/s/",
+     "pájaro": "/p/",
+     "serpiente": "/s/"
+    },
+    "forklaring": "«semáforo» y «serpiente» empiezan por el mismo sonido. «pájaro» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-048",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "oca",
+    "val": [
+     "televisión",
+     "tiburón",
+     "oca"
+    ],
+    "bilder": {
+     "televisión": "📺",
+     "tiburón": "🦈",
+     "oca": "🪿"
+    },
+    "forstaljud": {
+     "televisión": "/t/",
+     "tiburón": "/t/",
+     "oca": "/o/"
+    },
+    "forklaring": "«televisión» y «tiburón» empiezan por el mismo sonido. «oca» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-049",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "metro",
+    "val": [
+     "metro",
+     "taxi",
+     "tiburón"
+    ],
+    "bilder": {
+     "metro": "🚇",
+     "taxi": "🚕",
+     "tiburón": "🦈"
+    },
+    "forstaljud": {
+     "metro": "/m/",
+     "taxi": "/t/",
+     "tiburón": "/t/"
+    },
+    "forklaring": "«taxi» y «tiburón» empiezan por el mismo sonido. «metro» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-050",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "sirena",
+    "val": [
+     "rosa",
+     "sirena",
+     "rana"
+    ],
+    "bilder": {
+     "rosa": "🌹",
+     "sirena": "🧜‍♀️",
+     "rana": "🐸"
+    },
+    "forstaljud": {
+     "rosa": "/r/",
+     "sirena": "/s/",
+     "rana": "/r/"
+    },
+    "forklaring": "«rosa» y «rana» empiezan por el mismo sonido. «sirena» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-051",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "maga",
+    "val": [
+     "tambor",
+     "tiburón",
+     "maga"
+    ],
+    "bilder": {
+     "tambor": "🥁",
+     "tiburón": "🦈",
+     "maga": "🧙‍♀️"
+    },
+    "forstaljud": {
+     "tambor": "/t/",
+     "tiburón": "/t/",
+     "maga": "/m/"
+    },
+    "forklaring": "«tambor» y «tiburón» empiezan por el mismo sonido. «maga» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-052",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "nube",
+    "val": [
+     "nube",
+     "puerta",
+     "pingüino"
+    ],
+    "bilder": {
+     "nube": "☁",
+     "puerta": "🚪",
+     "pingüino": "🐧"
+    },
+    "forstaljud": {
+     "nube": "/n/",
+     "puerta": "/p/",
+     "pingüino": "/p/"
+    },
+    "forklaring": "«puerta» y «pingüino» empiezan por el mismo sonido. «nube» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-053",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "luna",
+    "val": [
+     "abrigo",
+     "luna",
+     "abeja"
+    ],
+    "bilder": {
+     "abrigo": "🧥",
+     "luna": "🌙",
+     "abeja": "🐝"
+    },
+    "forstaljud": {
+     "abrigo": "/a/",
+     "luna": "/l/",
+     "abeja": "/a/"
+    },
+    "forklaring": "«abrigo» y «abeja» empiezan por el mismo sonido. «luna» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-054",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "vagón",
+    "val": [
+     "aguacate",
+     "abeja",
+     "vagón"
+    ],
+    "bilder": {
+     "aguacate": "🥑",
+     "abeja": "🐝",
+     "vagón": "🚃"
+    },
+    "forstaljud": {
+     "aguacate": "/a/",
+     "abeja": "/a/",
+     "vagón": "/b/"
+    },
+    "forklaring": "«aguacate» y «abeja» empiezan por el mismo sonido. «vagón» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-055",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "mamut",
+    "val": [
+     "mamut",
+     "ensalada",
+     "escarabajo"
+    ],
+    "bilder": {
+     "mamut": "🦣",
+     "ensalada": "🥗",
+     "escarabajo": "🪲"
+    },
+    "forstaljud": {
+     "mamut": "/m/",
+     "ensalada": "/e/",
+     "escarabajo": "/e/"
+    },
+    "forklaring": "«ensalada» y «escarabajo» empiezan por el mismo sonido. «mamut» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-056",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "tomate",
+    "val": [
+     "escalera",
+     "tomate",
+     "erizo"
+    ],
+    "bilder": {
+     "escalera": "🪜",
+     "tomate": "🍅",
+     "erizo": "🦔"
+    },
+    "forstaljud": {
+     "escalera": "/e/",
+     "tomate": "/t/",
+     "erizo": "/e/"
+    },
+    "forklaring": "«escalera» y «erizo» empiezan por el mismo sonido. «tomate» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-057",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "estadio",
+    "val": [
+     "pez",
+     "pingüino",
+     "estadio"
+    ],
+    "bilder": {
+     "pez": "🐟",
+     "pingüino": "🐧",
+     "estadio": "🏟"
+    },
+    "forstaljud": {
+     "pez": "/p/",
+     "pingüino": "/p/",
+     "estadio": "/e/"
+    },
+    "forklaring": "«pez» y «pingüino» empiezan por el mismo sonido. «estadio» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-058",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "tejón",
+    "val": [
+     "tejón",
+     "inodoro",
+     "impresora"
+    ],
+    "bilder": {
+     "tejón": "🦡",
+     "inodoro": "🚽",
+     "impresora": "🖨"
+    },
+    "forstaljud": {
+     "tejón": "/t/",
+     "inodoro": "/i/",
+     "impresora": "/i/"
+    },
+    "forklaring": "«inodoro» y «impresora» empiezan por el mismo sonido. «tejón» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-059",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "lima",
+    "val": [
+     "panda",
+     "lima",
+     "pingüino"
+    ],
+    "bilder": {
+     "panda": "🐼",
+     "lima": "🍋‍🟩",
+     "pingüino": "🐧"
+    },
+    "forstaljud": {
+     "panda": "/p/",
+     "lima": "/l/",
+     "pingüino": "/p/"
+    },
+    "forklaring": "«panda» y «pingüino» empiezan por el mismo sonido. «lima» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-060",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "sobre",
+    "val": [
+     "moto",
+     "melocotón",
+     "sobre"
+    ],
+    "bilder": {
+     "moto": "🏍",
+     "melocotón": "🍑",
+     "sobre": "✉"
+    },
+    "forstaljud": {
+     "moto": "/m/",
+     "melocotón": "/m/",
+     "sobre": "/s/"
+    },
+    "forklaring": "«moto» y «melocotón» empiezan por el mismo sonido. «sobre» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-061",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "abrigo",
+    "val": [
+     "abrigo",
+     "oreja",
+     "hormiga"
+    ],
+    "bilder": {
+     "abrigo": "🧥",
+     "oreja": "👂",
+     "hormiga": "🐜"
+    },
+    "forstaljud": {
+     "abrigo": "/a/",
+     "oreja": "/o/",
+     "hormiga": "/o/"
+    },
+    "forklaring": "«oreja» y «hormiga» empiezan por el mismo sonido. «abrigo» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-062",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "delfín",
+    "val": [
+     "oveja",
+     "delfín",
+     "oso"
+    ],
+    "bilder": {
+     "oveja": "🐑",
+     "delfín": "🐬",
+     "oso": "🐻"
+    },
+    "forstaljud": {
+     "oveja": "/o/",
+     "delfín": "/d/",
+     "oso": "/o/"
+    },
+    "forklaring": "«oveja» y «oso» empiezan por el mismo sonido. «delfín» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-063",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "girasol",
+    "val": [
+     "ballena",
+     "banco",
+     "girasol"
+    ],
+    "bilder": {
+     "ballena": "🐋",
+     "banco": "🏦",
+     "girasol": "🌻"
+    },
+    "forstaljud": {
+     "ballena": "/b/",
+     "banco": "/b/",
+     "girasol": "/x/"
+    },
+    "forklaring": "«ballena» y «banco» empiezan por el mismo sonido. «girasol» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-064",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "cohete",
+    "val": [
+     "cohete",
+     "mapa",
+     "melocotón"
+    ],
+    "bilder": {
+     "cohete": "🚀",
+     "mapa": "🗺️",
+     "melocotón": "🍑"
+    },
+    "forstaljud": {
+     "cohete": "/k/",
+     "mapa": "/m/",
+     "melocotón": "/m/"
+    },
+    "forklaring": "«mapa» y «melocotón» empiezan por el mismo sonido. «cohete» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-065",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "mosquito",
+    "val": [
+     "cacahuetes",
+     "mosquito",
+     "caballo"
+    ],
+    "bilder": {
+     "cacahuetes": "🥜",
+     "mosquito": "🦟",
+     "caballo": "🐎"
+    },
+    "forstaljud": {
+     "cacahuetes": "/k/",
+     "mosquito": "/m/",
+     "caballo": "/k/"
+    },
+    "forklaring": "«cacahuetes» y «caballo» empiezan por el mismo sonido. «mosquito» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-066",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "trofeo",
+    "val": [
+     "lobo",
+     "lagarto",
+     "trofeo"
+    ],
+    "bilder": {
+     "lobo": "🐺",
+     "lagarto": "🦎",
+     "trofeo": "🏆"
+    },
+    "forstaljud": {
+     "lobo": "/l/",
+     "lagarto": "/l/",
+     "trofeo": "/t/"
+    },
+    "forklaring": "«lobo» y «lagarto» empiezan por el mismo sonido. «trofeo» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-067",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "foca",
+    "val": [
+     "foca",
+     "cabaña",
+     "caballo"
+    ],
+    "bilder": {
+     "foca": "🦭",
+     "cabaña": "🛖",
+     "caballo": "🐎"
+    },
+    "forstaljud": {
+     "foca": "/f/",
+     "cabaña": "/k/",
+     "caballo": "/k/"
+    },
+    "forklaring": "«cabaña» y «caballo» empiezan por el mismo sonido. «foca» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-068",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "impresora",
+    "val": [
+     "gusano",
+     "impresora",
+     "galleta"
+    ],
+    "bilder": {
+     "gusano": "🪱",
+     "impresora": "🖨",
+     "galleta": "🍪"
+    },
+    "forstaljud": {
+     "gusano": "/g/",
+     "impresora": "/i/",
+     "galleta": "/g/"
+    },
+    "forklaring": "«gusano» y «galleta» empiezan por el mismo sonido. «impresora» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-069",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "madera",
+    "val": [
+     "cebra",
+     "cesta",
+     "madera"
+    ],
+    "bilder": {
+     "cebra": "🦓",
+     "cesta": "🧺",
+     "madera": "🪵"
+    },
+    "forstaljud": {
+     "cebra": "/θ/",
+     "cesta": "/θ/",
+     "madera": "/m/"
+    },
+    "forklaring": "«cebra» y «cesta» empiezan por el mismo sonido. «madera» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-071",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "bolígrafo",
+    "val": [
+     "fresa",
+     "bolígrafo",
+     "flan"
+    ],
+    "bilder": {
+     "fresa": "🍓",
+     "bolígrafo": "🖊",
+     "flan": "🍮"
+    },
+    "forstaljud": {
+     "fresa": "/f/",
+     "bolígrafo": "/b/",
+     "flan": "/f/"
+    },
+    "forklaring": "«fresa» y «flan» empiezan por el mismo sonido. «bolígrafo» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-072",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "serpiente",
+    "val": [
+     "detective",
+     "ducha",
+     "serpiente"
+    ],
+    "bilder": {
+     "detective": "🕵",
+     "ducha": "🚿",
+     "serpiente": "🐍"
+    },
+    "forstaljud": {
+     "detective": "/d/",
+     "ducha": "/d/",
+     "serpiente": "/s/"
+    },
+    "forklaring": "«detective» y «ducha» empiezan por el mismo sonido. «serpiente» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-073",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "champiñón",
+    "val": [
+     "champiñón",
+     "delfín",
+     "destornillador"
+    ],
+    "bilder": {
+     "champiñón": "🍄",
+     "delfín": "🐬",
+     "destornillador": "🪛"
+    },
+    "forstaljud": {
+     "champiñón": "/tʃ/",
+     "delfín": "/d/",
+     "destornillador": "/d/"
+    },
+    "forklaring": "«delfín» y «destornillador» empiezan por el mismo sonido. «champiñón» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-074",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "lápiz",
+    "val": [
+     "cubo",
+     "lápiz",
+     "caballo"
+    ],
+    "bilder": {
+     "cubo": "🪣",
+     "lápiz": "✏",
+     "caballo": "🐎"
+    },
+    "forstaljud": {
+     "cubo": "/k/",
+     "lápiz": "/l/",
+     "caballo": "/k/"
+    },
+    "forklaring": "«cubo» y «caballo» empiezan por el mismo sonido. «lápiz» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-075",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "velero",
+    "val": [
+     "fantasma",
+     "flamenco",
+     "velero"
+    ],
+    "bilder": {
+     "fantasma": "👻",
+     "flamenco": "🦩",
+     "velero": "⛵"
+    },
+    "forstaljud": {
+     "fantasma": "/f/",
+     "flamenco": "/f/",
+     "velero": "/b/"
+    },
+    "forklaring": "«fantasma» y «flamenco» empiezan por el mismo sonido. «velero» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-076",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "perezoso",
+    "val": [
+     "perezoso",
+     "flan",
+     "familia"
+    ],
+    "bilder": {
+     "perezoso": "🦥",
+     "flan": "🍮",
+     "familia": "👪"
+    },
+    "forstaljud": {
+     "perezoso": "/p/",
+     "flan": "/f/",
+     "familia": "/f/"
+    },
+    "forklaring": "«flan» y «familia» empiezan por el mismo sonido. «perezoso» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-077",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "vaca",
+    "val": [
+     "galleta",
+     "vaca",
+     "gallina"
+    ],
+    "bilder": {
+     "galleta": "🍪",
+     "vaca": "🐄",
+     "gallina": "🐔"
+    },
+    "forstaljud": {
+     "galleta": "/g/",
+     "vaca": "/b/",
+     "gallina": "/g/"
+    },
+    "forklaring": "«galleta» y «gallina» empiezan por el mismo sonido. «vaca» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-078",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "pepino",
+    "val": [
+     "guitarra",
+     "gallina",
+     "pepino"
+    ],
+    "bilder": {
+     "guitarra": "🎸",
+     "gallina": "🐔",
+     "pepino": "🥒"
+    },
+    "forstaljud": {
+     "guitarra": "/g/",
+     "gallina": "/g/",
+     "pepino": "/p/"
+    },
+    "forklaring": "«guitarra» y «gallina» empiezan por el mismo sonido. «pepino» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-079",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "bolso",
+    "val": [
+     "bolso",
+     "campana",
+     "caballo"
+    ],
+    "bilder": {
+     "bolso": "👜",
+     "campana": "🔔",
+     "caballo": "🐎"
+    },
+    "forstaljud": {
+     "bolso": "/b/",
+     "campana": "/k/",
+     "caballo": "/k/"
+    },
+    "forklaring": "«campana» y «caballo» empiezan por el mismo sonido. «bolso» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-080",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "fresa",
+    "val": [
+     "burro",
+     "fresa",
+     "banco"
+    ],
+    "bilder": {
+     "burro": "🫏",
+     "fresa": "🍓",
+     "banco": "🏦"
+    },
+    "forstaljud": {
+     "burro": "/b/",
+     "fresa": "/f/",
+     "banco": "/b/"
+    },
+    "forklaring": "«burro» y «banco» empiezan por el mismo sonido. «fresa» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-081",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "palmera",
+    "val": [
+     "jabón",
+     "genio",
+     "palmera"
+    ],
+    "bilder": {
+     "jabón": "🧼",
+     "genio": "🧞",
+     "palmera": "🌴"
+    },
+    "forstaljud": {
+     "jabón": "/x/",
+     "genio": "/x/",
+     "palmera": "/p/"
+    },
+    "forklaring": "«jabón» y «genio» empiezan por el mismo sonido. «palmera» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-082",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "paloma",
+    "val": [
+     "paloma",
+     "hormiga",
+     "ojo"
+    ],
+    "bilder": {
+     "paloma": "🕊",
+     "hormiga": "🐜",
+     "ojo": "👁"
+    },
+    "forstaljud": {
+     "paloma": "/p/",
+     "hormiga": "/o/",
+     "ojo": "/o/"
+    },
+    "forklaring": "«hormiga» y «ojo» empiezan por el mismo sonido. «paloma» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-083",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "ancla",
+    "val": [
+     "lagarto",
+     "ancla",
+     "ladrillo"
+    ],
+    "bilder": {
+     "lagarto": "🦎",
+     "ancla": "⚓",
+     "ladrillo": "🧱"
+    },
+    "forstaljud": {
+     "lagarto": "/l/",
+     "ancla": "/a/",
+     "ladrillo": "/l/"
+    },
+    "forklaring": "«lagarto» y «ladrillo» empiezan por el mismo sonido. «ancla» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-084",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "araña",
+    "val": [
+     "lengua",
+     "ladrillo",
+     "araña"
+    ],
+    "bilder": {
+     "lengua": "👅",
+     "ladrillo": "🧱",
+     "araña": "🕷"
+    },
+    "forstaljud": {
+     "lengua": "/l/",
+     "ladrillo": "/l/",
+     "araña": "/a/"
+    },
+    "forklaring": "«lengua» y «ladrillo» empiezan por el mismo sonido. «araña» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-085",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "paraguas",
+    "val": [
+     "paraguas",
+     "esponja",
+     "elefante"
+    ],
+    "bilder": {
+     "paraguas": "☂",
+     "esponja": "🧽",
+     "elefante": "🐘"
+    },
+    "forstaljud": {
+     "paraguas": "/p/",
+     "esponja": "/e/",
+     "elefante": "/e/"
+    },
+    "forklaring": "«esponja» y «elefante» empiezan por el mismo sonido. «paraguas» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-086",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "letrero",
+    "val": [
+     "mango",
+     "letrero",
+     "melocotón"
+    ],
+    "bilder": {
+     "mango": "🥭",
+     "letrero": "🪧",
+     "melocotón": "🍑"
+    },
+    "forstaljud": {
+     "mango": "/m/",
+     "letrero": "/l/",
+     "melocotón": "/m/"
+    },
+    "forklaring": "«mango» y «melocotón» empiezan por el mismo sonido. «letrero» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-087",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "saxofón",
+    "val": [
+     "anillo",
+     "abeja",
+     "saxofón"
+    ],
+    "bilder": {
+     "anillo": "💍",
+     "abeja": "🐝",
+     "saxofón": "🎷"
+    },
+    "forstaljud": {
+     "anillo": "/a/",
+     "abeja": "/a/",
+     "saxofón": "/s/"
+    },
+    "forklaring": "«anillo» y «abeja» empiezan por el mismo sonido. «saxofón» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-088",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "rana",
+    "val": [
+     "rana",
+     "mago",
+     "melocotón"
+    ],
+    "bilder": {
+     "rana": "🐸",
+     "mago": "🧙‍♂️",
+     "melocotón": "🍑"
+    },
+    "forstaljud": {
+     "rana": "/r/",
+     "mago": "/m/",
+     "melocotón": "/m/"
+    },
+    "forklaring": "«mago» y «melocotón» empiezan por el mismo sonido. «rana» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-090",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "sal",
+    "val": [
+     "niebla",
+     "nube",
+     "sal"
+    ],
+    "bilder": {
+     "niebla": "🌫",
+     "nube": "☁",
+     "sal": "🧂"
+    },
+    "forstaljud": {
+     "niebla": "/n/",
+     "nube": "/n/",
+     "sal": "/s/"
+    },
+    "forklaring": "«niebla» y «nube» empiezan por el mismo sonido. «sal» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-091",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "zombi",
+    "val": [
+     "zombi",
+     "pala",
+     "pingüino"
+    ],
+    "bilder": {
+     "zombi": "🧟",
+     "pala": "🪏",
+     "pingüino": "🐧"
+    },
+    "forstaljud": {
+     "zombi": "/θ/",
+     "pala": "/p/",
+     "pingüino": "/p/"
+    },
+    "forklaring": "«pala» y «pingüino» empiezan por el mismo sonido. «zombi» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-092",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "iglesia",
+    "val": [
+     "paloma",
+     "iglesia",
+     "pingüino"
+    ],
+    "bilder": {
+     "paloma": "🕊",
+     "iglesia": "⛪",
+     "pingüino": "🐧"
+    },
+    "forstaljud": {
+     "paloma": "/p/",
+     "iglesia": "/i/",
+     "pingüino": "/p/"
+    },
+    "forklaring": "«paloma» y «pingüino» empiezan por el mismo sonido. «iglesia» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-093",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "erizo",
+    "val": [
+     "sopa",
+     "serpiente",
+     "erizo"
+    ],
+    "bilder": {
+     "sopa": "🍲",
+     "serpiente": "🐍",
+     "erizo": "🦔"
+    },
+    "forstaljud": {
+     "sopa": "/s/",
+     "serpiente": "/s/",
+     "erizo": "/e/"
+    },
+    "forklaring": "«sopa» y «serpiente» empiezan por el mismo sonido. «erizo» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-094",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "barco",
+    "val": [
+     "barco",
+     "rueda",
+     "rata"
+    ],
+    "bilder": {
+     "barco": "🚢",
+     "rueda": "🛞",
+     "rata": "🐀"
+    },
+    "forstaljud": {
+     "barco": "/b/",
+     "rueda": "/r/",
+     "rata": "/r/"
+    },
+    "forklaring": "«rueda» y «rata» empiezan por el mismo sonido. «barco» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-095",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "niña",
+    "val": [
+     "sandía",
+     "niña",
+     "sal"
+    ],
+    "bilder": {
+     "sandía": "🍉",
+     "niña": "👧",
+     "sal": "🧂"
+    },
+    "forstaljud": {
+     "sandía": "/s/",
+     "niña": "/n/",
+     "sal": "/s/"
+    },
+    "forklaring": "«sandía» y «sal» empiezan por el mismo sonido. «niña» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-096",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "mago",
+    "val": [
+     "piña",
+     "pavo",
+     "mago"
+    ],
+    "bilder": {
+     "piña": "🍍",
+     "pavo": "🦃",
+     "mago": "🧙‍♂️"
+    },
+    "forstaljud": {
+     "piña": "/p/",
+     "pavo": "/p/",
+     "mago": "/m/"
+    },
+    "forklaring": "«piña» y «pavo» empiezan por el mismo sonido. «mago» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-097",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "esquís",
+    "val": [
+     "esquís",
+     "tarro",
+     "tiburón"
+    ],
+    "bilder": {
+     "esquís": "🎿",
+     "tarro": "🫙",
+     "tiburón": "🦈"
+    },
+    "forstaljud": {
+     "esquís": "/e/",
+     "tarro": "/t/",
+     "tiburón": "/t/"
+    },
+    "forklaring": "«tarro» y «tiburón» empiezan por el mismo sonido. «esquís» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-098",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "cisne",
+    "val": [
+     "teclado",
+     "cisne",
+     "tiburón"
+    ],
+    "bilder": {
+     "teclado": "⌨",
+     "cisne": "🦢",
+     "tiburón": "🦈"
+    },
+    "forstaljud": {
+     "teclado": "/t/",
+     "cisne": "/θ/",
+     "tiburón": "/t/"
+    },
+    "forklaring": "«teclado» y «tiburón» empiezan por el mismo sonido. «cisne» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-099",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "ducha",
+    "val": [
+     "pelota",
+     "princesa",
+     "ducha"
+    ],
+    "bilder": {
+     "pelota": "⚽",
+     "princesa": "👸",
+     "ducha": "🚿"
+    },
+    "forstaljud": {
+     "pelota": "/p/",
+     "princesa": "/p/",
+     "ducha": "/d/"
+    },
+    "forklaring": "«pelota» y «princesa» empiezan por el mismo sonido. «ducha» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-100",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "bufanda",
+    "val": [
+     "bufanda",
+     "agujero",
+     "alce"
+    ],
+    "bilder": {
+     "bufanda": "🧣",
+     "agujero": "🕳",
+     "alce": "🫎"
+    },
+    "forstaljud": {
+     "bufanda": "/b/",
+     "agujero": "/a/",
+     "alce": "/a/"
+    },
+    "forklaring": "«agujero» y «alce» empiezan por el mismo sonido. «bufanda» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-101",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "entradas",
+    "val": [
+     "nutria",
+     "entradas",
+     "nariz"
+    ],
+    "bilder": {
+     "nutria": "🦦",
+     "entradas": "🎟",
+     "nariz": "👃"
+    },
+    "forstaljud": {
+     "nutria": "/n/",
+     "entradas": "/e/",
+     "nariz": "/n/"
+    },
+    "forklaring": "«nutria» y «nariz» empiezan por el mismo sonido. «entradas» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-102",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "lima",
+    "val": [
+     "moneda",
+     "melocotón",
+     "lima"
+    ],
+    "bilder": {
+     "moneda": "🪙",
+     "melocotón": "🍑",
+     "lima": "🍋‍🟩"
+    },
+    "forstaljud": {
+     "moneda": "/m/",
+     "melocotón": "/m/",
+     "lima": "/l/"
+    },
+    "forklaring": "«moneda» y «melocotón» empiezan por el mismo sonido. «lima» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-103",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "cama",
+    "val": [
+     "cama",
+     "escarabajo",
+     "elefante"
+    ],
+    "bilder": {
+     "cama": "🛏",
+     "escarabajo": "🪲",
+     "elefante": "🐘"
+    },
+    "forstaljud": {
+     "cama": "/k/",
+     "escarabajo": "/e/",
+     "elefante": "/e/"
+    },
+    "forklaring": "«escarabajo» y «elefante» empiezan por el mismo sonido. «cama» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-104",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "gamba",
+    "val": [
+     "hilo",
+     "gamba",
+     "inodoro"
+    ],
+    "bilder": {
+     "hilo": "🧵",
+     "gamba": "🦐",
+     "inodoro": "🚽"
+    },
+    "forstaljud": {
+     "hilo": "/i/",
+     "gamba": "/g/",
+     "inodoro": "/i/"
+    },
+    "forklaring": "«hilo» y «inodoro» empiezan por el mismo sonido. «gamba» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-105",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "miel",
+    "val": [
+     "hombre",
+     "ojo",
+     "miel"
+    ],
+    "bilder": {
+     "hombre": "👨",
+     "ojo": "👁",
+     "miel": "🍯"
+    },
+    "forstaljud": {
+     "hombre": "/o/",
+     "ojo": "/o/",
+     "miel": "/m/"
+    },
+    "forklaring": "«hombre» y «ojo» empiezan por el mismo sonido. «miel» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-106",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "equipaje",
+    "val": [
+     "equipaje",
+     "león",
+     "ladrillo"
+    ],
+    "bilder": {
+     "equipaje": "🧳",
+     "león": "🦁",
+     "ladrillo": "🧱"
+    },
+    "forstaljud": {
+     "equipaje": "/e/",
+     "león": "/l/",
+     "ladrillo": "/l/"
+    },
+    "forklaring": "«león» y «ladrillo» empiezan por el mismo sonido. «equipaje» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-107",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "palomitas",
+    "val": [
+     "gorila",
+     "palomitas",
+     "gallina"
+    ],
+    "bilder": {
+     "gorila": "🦍",
+     "palomitas": "🍿",
+     "gallina": "🐔"
+    },
+    "forstaljud": {
+     "gorila": "/g/",
+     "palomitas": "/p/",
+     "gallina": "/g/"
+    },
+    "forklaring": "«gorila» y «gallina» empiezan por el mismo sonido. «palomitas» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-108",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "café",
+    "val": [
+     "bañera",
+     "balanza",
+     "café"
+    ],
+    "bilder": {
+     "bañera": "🛁",
+     "balanza": "⚖",
+     "café": "☕"
+    },
+    "forstaljud": {
+     "bañera": "/b/",
+     "balanza": "/b/",
+     "café": "/k/"
+    },
+    "forklaring": "«bañera» y «balanza» empiezan por el mismo sonido. «café» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-109",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "reloj",
+    "val": [
+     "reloj",
+     "cactus",
+     "caballo"
+    ],
+    "bilder": {
+     "reloj": "⌚",
+     "cactus": "🌵",
+     "caballo": "🐎"
+    },
+    "forstaljud": {
+     "reloj": "/r/",
+     "cactus": "/k/",
+     "caballo": "/k/"
+    },
+    "forklaring": "«cactus» y «caballo» empiezan por el mismo sonido. «reloj» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-110",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "pimiento",
+    "val": [
+     "cerezas",
+     "pimiento",
+     "cerebro"
+    ],
+    "bilder": {
+     "cerezas": "🍒",
+     "pimiento": "🫑",
+     "cerebro": "🧠"
+    },
+    "forstaljud": {
+     "cerezas": "/θ/",
+     "pimiento": "/p/",
+     "cerebro": "/θ/"
+    },
+    "forklaring": "«cerezas» y «cerebro» empiezan por el mismo sonido. «pimiento» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-111",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "pato",
+    "val": [
+     "cocodrilo",
+     "café",
+     "pato"
+    ],
+    "bilder": {
+     "cocodrilo": "🐊",
+     "café": "☕",
+     "pato": "🦆"
+    },
+    "forstaljud": {
+     "cocodrilo": "/k/",
+     "café": "/k/",
+     "pato": "/p/"
+    },
+    "forklaring": "«cocodrilo» y «café» empiezan por el mismo sonido. «pato» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-112",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "nariz",
+    "val": [
+     "nariz",
+     "flauta",
+     "familia"
+    ],
+    "bilder": {
+     "nariz": "👃",
+     "flauta": "🪈",
+     "familia": "👪"
+    },
+    "forstaljud": {
+     "nariz": "/n/",
+     "flauta": "/f/",
+     "familia": "/f/"
+    },
+    "forklaring": "«flauta» y «familia» empiezan por el mismo sonido. «nariz» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-113",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "koala",
+    "val": [
+     "boca",
+     "koala",
+     "banco"
+    ],
+    "bilder": {
+     "boca": "👄",
+     "koala": "🐨",
+     "banco": "🏦"
+    },
+    "forstaljud": {
+     "boca": "/b/",
+     "koala": "/k/",
+     "banco": "/b/"
+    },
+    "forklaring": "«boca» y «banco» empiezan por el mismo sonido. «koala» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-114",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "alubias",
+    "val": [
+     "gamba",
+     "gafas",
+     "alubias"
+    ],
+    "bilder": {
+     "gamba": "🦐",
+     "gafas": "👓",
+     "alubias": "🫘"
+    },
+    "forstaljud": {
+     "gamba": "/g/",
+     "gafas": "/g/",
+     "alubias": "/a/"
+    },
+    "forklaring": "«gamba» y «gafas» empiezan por el mismo sonido. «alubias» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-115",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "pala",
+    "val": [
+     "pala",
+     "leopardo",
+     "ladrillo"
+    ],
+    "bilder": {
+     "pala": "🪏",
+     "leopardo": "🐆",
+     "ladrillo": "🧱"
+    },
+    "forstaljud": {
+     "pala": "/p/",
+     "leopardo": "/l/",
+     "ladrillo": "/l/"
+    },
+    "forklaring": "«leopardo» y «ladrillo» empiezan por el mismo sonido. «pala» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-116",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "rinoceronte",
+    "val": [
+     "tulipán",
+     "rinoceronte",
+     "tiburón"
+    ],
+    "bilder": {
+     "tulipán": "🌷",
+     "rinoceronte": "🦏",
+     "tiburón": "🦈"
+    },
+    "forstaljud": {
+     "tulipán": "/t/",
+     "rinoceronte": "/r/",
+     "tiburón": "/t/"
+    },
+    "forklaring": "«tulipán» y «tiburón» empiezan por el mismo sonido. «rinoceronte» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-117",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "águila",
+    "val": [
+     "tetera",
+     "tiburón",
+     "águila"
+    ],
+    "bilder": {
+     "tetera": "🫖",
+     "tiburón": "🦈",
+     "águila": "🦅"
+    },
+    "forstaljud": {
+     "tetera": "/t/",
+     "tiburón": "/t/",
+     "águila": "/a/"
+    },
+    "forklaring": "«tetera» y «tiburón» empiezan por el mismo sonido. «águila» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-118",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "alce",
+    "val": [
+     "alce",
+     "mano",
+     "melocotón"
+    ],
+    "bilder": {
+     "alce": "🫎",
+     "mano": "✋",
+     "melocotón": "🍑"
+    },
+    "forstaljud": {
+     "alce": "/a/",
+     "mano": "/m/",
+     "melocotón": "/m/"
+    },
+    "forklaring": "«mano» y «melocotón» empiezan por el mismo sonido. «alce» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-119",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "coral",
+    "val": [
+     "nube",
+     "coral",
+     "niño"
+    ],
+    "bilder": {
+     "nube": "☁",
+     "coral": "🪸",
+     "niño": "👦"
+    },
+    "forstaljud": {
+     "nube": "/n/",
+     "coral": "/k/",
+     "niño": "/n/"
+    },
+    "forklaring": "«nube» y «niño» empiezan por el mismo sonido. «coral» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-120",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "camioneta",
+    "val": [
+     "palomitas",
+     "pimiento",
+     "camioneta"
+    ],
+    "bilder": {
+     "palomitas": "🍿",
+     "pimiento": "🫑",
+     "camioneta": "🛻"
+    },
+    "forstaljud": {
+     "palomitas": "/p/",
+     "pimiento": "/p/",
+     "camioneta": "/k/"
+    },
+    "forklaring": "«palomitas» y «pimiento» empiezan por el mismo sonido. «camioneta» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-121",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "brócoli",
+    "val": [
+     "brócoli",
+     "regalo",
+     "radio"
+    ],
+    "bilder": {
+     "brócoli": "🥦",
+     "regalo": "🎁",
+     "radio": "📻"
+    },
+    "forstaljud": {
+     "brócoli": "/b/",
+     "regalo": "/r/",
+     "radio": "/r/"
+    },
+    "forklaring": "«regalo» y «radio» empiezan por el mismo sonido. «brócoli» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-122",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "erizo",
+    "val": [
+     "patata",
+     "erizo",
+     "pincel"
+    ],
+    "bilder": {
+     "patata": "🥔",
+     "erizo": "🦔",
+     "pincel": "🖌"
+    },
+    "forstaljud": {
+     "patata": "/p/",
+     "erizo": "/e/",
+     "pincel": "/p/"
+    },
+    "forklaring": "«patata» y «pincel» empiezan por el mismo sonido. «erizo» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-123",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "pincel",
+    "val": [
+     "silla",
+     "sal",
+     "pincel"
+    ],
+    "bilder": {
+     "silla": "🪑",
+     "sal": "🧂",
+     "pincel": "🖌"
+    },
+    "forstaljud": {
+     "silla": "/s/",
+     "sal": "/s/",
+     "pincel": "/p/"
+    },
+    "forklaring": "«silla» y «sal» empiezan por el mismo sonido. «pincel» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-124",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "lazo",
+    "val": [
+     "lazo",
+     "martillo",
+     "murciélago"
+    ],
+    "bilder": {
+     "lazo": "🎀",
+     "martillo": "🔨",
+     "murciélago": "🦇"
+    },
+    "forstaljud": {
+     "lazo": "/l/",
+     "martillo": "/m/",
+     "murciélago": "/m/"
+    },
+    "forklaring": "«martillo» y «murciélago» empiezan por el mismo sonido. «lazo» empieza por otro sonido."
+   },
+   {
+    "id": "S12-ES-oddOnset-125",
+    "fraga": "¿Qué palabra empieza por un sonido diferente?",
+    "svar": "impresora",
+    "val": [
+     "telescopio",
+     "impresora",
+     "trébol"
+    ],
+    "bilder": {
+     "telescopio": "🔭",
+     "impresora": "🖨",
+     "trébol": "☘"
+    },
+    "forstaljud": {
+     "telescopio": "/t/",
+     "impresora": "/i/",
+     "trébol": "/t/"
+    },
+    "forklaring": "«telescopio» y «trébol» empiezan por el mismo sonido. «impresora» empieza por otro sonido."
+   }
+  ]
+ },
+ "rattade": [
+  {
+   "id": "S12-ES-onset-004",
+   "falt": "övningen",
+   "fore": {
+    "ord": "pájaro",
+    "svar": "plátano",
+    "val": [
+     "plátano",
+     "rata",
+     "abeja"
+    ]
+   },
+   "efter": {
+    "ord": "pájaro",
+    "svar": "plátano",
+    "val": [
+     "plátano",
+     "rata",
+     "zombi"
+    ]
+   },
+   "skal": "abeja → zombi: samma felsvar användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-onset-005",
+   "falt": "övningen",
+   "fore": {
+    "ord": "alienígena",
+    "svar": "abeja",
+    "val": [
+     "oso",
+     "abeja",
+     "elefante"
+    ]
+   },
+   "efter": {
+    "ord": "alienígena",
+    "svar": "abeja",
+    "val": [
+     "oso",
+     "abeja",
+     "paloma"
+    ]
+   },
+   "skal": "elefante → paloma: samma felsvar användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-onset-010",
+   "falt": "övningen",
+   "fore": {
+    "ord": "mezquita",
+    "svar": "martillo",
+    "val": [
+     "martillo",
+     "gamba",
+     "abeja"
+    ]
+   },
+   "efter": {
+    "ord": "mezquita",
+    "svar": "martillo",
+    "val": [
+     "martillo",
+     "gamba",
+     "pala"
+    ]
+   },
+   "skal": "abeja → pala: samma felsvar användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-onset-013",
+   "falt": "övningen",
+   "fore": {
+    "ord": "sinagoga",
+    "svar": "sandía",
+    "val": [
+     "sandía",
+     "cubo",
+     "abeja"
+    ]
+   },
+   "efter": {
+    "ord": "sinagoga",
+    "svar": "sandía",
+    "val": [
+     "sandía",
+     "cubo",
+     "mariposa"
+    ]
+   },
+   "skal": "abeja → mariposa: samma felsvar användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-oddOnset-005",
+   "falt": "övningen",
+   "fore": {
+    "svar": "campana",
+    "val": [
+     "tiburón",
+     "campana",
+     "trineo"
+    ]
+   },
+   "efter": {
+    "svar": "zombi",
+    "val": [
+     "tiburón",
+     "zombi",
+     "trineo"
+    ]
+   },
+   "skal": "campana → zombi: ljuden ligger för nära varandra."
+  },
+  {
+   "id": "S12-ES-oddOnset-015",
+   "falt": "övningen",
+   "fore": {
+    "svar": "monopatín",
+    "val": [
+     "balanza",
+     "violín",
+     "monopatín"
+    ]
+   },
+   "efter": {
+    "svar": "canoa",
+    "val": [
+     "balanza",
+     "violín",
+     "canoa"
+    ]
+   },
+   "skal": "monopatín → canoa: ljuden ligger för nära varandra."
+  },
+  {
+   "id": "S12-ES-oddOnset-019",
+   "falt": "övningen",
+   "fore": {
+    "svar": "colisión",
+    "val": [
+     "colisión",
+     "cebolla",
+     "cebra"
+    ]
+   },
+   "efter": {
+    "svar": "manzana",
+    "val": [
+     "manzana",
+     "cebolla",
+     "cebra"
+    ]
+   },
+   "skal": "Svaret colisión → manzana: bilden visar inte tydligt just det ordet."
+  },
+  {
+   "id": "S12-ES-oddOnset-053",
+   "falt": "övningen",
+   "fore": {
+    "svar": "campanilla",
+    "val": [
+     "abrigo",
+     "campanilla",
+     "abeja"
+    ]
+   },
+   "efter": {
+    "svar": "luna",
+    "val": [
+     "abrigo",
+     "luna",
+     "abeja"
+    ]
+   },
+   "skal": "Svaret campanilla → luna: bilden visar inte tydligt just det ordet."
+  },
+  {
+   "id": "S12-ES-oddOnset-056",
+   "falt": "övningen",
+   "fore": {
+    "svar": "pelo",
+    "val": [
+     "escalera",
+     "pelo",
+     "erizo"
+    ]
+   },
+   "efter": {
+    "svar": "tomate",
+    "val": [
+     "escalera",
+     "tomate",
+     "erizo"
+    ]
+   },
+   "skal": "Svaret pelo → tomate: bilden visar inte tydligt just det ordet."
+  },
+  {
+   "id": "S12-ES-oddOnset-064",
+   "falt": "övningen",
+   "fore": {
+    "svar": "volcán",
+    "val": [
+     "volcán",
+     "mapa",
+     "melocotón"
+    ]
+   },
+   "efter": {
+    "svar": "cohete",
+    "val": [
+     "cohete",
+     "mapa",
+     "melocotón"
+    ]
+   },
+   "skal": "volcán → cohete: ljuden ligger för nära varandra."
+  },
+  {
+   "id": "S12-ES-oddOnset-067",
+   "falt": "övningen",
+   "fore": {
+    "svar": "pelo",
+    "val": [
+     "pelo",
+     "cabaña",
+     "caballo"
+    ]
+   },
+   "efter": {
+    "svar": "foca",
+    "val": [
+     "foca",
+     "cabaña",
+     "caballo"
+    ]
+   },
+   "skal": "Svaret pelo → foca: bilden visar inte tydligt just det ordet."
+  },
+  {
+   "id": "S12-ES-oddOnset-078",
+   "falt": "övningen",
+   "fore": {
+    "svar": "pepino",
+    "val": [
+     "gallo",
+     "gallina",
+     "pepino"
+    ]
+   },
+   "efter": {
+    "svar": "pepino",
+    "val": [
+     "guitarra",
+     "gallina",
+     "pepino"
+    ]
+   },
+   "skal": "gallo → guitarra: bilderna liknar varandra."
+  },
+  {
+   "id": "S12-ES-oddOnset-079",
+   "falt": "övningen",
+   "fore": {
+    "svar": "genio",
+    "val": [
+     "genio",
+     "campana",
+     "caballo"
+    ]
+   },
+   "efter": {
+    "svar": "bolso",
+    "val": [
+     "bolso",
+     "campana",
+     "caballo"
+    ]
+   },
+   "skal": "genio → bolso: ljuden ligger för nära varandra."
+  },
+  {
+   "id": "S12-ES-oddOnset-094",
+   "falt": "övningen",
+   "fore": {
+    "svar": "barco",
+    "val": [
+     "barco",
+     "ratón",
+     "rata"
+    ]
+   },
+   "efter": {
+    "svar": "barco",
+    "val": [
+     "barco",
+     "rueda",
+     "rata"
+    ]
+   },
+   "skal": "ratón → rueda: bilderna liknar varandra."
+  },
+  {
+   "id": "S12-ES-oddOnset-096",
+   "falt": "övningen",
+   "fore": {
+    "svar": "mago",
+    "val": [
+     "piña",
+     "pingüino",
+     "mago"
+    ]
+   },
+   "efter": {
+    "svar": "mago",
+    "val": [
+     "piña",
+     "pavo",
+     "mago"
+    ]
+   },
+   "skal": "pingüino → pavo: samma ord användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-oddOnset-097",
+   "falt": "övningen",
+   "fore": {
+    "svar": "calendario",
+    "val": [
+     "calendario",
+     "tarro",
+     "tiburón"
+    ]
+   },
+   "efter": {
+    "svar": "esquís",
+    "val": [
+     "esquís",
+     "tarro",
+     "tiburón"
+    ]
+   },
+   "skal": "calendario → esquís: ljuden ligger för nära varandra."
+  },
+  {
+   "id": "S12-ES-oddOnset-099",
+   "falt": "övningen",
+   "fore": {
+    "svar": "ducha",
+    "val": [
+     "pelota",
+     "pingüino",
+     "ducha"
+    ]
+   },
+   "efter": {
+    "svar": "ducha",
+    "val": [
+     "pelota",
+     "princesa",
+     "ducha"
+    ]
+   },
+   "skal": "pingüino → princesa: samma ord användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-oddOnset-100",
+   "falt": "övningen",
+   "fore": {
+    "svar": "bufanda",
+    "val": [
+     "bufanda",
+     "agujero",
+     "abeja"
+    ]
+   },
+   "efter": {
+    "svar": "bufanda",
+    "val": [
+     "bufanda",
+     "agujero",
+     "alce"
+    ]
+   },
+   "skal": "abeja → alce: samma ord användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-oddOnset-108",
+   "falt": "övningen",
+   "fore": {
+    "svar": "destornillador",
+    "val": [
+     "bañera",
+     "balanza",
+     "destornillador"
+    ]
+   },
+   "efter": {
+    "svar": "café",
+    "val": [
+     "bañera",
+     "balanza",
+     "café"
+    ]
+   },
+   "skal": "destornillador → café: ljuden ligger för nära varandra."
+  },
+  {
+   "id": "S12-ES-oddOnset-111",
+   "falt": "övningen",
+   "fore": {
+    "svar": "pato",
+    "val": [
+     "cocodrilo",
+     "caballo",
+     "pato"
+    ]
+   },
+   "efter": {
+    "svar": "pato",
+    "val": [
+     "cocodrilo",
+     "café",
+     "pato"
+    ]
+   },
+   "skal": "caballo → café: samma ord användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-oddOnset-112",
+   "falt": "övningen",
+   "fore": {
+    "svar": "ciclón",
+    "val": [
+     "ciclón",
+     "flauta",
+     "familia"
+    ]
+   },
+   "efter": {
+    "svar": "nariz",
+    "val": [
+     "nariz",
+     "flauta",
+     "familia"
+    ]
+   },
+   "skal": "Svaret ciclón → nariz: bilden visar inte tydligt just det ordet."
+  },
+  {
+   "id": "S12-ES-oddOnset-113",
+   "falt": "övningen",
+   "fore": {
+    "svar": "dragón",
+    "val": [
+     "boca",
+     "dragón",
+     "banco"
+    ]
+   },
+   "efter": {
+    "svar": "koala",
+    "val": [
+     "boca",
+     "koala",
+     "banco"
+    ]
+   },
+   "skal": "dragón → koala: ljuden ligger för nära varandra."
+  },
+  {
+   "id": "S12-ES-oddOnset-120",
+   "falt": "övningen",
+   "fore": {
+    "svar": "camioneta",
+    "val": [
+     "palomitas",
+     "pingüino",
+     "camioneta"
+    ]
+   },
+   "efter": {
+    "svar": "camioneta",
+    "val": [
+     "palomitas",
+     "pimiento",
+     "camioneta"
+    ]
+   },
+   "skal": "pingüino → pimiento: samma ord användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-oddOnset-122",
+   "falt": "övningen",
+   "fore": {
+    "svar": "erizo",
+    "val": [
+     "patata",
+     "erizo",
+     "pingüino"
+    ]
+   },
+   "efter": {
+    "svar": "erizo",
+    "val": [
+     "patata",
+     "erizo",
+     "pincel"
+    ]
+   },
+   "skal": "pingüino → pincel: samma ord användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-oddOnset-124",
+   "falt": "övningen",
+   "fore": {
+    "svar": "lazo",
+    "val": [
+     "lazo",
+     "martillo",
+     "melocotón"
+    ]
+   },
+   "efter": {
+    "svar": "lazo",
+    "val": [
+     "lazo",
+     "martillo",
+     "murciélago"
+    ]
+   },
+   "skal": "melocotón → murciélago: samma ord användes för många gånger i övningen."
+  },
+  {
+   "id": "S12-ES-oddOnset-125",
+   "falt": "övningen",
+   "fore": {
+    "svar": "impresora",
+    "val": [
+     "telescopio",
+     "impresora",
+     "tiburón"
+    ]
+   },
+   "efter": {
+    "svar": "impresora",
+    "val": [
+     "telescopio",
+     "impresora",
+     "trébol"
+    ]
+   },
+   "skal": "tiburón → trébol: samma ord användes för många gånger i övningen."
+  }
+ ],
+ "underkanda": [
+  {
+   "id": "S12-ES-onset-006",
+   "ord": "colisión",
+   "skal": "colisión är ett vuxenord."
+  },
+  {
+   "id": "S12-ES-onset-008",
+   "ord": "docente",
+   "skal": "docente är ett vuxenord."
+  },
+  {
+   "id": "S12-ES-onset-012",
+   "ord": "mototaxi",
+   "skal": "mototaxi är ovanligt i Spanien."
+  }
+ ],
+ "fraga": [
+  "Bilderna är bara tecken i underlaget. Kontrollera de riktiga bilderna för pastel (paj?), corbata (skjorta?), banco (bank), lima, maga, madera, tarro och hierba innan övningarna visas."
+ ],
+ "anmarkning": "Varje fråga, svar och val är läst och jämfört med spanskt uttal (Spanien: c/z som /θ/, ll och y lika). Inget felsvar används fler än 8 gånger i samma övning, räknat över alla spanska paket. Förklaringarna säger att orden har samma ljud, i stället för lydskrift som barn inte kan läsa."
+}

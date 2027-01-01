@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "paket": "S17-bokstav",
+ "sprak": "es-ES",
+ "granskad": "2027-01-01",
+ "granskadAv": "Claude",
+ "kalla": [
+  {
+   "gren": "drafts/content/es-fr-sr/S17-ES-bokstav",
+   "commit": "e5b6489d42d01761d090c102d0951e4e0af7ff1f"
+  }
+ ],
+ "antal": {
+  "rader": 10,
+  "godkanda": 4,
+  "rattadeRader": 3,
+  "underkanda": 6
+ },
+ "godkanda": {
+  "letter": [
+   {
+    "id": "S17-ES-bokstav-001",
+    "fraga": "¿Con qué letra empieza esta palabra?",
+    "ord": "árbol",
+    "svar": "a",
+    "forstaBokstav": "a",
+    "val": [
+     "c",
+     "a",
+     "f"
+    ],
+    "bild": "🌳",
+    "forstaljud": "/a/",
+    "forklaring": "«árbol» empieza por la letra A."
+   },
+   {
+    "id": "S17-ES-bokstav-003",
+    "fraga": "¿Con qué letra empieza esta palabra?",
+    "ord": "casa",
+    "svar": "c",
+    "forstaBokstav": "c",
+    "val": [
+     "e",
+     "c",
+     "a"
+    ],
+    "bild": "🏠",
+    "forstaljud": "/c/",
+    "forklaring": "«casa» empieza por la letra C."
+   },
+   {
+    "id": "S17-ES-bokstav-007",
+    "fraga": "¿Con qué letra empieza esta palabra?",
+    "ord": "gato",
+    "svar": "g",
+    "forstaBokstav": "g",
+    "val": [
+     "a",
+     "g",
+     "u"
+    ],
+    "bild": "🐈",
+    "forstaljud": "/g/",
+    "forklaring": "«gato» empieza por la letra G."
+   },
+   {
+    "id": "S17-ES-bokstav-008",
+    "fraga": "¿Con qué letra empieza esta palabra?",
+    "ord": "luna",
+    "svar": "l",
+    "forstaBokstav": "l",
+    "val": [
+     "j",
+     "l",
+     "a"
+    ],
+    "bild": "🌙",
+    "forstaljud": "/l/",
+    "forklaring": "«luna» empieza por la letra L."
+   }
+  ]
+ },
+ "rattade": [
+  {
+   "id": "S17-ES-bokstav-003",
+   "falt": "val",
+   "fore": [
+    "e",
+    "c",
+    "h"
+   ],
+   "efter": [
+    "e",
+    "c",
+    "a"
+   ],
+   "skal": "h → a: bokstaven ljuder inte på spanska."
+  },
+  {
+   "id": "S17-ES-bokstav-007",
+   "falt": "val",
+   "fore": [
+    "i",
+    "g",
+    "b"
+   ],
+   "efter": [
+    "a",
+    "g",
+    "u"
+   ],
+   "skal": "i → a: samma felbokstav användes för många gånger i övningen; b → u: samma felbokstav användes för många gånger i övningen."
+  },
+  {
+   "id": "S17-ES-bokstav-008",
+   "falt": "val",
+   "fore": [
+    "j",
+    "l",
+    "c"
+   ],
+   "efter": [
+    "j",
+    "l",
+    "a"
+   ],
+   "skal": "c → a: samma felbokstav användes för många gånger i övningen."
+  }
+ ],
+ "underkanda": [
+  {
+   "id": "S17-ES-bokstav-002",
+   "ord": "barco",
+   "skal": "barco finns redan i S4."
+  },
+  {
+   "id": "S17-ES-bokstav-004",
+   "ord": "dado",
+   "skal": "dado finns redan i S4."
+  },
+  {
+   "id": "S17-ES-bokstav-005",
+   "ord": "elefante",
+   "skal": "elefante finns redan i S4."
+  },
+  {
+   "id": "S17-ES-bokstav-006",
+   "ord": "flor",
+   "skal": "flor finns redan i S4."
+  },
+  {
+   "id": "S17-ES-bokstav-009",
+   "ord": "mono",
+   "skal": "mono finns redan i S13."
+  },
+  {
+   "id": "S17-ES-bokstav-010",
+   "ord": "nube",
+   "skal": "nube finns redan i S4."
+  }
+ ],
+ "fraga": [
+  "Bilderna är bara tecken i underlaget. Kontrollera de riktiga bilderna för pastel (paj?), corbata (skjorta?), banco (bank), lima, maga, madera, tarro och hierba innan övningarna visas."
+ ],
+ "anmarkning": "Varje fråga, svar och val är läst och jämfört med spanskt uttal (Spanien: c/z som /θ/, ll och y lika). Inget felsvar används fler än 8 gånger i samma övning, räknat över alla spanska paket. Förklaringarna säger att orden har samma ljud, i stället för lydskrift som barn inte kan läsa. Felbokstäverna är jämnt fördelade, högst 29 gånger var. Gränsen 8 går inte att hålla, för det finns bara 21 bokstäver att välja på."
+}
