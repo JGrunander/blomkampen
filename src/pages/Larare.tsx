@@ -28,6 +28,7 @@ import {
   chosenClue,
   entryIssue,
   hasTwoClues,
+  pupilCanSwitchClues,
   importWordlistBackup,
   loadWordlists,
   MAX_WORDS,
@@ -654,7 +655,10 @@ export default function Larare() {
           <section>
             {stepRow(3)}
             <div className="teacher-card teacher-share">
-              <div className="teacher-qr">{qr ? <img src={qr} alt={t("qr")} /> : <p role="status">{t(qrError ? "qrError" : "loading")}</p>}</div>
+              <div className="teacher-qr">{qr ? <img src={qr} alt={t("qr")} /> : <p role="status">{qrError && link && pupilCanSwitchClues(qrList)
+                ? say("QR-koden blir för stor, eftersom eleven får med två ledtrådar till varje ord. Dela länken i stället, korta listan eller välj Låst.",
+                  "The QR code is too large, because the pupil gets two clues for each word. Share the link instead, shorten the list or choose Locked.")
+                : t(qrError ? "qrError" : "loading")}</p>}</div>
               <div>
                 <h2>{say(`${qrList.name} är klar!`, `${qrList.name} is ready!`)}</h2>
                 <p>{say("Visa koden på tavlan eller skicka länken. Eleverna börjar direkt, utan konto.", "Show the code on the board or send the link. Pupils start straight away, with no account.")}</p>

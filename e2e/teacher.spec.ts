@@ -186,3 +186,34 @@ test("teacher game locks word/clue difficulty and moves the return icon above ke
   await openSettings(page);
   await expect(page.getByRole("button",{name:/Ändra svårighetsgrad/})).toBeVisible();
 });
+
+test("a pupil who may change switches between clear and vague clues, and only when every word has both", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => { Math.random = () => 0; sessionStorage.setItem("blomkampen.startChoice.v1", "word"); });
+  const list: Wordlist = {
+    id: "pupil-change", name: "Veckans ord", lang: "sv", hintLang: "sv", hintDifficulty: "easy",
+    allowDifficultyChange: true, mistakeSettingsLocked: false, createdAt: 1,
+    words: [{ word: "KATT", hint: "Ett husdjur med päls.", vagueHint: "Djur som ofta spinner.", difficulty: "easy" }],
+  };
+  const panel = async () => {
+    await openSettings(page);
+    await page.getByRole("button", { name: /Ändra svårighetsgrad/ }).click();
+  };
+  await page.goto("/spela?lang=sv#lista=" + encodeWordlist(list));
+  await expect(page.getByText("Ett husdjur med päls.", { exact: true })).toBeVisible();
+  await panel();
+  const vague = page.getByRole("button", { name: "Vaga", exact: true });
+  await vague.click();
+  await expect(vague).toHaveAttribute("aria-pressed", "true");
+  await page.screenshot({ path: "test-results/pupil-vague.png" });
+  await page.getByRole("button", { name: "Spela", exact: true }).click();
+  await expect(page.getByText("Djur som ofta spinner.", { exact: true })).toBeVisible();
+
+  list.words.push({ word: "SOL", hint: "Lyser på dagen.", difficulty: "easy" });
+  await page.goto("about:blank");
+  await page.goto("/spela?lang=sv#lista=" + encodeWordlist(list));
+  await panel();
+  await expect(page.getByText("Visa ledtråd", { exact: true })).toBeVisible();
+  await expect(vague).toHaveCount(0);
+  await page.screenshot({ path: "test-results/pupil-one-clue.png" });
+});
