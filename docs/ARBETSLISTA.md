@@ -24,6 +24,18 @@
 
 Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **Det här är den enda listan, för både ChatGPT och Claude.** Den ersätter alla tidigare arbetslistor och körinstruktioner, även listor som ChatGPT har sparat själv. Budget, licenser och integritet i #731 gäller fortfarande.
 
+## Joakims ordning 1 januari 2027 kl. 18.45–19 (görs före annat hos Claude)
+
+| Nr | Vad | Läge |
+|---|---|---|
+| 1 | Språklekar: frågan står under Hör, Hastighet och Nästa i alla övningar, men inte i Blomkampen nybörjare. Luften fördelas jämnt på alla skärmar | Byggt, PR #1050. Väntar på Joakims ja |
+| 2 | Blomkampen nybörjare: ledtråden läses inte upp av sig själv, bara när barnet trycker på Hör | Byggt, PR #1050 |
+| 3 | Halva pausen mellan kategori och ledtråd | Byggt, PR #1050 |
+| 4 | Vår egen röst överallt på svenska och engelska. Telefonens röst bara för bokstäverna i Hitta bokstaven och handalfabetet | Orsaken hittad, PR #1051. Väntar på Joakims ja |
+| 5 | Ord som rösten läser fel, till exempel "kör". Plan i `docs/ljud/UTTALSPLAN.md` | Listan är klar. Nästa steg: ett prov på cirka 12 ljud efter Joakims ja |
+| – | Ledtrådskontrollen som stoppar 93 godkända ledtrådar | Rättad, PR #1047. Väntar på Joakims ja |
+| – | Vit sida i webbläsaren på äldre Samsung-tv (2021 och äldre) | Orsaken trolig, inte beställt |
+
 ## Läget 29 december: det här är kvar
 
 | Vem | Kvar |
