@@ -28,12 +28,12 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 | Nr | Vad | Läge |
 |---|---|---|
-| 1 | Språklekar: frågan står under Hör, Hastighet och Nästa i alla övningar, men inte i Blomkampen nybörjare. Luften fördelas jämnt på alla skärmar | Byggt, PR #1050. Väntar på Joakims ja |
-| 2 | Blomkampen nybörjare: ledtråden läses inte upp av sig själv, bara när barnet trycker på Hör | Byggt, PR #1050 |
-| 3 | Halva pausen mellan kategori och ledtråd | Byggt, PR #1050 |
-| 4 | Vår egen röst överallt på svenska och engelska. Telefonens röst bara för bokstäverna i Hitta bokstaven och handalfabetet | Orsaken hittad, PR #1051. Väntar på Joakims ja |
-| 5 | Ord som rösten läser fel, till exempel "kör". Plan i `docs/ljud/UTTALSPLAN.md` | Listan är klar. Nästa steg: ett prov på cirka 12 ljud efter Joakims ja |
-| – | Ledtrådskontrollen som stoppar 93 godkända ledtrådar | Rättad, PR #1047. Väntar på Joakims ja |
+| 1 | Språklekar: frågan står under Hör, Hastighet och Nästa i alla övningar, men inte i Blomkampen nybörjare. Luften fördelas jämnt på alla skärmar | KLART, i spelet 1 januari (#1050) |
+| 2 | Blomkampen nybörjare: ledtråden läses inte upp av sig själv, bara när barnet trycker på Hör | KLART, i spelet 1 januari (#1050) |
+| 3 | Halva pausen mellan kategori och ledtråd | KLART, i spelet 1 januari (#1050) |
+| 4 | Vår egen röst överallt på svenska och engelska. Telefonens röst bara för bokstäverna i Hitta bokstaven och handalfabetet | Rättat (#1051). Cirka 210 ord beställs och spelas in av sig själva |
+| 5 | Ord som rösten läser fel, till exempel "kör". Plan i `docs/ljud/UTTALSPLAN.md` | Bekräftat fel: kör (8 ljud i spelet) och brygga. 30 prov är inspelade. Joakim väljer röst, helst Sofie |
+| – | Ledtrådskontrollen som stoppar 93 godkända ledtrådar | Rättad (#1047). Första paketet #1035 testas |
 | – | Vit sida i webbläsaren på äldre Samsung-tv (2021 och äldre) | Orsaken trolig, inte beställt |
 
 ## Läget 29 december: det här är kvar
