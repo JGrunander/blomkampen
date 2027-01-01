@@ -51,7 +51,7 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 
 | När | ChatGPT | Claude | Joakim |
 |---|---|---|---|
-| 31 dec – 4 jan | Skriver och ritar allt det Claude inte kan göra lika bra: nya bilder, blindtest och omskrivningar. Se kön nedanför | Granskar resten av franskan. Rättar det som blindtestet visar på svenska och engelska. Kortare tester (`PLAN-PRIVAT-REPO.md`, steg 1–3) | Säger ja eller nej till #1030, #1031 och privat repo |
+| 31 dec – 4 jan | Skriver och ritar allt det Claude inte kan göra lika bra: nya bilder, blindtest och omskrivningar. Se kön nedanför | Granskar resten av franskan. Rättar det som blindtestet visar på svenska och engelska. Kortare tester (`PLAN-PRIVAT-REPO.md`, steg 1–3) | **Svarat 1 januari:** ja till #1030 och #1031. Privat repo avvaktar |
 | 5–8 jan | Lämnar det som är halvfärdigt före den 5. Sedan bara råd | Bygger franskan, dold för spelarna. Granskar spanskan | Får svar om franskan från språkkunnig |
 | 9–11 jan | – | Granskar serbiskan. Söker igenom historiken efter nycklar. Hela spelet provas på mobil, platta och dator | Tittar på franskan. GitHub Pro och budget, om han har sagt ja |
 | 12–14 jan | – | Repot privat, om Joakim har sagt ja. Marginal för fel | Gör repot privat |
@@ -97,14 +97,16 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 
 | Steg | Spår | Vad | Paket |
 |---:|---|---|---|
-| 1 | Text | **Svenska och engelska: rätta de utpekade ledtrådarna i spelet.** 443 svenska och 490 engelska | `B171`–`B182` sv, `B171`–`B183` en |
+| ✔ | Text | **Klart, gör inte om:** alla utpekade ledtrådar är lämnade | `B171`–`B182` sv, `B171`–`B183` en |
 | 1 | Bilder | **Svenska och engelska: 125 nya bilder till de vanliga orden.** Nummer 533–657 i `docs/BILDLISTA.md`, fem i varje paket | BILD |
 | 2 | Text | **Svenska och engelska: blindtest av ledtrådarna** | `BT-SV01`–`10`, `BT-EN01`–`10` |
 | 3 | Text | **Svenska och engelska: nya övningar med orden som får bild** | `NY-SV`, `NY-EN` |
+| 3 | Text | **Svenska och engelska: rimfamiljer och ljudlistor.** Nytt 1 januari, se nedanför | `RIM-SV`, `RIM-EN`, `LJUD-SV`, `LJUD-EN` |
 | 3 | Bilder | De osäkra tecknen, bara efter filmbeskrivningen nedanför | T24, T25 |
 | 4 | Text | **Franska:** blindtest och ljudövningar utan facit. `R4-FR-W` behövs inte längre: Claude har läst alla rader | `BT-FR01`–`07`, `LJ-FR` (3) |
 | 5 | Text | **Spanska:** omskrivning och ljudövningar utan facit. `R4-ES-M01`–`08` behövs inte längre: Claude har läst alla rader | `R4-ES-W` (3), `LJ-ES` (3) |
 | 6 | Text | **Serbiska:** omskrivning och ljudövningar utan facit | `R4-SR` (10), `LJ-SR` (3) |
+| 7 | Text | **Franska, spanska, serbiska: egna regler, rim, ljud, stavelser och sammansatta ord.** Nytt 1 januari, se nedanför. Ett språk i taget: FR, ES, SR | `REGEL-`, `RIM-`, `LJUD-`, `STAV-`, `SAM-` (15) |
 | 7 | Text | Förslag på 100 bilder som ger flest nya övningar | BL1 |
 | 8 | Text | Reserv: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
 
@@ -125,6 +127,16 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 **R4, skriv om de utpekade raderna.** Franska görs inte (klart 1 januari). Spanska `R4-ES-M01`–`08` görs inte heller (klart 1 januari). Underlag: `docs/blomkampen/paket/`: `R4-ES-W01`–`03`, `R4-SR-M01`–`07`, `R4-SR-W01`–`03`. Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
 
 **LJ, lös ljudövningarna utan facit.** Ett paket per språk och övning: `LJ-FR-rim`, `LJ-FR-forsta`, `LJ-FR-sista` och samma för `ES` och `SR`. **Nytt 1 januari:** franskans felsvar är redan utbytta. Ta de franska övningarna ur `docs/blomkampen/granskat/S2-FR.json` till `S16-sista-FR.json` (under `godkanda`), inte ur de gamla paketen, och skriv inga `nyaVal` på franska. Ta övningarna i S2, S3, S7, S8, S10–S12 och S16 för språket. Titta bara på frågan och valen. Skriv för varje övning: `paket`, `id`, uttalet av **alla** ord i IPA, vilka val som är rätt efter ljudet och till sist om det stämmer med `svar`. Är två val rätt eller inget: skriv det. **Byt också felsvar som upprepas.** Claude har räknat: `авион` är felsvar i 143 av 402 övningar, `abeille` i 95 av 391 och `лав` i 119 av 378. Då lär sig barnet att det ordet alltid är fel. Inget ord får vara felsvar fler än 8 gånger i samma övning. Skriv nya felsvar i `nyaVal`, med bild som finns. Lämna `docs/content-review/drafts/es-fr-sr/<paket>.json` på `drafts/content/es-fr-sr/<paket>`.
+
+**Nytt 1 januari (Joakim): underlag så att varje språk får sin egen variant.** Läs `docs/SPRAKREGLER.md` först. Lämna på `drafts/content/sprakunderlag/<paket>`, filen `docs/content-review/drafts/sprakunderlag/<paket>.json`. Ett svar per rad, och det osäkra under `osakra`. Inget av detta går in i spelet av sig självt.
+
+- **REGEL-FR, -ES, -SR:** språkets egna regler på högst en sida: artiklar och genus, böjning, bokstäver och accenter, hur stavelser räknas, vilka ljud barn blandar ihop, hur sammansatta ord bildas, och vilka övningar i Språklekar som inte passar språket. Två exempel till varje regel.
+- **RIM-SV, -EN, -FR, -ES, -SR:** vad rimmar på vad. Minst 60 rimfamiljer per språk med vanliga ord som barn kan. Fält: `slutljud` (IPA), `ord` (ord, IPA, om det har bild i bildbanken), `rimmarInte` (ord som ser ut att rimma men inte gör det).
+- **LJUD-SV, -EN, -FR, -ES, -SR:** vanliga ord ordnade efter första ljud och efter sista ljud, i IPA. Minst 8 ord per ljud när språket har så många. Skriv vilka ljud som inte ska ställas mot varandra.
+- **STAV-FR, -ES, -SR:** 300 vanliga ord delade i talade stavelser, 2–5 stavelser.
+- **SAM-FR, -ES, -SR:** vanliga sammansatta ord där delarna är egna ord som barn kan. Finns det få: lämna få och skriv vad språket gör i stället.
+
+**Ledtrådar till nya språk, nytt 1 januari (Joakim):** översätt den färdiga svenska och engelska ledtråden rakt av först. Ändra bara av skälen i `docs/SPRAKREGLER.md`, punkt 2. Det gäller före "översätt inte ord för ord" längre ned. Rim, ljud, stavelser och grammatik översätts fortfarande aldrig.
 
 **BL1.** Flest övningar saknas för att ordet inte har någon bild. Lista 100 vanliga, korta ord utan bild i bildbanken. För varje: motivet på svenska, ordet på de fem språken och vilka övningar det ger (rim, första ljud, sista ljud, stavelser, läs ordet). Mest nytta först. Lämna på `drafts/content/es-fr-sr/BL1`. Claude lägger de bästa i bildlistan.
 
@@ -443,6 +455,7 @@ Bra och ska behållas: inget hamnar utanför skärmen på mobil, surfplatta och 
 Regel: ChatGPT skriver, Claude granskar och bygger. Claude gör det som bara Claude kan, i den här ordningen. Tar gränsen slut fortsätter nästa körning på samma rad.
 
 0. **Svenska och engelska först (Joakim 31 december kl. 21.50).** Läs B171 och framåt samt blindtesten på svenska och engelska före alla språkpaket. J01–J03 är granskade (`granskat/J01.json` och `J02.json`, J03 är använd i L03). **Bygg in:** raderna under `attRatta` i `docs/blomkampen/blindtest/`, till exempel att AFFÄR även godtar BUTIK. **Det som inte kostar görs först (Joakim 31 december kl. 22.40):** beställ ingen ny röst till de nya språken. Först när det inte finns något oläst på svenska och engelska tas franska, sedan spanska och serbiska.
+   **B171–B183 är lästa 1 januari.** Mottagaren jämför med en äldre fil än den spelet visar och stoppar därför de flesta raderna. Listorna är rätta, så ChatGPT gör inte om dem. 27 gick in med #1034. 669 ligger i #1038, inlagda i `clue-review-round3-20261229.json` och `everyday-words.json`. Kvar att läsa: raderna som `scripts/clue-review.cjs --plan` visar.
 1. **Klart på svenska och engelska:** det som är kvar med vikt 1 i A08 (delade länkar och QR-kod, synligt besked när ljudet inte kommer). Skärmläsare är klart (#1029). Ljuda ihop tas sist.
 2. **Granska franskan:** M01–M19, V, S och G med `-r2`. Sedan spanskan och serbiskan.
 3. **Bygg franskan** i det svensk-engelska läget, dold för spelarna. Joakim ser den innan den visas. Sedan spanska och serbiska på samma sätt.
