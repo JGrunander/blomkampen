@@ -1,0 +1,1123 @@
+{
+  "schemaVersion": 1,
+  "recordType": "draft-handoff",
+  "packageId": "B181-en",
+  "planPackage": "B181",
+  "category": "clues",
+  "language": "en",
+  "mode": "alla-ord",
+  "owner": ":46",
+  "producer": "ChatGPT",
+  "status": "draft-awaiting-Claude",
+  "activationApproved": false,
+  "base": "58948e18c974573b728a0c9e448407e81836ffdb",
+  "navSource": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B181-en-rad.json",
+    "blob": "58948e18c974573b728a0c9e448407e81836ffdb",
+    "listPath": "docs/ARBETSLISTA.md",
+    "listBlob": "6b83353ccf2f993e8312903df2dc90d02ae9a0e0"
+  },
+  "source": {
+    "ref": "nav/arbetslista",
+    "path": "docs/blomkampen/paket/B181-en-rad.json",
+    "blob": "58948e18c974573b728a0c9e448407e81836ffdb"
+  },
+  "reviewSummary": {
+    "entries": 40,
+    "changedFields": 48,
+    "unchangedRows": [],
+    "reviewedConcepts": [
+      {
+        "entryId": "everyday.police-car.en",
+        "ord": "POLICE CAR",
+        "decision": "andrad",
+        "reason": "Konkret scen utan officers.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.taxi.en",
+        "ord": "TAXI",
+        "decision": "andrad",
+        "reason": "Visar betalningen utan upprepning av driver.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.street.en",
+        "ord": "STREET",
+        "decision": "andrad",
+        "reason": "Ger husnummer som konkret exempel utan along.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.zebra-crossing.en",
+        "ord": "ZEBRA CROSSING",
+        "decision": "andrad",
+        "reason": "Trafikscen utan stripes eller walk.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.harbour.en",
+        "ord": "HARBOUR",
+        "decision": "andrad",
+        "reason": "Enklare än sheltered och moor. Konkret scen utan ships och quays.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.market.en",
+        "ord": "MARKET",
+        "decision": "andrad",
+        "reason": "Visar olika säljare utan stalls.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.library.en",
+        "ord": "LIBRARY",
+        "decision": "andrad",
+        "reason": "Konkret lånescen utan borrow eller books.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.chemist.en",
+        "ord": "CHEMIST",
+        "decision": "andrad",
+        "reason": "Undviker prescribed och medicine.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.museum.en",
+        "ord": "MUSEUM",
+        "decision": "andrad",
+        "reason": "Enklare än historical objects och collections. Konkret utställningsscen utan objects.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.theatre.en",
+        "ord": "THEATRE",
+        "decision": "andrad",
+        "reason": "Konkret scen utan actors och perform.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.restaurant.en",
+        "ord": "RESTAURANT",
+        "decision": "andrad",
+        "reason": "Ny aspekt utan meal.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.bakery.en",
+        "ord": "BAKERY",
+        "decision": "andrad",
+        "reason": "Konkret scen utan bread.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.village.en",
+        "ord": "VILLAGE",
+        "decision": "andrad",
+        "reason": "Konkret liten ort utan live.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.man.en",
+        "ord": "MAN",
+        "decision": "andrad",
+        "reason": "Gör definitionen tydlig utan könsstereotyper. Visar åldersskillnaden.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.woman.en",
+        "ord": "WOMAN",
+        "decision": "andrad",
+        "reason": "Gör definitionen tydlig utan könsstereotyper. Visar åldersskillnaden.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.head-teacher.en",
+        "ord": "HEAD TEACHER",
+        "decision": "andrad",
+        "reason": "Konkret roll utan school.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.prince.en",
+        "ord": "PRINCE",
+        "decision": "andrad",
+        "reason": "Enklare än monarch. Konkret exempel utan royal.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.princess.en",
+        "ord": "PRINCESS",
+        "decision": "andrad",
+        "reason": "Enklare än monarch. Konkret exempel utan royal.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.clown.en",
+        "ord": "CLOWN",
+        "decision": "andrad",
+        "reason": "Konkret bild utan funny.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.knight.en",
+        "ord": "KNIGHT",
+        "decision": "andrad",
+        "reason": "Enklare än medieval warrior. Konkret scen utan armour.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.wizard.en",
+        "ord": "WIZARD",
+        "decision": "andrad",
+        "reason": "Behåller konkret bild utan stories.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.game.en",
+        "ord": "GAME",
+        "decision": "andrad",
+        "reason": "Konkret spelmoment utan rules.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.dice.en",
+        "ord": "DICE",
+        "decision": "andrad",
+        "reason": "Konkret handlingsföljd utan dots.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.climbing-frame.en",
+        "ord": "CLIMBING FRAME",
+        "decision": "andrad",
+        "reason": "Lekplatsscen utan bars.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.trampoline.en",
+        "ord": "TRAMPOLINE",
+        "decision": "andrad",
+        "reason": "Konkret funktion utan bounce.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.skipping-rope.en",
+        "ord": "SKIPPING ROPE",
+        "decision": "andrad",
+        "reason": "Konkret rörelse utan cord eller jump.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.snowball.en",
+        "ord": "SNOWBALL",
+        "decision": "andrad",
+        "reason": "Konkret vinterscen utan shape.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.tent.en",
+        "ord": "TENT",
+        "decision": "andrad",
+        "reason": "Konkret scen utan fabric.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.fishing-rod.en",
+        "ord": "FISHING ROD",
+        "decision": "andrad",
+        "reason": "Konkret scen utan line.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.film.en",
+        "ord": "FILM",
+        "decision": "andrad",
+        "reason": "Biografscen utan moving eller story.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.story.en",
+        "ord": "STORY",
+        "decision": "andrad",
+        "reason": "Konkret exempel utan read.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.comic.en",
+        "ord": "COMIC",
+        "decision": "andrad",
+        "reason": "Enklare än picture panels. Konkret lässätt utan panels.",
+        "changedFields": [
+          "hint",
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.team.en",
+        "ord": "TEAM",
+        "decision": "andrad",
+        "reason": "Konkret exempel utan group.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.goal.en",
+        "ord": "GOAL",
+        "decision": "andrad",
+        "reason": "Visar följden utan ball.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.crow.en",
+        "ord": "CROW",
+        "decision": "andrad",
+        "reason": "Konkret scen utan bird.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.peacock.en",
+        "ord": "PEACOCK",
+        "decision": "andrad",
+        "reason": "Beskriver den tydliga formen utan feathers.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.wasp.en",
+        "ord": "WASP",
+        "decision": "andrad",
+        "reason": "Konkret scen utan narrow.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.ladybird.en",
+        "ord": "LADYBIRD",
+        "decision": "andrad",
+        "reason": "Konkret scen utan spots.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.crab.en",
+        "ord": "CRAB",
+        "decision": "andrad",
+        "reason": "Konkret scen utan claws.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      },
+      {
+        "entryId": "everyday.wing.en",
+        "ord": "WING",
+        "decision": "andrad",
+        "reason": "Visar en annan typ av djur utan body.",
+        "changedFields": [
+          "vagueHint"
+        ]
+      }
+    ]
+  },
+  "changes": [
+    {
+      "contentId": "everyday.police-car.en:vagueHint",
+      "entryId": "everyday.police-car.en",
+      "conceptId": "everyday.police-car.en",
+      "displayWord": "POLICE CAR",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Officers investigating crimes travel in it with flashing blue lights.",
+      "next": "Blue lights flash on its roof as it races to an emergency.",
+      "reason": "Konkret scen utan officers.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.taxi.en:vagueHint",
+      "entryId": "everyday.taxi.en",
+      "conceptId": "everyday.taxi.en",
+      "displayWord": "TAXI",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You book this car and tell its driver your destination.",
+      "next": "At the end of the journey, the meter shows what you owe.",
+      "reason": "Visar betalningen utan upprepning av driver.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.street.en:vagueHint",
+      "entryId": "everyday.street.en",
+      "conceptId": "everyday.street.en",
+      "displayWord": "STREET",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "House doors may have numbers along it.",
+      "next": "You might find number ten between number eight and number twelve.",
+      "reason": "Ger husnummer som konkret exempel utan along.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.zebra-crossing.en:vagueHint",
+      "entryId": "everyday.zebra-crossing.en",
+      "conceptId": "everyday.zebra-crossing.en",
+      "displayWord": "ZEBRA CROSSING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Cars stop so you can walk over the stripes.",
+      "next": "Look both ways and wait for traffic to stop before using it.",
+      "reason": "Trafikscen utan stripes eller walk.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.harbour.en:hint",
+      "entryId": "everyday.harbour.en",
+      "conceptId": "everyday.harbour.en",
+      "displayWord": "HARBOUR",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A sheltered place where boats and ships can moor.",
+      "next": "A safe place for boats to stop near the land.",
+      "reason": "Enklare än sheltered och moor.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.harbour.en:vagueHint",
+      "entryId": "everyday.harbour.en",
+      "conceptId": "everyday.harbour.en",
+      "displayWord": "HARBOUR",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Ships can unload cargo beside its quays.",
+      "next": "Fishing nets dry beside the water where the crews come ashore.",
+      "reason": "Konkret scen utan ships och quays.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.market.en:vagueHint",
+      "entryId": "everyday.market.en",
+      "conceptId": "everyday.market.en",
+      "displayWord": "MARKET",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You walk between stalls and may buy fruit outdoors.",
+      "next": "One seller has apples and another has socks under a striped roof.",
+      "reason": "Visar olika säljare utan stalls.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.library.en:vagueHint",
+      "entryId": "everyday.library.en",
+      "conceptId": "everyday.library.en",
+      "displayWord": "LIBRARY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You show your borrowing card and return the books later.",
+      "next": "You show a card at the desk and promise to bring things back.",
+      "reason": "Konkret lånescen utan borrow eller books.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.chemist.en:vagueHint",
+      "entryId": "everyday.chemist.en",
+      "conceptId": "everyday.chemist.en",
+      "displayWord": "CHEMIST",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You can collect medicine prescribed by a doctor there.",
+      "next": "After seeing the doctor, you can collect your tablets here.",
+      "reason": "Undviker prescribed och medicine.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.museum.en:hint",
+      "entryId": "everyday.museum.en",
+      "conceptId": "everyday.museum.en",
+      "displayWord": "MUSEUM",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A place where historical objects, art or other collections are displayed.",
+      "next": "A place where you can look at old things, art or fossils.",
+      "reason": "Enklare än historical objects och collections.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.museum.en:vagueHint",
+      "entryId": "everyday.museum.en",
+      "conceptId": "everyday.museum.en",
+      "displayWord": "MUSEUM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You may see objects from long ago behind glass.",
+      "next": "You might see a huge dinosaur skeleton behind a barrier.",
+      "reason": "Konkret utställningsscen utan objects.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.theatre.en:vagueHint",
+      "entryId": "everyday.theatre.en",
+      "conceptId": "everyday.theatre.en",
+      "displayWord": "THEATRE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The curtain rises and actors perform in front of an audience.",
+      "next": "The lights go down and the curtain rises before the show.",
+      "reason": "Konkret scen utan actors och perform.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.restaurant.en:vagueHint",
+      "entryId": "everyday.restaurant.en",
+      "conceptId": "everyday.restaurant.en",
+      "displayWord": "RESTAURANT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You read a menu and someone brings your meal.",
+      "next": "You choose from a menu and a waiter brings your food.",
+      "reason": "Ny aspekt utan meal.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.bakery.en:vagueHint",
+      "entryId": "everyday.bakery.en",
+      "conceptId": "everyday.bakery.en",
+      "displayWord": "BAKERY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "It smells of fresh bread when you walk inside.",
+      "next": "Fresh rolls are taken out of the oven early in the morning.",
+      "reason": "Konkret scen utan bread.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.village.en:vagueHint",
+      "entryId": "everyday.village.en",
+      "conceptId": "everyday.village.en",
+      "displayWord": "VILLAGE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Fewer people usually live there than in a town.",
+      "next": "It may have just one little shop and a few winding lanes.",
+      "reason": "Konkret liten ort utan live.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.man.en:hint",
+      "entryId": "everyday.man.en",
+      "conceptId": "everyday.man.en",
+      "displayWord": "MAN",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A grown-up, such as a dad or a grandad.",
+      "next": "An adult male, for example a dad or a grandad.",
+      "reason": "Gör definitionen tydlig utan könsstereotyper.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.man.en:vagueHint",
+      "entryId": "everyday.man.en",
+      "conceptId": "everyday.man.en",
+      "displayWord": "MAN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A grown-up father belongs to this group.",
+      "next": "A boy becomes one when he is fully grown.",
+      "reason": "Visar åldersskillnaden.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.woman.en:hint",
+      "entryId": "everyday.woman.en",
+      "conceptId": "everyday.woman.en",
+      "displayWord": "WOMAN",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A grown-up, such as a mum or a grandma.",
+      "next": "An adult female, for example a mum or a grandma.",
+      "reason": "Gör definitionen tydlig utan könsstereotyper.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.woman.en:vagueHint",
+      "entryId": "everyday.woman.en",
+      "conceptId": "everyday.woman.en",
+      "displayWord": "WOMAN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A grown-up mother belongs to this group.",
+      "next": "A girl becomes one when she is fully grown.",
+      "reason": "Visar åldersskillnaden.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.head-teacher.en:vagueHint",
+      "entryId": "everyday.head-teacher.en",
+      "conceptId": "everyday.head-teacher.en",
+      "displayWord": "HEAD TEACHER",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "This person is in charge of all the school staff.",
+      "next": "This person may welcome everyone at assembly and make important decisions.",
+      "reason": "Konkret roll utan school.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.prince.en:hint",
+      "entryId": "everyday.prince.en",
+      "conceptId": "everyday.prince.en",
+      "displayWord": "PRINCE",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A male member of a royal family, often the monarch's son.",
+      "next": "A boy or a man in a royal family.",
+      "reason": "Enklare än monarch.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.prince.en:vagueHint",
+      "entryId": "everyday.prince.en",
+      "conceptId": "everyday.prince.en",
+      "displayWord": "PRINCE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A royal son may have this title.",
+      "next": "In fairy tales, he may be a king's son.",
+      "reason": "Konkret exempel utan royal.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.princess.en:hint",
+      "entryId": "everyday.princess.en",
+      "conceptId": "everyday.princess.en",
+      "displayWord": "PRINCESS",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A female member of a royal family, often the monarch's daughter.",
+      "next": "A girl or a woman in a royal family.",
+      "reason": "Enklare än monarch.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.princess.en:vagueHint",
+      "entryId": "everyday.princess.en",
+      "conceptId": "everyday.princess.en",
+      "displayWord": "PRINCESS",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A royal daughter may have this title.",
+      "next": "In fairy tales, she may be a queen's daughter.",
+      "reason": "Konkret exempel utan royal.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.clown.en:vagueHint",
+      "entryId": "everyday.clown.en",
+      "conceptId": "everyday.clown.en",
+      "displayWord": "CLOWN",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A big red false nose and funny shoes may be part of the costume.",
+      "next": "A big red nose and enormous shoes may be part of the costume.",
+      "reason": "Konkret bild utan funny.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.knight.en:hint",
+      "entryId": "everyday.knight.en",
+      "conceptId": "everyday.knight.en",
+      "displayWord": "KNIGHT",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A medieval warrior who often wore armour and rode a horse.",
+      "next": "A soldier from long ago who often wore armour and rode a horse.",
+      "reason": "Enklare än medieval warrior.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.knight.en:vagueHint",
+      "entryId": "everyday.knight.en",
+      "conceptId": "everyday.knight.en",
+      "displayWord": "KNIGHT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Armour protected this person when riding into battle.",
+      "next": "In tales of castles, he carries a sword and shield.",
+      "reason": "Konkret scen utan armour.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.wizard.en:vagueHint",
+      "entryId": "everyday.wizard.en",
+      "conceptId": "everyday.wizard.en",
+      "displayWord": "WIZARD",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "In stories he may wear a pointed hat and wave a wand.",
+      "next": "He may wear a pointed hat and wave a wand.",
+      "reason": "Behåller konkret bild utan stories.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.game.en:vagueHint",
+      "entryId": "everyday.game.en",
+      "conceptId": "everyday.game.en",
+      "displayWord": "GAME",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You follow rules and try to reach a goal or win.",
+      "next": "You take turns and hope to win before the others do.",
+      "reason": "Konkret spelmoment utan rules.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.dice.en:vagueHint",
+      "entryId": "everyday.dice.en",
+      "conceptId": "everyday.dice.en",
+      "displayWord": "DICE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "When it lands, the dots show how many spaces to move.",
+      "next": "Roll one and count the marks on the face that lands upwards.",
+      "reason": "Konkret handlingsföljd utan dots.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.climbing-frame.en:vagueHint",
+      "entryId": "everyday.climbing-frame.en",
+      "conceptId": "everyday.climbing-frame.en",
+      "displayWord": "CLIMBING FRAME",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You hold its bars and pull yourself higher.",
+      "next": "At break time you might get to the top without using stairs.",
+      "reason": "Lekplatsscen utan bars.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.trampoline.en:vagueHint",
+      "entryId": "everyday.trampoline.en",
+      "conceptId": "everyday.trampoline.en",
+      "displayWord": "TRAMPOLINE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Its mat and springs send you bouncing back up.",
+      "next": "The springs send you into the air again and again.",
+      "reason": "Konkret funktion utan bounce.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.skipping-rope.en:vagueHint",
+      "entryId": "everyday.skipping-rope.en",
+      "conceptId": "everyday.skipping-rope.en",
+      "displayWord": "SKIPPING ROPE",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Hold the ends and jump as the cord passes your feet.",
+      "next": "Swing it round your body and lift your feet each time it passes.",
+      "reason": "Konkret rörelse utan cord eller jump.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.snowball.en:vagueHint",
+      "entryId": "everyday.snowball.en",
+      "conceptId": "everyday.snowball.en",
+      "displayWord": "SNOWBALL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You shape it between your gloves before throwing it.",
+      "next": "You press it between your gloves before throwing it at a friend.",
+      "reason": "Konkret vinterscen utan shape.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.tent.en:vagueHint",
+      "entryId": "everyday.tent.en",
+      "conceptId": "everyday.tent.en",
+      "displayWord": "TENT",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Poles hold up the fabric when you go camping.",
+      "next": "On a camping trip, you unzip its flap before getting into bed.",
+      "reason": "Konkret scen utan fabric.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.fishing-rod.en:vagueHint",
+      "entryId": "everyday.fishing-rod.en",
+      "conceptId": "everyday.fishing-rod.en",
+      "displayWord": "FISHING ROD",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Cast the line out and wait for a bite.",
+      "next": "You hold it by the water and wait for a tug.",
+      "reason": "Konkret scen utan line.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.film.en:vagueHint",
+      "entryId": "everyday.film.en",
+      "conceptId": "everyday.film.en",
+      "displayWord": "FILM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "At the cinema an audience watches a story made of moving pictures.",
+      "next": "At the cinema, you settle into your seat before it begins.",
+      "reason": "Biografscen utan moving eller story.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.story.en:vagueHint",
+      "entryId": "everyday.story.en",
+      "conceptId": "everyday.story.en",
+      "displayWord": "STORY",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "An adult may read it to you before bedtime.",
+      "next": "It may begin with 'Once upon a time' and end happily.",
+      "reason": "Konkret exempel utan read.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.comic.en:hint",
+      "entryId": "everyday.comic.en",
+      "conceptId": "everyday.comic.en",
+      "displayWord": "COMIC",
+      "language": "en",
+      "clueType": "direct",
+      "field": "hint",
+      "operation": "replace",
+      "previous": "A magazine that tells stories in picture panels with speech bubbles.",
+      "next": "A magazine with pictures and speech bubbles that tell stories.",
+      "reason": "Enklare än picture panels.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.comic.en:vagueHint",
+      "entryId": "everyday.comic.en",
+      "conceptId": "everyday.comic.en",
+      "displayWord": "COMIC",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Follow the panels and read what the characters say.",
+      "next": "You follow the little boxes to see what happens next.",
+      "reason": "Konkret lässätt utan panels.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.team.en:vagueHint",
+      "entryId": "everyday.team.en",
+      "conceptId": "everyday.team.en",
+      "displayWord": "TEAM",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "In football these players cooperate to win against another group.",
+      "next": "In football, these players wear matching shirts and try to win together.",
+      "reason": "Konkret exempel utan group.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.goal.en:vagueHint",
+      "entryId": "everyday.goal.en",
+      "conceptId": "everyday.goal.en",
+      "displayWord": "GOAL",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The crowd cheers when the ball crosses the line into the net.",
+      "next": "The crowd cheers and the score goes up by one.",
+      "reason": "Visar följden utan ball.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.crow.en:vagueHint",
+      "entryId": "everyday.crow.en",
+      "conceptId": "everyday.crow.en",
+      "displayWord": "CROW",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "You hear a loud, rough caw from a bird on the roof.",
+      "next": "A loud, rough caw comes from a black shape on the roof.",
+      "reason": "Konkret scen utan bird.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.peacock.en:vagueHint",
+      "entryId": "everyday.peacock.en",
+      "conceptId": "everyday.peacock.en",
+      "displayWord": "PEACOCK",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "Its feathers form a fan with many eye-like patterns.",
+      "next": "He opens a huge fan covered in patterns that look like eyes.",
+      "reason": "Beskriver den tydliga formen utan feathers.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.wasp.en:vagueHint",
+      "entryId": "everyday.wasp.en",
+      "conceptId": "everyday.wasp.en",
+      "displayWord": "WASP",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "It buzzes around sweet drinks and has a narrow body.",
+      "next": "It buzzes around your jam sandwich when you eat outside.",
+      "reason": "Konkret scen utan narrow.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.ladybird.en:vagueHint",
+      "entryId": "everyday.ladybird.en",
+      "conceptId": "everyday.ladybird.en",
+      "displayWord": "LADYBIRD",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "The spots show on its red wing cases.",
+      "next": "It crawls on a leaf, then opens its red back to fly.",
+      "reason": "Konkret scen utan spots.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.crab.en:vagueHint",
+      "entryId": "everyday.crab.en",
+      "conceptId": "everyday.crab.en",
+      "displayWord": "CRAB",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "It can pinch with its claws and hides under rocks.",
+      "next": "It scuttles across the sand when a rock pool empties.",
+      "reason": "Konkret scen utan claws.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    },
+    {
+      "contentId": "everyday.wing.en:vagueHint",
+      "entryId": "everyday.wing.en",
+      "conceptId": "everyday.wing.en",
+      "displayWord": "WING",
+      "language": "en",
+      "clueType": "vague",
+      "field": "vagueHint",
+      "operation": "replace",
+      "previous": "A bird spreads one on each side of its body.",
+      "next": "A butterfly has two pairs that open and close as it moves.",
+      "reason": "Visar en annan typ av djur utan body.",
+      "sourcePath": "docs/blomkampen/paket/B181-en-rad.json",
+      "sourceBlob": "58948e18c974573b728a0c9e448407e81836ffdb"
+    }
+  ]
+}
