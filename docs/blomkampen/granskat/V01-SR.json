@@ -1,0 +1,804 @@
+{
+  "schemaVersion": 1,
+  "paket": "V01",
+  "sprak": "sr-Cyrl",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/V01",
+      "commit": "9a47310561754a80faad0dcdc87f668cef297ee0"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/V01-SR-r2",
+      "commit": "c9182efc43780e312db6d1e19e14bf56260c1e36"
+    }
+  ],
+  "antal": {
+    "rader": 77,
+    "godkanda": 76,
+    "rattadeRader": 6,
+    "underkanda": 1,
+    "r2Rattelser": 1
+  },
+  "godkanda": {
+    "uttryck": [
+      {
+        "id": "hej",
+        "grupp": "polite",
+        "sv": "Hej!",
+        "en": "Hello!",
+        "sr": "Здраво!"
+      },
+      {
+        "id": "hej-da",
+        "grupp": "polite",
+        "sv": "Hej då!",
+        "en": "Goodbye!",
+        "sr": "Довиђења!"
+      },
+      {
+        "id": "god-morgon",
+        "grupp": "polite",
+        "sv": "God morgon!",
+        "en": "Good morning!",
+        "sr": "Добро јутро!"
+      },
+      {
+        "id": "god-natt",
+        "grupp": "polite",
+        "sv": "God natt!",
+        "en": "Good night!",
+        "sr": "Лаку ноћ!"
+      },
+      {
+        "id": "tack",
+        "grupp": "polite",
+        "sv": "Tack!",
+        "en": "Thank you!",
+        "sr": "Хвала!"
+      },
+      {
+        "id": "varsagod",
+        "grupp": "polite",
+        "sv": "Varsågod!",
+        "en": "Here you are!",
+        "sr": "Изволи!"
+      },
+      {
+        "id": "forlat",
+        "grupp": "polite",
+        "sv": "Förlåt!",
+        "en": "Sorry!",
+        "sr": "Извини!"
+      },
+      {
+        "id": "hjalpa-mig",
+        "grupp": "help",
+        "sv": "Kan du hjälpa mig?",
+        "en": "Can you help me?",
+        "sr": "Можеш ли да ми помогнеш?"
+      },
+      {
+        "id": "forstar-inte",
+        "grupp": "help",
+        "sv": "Jag förstår inte.",
+        "en": "I don't understand.",
+        "sr": "Не разумем."
+      },
+      {
+        "id": "hungrig",
+        "grupp": "feel",
+        "sv": "Jag är hungrig.",
+        "en": "I'm hungry.",
+        "sr": "Гладан сам."
+      },
+      {
+        "id": "torstig",
+        "grupp": "feel",
+        "sv": "Jag är törstig.",
+        "en": "I'm thirsty.",
+        "sr": "Жедан сам."
+      },
+      {
+        "id": "trott",
+        "grupp": "feel",
+        "sv": "Jag är trött.",
+        "en": "I'm tired.",
+        "sr": "Уморан сам."
+      },
+      {
+        "id": "ledsen",
+        "grupp": "feel",
+        "sv": "Jag är ledsen.",
+        "en": "I'm sad.",
+        "sr": "Тужан сам."
+      },
+      {
+        "id": "glad",
+        "grupp": "feel",
+        "sv": "Jag är glad.",
+        "en": "I'm happy.",
+        "sr": "Срећан сам."
+      },
+      {
+        "id": "ont-i-magen",
+        "grupp": "help",
+        "sv": "Jag har ont i magen.",
+        "en": "I have a stomach ache.",
+        "sr": "Боли ме стомак."
+      },
+      {
+        "id": "fryser",
+        "grupp": "feel",
+        "sv": "Jag fryser.",
+        "en": "I'm cold.",
+        "sr": "Хладно ми је."
+      },
+      {
+        "id": "varm",
+        "grupp": "feel",
+        "sv": "Jag är varm.",
+        "en": "I'm hot.",
+        "sr": "Вруће ми је."
+      },
+      {
+        "id": "toaletten",
+        "grupp": "help",
+        "sv": "Jag behöver gå på toaletten.",
+        "en": "I need the toilet.",
+        "sr": "Морам у тоалет."
+      },
+      {
+        "id": "vara-med",
+        "grupp": "play",
+        "sv": "Får jag vara med?",
+        "en": "Can I play too?",
+        "sr": "Могу ли и ја да се играм?"
+      },
+      {
+        "id": "vanta",
+        "grupp": "play",
+        "sv": "Vänta på mig!",
+        "en": "Wait for me!",
+        "sr": "Чекај ме!"
+      },
+      {
+        "id": "kom-hit",
+        "grupp": "play",
+        "sv": "Kom hit!",
+        "en": "Come here!",
+        "sr": "Дођи овамо!"
+      },
+      {
+        "id": "titta",
+        "grupp": "play",
+        "sv": "Titta!",
+        "en": "Look!",
+        "sr": "Погледај!"
+      },
+      {
+        "id": "var-tyst",
+        "grupp": "play",
+        "sv": "Var tyst!",
+        "en": "Be quiet!",
+        "sr": "Тишина!"
+      },
+      {
+        "id": "sluta",
+        "grupp": "play",
+        "sv": "Sluta!",
+        "en": "Stop it!",
+        "sr": "Престани!"
+      },
+      {
+        "id": "grattis",
+        "grupp": "polite",
+        "sv": "Grattis på födelsedagen!",
+        "en": "Happy birthday!",
+        "sr": "Срећан рођендан!"
+      },
+      {
+        "id": "smaklig-maltid",
+        "grupp": "polite",
+        "sv": "Smaklig måltid!",
+        "en": "Enjoy your meal!",
+        "sr": "Пријатно!"
+      },
+      {
+        "id": "jag-vet",
+        "grupp": "play",
+        "sv": "Jag kan!",
+        "en": "I can do it!",
+        "sr": "Ја то могу!"
+      },
+      {
+        "id": "vill-inte",
+        "grupp": "polite",
+        "sv": "Nej tack.",
+        "en": "No, thank you.",
+        "sr": "Не, хвала."
+      },
+      {
+        "id": "ja-tack",
+        "grupp": "polite",
+        "sv": "Ja, tack.",
+        "en": "Yes, please.",
+        "sr": "Да, хвала."
+      },
+      {
+        "id": "bra-jobbat",
+        "grupp": "play",
+        "sv": "Bra jobbat!",
+        "en": "Well done!",
+        "sr": "Браво!"
+      },
+      {
+        "id": "vad-heter-du",
+        "grupp": "polite",
+        "sv": "Vad heter du?",
+        "en": "What's your name?",
+        "sr": "Како се зовеш?"
+      },
+      {
+        "id": "hur-mar-du",
+        "grupp": "feel",
+        "sv": "Hur mår du?",
+        "en": "How are you?",
+        "sr": "Како си?"
+      },
+      {
+        "id": "mar-bra",
+        "grupp": "feel",
+        "sv": "Jag mår bra.",
+        "en": "I'm fine.",
+        "sr": "Добро сам."
+      },
+      {
+        "id": "valkommen",
+        "grupp": "polite",
+        "sv": "Välkommen!",
+        "en": "Welcome!",
+        "sr": "Добро дошао!"
+      },
+      {
+        "id": "ses-i-morgon",
+        "grupp": "polite",
+        "sv": "Vi ses i morgon!",
+        "en": "See you tomorrow!",
+        "sr": "Видимо се сутра!"
+      },
+      {
+        "id": "fa-vatten",
+        "grupp": "help",
+        "sv": "Kan jag få vatten?",
+        "en": "Can I have some water?",
+        "sr": "Могу ли да добијем мало воде?"
+      },
+      {
+        "id": "saga-igen",
+        "grupp": "help",
+        "sv": "Kan du säga det igen?",
+        "en": "Can you say that again?",
+        "sr": "Можеш ли то да поновиш?"
+      },
+      {
+        "id": "prata-langsammare",
+        "grupp": "help",
+        "sv": "Prata långsammare, tack.",
+        "en": "Please speak more slowly.",
+        "sr": "Причај спорије, молим те."
+      },
+      {
+        "id": "vet-inte",
+        "grupp": "feel",
+        "sv": "Jag vet inte.",
+        "en": "I don't know.",
+        "sr": "Не знам."
+      },
+      {
+        "id": "var-ar-min-vaska",
+        "grupp": "help",
+        "sv": "Var är min väska?",
+        "en": "Where's my bag?",
+        "sr": "Где ми је торба?"
+      },
+      {
+        "id": "gor-ont",
+        "grupp": "feel",
+        "sv": "Det gör ont.",
+        "en": "It hurts.",
+        "sr": "Боли ме."
+      },
+      {
+        "id": "radd",
+        "grupp": "feel",
+        "sv": "Jag är rädd.",
+        "en": "I'm scared.",
+        "sr": "Плашим се."
+      },
+      {
+        "id": "arg",
+        "grupp": "feel",
+        "sv": "Jag är arg.",
+        "en": "I'm angry.",
+        "sr": "Љут сам."
+      },
+      {
+        "id": "klar",
+        "grupp": "play",
+        "sv": "Jag är klar.",
+        "en": "I've finished.",
+        "sr": "Завршио сам."
+      },
+      {
+        "id": "tycker-om-det",
+        "grupp": "feel",
+        "sv": "Jag tycker om det.",
+        "en": "I like it.",
+        "sr": "Свиђа ми се."
+      },
+      {
+        "id": "ska-vi-leka",
+        "grupp": "play",
+        "sv": "Ska vi leka?",
+        "en": "Shall we play?",
+        "sr": "Хоћемо ли да се играмо?"
+      },
+      {
+        "id": "min-tur",
+        "grupp": "play",
+        "sv": "Det är min tur.",
+        "en": "It's my turn.",
+        "sr": "Ја сам на реду."
+      },
+      {
+        "id": "din-tur",
+        "grupp": "play",
+        "sv": "Det är din tur.",
+        "en": "It's your turn.",
+        "sr": "Ти си на реду."
+      },
+      {
+        "id": "var-forsiktig",
+        "grupp": "play",
+        "sv": "Var försiktig!",
+        "en": "Be careful!",
+        "sr": "Пази!"
+      },
+      {
+        "id": "ingen-fara",
+        "grupp": "polite",
+        "sv": "Ingen fara!",
+        "en": "Don't worry!",
+        "sr": "Не брини!"
+      }
+    ],
+    "forklaringsrutor": [
+      {
+        "ordklass": "substantiv",
+        "sr": {
+          "rubrik": "Именице",
+          "text": "Именица је реч која именује особу, животињу, ствар, место или осећање.",
+          "exempel": [
+            "лопта",
+            "мачка",
+            "учитељица",
+            "школа",
+            "радост"
+          ],
+          "knep": "Питај се: ко је то? Шта је то?"
+        }
+      },
+      {
+        "ordklass": "adjektiv",
+        "sr": {
+          "rubrik": "Придеви",
+          "text": "Придев нам говори каква је особа, животиња или ствар.",
+          "exempel": [
+            "црвена лопта",
+            "велики пас",
+            "весело дете"
+          ],
+          "knep": "Питај се: каква је лопта? Какав је пас?"
+        }
+      },
+      {
+        "ordklass": "verb",
+        "sr": {
+          "rubrik": "Глаголи",
+          "text": "Глагол нам говори шта неко ради, шта се дешава или у каквом је стању.",
+          "exempel": [
+            "трчати",
+            "спавати",
+            "падати"
+          ],
+          "knep": "Пробај да кажеш шта ја радим: трчати, ја трчим."
+        }
+      },
+      {
+        "ordklass": "adverb",
+        "sr": {
+          "rubrik": "Прилози",
+          "text": "Прилог често показује како, када или где се нешто дешава.",
+          "exempel": [
+            "Она брзо трчи.",
+            "Стижемо сутра.",
+            "Мачка је овде."
+          ],
+          "knep": "Питај се: како? Када? Где?"
+        }
+      },
+      {
+        "ordklass": "preposition",
+        "sr": {
+          "rubrik": "Предлози",
+          "text": "Предлог је кратка реч која често показује где се нешто налази.",
+          "exempel": [
+            "на столу",
+            "испод столице",
+            "у торби"
+          ],
+          "knep": "Замисли мачку и кутију. Мачка може бити у кутији, на њој или испод ње."
+        }
+      },
+      {
+        "ordklass": "pronoun",
+        "sr": {
+          "rubrik": "Заменице",
+          "text": "Заменица може да покаже на некога или нешто без навођења имена.",
+          "exempel": [
+            "ја",
+            "ти",
+            "ми",
+            "Мила чита. Она се смеје."
+          ],
+          "knep": "Реци „она“ уместо „Мила“."
+        }
+      },
+      {
+        "ordklass": "conjunction",
+        "sr": {
+          "rubrik": "Везници",
+          "text": "Везник спаја речи или делове реченице.",
+          "exempel": [
+            "мачка и пас",
+            "чај или вода",
+            "мали, али снажан"
+          ],
+          "knep": "Замисли лепак који спаја речи."
+        }
+      },
+      {
+        "ordklass": "subjunction",
+        "sr": {
+          "rubrik": "Зависни везници",
+          "text": "Неки везници уводе део реченице који објашњава зашто или када се нешто дешава.",
+          "exempel": [
+            "Остајем код куће јер пада киша.",
+            "Играмо се када дођеш."
+          ],
+          "knep": "Зашто остајем код куће? Јер пада киша."
+        }
+      },
+      {
+        "ordklass": "numeral",
+        "sr": {
+          "rubrik": "Бројеви",
+          "text": "Бројеви говоре колико нечега има или које место нешто заузима у реду.",
+          "exempel": [
+            "два",
+            "седам",
+            "први",
+            "трећи"
+          ],
+          "knep": "Запиши број словима, а не цифрама."
+        }
+      },
+      {
+        "ordklass": "interjection",
+        "sr": {
+          "rubrik": "Узвици",
+          "text": "Узвик је реч којом изражавамо осећање или некога дозивамо.",
+          "exempel": [
+            "Јао!",
+            "Ах!",
+            "Ура!",
+            "Хеј!"
+          ],
+          "knep": "Изговори је саму. И тако нешто поручује."
+        }
+      },
+      {
+        "ordklass": "particle",
+        "sr": {
+          "rubrik": "Речце",
+          "text": "Речца је кратка реч која може да промени значење реченице.",
+          "exempel": [
+            "Играш се.",
+            "Да ли се играш?",
+            "Не играш се."
+          ],
+          "knep": "Упореди реченице. „Ли“ помаже да поставиш питање, а „не“ нешто одриче."
+        }
+      },
+      {
+        "ordklass": "tempus",
+        "sr": {
+          "rubrik": "Глаголска времена",
+          "text": "Глаголско време показује да ли се нешто дешава сада, раније или касније.",
+          "exempel": [
+            "Сада се играм.",
+            "Јуче сам се играо.",
+            "Сутра ћу се играти."
+          ],
+          "knep": "Упореди „играм се“, „играо сам се“ и „играћу се“."
+        }
+      },
+      {
+        "ordklass": "särskrivning",
+        "sr": {
+          "rubrik": "Сложене речи",
+          "text": "Сложена реч настаје спајањем делова двеју или више речи.",
+          "exempel": [
+            "водопад",
+            "зубобоља",
+            "црно-бели"
+          ],
+          "knep": "Погледај да ли се реч пише спојено или са цртицом."
+        }
+      },
+      {
+        "ordklass": "open compound",
+        "sr": {
+          "rubrik": "Устаљени изрази са размаком",
+          "text": "Неке групе речи именују једну ствар, иако се пишу одвојено.",
+          "exempel": [
+            "морско прасе",
+            "бели медвед",
+            "Црно море"
+          ],
+          "knep": "Прочитај све речи заједно. Тако ћеш знати на шта се мисли."
+        }
+      },
+      {
+        "ordklass": "hyphenated compound",
+        "sr": {
+          "rubrik": "Речи са цртицом",
+          "text": "Неке сложене речи имају цртицу између делова.",
+          "exempel": [
+            "црно-бели",
+            "плаво-зелени",
+            "црвено-бели"
+          ],
+          "knep": "Пронађи кратку цртицу која раздваја и повезује делове."
+        }
+      },
+      {
+        "ordklass": "closed compound",
+        "sr": {
+          "rubrik": "Сложенице без размака",
+          "text": "Неке сложене речи пишемо спојено, као једну реч.",
+          "exempel": [
+            "водопад",
+            "зубобоља",
+            "бубамара"
+          ],
+          "knep": "У речи „водопад“ препознај делове „вод“ и „пад“."
+        }
+      },
+      {
+        "ordklass": "rhyme",
+        "sr": {
+          "rubrik": "Пронађи риму",
+          "text": "Речи се римују када им се гласови на крају подударају, од наглашеног самогласника.",
+          "exempel": [
+            "нос – кос",
+            "рак – мрак",
+            "сан – дан"
+          ],
+          "knep": "Изговори речи наглас. Слушај како звуче на крају."
+        }
+      },
+      {
+        "ordklass": "syllables",
+        "sr": {
+          "rubrik": "Тапши слогове",
+          "text": "Слог је део речи који чујеш када је изговориш. Тапни једном за сваки слог.",
+          "exempel": [
+            "пас (1)",
+            "ма-ма (2)",
+            "ја-бу-ка (3)",
+            "прст (1)"
+          ],
+          "knep": "Изговори ма-ма и тапни два пута. У речи прст глас р носи слог."
+        }
+      },
+      {
+        "ordklass": "compounds",
+        "sr": {
+          "rubrik": "Споји речи",
+          "text": "Од делова две речи понекад можемо да направимо нову реч.",
+          "exempel": [
+            "црно + бело = црно-бело",
+            "плаво + зелено = плаво-зелено"
+          ],
+          "knep": "Прочитај црно, па бело. Затим прочитај целу сложену реч."
+        }
+      },
+      {
+        "ordklass": "removePart",
+        "sr": {
+          "rubrik": "Уклони један део",
+          "text": "Ове речи имају два дела. Уклони један и реци шта остаје.",
+          "exempel": [
+            "црно-бело без црно = бело",
+            "плаво-зелено без плаво = зелено"
+          ],
+          "knep": "Изговори црно-бело. Уклони црно. Шта остаје?"
+        }
+      },
+      {
+        "ordklass": "onset",
+        "sr": {
+          "rubrik": "Први глас",
+          "text": "Први глас је онај који чујеш на самом почетку речи.",
+          "exempel": [
+            "мачка – миш",
+            "сунце – сат"
+          ],
+          "knep": "Изговори почетак обе речи и слушај први глас."
+        }
+      },
+      {
+        "ordklass": "oddOnset",
+        "sr": {
+          "rubrik": "Која реч почиње другачије?",
+          "text": "Две речи почињу истим гласом. Једна почиње другим гласом.",
+          "exempel": [
+            "пас, патка, мачка: мачка почиње другачије.",
+            "риба, рак, сунце: сунце почиње другачије."
+          ],
+          "knep": "Изговори сваку реч и упореди први глас."
+        }
+      },
+      {
+        "ordklass": "ending",
+        "sr": {
+          "rubrik": "Последњи глас",
+          "text": "Последњи глас је онај који чујеш на самом крају речи.",
+          "exempel": [
+            "пас – нос",
+            "мак – рак"
+          ],
+          "knep": "Изговори речи полако и слушај последњи глас."
+        }
+      },
+      {
+        "ordklass": "phonemes",
+        "sr": {
+          "rubrik": "Споји гласове",
+          "text": "Речи се састоје од гласова. Кад их спојиш, чућеш целу реч.",
+          "exempel": [
+            "м – а – к = мак",
+            "п – а – с = пас"
+          ],
+          "knep": "Изговори гласове, а не називе слова. Изговарај их све ближе један другом."
+        }
+      },
+      {
+        "ordklass": "commonExpressions",
+        "sr": {
+          "rubrik": "Чести изрази",
+          "text": "То су речи или изрази које често користимо када разговарамо.",
+          "exempel": [
+            "Здраво!",
+            "Лаку ноћ!",
+            "Хвала!"
+          ],
+          "knep": "Научи цео израз и размисли када можеш да га употребиш."
+        }
+      },
+      {
+        "ordklass": "ordinals",
+        "sr": {
+          "rubrik": "Редни бројеви",
+          "text": "Редни број показује које је неко или нешто по реду.",
+          "exempel": [
+            "први",
+            "други",
+            "трећи"
+          ],
+          "knep": "Замисли ред деце. Ко је први? Ко је други?"
+        }
+      }
+    ]
+  },
+  "rattade": [
+    {
+      "id": "ruta:pronoun",
+      "falt": "knep",
+      "fore": "Реци „она” уместо „Мила”.",
+      "efter": "Реци „она“ уместо „Мила“.",
+      "skal": "Samma slags citattecken överallt."
+    },
+    {
+      "id": "ruta:conjunction",
+      "falt": "exempel",
+      "fore": [
+        "мачка и пас",
+        "чај или вода",
+        "мали али снажан"
+      ],
+      "efter": [
+        "мачка и пас",
+        "чај или вода",
+        "мали, али снажан"
+      ],
+      "skal": "Kommatecken ska stå före АЛИ."
+    },
+    {
+      "id": "ruta:interjection",
+      "falt": "text",
+      "fore": "Узвик је реч којом изражавамо осећање или поздрављамо некога.",
+      "efter": "Узвик је реч којом изражавамо осећање или некога дозивамо.",
+      "skal": "ЗДРАВО räknas som hälsning, inte som typiskt utropsord."
+    },
+    {
+      "id": "ruta:interjection",
+      "falt": "exempel",
+      "fore": [
+        "Јао!",
+        "Ах!",
+        "Ура!",
+        "Здраво!"
+      ],
+      "efter": [
+        "Јао!",
+        "Ах!",
+        "Ура!",
+        "Хеј!"
+      ],
+      "skal": "ЗДРАВО räknas som hälsning, inte som typiskt utropsord."
+    },
+    {
+      "id": "ruta:particle",
+      "falt": "knep",
+      "fore": "Упореди реченице. „Ли” помаже да поставиш питање, а „не” нешто одриче.",
+      "efter": "Упореди реченице. „Ли“ помаже да поставиш питање, а „не“ нешто одриче.",
+      "skal": "Samma slags citattecken överallt."
+    },
+    {
+      "id": "ruta:tempus",
+      "falt": "knep",
+      "fore": "Упореди „играм се”, „играо сам се” и „играћу се”.",
+      "efter": "Упореди „играм се“, „играо сам се“ и „играћу се“.",
+      "skal": "Samma slags citattecken överallt."
+    },
+    {
+      "id": "ruta:closed compound",
+      "falt": "knep",
+      "fore": "У речи „водопад” препознај делове „вод” и „пад”.",
+      "efter": "У речи „водопад“ препознај делове „вод“ и „пад“.",
+      "skal": "Samma slags citattecken överallt."
+    }
+  ],
+  "underkanda": [
+    {
+      "id": "ruta:determiner",
+      "sr": {
+        "rubrik": "Речи које ближе одређују именицу",
+        "text": "Неке речи показују на шта мислиш, коме нешто припада или колико нечега има.",
+        "exempel": [
+          "ова књига",
+          "моја лопта",
+          "неке јабуке"
+        ],
+        "knep": "Питај се: која? Чија? Колико?"
+      },
+      "skal": "Serbiskan har ingen sådan ordklass. Orden räknas som pronomen. Visa inte rutan på serbiska."
+    }
+  ],
+  "fraga": [
+    "ГЛАДАН, УМОРАН, ЉУТ, ЗАВРШИО САМ och ДОБРО ДОШАО står i maskulinum. Ska flickor få ГЛАДНА, УМОРНА och så vidare?",
+    "Är ДА, ХВАЛА eller МОЖЕ, ХВАЛА det naturliga svaret när man tackar ja?"
+  ]
+}
