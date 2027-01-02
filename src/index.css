@@ -3128,3 +3128,54 @@ button.round-graphite:hover { background: #373841; color: white; }
     line-height:1;
   }
 }
+
+/* Standing tablets (owner's yes 2 January 2027): the keys fill the width. Phones are unchanged. */
+@media (pointer:coarse) and (orientation:portrait) and (min-width:700px) {
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"]:not([data-sign-tablet-layout]) [data-game-keyboard] { --word-key-scale:1; }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"]:not([data-sign-tablet-layout]) [data-game-keyboard][data-letter-size="2"] { --word-key-scale:1.08; }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"]:not([data-sign-tablet-layout]) [data-game-keyboard][data-letter-size="3"] { --word-key-scale:1.16; }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"]:not([data-sign-tablet-layout]) [data-game-keyboard][data-letter-size="4"] { --word-key-scale:1.24; }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"]:not([data-sign-tablet-layout]) [data-game-keyboard][data-letter-size="5"] { --word-key-scale:1.32; }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"]:not([data-sign-tablet-layout]) [data-game-keyboard] div:has(> [data-testid="letter-row"][style]) {
+    width:min(92vw,100%) !important; max-width:min(92vw,100%) !important;
+  }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"]:not([data-sign-tablet-layout]) [data-game-keyboard] [data-testid="letter-row"][style] > div > button:first-child {
+    height:auto;
+    min-height:calc(clamp(74px,8vh,96px) * var(--word-key-scale)) !important;
+    font-size:calc(clamp(40px,5.4vw,52px) * var(--word-key-scale)) !important;
+    line-height:1;
+  }
+}
+/* Standing tablets: zoom the clue, flower and word into the free height; the elastic spaces share what is left. */
+@media (pointer:coarse) and (orientation:portrait) and (min-width:700px) and (min-height:900px) {
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"][data-screen-layout="large"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout { padding-block-start:10px; }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"][data-screen-layout="large"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout > .hint-shell.hint-shell { zoom:var(--standing-clue) !important; max-width:96% !important; }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"][data-screen-layout="large"] .game-content:has([data-game-keyboard]) > .hint-flower-group.text-word-layout .flower-row { zoom:var(--standing-flower); }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"][data-screen-layout="large"] .game-content:has([data-game-keyboard]) > [data-testid="flower-word-class"] { zoom:1.2; }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"][data-screen-layout="large"] .game-area > .answer-and-mistakes { zoom:var(--standing-word); }
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"][data-screen-layout="large"] { --standing-clue:1.1; --standing-flower:1.05; --standing-word:1.1; }
+}
+@media (pointer:coarse) and (orientation:portrait) and (min-width:800px) and (min-height:1120px) {
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"][data-screen-layout="large"] { --standing-clue:1.2; --standing-flower:1.3; --standing-word:1.2; }
+}
+@media (pointer:coarse) and (orientation:portrait) and (min-width:1000px) and (min-height:1200px) {
+  .word-game-shell[data-game-mode="word"][data-size-mode="auto"][data-screen-layout="large"] { --standing-clue:1.5; --standing-flower:1.9; --standing-word:1.3; }
+}
+
+/* Språklekar on standing tablets: the same order, first zoom, then equal space between the rows. */
+@media (pointer:coarse) and (orientation:portrait) and (min-width:700px) and (min-height:900px) {
+  .word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"] .sound-play-task { text-wrap:balance; }
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"][data-screen-layout="large"] { --standing-sound-flower:.72; --standing-count-flower:1.25; --standing-count-row:1.45; --standing-count-task:1.35; --standing-count-answer:1.2; }
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"][data-screen-layout="large"] .game-content > [data-sound-play][data-answer-kind="pictures"] .sound-play-flower { zoom:var(--standing-sound-flower); }
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"][data-screen-layout="large"] .game-content > [data-sound-play]:has(.sound-play-count-row) .sound-play-flower { zoom:var(--standing-count-flower); }
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"][data-screen-layout="large"] .game-content > [data-sound-play]:has(.sound-play-count-row) > .sound-play-compact-actions { zoom:var(--standing-count-row); }
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"][data-screen-layout="large"] .game-content > [data-sound-play]:has(.sound-play-count-row) > .sound-play-task { zoom:var(--standing-count-task); }
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"][data-screen-layout="large"] .game-content > [data-sound-play]:has(.sound-play-count-row) > .sound-play-answer-area { zoom:var(--standing-count-answer); }
+}
+@media (pointer:coarse) and (orientation:portrait) and (min-width:800px) and (min-height:1120px) {
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"][data-screen-layout="large"] { --standing-sound-flower:1.05; --standing-count-flower:1.6; --standing-count-row:1.6; --standing-count-task:1.35; --standing-count-answer:1.35; }
+}
+@media (pointer:coarse) and (orientation:portrait) and (min-width:1000px) and (min-height:1200px) {
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"][data-screen-layout="large"] { --standing-sound-flower:1.5; --standing-count-flower:2; --standing-count-row:2; --standing-count-task:1.7; --standing-count-answer:1.65; }
+  .word-game-shell.word-game-shell.word-game-shell[data-game-mode="sound"][data-size-mode="auto"][data-screen-layout="large"] .game-content > [data-sound-play][data-answer-kind="pictures"] .sound-play-picture-replay { zoom:1.25; }
+}
