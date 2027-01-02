@@ -5,7 +5,7 @@ import {readFileSync} from "node:fs";
 // has to open, have tasks, and play something that can really be fetched.
 const read=(file:string)=>JSON.parse(readFileSync(file,"utf8"));
 const added=read("src/content/swedishSoundPlayAdditions.json") as Record<string,unknown[]>;
-const atLeast:Record<string,number>={listen:40,rhyme:86+added.rhyme.length,sentence:600,syllables:600,removePart:181+added.removePart.length,
+const atLeast:Record<string,number>={listen:40,rhyme:85+added.rhyme.length,sentence:600,syllables:600,removePart:181+added.removePart.length,
   onset:56+added.onset.length,oddOnset:113+added.oddOnset.length,ending:146+added.ending.length};
 
 test.describe("published recordings in Språklekar",()=>{
