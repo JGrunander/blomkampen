@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 28,
-    "rattadeFalt": 37,
+    "rattadeRader": 32,
+    "rattadeFalt": 42,
     "underkanda": 0,
     "r2Rattelser": 11
   },
@@ -101,9 +101,9 @@
         "godkanda": [
           "PAGE WEB"
         ],
-        "hint": "Textes et images sur internet que tu ouvres avec une adresse.",
+        "hint": "Elle s'affiche à l'écran quand tu ouvres une adresse sur internet.",
         "vagueHint": "Tu peux y lire et cliquer sur des liens pour aller ailleurs.",
-        "status": "ny"
+        "status": "andrad"
       }
     },
     {
@@ -512,7 +512,7 @@
         "godkanda": [
           "BOXE"
         ],
-        "hint": "Sport où deux personnes s'affrontent avec des gants rembourrés dans un ring.",
+        "hint": "Sport où deux personnes se battent avec de gros gants sur un ring.",
         "vagueHint": "Quand la cloche sonne, les participants quittent leur coin.",
         "status": "andrad"
       }
@@ -530,7 +530,7 @@
           "SURF"
         ],
         "hint": "Sport où l'on glisse sur les vagues debout sur une planche.",
-        "vagueHint": "Tu attends la bonne vague avant de te mettre debout.",
+        "vagueHint": "Tu rames sur le ventre vers le large, puis tu reviens à toute vitesse.",
         "status": "andrad"
       }
     },
@@ -682,7 +682,7 @@
         "godkanda": [
           "TIR À L'ARC"
         ],
-        "hint": "Sport de précision où l'on vise une cible avec des flèches.",
+        "hint": "Il faut viser une cible et lancer des flèches.",
         "vagueHint": "Robin des Bois était le champion de ce sport.",
         "status": "andrad"
       }
@@ -700,7 +700,7 @@
           "CROSSE"
         ],
         "hint": "Sport où l'on transporte une balle dans un petit filet au bout d'un bâton.",
-        "vagueHint": "Ton équipe essaie de marquer en lançant la balle dans le but.",
+        "vagueHint": "Sur le terrain, on dirait que les joueurs chassent des papillons.",
         "status": "andrad"
       }
     }
@@ -1006,6 +1006,46 @@
       "fore": "Plus la flèche arrive près du centre, plus tu gagnes de points.",
       "efter": "Robin des Bois était le champion de ce sport.",
       "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0484",
+      "ord": "surf",
+      "falt": "vagueHint",
+      "fore": "Tu attends la bonne vague avant de te mettre debout.",
+      "efter": "Tu rames sur le ventre vers le large, puis tu reviens à toute vitesse.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.extra.archery",
+      "ord": "tir à l'arc",
+      "falt": "hint",
+      "fore": "Sport de précision où l'on vise une cible avec des flèches.",
+      "efter": "Il faut viser une cible et lancer des flèches.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "school.technology.web-page",
+      "ord": "page web",
+      "falt": "hint",
+      "fore": "Textes et images sur internet que tu ouvres avec une adresse.",
+      "efter": "Elle s'affiche à l'écran quand tu ouvres une adresse sur internet.",
+      "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
+    },
+    {
+      "conceptId": "legacy.sv.0483",
+      "ord": "boxe",
+      "falt": "hint",
+      "fore": "Sport où deux personnes s'affrontent avec des gants rembourrés dans un ring.",
+      "efter": "Sport où deux personnes se battent avec de gros gants sur un ring.",
+      "skal": "Blindtest: ord som ett barn på 7–9 år inte kan."
+    },
+    {
+      "conceptId": "shared.extra.lacrosse",
+      "ord": "crosse",
+      "falt": "vagueHint",
+      "fore": "Ton équipe essaie de marquer en lançant la balle dans le but.",
+      "efter": "Sur le terrain, on dirait que les joueurs chassent des papillons.",
+      "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
     }
   ],
   "underkanda": [],

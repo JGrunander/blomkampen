@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 38,
-    "rattadeRader": 19,
-    "rattadeFalt": 28,
+    "rattadeRader": 20,
+    "rattadeFalt": 30,
     "underkanda": 2,
     "r2Rattelser": 9
   },
@@ -154,8 +154,8 @@
           "NAPPE"
         ],
         "hint": "Grand tissu que tu étales sur la table.",
-        "vagueHint": "À la fête, elle protège la table si quelqu'un renverse son verre.",
-        "status": "ny"
+        "vagueHint": "Le jour de la fête, attention de ne pas la tacher avec la sauce.",
+        "status": "andrad"
       }
     },
     {
@@ -324,8 +324,8 @@
           "INTERPHONE"
         ],
         "hint": "Appareil à l'entrée pour parler à quelqu'un qui est à l'intérieur.",
-        "vagueHint": "Tu dis ton nom dehors et quelqu'un te répond depuis chez lui.",
-        "status": "ny"
+        "vagueHint": "Ça sonne en bas, et tu demandes : « Qui est là ? »",
+        "status": "andrad"
       }
     },
     {
@@ -893,6 +893,22 @@
       "fore": "Tu peux sourire quand un souhait se réalise.",
       "efter": "Elle te fait sauter partout quand ton rêve se réalise.",
       "skal": "Pekade på ett leende. Nu pekar den på känslan."
+    },
+    {
+      "conceptId": "ordinary.common.home-entrance-two-way-intercom",
+      "ord": "interphone",
+      "falt": "vagueHint",
+      "fore": "Tu dis ton nom dehors et quelqu'un te répond depuis chez lui.",
+      "efter": "Ça sonne en bas, et tu demandes : « Qui est là ? »",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.05",
+      "ord": "nappe",
+      "falt": "vagueHint",
+      "fore": "À la fête, elle protège la table si quelqu'un renverse son verre.",
+      "efter": "Le jour de la fête, attention de ne pas la tacher avec la sauce.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
     }
   ],
   "underkanda": [

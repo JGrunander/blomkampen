@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 26,
-    "rattadeFalt": 32,
+    "rattadeRader": 30,
+    "rattadeFalt": 38,
     "underkanda": 0,
     "r2Rattelser": 9
   },
@@ -68,8 +68,8 @@
           "DESSIN"
         ],
         "hint": "Image faite avec des traits, au crayon par exemple.",
-        "vagueHint": "Tu peux le mettre sur le réfrigérateur après avoir rangé tes crayons.",
-        "status": "behall"
+        "vagueHint": "Tu l'offres à ta grand-mère, et elle l'accroche sur le réfrigérateur.",
+        "status": "andrad"
       }
     },
     {
@@ -238,7 +238,7 @@
           "DICTÉE"
         ],
         "hint": "Exercice où tu écris ce que quelqu'un lit à voix haute.",
-        "vagueHint": "La voix s'arrête, et tout le monde réfléchit à l'orthographe.",
+        "vagueHint": "On écoute bien, puis on compte ses fautes.",
         "status": "andrad"
       }
     },
@@ -306,8 +306,8 @@
           "COMPAS"
         ],
         "hint": "Instrument à deux branches utilisé pour tracer des cercles.",
-        "vagueHint": "Une pointe reste fixe pendant que l'autre trace une ligne ronde.",
-        "status": "behall"
+        "vagueHint": "La pointe reste au milieu pendant que le crayon tourne autour.",
+        "status": "andrad"
       }
     },
     {
@@ -357,7 +357,7 @@
           "CRAYONS DE CIRE"
         ],
         "hint": "Bâtonnets colorés pour dessiner, que tu n'as pas besoin de tailler.",
-        "vagueHint": "Même un petit morceau cassé peut colorier tout le ciel de ton dessin.",
+        "vagueHint": "Même cassés, ils servent encore à colorier tout le ciel.",
         "status": "andrad"
       }
     },
@@ -424,9 +424,9 @@
         "godkanda": [
           "QUIZ"
         ],
-        "hint": "Petite série de questions pour vérifier ce que tu as appris.",
-        "vagueHint": "Au bout de quelques minutes, tu rends tes réponses et le cours continue.",
-        "status": "behall"
+        "hint": "Jeu où il faut trouver les bonnes réponses aux questions.",
+        "vagueHint": "La maîtresse lit, et la première équipe qui lève la main peut gagner.",
+        "status": "andrad"
       }
     },
     {
@@ -958,6 +958,54 @@
       "fore": "Ton ami peut voir ton visage même s'il est loin, devant son écran.",
       "efter": "Grâce à elle, ta grand-mère te voit depuis chez elle.",
       "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared.school.short-test.sv",
+      "ord": "quiz",
+      "falt": "hint",
+      "fore": "Petite série de questions pour vérifier ce que tu as appris.",
+      "efter": "Jeu où il faut trouver les bonnes réponses aux questions.",
+      "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
+    },
+    {
+      "conceptId": "shared.school.short-test.sv",
+      "ord": "quiz",
+      "falt": "vagueHint",
+      "fore": "Au bout de quelques minutes, tu rends tes réponses et le cours continue.",
+      "efter": "La maîtresse lit, et la première équipe qui lève la main peut gagner.",
+      "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
+    },
+    {
+      "conceptId": "legacy.sv.0290",
+      "ord": "dictée",
+      "falt": "vagueHint",
+      "fore": "La voix s'arrête, et tout le monde réfléchit à l'orthographe.",
+      "efter": "On écoute bien, puis on compte ses fautes.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0294",
+      "ord": "compas",
+      "falt": "vagueHint",
+      "fore": "Une pointe reste fixe pendant que l'autre trace une ligne ronde.",
+      "efter": "La pointe reste au milieu pendant que le crayon tourne autour.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0280",
+      "ord": "dessin",
+      "falt": "vagueHint",
+      "fore": "Tu peux le mettre sur le réfrigérateur après avoir rangé tes crayons.",
+      "efter": "Tu l'offres à ta grand-mère, et elle l'accroche sur le réfrigérateur.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.school.wax-crayons.sv",
+      "ord": "crayons de cire",
+      "falt": "vagueHint",
+      "fore": "Même un petit morceau cassé peut colorier tout le ciel de ton dessin.",
+      "efter": "Même cassés, ils servent encore à colorier tout le ciel.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

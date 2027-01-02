@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 23,
-    "rattadeFalt": 28,
+    "rattadeRader": 28,
+    "rattadeFalt": 33,
     "underkanda": 0,
     "r2Rattelser": 9
   },
@@ -170,8 +170,8 @@
           "COUDRE"
         ],
         "hint": "Assembler du tissu avec une aiguille et du fil.",
-        "vagueHint": "Tu fais passer le fil dans le tissu pour fermer le trou.",
-        "status": "ny"
+        "vagueHint": "Grand-mère le fait quand il manque un bouton à ma chemise.",
+        "status": "andrad"
       }
     },
     {
@@ -187,8 +187,8 @@
           "DÉCHIRER"
         ],
         "hint": "Mettre quelque chose en morceaux en tirant dessus avec les mains.",
-        "vagueHint": "Le vieux papier finit en plusieurs morceaux, sans ciseaux.",
-        "status": "ny"
+        "vagueHint": "Ouvre le papier cadeau sans ciseaux !",
+        "status": "andrad"
       }
     },
     {
@@ -306,7 +306,7 @@
           "CUISINE"
         ],
         "hint": "Pièce où l'on prépare les repas.",
-        "vagueHint": "Ça sent bon ici quand le repas chauffe dans les casseroles.",
+        "vagueHint": "Ça sent bon ici quand la soupe chauffe dans la casserole.",
         "status": "andrad"
       }
     },
@@ -425,7 +425,7 @@
           "SOL"
         ],
         "hint": "Ce sur quoi tu marches dans une pièce.",
-        "vagueHint": "Si tu lâches un crayon dans une pièce, il tombe généralement ici.",
+        "vagueHint": "Si tu lâches ta tartine, elle tombe là.",
         "status": "andrad"
       }
     },
@@ -510,7 +510,7 @@
           "ARMOIRE"
         ],
         "hint": "Grand meuble avec des portes où tu ranges tes vêtements.",
-        "vagueHint": "Derrière ses portes, des chemises peuvent être suspendues à des cintres.",
+        "vagueHint": "Pour jouer à cache-cache, tu te glisses entre les manteaux.",
         "status": "andrad"
       }
     },
@@ -926,6 +926,46 @@
       "fore": "Dehors, tu poses ta chaise sur les planches.",
       "efter": "En été, tu y marches pieds nus, mais attention aux échardes !",
       "skal": "\"Planches\" stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.home.kitchen",
+      "ord": "cuisine",
+      "falt": "vagueHint",
+      "fore": "Ça sent bon ici quand le repas chauffe dans les casseroles.",
+      "efter": "Ça sent bon ici quand la soupe chauffe dans la casserole.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.verb.sew",
+      "ord": "coudre",
+      "falt": "vagueHint",
+      "fore": "Tu fais passer le fil dans le tissu pour fermer le trou.",
+      "efter": "Grand-mère le fait quand il manque un bouton à ma chemise.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.home.wardrobe",
+      "ord": "armoire",
+      "falt": "vagueHint",
+      "fore": "Derrière ses portes, des chemises peuvent être suspendues à des cintres.",
+      "efter": "Pour jouer à cache-cache, tu te glisses entre les manteaux.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.home.floor",
+      "ord": "sol",
+      "falt": "vagueHint",
+      "fore": "Si tu lâches un crayon dans une pièce, il tombe généralement ici.",
+      "efter": "Si tu lâches ta tartine, elle tombe là.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.verb.tear",
+      "ord": "déchirer",
+      "falt": "vagueHint",
+      "fore": "Le vieux papier finit en plusieurs morceaux, sans ciseaux.",
+      "efter": "Ouvre le papier cadeau sans ciseaux !",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

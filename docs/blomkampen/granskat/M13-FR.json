@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 22,
-    "rattadeFalt": 25,
+    "rattadeRader": 23,
+    "rattadeFalt": 27,
     "underkanda": 0,
     "r2Rattelser": 6
   },
@@ -683,7 +683,7 @@
         "godkanda": [
           "LEÇON"
         ],
-        "hint": "Moment à l'école où tu apprends une matière avec le professeur.",
+        "hint": "Celle de lecture ou de maths t'apprend quelque chose de nouveau.",
         "vagueHint": "Elle se termine quand la cloche sonne pour la récréation.",
         "status": "andrad"
       }
@@ -701,8 +701,8 @@
           "CHIFFRE"
         ],
         "hint": "Un seul signe, comme 0 ou 7, utilisé pour écrire les nombres.",
-        "vagueHint": "Il faut deux de ces signes pour écrire dix.",
-        "status": "behall"
+        "vagueHint": "Il en faut deux pour écrire dix.",
+        "status": "andrad"
       }
     }
   ],
@@ -906,6 +906,22 @@
       "fore": "Tu regardes ton emploi du temps pour savoir quand commencent les maths.",
       "efter": "Elle se termine quand la cloche sonne pour la récréation.",
       "skal": "Pekade på klockslaget, inte på lektionen."
+    },
+    {
+      "conceptId": "subject.school.lesson",
+      "ord": "leçon",
+      "falt": "hint",
+      "fore": "Moment à l'école où tu apprends une matière avec le professeur.",
+      "efter": "Celle de lecture ou de maths t'apprend quelque chose de nouveau.",
+      "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
+    },
+    {
+      "conceptId": "legacy.sv.0277",
+      "ord": "chiffre",
+      "falt": "vagueHint",
+      "fore": "Il faut deux de ces signes pour écrire dix.",
+      "efter": "Il en faut deux pour écrire dix.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

@@ -16,7 +16,7 @@
     "rader": 40,
     "godkanda": 40,
     "rattadeRader": 20,
-    "rattadeFalt": 29,
+    "rattadeFalt": 33,
     "underkanda": 0,
     "r2Rattelser": 11
   },
@@ -342,7 +342,7 @@
           "JOURNALISTE"
         ],
         "hint": "Personne qui apprend ce qui s'est passé et raconte les nouvelles.",
-        "vagueHint": "Si deux personnes ne disent pas la même chose, elle cherche la vérité.",
+        "vagueHint": "Un micro à la main, cette personne pose des questions au maire.",
         "status": "andrad"
       }
     },
@@ -410,7 +410,7 @@
           "DIPLOMATE"
         ],
         "hint": "Personne qui parle au nom de son pays avec d'autres pays.",
-        "vagueHint": "Elle aide à faire la paix quand deux pays se disputent.",
+        "vagueHint": "Cette personne aide à faire la paix sans armes, en discutant.",
         "status": "andrad"
       }
     },
@@ -458,7 +458,8 @@
         "ord": "programmeur",
         "artikel": "le",
         "godkanda": [
-          "PROGRAMMEUR"
+          "PROGRAMMEUR",
+          "DÉVELOPPEUR"
         ],
         "hint": "Personne qui écrit du code pour les ordinateurs et les applis.",
         "vagueHint": "Si un bouton du jeu ne marche pas, cette personne trouve l'erreur.",
@@ -478,7 +479,7 @@
           "JARDINIER"
         ],
         "hint": "Personne qui s'occupe des fleurs, des buissons et des autres plantes.",
-        "vagueHint": "Elle arrose, taille et arrache les mauvaises herbes.",
+        "vagueHint": "Il pousse sa brouette et arrache les mauvaises herbes du parc.",
         "status": "andrad"
       }
     },
@@ -946,6 +947,43 @@
       "fore": "Combien de nez a normalement une personne ?",
       "efter": "Combien de nez as-tu ?",
       "skal": "\"Une\" stod i ledtråden och är en form av svaret un."
+    },
+    {
+      "conceptId": "shared.expression.gardener",
+      "ord": "jardinier",
+      "falt": "vagueHint",
+      "fore": "Elle arrose, taille et arrache les mauvaises herbes.",
+      "efter": "Il pousse sa brouette et arrache les mauvaises herbes du parc.",
+      "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
+    },
+    {
+      "conceptId": "subject.job.diplomat",
+      "ord": "diplomate",
+      "falt": "vagueHint",
+      "fore": "Elle aide à faire la paix quand deux pays se disputent.",
+      "efter": "Cette personne aide à faire la paix sans armes, en discutant.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.job.programmer",
+      "ord": "programmeur",
+      "falt": "godkanda",
+      "fore": [
+        "PROGRAMMEUR"
+      ],
+      "efter": [
+        "PROGRAMMEUR",
+        "DÉVELOPPEUR"
+      ],
+      "skal": "Blindtest: développeur betyder samma sak och har lika många bokstäver."
+    },
+    {
+      "conceptId": "subject.job.journalist",
+      "ord": "journaliste",
+      "falt": "vagueHint",
+      "fore": "Si deux personnes ne disent pas la même chose, elle cherche la vérité.",
+      "efter": "Un micro à la main, cette personne pose des questions au maire.",
+      "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
     }
   ],
   "underkanda": [],

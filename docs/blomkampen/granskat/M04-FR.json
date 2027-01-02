@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 15,
-    "rattadeFalt": 17,
+    "rattadeRader": 20,
+    "rattadeFalt": 25,
     "underkanda": 0,
     "r2Rattelser": 13
   },
@@ -119,8 +119,8 @@
           "CERISE"
         ],
         "hint": "Petit fruit rouge à noyau, porté par une longue queue.",
-        "vagueHint": "Deux fruits réunis par leurs queues peuvent ressembler à une paire de boucles d'oreilles.",
-        "status": "behall"
+        "vagueHint": "On en accroche deux sur les oreilles pour faire des boucles.",
+        "status": "andrad"
       }
     },
     {
@@ -170,7 +170,7 @@
           "MELON"
         ],
         "hint": "Fruit rond à chair sucrée et juteuse, avec beaucoup de graines au milieu.",
-        "vagueHint": "On le coupe en deux et on retire les graines à la cuillère.",
+        "vagueHint": "En été, on le coupe en tranches et on laisse la peau.",
         "status": "andrad"
       }
     },
@@ -289,7 +289,7 @@
           "SALADE DE FRUITS"
         ],
         "hint": "Morceaux de pomme, poire et banane mélangés dans un bol.",
-        "vagueHint": "Au dessert, chacun reçoit un bol avec des morceaux sucrés de plusieurs couleurs.",
+        "vagueHint": "Au dessert, chacun en reçoit un bol sucré de plusieurs couleurs.",
         "status": "andrad"
       }
     },
@@ -425,8 +425,8 @@
           "BOUILLIE"
         ],
         "hint": "Plat mou et chaud fait de céréales cuites dans de l'eau ou du lait.",
-        "vagueHint": "Au petit déjeuner, on la mange chaude, parfois avec de la cannelle.",
-        "status": "ny"
+        "vagueHint": "Boucle d'Or a goûté celle des trois ours avec une cuillère.",
+        "status": "andrad"
       }
     },
     {
@@ -476,8 +476,8 @@
           "MAÏS"
         ],
         "hint": "Plante dont les grains jaunes poussent en rangées sur un épi.",
-        "vagueHint": "On peut griller l'épi entier et manger les grains avec du beurre.",
-        "status": "ny"
+        "vagueHint": "Quand ça éclate dans la casserole, on obtient du pop-corn.",
+        "status": "andrad"
       }
     },
     {
@@ -527,8 +527,8 @@
           "PRUNE"
         ],
         "hint": "Petit fruit souvent violet avec un noyau dur au milieu.",
-        "vagueHint": "Quand tu as mangé la chair sous la peau violette, il reste un noyau.",
-        "status": "ny"
+        "vagueHint": "Séchée, elle devient noire, ridée et très sucrée.",
+        "status": "andrad"
       }
     },
     {
@@ -561,7 +561,7 @@
           "PROTECTION SOLAIRE"
         ],
         "hint": "Ombre, chapeau et crème qui aident à empêcher la peau de rougir dehors.",
-        "vagueHint": "À la plage, la famille met des chapeaux et s'installe à l'ombre.",
+        "vagueHint": "Avant la plage, on n'oublie pas le tube dans le sac.",
         "status": "andrad"
       }
     },
@@ -578,7 +578,7 @@
           "IMMOBILIER"
         ],
         "hint": "Maisons et terrains que l'on peut acheter, vendre ou louer.",
-        "vagueHint": "Même quand les meubles déménagent, la maison et son terrain restent sur place.",
+        "vagueHint": "L'agence montre des photos d'appartements dans sa vitrine.",
         "status": "andrad"
       }
     },
@@ -838,6 +838,70 @@
       "fore": "La fleur sur la table n’a jamais besoin d’eau, mais quelqu’un a dû la fabriquer.",
       "efter": "La fleur sur la table n'a jamais besoin d'eau, car elle est en plastique.",
       "skal": "Den gamla upprepade \"fabriquer\" från den lätta ledtråden."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.51",
+      "ord": "bouillie",
+      "falt": "vagueHint",
+      "fore": "Au petit déjeuner, on la mange chaude, parfois avec de la cannelle.",
+      "efter": "Boucle d'Or a goûté celle des trois ours avec une cuillère.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.54",
+      "ord": "maïs",
+      "falt": "vagueHint",
+      "fore": "On peut griller l'épi entier et manger les grains avec du beurre.",
+      "efter": "Quand ça éclate dans la casserole, on obtient du pop-corn.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.expression.real-estate",
+      "ord": "immobilier",
+      "falt": "vagueHint",
+      "fore": "Même quand les meubles déménagent, la maison et son terrain restent sur place.",
+      "efter": "L'agence montre des photos d'appartements dans sa vitrine.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "ordinary.food.plum-fruit",
+      "ord": "prune",
+      "falt": "vagueHint",
+      "fore": "Quand tu as mangé la chair sous la peau violette, il reste un noyau.",
+      "efter": "Séchée, elle devient noire, ridée et très sucrée.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.expression.sun-protection",
+      "ord": "protection solaire",
+      "falt": "vagueHint",
+      "fore": "À la plage, la famille met des chapeaux et s'installe à l'ombre.",
+      "efter": "Avant la plage, on n'oublie pas le tube dans le sac.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0135",
+      "ord": "cerise",
+      "falt": "vagueHint",
+      "fore": "Deux fruits réunis par leurs queues peuvent ressembler à une paire de boucles d'oreilles.",
+      "efter": "On en accroche deux sur les oreilles pour faire des boucles.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.expression.fruit-salad",
+      "ord": "salade de fruits",
+      "falt": "vagueHint",
+      "fore": "Au dessert, chacun reçoit un bol avec des morceaux sucrés de plusieurs couleurs.",
+      "efter": "Au dessert, chacun en reçoit un bol sucré de plusieurs couleurs.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0138",
+      "ord": "melon",
+      "falt": "vagueHint",
+      "fore": "On le coupe en deux et on retire les graines à la cuillère.",
+      "efter": "En été, on le coupe en tranches et on laisse la peau.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

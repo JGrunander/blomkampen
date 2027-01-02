@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 39,
-    "rattadeRader": 15,
-    "rattadeFalt": 18,
+    "rattadeRader": 19,
+    "rattadeFalt": 22,
     "underkanda": 1,
     "r2Rattelser": 13
   },
@@ -136,8 +136,8 @@
           "ŒUF"
         ],
         "hint": "Ce que pond une poule, avec une coquille, un jaune et un blanc.",
-        "vagueHint": "On peut le cuire dans sa coquille ou le casser dans une poêle.",
-        "status": "behall"
+        "vagueHint": "On le casse au bord de la poêle.",
+        "status": "andrad"
       }
     },
     {
@@ -526,9 +526,9 @@
         "godkanda": [
           "CONCOMBRE"
         ],
-        "hint": "Long légume vert à chair fraîche et croquante.",
+        "hint": "Long légume vert, frais et croquant.",
         "vagueHint": "On le coupe souvent en fines rondelles vertes pour une salade ou un sandwich.",
-        "status": "behall"
+        "status": "andrad"
       }
     },
     {
@@ -544,8 +544,8 @@
           "TOMATE"
         ],
         "hint": "Fruit souvent rouge utilisé dans les salades et les sauces.",
-        "vagueHint": "On peut le cuire pour préparer une sauce rouge pour les pâtes.",
-        "status": "behall"
+        "vagueHint": "On la trouve sur presque toutes les pizzas.",
+        "status": "andrad"
       }
     },
     {
@@ -561,7 +561,7 @@
           "BROCOLI"
         ],
         "hint": "Légume vert avec une tige épaisse et plein de petits bouquets verts.",
-        "vagueHint": "Dans l'assiette, les morceaux ressemblent à de petits arbres verts.",
+        "vagueHint": "Dans l'assiette, on dirait un arbre en miniature.",
         "status": "andrad"
       }
     },
@@ -829,6 +829,38 @@
       "fore": "L’enfant tient un grand triangle et essuie le jus sucré sur son menton.",
       "efter": "L'enfant tient un grand triangle et essuie le jus sucré sur son menton.",
       "skal": "Samma apostrof som i resten av texterna."
+    },
+    {
+      "conceptId": "legacy.sv.0119",
+      "ord": "concombre",
+      "falt": "hint",
+      "fore": "Long légume vert à chair fraîche et croquante.",
+      "efter": "Long légume vert, frais et croquant.",
+      "skal": "Blindtest: ord som ett barn på 7–9 år inte kan."
+    },
+    {
+      "conceptId": "legacy.sv.0121",
+      "ord": "brocoli",
+      "falt": "vagueHint",
+      "fore": "Dans l'assiette, les morceaux ressemblent à de petits arbres verts.",
+      "efter": "Dans l'assiette, on dirait un arbre en miniature.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0120",
+      "ord": "tomate",
+      "falt": "vagueHint",
+      "fore": "On peut le cuire pour préparer une sauce rouge pour les pâtes.",
+      "efter": "On la trouve sur presque toutes les pizzas.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "core.egg",
+      "ord": "œuf",
+      "falt": "vagueHint",
+      "fore": "On peut le cuire dans sa coquille ou le casser dans une poêle.",
+      "efter": "On le casse au bord de la poêle.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
     }
   ],
   "underkanda": [

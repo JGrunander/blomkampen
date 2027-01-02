@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 10,
-    "rattadeFalt": 13,
+    "rattadeRader": 16,
+    "rattadeFalt": 19,
     "underkanda": 0,
     "r2Rattelser": 10
   },
@@ -119,7 +119,7 @@
           "VACHE"
         ],
         "hint": "Animal de ferme qui fait meuh et donne du lait.",
-        "vagueHint": "À la ferme, un veau suit sa mère dans le pré.",
+        "vagueHint": "Dans le pré, un veau suit sa mère.",
         "status": "andrad"
       }
     },
@@ -136,7 +136,7 @@
           "COCHON"
         ],
         "hint": "Animal de ferme au museau aplati qui grogne.",
-        "vagueHint": "Il cherche à manger avec son museau dans la terre et la boue.",
+        "vagueHint": "Il adore se rouler dans la boue.",
         "status": "andrad"
       }
     },
@@ -153,7 +153,7 @@
           "MOUTON"
         ],
         "hint": "Animal de ferme qui bêle et porte une épaisse laine.",
-        "vagueHint": "On le tond pour faire de la laine et tricoter des pulls chauds.",
+        "vagueHint": "Après la tonte, on peut tricoter un pull bien chaud.",
         "status": "andrad"
       }
     },
@@ -340,7 +340,7 @@
           "ZÈBRE"
         ],
         "hint": "Animal d'Afrique qui ressemble à un cheval avec des rayures noires et blanches.",
-        "vagueHint": "Il vit en groupe dans les grandes plaines d'Afrique.",
+        "vagueHint": "Dans la savane, il s'enfuit quand le lion arrive.",
         "status": "andrad"
       }
     },
@@ -357,7 +357,7 @@
           "SINGE"
         ],
         "hint": "Animal qui se sert de ses mains pour grimper aux arbres.",
-        "vagueHint": "Il peut éplucher une banane perché dans un arbre.",
+        "vagueHint": "Au zoo, il fait des grimaces et épluche sa banane.",
         "status": "andrad"
       }
     },
@@ -407,7 +407,7 @@
         "godkanda": [
           "OIE"
         ],
-        "hint": "Grand oiseau qui nage, au long cou, parfois élevé à la ferme.",
+        "hint": "Grand oiseau au long cou qui nage et vit souvent à la ferme.",
         "vagueHint": "Elle peut siffler si tu t'approches trop dans la cour.",
         "status": "andrad"
       }
@@ -806,6 +806,54 @@
       "fore": "Il remue la queue dès que l’on sort la laisse.",
       "efter": "Il remue la queue dès que l'on sort la laisse.",
       "skal": "Samma apostrof som i resten av texterna."
+    },
+    {
+      "conceptId": "core.pig",
+      "ord": "cochon",
+      "falt": "vagueHint",
+      "fore": "Il cherche à manger avec son museau dans la terre et la boue.",
+      "efter": "Il adore se rouler dans la boue.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.monkey",
+      "ord": "singe",
+      "falt": "vagueHint",
+      "fore": "Il peut éplucher une banane perché dans un arbre.",
+      "efter": "Au zoo, il fait des grimaces et épluche sa banane.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "core.cow",
+      "ord": "vache",
+      "falt": "vagueHint",
+      "fore": "À la ferme, un veau suit sa mère dans le pré.",
+      "efter": "Dans le pré, un veau suit sa mère.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.zebra",
+      "ord": "zèbre",
+      "falt": "vagueHint",
+      "fore": "Il vit en groupe dans les grandes plaines d'Afrique.",
+      "efter": "Dans la savane, il s'enfuit quand le lion arrive.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.goose",
+      "ord": "oie",
+      "falt": "hint",
+      "fore": "Grand oiseau qui nage, au long cou, parfois élevé à la ferme.",
+      "efter": "Grand oiseau au long cou qui nage et vit souvent à la ferme.",
+      "skal": "Blindtest: ord som ett barn på 7–9 år inte kan."
+    },
+    {
+      "conceptId": "core.sheep",
+      "ord": "mouton",
+      "falt": "vagueHint",
+      "fore": "On le tond pour faire de la laine et tricoter des pulls chauds.",
+      "efter": "Après la tonte, on peut tricoter un pull bien chaud.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

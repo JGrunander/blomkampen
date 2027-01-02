@@ -15,8 +15,8 @@
   "antal": {
     "rader": 26,
     "godkanda": 26,
-    "rattadeRader": 18,
-    "rattadeFalt": 23,
+    "rattadeRader": 19,
+    "rattadeFalt": 26,
     "underkanda": 0,
     "r2Rattelser": 5
   },
@@ -135,9 +135,9 @@
         "godkanda": [
           "RACINE"
         ],
-        "hint": "Partie d'une plante qui pousse sous terre et absorbe l'eau.",
+        "hint": "Partie d'une plante qui pousse sous terre et boit l'eau.",
         "vagueHint": "Elle tient l'arbre bien accroché au sol.",
-        "status": "ny"
+        "status": "andrad"
       }
     },
     {
@@ -153,8 +153,8 @@
           "TRONC"
         ],
         "hint": "Partie épaisse de l'arbre entre les racines et les branches.",
-        "vagueHint": "L'écorce protège son extérieur comme un manteau.",
-        "status": "ny"
+        "vagueHint": "Une fois coupé, on y compte les cercles pour connaître l'âge.",
+        "status": "andrad"
       }
     },
     {
@@ -343,8 +343,8 @@
           "PROPRE"
         ],
         "hint": "Qui n'a ni saleté ni taches.",
-        "vagueHint": "Un pull qui sort de la machine à laver est comme ça.",
-        "status": "ny"
+        "vagueHint": "Tes mains doivent l'être avant de passer à table.",
+        "status": "andrad"
       }
     },
     {
@@ -651,6 +651,30 @@
       "fore": "Une règle t'aide à tracer un trait comme celui-là.",
       "efter": "Une règle t'aide à tracer un trait comme ça.",
       "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.33",
+      "ord": "racine",
+      "falt": "hint",
+      "fore": "Partie d'une plante qui pousse sous terre et absorbe l'eau.",
+      "efter": "Partie d'une plante qui pousse sous terre et boit l'eau.",
+      "skal": "Blindtest: ord som ett barn på 7–9 år inte kan."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.34",
+      "ord": "tronc",
+      "falt": "vagueHint",
+      "fore": "L'écorce protège son extérieur comme un manteau.",
+      "efter": "Une fois coupé, on y compte les cercles pour connaître l'âge.",
+      "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
+    },
+    {
+      "conceptId": "beginner.sv.adjective.clean",
+      "ord": "propre",
+      "falt": "vagueHint",
+      "fore": "Un pull qui sort de la machine à laver est comme ça.",
+      "efter": "Tes mains doivent l'être avant de passer à table.",
+      "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
     }
   ],
   "underkanda": [],

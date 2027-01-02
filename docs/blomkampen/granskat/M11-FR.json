@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 19,
-    "rattadeFalt": 23,
+    "rattadeRader": 20,
+    "rattadeFalt": 25,
     "underkanda": 0,
     "r2Rattelser": 9
   },
@@ -102,7 +102,7 @@
           "FÂCHÉ"
         ],
         "hint": "Tu ressens de la colère quand quelqu'un est injuste avec toi.",
-        "vagueHint": "Quelqu'un triche au jeu et tu fronces les sourcils.",
+        "vagueHint": "Tu croises les bras et tu claques la porte de ta chambre.",
         "status": "andrad"
       }
     },
@@ -238,7 +238,7 @@
           "JALOUX"
         ],
         "hint": "Tu te sens mal parce qu'une autre personne a ce que tu voudrais.",
-        "vagueHint": "Ta sœur reçoit un cadeau que tu voudrais avoir.",
+        "vagueHint": "Ta sœur reçoit un beau vélo et toi, tu boudes.",
         "status": "andrad"
       }
     },
@@ -886,6 +886,22 @@
       "fore": "Les wagons suivent la voie et les voyageurs attendent sur le quai.",
       "efter": "Les voyageurs l'attendent sur le quai de la gare.",
       "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared.feeling.jealous",
+      "ord": "jaloux",
+      "falt": "vagueHint",
+      "fore": "Ta sœur reçoit un cadeau que tu voudrais avoir.",
+      "efter": "Ta sœur reçoit un beau vélo et toi, tu boudes.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.feeling.angry",
+      "ord": "fâché",
+      "falt": "vagueHint",
+      "fore": "Quelqu'un triche au jeu et tu fronces les sourcils.",
+      "efter": "Tu croises les bras et tu claques la porte de ta chambre.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

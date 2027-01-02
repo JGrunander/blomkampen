@@ -14,10 +14,10 @@
   ],
   "antal": {
     "rader": 40,
-    "godkanda": 40,
-    "rattadeRader": 23,
-    "rattadeFalt": 30,
-    "underkanda": 0,
+    "godkanda": 39,
+    "rattadeRader": 24,
+    "rattadeFalt": 31,
+    "underkanda": 1,
     "r2Rattelser": 10
   },
   "godkanda": [
@@ -273,23 +273,6 @@
         ],
         "hint": "Pièce de viande cuite au four ou à la broche.",
         "vagueHint": "Le dimanche, on le coupe en tranches et on y ajoute de la sauce.",
-        "status": "andrad"
-      }
-    },
-    {
-      "conceptId": "shared.extra.ivan-day",
-      "kategori": "🎉 Högtider",
-      "niva": "hard",
-      "ordklass": "noun",
-      "fr": {
-        "entryId": "extension.fr.sr.0335",
-        "ord": "fête d'Ivanjdan",
-        "artikel": "la",
-        "godkanda": [
-          "FÊTE D'IVANJDAN"
-        ],
-        "hint": "Célébration religieuse serbe en été qui rappelle la naissance de Jean-Baptiste.",
-        "vagueHint": "En juillet, certaines familles en Serbie suspendent une couronne de fleurs à leur porte.",
         "status": "andrad"
       }
     },
@@ -646,7 +629,7 @@
           "GILET"
         ],
         "hint": "Vêtement du haut du corps sans manches.",
-        "vagueHint": "Même si tu le boutonnes, tu vois entièrement les manches de ta chemise.",
+        "vagueHint": "On le boutonne sur la chemise, et les bras restent libres.",
         "status": "andrad"
       }
     },
@@ -942,9 +925,25 @@
       "fore": "De petits boutons ferment parfois la partie du vêtement juste au-dessus des mains.",
       "efter": "On les ferme avec un petit bouton avant de mettre sa veste.",
       "skal": "Enklare och mer naturlig franska för ett barn."
+    },
+    {
+      "conceptId": "subject.clothing.waistcoat",
+      "ord": "gilet",
+      "falt": "vagueHint",
+      "fore": "Même si tu le boutonnes, tu vois entièrement les manches de ta chemise.",
+      "efter": "On le boutonne sur la chemise, et les bras restent libres.",
+      "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
     }
   ],
-  "underkanda": [],
+  "underkanda": [
+    {
+      "conceptId": "shared.extra.ivan-day",
+      "ord": "fête d'Ivanjdan",
+      "hint": "Célébration religieuse serbe en été qui rappelle la naissance de Jean-Baptiste.",
+      "vagueHint": "En juillet, certaines familles en Serbie suspendent une couronne de fleurs à leur porte.",
+      "skal": "Blindtest: serbisk högtid som barn i Frankrike inte känner till. Svaret går inte att gissa."
+    }
+  ],
   "fraga": [
     {
       "conceptId": "legacy.sv.0335",
