@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "paket": "W06",
+  "sprak": "sr-Cyrl",
+  "granskad": "2027-01-02",
+  "granskadAv": "Claude",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/W06-SR",
+      "commit": "f15c230fc4421a0faf2ca7fa074f4fbb31bec193"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/W06-SR-r2",
+      "commit": "8dad2aca60ee954a0d6f986b7104d239e786cafd"
+    }
+  ],
+  "antal": {
+    "rader": 20,
+    "godkanda": 20,
+    "rattadeRader": 10,
+    "underkanda": 0,
+    "r2Rattelser": 0
+  },
+  "godkanda": [
+    {
+      "id": "shop",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "affär",
+      "en": "shop",
+      "sr": {
+        "ord": "продавница",
+        "artikel": null,
+        "godkanda": [
+          "ПРОДАВНИЦА"
+        ],
+        "latt": "Место где можеш да купиш ствари или храну.",
+        "vag": "Изабереш производ и платиш на каси.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "market",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "marknad",
+      "en": "market",
+      "sr": {
+        "ord": "пијаца",
+        "artikel": null,
+        "godkanda": [
+          "ПИЈАЦА"
+        ],
+        "latt": "Место са много продаваца који продају робу на тезгама.",
+        "vag": "Идеш од тезге до тезге да купиш воће.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "library",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "bibliotek",
+      "en": "library",
+      "sr": {
+        "ord": "библиотека",
+        "artikel": null,
+        "godkanda": [
+          "БИБЛИОТЕКА"
+        ],
+        "latt": "Место где можеш да позајмиш књиге за читање.",
+        "vag": "Ту сви ћуте, а полице иду до плафона.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "chemist",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "apotek",
+      "en": "chemist",
+      "sr": {
+        "ord": "апотека",
+        "artikel": null,
+        "godkanda": [
+          "АПОТЕКА"
+        ],
+        "latt": "Радња где купујеш лекове и понекад фластере.",
+        "vag": "Тамо преузимаш лек који је лекар прописао.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "church",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "kyrka",
+      "en": "church",
+      "sr": {
+        "ord": "црква",
+        "artikel": null,
+        "godkanda": [
+          "ЦРКВА"
+        ],
+        "latt": "Зграда где се хришћани окупљају да се моле.",
+        "vag": "Често има звоно на торњу и клупе унутра.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "museum",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "museum",
+      "en": "museum",
+      "sr": {
+        "ord": "музеј",
+        "artikel": null,
+        "godkanda": [
+          "МУЗЕЈ"
+        ],
+        "latt": "Место где се приказују стари предмети, уметност или друге збирке.",
+        "vag": "Ту можеш да видиш мумију и кости диносауруса.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "cinema",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "bio",
+      "en": "cinema",
+      "sr": {
+        "ord": "биоскоп",
+        "artikel": null,
+        "godkanda": [
+          "БИОСКОП"
+        ],
+        "latt": "Место где се филмови приказују на великом платну.",
+        "vag": "Седиш у мраку и крцкаш кокице.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "theatre",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "teater",
+      "en": "theatre",
+      "sr": {
+        "ord": "позориште",
+        "artikel": null,
+        "godkanda": [
+          "ПОЗОРИШТЕ"
+        ],
+        "latt": "Место где глумци изводе представе на сцени.",
+        "vag": "Завеса се подигне, а публика утихне.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "swimming-pool",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "simhall",
+      "en": "swimming pool",
+      "sr": {
+        "ord": "базен",
+        "artikel": null,
+        "godkanda": [
+          "БАЗЕН",
+          "ЗАТВОРЕНИ БАЗЕН"
+        ],
+        "latt": "Место са много воде за купање и пливање.",
+        "vag": "Истушираш се, ставиш капицу и скочиш.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "restaurant",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "restaurang",
+      "en": "restaurant",
+      "sr": {
+        "ord": "ресторан",
+        "artikel": null,
+        "godkanda": [
+          "РЕСТОРАН"
+        ],
+        "latt": "Место где наручујеш храну и једеш за столом.",
+        "vag": "Читаш јеловник и неко ти доноси јело.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "cafe",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "kafé",
+      "en": "cafe",
+      "sr": {
+        "ord": "кафић",
+        "artikel": null,
+        "godkanda": [
+          "КАФИЋ"
+        ],
+        "latt": "Место где можеш да купиш ужину и напитак.",
+        "vag": "Често седиш тамо уз кифлу и топлу чоколаду.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "bakery",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "bageri",
+      "en": "bakery",
+      "sr": {
+        "ord": "пекара",
+        "artikel": null,
+        "godkanda": [
+          "ПЕКАРА"
+        ],
+        "latt": "Место где се праве и продају хлеб и кифле.",
+        "vag": "Рано ујутру ту купујеш бурек.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "square",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "torg",
+      "en": "square",
+      "sr": {
+        "ord": "трг",
+        "artikel": null,
+        "godkanda": [
+          "ТРГ"
+        ],
+        "latt": "Велико отворено место између кућа у граду.",
+        "vag": "Људи се ту састају, а понекад има и фонтану.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "park",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "park",
+      "en": "park",
+      "sr": {
+        "ord": "парк",
+        "artikel": null,
+        "godkanda": [
+          "ПАРК"
+        ],
+        "latt": "Зелена површина где људи шетају и играју се.",
+        "vag": "У граду можеш да седнеш међу травом, стазама и дрвећем.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "farm",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "bondgård",
+      "en": "farm",
+      "sr": {
+        "ord": "фарма",
+        "artikel": null,
+        "godkanda": [
+          "ФАРМА"
+        ],
+        "latt": "Место на селу где људи гаје биљке и животиње.",
+        "vag": "Тамо могу бити њиве, штале и краве.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "castle",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "slott",
+      "en": "castle",
+      "sr": {
+        "ord": "дворац",
+        "artikel": null,
+        "godkanda": [
+          "ДВОРАЦ"
+        ],
+        "latt": "Велика грађевина где су можда живели краљеви или краљице.",
+        "vag": "У бајци ту живи принцеза, а около је вода.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "village",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "by",
+      "en": "village",
+      "sr": {
+        "ord": "село",
+        "artikel": null,
+        "godkanda": [
+          "СЕЛО"
+        ],
+        "latt": "Мало насеље са кућама у којима људи живе.",
+        "vag": "Ујутру те ту пробуди петао, а не аутобус.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "town",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "stad",
+      "en": "town",
+      "sr": {
+        "ord": "град",
+        "artikel": null,
+        "godkanda": [
+          "ГРАД"
+        ],
+        "latt": "Место где много људи живи међу улицама и зградама.",
+        "vag": "Гужва, бука и аутобуси на све стране.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "country",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "land",
+      "en": "country",
+      "sr": {
+        "ord": "држава",
+        "artikel": null,
+        "godkanda": [
+          "ДРЖАВА"
+        ],
+        "latt": "Територија са својим границама и обично својом владом.",
+        "vag": "Има своју заставу и химну.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "map",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "karta",
+      "en": "map",
+      "sr": {
+        "ord": "мапа",
+        "artikel": null,
+        "godkanda": [
+          "МАПА"
+        ],
+        "latt": "Приказ који показује где се налазе различита места.",
+        "vag": "Пратиш линије и називе на њој да пронађеш пут.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "id": "library",
+      "sv": "bibliotek",
+      "ord": "библиотека",
+      "falt": "sr.vag",
+      "fore": "Покажеш чланску карту и касније вратиш књиге.",
+      "efter": "Ту сви ћуте, а полице иду до плафона.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "museum",
+      "sv": "museum",
+      "ord": "музеј",
+      "falt": "sr.vag",
+      "fore": "Можеш да гледаш историјске предмете иза стакла.",
+      "efter": "Ту можеш да видиш мумију и кости диносауруса.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "cinema",
+      "sv": "bio",
+      "ord": "биоскоп",
+      "falt": "sr.vag",
+      "fore": "Седиш у мраку са публиком и гледаш филм.",
+      "efter": "Седиш у мраку и крцкаш кокице.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "theatre",
+      "sv": "teater",
+      "ord": "позориште",
+      "falt": "sr.vag",
+      "fore": "Завеса се подигне и глумци играју улоге пред публиком.",
+      "efter": "Завеса се подигне, а публика утихне.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "swimming-pool",
+      "sv": "simhall",
+      "ord": "базен",
+      "falt": "sr.ord",
+      "fore": "затворени базен",
+      "efter": "базен",
+      "skal": "Ordet som barn säger i vardagen."
+    },
+    {
+      "id": "swimming-pool",
+      "sv": "simhall",
+      "ord": "базен",
+      "falt": "sr.godkanda",
+      "fore": [
+        "ЗАТВОРЕНИ БАЗЕН"
+      ],
+      "efter": [
+        "БАЗЕН"
+      ],
+      "skal": "Svaren följer det nya ordet."
+    },
+    {
+      "id": "swimming-pool",
+      "sv": "simhall",
+      "ord": "базен",
+      "falt": "sr.godkanda",
+      "fore": [
+        "БАЗЕН"
+      ],
+      "efter": [
+        "БАЗЕН",
+        "ЗАТВОРЕНИ БАЗЕН"
+      ],
+      "skal": "Vanligt ord för samma sak."
+    },
+    {
+      "id": "swimming-pool",
+      "sv": "simhall",
+      "ord": "базен",
+      "falt": "sr.latt",
+      "fore": "Зграда са великим простором пуним воде за купање.",
+      "efter": "Место са много воде за купање и пливање.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "swimming-pool",
+      "sv": "simhall",
+      "ord": "базен",
+      "falt": "sr.vag",
+      "fore": "Истушираш се пре него што уђеш у воду под кровом.",
+      "efter": "Истушираш се, ставиш капицу и скочиш.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "bakery",
+      "sv": "bageri",
+      "ord": "пекара",
+      "falt": "sr.vag",
+      "fore": "Кад уђеш, мирише свеж хлеб.",
+      "efter": "Рано ујутру ту купујеш бурек.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "castle",
+      "sv": "slott",
+      "ord": "дворац",
+      "falt": "sr.vag",
+      "fore": "Може имати куле, дебеле зидове и краљевску дворану.",
+      "efter": "У бајци ту живи принцеза, а около је вода.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "id": "village",
+      "sv": "by",
+      "ord": "село",
+      "falt": "sr.vag",
+      "fore": "Тамо обично живи мање људи него у граду.",
+      "efter": "Ујутру те ту пробуди петао, а не аутобус.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "town",
+      "sv": "stad",
+      "ord": "град",
+      "falt": "sr.vag",
+      "fore": "Има много продавница, тргова и станова.",
+      "efter": "Гужва, бука и аутобуси на све стране.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "country",
+      "sv": "land",
+      "ord": "држава",
+      "falt": "sr.vag",
+      "fore": "Србија је један такав простор на карти света.",
+      "efter": "Има своју заставу и химну.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    }
+  ],
+  "underkanda": [],
+  "fraga": [],
+  "anmarkning": "Fältet fore är texten efter ChatGPT:s r2."
+}

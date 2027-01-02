@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 1,
+  "paket": "W02",
+  "sprak": "sr-Cyrl",
+  "granskad": "2027-01-02",
+  "granskadAv": "Claude",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/W02-SR",
+      "commit": "3fbfa0be803a6423bc29d7b7a189c9d3bc4745a8"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/W02-SR-r2",
+      "commit": "f612cbffd98204f1853523d5f661b89c30f32874"
+    }
+  ],
+  "antal": {
+    "rader": 27,
+    "godkanda": 27,
+    "rattadeRader": 16,
+    "underkanda": 0,
+    "r2Rattelser": 6
+  },
+  "godkanda": [
+    {
+      "id": "house",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "hus",
+      "en": "house",
+      "sr": {
+        "ord": "кућа",
+        "artikel": null,
+        "godkanda": [
+          "КУЋА"
+        ],
+        "latt": "Зграда у којој људи живе.",
+        "vag": "Има кров, димњак и двориште.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "flat",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "lägenhet",
+      "en": "flat",
+      "sr": {
+        "ord": "стан",
+        "artikel": null,
+        "godkanda": [
+          "СТАН"
+        ],
+        "latt": "Дом у великој згради, на пример на петом спрату.",
+        "vag": "Комшије живе изнад, испод и поред тебе.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "room",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "rum",
+      "en": "room",
+      "sr": {
+        "ord": "соба",
+        "artikel": null,
+        "godkanda": [
+          "СОБА"
+        ],
+        "latt": "Део зграде одвојен зидовима.",
+        "vag": "Мама каже да је средиш, јер су играчке на поду.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "garden",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "trädgård",
+      "en": "garden",
+      "sr": {
+        "ord": "башта",
+        "artikel": null,
+        "godkanda": [
+          "БАШТА"
+        ],
+        "latt": "Место испред дома где људи гаје биљке.",
+        "vag": "Ту бака бере парадајз и руже.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "wall",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "vägg",
+      "en": "wall",
+      "sr": {
+        "ord": "зид",
+        "artikel": null,
+        "godkanda": [
+          "ЗИД"
+        ],
+        "latt": "Усправна површина која раздваја две просторије.",
+        "vag": "На њега можеш да окачиш слику.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "lift",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "hiss",
+      "en": "lift",
+      "sr": {
+        "ord": "лифт",
+        "artikel": null,
+        "godkanda": [
+          "ЛИФТ"
+        ],
+        "latt": "Мала кабина која се креће горе и доле између спратова.",
+        "vag": "Притиснеш дугме да стигнеш на прави спрат.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "key",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "nyckel",
+      "en": "key",
+      "sr": {
+        "ord": "кључ",
+        "artikel": null,
+        "godkanda": [
+          "КЉУЧ"
+        ],
+        "latt": "Мали метални предмет којим отвараш браву.",
+        "vag": "Кад га изгубиш, мораш да чекаш испред куће.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "duvet",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "täcke",
+      "en": "duvet",
+      "sr": {
+        "ord": "јорган",
+        "artikel": null,
+        "godkanda": [
+          "ЈОРГАН"
+        ],
+        "latt": "Дебео, мекан покривач који те греје док спаваш.",
+        "vag": "Можеш да га ставиш у навлаку.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "shelf",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "hylla",
+      "en": "shelf",
+      "sr": {
+        "ord": "полица",
+        "artikel": null,
+        "godkanda": [
+          "ПОЛИЦА"
+        ],
+        "latt": "Равна даска на коју можеш да ставиш ствари.",
+        "vag": "Књиге могу да стоје на њој уместо на поду.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "curtain",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "gardin",
+      "en": "curtain",
+      "sr": {
+        "ord": "завеса",
+        "artikel": null,
+        "godkanda": [
+          "ЗАВЕСА"
+        ],
+        "latt": "Тканина која виси поред прозора.",
+        "vag": "Навучеш је да нико не види унутра.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "picture",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "tavla",
+      "en": "picture",
+      "sr": {
+        "ord": "слика",
+        "artikel": null,
+        "godkanda": [
+          "СЛИКА"
+        ],
+        "latt": "Уметничко дело које виси у музеју.",
+        "vag": "Стављаш је у рам и качиш на зид.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "television",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "tv",
+      "en": "television",
+      "sr": {
+        "ord": "телевизор",
+        "artikel": null,
+        "godkanda": [
+          "ТЕЛЕВИЗОР"
+        ],
+        "latt": "Апарат на којем гледаш филмове и емисије.",
+        "vag": "Мењаш канале даљинским управљачем.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "toilet",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "toalett",
+      "en": "toilet",
+      "sr": {
+        "ord": "тоалет",
+        "artikel": null,
+        "godkanda": [
+          "ТОАЛЕТ",
+          "ВЕ-ЦЕ"
+        ],
+        "latt": "Ту идеш кад ти се пишки.",
+        "vag": "После употребе пустиш воду.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "shower",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "dusch",
+      "en": "shower",
+      "sr": {
+        "ord": "туш",
+        "artikel": null,
+        "godkanda": [
+          "ТУШ"
+        ],
+        "latt": "Место где вода пада по теби док се переш.",
+        "vag": "Под млазом воде испираш косу.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "sink",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "handfat",
+      "en": "sink",
+      "sr": {
+        "ord": "лавабо",
+        "artikel": null,
+        "godkanda": [
+          "ЛАВАБО"
+        ],
+        "latt": "Посуда са славином у купатилу.",
+        "vag": "Переш зубе изнад њега, а вода отиче у одвод.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "shampoo",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "schampo",
+      "en": "shampoo",
+      "sr": {
+        "ord": "шампон",
+        "artikel": null,
+        "godkanda": [
+          "ШАМПОН"
+        ],
+        "latt": "Течност којом переш косу.",
+        "vag": "Кад ти уђе у очи, пече.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "towel",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "handduk",
+      "en": "towel",
+      "sr": {
+        "ord": "пешкир",
+        "artikel": null,
+        "godkanda": [
+          "ПЕШКИР"
+        ],
+        "latt": "Мекана тканина којом бришеш тело.",
+        "vag": "После купања упија воду са коже.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "brush",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "borste",
+      "en": "brush",
+      "sr": {
+        "ord": "четка",
+        "artikel": null,
+        "godkanda": [
+          "ЧЕТКА"
+        ],
+        "latt": "Предмет са много длачица којим чистиш.",
+        "vag": "Пре школе њоме средиш фризуру.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "hammer",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "hammare",
+      "en": "hammer",
+      "sr": {
+        "ord": "чекић",
+        "artikel": null,
+        "godkanda": [
+          "ЧЕКИЋ"
+        ],
+        "latt": "Алат којим укуцаваш ексере.",
+        "vag": "Има тешку главу и дршку.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "screwdriver",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "skruvmejsel",
+      "en": "screwdriver",
+      "sr": {
+        "ord": "одвијач",
+        "artikel": null,
+        "godkanda": [
+          "ОДВИЈАЧ",
+          "ШРАФЦИГЕР"
+        ],
+        "latt": "Алат који окрећеш, са равним или крстастим врхом.",
+        "vag": "Њиме причврстиш завртњеве на полици.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "bucket",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "hink",
+      "en": "bucket",
+      "sr": {
+        "ord": "кофа",
+        "artikel": null,
+        "godkanda": [
+          "КОФА"
+        ],
+        "latt": "Отворена посуда са ручком у којој носиш воду.",
+        "vag": "Кад прокишњава, ставиш је испод рупе на плафону.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "broom",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "kvast",
+      "en": "broom",
+      "sr": {
+        "ord": "метла",
+        "artikel": null,
+        "godkanda": [
+          "МЕТЛА"
+        ],
+        "latt": "Предмет са дугом дршком и длачицама за чишћење пода.",
+        "vag": "Њоме сакупљаш мрвице на гомилу.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "vacuum-cleaner",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "dammsugare",
+      "en": "vacuum cleaner",
+      "sr": {
+        "ord": "усисивач",
+        "artikel": null,
+        "godkanda": [
+          "УСИСИВАЧ"
+        ],
+        "latt": "Апарат са цеви који чисти под.",
+        "vag": "Прелазиш његовим наставком преко тепиха и мрвице нестају.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "washing-machine",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "tvättmaskin",
+      "en": "washing machine",
+      "sr": {
+        "ord": "веш-машина",
+        "artikel": null,
+        "godkanda": [
+          "ВЕШ-МАШИНА"
+        ],
+        "latt": "Апарат који прљаву одећу пере водом.",
+        "vag": "Врти се, тресе и брунда, а чарапе изађу чисте.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "iron",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "strykjärn",
+      "en": "iron",
+      "sr": {
+        "ord": "пегла",
+        "artikel": null,
+        "godkanda": [
+          "ПЕГЛА"
+        ],
+        "latt": "Врућ предмет који изгужвану одећу чини равном.",
+        "vag": "Кошуља после ње нема ниједан набор.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "flowerpot",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "blomkruka",
+      "en": "flowerpot",
+      "sr": {
+        "ord": "саксија",
+        "artikel": null,
+        "godkanda": [
+          "САКСИЈА"
+        ],
+        "latt": "Посуда са земљом у којој гајиш биљку.",
+        "vag": "Стоји на прозору, а ти је заливаш.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "bin",
+      "kategori": "Hemma",
+      "sprak": "sr-Cyrl",
+      "sv": "soptunna",
+      "en": "bin",
+      "sr": {
+        "ord": "канта за смеће",
+        "artikel": null,
+        "godkanda": [
+          "КАНТА ЗА СМЕЋЕ"
+        ],
+        "latt": "Посуда у коју бацаш отпатке.",
+        "vag": "Подигнеш поклопац и бациш оно што ти више не треба.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "id": "house",
+      "sv": "hus",
+      "ord": "кућа",
+      "falt": "sr.vag",
+      "fore": "Иза улазних врата су просторије за живот породице.",
+      "efter": "Има кров, димњак и двориште.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "flat",
+      "sv": "lägenhet",
+      "ord": "стан",
+      "falt": "sr.latt",
+      "fore": "Стан у већој згради са више соба.",
+      "efter": "Дом у великој згради, на пример на петом спрату.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "id": "flat",
+      "sv": "lägenhet",
+      "ord": "стан",
+      "falt": "sr.vag",
+      "fore": "Више породица живи иза различитих врата исте зграде.",
+      "efter": "Комшије живе изнад, испод и поред тебе.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "room",
+      "sv": "rum",
+      "ord": "соба",
+      "falt": "sr.vag",
+      "fore": "Кроз врата улазиш у други део дома.",
+      "efter": "Мама каже да је средиш, јер су играчке на поду.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "garden",
+      "sv": "trädgård",
+      "ord": "башта",
+      "falt": "sr.vag",
+      "fore": "Ту можеш да негујеш руже и заливаш цвеће.",
+      "efter": "Ту бака бере парадајз и руже.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "wall",
+      "sv": "vägg",
+      "ord": "зид",
+      "falt": "sr.vag",
+      "fore": "На њу можеш да окачиш слику.",
+      "efter": "На њега можеш да окачиш слику.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "key",
+      "sv": "nyckel",
+      "ord": "кључ",
+      "falt": "sr.vag",
+      "fore": "Стављаш га у браву улазних врата.",
+      "efter": "Кад га изгубиш, мораш да чекаш испред куће.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "picture",
+      "sv": "tavla",
+      "ord": "слика",
+      "falt": "sr.latt",
+      "fore": "Осликан или одштампан приказ који виси на зиду.",
+      "efter": "Уметничко дело које виси у музеју.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "toilet",
+      "sv": "toalett",
+      "ord": "тоалет",
+      "falt": "sr.ord",
+      "fore": "ве-це шоља",
+      "efter": "тоалет",
+      "skal": "Ordet som barn säger i vardagen."
+    },
+    {
+      "id": "toilet",
+      "sv": "toalett",
+      "ord": "тоалет",
+      "falt": "sr.godkanda",
+      "fore": [
+        "ВЕ-ЦЕ ШОЉА"
+      ],
+      "efter": [
+        "ТОАЛЕТ"
+      ],
+      "skal": "Svaren följer det nya ordet."
+    },
+    {
+      "id": "toilet",
+      "sv": "toalett",
+      "ord": "тоалет",
+      "falt": "sr.godkanda",
+      "fore": [
+        "ТОАЛЕТ"
+      ],
+      "efter": [
+        "ТОАЛЕТ",
+        "ВЕ-ЦЕ"
+      ],
+      "skal": "Vanligt ord för samma sak."
+    },
+    {
+      "id": "toilet",
+      "sv": "toalett",
+      "ord": "тоалет",
+      "falt": "sr.latt",
+      "fore": "На њој седиш када треба да пишкиш или какиш.",
+      "efter": "Ту идеш кад ти се пишки.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "toilet",
+      "sv": "toalett",
+      "ord": "тоалет",
+      "falt": "sr.vag",
+      "fore": "Пушташ воду после употребе.",
+      "efter": "После употребе пустиш воду.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "sink",
+      "sv": "handfat",
+      "ord": "лавабо",
+      "falt": "sr.vag",
+      "fore": "Переш зубе изнад ње, а вода отиче у одвод.",
+      "efter": "Переш зубе изнад њега, а вода отиче у одвод.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "shampoo",
+      "sv": "schampo",
+      "ord": "шампон",
+      "falt": "sr.vag",
+      "fore": "Умасираш га у мокру косу пре испирања.",
+      "efter": "Кад ти уђе у очи, пече.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "brush",
+      "sv": "borste",
+      "ord": "четка",
+      "falt": "sr.vag",
+      "fore": "Њеним длачицама можеш да уклониш прашину.",
+      "efter": "Пре школе њоме средиш фризуру.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "screwdriver",
+      "sv": "skruvmejsel",
+      "ord": "одвијач",
+      "falt": "sr.godkanda",
+      "fore": [
+        "ОДВИЈАЧ"
+      ],
+      "efter": [
+        "ОДВИЈАЧ",
+        "ШРАФЦИГЕР"
+      ],
+      "skal": "Vanligt ord för samma sak."
+    },
+    {
+      "id": "screwdriver",
+      "sv": "skruvmejsel",
+      "ord": "одвијач",
+      "falt": "sr.vag",
+      "fore": "Врх треба да стане у жлеб на металном делу.",
+      "efter": "Њиме причврстиш завртњеве на полици.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "bucket",
+      "sv": "hink",
+      "ord": "кофа",
+      "falt": "sr.vag",
+      "fore": "Напуниш је водом и подигнеш за ручку.",
+      "efter": "Кад прокишњава, ставиш је испод рупе на плафону.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "washing-machine",
+      "sv": "tvättmaskin",
+      "ord": "веш-машина",
+      "falt": "sr.vag",
+      "fore": "Одећа се врти иза округлих врата.",
+      "efter": "Врти се, тресе и брунда, а чарапе изађу чисте.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "iron",
+      "sv": "strykjärn",
+      "ord": "пегла",
+      "falt": "sr.vag",
+      "fore": "Прелазиш врућом плочом преко кошуље.",
+      "efter": "Кошуља после ње нема ниједан набор.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "flowerpot",
+      "sv": "blomkruka",
+      "ord": "саксија",
+      "falt": "sr.vag",
+      "fore": "Корење има места у њој поред прозора.",
+      "efter": "Стоји на прозору, а ти је заливаш.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    }
+  ],
+  "underkanda": [],
+  "fraga": [],
+  "anmarkning": "Fältet fore är texten efter ChatGPT:s r2."
+}

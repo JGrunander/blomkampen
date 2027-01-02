@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "paket": "W05",
+  "sprak": "sr-Cyrl",
+  "granskad": "2027-01-02",
+  "granskadAv": "Claude",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/W05-SR",
+      "commit": "07f41cc7d84465c4cdac42e7bbac72d0cacc6fab"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/W05-SR-r2",
+      "commit": "dab20c97876a8719fb1a4e6ffa4ee1200ad1cfce"
+    }
+  ],
+  "antal": {
+    "rader": 20,
+    "godkanda": 20,
+    "rattadeRader": 15,
+    "underkanda": 0,
+    "r2Rattelser": 4
+  },
+  "godkanda": [
+    {
+      "id": "tram",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "spårvagn",
+      "en": "tram",
+      "sr": {
+        "ord": "трамвај",
+        "artikel": null,
+        "godkanda": [
+          "ТРАМВАЈ"
+        ],
+        "latt": "Возило које иде шинама дуж градских улица.",
+        "vag": "Звонцем те упозори да се склониш.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "underground",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "tunnelbana",
+      "en": "underground",
+      "sr": {
+        "ord": "метро",
+        "artikel": null,
+        "godkanda": [
+          "МЕТРО"
+        ],
+        "latt": "Воз који се често креће испод улица великог града.",
+        "vag": "Силазиш покретним степеницама и чекаш на перону.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "ship",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "fartyg",
+      "en": "ship",
+      "sr": {
+        "ord": "брод",
+        "artikel": null,
+        "godkanda": [
+          "БРОД"
+        ],
+        "latt": "Велико пловило које превози робу или много људи.",
+        "vag": "Капетан га води преко мора.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "moped",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "moped",
+      "en": "moped",
+      "sr": {
+        "ord": "мопед",
+        "artikel": null,
+        "godkanda": [
+          "МОПЕД"
+        ],
+        "latt": "Мало возило на два точка са мотором и ограниченом брзином.",
+        "vag": "Возач седи на седишту и носи кацигу.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "motorbike",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "motorcykel",
+      "en": "motorbike",
+      "sr": {
+        "ord": "мотоцикл",
+        "artikel": null,
+        "godkanda": [
+          "МОТОЦИКЛ"
+        ],
+        "latt": "Возило са два точка које јури брже од мопеда.",
+        "vag": "Јако забрунда кад возач да гас.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "tractor",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "traktor",
+      "en": "tractor",
+      "sr": {
+        "ord": "трактор",
+        "artikel": null,
+        "godkanda": [
+          "ТРАКТОР"
+        ],
+        "latt": "Возило са великим точковима које помаже пољопривреднику на њиви.",
+        "vag": "Може да вуче плуг кроз земљу.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "ambulance",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "ambulans",
+      "en": "ambulance",
+      "sr": {
+        "ord": "хитна помоћ",
+        "artikel": null,
+        "godkanda": [
+          "ХИТНА ПОМОЋ"
+        ],
+        "latt": "Кола која болесне брзо превозе у болницу.",
+        "vag": "Укључи сирену и сви јој се склоне с пута.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "fire-engine",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "brandbil",
+      "en": "fire engine",
+      "sr": {
+        "ord": "ватрогасна кола",
+        "artikel": null,
+        "godkanda": [
+          "ВАТРОГАСНА КОЛА",
+          "ВАТРОГАСНО ВОЗИЛО"
+        ],
+        "latt": "Црвена су и имају црева и мердевине.",
+        "vag": "Јуре са сиреном кад негде гори.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "police-car",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "polisbil",
+      "en": "police car",
+      "sr": {
+        "ord": "полицијски ауто",
+        "artikel": null,
+        "godkanda": [
+          "ПОЛИЦИЈСКИ АУТО"
+        ],
+        "latt": "Возило са плавим светлима које возе људи у униформи.",
+        "vag": "Зауставља оне који јуре пребрзо.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "taxi",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "taxi",
+      "en": "taxi",
+      "sr": {
+        "ord": "такси",
+        "artikel": null,
+        "godkanda": [
+          "ТАКСИ"
+        ],
+        "latt": "Аутомобил са возачем коме плаћаш да те превезе.",
+        "vag": "Наручиш ауто и кажеш куда желиш да идеш.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "digger",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "grävmaskin",
+      "en": "digger",
+      "sr": {
+        "ord": "багер",
+        "artikel": null,
+        "godkanda": [
+          "БАГЕР"
+        ],
+        "latt": "Велико возило са кашиком које премешта земљу.",
+        "vag": "На градилишту копа велику рупу.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "road",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "väg",
+      "en": "road",
+      "sr": {
+        "ord": "пут",
+        "artikel": null,
+        "godkanda": [
+          "ПУТ"
+        ],
+        "latt": "Њиме возила иду из града у град.",
+        "vag": "Вијуга преко брда и води до мора.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "street",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "gata",
+      "en": "street",
+      "sr": {
+        "ord": "улица",
+        "artikel": null,
+        "godkanda": [
+          "УЛИЦА"
+        ],
+        "latt": "Пут у насељу са зградама са обе стране.",
+        "vag": "Врата кућа дуж ње могу имати бројеве.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "bridge",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "bro",
+      "en": "bridge",
+      "sr": {
+        "ord": "мост",
+        "artikel": null,
+        "godkanda": [
+          "МОСТ"
+        ],
+        "latt": "Изграђен прелаз преко воде или другог пута.",
+        "vag": "Рибе пливају испод њега, а возови иду преко.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "tunnel",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "tunnel",
+      "en": "tunnel",
+      "sr": {
+        "ord": "тунел",
+        "artikel": null,
+        "godkanda": [
+          "ТУНЕЛ"
+        ],
+        "latt": "Пролаз кроз планину или испод земље.",
+        "vag": "У возу се одједном смрачи, па опет засија сунце.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "traffic-light",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "trafikljus",
+      "en": "traffic light",
+      "sr": {
+        "ord": "семафор",
+        "artikel": null,
+        "godkanda": [
+          "СЕМАФОР"
+        ],
+        "latt": "Сигнал поред пута са црвеним, жутим и зеленим светлом.",
+        "vag": "Каже ти кад смеш да пређеш улицу.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "zebra-crossing",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "övergångsställe",
+      "en": "zebra crossing",
+      "sr": {
+        "ord": "пешачки прелаз",
+        "artikel": null,
+        "godkanda": [
+          "ПЕШАЧКИ ПРЕЛАЗ"
+        ],
+        "latt": "Беле пруге на улици, где ауто мора да стане.",
+        "vag": "Погледаш лево, па десно, и тек онда кренеш.",
+        "niva": "hard",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "station",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "station",
+      "en": "station",
+      "sr": {
+        "ord": "станица",
+        "artikel": null,
+        "godkanda": [
+          "СТАНИЦА"
+        ],
+        "latt": "Место где возови стају да приме путнике.",
+        "vag": "Чекаш на перону да стигне воз.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "airport",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "flygplats",
+      "en": "airport",
+      "sr": {
+        "ord": "аеродром",
+        "artikel": null,
+        "godkanda": [
+          "АЕРОДРОМ"
+        ],
+        "latt": "Место где авиони са путницима полећу и слећу.",
+        "vag": "Предаш кофер и чекаш да прозову твој лет.",
+        "niva": "medium",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "harbour",
+      "kategori": "Fordon och staden",
+      "sprak": "sr-Cyrl",
+      "sv": "hamn",
+      "en": "harbour",
+      "sr": {
+        "ord": "лука",
+        "artikel": null,
+        "godkanda": [
+          "ЛУКА"
+        ],
+        "latt": "Заштићено место где чамци и велика пловила пристају.",
+        "vag": "Галебови круже, а рибари износе пун улов.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "id": "tram",
+      "sv": "spårvagn",
+      "ord": "трамвај",
+      "falt": "sr.vag",
+      "fore": "Стаје на стајалиштима и понекад дели улицу са аутомобилима.",
+      "efter": "Звонцем те упозори да се склониш.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "underground",
+      "sv": "tunnelbana",
+      "ord": "метро",
+      "falt": "sr.vag",
+      "fore": "Спушташ се до перона да путујеш испод града.",
+      "efter": "Силазиш покретним степеницама и чекаш на перону.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "ship",
+      "sv": "fartyg",
+      "ord": "брод",
+      "falt": "sr.vag",
+      "fore": "Може да пређе море са великим теретом.",
+      "efter": "Капетан га води преко мора.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "motorbike",
+      "sv": "motorcykel",
+      "ord": "мотоцикл",
+      "falt": "sr.latt",
+      "fore": "Возило са два точка и седиштем које може брзо да иде.",
+      "efter": "Возило са два точка које јури брже од мопеда.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "motorbike",
+      "sv": "motorcykel",
+      "ord": "мотоцикл",
+      "falt": "sr.vag",
+      "fore": "Возач носи кацигу и управља управљачем док вози.",
+      "efter": "Јако забрунда кад возач да гас.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "ambulance",
+      "sv": "ambulans",
+      "ord": "хитна помоћ",
+      "falt": "sr.ord",
+      "fore": "возило хитне помоћи",
+      "efter": "хитна помоћ",
+      "skal": "Ordet som barn säger i vardagen."
+    },
+    {
+      "id": "ambulance",
+      "sv": "ambulans",
+      "ord": "хитна помоћ",
+      "falt": "sr.godkanda",
+      "fore": [
+        "ВОЗИЛО ХИТНЕ ПОМОЋИ"
+      ],
+      "efter": [
+        "ХИТНА ПОМОЋ"
+      ],
+      "skal": "Svaren följer det nya ordet."
+    },
+    {
+      "id": "ambulance",
+      "sv": "ambulans",
+      "ord": "хитна помоћ",
+      "falt": "sr.latt",
+      "fore": "Возило које болесне или повређене људе превози до болнице.",
+      "efter": "Кола која болесне брзо превозе у болницу.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "id": "ambulance",
+      "sv": "ambulans",
+      "ord": "хитна помоћ",
+      "falt": "sr.vag",
+      "fore": "Унутра има носила, а светла могу да трепћу.",
+      "efter": "Укључи сирену и сви јој се склоне с пута.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "fire-engine",
+      "sv": "brandbil",
+      "ord": "ватрогасна кола",
+      "falt": "sr.ord",
+      "fore": "ватрогасно возило",
+      "efter": "ватрогасна кола",
+      "skal": "Ordet som barn säger i vardagen."
+    },
+    {
+      "id": "fire-engine",
+      "sv": "brandbil",
+      "ord": "ватрогасна кола",
+      "falt": "sr.godkanda",
+      "fore": [
+        "ВАТРОГАСНО ВОЗИЛО"
+      ],
+      "efter": [
+        "ВАТРОГАСНА КОЛА"
+      ],
+      "skal": "Svaren följer det nya ordet."
+    },
+    {
+      "id": "fire-engine",
+      "sv": "brandbil",
+      "ord": "ватрогасна кола",
+      "falt": "sr.godkanda",
+      "fore": [
+        "ВАТРОГАСНА КОЛА"
+      ],
+      "efter": [
+        "ВАТРОГАСНА КОЛА",
+        "ВАТРОГАСНО ВОЗИЛО"
+      ],
+      "skal": "Vanligt ord för samma sak."
+    },
+    {
+      "id": "fire-engine",
+      "sv": "brandbil",
+      "ord": "ватрогасна кола",
+      "falt": "sr.latt",
+      "fore": "Црвено возило са цревима и мердевинама.",
+      "efter": "Црвена су и имају црева и мердевине.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "id": "fire-engine",
+      "sv": "brandbil",
+      "ord": "ватрогасна кола",
+      "falt": "sr.vag",
+      "fore": "Иде на место пожара са опремом за гашење.",
+      "efter": "Јуре са сиреном кад негде гори.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "police-car",
+      "sv": "polisbil",
+      "ord": "полицијски ауто",
+      "falt": "sr.vag",
+      "fore": "Долази када неко прекрши закон.",
+      "efter": "Зауставља оне који јуре пребрзо.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "digger",
+      "sv": "grävmaskin",
+      "ord": "багер",
+      "falt": "sr.vag",
+      "fore": "Подиже земљу дугачком покретном руком.",
+      "efter": "На градилишту копа велику рупу.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "road",
+      "sv": "väg",
+      "ord": "пут",
+      "falt": "sr.latt",
+      "fore": "Пут којим се крећу људи и возила.",
+      "efter": "Њиме возила иду из града у град.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "id": "road",
+      "sv": "väg",
+      "ord": "пут",
+      "falt": "sr.vag",
+      "fore": "Вијуга између насеља и може бити асфалтирана.",
+      "efter": "Вијуга преко брда и води до мора.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "bridge",
+      "sv": "bro",
+      "ord": "мост",
+      "falt": "sr.vag",
+      "fore": "Преко њега пређеш воду а да се не поквасиш.",
+      "efter": "Рибе пливају испод њега, а возови иду преко.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "tunnel",
+      "sv": "tunnel",
+      "ord": "тунел",
+      "falt": "sr.vag",
+      "fore": "Уђеш у планину и изађеш на другој страни.",
+      "efter": "У возу се одједном смрачи, па опет засија сунце.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "traffic-light",
+      "sv": "trafikljus",
+      "ord": "семафор",
+      "falt": "sr.vag",
+      "fore": "Кад гори црвено светло, возач мора да стане.",
+      "efter": "Каже ти кад смеш да пређеш улицу.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "zebra-crossing",
+      "sv": "övergångsställe",
+      "ord": "пешачки прелаз",
+      "falt": "sr.latt",
+      "fore": "Беле пруге на улици преко којих људи прелазе.",
+      "efter": "Беле пруге на улици, где ауто мора да стане.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "id": "zebra-crossing",
+      "sv": "övergångsställe",
+      "ord": "пешачки прелаз",
+      "falt": "sr.vag",
+      "fore": "Аутомобили стану да би прошао преко пруга.",
+      "efter": "Погледаш лево, па десно, и тек онда кренеш.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "airport",
+      "sv": "flygplats",
+      "ord": "аеродром",
+      "falt": "sr.vag",
+      "fore": "Предаш кофер пре него што полетиш авионом.",
+      "efter": "Предаш кофер и чекаш да прозову твој лет.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "harbour",
+      "sv": "hamn",
+      "ord": "лука",
+      "falt": "sr.vag",
+      "fore": "Крај кеја пловила могу да истоваре терет.",
+      "efter": "Галебови круже, а рибари износе пун улов.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    }
+  ],
+  "underkanda": [],
+  "fraga": [
+    "Ska АУТОПУТ eller ДРУМ godtas för ПУТ?"
+  ],
+  "anmarkning": "Fältet fore är texten efter ChatGPT:s r2."
+}

@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "paket": "W03",
+  "sprak": "sr-Cyrl",
+  "granskad": "2027-01-02",
+  "granskadAv": "Claude",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/W03-SR",
+      "commit": "51d15f399df186efefc70967947fa30daaab746a"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/W03-SR-r2",
+      "commit": "164ec6f99e497443d8040668dc881bf3d12aa5e0"
+    }
+  ],
+  "antal": {
+    "rader": 16,
+    "godkanda": 16,
+    "rattadeRader": 13,
+    "underkanda": 0,
+    "r2Rattelser": 4
+  },
+  "godkanda": [
+    {
+      "id": "day",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "dag",
+      "en": "day",
+      "sr": {
+        "ord": "дан",
+        "artikel": null,
+        "godkanda": [
+          "ДАН"
+        ],
+        "latt": "Време од изласка до заласка сунца, када је светло.",
+        "vag": "Тада идеш у школу и играш се напољу.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "night",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "natt",
+      "en": "night",
+      "sr": {
+        "ord": "ноћ",
+        "artikel": null,
+        "godkanda": [
+          "НОЋ"
+        ],
+        "latt": "Време кад је најчешће мрачно и људи спавају.",
+        "vag": "Често се виде звезде док лежиш у кревету.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "morning",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "morgon",
+      "en": "morning",
+      "sr": {
+        "ord": "јутро",
+        "artikel": null,
+        "godkanda": [
+          "ЈУТРО"
+        ],
+        "latt": "Почетак дана када се будиш и доручкујеш.",
+        "vag": "Звони будилник и спремаш се за школу.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "evening",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "kväll",
+      "en": "evening",
+      "sr": {
+        "ord": "вече",
+        "artikel": null,
+        "godkanda": [
+          "ВЕЧЕ"
+        ],
+        "latt": "Време после поподнева, пре него што је време за спавање.",
+        "vag": "Цртани је готов, а ти облачиш пиџаму.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "today",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "idag",
+      "en": "today",
+      "sr": {
+        "ord": "данас",
+        "artikel": null,
+        "godkanda": [
+          "ДАНАС"
+        ],
+        "latt": "Ни јуче ни сутра.",
+        "vag": "Рођендан ти је баш сад, па сви певају.",
+        "niva": "easy",
+        "ordklass": "adverb",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "tomorrow",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "imorgon",
+      "en": "tomorrow",
+      "sr": {
+        "ord": "сутра",
+        "artikel": null,
+        "godkanda": [
+          "СУТРА"
+        ],
+        "latt": "Дан који долази после овог.",
+        "vag": "Само још једном да преспаваш.",
+        "niva": "easy",
+        "ordklass": "adverb",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "yesterday",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "igår",
+      "en": "yesterday",
+      "sr": {
+        "ord": "јуче",
+        "artikel": null,
+        "godkanda": [
+          "ЈУЧЕ"
+        ],
+        "latt": "Дан непосредно пре овог дана.",
+        "vag": "Било је то пре него што си синоћ заспао.",
+        "niva": "easy",
+        "ordklass": "adverb",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "week",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "vecka",
+      "en": "week",
+      "sr": {
+        "ord": "седмица",
+        "artikel": null,
+        "godkanda": [
+          "СЕДМИЦА"
+        ],
+        "latt": "Време од понедељка до недеље.",
+        "vag": "Толико чекаш да опет дође исти дан, на пример петак.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "year",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "år",
+      "en": "year",
+      "sr": {
+        "ord": "година",
+        "artikel": null,
+        "godkanda": [
+          "ГОДИНА"
+        ],
+        "latt": "Период који траје дванаест месеци.",
+        "vag": "Толико времена прође између два твоја рођендана.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "ny"
+      }
+    },
+    {
+      "id": "minute",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "minut",
+      "en": "minute",
+      "sr": {
+        "ord": "минут",
+        "artikel": null,
+        "godkanda": [
+          "МИНУТ"
+        ],
+        "latt": "Време које траје шездесет секунди.",
+        "vag": "Толико обично переш зубе, па још једном толико.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "spring",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "vår",
+      "en": "spring",
+      "sr": {
+        "ord": "пролеће",
+        "artikel": null,
+        "godkanda": [
+          "ПРОЛЕЋЕ"
+        ],
+        "latt": "Годишње доба после зиме када цвеће почиње да расте.",
+        "vag": "Снег се топи и пупољци се отварају.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "summer",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "sommar",
+      "en": "summer",
+      "sr": {
+        "ord": "лето",
+        "artikel": null,
+        "godkanda": [
+          "ЛЕТО"
+        ],
+        "latt": "Годишње доба кад је школски распуст и велика врућина.",
+        "vag": "Дани су дуги и можеш да се купаш напољу.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "autumn",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "höst",
+      "en": "autumn",
+      "sr": {
+        "ord": "јесен",
+        "artikel": null,
+        "godkanda": [
+          "ЈЕСЕН"
+        ],
+        "latt": "Годишње доба после лета када много лишћа мења боју.",
+        "vag": "Скупљаш кестење и носиш кишобран у школу.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "winter",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "vinter",
+      "en": "winter",
+      "sr": {
+        "ord": "зима",
+        "artikel": null,
+        "godkanda": [
+          "ЗИМА"
+        ],
+        "latt": "Годишње доба после јесени, када је често хладно и пада снег.",
+        "vag": "Тада носиш рукавице и пијеш топао чај.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "monday",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "måndag",
+      "en": "monday",
+      "sr": {
+        "ord": "понедељак",
+        "artikel": null,
+        "godkanda": [
+          "ПОНЕДЕЉАК"
+        ],
+        "latt": "Први дан школске седмице.",
+        "vag": "Викенд је готов и опет звони будилник.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    },
+    {
+      "id": "tuesday",
+      "kategori": "Tid och väder",
+      "sprak": "sr-Cyrl",
+      "sv": "tisdag",
+      "en": "tuesday",
+      "sr": {
+        "ord": "уторак",
+        "artikel": null,
+        "godkanda": [
+          "УТОРАК"
+        ],
+        "latt": "Дан између понедељка и среде.",
+        "vag": "Други је по реду кад бројиш дане у седмици.",
+        "niva": "easy",
+        "ordklass": "noun",
+        "bild": "NAV kontrollerar bildmatchning",
+        "status": "andrad"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "id": "day",
+      "sv": "dag",
+      "ord": "дан",
+      "falt": "sr.vag",
+      "fore": "Сунце је тада обично високо на небу.",
+      "efter": "Тада идеш у школу и играш се напољу.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "evening",
+      "sv": "kväll",
+      "ord": "вече",
+      "falt": "sr.vag",
+      "fore": "Можеш да вечераш и читаш пре одласка у кревет.",
+      "efter": "Цртани је готов, а ти облачиш пиџаму.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "id": "today",
+      "sv": "idag",
+      "ord": "данас",
+      "falt": "sr.latt",
+      "fore": "Дан који је у току управо сада.",
+      "efter": "Ни јуче ни сутра.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "id": "today",
+      "sv": "idag",
+      "ord": "данас",
+      "falt": "sr.vag",
+      "fore": "Овог дана, а не следећег или претходног.",
+      "efter": "Рођендан ти је баш сад, па сви певају.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "id": "tomorrow",
+      "sv": "imorgon",
+      "ord": "сутра",
+      "falt": "sr.latt",
+      "fore": "Дан који долази после овог дана.",
+      "efter": "Дан који долази после овог.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "tomorrow",
+      "sv": "imorgon",
+      "ord": "сутра",
+      "falt": "sr.vag",
+      "fore": "Када проспаваш једну ноћ, стићи ће тај дан.",
+      "efter": "Само још једном да преспаваш.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "yesterday",
+      "sv": "igår",
+      "ord": "јуче",
+      "falt": "sr.vag",
+      "fore": "Било је то дан пре него што си се јутрос пробудио.",
+      "efter": "Било је то пре него што си синоћ заспао.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "week",
+      "sv": "vecka",
+      "ord": "седмица",
+      "falt": "sr.latt",
+      "fore": "Период који траје седам дана.",
+      "efter": "Време од понедељка до недеље.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "week",
+      "sv": "vecka",
+      "ord": "седмица",
+      "falt": "sr.vag",
+      "fore": "Од понедељка до недеље прође тачно толико.",
+      "efter": "Толико чекаш да опет дође исти дан, на пример петак.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "minute",
+      "sv": "minut",
+      "ord": "минут",
+      "falt": "sr.vag",
+      "fore": "Толико траје један круг казаљке за секунде.",
+      "efter": "Толико обично переш зубе, па још једном толико.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "spring",
+      "sv": "vår",
+      "ord": "пролеће",
+      "falt": "sr.vag",
+      "fore": "Снег се топи и пупољци се отварају пре лета.",
+      "efter": "Снег се топи и пупољци се отварају.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "summer",
+      "sv": "sommar",
+      "ord": "лето",
+      "falt": "sr.latt",
+      "fore": "Годишње доба после пролећа, када је школски распуст.",
+      "efter": "Годишње доба кад је школски распуст и велика врућина.",
+      "skal": "Enklare, mer naturligt eller en scen som barnet känner igen."
+    },
+    {
+      "id": "autumn",
+      "sv": "höst",
+      "ord": "јесен",
+      "falt": "sr.vag",
+      "fore": "Црвено и жуто лишће пада пре зиме.",
+      "efter": "Скупљаш кестење и носиш кишобран у школу.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "winter",
+      "sv": "vinter",
+      "ord": "зима",
+      "falt": "sr.vag",
+      "fore": "Тада можеш да направиш грудву од снега.",
+      "efter": "Тада носиш рукавице и пијеш топао чај.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "monday",
+      "sv": "måndag",
+      "ord": "понедељак",
+      "falt": "sr.latt",
+      "fore": "Дан у седмици после недеље.",
+      "efter": "Први дан школске седмице.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "monday",
+      "sv": "måndag",
+      "ord": "понедељак",
+      "falt": "sr.vag",
+      "fore": "После викенда тада почиње школска седмица.",
+      "efter": "Викенд је готов и опет звони будилник.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "id": "tuesday",
+      "sv": "tisdag",
+      "ord": "уторак",
+      "falt": "sr.vag",
+      "fore": "Тог дана је јуче био понедељак, а сутра ће бити среда.",
+      "efter": "Други је по реду кад бројиш дане у седмици.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    }
+  ],
+  "underkanda": [],
+  "fraga": [
+    "НЕДЕЉА betyder både söndag och vecka. Ska det godtas för СЕДМИЦА?"
+  ],
+  "anmarkning": "Fältet fore är texten efter ChatGPT:s r2."
+}

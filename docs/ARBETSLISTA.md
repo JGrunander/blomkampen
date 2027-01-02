@@ -116,6 +116,14 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 22. **Läs meningen med svaret på plats.** Fel: `Hace MUY frío` (det heter `hace mucho frío`). Är själva meningen fel: skriv det under `osakra`. Visa inte heller svaret genom motsatsen: `Lo contrario de maduro` för INMADURO.
 23. **Blindtest: tre vaga gissningar i varje rad, precis som i `BT-EN08`–`10`.** De är bra. Gissningarna ska vara samma ordklass och passa meningen, inte `folder, binder, annual` för en tröja.
 
+**Fem regler till, efter granskningen av all serbiska och blindtesten BT-FR01–04 (2 januari). Gäller alla språk och alla nya paket:**
+
+24. **Leta efter svarets delar inne i ordet.** Fel: `рога на носу` för НОСОРОГ, `не покиснеш` för КИШОБРАН, `кокодаче` för КОКОШКА, `пече` för ПЕКАР. Kontrollera varje del av svaret för sig, också när ljudet har ändrats.
+25. **Den vaga är en ny scen, inte samma bild med andra ord.** På serbiska var det så i hälften av rättelserna i ordpaketen M och W. Rätt: `Без њега нема сарме` för КУПУС, `Комарац је пије` för КРВ, `Жирафа има најдужи` för ВРАТ.
+26. **Skriv om landet, inte om Sverige.** I Serbien dricker man ЈОГУРТ, letar efter ett mynt i ЧЕСНИЦА på БОЖИЋ och slår ägg mot varandra på УСКРС.
+27. **Använd inte samma två felsvar i nästan varje rad.** På serbiska stod `лав` och `кит` eller `зуб` och `мачка` om och om igen. Ta ett nytt par för varje rad, och räkna.
+28. **Blindtest: tre vaga gissningar i varje rad.** I `BT-FR01`–`04` har 376 av 400 rader färre än tre. Skriv tre från och med `BT-FR05`. Gör inte om de gamla.
+
 Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt när det är klart. Är ett paket redan påbörjat: gör klart det först.
 
 **Ny ordning 31 december kl. 21 (Joakim: maxa ChatGPT före den 5 januari). Den här tabellen gäller före allt annat i filen.** Alla äldre paket är lämnade: A, D, E, F, G, I, J, K, M, S1–S17, T01–T23, U, V, W01–W16 och X. Gör inte om dem.
@@ -130,7 +138,7 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 | 3 | Bilder | De osäkra tecknen, bara efter filmbeskrivningen nedanför | T24, T25 |
 | 4 | Text | **Franska:** blindtest och ljudövningar utan facit. `R4-FR-W` behövs inte längre: Claude har läst alla rader | `BT-FR01`–`07`, `LJ-FR` (3) |
 | 5 | Text | **Spanska:** ljudövningar utan facit. `R4-ES-M` och `R4-ES-W` behövs inte längre: Claude har läst alla rader | `LJ-ES` (3) |
-| 6 | Text | **Serbiska:** omskrivning och ljudövningar utan facit | `R4-SR` (10), `LJ-SR` (3) |
+| 6 | Text | **Serbiska:** ljudövningar utan facit. `R4-SR` behövs inte längre: Claude har läst alla rader | `LJ-SR` (3) |
 | 7 | Text | **Franska, spanska, serbiska: egna regler, rim, ljud, stavelser och sammansatta ord.** Nytt 1 januari, se nedanför. Ett språk i taget: FR, ES, SR | `REGEL-`, `RIM-`, `LJUD-`, `STAV-`, `SAM-` (15) |
 | 7 | Text | Förslag på 100 bilder som ger flest nya övningar | BL1 |
 | 8 | Text | Reserv: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
@@ -153,9 +161,9 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 
 **BT, blindtest.** Du får ledtrådarna men inte svaret, precis som barnet. Svenska och engelska görs i steg 2, franska i steg 4. Underlag: `docs/blomkampen/paket/BT-SV01.json` till `BT-SV10`, `BT-EN01` till `BT-EN10` och `BT-FR01` till `BT-FR07`, 100 rader i varje. **Öppna inte `docs/blomkampen/facit/`, och slå inte upp svaret.** **Nytt 31 december kl. 23:** de lätta ledtrådarna ligger nu i en egen fil, `<paket>-latt.json`. Gissa först på alla 100 vaga och skriv ned dem. Öppna sedan den lätta filen och ändra inte de vaga gissningarna. `BT-SV01`–`03` är klara och görs inte om. Skriv för varje rad: `nr`, `vagGissning` (**alltid tre olika ord** som passar på den vaga ledtråden och antalet bokstäver, det troligaste först), `lattGissning` (ett ord) och `svartOrd` (ord i ledtråden som ett barn på 7–9 år inte kan, annars tom lista). `bokstaver` "4 2 4" betyder tre ord. Gissar du fel gör det inget: det är då vi ser att ledtråden är dålig. Lämna `docs/content-review/drafts/blindtest/<paket>.json` på `drafts/blindtest/<paket>`. Claude jämför med facit.
 
-**R4, skriv om de utpekade raderna.** Franska görs inte (klart 1 januari). Spanska görs inte heller (klart 2 januari). Underlag: `docs/blomkampen/paket/`: `R4-SR-M01`–`07`, `R4-SR-W01`–`03`. Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
+**R4, skriv om de utpekade raderna.** Franska görs inte (klart 1 januari). Spanska och serbiska görs inte heller (klara 2 januari). **Gör alltså inga R4-paket.** Så här var beställningen: Raderna är hittade av ett skript, så några är bra som de är. Rättelserna i `-r2` är inräknade. Lämna för **varje** rad: `paket`, `id`, `ord`, `latt`, `vag`, `beslut` (`andrad` eller `behall`) och `varfor`. Texterna i `docs/blomkampen/granskat/M05-FR.json` till `M19-FR.json` visar nivån: under `rattade` står före, efter och skäl. Lämna på `drafts/content/es-fr-sr/<paket>`.
 
-**LJ, lös ljudövningarna utan facit.** Ett paket per språk och övning: `LJ-FR-rim`, `LJ-FR-forsta`, `LJ-FR-sista` och samma för `ES` och `SR`. **Nytt 1 januari:** franskans felsvar är redan utbytta. Ta de franska övningarna ur `docs/blomkampen/granskat/S2-FR.json` till `S16-sista-FR.json` (under `godkanda`), inte ur de gamla paketen, och skriv inga `nyaVal` på franska. **Samma sak för spanska (1 januari kl. 18):** felsvaren är utbytta, så ta övningarna ur `docs/blomkampen/granskat/S2-ES.json` till `S16-sista-ES.json` och skriv inga `nyaVal`. Ta övningarna i S2, S3, S7, S8, S10–S12 och S16 för språket. Titta bara på frågan och valen. Skriv för varje övning: `paket`, `id`, uttalet av **alla** ord i IPA, vilka val som är rätt efter ljudet och till sist om det stämmer med `svar`. Är två val rätt eller inget: skriv det. **Byt också felsvar som upprepas.** Claude har räknat: `авион` är felsvar i 143 av 402 övningar, `abeille` i 95 av 391 och `лав` i 119 av 378. Då lär sig barnet att det ordet alltid är fel. Inget ord får vara felsvar fler än 8 gånger i samma övning. Skriv nya felsvar i `nyaVal`, med bild som finns. Lämna `docs/content-review/drafts/es-fr-sr/<paket>.json` på `drafts/content/es-fr-sr/<paket>`.
+**LJ, lös ljudövningarna utan facit.** Ett paket per språk och övning: `LJ-FR-rim`, `LJ-FR-forsta`, `LJ-FR-sista` och samma för `ES` och `SR`. **Nytt 1 januari:** franskans felsvar är redan utbytta. Ta de franska övningarna ur `docs/blomkampen/granskat/S2-FR.json` till `S16-sista-FR.json` (under `godkanda`), inte ur de gamla paketen, och skriv inga `nyaVal` på franska. **Samma sak för spanska (1 januari kl. 18):** felsvaren är utbytta, så ta övningarna ur `docs/blomkampen/granskat/S2-ES.json` till `S16-sista-ES.json` och skriv inga `nyaVal`. **Och för serbiska (2 januari):** ta dem ur `docs/blomkampen/granskat/S2-SR.json` till `S16-sista-SR.json` och skriv inga `nyaVal`. Ta övningarna i S2, S3, S7, S8, S10–S12 och S16 för språket. Titta bara på frågan och valen. Skriv för varje övning: `paket`, `id`, uttalet av **alla** ord i IPA, vilka val som är rätt efter ljudet och till sist om det stämmer med `svar`. Är två val rätt eller inget: skriv det. **Byt också felsvar som upprepas.** Claude har räknat: `авион` är felsvar i 143 av 402 övningar, `abeille` i 95 av 391 och `лав` i 119 av 378. Då lär sig barnet att det ordet alltid är fel. Inget ord får vara felsvar fler än 8 gånger i samma övning. Skriv nya felsvar i `nyaVal`, med bild som finns. Lämna `docs/content-review/drafts/es-fr-sr/<paket>.json` på `drafts/content/es-fr-sr/<paket>`.
 
 **Nytt 1 januari (Joakim): underlag så att varje språk får sin egen variant.** Läs `docs/SPRAKREGLER.md` först. Lämna på `drafts/content/sprakunderlag/<paket>`, filen `docs/content-review/drafts/sprakunderlag/<paket>.json`. Ett svar per rad, och det osäkra under `osakra`. Inget av detta går in i spelet av sig självt.
 
@@ -698,7 +706,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 
 | Språk | Granskade paket | Godkända rader | Varav rättade | Underkända |
 |---|---|---:|---:|---:|
-| Franska | M01–M19, alla ord och ledtrådar | 738 | 374 | 8 |
+| Franska | M01–M19, alla ord och ledtrådar, även efter blindtesten BT-FR01–04 | 737 | 411 | 9 |
 | Franska | V01–V02 och S1–S17, uttryck, nybörjare och alla övningar | 2936 | 1105 | 68 |
 | Franska | G-FR01–G-FR10, grammatik och ordklasser | 584 | 510 | 4 |
 | Franska | W01–W16, vanliga ord. **Alla lämnade franska paket är nu lästa** | 285 | 282 | 21 |
@@ -706,55 +714,58 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | Spanska | V01–V02 och S1–S17, uttryck, nybörjare och alla övningar | 2781 | 767 | 51 |
 | Spanska | G-ES01–G-ES10, grammatik och ordklasser | 536 | 378 | 8 |
 | Spanska | W01–W16, vanliga ord. **Alla lämnade spanska paket är nu lästa** | 276 | 269 | 2 |
-| Serbiska | – | 0 | 0 | 0 |
+| Serbiska | M01–M19, alla ord och ledtrådar | 725 | 431 | 21 |
+| Serbiska | V01–V02 och S1–S17, uttryck, nybörjare och alla övningar | 2764 | 937 | 105 |
+| Serbiska | G-SR01–G-SR08, grammatik och ordklasser | 461 | 461 | 1 |
+| Serbiska | W01–W16, vanliga ord. **Alla lämnade serbiska paket är nu lästa.** En språkkunnig behöver svara på frågorna under `fraga` | 279 | 179 | 2 |
 
 | Paket | Innehåll | Mängd | ChatGPT klar | Claude kontrollerat |
 |---|---|---|:---:|:---:|
-| M01 | 🐾 Djur | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
-| M02 | 🐾 Djur, 🍎 Mat | 40 ord x 3 språk, 45 saknas | ☑ | ☐ |
-| M03 | 🍎 Mat | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
-| M04 | 🍎 Mat, Ord och uttryck | 40 ord x 3 språk, 33 saknas | ☑ | ☐ |
-| M05 | Ord och uttryck, 👨‍👩‍👧‍👦 Familj, 🎨 Färger | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
-| M06 | 🎨 Färger, 🏃 Handlingar | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
-| M07 | 🏃 Handlingar, 🏠 Hemma | 40 ord x 3 språk, 33 saknas | ☑ | ☐ |
-| M08 | 🏠 Hemma, 🎉 Högtider | 40 ord x 3 språk, 66 saknas | ☑ | ☐ |
-| M09 | 🎉 Högtider, 👗 Kläder | 40 ord x 3 språk, 1 saknas | ☑ | ☐ |
-| M10 | 👗 Kläder, 👋 Kroppen | 40 ord x 3 språk, 3 saknas | ☑ | ☐ |
-| M11 | 👋 Kroppen, 😊 Känslor, 🎯 Saker | 40 ord x 3 språk, 7 saknas | ☑ | ☐ |
-| M12 | 🎯 Saker | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
-| M13 | 🎯 Saker, 🏫 Skola | 40 ord x 3 språk, 54 saknas | ☑ | ☐ |
-| M14 | 🏫 Skola | 40 ord x 3 språk, 36 saknas | ☑ | ☐ |
-| M15 | 🏫 Skola, 🏅 Sport | 40 ord x 3 språk, 18 saknas | ☑ | ☐ |
-| M16 | 🏅 Sport, 💼 Yrken, Räkna – talord | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
-| M17 | Räkna – talord, Hundra, tusen och en miljon, Ordningstal, Tiotal, 🌿 Natur | 40 ord x 3 språk, 0 saknas | ☑ | ☐ |
-| M18 | 🌿 Natur | 40 ord x 3 språk, 3 saknas | ☑ | ☐ |
-| M19 | 🌿 Natur, Människor, Egenskaper | 26 ord x 3 språk, 78 saknas | ☑ | ☐ |
-| V01 | 50 vanliga uttryck och förklaringsrutorna (O01 och O02) | 3 språk | ☑ | ☐ |
-| V02 | Blomkampen för nybörjare: spegla N01–N06 (svenska och engelska), ord, lätta ledtrådar och svarsval | 3 språk | ☑ | ☐ |
+| M01 | 🐾 Djur | 40 ord x 3 språk, 0 saknas | ☑ | ☑ |
+| M02 | 🐾 Djur, 🍎 Mat | 40 ord x 3 språk, 45 saknas | ☑ | ☑ |
+| M03 | 🍎 Mat | 40 ord x 3 språk, 0 saknas | ☑ | ☑ |
+| M04 | 🍎 Mat, Ord och uttryck | 40 ord x 3 språk, 33 saknas | ☑ | ☑ |
+| M05 | Ord och uttryck, 👨‍👩‍👧‍👦 Familj, 🎨 Färger | 40 ord x 3 språk, 0 saknas | ☑ | ☑ |
+| M06 | 🎨 Färger, 🏃 Handlingar | 40 ord x 3 språk, 0 saknas | ☑ | ☑ |
+| M07 | 🏃 Handlingar, 🏠 Hemma | 40 ord x 3 språk, 33 saknas | ☑ | ☑ |
+| M08 | 🏠 Hemma, 🎉 Högtider | 40 ord x 3 språk, 66 saknas | ☑ | ☑ |
+| M09 | 🎉 Högtider, 👗 Kläder | 40 ord x 3 språk, 1 saknas | ☑ | ☑ |
+| M10 | 👗 Kläder, 👋 Kroppen | 40 ord x 3 språk, 3 saknas | ☑ | ☑ |
+| M11 | 👋 Kroppen, 😊 Känslor, 🎯 Saker | 40 ord x 3 språk, 7 saknas | ☑ | ☑ |
+| M12 | 🎯 Saker | 40 ord x 3 språk, 0 saknas | ☑ | ☑ |
+| M13 | 🎯 Saker, 🏫 Skola | 40 ord x 3 språk, 54 saknas | ☑ | ☑ |
+| M14 | 🏫 Skola | 40 ord x 3 språk, 36 saknas | ☑ | ☑ |
+| M15 | 🏫 Skola, 🏅 Sport | 40 ord x 3 språk, 18 saknas | ☑ | ☑ |
+| M16 | 🏅 Sport, 💼 Yrken, Räkna – talord | 40 ord x 3 språk, 0 saknas | ☑ | ☑ |
+| M17 | Räkna – talord, Hundra, tusen och en miljon, Ordningstal, Tiotal, 🌿 Natur | 40 ord x 3 språk, 0 saknas | ☑ | ☑ |
+| M18 | 🌿 Natur | 40 ord x 3 språk, 3 saknas | ☑ | ☑ |
+| M19 | 🌿 Natur, Människor, Egenskaper | 26 ord x 3 språk, 78 saknas | ☑ | ☑ |
+| V01 | 50 vanliga uttryck och förklaringsrutorna (O01 och O02) | 3 språk | ☑ | ☑ |
+| V02 | Blomkampen för nybörjare: spegla N01–N06 (svenska och engelska), ord, lätta ledtrådar och svarsval | 3 språk | ☑ | ☑ |
 | S1-ES | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☑ |
 | S1-FR | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☑ |
-| S1-SR | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☐ |
+| S1-SR | Räkna ord och Klappa stavelser | högst 250 per övning | ☑ | ☑ |
 | S2-ES | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☑ |
 | S2-FR | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☑ |
-| S2-SR | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☐ |
+| S2-SR | Hitta rim och Sista ljudet | högst 125 per övning | ☑ | ☑ |
 | S3-ES | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☑ |
 | S3-FR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☑ |
-| S3-SR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☐ |
+| S3-SR | Första ljudet och Börjar annorlunda | högst 125 per övning | ☑ | ☑ |
 | S4-ES | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☑ |
 | S4-FR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☑ |
-| S4-SR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☐ |
+| S4-SR | Hitta bokstaven och Läs ordet | högst 100 per övning | ☑ | ☑ |
 | S5-ES | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☑ |
 | S5-FR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☑ |
-| S5-SR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☐ |
+| S5-SR | Sätt ihop ord och Ta bort en del | högst 75 per övning | ☑ | ☑ |
 | S6-ES | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☑ |
 | S6-FR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☑ |
-| S6-SR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☐ |
+| S6-SR | Räkna ord och Klappa stavelser, andra halvan | högst 250 per övning | ☑ | ☑ |
 | S7-ES | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☑ |
 | S7-FR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☑ |
-| S7-SR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☐ |
+| S7-SR | Hitta rim och Sista ljudet, andra halvan | högst 125 per övning | ☑ | ☑ |
 | S8-ES | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☑ |
 | S8-FR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☑ |
-| S8-SR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☐ |
+| S8-SR | Första ljudet och Börjar annorlunda, andra halvan | högst 125 per övning | ☑ | ☑ |
 | G-ES01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
 | G-ES02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
 | G-ES03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
@@ -775,14 +786,14 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | G-FR08 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
 | G-FR09 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
 | G-FR10 | Ordklasser och grammatik i meningar | 48 ord | ☑ | ☑ |
-| G-SR01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-SR02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-SR03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-SR04 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-SR05 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-SR06 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-SR07 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☐ |
-| G-SR08 | Ordklasser och grammatik i meningar | 42 ord | ☑ | ☐ |
+| G-SR01 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-SR02 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-SR03 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-SR04 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-SR05 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-SR06 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-SR07 | Ordklasser och grammatik i meningar | 60 ord | ☑ | ☑ |
+| G-SR08 | Ordklasser och grammatik i meningar | 42 ord | ☑ | ☑ |
 
 ### Till ChatGPT (29 december kl. 14.15): O01, förklaringsrutorna för ordklasser. Klar
 
