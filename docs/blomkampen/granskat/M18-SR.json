@@ -1,0 +1,982 @@
+{
+  "schemaVersion": 1,
+  "paket": "M18",
+  "sprak": "sr-Cyrl",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/M18",
+      "commit": "72f1e39fc488571cd8276abbdf2e060567966f85"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/M18-SR-r2",
+      "commit": "34457c67c8e0b72474979e62be05717061525a40"
+    }
+  ],
+  "antal": {
+    "rader": 40,
+    "godkanda": 38,
+    "rattadeRader": 26,
+    "rattadeFalt": 35,
+    "underkanda": 2,
+    "r2Rattelser": 7
+  },
+  "godkanda": [
+    {
+      "conceptId": "legacy.sv.0148",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0148",
+        "ord": "ОБЛАК",
+        "artikel": null,
+        "godkanda": [
+          "ОБЛАК"
+        ],
+        "hint": "Бела или сива појава на небу из које пада киша.",
+        "vagueHint": "Плови изнад нас и може да заклони сунце.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0149",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0149",
+        "ord": "ТРАВА",
+        "artikel": null,
+        "godkanda": [
+          "ТРАВА"
+        ],
+        "hint": "Ниске зелене биљке са уским листовима које прекривају тло.",
+        "vagueHint": "Тата је коси, а она лепо мирише.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0150",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0150",
+        "ord": "ПЕСАК",
+        "artikel": null,
+        "godkanda": [
+          "ПЕСАК"
+        ],
+        "hint": "Ситна зрнца која често прекривају плажу.",
+        "vagueHint": "Када га наквасиш, можеш од њега да направиш замак.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0151",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0151",
+        "ord": "КАМЕН",
+        "artikel": null,
+        "godkanda": [
+          "КАМЕН"
+        ],
+        "hint": "Тврд комад стене.",
+        "vagueHint": "Ако је пљоснат, одскочи по води кад га бациш.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0152",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0152",
+        "ord": "ЛИСТ",
+        "artikel": null,
+        "godkanda": [
+          "ЛИСТ"
+        ],
+        "hint": "Често зелен и пљоснат део који расте на биљци.",
+        "vagueHint": "Може да промени боју у јесен и да шушти кад се осуши.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0153",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0153",
+        "ord": "ЛЕД",
+        "artikel": null,
+        "godkanda": [
+          "ЛЕД"
+        ],
+        "hint": "Вода која се зими стврдне.",
+        "vagueHint": "Коцка у соку постаје све мања.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0154",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0154",
+        "ord": "МОРЕ",
+        "artikel": null,
+        "godkanda": [
+          "МОРЕ"
+        ],
+        "hint": "Велика површина слане воде.",
+        "vagueHint": "Са обале гледаш како брод нестаје у даљини.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0155",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0155",
+        "ord": "ПЛАНИНА",
+        "artikel": null,
+        "godkanda": [
+          "ПЛАНИНА"
+        ],
+        "hint": "Велико узвишење у природи, често са стрмим каменим странама.",
+        "vagueHint": "Пешачиш цео дан да стигнеш до њеног врха.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.forest",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0156",
+        "ord": "ШУМА",
+        "artikel": null,
+        "godkanda": [
+          "ШУМА"
+        ],
+        "hint": "Веће подручје на ком расте много дрвећа.",
+        "vagueHint": "На излету одељење прати стазу испод крова од грана.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "core.flower",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0157",
+        "ord": "ЦВЕТ",
+        "artikel": null,
+        "godkanda": [
+          "ЦВЕТ"
+        ],
+        "hint": "Део биљке који често има обојене латице.",
+        "vagueHint": "Можеш да убереш неколико и ставиш их у вазу.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0158",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0158",
+        "ord": "ЗЕМЉА",
+        "artikel": null,
+        "godkanda": [
+          "ЗЕМЉА"
+        ],
+        "hint": "Мекани слој тла у коме биљке пуштају корење.",
+        "vagueHint": "После садње остају ти смеђи трагови испод ноктију.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0159",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0159",
+        "ord": "НЕБО",
+        "artikel": null,
+        "godkanda": [
+          "НЕБО"
+        ],
+        "hint": "Простор изнад нас где видимо облаке и звезде.",
+        "vagueHint": "Дете подиже поглед да прати змаја који лети високо.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0160",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0160",
+        "ord": "ПЛАЖА",
+        "artikel": null,
+        "godkanda": [
+          "ПЛАЖА"
+        ],
+        "hint": "Појас песка или шљунка поред воде.",
+        "vagueHint": "Пре купања простиреш пешкир близу таласа.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.river",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0161",
+        "ord": "РЕКА",
+        "artikel": null,
+        "godkanda": [
+          "РЕКА"
+        ],
+        "hint": "Много воде која тече кроз копно ка језеру или мору.",
+        "vagueHint": "Са моста бациш гранчицу и она отплови.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0162",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0162",
+        "ord": "ЈЕЗЕРО",
+        "artikel": null,
+        "godkanda": [
+          "ЈЕЗЕРО"
+        ],
+        "hint": "Већа водена површина окружена копном.",
+        "vagueHint": "По њему пливају лабудови и полако круже чамци.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0164",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0164",
+        "ord": "ЛИВАДА",
+        "artikel": null,
+        "godkanda": [
+          "ЛИВАДА"
+        ],
+        "hint": "Отворено тле са травом и цвећем.",
+        "vagueHint": "Краве ту пасу, а ти береш маслачке.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0165",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0165",
+        "ord": "МАГЛА",
+        "artikel": null,
+        "godkanda": [
+          "МАГЛА"
+        ],
+        "hint": "Ситне капљице воде у ваздуху због којих не видиш далеко.",
+        "vagueHint": "Мораш да приђеш ближе да би видео кућу поред своје.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0166",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0166",
+        "ord": "ГРОМ",
+        "artikel": null,
+        "godkanda": [
+          "ГРОМ"
+        ],
+        "hint": "Јако тутњи за време олује.",
+        "vagueHint": "После муње бројиш секунде док га не чујеш.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0167",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0167",
+        "ord": "МУЊА",
+        "artikel": null,
+        "godkanda": [
+          "МУЊА"
+        ],
+        "hint": "Јак кратак блесак на небу за време олује.",
+        "vagueHint": "Облаци засветле пре него што зачујеш тутњаву.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0168",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0168",
+        "ord": "ДУГА",
+        "artikel": null,
+        "godkanda": [
+          "ДУГА"
+        ],
+        "hint": "Шарени лук на небу који се понекад види после кише.",
+        "vagueHint": "Док сунце сија иза тебе, боје се појаве испред тамних облака.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "core.star",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0169",
+        "ord": "ЗВЕЗДА",
+        "artikel": null,
+        "godkanda": [
+          "ЗВЕЗДА"
+        ],
+        "hint": "Велико, врело небеско тело које само светли.",
+        "vagueHint": "Кад једна падне, замислиш жељу.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0170",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0170",
+        "ord": "ВУЛКАН",
+        "artikel": null,
+        "godkanda": [
+          "ВУЛКАН"
+        ],
+        "hint": "Планина са отвором кроз који може да изађе растопљена стена.",
+        "vagueHint": "Кад се пробуди, избацује лаву и пепео.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0171",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0171",
+        "ord": "ПУСТИЊА",
+        "artikel": null,
+        "godkanda": [
+          "ПУСТИЊА"
+        ],
+        "hint": "Веома сува област у којој киша ретко пада.",
+        "vagueHint": "Ако путујеш туда, мораш да знаш где ћеш наћи воду.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0172",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0172",
+        "ord": "ВОДОПАД",
+        "artikel": null,
+        "godkanda": [
+          "ВОДОПАД"
+        ],
+        "hint": "Река која се стрмоглави преко стене.",
+        "vagueHint": "Чујеш хук пре него што видиш белу завесу.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0173",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0173",
+        "ord": "ГЛЕЧЕР",
+        "artikel": null,
+        "godkanda": [
+          "ГЛЕЧЕР"
+        ],
+        "hint": "Велика маса леда на копну која се споро креће.",
+        "vagueHint": "Кад је топлије, полако се топи и све је мањи.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0174",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0174",
+        "ord": "КОРАЛНИ ГРЕБЕН",
+        "artikel": null,
+        "godkanda": [
+          "КОРАЛНИ ГРЕБЕН"
+        ],
+        "hint": "Тврда подводна творевина коју граде многе ситне морске животиње.",
+        "vagueHint": "Шарене рибе се крију међу његовим гранама.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0175",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0175",
+        "ord": "ЏУНГЛА",
+        "artikel": null,
+        "godkanda": [
+          "ЏУНГЛА"
+        ],
+        "hint": "Густа шума у топлим и влажним крајевима.",
+        "vagueHint": "Мајмуни се ту љуљају са лијане на лијану.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0176",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0176",
+        "ord": "ЛИТИЦА",
+        "artikel": null,
+        "godkanda": [
+          "ЛИТИЦА"
+        ],
+        "hint": "Стрми камени зид.",
+        "vagueHint": "Таласи ударају у стену далеко испод тебе.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0177",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0177",
+        "ord": "ПЕЋИНА",
+        "artikel": null,
+        "godkanda": [
+          "ПЕЋИНА"
+        ],
+        "hint": "Природни отвор у стени, довољно велик да можеш да уђеш.",
+        "vagueHint": "Некада су људи ту живели и цртали по зидовима.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0178",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0178",
+        "ord": "ПОТОЧИЋ",
+        "artikel": null,
+        "godkanda": [
+          "ПОТОЧИЋ",
+          "ПОТОК"
+        ],
+        "hint": "Узак, мали ток воде.",
+        "vagueHint": "Понекад можеш да га пређеш једним кораком преко камена.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0179",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0179",
+        "ord": "ОСТРВО",
+        "artikel": null,
+        "godkanda": [
+          "ОСТРВО"
+        ],
+        "hint": "Земља окружена водом.",
+        "vagueHint": "Гусари ту закопају благо испод палме.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0180",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0180",
+        "ord": "ДОЛИНА",
+        "artikel": null,
+        "godkanda": [
+          "ДОЛИНА"
+        ],
+        "hint": "Ниско земљиште између планина.",
+        "vagueHint": "Са врха гледаш доле на малу реку и куће.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "legacy.sv.0181",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0181",
+        "ord": "ИЗВОР",
+        "artikel": null,
+        "godkanda": [
+          "ИЗВОР"
+        ],
+        "hint": "Место где вода сама потече из земље.",
+        "vagueHint": "На планини ту напуниш флашу, јер је чисто и хладно.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.extra.sunflower",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0594",
+        "ord": "СУНЦОКРЕТ",
+        "artikel": null,
+        "godkanda": [
+          "СУНЦОКРЕТ"
+        ],
+        "hint": "Висока биљка са великом жутом цветном главом и јестивим семенкама.",
+        "vagueHint": "Од њега се прави уље, а птице га обожавају.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.extra.earthquake",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0595",
+        "ord": "ЗЕМЉОТРЕС",
+        "artikel": null,
+        "godkanda": [
+          "ЗЕМЉОТРЕС"
+        ],
+        "hint": "Тло се одједном заљуља, а зидови могу да пукну.",
+        "vagueHint": "Лустер се њише, а књиге падају са полице.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.extra.thunderstorm",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0596",
+        "ord": "ОЛУЈА",
+        "artikel": null,
+        "godkanda": [
+          "ОЛУЈА",
+          "НЕВРЕМЕ"
+        ],
+        "hint": "Јак ветар, пљусак и муње у исто време.",
+        "vagueHint": "Сви трче унутра, а прозори лупају.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "shared.expression.full-moon",
+      "kategori": "🌿 Natur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "shared.expression.full-moon.sr",
+        "ord": "ПУН МЕСЕЦ",
+        "artikel": null,
+        "godkanda": [
+          "ПУН МЕСЕЦ"
+        ],
+        "hint": "Када светли круг на ноћном небу изгледа потпуно округао.",
+        "vagueHint": "У причама вукодлаци тада завијају.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "vocabulary.easy.20261104.10.sv.01",
+      "kategori": "🌿 Natur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": null,
+        "ord": "РУПА",
+        "artikel": null,
+        "godkanda": [
+          "РУПА"
+        ],
+        "hint": "Удубљење у земљи.",
+        "vagueHint": "Ископаш је лопатом, па лако упаднеш у њу.",
+        "status": "andrad"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "conceptId": "legacy.sv.0148",
+      "ord": "ОБЛАК",
+      "falt": "hint",
+      "fore": "Бела или сива накупина ситних капљица воде високо на небу.",
+      "efter": "Бела или сива појава на небу из које пада киша.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0149",
+      "ord": "ТРАВА",
+      "falt": "vagueHint",
+      "fore": "После кошења кратке зелене влати лепе ти се за ђонове.",
+      "efter": "Тата је коси, а она лепо мирише.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0151",
+      "ord": "КАМЕН",
+      "falt": "vagueHint",
+      "fore": "Пљоснат комад може неколико пута да одскочи по површини воде.",
+      "efter": "Ако је пљоснат, одскочи по води кад га бациш.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0153",
+      "ord": "ЛЕД",
+      "falt": "hint",
+      "fore": "Залеђена вода.",
+      "efter": "Вода која се зими стврдне.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "conceptId": "legacy.sv.0153",
+      "ord": "ЛЕД",
+      "falt": "vagueHint",
+      "fore": "У чаши сока хладна коцка постаје све мања док се пиће хлади.",
+      "efter": "Коцка у соку постаје све мања.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0154",
+      "ord": "МОРЕ",
+      "falt": "vagueHint",
+      "fore": "Са обале можеш да гледаш како брод нестаје далеко према хоризонту.",
+      "efter": "Са обале гледаш како брод нестаје у даљини.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0155",
+      "ord": "ПЛАНИНА",
+      "falt": "vagueHint",
+      "fore": "На пешачењу циљ може бити да се стигне до њеног врха.",
+      "efter": "Пешачиш цео дан да стигнеш до њеног врха.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "core.river",
+      "ord": "РЕКА",
+      "falt": "vagueHint",
+      "fore": "Са моста гледаш како вода непрестано тече испод тебе.",
+      "efter": "Са моста бациш гранчицу и она отплови.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0162",
+      "ord": "ЈЕЗЕРО",
+      "falt": "vagueHint",
+      "fore": "На карти је то плава површина коју можеш да пређеш чамцем.",
+      "efter": "По њему пливају лабудови и полако круже чамци.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0164",
+      "ord": "ЛИВАДА",
+      "falt": "vagueHint",
+      "fore": "Можеш да седиш на ћебету међу травом и пољским цветовима.",
+      "efter": "Краве ту пасу, а ти береш маслачке.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0166",
+      "ord": "ГРОМ",
+      "falt": "hint",
+      "fore": "Тутњави звук који прати муњу.",
+      "efter": "Јако тутњи за време олује.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0166",
+      "ord": "ГРОМ",
+      "falt": "vagueHint",
+      "fore": "Небо засветли, а мало касније чујеш тутњаву.",
+      "efter": "После муње бројиш секунде док га не чујеш.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "core.star",
+      "ord": "ЗВЕЗДА",
+      "falt": "vagueHint",
+      "fore": "Када се смрачи, многе такве тачке заблистају високо изнад нас.",
+      "efter": "Кад једна падне, замислиш жељу.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0170",
+      "ord": "ВУЛКАН",
+      "falt": "vagueHint",
+      "fore": "Може имати округло удубљење на врху и тамне трагове низ падине.",
+      "efter": "Кад се пробуди, избацује лаву и пепео.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0172",
+      "ord": "ВОДОПАД",
+      "falt": "hint",
+      "fore": "Место где текућа вода пада преко стрме ивице.",
+      "efter": "Река која се стрмоглави преко стене.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "conceptId": "legacy.sv.0172",
+      "ord": "ВОДОПАД",
+      "falt": "vagueHint",
+      "fore": "Чујеш хук пре него што видиш белу завесу између стена.",
+      "efter": "Чујеш хук пре него што видиш белу завесу.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0173",
+      "ord": "ГЛЕЧЕР",
+      "falt": "vagueHint",
+      "fore": "Високо у планинама можеш да видиш дубоке пукотине у леду.",
+      "efter": "Кад је топлије, полако се топи и све је мањи.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0174",
+      "ord": "КОРАЛНИ ГРЕБЕН",
+      "falt": "vagueHint",
+      "fore": "Шарене рибе се крију међу њеним гранама.",
+      "efter": "Шарене рибе се крију међу његовим гранама.",
+      "skal": "Fel genus eller böjning mot svaret."
+    },
+    {
+      "conceptId": "legacy.sv.0175",
+      "ord": "ЏУНГЛА",
+      "falt": "vagueHint",
+      "fore": "Током шетње дете помера висећу лијану да би прошло.",
+      "efter": "Мајмуни се ту љуљају са лијане на лијану.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0177",
+      "ord": "ПЕЋИНА",
+      "falt": "vagueHint",
+      "fore": "Треба ти лампа да видиш пут унутар стене.",
+      "efter": "Некада су људи ту живели и цртали по зидовима.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0178",
+      "ord": "ПОТОЧИЋ",
+      "falt": "godkanda",
+      "fore": [
+        "ПОТОЧИЋ"
+      ],
+      "efter": [
+        "ПОТОЧИЋ",
+        "ПОТОК"
+      ],
+      "skal": "Vanligaste ordet för samma sak."
+    },
+    {
+      "conceptId": "legacy.sv.0179",
+      "ord": "ОСТРВО",
+      "falt": "vagueHint",
+      "fore": "Можеш чамцем да обиђеш овај комад копна са свих страна.",
+      "efter": "Гусари ту закопају благо испод палме.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "legacy.sv.0180",
+      "ord": "ДОЛИНА",
+      "falt": "vagueHint",
+      "fore": "Пут или река могу да пролазе између високих планина.",
+      "efter": "Са врха гледаш доле на малу реку и куће.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0181",
+      "ord": "ИЗВОР",
+      "falt": "hint",
+      "fore": "Где вода извире из земље.",
+      "efter": "Место где вода сама потече из земље.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "conceptId": "legacy.sv.0181",
+      "ord": "ИЗВОР",
+      "falt": "vagueHint",
+      "fore": "Мала бара може да се пуни водом одоздо без славине или цеви.",
+      "efter": "На планини ту напуниш флашу, јер је чисто и хладно.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "shared.extra.sunflower",
+      "ord": "СУНЦОКРЕТ",
+      "falt": "vagueHint",
+      "fore": "Птице радо једу семенке из његовог великог цвета.",
+      "efter": "Од њега се прави уље, а птице га обожавају.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.extra.earthquake",
+      "ord": "ЗЕМЉОТРЕС",
+      "falt": "hint",
+      "fore": "Тло се нагло тресе због померања стена дубоко испод површине.",
+      "efter": "Тло се одједном заљуља, а зидови могу да пукну.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "conceptId": "shared.extra.earthquake",
+      "ord": "ЗЕМЉОТРЕС",
+      "falt": "vagueHint",
+      "fore": "Лампа се љуља, а књиге падају са полице иако нико не дира намештај.",
+      "efter": "Лустер се њише, а књиге падају са полице.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "shared.extra.thunderstorm",
+      "ord": "ОЛУЈА",
+      "falt": "ord",
+      "fore": "ГРМЉАВИНСКА ОЛУЈА",
+      "efter": "ОЛУЈА",
+      "skal": "ГРМЉАВИНСКА ОЛУЈА är ett väderord. Barn säger ОЛУЈА."
+    },
+    {
+      "conceptId": "shared.extra.thunderstorm",
+      "ord": "ОЛУЈА",
+      "falt": "godkanda",
+      "fore": [
+        "ГРМЉАВИНСКА ОЛУЈА"
+      ],
+      "efter": [
+        "ОЛУЈА",
+        "НЕВРЕМЕ"
+      ],
+      "skal": "Vanliga ord för samma sak."
+    },
+    {
+      "conceptId": "shared.extra.thunderstorm",
+      "ord": "ОЛУЈА",
+      "falt": "hint",
+      "fore": "Невреме са муњама и громовима.",
+      "efter": "Јак ветар, пљусак и муње у исто време.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "conceptId": "shared.extra.thunderstorm",
+      "ord": "ОЛУЈА",
+      "falt": "vagueHint",
+      "fore": "Породица се спрема да оде са излета кад небо изненада засветли.",
+      "efter": "Сви трче унутра, а прозори лупају.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "shared.expression.full-moon",
+      "ord": "ПУН МЕСЕЦ",
+      "falt": "vagueHint",
+      "fore": "Отприлике кад сунце залази, светао диск може да изађе на супротној страни неба.",
+      "efter": "У причама вукодлаци тада завијају.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "vocabulary.easy.20261104.10.sv.01",
+      "ord": "РУПА",
+      "falt": "hint",
+      "fore": "Удубљење у земљи испод површине.",
+      "efter": "Удубљење у земљи.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "vocabulary.easy.20261104.10.sv.01",
+      "ord": "РУПА",
+      "falt": "vagueHint",
+      "fore": "Можеш да га направиш лопатом.",
+      "efter": "Ископаш је лопатом, па лако упаднеш у њу.",
+      "skal": "Fel genus eller böjning mot svaret."
+    }
+  ],
+  "underkanda": [
+    {
+      "conceptId": "legacy.sv.0163",
+      "ord": "ВЕЛИКА РЕКА",
+      "hint": "Широк природни ток којим протиче много воде.",
+      "vagueHint": "Некада су велики трупци могли да плове низ његов ток.",
+      "skal": "ВЕЛИКА РЕКА är en beskrivning, och РЕКА finns redan i samma paket."
+    },
+    {
+      "conceptId": "shared.extra.sunshine",
+      "ord": "СУНЧЕВА СВЕТЛОСТ",
+      "hint": "Светлост која долази од звезде која нас обасјава дању.",
+      "vagueHint": "Може да продре кроз прозор и направи оштре сенке.",
+      "skal": "СУНЧЕВА СВЕТЛОСТ är ett vuxet väderord, och СУНЦЕ finns redan i M17."
+    }
+  ],
+  "fraga": []
+}

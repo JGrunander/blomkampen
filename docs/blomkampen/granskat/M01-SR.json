@@ -1,0 +1,891 @@
+{
+  "schemaVersion": 1,
+  "paket": "M01",
+  "sprak": "sr-Cyrl",
+  "kalla": [
+    {
+      "gren": "drafts/content/es-fr-sr/M01",
+      "commit": "bd10f18d90dcb58a449fdb7071d497387187c73a"
+    },
+    {
+      "gren": "drafts/content/es-fr-sr/M01-SR-r2",
+      "commit": "f97bd6c8fd9925dca646573c0dd25556ccc2cf58"
+    }
+  ],
+  "antal": {
+    "rader": 40,
+    "godkanda": 40,
+    "rattadeRader": 21,
+    "rattadeFalt": 22,
+    "underkanda": 0,
+    "r2Rattelser": 5
+  },
+  "godkanda": [
+    {
+      "conceptId": "core.cat",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0000",
+        "ord": "МАЧКА",
+        "artikel": null,
+        "godkanda": [
+          "МАЧКА"
+        ],
+        "hint": "Кућни љубимац који мјауче.",
+        "vagueHint": "Воли да јури клупко вуне по поду.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.dog",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0001",
+        "ord": "ПАС",
+        "artikel": null,
+        "godkanda": [
+          "ПАС"
+        ],
+        "hint": "Кућни љубимац који лаје.",
+        "vagueHint": "Кад угледа поводац, маше репом крај врата.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.horse",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0002",
+        "ord": "КОЊ",
+        "artikel": null,
+        "godkanda": [
+          "КОЊ"
+        ],
+        "hint": "Велика домаћа животиња са гривом коју људи јашу.",
+        "vagueHint": "У штали једе сено, а на копитима понекад има потковице.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.fish",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0003",
+        "ord": "РИБА",
+        "artikel": null,
+        "godkanda": [
+          "РИБА"
+        ],
+        "hint": "Животиња која плива перајима и дише под водом.",
+        "vagueHint": "Може да се креће кроз акваријум без ногу.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.duck",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0004",
+        "ord": "ПАТКА",
+        "artikel": null,
+        "godkanda": [
+          "ПАТКА"
+        ],
+        "hint": "Птица која плива, гаче и има широк пљоснат кљун.",
+        "vagueHint": "На бари њени младунци пливају у колони.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.cow",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0005",
+        "ord": "КРАВА",
+        "artikel": null,
+        "godkanda": [
+          "КРАВА"
+        ],
+        "hint": "Домаћа животиња која муче и даје млеко.",
+        "vagueHint": "На фарми теле прати маму до ливаде.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.pig",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0006",
+        "ord": "СВИЊА",
+        "artikel": null,
+        "godkanda": [
+          "СВИЊА"
+        ],
+        "hint": "Ружичаста домаћа животиња која рокће.",
+        "vagueHint": "Њушком тражи храну у земљи и блату.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.sheep",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0007",
+        "ord": "ОВЦА",
+        "artikel": null,
+        "godkanda": [
+          "ОВЦА"
+        ],
+        "hint": "Домаћа животиња која блеји и пасе у стаду.",
+        "vagueHint": "Кад јој ошишају вуну, од ње праве топле џемпере.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.hen",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0008",
+        "ord": "КОКОШКА",
+        "artikel": null,
+        "godkanda": [
+          "КОКОШКА"
+        ],
+        "hint": "Домаћа птица која носи јаја.",
+        "vagueHint": "Кљуца зрневље по земљи и ноћу спава на пречки.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.rooster",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0009",
+        "ord": "ПЕТАО",
+        "artikel": null,
+        "godkanda": [
+          "ПЕТАО"
+        ],
+        "hint": "Птица са фарме која рано ујутру кукуриче.",
+        "vagueHint": "Често има црвену кресту и дугачка савијена пера на репу.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.goat",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0010",
+        "ord": "КОЗА",
+        "artikel": null,
+        "godkanda": [
+          "КОЗА"
+        ],
+        "hint": "Домаћа животиња која често има рогове и малу браду.",
+        "vagueHint": "Воли да се пење по стрмим стенама.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.mouse",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0011",
+        "ord": "МИШ",
+        "artikel": null,
+        "godkanda": [
+          "МИШ"
+        ],
+        "hint": "Мала животиња која грицка храну и има дугачак танак реп.",
+        "vagueHint": "Може да се сакрије иза ормара и једе мрвице.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.bee",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0012",
+        "ord": "ПЧЕЛА",
+        "artikel": null,
+        "godkanda": [
+          "ПЧЕЛА"
+        ],
+        "hint": "Мали инсект који зуји и прави мед.",
+        "vagueHint": "Лети од цвета до цвета и скупља жути прах на ногама.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "completed.animal.earthworm",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0013",
+        "ord": "КИШНА ГЛИСТА",
+        "artikel": null,
+        "godkanda": [
+          "КИШНА ГЛИСТА"
+        ],
+        "hint": "Дуга и танка животиња без ногу која копа тунеле у земљи.",
+        "vagueHint": "Пецарош је понекад стави на удицу.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.ant",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0014",
+        "ord": "МРАВ",
+        "artikel": null,
+        "godkanda": [
+          "МРАВ"
+        ],
+        "hint": "Мали инсект који често иде у колони и живи у великој групи.",
+        "vagueHint": "Неколико њих заједно носи мрвицу хлеба.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.lion",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0015",
+        "ord": "ЛАВ",
+        "artikel": null,
+        "godkanda": [
+          "ЛАВ"
+        ],
+        "hint": "Велика дивља мачка чији мужјак обично има гриву.",
+        "vagueHint": "Може гласно да риче док остали из чопора одмарају.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "core.elephant",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0016",
+        "ord": "СЛОН",
+        "artikel": null,
+        "godkanda": [
+          "СЛОН"
+        ],
+        "hint": "Велика животиња са дугом сурлом и великим ушима.",
+        "vagueHint": "Кад се купа, може да попрска водом сопствена леђа.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.giraffe",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0017",
+        "ord": "ЖИРАФА",
+        "artikel": null,
+        "godkanda": [
+          "ЖИРАФА"
+        ],
+        "hint": "Животиња са веома дугим вратом и дугим ногама.",
+        "vagueHint": "Може да дохвати лишће високо на дрвету без пењања.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.zebra",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0018",
+        "ord": "ЗЕБРА",
+        "artikel": null,
+        "godkanda": [
+          "ЗЕБРА"
+        ],
+        "hint": "Животиња налик коњу са црним и белим пругама.",
+        "vagueHint": "Живи у крду у Африци и бежи од лавова.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.monkey",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0019",
+        "ord": "МАЈМУН",
+        "artikel": null,
+        "godkanda": [
+          "МАЈМУН"
+        ],
+        "hint": "Животиња која се вешто пење и хвата гране шакама.",
+        "vagueHint": "У причама се често љуља међу гранама и једе банану.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "subject.animal.chick",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0020",
+        "ord": "ПИЛЕ",
+        "artikel": null,
+        "godkanda": [
+          "ПИЛЕ"
+        ],
+        "hint": "Младунче кокошке које пијуче и често је жуто.",
+        "vagueHint": "Управо је изашло из љуске јајета.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.pigeon",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0021",
+        "ord": "ГОЛУБ",
+        "artikel": null,
+        "godkanda": [
+          "ГОЛУБ"
+        ],
+        "hint": "Птица често сиве боје која у граду тражи мрвице.",
+        "vagueHint": "Некада је носио писма привезана за ногу.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.goose",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0022",
+        "ord": "ГУСКА",
+        "artikel": null,
+        "godkanda": [
+          "ГУСКА"
+        ],
+        "hint": "Велика птица дугог врата која плива и живи и на фарми.",
+        "vagueHint": "У дворишту сикће и шири крила кад јој приђеш.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.donkey",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0023",
+        "ord": "МАГАРАЦ",
+        "artikel": null,
+        "godkanda": [
+          "МАГАРАЦ"
+        ],
+        "hint": "Животиња дугих ушију која може да носи терет и њаче.",
+        "vagueHint": "За њега кажу да је тврдоглав и неће да крене.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.pony",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0024",
+        "ord": "ПОНИ",
+        "artikel": null,
+        "godkanda": [
+          "ПОНИ"
+        ],
+        "hint": "Мали коњ који је низак и кад одрасте.",
+        "vagueHint": "На њему и мањи јахач може да учи да јаше.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.parrot",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0025",
+        "ord": "ПАПАГАЈ",
+        "artikel": null,
+        "godkanda": [
+          "ПАПАГАЈ"
+        ],
+        "hint": "Птица са савијеним кљуном која понекад опонаша људски говор.",
+        "vagueHint": "Са пречке те изненада поздрави: „Добар дан!“",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.turkey",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0026",
+        "ord": "ЋУРКА",
+        "artikel": null,
+        "godkanda": [
+          "ЋУРКА"
+        ],
+        "hint": "Крупна домаћа птица чији мужјак може да рашири реп као лепезу.",
+        "vagueHint": "По дворишту шета са голом главом и црвеним наборима испод кљуна.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.canary",
+      "kategori": "🐾 Djur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0027",
+        "ord": "КАНАРИНАЦ",
+        "artikel": null,
+        "godkanda": [
+          "КАНАРИНАЦ"
+        ],
+        "hint": "Мала птица која лепо пева и често има жуто перје.",
+        "vagueHint": "У кавезу цвркуће од јутра до вечери.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.hamster",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0028",
+        "ord": "ХРЧАК",
+        "artikel": null,
+        "godkanda": [
+          "ХРЧАК"
+        ],
+        "hint": "Мали кућни љубимац који може да носи храну у кесицама у образима.",
+        "vagueHint": "Ноћу у кавезу трчи у точку.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.stork",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0029",
+        "ord": "РОДА",
+        "artikel": null,
+        "godkanda": [
+          "РОДА"
+        ],
+        "hint": "Велика птица са дугим ногама и дугим, често црвеним кљуном.",
+        "vagueHint": "Гнездо прави на димњаку, а у причама доноси бебе.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.bear",
+      "kategori": "🐾 Djur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0030",
+        "ord": "МЕДВЕД",
+        "artikel": null,
+        "godkanda": [
+          "МЕДВЕД"
+        ],
+        "hint": "Велика крзнена животиња са снажним шапама.",
+        "vagueHint": "Спава у брлогу скоро целу зиму.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.rabbit",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0031",
+        "ord": "КУНИЋ",
+        "artikel": null,
+        "godkanda": [
+          "КУНИЋ"
+        ],
+        "hint": "Животиња дугих ушију која скаче на снажним задњим ногама.",
+        "vagueHint": "Воли да грицка шаргарепу и траву.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.owl",
+      "kategori": "🐾 Djur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0032",
+        "ord": "СОВА",
+        "artikel": null,
+        "godkanda": [
+          "СОВА"
+        ],
+        "hint": "Птица великих очију која често лови ноћу.",
+        "vagueHint": "Каже „ху-ху“ и скоро нечујно лети кроз шуму.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.tiger",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0033",
+        "ord": "ТИГАР",
+        "artikel": null,
+        "godkanda": [
+          "ТИГАР"
+        ],
+        "hint": "Велика дивља мачка са тамним пругама на наранџастом крзну.",
+        "vagueHint": "Обично лови сам међу високом травом и дрвећем.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.moose",
+      "kategori": "🐾 Djur",
+      "niva": "hard",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0034",
+        "ord": "ЛОС",
+        "artikel": null,
+        "godkanda": [
+          "ЛОС"
+        ],
+        "hint": "Велика шумска животиња дугих ногу и широких рогова.",
+        "vagueHint": "У Шведској саобраћајни знакови упозоравају на њега.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.fox",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0035",
+        "ord": "ЛИСИЦА",
+        "artikel": null,
+        "godkanda": [
+          "ЛИСИЦА"
+        ],
+        "hint": "Дивља животиња шиљасте њушке, густог репа и често риђег крзна.",
+        "vagueHint": "Може тихо да се прикраде кокошињцу у потрази за храном.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.wolf",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0036",
+        "ord": "ВУК",
+        "artikel": null,
+        "godkanda": [
+          "ВУК"
+        ],
+        "hint": "Дивља животиња која личи на великог пса и често живи у чопору.",
+        "vagueHint": "Црвенкапа га среће у шуми.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.snake",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0037",
+        "ord": "ЗМИЈА",
+        "artikel": null,
+        "godkanda": [
+          "ЗМИЈА"
+        ],
+        "hint": "Дугачка животиња без ногу која се креће вијугајући.",
+        "vagueHint": "Кад порасте, може да остави стару празну кожу на земљи.",
+        "status": "andrad"
+      }
+    },
+    {
+      "conceptId": "subject.animal.frog",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0038",
+        "ord": "ЖАБА",
+        "artikel": null,
+        "godkanda": [
+          "ЖАБА"
+        ],
+        "hint": "Животиња која скаче поред воде и крекеће.",
+        "vagueHint": "У бајци се после пољупца може претворити у принца.",
+        "status": "behall"
+      }
+    },
+    {
+      "conceptId": "subject.animal.swan",
+      "kategori": "🐾 Djur",
+      "niva": "easy",
+      "ordklass": "noun",
+      "sr": {
+        "entryId": "legacy.sr.0039",
+        "ord": "ЛАБУД",
+        "artikel": null,
+        "godkanda": [
+          "ЛАБУД"
+        ],
+        "hint": "Велика водена птица са дугим савијеним вратом, најчешће бела.",
+        "vagueHint": "У бајци ружно паче порасте и постане управо он.",
+        "status": "andrad"
+      }
+    }
+  ],
+  "rattade": [
+    {
+      "conceptId": "core.horse",
+      "ord": "КОЊ",
+      "falt": "hint",
+      "fore": "Велика домаћа животиња са гривом на којој људи јашу.",
+      "efter": "Велика домаћа животиња са гривом коју људи јашу.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "core.cow",
+      "ord": "КРАВА",
+      "falt": "hint",
+      "fore": "Каже му и даје млеко.",
+      "efter": "Домаћа животиња која муче и даје млеко.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "core.pig",
+      "ord": "СВИЊА",
+      "falt": "hint",
+      "fore": "Домаћа животиња која рокће и има широку њушку.",
+      "efter": "Ружичаста домаћа животиња која рокће.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "core.sheep",
+      "ord": "ОВЦА",
+      "falt": "hint",
+      "fore": "Домаћа животиња која блеји и има густу вуну.",
+      "efter": "Домаћа животиња која блеји и пасе у стаду.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.hen",
+      "ord": "КОКОШКА",
+      "falt": "hint",
+      "fore": "Домаћа птица која кокодаче и носи јаја.",
+      "efter": "Домаћа птица која носи јаја.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "conceptId": "subject.animal.bee",
+      "ord": "ПЧЕЛА",
+      "falt": "hint",
+      "fore": "Мали инсект који зуји, а неке врсте праве мед.",
+      "efter": "Мали инсект који зуји и прави мед.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "completed.animal.earthworm",
+      "ord": "КИШНА ГЛИСТА",
+      "falt": "vagueHint",
+      "fore": "После кише можеш да је видиш како пузи преко стазе.",
+      "efter": "Пецарош је понекад стави на удицу.",
+      "skal": "Svaret, en del av det eller ett ord med samma stam syntes."
+    },
+    {
+      "conceptId": "subject.animal.zebra",
+      "ord": "ЗЕБРА",
+      "falt": "vagueHint",
+      "fore": "Личи на коња и живи у крду на афричким равницама.",
+      "efter": "Живи у крду у Африци и бежи од лавова.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.pigeon",
+      "ord": "ГОЛУБ",
+      "falt": "vagueHint",
+      "fore": "Некада је носила поруку привезану за ногу до куће.",
+      "efter": "Некада је носио писма привезана за ногу.",
+      "skal": "Fel genus eller böjning mot svaret."
+    },
+    {
+      "conceptId": "subject.animal.goose",
+      "ord": "ГУСКА",
+      "falt": "vagueHint",
+      "fore": "Бела птица из дворишта може да рашири крила и засикће када јој приђеш.",
+      "efter": "У дворишту сикће и шири крила кад јој приђеш.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.donkey",
+      "ord": "МАГАРАЦ",
+      "falt": "vagueHint",
+      "fore": "Може да носи тешке торбе на леђима дуж стазе.",
+      "efter": "За њега кажу да је тврдоглав и неће да крене.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.parrot",
+      "ord": "ПАПАГАЈ",
+      "falt": "vagueHint",
+      "fore": "Одједном чујеш како птица са пречке изговара реч.",
+      "efter": "Са пречке те изненада поздрави: „Добар дан!“",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.turkey",
+      "ord": "ЋУРКА",
+      "falt": "vagueHint",
+      "fore": "По дворишту шета птица са голом главом и наборима коже испод кљуна.",
+      "efter": "По дворишту шета са голом главом и црвеним наборима испод кљуна.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.canary",
+      "ord": "КАНАРИНАЦ",
+      "falt": "vagueHint",
+      "fore": "Мали кавез може да испуни собу птичјом песмом.",
+      "efter": "У кавезу цвркуће од јутра до вечери.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "subject.animal.hamster",
+      "ord": "ХРЧАК",
+      "falt": "vagueHint",
+      "fore": "Ноћу у кавезу може да заврти мали точак.",
+      "efter": "Ноћу у кавезу трчи у точку.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.stork",
+      "ord": "РОДА",
+      "falt": "vagueHint",
+      "fore": "Гнездо може да направи високо на димњаку.",
+      "efter": "Гнездо прави на димњаку, а у причама доноси бебе.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "subject.animal.bear",
+      "ord": "МЕДВЕД",
+      "falt": "vagueHint",
+      "fore": "Може да преспава велики део зиме у брлогу.",
+      "efter": "Спава у брлогу скоро целу зиму.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.owl",
+      "ord": "СОВА",
+      "falt": "vagueHint",
+      "fore": "Може скоро нечујно да лети кад лови мишеве.",
+      "efter": "Каже „ху-ху“ и скоро нечујно лети кроз шуму.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.moose",
+      "ord": "ЛОС",
+      "falt": "hint",
+      "fore": "Веома велика шумска животиња дугих ногу, а мужјак често има широке рогове.",
+      "efter": "Велика шумска животиња дугих ногу и широких рогова.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "subject.animal.moose",
+      "ord": "ЛОС",
+      "falt": "vagueHint",
+      "fore": "Мужјак често има велике, широке рогове налик лопатама.",
+      "efter": "У Шведској саобраћајни знакови упозоравају на њега.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.wolf",
+      "ord": "ВУК",
+      "falt": "vagueHint",
+      "fore": "У бајци Црвенкапа среће овог опасног шумског госта.",
+      "efter": "Црвенкапа га среће у шуми.",
+      "skal": "Enklare och mer naturlig serbiska för ett barn."
+    },
+    {
+      "conceptId": "subject.animal.swan",
+      "ord": "ЛАБУД",
+      "falt": "vagueHint",
+      "fore": "У бајци ружно паче одрасте у ову лепу птицу.",
+      "efter": "У бајци ружно паче порасте и постане управо он.",
+      "skal": "Samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    }
+  ],
+  "underkanda": [],
+  "fraga": [
+    {
+      "conceptId": "subject.animal.rabbit",
+      "ord": "КУНИЋ",
+      "fraga": "Ska ЗЕЦ också godtas för kanin, eftersom barn ofta säger så?"
+    }
+  ]
+}
