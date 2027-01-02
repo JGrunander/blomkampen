@@ -12,7 +12,7 @@ export type AboutStart = 'game' | 'soundPlay' | 'beginner' | 'sign';
 const filmFor = (page: AboutPage, language: AboutLanguage) =>
   page === 'game' ? `sa-spelar-du-${language}.mp4` : page === 'teacher' ? `lararfilm-${language}.mp4` : undefined;
 const filmLength = (page: AboutPage, language: AboutLanguage) => ({
-  game: { sv: '0:28', en: '0:28' }, teacher: { sv: '2:16', en: '2:21' },
+  game: { sv: '0:23', en: '0:24' }, teacher: { sv: '2:00', en: '2:12' },
 } as Partial<Record<AboutPage, Record<AboutLanguage, string>>>)[page]?.[language] ?? '0:30';
 
 /** "Om spelet" in Swedish and English: cards, illustrated steps and one step at a time for a big screen. */
