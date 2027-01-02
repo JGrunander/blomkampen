@@ -2,9 +2,18 @@ import { test, expect, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
 type Task = { id: string; spokenPrompt: string; answer: number; answerUnits: string[] };
-type Spoken = { text: string; lang: string };
-const normal = (text: string) => text.normalize('NFC').trim().replace(/[.!?]+$/u, '').trimEnd();
-const spokenCalls = (page: Page) => page.evaluate(() => (window as unknown as { __qaCountSpoken: Spoken[] }).__qaCountSpoken);
+type Spoken = { text: string; lang: string; sha256?: string };
+// A recording is found by its text without regard to capitals, as in the game.
+const normal = (text: string) => text.normalize('NFC').trim().replace(/[.!?]+$/u, '').trimEnd().toLocaleLowerCase('sv');
+// The published game plays approved recordings. The list says which text each one reads, by its exact SHA-256.
+const recordings = new Map<string, Spoken>((JSON.parse(readFileSync('content/audio/private-audio.json', 'utf8')) as
+  {sources:{files:{sha256:string; text?:string; language?:string}[]}[]}).sources.flatMap(source => source.files)
+  .map(file => [file.sha256, {text:file.text ?? '', lang:file.language === 'sv' ? 'sv-SE' : file.language ?? ''}]));
+const spokenCalls = async (page: Page) => (await page.evaluate(() => (window as unknown as { __qaCountSpoken: Spoken[] }).__qaCountSpoken))
+  .map(call => call.sha256 === undefined ? call : recordings.get(call.sha256) ?? {text:'', lang:''});
+// The question and the word may be two recordings, one after the other.
+const justHeard = (calls: Spoken[], text: string) => [1, 2].some(parts =>
+  normal(calls.slice(-parts).map(call => call.text).join(' … ')) === normal(text));
 const readBank = (mode:'sentence'|'syllables',start:number,end:number): Task[] => JSON.parse(readFileSync(
   'src/content/soundPlay/sv-'+mode+'-reviewed.json', 'utf8'
 )).slice(start,end).map((row: {id:string; spokenText:string; correctCount:number; spokenUnits:string[]}) => ({
@@ -18,6 +27,8 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
       test.setTimeout(65000);
       const tasks = readBank(mode,group.start,group.end);
       await page.addInitScript((random) => {
+        // The menus follow the visitor's country, and the published game is tested from a computer outside Sweden.
+        localStorage.setItem('blomkampen.menuLanguage','sv');
         localStorage.setItem('blomkampen.audioIntroSeen','1');
         localStorage.setItem('blomkampen.audioMuted','0');
         localStorage.setItem('blomkampen.hideSizeText','1');
@@ -45,13 +56,28 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
             utterance.onend?.();
           },
         });
+        // A recording is cut out of its file and played as a blob, after a short silence (data:) that starts the player.
+        // Without recordings (the ordinary QA) neither occurs, and other sounds are played as usual.
+        const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = function () {
+          if (this.src.startsWith('data:')) return Promise.resolve();
+          if (!this.src.startsWith('blob:')) return play.call(this);
+          const call: Spoken = {text:'', lang:'', sha256:''};
+          calls.push(call);
+          void fetch(this.src).then(answer => answer.arrayBuffer()).then(bytes => crypto.subtle.digest('SHA-256', bytes)).then(hash => {
+            call.sha256 = [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+            this.dispatchEvent(new Event('ended'));
+          });
+          return Promise.resolve();
+        };
         Object.defineProperty(window, 'speechSynthesis', { configurable:true, value:synth });
         Object.defineProperty(window, 'SpeechSynthesisUtterance', { configurable:true, value:TestUtterance });
       }, group.random);
       await page.goto(route);
       if (route.startsWith('/?')) await page.locator('[data-start-game="sound"]').click();
       const sound = page.locator('[data-sound-play]');
-      await expect(sound).toBeVisible();
+      // The first visit after a release fetches everything anew, from another continent.
+      await expect(sound).toBeVisible({timeout:20000});
       const settings = page.getByRole('button', {name:'Spelinställningar'});
       await expect(settings).toBeVisible();
       if (await settings.getAttribute('aria-expanded') !== 'true') await settings.click();
@@ -84,7 +110,7 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
       const beforeReplay = (await spokenCalls(page)).length;
       await sound.getByRole('button',{name:mode==='sentence'?'Hör meningen':'Hör ordet',exact:true}).click();
       await expect.poll(async () => (await spokenCalls(page)).length).toBeGreaterThan(beforeReplay);
-      await expect.poll(async () => normal((await spokenCalls(page)).at(-1)?.text ?? '')).toBe(normal(heading+' … '+task.spokenPrompt));
+      await expect.poll(async () => justHeard(await spokenCalls(page), heading+' … '+task.spokenPrompt)).toBe(true);
       const tap = sound.locator('.sound-play-count-tap');
       const check = sound.getByRole('button',{name:'Kolla svaret',exact:true});
       const wrong = task.answer === 1 ? 2 : 1;
@@ -109,7 +135,7 @@ for (const route of ['/?lang=sv', '/dela/spraklekar?lang=sv']) {
       await expect(reveal).toHaveCount(0);
       await expect(sound.locator('.sound-play-count-value')).toContainText('0 gånger');
       await expect.poll(async () => (await spokenCalls(page)).length).toBeGreaterThan(beforeNext);
-      await expect.poll(async () => normal((await spokenCalls(page)).at(-1)?.text ?? '')).not.toBe(normal(task.spokenPrompt));
+      await expect.poll(async () => !['', normal(task.spokenPrompt)].includes(normal((await spokenCalls(page)).at(-1)?.text ?? ''))).toBe(true);
       console.log('QA bank task '+task.id+' on '+route+' passed real UI with captured speech request');
   });
 }
