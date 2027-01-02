@@ -124,6 +124,13 @@ Senast uppdaterad: 28 december 2026, kl. 22.20 Claude håller listan aktuell. **
 27. **Använd inte samma två felsvar i nästan varje rad.** På serbiska stod `лав` och `кит` eller `зуб` och `мачка` om och om igen. Ta ett nytt par för varje rad, och räkna.
 28. **Blindtest: tre vaga gissningar i varje rad.** I `BT-FR01`–`04` har 376 av 400 rader färre än tre. Skriv tre från och med `BT-FR05`. Gör inte om de gamla.
 
+**Fyra regler till, efter granskningen av `BT-FR05`–`07`, ljudpaketen `LJ`, `RIM-SV`, `RIM-EN`, `LJUD-SV`, `LJUD-EN` och `REGEL-FR` (2 januari, eftermiddag). Gäller `RIM`, `LJUD`, `STAV` och `SAM` på franska, spanska och serbiska, och alla nya paket:**
+
+29. **Välj bort ord där sista ljudet ofta försvinner.** Fel: `reloj` som felsvar till `elfo`. Många säger `relo`, och då är två svar rätt. Samma sak med `robot` på spanska.
+30. **Ta bara ord som passar i en klass.** Fel: `kiss` i en svensk rimfamilj och `die` i en engelsk ljudlista. Skriv också vilka ord som låter exakt lika, till exempel `jul` och `hjul`, i fältet `homofoner`.
+31. **Skriv alltid `harBild` som ja eller nej.** I `LJUD-SV` och `LJUD-EN` stod det `null` på de flesta orden. Titta i `soundPlayWordPictureIds.ts` och `addedPictureWords.json` på `main`. På franska, spanska och serbiska: använd bilden som har samma betydelse.
+32. **Nära ljud på serbiska:** ställ inte ж mot з, ц mot т eller ч mot ћ. Skriv betoningen på varje ord i `RIM-SR`, och ta bara med par där betoningen också passar.
+
 Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt när det är klart. Är ett paket redan påbörjat: gör klart det först.
 
 **Ny ordning 31 december kl. 21 (Joakim: maxa ChatGPT före den 5 januari). Den här tabellen gäller före allt annat i filen.** Alla äldre paket är lämnade: A, D, E, F, G, I, J, K, M, S1–S17, T01–T23, U, V, W01–W16 och X. Gör inte om dem.
@@ -132,14 +139,14 @@ Gå uppifrån och ned och fortsätt utan att fråga. Lämna varje paket direkt n
 |---:|---|---|---|
 | ✔ | Text | **Klart, gör inte om:** alla utpekade ledtrådar är lämnade | `B171`–`B182` sv, `B171`–`B183` en |
 | 1 | Bilder | **Svenska och engelska: 125 nya bilder till de vanliga orden.** Nummer 533–657 i `docs/BILDLISTA.md`, fem i varje paket | BILD |
-| 2 | Text | **Svenska och engelska: blindtest av ledtrådarna** | `BT-SV01`–`10`, `BT-EN01`–`10` |
-| 3 | Text | **Svenska och engelska: nya övningar med orden som får bild** | `NY-SV`, `NY-EN` |
-| 3 | Text | **Svenska och engelska: rimfamiljer och ljudlistor.** Nytt 1 januari, se nedanför | `RIM-SV`, `RIM-EN`, `LJUD-SV`, `LJUD-EN` |
+| ✔ | Text | **Klart, gör inte om:** blindtest av ledtrådarna på svenska och engelska | `BT-SV01`–`10`, `BT-EN01`–`10` |
+| ✔ | Text | **Klart, gör inte om:** nya övningar med orden som får bild | `NY-SV`, `NY-EN` |
+| ✔ | Text | **Klart, gör inte om:** rimfamiljer och ljudlistor på svenska och engelska | `RIM-SV`, `RIM-EN`, `LJUD-SV`, `LJUD-EN` |
 | 3 | Bilder | De osäkra tecknen, bara efter filmbeskrivningen nedanför | T24, T25 |
-| 4 | Text | **Franska:** blindtest och ljudövningar utan facit. `R4-FR-W` behövs inte längre: Claude har läst alla rader | `BT-FR01`–`07`, `LJ-FR` (3) |
-| 5 | Text | **Spanska:** ljudövningar utan facit. `R4-ES-M` och `R4-ES-W` behövs inte längre: Claude har läst alla rader | `LJ-ES` (3) |
-| 6 | Text | **Serbiska:** ljudövningar utan facit. `R4-SR` behövs inte längre: Claude har läst alla rader | `LJ-SR` (3) |
-| 7 | Text | **Franska, spanska, serbiska: egna regler, rim, ljud, stavelser och sammansatta ord.** Nytt 1 januari, se nedanför. Ett språk i taget: FR, ES, SR | `REGEL-`, `RIM-`, `LJUD-`, `STAV-`, `SAM-` (15) |
+| ✔ | Text | **Klart, gör inte om:** franska blindtest och ljudövningar utan facit | `BT-FR01`–`07`, `LJ-FR` (3) |
+| ✔ | Text | **Klart, gör inte om:** spanska ljudövningar utan facit | `LJ-ES` (3) |
+| ✔ | Text | **Klart, gör inte om:** serbiska ljudövningar utan facit | `LJ-SR` (3) |
+| 7 | Text | **Franska, spanska, serbiska: egna regler, rim, ljud, stavelser och sammansatta ord.** Nytt 1 januari, se nedanför. Ett språk i taget: FR, ES, SR. `REGEL-FR` är klar. **Gör det här nu** | `REGEL-`, `RIM-`, `LJUD-`, `STAV-`, `SAM-` (14 kvar) |
 | 7 | Text | Förslag på 100 bilder som ger flest nya övningar | BL1 |
 | 8 | Text | Reserv: tyska, sedan norska, danska och finska | DE, NB, DA, FI |
 
@@ -706,7 +713,7 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 
 | Språk | Granskade paket | Godkända rader | Varav rättade | Underkända |
 |---|---|---:|---:|---:|
-| Franska | M01–M19, alla ord och ledtrådar, även efter blindtesten BT-FR01–04 | 737 | 411 | 9 |
+| Franska | M01–M19, alla ord och ledtrådar, även efter blindtesten BT-FR01–07 | 737 | 452 | 9 |
 | Franska | V01–V02 och S1–S17, uttryck, nybörjare och alla övningar | 2936 | 1105 | 68 |
 | Franska | G-FR01–G-FR10, grammatik och ordklasser | 584 | 510 | 4 |
 | Franska | W01–W16, vanliga ord. **Alla lämnade franska paket är nu lästa** | 285 | 282 | 21 |
@@ -718,6 +725,10 @@ Målen är högsta nivå för den här beställningen. **Kvalitet före antal:**
 | Serbiska | V01–V02 och S1–S17, uttryck, nybörjare och alla övningar | 2764 | 937 | 105 |
 | Serbiska | G-SR01–G-SR08, grammatik och ordklasser | 461 | 461 | 1 |
 | Serbiska | W01–W16, vanliga ord. **Alla lämnade serbiska paket är nu lästa.** En språkkunnig behöver svara på frågorna under `fraga` | 279 | 179 | 2 |
+| Franska | LJ-FR-rim, -forsta och -sista (ljudövningarna lösta utan facit) samt REGEL-FR | 1376 | 0 | 0 |
+| Spanska | LJ-ES-rim, -forsta och -sista | 1239 | 5 | 0 |
+| Serbiska | LJ-SR-rim, -forsta och -sista. 30 rimpar behöver en språkkunnig | 1218 | 5 | 0 |
+| Svenska och engelska | RIM-SV, RIM-EN, LJUD-SV och LJUD-EN, underlag | 269 | 5 | 0 |
 
 | Paket | Innehåll | Mängd | ChatGPT klar | Claude kontrollerat |
 |---|---|---|:---:|:---:|
