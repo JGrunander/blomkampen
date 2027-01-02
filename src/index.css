@@ -2692,6 +2692,10 @@ button.round-graphite:hover { background: #373841; color: white; }
   margin-block:auto;
   margin-inline:auto;
 }
+/* Equal free space on both sides of the answer, edge to edge: the hand ends and the
+   flower begins equally far from it (owner decision 2 January 2027). */
+.word-game-shell[data-sign-tablet-layout] .sign-flower-row > .sign-character { justify-self:end; }
+.word-game-shell[data-sign-tablet-layout] .sign-flower-row > .sign-flower-wrap { justify-self:start; }
 .word-game-shell[data-sign-tablet-layout] .sign-character.sign-character { margin-inline:0; }
 /* The flower is drawn in the middle half of its own box. Take away the empty
    quarter on each side, so the answer has the same distance to the hand and to
