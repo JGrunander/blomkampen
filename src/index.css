@@ -3105,3 +3105,22 @@ button.round-graphite:hover { background: #373841; color: white; }
 
 /* Hand alphabet: the magnifier sits right by the lower edge of the card (owner's request 29 December). */
 .word-game-shell .sign-character button > [data-sign-zoom-icon][data-sign-zoom-icon] { right:-5px; bottom:-5px; }
+
+/* Tablets: letters and keys as tall as in the sign alphabet, and every larger
+   keyboard size still a step above (owner decision 2 January 2027). */
+@media (pointer:coarse) and (orientation:landscape) and (min-width:900px) and (min-height:650px) and (max-width:1440px) {
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"]:not([data-sign-tablet-layout]) [data-game-keyboard] { --word-key-scale:1; }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"]:not([data-sign-tablet-layout]) [data-game-keyboard] div:has(> [data-testid="letter-row"][style]) {
+    width:min(93vw,100%) !important; max-width:min(93vw,100%) !important;
+  }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"] [data-game-keyboard][data-letter-size="2"] { --word-key-scale:1.08; }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"] [data-game-keyboard][data-letter-size="3"] { --word-key-scale:1.16; }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"] [data-game-keyboard][data-letter-size="4"] { --word-key-scale:1.24; }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"] [data-game-keyboard][data-letter-size="5"] { --word-key-scale:1.32; }
+  .word-game-shell[data-game-mode="word"][data-screen-layout="large"]:not([data-sign-tablet-layout]) [data-game-keyboard] [data-testid="letter-row"][style] > div > button:first-child {
+    height:auto;
+    min-height:calc(clamp(56px,56px + (100dvh - 768px) * .25,76px) * var(--word-key-scale)) !important;
+    font-size:calc(clamp(30px,4.4vw,42px) * var(--word-key-scale)) !important;
+    line-height:1;
+  }
+}
