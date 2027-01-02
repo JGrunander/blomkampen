@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 16,
-    "rattadeFalt": 19,
+    "rattadeRader": 18,
+    "rattadeFalt": 22,
     "underkanda": 0,
     "r2Rattelser": 10
   },
@@ -102,7 +102,7 @@
           "CANARD"
         ],
         "hint": "Oiseau qui nage, fait coin-coin et a un bec large et plat.",
-        "vagueHint": "À la mare, ses petits nagent en file derrière lui.",
+        "vagueHint": "À la mare, ses petits le suivent en file.",
         "status": "andrad"
       }
     },
@@ -255,7 +255,7 @@
           "VER DE TERRE"
         ],
         "hint": "Animal long et mou, sans pattes, qui creuse des galeries dans le sol.",
-        "vagueHint": "Après la pluie, il sort du sol et se tortille sur le chemin.",
+        "vagueHint": "Après la pluie, il se tortille sur le chemin du jardin.",
         "status": "andrad"
       }
     },
@@ -272,7 +272,7 @@
           "FOURMI"
         ],
         "hint": "Petit insecte qui marche souvent en file et vit en grand groupe.",
-        "vagueHint": "Plusieurs de ces petits animaux s'entraident pour porter une miette de pain.",
+        "vagueHint": "Elle porte une miette de pain plus grosse qu'elle.",
         "status": "andrad"
       }
     },
@@ -854,6 +854,30 @@
       "fore": "On le tond pour faire de la laine et tricoter des pulls chauds.",
       "efter": "Après la tonte, on peut tricoter un pull bien chaud.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.ant",
+      "ord": "fourmi",
+      "falt": "vagueHint",
+      "fore": "Plusieurs de ces petits animaux s'entraident pour porter une miette de pain.",
+      "efter": "Elle porte une miette de pain plus grosse qu'elle.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
+    },
+    {
+      "conceptId": "completed.animal.earthworm",
+      "ord": "ver de terre",
+      "falt": "vagueHint",
+      "fore": "Après la pluie, il sort du sol et se tortille sur le chemin.",
+      "efter": "Après la pluie, il se tortille sur le chemin du jardin.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.duck",
+      "ord": "canard",
+      "falt": "vagueHint",
+      "fore": "À la mare, ses petits nagent en file derrière lui.",
+      "efter": "À la mare, ses petits le suivent en file.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

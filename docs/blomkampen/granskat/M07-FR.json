@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 28,
-    "rattadeFalt": 33,
+    "rattadeRader": 30,
+    "rattadeFalt": 35,
     "underkanda": 0,
     "r2Rattelser": 9
   },
@@ -85,7 +85,7 @@
           "VOLER"
         ],
         "hint": "Se déplacer dans l'air, comme un oiseau ou un avion.",
-        "vagueHint": "Depuis le hublot, tu vois les champs tout petits sous les nuages.",
+        "vagueHint": "Peter Pan sait le faire sans avoir d'ailes.",
         "status": "andrad"
       }
     },
@@ -119,8 +119,8 @@
           "CRIER"
         ],
         "hint": "Parler très fort pour être entendu de loin.",
-        "vagueHint": "Tu veux que quelqu'un t'entende de l'autre côté de la cour.",
-        "status": "ny"
+        "vagueHint": "Ton ami est tout au bout de la cour et ne se retourne pas.",
+        "status": "andrad"
       }
     },
     {
@@ -966,6 +966,22 @@
       "fore": "Le vieux papier finit en plusieurs morceaux, sans ciseaux.",
       "efter": "Ouvre le papier cadeau sans ciseaux !",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.verb.shout",
+      "ord": "crier",
+      "falt": "vagueHint",
+      "fore": "Tu veux que quelqu'un t'entende de l'autre côté de la cour.",
+      "efter": "Ton ami est tout au bout de la cour et ne se retourne pas.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.action.fly",
+      "ord": "voler",
+      "falt": "vagueHint",
+      "fore": "Depuis le hublot, tu vois les champs tout petits sous les nuages.",
+      "efter": "Peter Pan sait le faire sans avoir d'ailes.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
     }
   ],
   "underkanda": [],

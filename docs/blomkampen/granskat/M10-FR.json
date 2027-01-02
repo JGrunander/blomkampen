@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 16,
-    "rattadeFalt": 16,
+    "rattadeRader": 18,
+    "rattadeFalt": 20,
     "underkanda": 0,
     "r2Rattelser": 8
   },
@@ -68,7 +68,7 @@
           "BRETELLES"
         ],
         "hint": "Deux bandes sur les épaules qui tiennent le pantalon.",
-        "vagueHint": "Même sans ceinture, elles empêchent ton pantalon de tomber.",
+        "vagueHint": "Avec elles, pas besoin de ceinture.",
         "status": "andrad"
       }
     },
@@ -357,7 +357,7 @@
           "ORTEIL"
         ],
         "hint": "Une des cinq petites parties que tu peux bouger au bout du pied.",
-        "vagueHint": "Il peut dépasser par un trou au bout d'une chaussette.",
+        "vagueHint": "Il peut dépasser par un trou de ta chaussette.",
         "status": "andrad"
       }
     },
@@ -629,7 +629,7 @@
           "POUMON"
         ],
         "hint": "Il se remplit d'air dans ta poitrine quand tu respires.",
-        "vagueHint": "L'air en sort quand tu gonfles un ballon.",
+        "vagueHint": "Tu en as un de chaque côté du cœur.",
         "status": "andrad"
       }
     },
@@ -646,7 +646,7 @@
           "FOIE"
         ],
         "hint": "Partie du corps sous les côtes qui aide à nettoyer le sang.",
-        "vagueHint": "Il aide ton corps à utiliser les graisses des aliments.",
+        "vagueHint": "Il est à droite, juste à côté de ton estomac.",
         "status": "andrad"
       }
     },
@@ -830,6 +830,38 @@
       "fore": "Ta chaussette peut la couvrir juste au-dessus du pied.",
       "efter": "Si tu la tords en courant, tu boites un peu.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.body.lung",
+      "ord": "poumon",
+      "falt": "vagueHint",
+      "fore": "L'air en sort quand tu gonfles un ballon.",
+      "efter": "Tu en as un de chaque côté du cœur.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
+    },
+    {
+      "conceptId": "subject.body.toe",
+      "ord": "orteil",
+      "falt": "vagueHint",
+      "fore": "Il peut dépasser par un trou au bout d'une chaussette.",
+      "efter": "Il peut dépasser par un trou de ta chaussette.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.body.liver",
+      "ord": "foie",
+      "falt": "vagueHint",
+      "fore": "Il aide ton corps à utiliser les graisses des aliments.",
+      "efter": "Il est à droite, juste à côté de ton estomac.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.clothing.suspenders",
+      "ord": "bretelles",
+      "falt": "vagueHint",
+      "fore": "Même sans ceinture, elles empêchent ton pantalon de tomber.",
+      "efter": "Avec elles, pas besoin de ceinture.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

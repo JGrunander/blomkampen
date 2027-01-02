@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 20,
-    "rattadeFalt": 25,
+    "rattadeRader": 24,
+    "rattadeFalt": 30,
     "underkanda": 0,
     "r2Rattelser": 9
   },
@@ -65,7 +65,8 @@
         "ord": "heureux",
         "artikel": null,
         "godkanda": [
-          "HEUREUX"
+          "HEUREUX",
+          "CONTENT"
         ],
         "hint": "Tu te sens bien quand il t'arrive quelque chose de joyeux.",
         "vagueHint": "Une bonne nouvelle te fait sourire.",
@@ -119,7 +120,7 @@
           "EFFRAYÉ"
         ],
         "hint": "Tu ressens de la peur et tu as envie de te cacher.",
-        "vagueHint": "Un bruit fort et soudain peut faire battre ton cœur plus vite.",
+        "vagueHint": "Tu entends un bruit bizarre sous ton lit et tu n'oses plus bouger.",
         "status": "andrad"
       }
     },
@@ -220,8 +221,8 @@
         "godkanda": [
           "ENTHOUSIASTE"
         ],
-        "hint": "Tu as hâte de faire quelque chose qui te plaît.",
-        "vagueHint": "La veille d'une sortie que tu attends, tu as du mal à dormir.",
+        "hint": "Qui a très envie de faire quelque chose qui lui plaît.",
+        "vagueHint": "Tu parles sans arrêt de la sortie de demain : tu es comme ça.",
         "status": "andrad"
       }
     },
@@ -269,7 +270,8 @@
         "ord": "nerveux",
         "artikel": null,
         "godkanda": [
-          "NERVEUX"
+          "NERVEUX",
+          "ANXIEUX"
         ],
         "hint": "Tu t'inquiètes de quelque chose qui va bientôt arriver.",
         "vagueHint": "Avant de parler devant la classe, tes mains peuvent trembler un peu.",
@@ -902,6 +904,56 @@
       "fore": "Quelqu'un triche au jeu et tu fronces les sourcils.",
       "efter": "Tu croises les bras et tu claques la porte de ta chambre.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.feeling.scared",
+      "ord": "effrayé",
+      "falt": "vagueHint",
+      "fore": "Un bruit fort et soudain peut faire battre ton cœur plus vite.",
+      "efter": "Tu entends un bruit bizarre sous ton lit et tu n'oses plus bouger.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
+    },
+    {
+      "conceptId": "shared.feeling.nervous",
+      "ord": "nerveux",
+      "falt": "godkanda",
+      "fore": [
+        "NERVEUX"
+      ],
+      "efter": [
+        "NERVEUX",
+        "ANXIEUX"
+      ],
+      "skal": "Blindtest: ordet betyder samma sak och har lika många bokstäver."
+    },
+    {
+      "conceptId": "shared.feeling.happy",
+      "ord": "heureux",
+      "falt": "godkanda",
+      "fore": [
+        "HEUREUX"
+      ],
+      "efter": [
+        "HEUREUX",
+        "CONTENT"
+      ],
+      "skal": "Blindtest: ordet betyder samma sak och har lika många bokstäver."
+    },
+    {
+      "conceptId": "shared.feeling.excited",
+      "ord": "enthousiaste",
+      "falt": "hint",
+      "fore": "Tu as hâte de faire quelque chose qui te plaît.",
+      "efter": "Qui a très envie de faire quelque chose qui lui plaît.",
+      "skal": "Gissningen blev substantivet enthousiasme. Nu frågar ledtråden efter en egenskap."
+    },
+    {
+      "conceptId": "shared.feeling.excited",
+      "ord": "enthousiaste",
+      "falt": "vagueHint",
+      "fore": "La veille d'une sortie que tu attends, tu as du mal à dormir.",
+      "efter": "Tu parles sans arrêt de la sortie de demain : tu es comme ça.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
     }
   ],
   "underkanda": [],

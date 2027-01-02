@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 20,
-    "rattadeFalt": 25,
+    "rattadeRader": 25,
+    "rattadeFalt": 34,
     "underkanda": 0,
     "r2Rattelser": 13
   },
@@ -187,8 +187,8 @@
           "KIWI"
         ],
         "hint": "Petit fruit à peau brune et à chair verte pleine de graines noires.",
-        "vagueHint": "On peut le couper en deux et le manger à la cuillère directement dans sa peau.",
-        "status": "behall"
+        "vagueHint": "On le coupe en deux et on le mange à la petite cuillère.",
+        "status": "andrad"
       }
     },
     {
@@ -204,7 +204,7 @@
           "MANGUE"
         ],
         "hint": "Un fruit tropical à chair sucrée jaune ou orange et à gros noyau plat.",
-        "vagueHint": "Tu peux découper de petits carrés dans sa chair jaune, puis retourner la peau.",
+        "vagueHint": "Tu la coupes en petits carrés, puis tu retournes la peau.",
         "status": "andrad"
       }
     },
@@ -255,7 +255,7 @@
           "MYRTILLE AMÉRICAINE"
         ],
         "hint": "Petites baies foncées, claires à l'intérieur, qui poussent sur de hauts buissons.",
-        "vagueHint": "Pour les cueillir, on n'a souvent pas besoin de se baisser.",
+        "vagueHint": "Au supermarché, on l'achète en barquette, près des fraises et des framboises.",
         "status": "andrad"
       }
     },
@@ -272,7 +272,7 @@
           "GRATIN DE POMMES DE TERRE"
         ],
         "hint": "Rondelles du légume des frites, cuites au four avec de la crème.",
-        "vagueHint": "Dans le four, la crème fait des bulles et le dessus devient doré.",
+        "vagueHint": "Le dessus est doré et croustillant, et on se sert avec une grande cuillère.",
         "status": "andrad"
       }
     },
@@ -306,7 +306,7 @@
           "SOUPE DE TOMATES"
         ],
         "hint": "Plat rouge que l'on mange à la cuillère, au goût un peu proche du ketchup.",
-        "vagueHint": "On peut en manger un bol chaud avec une tartine au fromage.",
+        "vagueHint": "Quand il fait froid, tu en prends un bol avec une tartine au fromage.",
         "status": "andrad"
       }
     },
@@ -391,8 +391,8 @@
           "CHOU"
         ],
         "hint": "Légume qui ressemble souvent à une boule de feuilles.",
-        "vagueHint": "Tu peux couper ses feuilles en fines lamelles ou enrouler de la viande dedans.",
-        "status": "ny"
+        "vagueHint": "On raconte que les petits garçons naissent dedans.",
+        "status": "andrad"
       }
     },
     {
@@ -510,8 +510,8 @@
           "SUCRE"
         ],
         "hint": "Petits grains que l'on met dans les gâteaux, les bonbons ou le thé.",
-        "vagueHint": "Les grains blancs disparaissent quand tu remues ton thé chaud.",
-        "status": "ny"
+        "vagueHint": "Avec un peu de citron, c'est très bon sur une crêpe.",
+        "status": "andrad"
       }
     },
     {
@@ -595,7 +595,7 @@
           "PREMIER MINISTRE"
         ],
         "hint": "Personne qui dirige l'équipe chargée de gouverner un pays.",
-        "vagueHint": "Après les élections, cette personne peut choisir qui gouvernera le pays avec elle.",
+        "vagueHint": "En France, c'est le président qui choisit cette personne.",
         "status": "andrad"
       }
     },
@@ -629,7 +629,7 @@
           "GLACÉ"
         ],
         "hint": "Très froid, comme un objet qui vient de sortir du congélateur.",
-        "vagueHint": "Le verre sort du congélateur et tu veux le lâcher tout de suite.",
+        "vagueHint": "En janvier, l'eau du lac te ferait ressortir en criant.",
         "status": "andrad"
       }
     },
@@ -902,6 +902,78 @@
       "fore": "On le coupe en deux et on retire les graines à la cuillère.",
       "efter": "En été, on le coupe en tranches et on laisse la peau.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.expression.potato-gratin",
+      "ord": "gratin de pommes de terre",
+      "falt": "vagueHint",
+      "fore": "Dans le four, la crème fait des bulles et le dessus devient doré.",
+      "efter": "Le dessus est doré et croustillant, et on se sert avec une grande cuillère.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.expression.prime-minister",
+      "ord": "Premier ministre",
+      "falt": "vagueHint",
+      "fore": "Après les élections, cette personne peut choisir qui gouvernera le pays avec elle.",
+      "efter": "En France, c'est le président qui choisit cette personne.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.expression.tomato-soup",
+      "ord": "soupe de tomates",
+      "falt": "vagueHint",
+      "fore": "On peut en manger un bol chaud avec une tartine au fromage.",
+      "efter": "Quand il fait froid, tu en prends un bol avec une tartine au fromage.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0140",
+      "ord": "mangue",
+      "falt": "vagueHint",
+      "fore": "Tu peux découper de petits carrés dans sa chair jaune, puis retourner la peau.",
+      "efter": "Tu la coupes en petits carrés, puis tu retournes la peau.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0139",
+      "ord": "kiwi",
+      "falt": "vagueHint",
+      "fore": "On peut le couper en deux et le manger à la cuillère directement dans sa peau.",
+      "efter": "On le coupe en deux et on le mange à la petite cuillère.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "vocabulary.easy.20261104.10.sv.05",
+      "ord": "chou",
+      "falt": "vagueHint",
+      "fore": "Tu peux couper ses feuilles en fines lamelles ou enrouler de la viande dedans.",
+      "efter": "On raconte que les petits garçons naissent dedans.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.extra.blueberry",
+      "ord": "myrtille américaine",
+      "falt": "vagueHint",
+      "fore": "Pour les cueillir, on n'a souvent pas besoin de se baisser.",
+      "efter": "Au supermarché, on l'achète en barquette, près des fraises et des framboises.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
+    },
+    {
+      "conceptId": "subject.food.sugar",
+      "ord": "sucre",
+      "falt": "vagueHint",
+      "fore": "Les grains blancs disparaissent quand tu remues ton thé chaud.",
+      "efter": "Avec un peu de citron, c'est très bon sur une crêpe.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.expression.ice-cold",
+      "ord": "glacé",
+      "falt": "vagueHint",
+      "fore": "Le verre sort du congélateur et tu veux le lâcher tout de suite.",
+      "efter": "En janvier, l'eau du lac te ferait ressortir en criant.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

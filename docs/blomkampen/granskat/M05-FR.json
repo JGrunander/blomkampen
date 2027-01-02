@@ -16,7 +16,7 @@
     "rader": 40,
     "godkanda": 36,
     "rattadeRader": 24,
-    "rattadeFalt": 35,
+    "rattadeFalt": 39,
     "underkanda": 4,
     "r2Rattelser": 20
   },
@@ -153,7 +153,7 @@
           "GRAND-MÈRE MATERNELLE"
         ],
         "hint": "La maman de ta maman.",
-        "vagueHint": "Elle a vu grandir ta maman, qui était son bébé.",
+        "vagueHint": "Sa fille, c'est la femme qui t'a mis au monde.",
         "status": "andrad"
       }
     },
@@ -307,7 +307,7 @@
           "MEMBRE DE LA FAMILLE"
         ],
         "hint": "Quelqu'un comme ta cousine, ton oncle ou ta grand-mère.",
-        "vagueHint": "Tu peux le retrouver à Noël chez tes grands-parents, avec tes cousins.",
+        "vagueHint": "Ton frère en est un, mais pas ton voisin.",
         "status": "andrad"
       }
     },
@@ -341,7 +341,7 @@
           "BEAU-FILS"
         ],
         "hint": "Garçon dont tu épouses le papa ou la maman, sans être son parent.",
-        "vagueHint": "Son papa ou sa maman vit avec toi, alors tu l'aides à grandir.",
+        "vagueHint": "Il t'appelle par ton prénom, car il a déjà un père.",
         "status": "andrad"
       }
     },
@@ -392,7 +392,7 @@
           "GRAND-PÈRE"
         ],
         "hint": "Le papa de ton papa ou de ta maman.",
-        "vagueHint": "Il a connu ton papa ou ta maman tout bébé.",
+        "vagueHint": "Il te raconte des histoires de l'époque où il avait ton âge.",
         "status": "andrad"
       }
     },
@@ -916,6 +916,38 @@
       "fore": "Dans les vieux contes, il se cache dans la montagne quand le jour se lève.",
       "efter": "On raconte qu'il se change en pierre quand le soleil se lève.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0308",
+      "ord": "membre de la famille",
+      "falt": "vagueHint",
+      "fore": "Tu peux le retrouver à Noël chez tes grands-parents, avec tes cousins.",
+      "efter": "Ton frère en est un, mais pas ton voisin.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
+    },
+    {
+      "conceptId": "legacy.sv.0314",
+      "ord": "beau-fils",
+      "falt": "vagueHint",
+      "fore": "Son papa ou sa maman vit avec toi, alors tu l'aides à grandir.",
+      "efter": "Il t'appelle par ton prénom, car il a déjà un père.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
+    },
+    {
+      "conceptId": "legacy.sv.0299",
+      "ord": "grand-mère maternelle",
+      "falt": "vagueHint",
+      "fore": "Elle a vu grandir ta maman, qui était son bébé.",
+      "efter": "Sa fille, c'est la femme qui t'a mis au monde.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.extra.grandfather",
+      "ord": "grand-père",
+      "falt": "vagueHint",
+      "fore": "Il a connu ton papa ou ta maman tout bébé.",
+      "efter": "Il te raconte des histoires de l'époque où il avait ton âge.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [

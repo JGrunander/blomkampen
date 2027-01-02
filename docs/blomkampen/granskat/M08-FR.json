@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 38,
-    "rattadeRader": 20,
-    "rattadeFalt": 30,
+    "rattadeRader": 22,
+    "rattadeFalt": 34,
     "underkanda": 2,
     "r2Rattelser": 9
   },
@@ -188,8 +188,8 @@
           "COUVERCLE"
         ],
         "hint": "Pièce qui ferme une casserole ou un bocal par le dessus.",
-        "vagueHint": "Tu le soulèves pour voir ce qu'il y a dans la casserole.",
-        "status": "ny"
+        "vagueHint": "Tu le soulèves pour voir si l'eau bout.",
+        "status": "andrad"
       }
     },
     {
@@ -205,8 +205,8 @@
           "PEIGNE"
         ],
         "hint": "Objet avec une rangée de dents que tu passes dans tes cheveux.",
-        "vagueHint": "Il t'aide à défaire les nœuds de tes cheveux le matin.",
-        "status": "ny"
+        "vagueHint": "Il t'aide à défaire les nœuds le matin.",
+        "status": "andrad"
       }
     },
     {
@@ -358,8 +358,8 @@
           "BOUTON DE PORTE"
         ],
         "hint": "Poignée ronde que tu tournes pour entrer dans une pièce.",
-        "vagueHint": "Avec les mains mouillées, tu as du mal à le tourner pour sortir.",
-        "status": "ny"
+        "vagueHint": "Avec les mains mouillées, il glisse et tu restes enfermé.",
+        "status": "andrad"
       }
     },
     {
@@ -392,8 +392,8 @@
           "CALE-PORTE"
         ],
         "hint": "Petit objet en pente, posé au sol, qui garde une entrée ouverte.",
-        "vagueHint": "Tes bras sont pleins, mais grâce à lui le passage reste ouvert.",
-        "status": "ny"
+        "vagueHint": "Tes bras sont pleins, mais grâce à lui tu passes sans problème.",
+        "status": "andrad"
       }
     },
     {
@@ -909,6 +909,38 @@
       "fore": "À la fête, elle protège la table si quelqu'un renverse son verre.",
       "efter": "Le jour de la fête, attention de ne pas la tacher avec la sauce.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.08",
+      "ord": "peigne",
+      "falt": "vagueHint",
+      "fore": "Il t'aide à défaire les nœuds de tes cheveux le matin.",
+      "efter": "Il t'aide à défaire les nœuds le matin.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.07",
+      "ord": "couvercle",
+      "falt": "vagueHint",
+      "fore": "Tu le soulèves pour voir ce qu'il y a dans la casserole.",
+      "efter": "Tu le soulèves pour voir si l'eau bout.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "ordinary.common.home-round-turning-doorknob",
+      "ord": "bouton de porte",
+      "falt": "vagueHint",
+      "fore": "Avec les mains mouillées, tu as du mal à le tourner pour sortir.",
+      "efter": "Avec les mains mouillées, il glisse et tu restes enfermé.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "ordinary.common.home-doorstop-floor-wedge",
+      "ord": "cale-porte",
+      "falt": "vagueHint",
+      "fore": "Tes bras sont pleins, mais grâce à lui le passage reste ouvert.",
+      "efter": "Tes bras sont pleins, mais grâce à lui tu passes sans problème.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [

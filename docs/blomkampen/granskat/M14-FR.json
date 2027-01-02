@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 30,
-    "rattadeFalt": 38,
+    "rattadeRader": 32,
+    "rattadeFalt": 44,
     "underkanda": 0,
     "r2Rattelser": 9
   },
@@ -136,7 +136,7 @@
           "CARNET DE NOTES"
         ],
         "hint": "Cahier où le professeur écrit les résultats de ses élèves.",
-        "vagueHint": "Le professeur le regarde avant de remplir les bulletins.",
+        "vagueHint": "Après un contrôle, on y ajoute un 15 ou un 18.",
         "status": "andrad"
       }
     },
@@ -272,7 +272,7 @@
           "SORTIE SCOLAIRE"
         ],
         "hint": "Visite ou activité hors de l'école avec la classe.",
-        "vagueHint": "Toute la classe attend le bus avec son pique-nique.",
+        "vagueHint": "Tout le monde monte dans le bus avec son pique-nique pour aller au zoo.",
         "status": "andrad"
       }
     },
@@ -628,9 +628,9 @@
         "godkanda": [
           "SMARTPHONE"
         ],
-        "hint": "Téléphone que tu utilises aussi pour des applications et internet.",
-        "vagueHint": "Dans ta poche, il peut afficher un plan et appeler ta famille.",
-        "status": "ny"
+        "hint": "Petit appareil pour appeler, prendre des photos et aller sur internet.",
+        "vagueHint": "Dans ta poche, il peut te montrer le chemin sur un plan.",
+        "status": "andrad"
       }
     },
     {
@@ -646,8 +646,8 @@
           "CHARGEUR"
         ],
         "hint": "Objet que tu branches quand ton téléphone n'a presque plus de batterie.",
-        "vagueHint": "En voyage, tu l'emportes avec son câble.",
-        "status": "ny"
+        "vagueHint": "Si tu l'oublies en vacances, ta tablette s'éteint vite.",
+        "status": "andrad"
       }
     },
     {
@@ -680,8 +680,8 @@
           "SOURIS"
         ],
         "hint": "Petit objet que tu déplaces à la main pour diriger la flèche de l'ordinateur.",
-        "vagueHint": "Elle fait « clic » sous ton doigt.",
-        "status": "ny"
+        "vagueHint": "Elle glisse sur son petit tapis et fait « clic ».",
+        "status": "andrad"
       }
     },
     {
@@ -1006,6 +1006,54 @@
       "fore": "Même un petit morceau cassé peut colorier tout le ciel de ton dessin.",
       "efter": "Même cassés, ils servent encore à colorier tout le ciel.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "school.technology.charger",
+      "ord": "chargeur",
+      "falt": "vagueHint",
+      "fore": "En voyage, tu l'emportes avec son câble.",
+      "efter": "Si tu l'oublies en vacances, ta tablette s'éteint vite.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
+    },
+    {
+      "conceptId": "school.technology.computer-mouse",
+      "ord": "souris",
+      "falt": "vagueHint",
+      "fore": "Elle fait « clic » sous ton doigt.",
+      "efter": "Elle glisse sur son petit tapis et fait « clic ».",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
+    },
+    {
+      "conceptId": "legacy.sv.0292",
+      "ord": "sortie scolaire",
+      "falt": "vagueHint",
+      "fore": "Toute la classe attend le bus avec son pique-nique.",
+      "efter": "Tout le monde monte dans le bus avec son pique-nique pour aller au zoo.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0284",
+      "ord": "carnet de notes",
+      "falt": "vagueHint",
+      "fore": "Le professeur le regarde avant de remplir les bulletins.",
+      "efter": "Après un contrôle, on y ajoute un 15 ou un 18.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "school.technology.smartphone",
+      "ord": "smartphone",
+      "falt": "hint",
+      "fore": "Téléphone que tu utilises aussi pour des applications et internet.",
+      "efter": "Petit appareil pour appeler, prendre des photos et aller sur internet.",
+      "skal": "« Téléphone » har samma del som svaret smartphone."
+    },
+    {
+      "conceptId": "school.technology.smartphone",
+      "ord": "smartphone",
+      "falt": "vagueHint",
+      "fore": "Dans ta poche, il peut afficher un plan et appeler ta famille.",
+      "efter": "Dans ta poche, il peut te montrer le chemin sur un plan.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

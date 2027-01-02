@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 32,
-    "rattadeFalt": 42,
+    "rattadeRader": 35,
+    "rattadeFalt": 50,
     "underkanda": 0,
     "r2Rattelser": 11
   },
@@ -274,7 +274,7 @@
           "COURSE À PIED"
         ],
         "hint": "Sport où tu avances vite sans vélo ni autre véhicule.",
-        "vagueHint": "Tu peux faire plusieurs tours d'une piste de sport.",
+        "vagueHint": "Tu fais plusieurs tours de stade et tu arrives tout essoufflé.",
         "status": "andrad"
       }
     },
@@ -358,8 +358,8 @@
         "godkanda": [
           "FLOORBALL"
         ],
-        "hint": "Sport en salle avec des crosses et une balle légère percée de trous.",
-        "vagueHint": "Dans le gymnase, on essaie de marquer dans un petit but.",
+        "hint": "Sport en salle, avec des crosses en plastique et deux petits buts.",
+        "vagueHint": "On y joue au gymnase, un peu comme au hockey, mais sans patins.",
         "status": "andrad"
       }
     },
@@ -444,7 +444,7 @@
           "LUTTE"
         ],
         "hint": "Sport où deux personnes tentent de se mettre au sol avec des prises.",
-        "vagueHint": "Tu essaies de mettre les deux épaules de ton adversaire sur le tapis.",
+        "vagueHint": "Les deux épaules de ton adversaire touchent le tapis : tu as gagné !",
         "status": "andrad"
       }
     },
@@ -479,7 +479,7 @@
           "TENNIS DE TABLE"
         ],
         "hint": "Sport avec deux petites raquettes, une petite balle et un filet bas.",
-        "vagueHint": "La balle est si légère qu'un souffle peut la faire bouger.",
+        "vagueHint": "Dans certains parcs, on y joue sur une table en béton.",
         "status": "andrad"
       }
     },
@@ -614,7 +614,7 @@
         "godkanda": [
           "TIR SPORTIF"
         ],
-        "hint": "Sport où l'on vise une cible avec une carabine.",
+        "hint": "Activité où l'on vise une cible avec une carabine.",
         "vagueHint": "Tu gagnes plus de points quand la marque est proche du centre.",
         "status": "andrad"
       }
@@ -648,7 +648,7 @@
         "godkanda": [
           "BASE-BALL"
         ],
-        "hint": "Sport où tu frappes une balle avec une batte et cours sur le terrain.",
+        "hint": "Sport américain où l'on frappe avec une batte, puis on court.",
         "vagueHint": "Le joueur porte un gros gant et une casquette.",
         "status": "andrad"
       }
@@ -665,7 +665,7 @@
         "godkanda": [
           "VOLLEY-BALL"
         ],
-        "hint": "Sport où deux équipes renvoient un ballon au-dessus d'un filet sans le laisser tomber.",
+        "hint": "Sport où deux équipes jouent avec les mains au-dessus d'un filet.",
         "vagueHint": "Chaque équipe a droit à trois touches, pas plus.",
         "status": "andrad"
       }
@@ -1046,6 +1046,70 @@
       "fore": "Ton équipe essaie de marquer en lançant la balle dans le but.",
       "efter": "Sur le terrain, on dirait que les joueurs chassent des papillons.",
       "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
+    },
+    {
+      "conceptId": "shared.extra.baseball",
+      "ord": "base-ball",
+      "falt": "hint",
+      "fore": "Sport où tu frappes une balle avec une batte et cours sur le terrain.",
+      "efter": "Sport américain où l'on frappe avec une batte, puis on court.",
+      "skal": "« Balle » låter som slutet av svaret base-ball."
+    },
+    {
+      "conceptId": "legacy.sv.0474",
+      "ord": "floorball",
+      "falt": "hint",
+      "fore": "Sport en salle avec des crosses et une balle légère percée de trous.",
+      "efter": "Sport en salle, avec des crosses en plastique et deux petits buts.",
+      "skal": "« Balle » låter som slutet av svaret, och den vaga gav ingen gissning."
+    },
+    {
+      "conceptId": "legacy.sv.0474",
+      "ord": "floorball",
+      "falt": "vagueHint",
+      "fore": "Dans le gymnase, on essaie de marquer dans un petit but.",
+      "efter": "On y joue au gymnase, un peu comme au hockey, mais sans patins.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
+    },
+    {
+      "conceptId": "legacy.sv.0469",
+      "ord": "course à pied",
+      "falt": "vagueHint",
+      "fore": "Tu peux faire plusieurs tours d'une piste de sport.",
+      "efter": "Tu fais plusieurs tours de stade et tu arrives tout essoufflé.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0489",
+      "ord": "tir sportif",
+      "falt": "hint",
+      "fore": "Sport où l'on vise une cible avec une carabine.",
+      "efter": "Activité où l'on vise une cible avec une carabine.",
+      "skal": "« Sport » är en del av svaret tir sportif."
+    },
+    {
+      "conceptId": "legacy.sv.0479",
+      "ord": "lutte",
+      "falt": "vagueHint",
+      "fore": "Tu essaies de mettre les deux épaules de ton adversaire sur le tapis.",
+      "efter": "Les deux épaules de ton adversaire touchent le tapis : tu as gagné !",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.extra.volleyball",
+      "ord": "volley-ball",
+      "falt": "hint",
+      "fore": "Sport où deux équipes renvoient un ballon au-dessus d'un filet sans le laisser tomber.",
+      "efter": "Sport où deux équipes jouent avec les mains au-dessus d'un filet.",
+      "skal": "« Ballon » låter som slutet av svaret volley-ball."
+    },
+    {
+      "conceptId": "legacy.sv.0481",
+      "ord": "ping-pong",
+      "falt": "vagueHint",
+      "fore": "La balle est si légère qu'un souffle peut la faire bouger.",
+      "efter": "Dans certains parcs, on y joue sur une table en béton.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

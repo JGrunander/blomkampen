@@ -16,7 +16,7 @@
     "rader": 40,
     "godkanda": 40,
     "rattadeRader": 20,
-    "rattadeFalt": 33,
+    "rattadeFalt": 34,
     "underkanda": 0,
     "r2Rattelser": 11
   },
@@ -376,7 +376,7 @@
           "PHARMACIEN"
         ],
         "hint": "Personne qui donne les médicaments et explique comment les prendre.",
-        "vagueHint": "Elle lit l'ordonnance du médecin derrière son comptoir.",
+        "vagueHint": "Derrière son comptoir, cette personne lit l'ordonnance du médecin.",
         "status": "andrad"
       }
     },
@@ -984,6 +984,14 @@
       "fore": "Si deux personnes ne disent pas la même chose, elle cherche la vérité.",
       "efter": "Un micro à la main, cette personne pose des questions au maire.",
       "skal": "Blindtest: gissningen blev fel eller en annan lika vanlig lösning passade."
+    },
+    {
+      "conceptId": "subject.job.pharmacist",
+      "ord": "pharmacien",
+      "falt": "vagueHint",
+      "fore": "Elle lit l'ordonnance du médecin derrière son comptoir.",
+      "efter": "Derrière son comptoir, cette personne lit l'ordonnance du médecin.",
+      "skal": "« Elle » stämde inte med pharmacien."
     }
   ],
   "underkanda": [],

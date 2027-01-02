@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 39,
-    "rattadeRader": 19,
-    "rattadeFalt": 22,
+    "rattadeRader": 26,
+    "rattadeFalt": 30,
     "underkanda": 1,
     "r2Rattelser": 13
   },
@@ -170,7 +170,7 @@
           "JUS"
         ],
         "hint": "Boisson obtenue en pressant des fruits ou des légumes.",
-        "vagueHint": "Tu peux presser une orange et remplir ton verre.",
+        "vagueHint": "Au petit déjeuner, il peut être à l'orange ou à la pomme.",
         "status": "andrad"
       }
     },
@@ -306,7 +306,7 @@
           "POIRE"
         ],
         "hint": "Fruit juteux, souvent arrondi en bas et plus étroit près de la tige.",
-        "vagueHint": "Dans un panier de fruits, sa forme ressemble un peu à une cloche.",
+        "vagueHint": "Dans un panier, sa forme ressemble un peu à une cloche.",
         "status": "andrad"
       }
     },
@@ -357,7 +357,7 @@
           "MIEL"
         ],
         "hint": "Aliment sucré et collant fabriqué par les abeilles.",
-        "vagueHint": "On peut en verser sur un yaourt ou en ajouter pour sucrer le thé.",
+        "vagueHint": "On peut en verser sur un yaourt ou dans le thé.",
         "status": "andrad"
       }
     },
@@ -374,8 +374,8 @@
           "BISCUIT"
         ],
         "hint": "Petit gâteau sec, souvent croquant.",
-        "vagueHint": "Il laisse des miettes quand on le croque et peut accompagner une tasse de thé.",
-        "status": "behall"
+        "vagueHint": "Il laisse des miettes et peut accompagner une tasse de thé.",
+        "status": "andrad"
       }
     },
     {
@@ -425,7 +425,7 @@
           "JAMBON"
         ],
         "hint": "Viande de la cuisse du porc, souvent servie en fines tranches.",
-        "vagueHint": "Dans ton sandwich, une fine tranche rose peut se cacher sous le fromage.",
+        "vagueHint": "On en trouve dans un croque-monsieur, avec du fromage fondu.",
         "status": "andrad"
       }
     },
@@ -459,7 +459,7 @@
           "NOIX"
         ],
         "hint": "Fruit à coque dure dont l'intérieur ressemble à un petit cerveau.",
-        "vagueHint": "Une moitié de coque vide peut flotter comme un petit bateau.",
+        "vagueHint": "Vide et coupée en deux, elle flotte comme un petit bateau.",
         "status": "andrad"
       }
     },
@@ -575,10 +575,11 @@
         "ord": "laitue",
         "artikel": "la",
         "godkanda": [
-          "LAITUE"
+          "LAITUE",
+          "SALADE"
         ],
         "hint": "Légume dont on mange les feuilles vertes, souvent crues.",
-        "vagueHint": "Dans un hamburger, une feuille verte peut dépasser et craquer sous la dent.",
+        "vagueHint": "Dans un hamburger, elle craque sous la dent à côté de la tomate.",
         "status": "andrad"
       }
     },
@@ -861,6 +862,75 @@
       "fore": "On peut le cuire dans sa coquille ou le casser dans une poêle.",
       "efter": "On le casse au bord de la poêle.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0109",
+      "ord": "biscuit",
+      "falt": "vagueHint",
+      "fore": "Il laisse des miettes quand on le croque et peut accompagner une tasse de thé.",
+      "efter": "Il laisse des miettes et peut accompagner une tasse de thé.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0112",
+      "ord": "jambon",
+      "falt": "vagueHint",
+      "fore": "Dans ton sandwich, une fine tranche rose peut se cacher sous le fromage.",
+      "efter": "On en trouve dans un croque-monsieur, avec du fromage fondu.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0122",
+      "ord": "laitue",
+      "falt": "vagueHint",
+      "fore": "Dans un hamburger, une feuille verte peut dépasser et craquer sous la dent.",
+      "efter": "Dans un hamburger, elle craque sous la dent à côté de la tomate.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0122",
+      "ord": "laitue",
+      "falt": "godkanda",
+      "fore": [
+        "LAITUE"
+      ],
+      "efter": [
+        "LAITUE",
+        "SALADE"
+      ],
+      "skal": "Blindtest: ordet betyder samma sak och har lika många bokstäver."
+    },
+    {
+      "conceptId": "legacy.sv.0108",
+      "ord": "miel",
+      "falt": "vagueHint",
+      "fore": "On peut en verser sur un yaourt ou en ajouter pour sucrer le thé.",
+      "efter": "On peut en verser sur un yaourt ou dans le thé.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0115",
+      "ord": "noix",
+      "falt": "vagueHint",
+      "fore": "Une moitié de coque vide peut flotter comme un petit bateau.",
+      "efter": "Vide et coupée en deux, elle flotte comme un petit bateau.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0097",
+      "ord": "jus",
+      "falt": "vagueHint",
+      "fore": "Tu peux presser une orange et remplir ton verre.",
+      "efter": "Au petit déjeuner, il peut être à l'orange ou à la pomme.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0105",
+      "ord": "poire",
+      "falt": "vagueHint",
+      "fore": "Dans un panier de fruits, sa forme ressemble un peu à une cloche.",
+      "efter": "Dans un panier, sa forme ressemble un peu à une cloche.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [

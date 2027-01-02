@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 27,
-    "rattadeFalt": 44,
+    "rattadeRader": 28,
+    "rattadeFalt": 47,
     "underkanda": 0,
     "r2Rattelser": 11
   },
@@ -289,7 +289,7 @@
           "ROUILLE"
         ],
         "hint": "Couleur entre le rouge, l'orange et le marron, comme le vieux fer.",
-        "vagueHint": "La chaîne de vélo mouillée laisse une trace brun-rouge sur le chiffon.",
+        "vagueHint": "La chaîne d'un vélo laissé sous la pluie prend cette couleur.",
         "status": "andrad"
       }
     },
@@ -442,7 +442,7 @@
           "DESSINER"
         ],
         "hint": "Faire des images avec un crayon sur du papier.",
-        "vagueHint": "Un petit personnage prend forme quand ton crayon bouge sur la feuille.",
+        "vagueHint": "Un petit bonhomme apparaît peu à peu sur ta feuille.",
         "status": "andrad"
       }
     },
@@ -561,7 +561,7 @@
           "CUIRE AU FOUR"
         ],
         "hint": "Faire chauffer une pâte jusqu'à ce qu'elle devienne du pain ou un gâteau.",
-        "vagueHint": "Ça sent bon, et les petits pains sur la plaque deviennent dorés.",
+        "vagueHint": "On fait ça avec une pizza crue avant de la manger.",
         "status": "andrad"
       }
     },
@@ -1054,6 +1054,30 @@
       "fore": "C'est la couleur bleu foncé d'un jean tout neuf.",
       "efter": "Un jean tout neuf a souvent cette couleur.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0082",
+      "ord": "rouille",
+      "falt": "vagueHint",
+      "fore": "La chaîne de vélo mouillée laisse une trace brun-rouge sur le chiffon.",
+      "efter": "La chaîne d'un vélo laissé sous la pluie prend cette couleur.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.action.bake",
+      "ord": "cuire au four",
+      "falt": "vagueHint",
+      "fore": "Ça sent bon, et les petits pains sur la plaque deviennent dorés.",
+      "efter": "On fait ça avec une pizza crue avant de la manger.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
+    },
+    {
+      "conceptId": "shared.action.draw",
+      "ord": "dessiner",
+      "falt": "vagueHint",
+      "fore": "Un petit personnage prend forme quand ton crayon bouge sur la feuille.",
+      "efter": "Un petit bonhomme apparaît peu à peu sur ta feuille.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

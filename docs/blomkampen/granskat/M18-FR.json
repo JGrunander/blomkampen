@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 39,
-    "rattadeRader": 25,
-    "rattadeFalt": 30,
+    "rattadeRader": 28,
+    "rattadeFalt": 34,
     "underkanda": 1,
     "r2Rattelser": 12
   },
@@ -119,7 +119,7 @@
           "GLACE"
         ],
         "hint": "Eau devenue solide sous l'effet du froid.",
-        "vagueHint": "Dans ton verre, le petit cube froid fond peu à peu.",
+        "vagueHint": "Dans ton verre, un petit cube fond peu à peu.",
         "status": "andrad"
       }
     },
@@ -323,7 +323,7 @@
           "BROUILLARD"
         ],
         "hint": "De minuscules gouttes d'eau dans l'air qui t'empêchent de voir loin.",
-        "vagueHint": "Tu dois t'approcher pour voir la maison voisine.",
+        "vagueHint": "Ce matin, la maison voisine semble avoir disparu.",
         "status": "andrad"
       }
     },
@@ -630,7 +630,7 @@
           "TREMBLEMENT DE TERRE"
         ],
         "hint": "Secousse du sol causée par des roches qui bougent sous nos pieds.",
-        "vagueHint": "Les meubles bougent et des objets tombent alors que personne ne les touche.",
+        "vagueHint": "Les lampes se balancent et des objets tombent sans que personne ne les touche.",
         "status": "andrad"
       }
     },
@@ -664,7 +664,7 @@
           "PLEINE LUNE"
         ],
         "hint": "Quand le grand disque lumineux de la nuit paraît tout rond.",
-        "vagueHint": "Dans les histoires, c'est cette nuit-là que le loup-garou se transforme.",
+        "vagueHint": "Dans les histoires, c'est là que le loup-garou se transforme.",
         "status": "andrad"
       }
     },
@@ -926,6 +926,38 @@
       "fore": "Tu entends un grondement avant de voir un rideau blanc entre les rochers.",
       "efter": "Tu entends un grand bruit avant de voir le rideau d'eau blanc.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0165",
+      "ord": "brouillard",
+      "falt": "vagueHint",
+      "fore": "Tu dois t'approcher pour voir la maison voisine.",
+      "efter": "Ce matin, la maison voisine semble avoir disparu.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.extra.earthquake",
+      "ord": "tremblement de terre",
+      "falt": "vagueHint",
+      "fore": "Les meubles bougent et des objets tombent alors que personne ne les touche.",
+      "efter": "Les lampes se balancent et des objets tombent sans que personne ne les touche.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.expression.full-moon",
+      "ord": "pleine lune",
+      "falt": "vagueHint",
+      "fore": "Dans les histoires, c'est cette nuit-là que le loup-garou se transforme.",
+      "efter": "Dans les histoires, c'est là que le loup-garou se transforme.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0153",
+      "ord": "glace",
+      "falt": "vagueHint",
+      "fore": "Dans ton verre, le petit cube froid fond peu à peu.",
+      "efter": "Dans ton verre, un petit cube fond peu à peu.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [

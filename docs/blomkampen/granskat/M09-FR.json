@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 39,
-    "rattadeRader": 24,
-    "rattadeFalt": 31,
+    "rattadeRader": 26,
+    "rattadeFalt": 38,
     "underkanda": 1,
     "r2Rattelser": 10
   },
@@ -51,7 +51,7 @@
           "FEU D'ARTIFICE"
         ],
         "hint": "Lumières de toutes les couleurs qui éclatent dans le ciel pendant une fête.",
-        "vagueHint": "La nuit, de grands dessins lumineux apparaissent dans le ciel.",
+        "vagueHint": "Le 14 juillet, tout le monde lève la tête pour le voir.",
         "status": "andrad"
       }
     },
@@ -68,7 +68,7 @@
           "BUFFET DE NOËL"
         ],
         "hint": "Grand repas suédois de décembre où chacun choisit parmi plusieurs plats.",
-        "vagueHint": "Chaque invité peut choisir du hareng, des boulettes de viande et des pommes de terre.",
+        "vagueHint": "On y mange du hareng, des boulettes de viande et des pommes de terre.",
         "status": "andrad"
       }
     },
@@ -221,7 +221,7 @@
           "FESTIN"
         ],
         "hint": "Grand repas avec beaucoup de bons plats pour célébrer quelque chose.",
-        "vagueHint": "Les invités goûtent un plat après l'autre jusque tard le soir.",
+        "vagueHint": "Au mariage du prince, les invités mangent jusque tard le soir.",
         "status": "andrad"
       }
     },
@@ -252,9 +252,10 @@
         "ord": "table de la Slava",
         "artikel": "la",
         "godkanda": [
-          "TABLE DE LA SLAVA"
+          "TABLE DE LA SLAVA",
+          "REPAS DE LA SLAVA"
         ],
-        "hint": "Repas qu'une famille serbe prépare pour fêter son saint protecteur.",
+        "hint": "Ce qu'une famille serbe prépare pour fêter son saint protecteur.",
         "vagueHint": "Les proches se réunissent autour d'un pain et d'une bougie allumée.",
         "status": "andrad"
       }
@@ -609,9 +610,10 @@
         "ord": "blazer",
         "artikel": "le",
         "godkanda": [
-          "BLAZER"
+          "BLAZER",
+          "VESTON"
         ],
-        "hint": "Veste élégante que l'on porte souvent par-dessus une chemise.",
+        "hint": "Vêtement élégant avec des boutons, que l'on porte par-dessus une chemise.",
         "vagueHint": "Avec un jean, il te rend plus chic pour une fête.",
         "status": "andrad"
       }
@@ -933,6 +935,72 @@
       "fore": "Même si tu le boutonnes, tu vois entièrement les manches de ta chemise.",
       "efter": "On le boutonne sur la chemise, et les bras restent libres.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.extra.feast",
+      "ord": "festin",
+      "falt": "vagueHint",
+      "fore": "Les invités goûtent un plat après l'autre jusque tard le soir.",
+      "efter": "Au mariage du prince, les invités mangent jusque tard le soir.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "legacy.sv.0331",
+      "ord": "feu d'artifice",
+      "falt": "vagueHint",
+      "fore": "La nuit, de grands dessins lumineux apparaissent dans le ciel.",
+      "efter": "Le 14 juillet, tout le monde lève la tête pour le voir.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.extra.slava-table",
+      "ord": "table de la Slava",
+      "falt": "hint",
+      "fore": "Repas qu'une famille serbe prépare pour fêter son saint protecteur.",
+      "efter": "Ce qu'une famille serbe prépare pour fêter son saint protecteur.",
+      "skal": "REPAS DE LA SLAVA är nu godkänt, så « repas » får inte stå i ledtråden."
+    },
+    {
+      "conceptId": "shared.extra.slava-table",
+      "ord": "table de la Slava",
+      "falt": "godkanda",
+      "fore": [
+        "TABLE DE LA SLAVA"
+      ],
+      "efter": [
+        "TABLE DE LA SLAVA",
+        "REPAS DE LA SLAVA"
+      ],
+      "skal": "Blindtest: ordet betyder samma sak och har lika många bokstäver."
+    },
+    {
+      "conceptId": "subject.clothing.blazer",
+      "ord": "blazer",
+      "falt": "hint",
+      "fore": "Veste élégante que l'on porte souvent par-dessus une chemise.",
+      "efter": "Vêtement élégant avec des boutons, que l'on porte par-dessus une chemise.",
+      "skal": "VESTON är nu godkänt, och « veste » har samma stam."
+    },
+    {
+      "conceptId": "subject.clothing.blazer",
+      "ord": "blazer",
+      "falt": "godkanda",
+      "fore": [
+        "BLAZER"
+      ],
+      "efter": [
+        "BLAZER",
+        "VESTON"
+      ],
+      "skal": "Blindtest: ordet betyder samma sak och har lika många bokstäver."
+    },
+    {
+      "conceptId": "legacy.sv.0332",
+      "ord": "buffet de Noël",
+      "falt": "vagueHint",
+      "fore": "Chaque invité peut choisir du hareng, des boulettes de viande et des pommes de terre.",
+      "efter": "On y mange du hareng, des boulettes de viande et des pommes de terre.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [

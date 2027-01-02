@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 13,
-    "rattadeFalt": 16,
+    "rattadeRader": 16,
+    "rattadeFalt": 23,
     "underkanda": 0,
     "r2Rattelser": 12
   },
@@ -153,7 +153,7 @@
           "TORTUE"
         ],
         "hint": "Animal à quatre pattes dont le corps est protégé par une carapace.",
-        "vagueHint": "Quand elle a peur, elle rentre la tête et les pattes.",
+        "vagueHint": "Quand elle a peur, elle rentre la tête et ne bouge plus.",
         "status": "andrad"
       }
     },
@@ -255,7 +255,7 @@
           "FLAMANT ROSE"
         ],
         "hint": "Grand oiseau au bec courbé, avec de longues pattes et un long cou.",
-        "vagueHint": "Il se tient souvent sur une patte dans l'eau peu profonde.",
+        "vagueHint": "Sa couleur vient des petites crevettes qu'il mange.",
         "status": "andrad"
       }
     },
@@ -374,7 +374,7 @@
           "PAPILLON"
         ],
         "hint": "Insecte aux larges ailes qui visite souvent les fleurs.",
-        "vagueHint": "Avant d'avoir des ailes, il rampait et mangeait des feuilles.",
+        "vagueHint": "Quand il était petit, il rampait et mangeait des feuilles.",
         "status": "andrad"
       }
     },
@@ -391,7 +391,7 @@
           "CRIQUET"
         ],
         "hint": "Insecte aux longues pattes arrière qui peut faire de grands bonds.",
-        "vagueHint": "Il peut faire du bruit en frottant ses pattes arrière contre ses ailes.",
+        "vagueHint": "Avec des milliers d'autres, il peut dévorer tout un champ.",
         "status": "andrad"
       }
     },
@@ -425,8 +425,8 @@
           "SABOT"
         ],
         "hint": "Partie dure au bout de la jambe d'un cheval.",
-        "vagueHint": "C'est dessous que l'on cloue le fer du cheval.",
-        "status": "ny"
+        "vagueHint": "On cloue un fer dessous pour le protéger.",
+        "status": "andrad"
       }
     },
     {
@@ -510,8 +510,8 @@
           "GRIFFE"
         ],
         "hint": "Ongle pointu et courbé d'un animal, par exemple un chat.",
-        "vagueHint": "Elle aide le chat à s'accrocher au tronc quand il grimpe.",
-        "status": "ny"
+        "vagueHint": "Si le canapé est abîmé, c'est peut-être à cause d'elle.",
+        "status": "andrad"
       }
     },
     {
@@ -697,7 +697,7 @@
           "BANANE"
         ],
         "hint": "Fruit long et courbé, avec une peau souvent jaune.",
-        "vagueHint": "Pour la manger, tu enlèves sa peau en longues bandes.",
+        "vagueHint": "Dans les dessins animés, on glisse dessus.",
         "status": "andrad"
       }
     }
@@ -830,6 +830,62 @@
       "fore": "Le chien l'approche de ta main pour la sentir.",
       "efter": "Il est souvent humide quand l'animal l'approche de ta main.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.flamingo",
+      "ord": "flamant rose",
+      "falt": "vagueHint",
+      "fore": "Il se tient souvent sur une patte dans l'eau peu profonde.",
+      "efter": "Sa couleur vient des petites crevettes qu'il mange.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.28",
+      "ord": "griffe",
+      "falt": "vagueHint",
+      "fore": "Elle aide le chat à s'accrocher au tronc quand il grimpe.",
+      "efter": "Si le canapé est abîmé, c'est peut-être à cause d'elle.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "core.banana",
+      "ord": "banane",
+      "falt": "vagueHint",
+      "fore": "Pour la manger, tu enlèves sa peau en longues bandes.",
+      "efter": "Dans les dessins animés, on glisse dessus.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "completed.animal.grasshopper",
+      "ord": "criquet",
+      "falt": "vagueHint",
+      "fore": "Il peut faire du bruit en frottant ses pattes arrière contre ses ailes.",
+      "efter": "Avec des milliers d'autres, il peut dévorer tout un champ.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "subject.animal.turtle",
+      "ord": "tortue",
+      "falt": "vagueHint",
+      "fore": "Quand elle a peur, elle rentre la tête et les pattes.",
+      "efter": "Quand elle a peur, elle rentre la tête et ne bouge plus.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "vocabulary.easy.20261104.10.sv.10",
+      "ord": "sabot",
+      "falt": "vagueHint",
+      "fore": "C'est dessous que l'on cloue le fer du cheval.",
+      "efter": "On cloue un fer dessous pour le protéger.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared-game.butterfly",
+      "ord": "papillon",
+      "falt": "vagueHint",
+      "fore": "Avant d'avoir des ailes, il rampait et mangeait des feuilles.",
+      "efter": "Quand il était petit, il rampait et mangeait des feuilles.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

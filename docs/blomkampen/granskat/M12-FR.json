@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 29,
-    "rattadeFalt": 34,
+    "rattadeRader": 30,
+    "rattadeFalt": 35,
     "underkanda": 0,
     "r2Rattelser": 10
   },
@@ -564,7 +564,7 @@
           "BAIGNOIRE"
         ],
         "hint": "Grand récipient que tu remplis d'eau pour te laver dedans.",
-        "vagueHint": "Un bouchon retient l'eau pendant qu'on s'y installe.",
+        "vagueHint": "Un bouchon l'empêche de se vider pendant que tu joues avec la mousse.",
         "status": "andrad"
       }
     },
@@ -977,6 +977,14 @@
       "fore": "En touchant une vitre, ton pouce peut y laisser un petit dessin.",
       "efter": "Le détective en cherche sur les verres et les poignées de porte.",
       "skal": "Samma ord eller samma tanke stod i båda ledtrådarna. Nu en annan väg till svaret."
+    },
+    {
+      "conceptId": "shared.extra.bathtub",
+      "ord": "baignoire",
+      "falt": "vagueHint",
+      "fore": "Un bouchon retient l'eau pendant qu'on s'y installe.",
+      "efter": "Un bouchon l'empêche de se vider pendant que tu joues avec la mousse.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
     }
   ],
   "underkanda": [],

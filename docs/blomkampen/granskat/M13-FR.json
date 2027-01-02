@@ -15,8 +15,8 @@
   "antal": {
     "rader": 40,
     "godkanda": 40,
-    "rattadeRader": 23,
-    "rattadeFalt": 27,
+    "rattadeRader": 24,
+    "rattadeFalt": 29,
     "underkanda": 0,
     "r2Rattelser": 6
   },
@@ -34,7 +34,7 @@
           "HÔPITAL"
         ],
         "hint": "Bâtiment où des médecins et des infirmiers soignent les malades et les blessés.",
-        "vagueHint": "L'ambulance y conduit une personne gravement blessée.",
+        "vagueHint": "L'ambulance y arrive très vite, la sirène allumée.",
         "status": "andrad"
       }
     },
@@ -426,8 +426,8 @@
           "PAQUET"
         ],
         "hint": "Objet emballé pour l'envoyer ou l'offrir à quelqu'un.",
-        "vagueHint": "Tu dois déchirer le papier pour voir ce qu'il y a dedans.",
-        "status": "ny"
+        "vagueHint": "Le facteur le dépose devant la porte, avec ton adresse dessus.",
+        "status": "andrad"
       }
     },
     {
@@ -922,6 +922,22 @@
       "fore": "Il faut deux de ces signes pour écrire dix.",
       "efter": "Il en faut deux pour écrire dix.",
       "skal": "Blindtest: samma viktiga ord stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "shared.extra.hospital",
+      "ord": "hôpital",
+      "falt": "vagueHint",
+      "fore": "L'ambulance y conduit une personne gravement blessée.",
+      "efter": "L'ambulance y arrive très vite, la sirène allumée.",
+      "skal": "Blindtest: samma viktiga ord eller samma bild stod i båda ledtrådarna."
+    },
+    {
+      "conceptId": "beginner.sv.20261104.noun.58",
+      "ord": "paquet",
+      "falt": "vagueHint",
+      "fore": "Tu dois déchirer le papier pour voir ce qu'il y a dedans.",
+      "efter": "Le facteur le dépose devant la porte, avec ton adresse dessus.",
+      "skal": "Blindtest: gissningen blev fel, saknades eller ett annat vanligt ord passade."
     }
   ],
   "underkanda": [],
